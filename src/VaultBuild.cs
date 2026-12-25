@@ -13,8 +13,8 @@ public static class VaultBuild {
   foreach(var s in m.Scripts) s.Clear();
   // no numbers of the other vault on the doors
   for(int e=0;e<3;e++){ Swap(m,e,22,18); Swap(m,e,23,19); Swap(m,e,8,1931); }
-  // nor on the great door: the Restoration Project has the same one with no 13 on it (2056)
-  if(T.Db.TryGet(2<<24|2056,out _)){ Swap(m,0,174,2056); Door47=m.Objects[0].FirstOrDefault(o=>Is(o,2,2056)); }
+  // nor on the great door: the Restoration Project has the same drawing with no 13 on it (2056). That one is a way out to another map, so the door keeps its own prototype and only takes the drawing.
+  if(T.Db.TryGet(2<<24|2056,out var plain)){ Door47=m.Objects[0].FirstOrDefault(o=>Is(o,2,174)); if(Door47!=null) Door47.Fid=plain.Fid; }
   foreach(var o in m.Objects[0].Where(o=>Is(o,5,12)&&X(o)>=98&&X(o)<=108&&Y(o)>=78&&Y(o)<=112).ToList()) m.RemoveObject(o); // the view must follow through the gate
   for(int e=0;e<3;e++) foreach(var o in m.Objects[e].Where(o=>Is(o,2,1293)).ToList()) m.RemoveObject(o); // the game's own lift would lead elsewhere
   Lifts=new List<MapObject>(); for(int e=0;e<3;e++) Lifts.AddRange(m.Objects[e].Where(o=>Is(o,2,421)||Is(o,2,55,56)&&Math.Abs(X(o)-X(m.Objects[e].First(d=>Is(d,2,421))))<8));
