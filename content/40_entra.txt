@@ -1,0 +1,40 @@
+@ BOINSTR | Chevalier Guibert, instructeur | Knight Guibert, drill instructor | Recrues ! Ceci n'est PAS un exercice ! Enfin ! | Recruits! This is NOT a drill! At last! | fort | Chevalier Guibert | Knight Guibert
+! Un chevalier en armure de combat, les mains dans le dos. Il compte les coups des recrues à voix basse, et il se trompe exprès pour qu'elles recommencent. | A knight in combat armor, hands behind his back. He counts the recruits' blows under his breath, and miscounts on purpose so they start over.
+* fini {&ENTRA>=2}
+* retour {met}
+* accueil
+= accueil {met; &ENTRA=0?1}
+Trente ans que je forme des recrues. Aucune n'a jamais vu l'ennemi. Moi non plus. On s'entraîne contre un mannequin : il a gagné deux fois. Vous venez de dehors. Dehors, on se bat pour de vrai, il paraît. Montrez-leur. | Thirty years I've trained recruits. Not one has ever seen the enemy. Neither have I. We train against a dummy: it's won twice. You're from outside. Outside, people fight for real, I'm told. Show them.
+= retour
+Une, deux. Une, deux. Une, une. Recommencez. | One, two. One, two. One, one. Start over.
++ accueil,retour
+- qui {} Contre qui vous entraînez-vous ? | Who are you training to fight?
+~ gagne/perd 3 0 {&ENTRA=1} [Affronter sa meilleure recrue, à mains nues.] | [Take on his best recruit, bare-handed.]
+- sable {&ENTRA=1} Je leur montre le coup du sable dans les yeux. | I'll show them the sand-in-the-eyes move.
+- . {} Continuez. | Carry on.
+= qui
+Le règlement dit : "l'adversaire". Le Conseil a voté trois fois sur son nom. La dernière fois, il a voté que la question était hostile. Alors on tape sur le mannequin, et on ne lui demande pas son nom. | The regulations say: "the adversary". The Council has voted three times on its name. Last time it voted the question was hostile. So we hit the dummy, and we don't ask its name.
+- retour {} Autre chose. | Something else.
+- . {} Continuez. | Carry on.
+= gagne {&ENTRA:=2; xp 400}
+La recrue tombe au deuxième échange. Elle regarde le plafond, très surprise : personne ne l'avait jamais touchée. Guibert hoche la tête. "Voilà. C'est ça, l'ennemi. Il rend les coups. Notez-le." Ils le notent. | The recruit goes down on the second exchange. She looks at the ceiling, very surprised: nobody had ever hit her before. Guibert nods. "There. That's the enemy. It hits back. Write that down." They write it down.
+- . {} De rien. | You're welcome.
+= perd
+La recrue te cueille au menton. Tu vois le plafond. Les autres applaudissent : c'est leur première victoire depuis 2211. Guibert note : "Le civil est conforme au mannequin." | The recruit catches you on the chin. You see the ceiling. The others applaud: it's their first victory since 2211. Guibert writes: "The civilian is consistent with the dummy."
+- accueil {} [Te relever.] | [Get up.]
+- . {} [Rester un peu par terre.] | [Stay down a while.]
+= sable {&ENTRA:=3; xp 200; karma -5}
+Tu ramasses une poignée de poussière, tu la lances, tu frappes. Silence. "Ce n'est pas dans le manuel", dit Guibert. Une recrue lève la main : "Chevalier, il n'y a pas de sable dans le bunker." Guibert réfléchit. "Alors on en fera venir." | You pick up a handful of dust, throw it, strike. Silence. "That's not in the manual," says Guibert. A recruit raises a hand: "Knight, there's no sand in the bunker." Guibert thinks it over. "Then we'll have some brought in."
+- . {} C'est comme ça, dehors. | That's how it is outside.
+= fini
+Ils savent maintenant que l'ennemi rend les coups. Deux ont demandé leur mutation aux archives. Les autres tapent plus fort. C'est un bon ratio. | They know now that the enemy hits back. Two have asked for a transfer to the archives. The rest hit harder. That's a good ratio.
+? {&ENTRA=3} Nous avons reçu trois seaux de sable. Le Conseil l'a classé "munition". Les recrues s'entraînent à le lancer ; l'initié Gontran s'en est mis dans l'oeil tout seul. Nous progressons. | We've taken delivery of three buckets of sand. The Council filed it under "ammunition". The recruits practice throwing it; Initiate Gontran got some in his own eye. We are making progress.
+- . {} Bon entraînement. | Train well.
+@ BORECRU | Recrue à l'entraînement | Recruit in training | Chevalier ! Il rend les coups ! | Knight! It's hitting back! | fort | Recrue | Recruit
+! Une recrue en armure de combat. Elle frappe le vide avec application, et le vide encaisse bien. | A recruit in combat armor, punching thin air with great care. The air takes it well.
+* accueil
+= accueil
+Une, deux. Pardon. Je ne peux pas parler, je compte. Si je perds le compte, on recommence tous. | One, two. Sorry. Can't talk, I'm counting. If I lose count we all start over.
+? {&ENTRA=2} Vous avez mis Clotilde par terre. Elle en parle à tout le monde. Elle dit que ça fait moins mal que le règlement. | You put Clotilde on the floor. She tells everybody. Says it hurts less than the regulations.
+? {&ENTRA=3} Le sable ! On a le droit ? Le chevalier dit que oui, tant que c'est du sable réglementaire. | The sand! Are we allowed? The knight says yes, as long as it's regulation sand.
+- . {} Je vous laisse compter. | I'll let you count.
