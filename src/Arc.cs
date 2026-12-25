@@ -524,7 +524,7 @@ end
   Outside("NEUFCENT","Neuf-Cents",H(54,108),"Neuf-Cents. Des rues en boucle, des trottoirs, des boîtes aux lettres. On dirait l'avant-guerre, si on ne regarde ni les murs ni les visages. A l'entrée, quelqu'un a peint : \"DEHORS\". Quelqu'un d'autre a ajouté : \"s'il vous plaît\".¦Nine Hundred. Streets in a loop, sidewalks, mailboxes. It could be before the war, if you don't look at the walls or the faces. By the entrance somebody has painted: \"GET OUT\". Somebody else has added: \"please\".");
   Outside("ZERO","le Zero",H(54,108),"Le Zéro. La route s'arrête ici, la clôture aussi. Ceux qui n'ont pas voulu choisir un côté y habitent. Les deux côtés leur jettent des pierres, chacun son tour.¦The Zero. The road stops here, and so does the fence. This is where the people who wouldn't pick a side live. Both sides throw stones at them, taking turns.");
   Outside("PASENC","les Pas-Encore",H(84,136),"Les Pas-Encore, derrière la colline de Providence. Des gens attendent en file devant une porte. Le troisième a l'air très patient.¦The Not-Yets, behind Providence's hill. People are standing in line at a door. The third one looks very patient.");
-  Outside("BUNKER","Bunker de la Confrerie",H(64,124),"Une cabane en béton, une clôture, un panneau STOP. En dessous, un ronronnement. Quelqu'un a balayé le désert devant la porte.¦A concrete hut, a fence, a STOP sign. A humming from below. Somebody has swept the desert in front of the door.");
+  Outside("BUNKER","Bunker de la Confrerie",H(64,124),"Une cabane en béton, une clôture, un panneau STOP, quatre tourelles qui te suivent du canon. En dessous, un ronronnement. Quelqu'un a balayé le désert devant la porte.¦A concrete hut, a fence, a STOP sign, four turrets that follow you with their barrels. A humming from below. Somebody has swept the desert in front of the door.");
   Outside("PEAGE","Peage",H(62,108),"Une barrière, deux tentes, une file d'attente. Un panneau dit : \"Pillage. Prenez un ticket.\"¦A barrier, two tents, a line. A sign says: \"Pillaging. Please take a number.\"");
  }
  // ---- the Pip-Boy's holodisks and the endings of the game, with SHELTER's story book
@@ -679,7 +679,7 @@ public static partial class Make {
   Sign(q[0],203,94,48); Set(q[0],(1,106,50),(7,107,52),(368,92,52));
   Sign(q[1],205,52,110); Set(q[1],(101,50,112),(101,55,111),(368,57,113));
   Sign(q[2],205,92,138); Set(q[2],(1,84,138)); Who(q[2],65,95,136,"BOPASE","nmpeas",VILLAGE); Who(q[2],66,97,133,"BOPASE","nfbrlp",VILLAGE);   // the end of the line
-  Sign(q[3],201,64,117);
+  Sign(q[3],201,64,117); foreach(var (x,y,r) in new[]{(88,78,5),(112,78,1),(88,100,4),(112,100,2)}){ q[3].E=0; var o=q[3].Put(1,470,x,y,r,false); o.Data[6]=236; }   // the turrets of the Brotherhood, on its side in a fight
   Sign(q[4],203,58,93); foreach(int x in new[]{64,84,104,124}) Set(q[4],(257,x+2,93)); foreach(int x in new[]{48,68,88,108}) Set(q[4],(257,x+2,129)); Set(q[4],(243,62,93),(243,102,129),(226,92,102),(2311,62,138));   // mailboxes, hydrants, and the cars of 2077 still parked
  }
  static Town town; static Town[] villages;
