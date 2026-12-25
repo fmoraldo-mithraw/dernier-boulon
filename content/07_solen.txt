@@ -1,15 +1,15 @@
 @ BOSOLEN | L'infirmière Solène | Nurse Solène | Aïe ! Et qui va me soigner, moi ? | Ow! And who's going to patch ME up? | vault | Solène | Solène
-! Une infirmière fatiguée. Son badge dit "Souriez, on vous compte". | A tired nurse. Her badge says "Smile, you're being counted".
+! Une infirmière fatiguée. Son badge dit "Soins : toujours. Guérison : sur demande". | A tired nurse. Her badge says "Care: always. Cure: on request".
 * retour {met}
 * accueil
-= accueil {met}
-Solène, infirmerie. Si c'est grave, prenez un ticket. Si c'est mortel, prenez un ticket quand même. C'est pour les statistiques. | Solène, infirmary. If it's serious, take a ticket. If it's fatal, take a ticket anyway. It's for the statistics.
+= accueil {met; $PROG=0?1}
+Solène, infirmerie. Si c'est grave, prenez un ticket. Si c'est mortel, prenez un ticket quand même. Il servira au suivant. | Solène, infirmary. If it's serious, take a ticket. If it's fatal, take a ticket anyway. The next patient can use it.
 = retour
 Vous avez votre ticket ? | Got your ticket?
 + accueil,retour
 - soin {c>=50; caps -50; heal} Soignez-moi. [50 dollars] | Patch me up. [$50]
 - aero {$PROG>=1; $JOS<2} Josette, au village, tousse. C'est vous ? | Josette, in the village, has a cough. Is that you?
-- flacon {$JOS>=2; i%REMEDE=0; x(global_var($LAZ) >= 1 and global_var($LAZ) != 3 and global_var($LAZ) != 5)} Il me faudrait un autre flacon. | I need another bottle.
+- flacon {$JOS>=2; i%REMEDE=0; x(global_var($JOS) == 2 or (global_var($LAZ) >= 1 and global_var($LAZ) != 3 and global_var($LAZ) != 5))} Il me faudrait un autre flacon. | I need another bottle.
 - josette {$JOS=3} Josette est guérie. | Josette's cured.
 - metier {} C'est quoi, votre travail, au juste ? | What exactly is your job?
 - . {} Je vais bien, merci. | I'm fine, thanks.
@@ -18,7 +18,7 @@ Voilà. Vous êtes en meilleur état que la moyenne. La moyenne est morte, mais 
 - . {} Rassurant. | Reassuring.
 = metier
 Je soigne ceux d'en bas et je compte ceux d'en haut. Un jour, j'ai demandé si on ne pourrait pas inverser. On m'a donné trois jours de repos. | I treat the ones down here and count the ones up there. One day I asked if we could swap. They gave me three days' leave.
-- retour {} Je vois. | I see.
+- retour {} Et vous êtes revenue. | And you came back.
 = aero {$JOS=0?1}
 Aérosol 12. Groupe traité : Josette. Groupe témoin : le chien. Le chien va très bien, merci. | Aerosol 12. Test group: Josette. Control group: the dog. The dog is doing very well, thank you.
 - aero2 {} Il existe un remède ? | Is there a cure?
@@ -38,12 +38,13 @@ J'ai un règlement, un matricule et un lit au chaud. Je tiens aux trois. | I've 
 Une dose, à boire d'un trait. Et si on vous demande, vous l'avez volée. J'ai même oublié de fermer l'armoire. | One dose, to be drunk in one go. And if anyone asks, you stole it. I even forgot to lock the cabinet.
 - . {} Quelle négligence. | How careless of you.
 = flacon
-Pour Providence ? On leur donne tout, à eux. Même la toux. Le protocole dit : "Observer s'ils partagent le remède." La case "oui" n'a jamais servi. | For Providence? They get everything. Even the cough. The protocol says: "Observe whether they share the cure." The "yes" box has never been used.
+Pour Providence ? On leur donne tout, à eux. Même la toux. Le protocole dit : "Observer s'ils partagent le remède." La première année, j'avais préparé un flacon de plus, au cas où. Il a eu le temps de périmer. | For Providence? They get everything. Even the cough. The protocol says: "Observe whether they share the cure." The first year, I set aside a spare bottle, just in case. It had time to expire.
+? {$JOS=2} Josette tousse toujours. On l'entend d'ici. A qui avez-vous donné la dose ? ... Non, ne me le dites pas. J'aime mieux croire que vous l'avez perdue. | Josette's still coughing. We can hear her from here. Who did you give the dose to? ... No, don't tell me. I'd rather think you lost it.
 - flacon_ok {c>=150; caps -150; give %REMEDE 1} Un flacon. [150 dollars] | One bottle. [$150]
 - . {} Je reviendrai. | I'll be back.
 = flacon_ok
-Voilà. Si par miracle ils partagent, dites-le-moi. Je cocherai la case moi-même. | Here. If by some miracle they do share, let me know. I'll tick the box myself.
-- . {} Gardez votre stylo. | Keep your pen handy.
+Voilà. Si par miracle ils partagent, dites-le-moi. Je ne le noterai pas. Je voudrais juste le savoir. | Here. If by some miracle they do share, tell me. I won't write it down. I'd just like to know.
+- . {} Ne retenez pas votre souffle. | Don't hold your breath.
 = josette
-Je sais, on l'a entendue rire sur le canal quatre. Tout le service s'est tu. C'était... gênant. On ne savait pas dans quelle colonne le mettre. | I know, we heard her laugh on channel four. The whole ward went quiet. It was... awkward. We didn't know which column to put it in.
-- . {} Inventez-en une. | Make a new one.
+Je sais, on l'a entendue rire sur le canal quatre. Tout le service s'est tu. Puis quelqu'un est allé vérifier le micro. | I know, we heard her laugh on channel four. The whole ward went quiet. Then somebody went to check the microphone.
+- . {} Ne réparez rien. | Don't fix anything.

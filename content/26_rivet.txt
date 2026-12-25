@@ -1,5 +1,5 @@
 @ BOANSEL | Anselme, le fossoyeur | Anselme, the gravedigger | Attendez ! Le trou n'est pas à votre taille ! | Wait! That hole isn't your size! | town | Anselme | Anselme
-! Un fossoyeur. Il vous regarde de haut en bas, puis en large, et compte sur ses doigts. | A gravedigger. He looks you up and down, then across, and counts on his fingers.
+! Un fossoyeur. Il te regarde de haut en bas, puis en large, et compte sur ses doigts. | A gravedigger. He looks you up and down, then across, and counts on his fingers.
 * fini {$IGUA=3}
 * tait {$IGUA=4}
 * rats {$IGUA=5}
@@ -17,7 +17,7 @@ Vous avez bonne mine. C'est dommage. Enfin, je veux dire : tant mieux. | You loo
 Dehors, on meurt très bien. Un gecko, une balle, un verre d'eau. J'enterre le lundi. Et le mardi, il y a le trou, il y a la croix, et il n'y a plus personne dessous. | Folks die just fine out here. A gecko, a bullet, a glass of water. I bury on Monday. Come Tuesday there's the hole, there's the marker, and there's nobody under it.
 - vole {} On vous vole vos cadavres ? | Someone's stealing your corpses?
 - goules {} Ils sont peut-être repartis à pied. | Maybe they got up and walked off.
-- . {} Bonne chance avec ça. | Good luck with that.
+- . {} Je vous souhaite bien du plaisir. | Good luck with that.
 = goules
 J'y ai pensé. Une goule, ça arrive. Mais huit, avec leurs bottes ? Non. Les goules laissent les bottes : elles n'ont plus tous leurs orteils. | I thought of that. One ghoul, it happens. But eight, with their boots on? No. Ghouls leave the boots: they're short on toes.
 - vole {} Alors, on les vole. | Then someone's stealing them.
@@ -27,7 +27,12 @@ Tous. Et moi, je suis payé au corps. Si les familles s'en aperçoivent, elles v
 - . {} Je préfère ne pas savoir. | I'd rather not know.
 = piste
 Des traces de brouette. Elles vont jusqu'à la rue, et là, je les perds : à cette heure-là, ça sent tellement bon, chez Bertille, que je n'arrive plus à réfléchir. | Wheelbarrow tracks. They run as far as the street, and that's where I lose them: at that hour it smells so good at Bertille's that I can't think straight.
-- . {} ... Je vais aller voir Bertille. | ... I'll go and see Bertille.
+- traces {s17>=50; $IGUA=1; $IGUA:=2; xp 250} [Suivre la brouette malgré l'odeur.] | [Follow the wheelbarrow, smell or no smell.]
+- . {} ... Je vais aller voir Bertille. | ... I'll go see Bertille.
+= traces
+La roue gauche grince. Elle s'arrête à la porte de derrière de Bertille. Il y a une botte. Il n'y a plus de pied. Anselme, resté au bord de la rue, renifle l'air et dit : "Vous sentez ? C'est l'heure du repas." | The left wheel squeaks. It stops at Bertille's back door. There's a boot. There's no foot in it. Anselme, back at the edge of the street, sniffs the air and says: "Smell that? It's lunchtime."
+- trouve {} J'ai retrouvé vos morts. | I've found your dead.
+- . {} N'y allez pas aujourd'hui. | Skip it today.
 = trouve {$IGUA:=3; caps 150; xp 500; karma 10}
 Il s'assied au bord d'un trou. "J'y mange tous les midis. Raymond me l'avait dit, avant de partir : Anselme, tu finiras par me digérer." Il compte l'argent, puis il recompte. "C'est vrai qu'il était un peu sec." | He sits down on the edge of a hole. "I eat there every day. Raymond told me, before he went: Anselme, some day you'll have me for lunch." He counts out the money, then counts it again. "He was a bit dry, come to think of it."
 - . {} Mes condoléances. | My condolences.
@@ -50,7 +55,7 @@ Ils restent ! Neuf jours que le vieux Tobias n'a pas bougé ! Je passe le voir t
 = accueil {met}
 Iguane en brochette ! Tendre, grillé, et presque jamais de bague ! Vingt dollars le bâton. | Iguana on a stick! Tender, grilled, and hardly ever a wedding ring! Twenty dollars a stick.
 = retour
-Ca chauffe, ça chauffe ! Le bâton est à vingt dollars. On ne demande pas la provenance. | Hot off the fire! Twenty dollars a stick. We don't discuss where it's from.
+Ca chauffe, ça chauffe ! Vingt dollars le bâton. D'où ça vient ? Et toi, tu sors d'où ? J'ai demandé, moi ? | Hot off the fire! Twenty dollars a stick. Where's it from? Where are YOU from? Did I ask?
 = fini
 Vingt dollars ? Non, dix. Depuis qu'ils savent, ils demandent des morceaux précis. | Twenty dollars? No, ten. Now that they know, they ask for particular cuts.
 = complice
@@ -59,19 +64,23 @@ Tiens, l'associé<^e>. Je t'en ai gardé une. Ne fais pas cette tête, celle-là
 Du rat ! Dans MES brochettes ! Le pire, c'est qu'ils trouvent ça meilleur. Vingt ans de métier, humiliée par une cave. | Rat! In MY kebabs! The worst of it is they like it better. Twenty years in the trade, humiliated by a cellar.
 + accueil,retour,fini,complice,rats
 - achat {c>=20; caps -20; give 81 1} Une brochette. [20 $] | One stick, please. [$20]
-- vault {$CUISINE=1; c>=60; caps -60; give 81 3} Il m'en faut trois, pour l'abri. [60 $] | I need three, for the vault. [$60]
+- vault {$CUISINE=1; c>=60; caps -60; give 81 3} Il m'en faut trois, pour l'abri. [60 $] | I need three, for the Vault. [$60]
+- affame {iq -3; fresh 0} Miam ? | Yum?
 - iguane {$IGUA<3} Il n'y a pas d'iguanes, dans la région. | There aren't any iguanas around here.
 - . {} Je n'ai plus faim. | I've lost my appetite.
+= affame {mark 0; give 81 1}
+Toi, tu poses pas de questions. J'aime ça. Tiens, prends un bâton. Si ça crie, c'est que c'est frais. | You don't ask questions. I like that. Here, have a stick. If it screams, it's fresh.
+- . {iq 0} Miam ! | Yum!
 = achat
 Et voilà. Si tu tombes sur un bouton, tu me le rends : je les recouds. | There you go. If you bite on a button, bring it back: I sew them on again.
 - . {} Bon. | Right.
 = vault
-Trois pour l'abri ? Des gens qui n'ont jamais vu un iguane ? Mais c'est la clientèle idéale ! | Three for the vault? People who've never seen an iguana? Why, that's the perfect customer!
+Trois pour l'abri ? Des gens qui n'ont jamais vu un iguane ? Mais c'est la clientèle idéale ! | Three for the Vault? People who've never seen an iguana? Why, that's the perfect customer!
 - . {} Ils vont adorer. | They'll love it.
 = iguane
 C'est une bête très discrète. | They're very shy animals.
 - accuse {$IGUA=1} Ceux-là viennent du cimetière. J'ai suivi la brouette. | These ones come from the graveyard. I followed the wheelbarrow.
-- retour {} Evidemment. | Of course they are.
+- retour {} Surtout sur un bâton. | Especially on a stick.
 = accuse {$IGUA:=2; xp 150}
 Elle retourne une brochette. "Et alors ? Vivants, ils se plaignaient d'avoir faim. Morts, ils nourrissent toute la rue. Raymond n'avait jamais rendu service à personne. Tu crois que je devrais avoir honte ? Goûte, avant de répondre." | She turns a stick over. "So what? Alive, they complained they were hungry. Dead, they feed the whole street. Raymond never did a soul a good turn in his life. You think I should be ashamed? Taste it before you answer."
 - part {$IGUA:=4; caps 300; xp 200; karma -30} Trois cents dollars, et je n'ai rien vu. | Three hundred dollars, and I saw nothing.
@@ -81,8 +90,8 @@ Elle retourne une brochette. "Et alors ? Vivants, ils se plaignaient d'avoir fai
 Voilà un esprit pratique. Tiens. Et si un jour il t'arrivait malheur, sois tranquille : tu ne seras pas gâché<^e>. | Now there's a practical mind. Here. And if anything should ever happen to you, don't you worry: you won't go to waste.
 - . {} Ca me touche. | I'm touched.
 = rat_ok {$IGUA:=5; xp 600; karma 20}
-Du rat, et j'écris "iguane" ? Mais c'est malhonnête ! ... Vingt dollars le bâton, et la viande vient toute seule. D'accord. Mais les gens ont le droit à la vérité : je leur dirai que c'est du chien. | Rat, and I call it "iguana"? But that's dishonest! ... Twenty dollars a stick, and the meat walks in by itself. All right. But people have a right to the truth: I'll tell them it's dog.
-- . {} Votre honnêteté vous honore. | Your honesty does you credit.
+Du rat, et j'écris "iguane" ? Mais c'est malhonnête ! ... Vingt dollars le bâton, et la viande vient toute seule. D'accord. Mais les gens ont droit à la vérité : je leur dirai que c'est du chien. | Rat, and I call it "iguana"? But that's dishonest! ... Twenty dollars a stick, and the meat walks in by itself. All right. But people have a right to the truth: I'll tell them it's dog.
+- . {} Ton honnêteté te perdra. | That honesty will be the end of you.
 = rat_non
 Du rat ? J'ai une réputation, moi ! Les gens me font confiance. Il y en a même qui viennent en famille, et qui repartent chacun de leur côté. | Rat? I've got a reputation! People trust me. Some even come as a family, and leave separately.
 - . {} Je n'en doute pas. | I don't doubt it.
@@ -95,6 +104,7 @@ Du rat ? J'ai une réputation, moi ! Les gens me font confiance. Il y en a même
 * accueil
 = accueil {met}
 Vous avez vu ce qui habite au bout de la rue ? Une GOULE. Je n'ai rien contre ces gens-là. Mais il luit. | Have you seen what lives at the end of the street? A GHOUL. I've got nothing against those people. But he glows.
+? {x(party_member_obj(16777323) != 0)} Une DEUXIEME ? Et vous la promenez ? ... Il est docteur ? Je n'ai rien contre ces gens-là, notez. Il consulte la nuit ? Par derrière ? | A SECOND one? And you're walking it around? ... He's a doctor? I've got nothing against those people, mind you. Does he see patients at night? Around back?
 = retour
 Il luit encore. Toute la nuit. On ne ferme plus l'oeil, et surtout, on ne peut plus rien prendre chez les autres sans se faire voir. | He's still glowing. All night long. Nobody gets a wink of sleep, and worse, you can't borrow a thing from the neighbors without being seen.
 + accueil,retour
@@ -104,36 +114,38 @@ Il luit encore. Toute la nuit. On ne ferme plus l'oeil, et surtout, on ne peut p
 - . {} Bonne nuit quand même. | Good night anyway.
 = plainte
 Moi ? Pas du tout ! C'est la rue. La rue a voté. Il y a cent dollars pour la personne qui lui parlerait. Gentiment. Avec une arme, mais gentiment. | Me? Not at all! It's the street. The street took a vote. There's a hundred dollars for whoever has a word with him. Nicely. With a gun, but nicely.
-- . {} J'irai lui parler. | I'll go and talk to him.
+- . {} J'irai lui parler. | I'll go talk to him.
 = loyer
-Du mal ? Il paie trois fois le prix de la maison, il répare les toits et il ne mange presque rien. C'est bien la preuve qu'il a quelque chose à se reprocher. | Harm? He pays triple for that house, he mends the roofs and he hardly eats. If that doesn't prove he's got something on his conscience.
+Du mal ? Il paie trois fois le prix de la maison, il répare les toits et il ne mange presque rien. C'est bien la preuve qu'il a quelque chose à se reprocher. | Harm? He pays triple for that house, he fixes our roofs and he hardly eats. If that's not a guilty conscience, I don't know what is.
 - retour {} Implacable. | Airtight.
 = eclaire {$GOUL:=4; caps 100; xp 500; karma 20}
-Eclairée... Pour rien ? ... Attendez. On le met au milieu de la rue, on ne craint plus les voleurs ni les geckos. Et on fait payer ceux d'en face ! Qu'il reste, le pauvre homme. On n'est pas des monstres. On va juste lui augmenter la maison. | Lighting... For free? ... Hold on. Stand him in the middle of the street, and no more thieves, no more geckos. And we charge the folks across the way! Let the poor man stay. We're not monsters. We'll just put his price up.
+Eclairée... Pour rien ? ... Attendez. On le met au milieu de la rue, on ne craint plus les voleurs ni les geckos. Et on fait payer ceux d'en face ! Qu'il reste, le pauvre homme. On a du coeur. On va juste lui augmenter le loyer. | Lighting... For free? ... Hold on. Stand him in the middle of the street, and no more thieves, no more geckos. And we charge the folks across the way! Let the poor man stay. We've got hearts. We'll just put his rent up.
 - . {} C'est très humain. | How very human.
 = parti
 Parti ! Enfin ! Seulement, il fait noir. On m'a pris mon seau, mes bottes et ma porte. Vous ne sauriez pas où on peut trouver une goule ? | Gone! At last! Only now it's dark. They took my bucket, my boots and my door. You wouldn't know where a person can get a ghoul?
 - . {} A Gecko, il paraît. | In Gecko, I hear.
 = lampe
-On l'a mis au carrefour. Le jour, on pose un drap dessus. On s'y est attachés, vous savez : hier, quelqu'un lui a dit bonjour. | We put him at the crossing. During the day we throw a sheet over him. We've grown fond of him, you know: somebody said hello to him yesterday.
+On l'a mis au carrefour. Le jour, on pose un drap dessus. On s'y est attachés, vous savez : hier, quelqu'un lui a dit bonjour. | We put him at the crossroads. During the day we throw a sheet over him. We've grown fond of him, you know: somebody said hello to him yesterday.
 - . {} C'est comme ça que ça commence. | That's how it starts.
 @ BOBLAIS | Blaise, une goule | Blaise, a ghoul | Pas le nez ! C'est le dernier ! | Not the nose! It's my last one! | goes | Blaise | Blaise
-! Une goule en costume. Il porte une cravate d'avant la guerre et une serviette en cuir. Il luit doucement, comme un regret. | A ghoul in a suit. He wears a pre-war tie and carries a leather briefcase. He glows softly, like a regret.
+! Une goule rayonnante, en costume. Il porte une cravate d'avant la guerre et une serviette en cuir. Il luit doucement, comme un regret. | A glowing one, in a suit. He wears a pre-war tie and carries a leather briefcase. He shines softly, like a regret.
 * lampe {$GOUL=4}
 * retour {met}
 * accueil
 = accueil {met}
-Bonjour ! Avez-vous pensé à votre avenir ? ... Pardon. C'est un réflexe. Blaise, représentant chez Vault-Tec. Enfin, je l'étais. Personne n'est venu me dire d'arrêter. | Good morning! Have you given any thought to your future? ... Sorry. Reflex. Blaise, sales representative, Vault-Tec. Well, I was. Nobody ever came to tell me to stop.
+Bonjour ! Avez-vous pensé à votre avenir ? ... Pardon. C'est un réflexe. Blaise, représentant chez Vault-Tec depuis 2075. Personne n'est venu me dire d'arrêter. | Good morning! Have you given any thought to your future? ... Sorry. Reflex. Blaise, sales representative, Vault-Tec, since 2075. Nobody ever came to tell me to stop.
 = retour
 Toujours là. Vous aussi ! Félicitations. Sur ma liste, vous êtes déjà dans les premiers. | Still here. And so are you! Congratulations. That puts you near the top of my list.
 + accueil,retour
 - clients {$GOUL=2; $PETI>=1} Vos clients vivent encore. A Neuf-Cents. | Your customers are still alive. In Nine Hundred.
-- vendait {} Vous vendiez des abris ? | You sold vaults?
+- vendait {} Vous vendiez des abris ? | You sold Vaults?
 - voisins {$GOUL=1} Vos voisins voudraient que vous partiez. | Your neighbors would like you to leave.
-- abri {$PORTE>=2} L'Abri 47 est sous l'usine. Il est toujours habité. | Vault 47 is under the factory. There are still people in it.
+- abri {$PORTE>=2; $PROG!=12; $PROG!=14; $PROG!=15; $PROG!=16; $PROG!=19} L'Abri 47 est sous l'usine. Il est toujours habité. | Vault 47 is under the factory. There are still people in it.
+- ouvert {$PORTE>=2; x(global_var($PROG) == 12 or global_var($PROG) == 16)} L'Abri 47 est ouvert. N'importe qui peut entrer. | Vault 47 is open. Anybody can walk in.
+- treize {x(critter_inven_obj(dude_obj, 0) == 0)} Mon grand-père avait une place au 13. | My grandfather had a spot in Thirteen.
 - . {} Bonne continuation. | Carry on.
 = vendait
-Des places. L'Abri 47, ici même, sous la colline ! J'en ai vendu neuf cents. Un record. On m'a donné une plaque. J'ai appris le jour même qu'il y avait quarante-trois lits. | Places. Vault 47, right here under the hill! I sold nine hundred of them. A record. They gave me a plaque. I found out on the day itself that there were forty-three beds.
+Des places. L'Abri 47, ici même, sous la colline ! J'en ai vendu neuf cents. Un record. On m'a donné une plaque. J'ai appris le jour même qu'il y avait quarante-trois lits. | Spots. Vault 47, right here under the hill! I sold nine hundred of them. A record. They gave me a plaque. I found out the day of that there were forty-three beds.
 - jourj {} Et ce jour-là ? | And on the day?
 - retour {} Bravo. | Well done.
 = jourj
@@ -142,27 +154,34 @@ Je suis arrivé en courant, avec mon badge. Le garde m'a demandé mon numéro. J
 - retour {} Et vous n'êtes pas en colère ? | And you're not angry?
 = ecrit
 Toutes les semaines. Au début, on me répondait "votre satisfaction nous importe". Maintenant, il me reste deux doigts à cette main, et je fais court. | Every week. In the early days they'd reply "your satisfaction matters to us". These days I've got two fingers left on this hand, so I keep it brief.
-- retour {} Je vois. | I see.
+- retour {} L'essentiel, c'est de garder le contact. | The main thing is to stay in touch.
 = abri {once 6 300}
 Il rajuste sa cravate. Elle se casse. "Quarante-trois ? Encore ? Alors, il n'y a eu aucun désistement. C'est un excellent produit. Je l'ai toujours dit. J'aurais juste voulu voir l'intérieur, une fois. Sur la brochure, il y avait une plante verte." | He straightens his tie. It snaps. "Forty-three? Still? Then nobody ever cancelled. It's an excellent product. I always said so. I'd just have liked to see the inside, once. There was a potted plant in the brochure."
 - . {} La plante est en plastique. | The plant is plastic.
 - retour {} Ils ont surtout des frites. | Mostly they have french fries.
+= ouvert {once 6 300}
+Ouvert ? A tout le monde ? Sans RECU ? ... Alors, qu'est-ce que j'ai vendu, moi ? | Open? To everybody? Without a RECEIPT? ... Then what was it I sold?
+- . {} Une très belle porte. | A very fine door.
+- . {} La plante verte est en plastique. | The potted plant is plastic.
+= treize
+L'Abri 13 ! Un collègue vendait ça. Mille places, et mille lits. Un amateur. | Vault 13! A colleague of mine sold those. A thousand spots, and a thousand beds. An amateur.
+- retour {} Il n'a pas eu la plaque. | He never got the plaque.
 = voisins
 Cent soixante ans que j'entends ça. D'habitude, j'attends, et c'est eux qui partent. Les pieds devant, mais ils partent. Pourquoi, cette fois ? | A hundred and sixty years I've been hearing that. I usually just wait, and they're the ones who go. Feet first, but they go. What is it this time?
 - compris {$GOUL:=2} Vous luisez. | You glow.
-- chasse {$GOUL:=3; caps 100; xp 200; karma -20} Ils me paient pour que vous fassiez votre valise. | They're paying me to see you pack.
+- chasse {$GOUL:=3; caps 100; xp 200; karma -20; vanish1} Ils me paient pour que vous fassiez votre valise. | They're paying me to see you pack.
 - . {} Oubliez ça. | Forget it.
 = compris
 Ah. Oui. Mon médecin disait que c'était le foie. Puis le médecin est tombé en poussière. ... Je ne coûte rien, je ne dors pas, et on me voit de loin. Il doit bien y avoir quelqu'un que ça arrange. | Ah. Yes. My doctor said it was the liver. Then my doctor crumbled to dust. ... I cost nothing, I don't sleep, and you can see me for miles. There must be somebody who could use that.
 - . {} Je vais en parler à Simone. | I'll have a word with Simone.
 - clients {$PETI>=1} Vos clients vivent encore. A Neuf-Cents, derrière la montagne. | Your customers are still alive. In Nine Hundred, behind the mountain.
 = chasse
-Il ferme sa serviette. "Il paraît qu'à Gecko, personne ne fait de remarque sur les oreilles. Voici votre part, ils me l'avaient demandée d'avance." Il vous laisse une brochure. Sur la couverture, une famille sourit. | He closes his briefcase. "They say that in Gecko nobody makes remarks about your ears. Here's your share, they had me pay it in advance." He leaves you a brochure. On the cover, a family is smiling.
+Il ferme sa serviette. "Il paraît qu'à Gecko, personne ne fait de remarque sur les oreilles. Voici votre part, ils me l'avaient demandée d'avance." Il te laisse une brochure. Sur la couverture, une famille sourit. | He closes his briefcase. "They say that in Gecko nobody makes remarks about your ears. Here's your share, they had me pay it in advance." He leaves you a brochure. On the cover, a family is smiling.
 - . {} Bonne route. | Safe travels.
 = clients {$GOUL:=5; xp 500; karma 10; vanish1}
 Sa main tremble. Il la remet en place. "Vivants ? Tous ? Et ils ont... gardé le reçu ?" Il regarde la montagne. "Cent soixante ans que je n'ose pas y aller. Je leur dois neuf cents lits." Il se recoiffe, et prend sa serviette. "Un bon vendeur assure toujours le suivi." | His hand is shaking. He puts it back on. "Alive? All of them? And they... kept the receipt?" He looks at the mountain. "A hundred and sixty years I haven't dared go. I owe them nine hundred beds." He combs his hair, and picks up his briefcase. "A good salesman always follows up."
 - . {} Mettez une écharpe. | Wear a scarf.
 = lampe
-Je suis utile ! On m'a installé au carrefour. Les gens viennent lire à côté de moi. Enfin, un homme est venu, et il ne savait pas lire. Mais il est resté. | I'm useful! They've put me at the crossing. People come and read beside me. Well, one man came, and he couldn't read. But he stayed.
-- vendait {} Et avant, vous vendiez des abris ? | And before that, you sold vaults?
+Je suis utile ! On m'a installé au carrefour. Les gens viennent lire à côté de moi. Un homme, surtout. Il ne sait pas lire, mais il reste. | I'm useful! They've put me at the crossroads. People come and read beside me. One man, mostly. He can't read, but he stays.
+- vendait {} Et avant, vous vendiez des abris ? | And before that, you sold Vaults?
 - . {} Brillez bien. | Shine on.

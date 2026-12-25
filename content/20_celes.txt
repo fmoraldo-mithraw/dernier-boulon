@@ -1,38 +1,39 @@
 @ BOCELES | Célestin, le facteur | Célestin, the postman | On ne tire pas sur le facteur ! C'est une règle ! | You don't shoot the postman! It's a rule! | town | Célestin | Célestin
 ! Un facteur, avec une sacoche, un drapeau blanc et de l'encre sur les doigts. | A postman, with a satchel, a white flag and ink on his fingers.
 * fin {$VIS=3}
+* serein {$VIS=4}
 * concours {$LETTRES=5}
 * retour {met}
 * accueil
 = accueil {met}
 Courrier ! Rien pour vous. Ah, vous n'êtes pas d'ici ? Alors, rien pour vous, avec mes regrets. | Mail! Nothing for you. Oh, you're not from here? Then nothing for you, with my regrets.
 = retour
-Toujours rien pour vous. Je peux vous en écrire une, si ça vous manque. ... Je plaisante. | Still nothing for you. I can write you one, if you're feeling left out. ... Just kidding.
+Toujours rien pour vous. Je peux vous écrire une lettre, si ça vous manque. ... Je plaisante. | Still nothing for you. I can write you a letter, if you're feeling left out. ... Just kidding.
 + accueil,retour
 - metier {} Un facteur, pour un si petit village ? | A postman, for such a small village?
 - lettres {$LETTRES<2} Qui écrit les lettres anonymes ? | Who writes the anonymous letters?
 - paix {$LETTRES=2} Et si vous écriviez une lettre gentille ? | What if you wrote a nice letter?
-- rapport {$LETTRES>=2; i%RAPV=0; $BILAN<2} Vous étiez l'observateur de l'abri. | You were the vault's observer.
-- . {} Bonne tournée. | Have a good round.
+- rapport {$LETTRES>=2; i%RAPV=0; $BILAN<2} Vous étiez l'observateur de l'abri. | You were the Vault's observer.
+- . {} Bonne tournée. | Have a good route.
 = metier
-Un village, deux tournées. Je traverse la route avec un drapeau blanc et un sifflet. J'ai vingt-trois clients, et un seul sujet de conversation. | One village, two rounds. I cross the road with a white flag and a whistle. I've got twenty-three customers and a single topic of conversation.
+Un village, deux tournées. J'ai trouvé la sacoche dans une ruine, et le métier était dedans. J'ai un drapeau blanc, vingt-trois clients, et un seul sujet de conversation. | One village, two routes. I found the satchel in a ruin, and the job was inside it. I've got a white flag, twenty-three customers and a single topic of conversation.
 - retour {} Je vois lequel. | I can guess which.
-- . {} Courage. | Hang in there.
+- . {} N'agitez pas trop le drapeau. | Don't wave that flag too hard.
 = lettres {$LETTRES=0?1}
-Secret professionnel. Et puis, elles sont anonymes. C'est écrit nulle part. | Professional secret. Besides, they're anonymous. It doesn't say so anywhere.
+Secret professionnel. Et puis, elles sont anonymes. Ce n'est écrit nulle part. | That's confidential. Besides, they're anonymous. It says so right where the name isn't.
 - aveu {t1>=7} Il y en a une dans votre sacoche. Elle n'est pas finie. | There's one in your satchel. It isn't finished.
 ~ aveu/niet 14 0 {} Vous avez de l'encre jusqu'aux coudes. | You've got ink up to your elbows.
 - retour {} Dommage. | Pity.
 - . {} Au revoir. | Goodbye.
 = niet
 Je suis très affectueux avec le papier. | I'm very affectionate with paper.
-- retour {} Hum. | Hmm.
+- retour {} Il faudra l'épouser. | You'll have to marry it.
 = aveu {$LETTRES:=2; xp 200}
-Chut ! ... Bon. Au début, elles arrivaient de l'abri, toutes faites, dans un tube. Je n'avais qu'à distribuer. Et puis, il y a dix ans, plus rien. Restrictions de budget, sans doute. | Shh! ... All right. In the beginning they came from the vault, ready-made, in a tube. All I had to do was deliver them. Then, ten years ago, nothing. Budget cuts, I suppose.
+Chut ! ... Bon. Au début, elles arrivaient de l'abri, toutes faites, dans un tube. Je n'avais qu'à distribuer. Et puis, il y a dix ans, plus rien. Restrictions de budget, sans doute. | Shh! ... All right. In the beginning they came from the Vault, ready-made, in a tube. All I had to do was deliver them. Then, ten years ago, nothing. Budget cuts, I suppose.
 - aveu2 {} Et vous avez continué tout seul ? | And you carried on all by yourself?
 = aveu2
 La première semaine sans lettre, ils ont failli se réconcilier. Le lundi, un Pair a prêté une échelle ! Un village où les gens se parlent n'a pas besoin de facteur. | The first week without a letter, they nearly made up. On Monday, an Even lent someone a ladder! A village where people talk to each other doesn't need a postman.
-- aveu3 {} Vous gâchez leur vie pour garder une tournée. | You're ruining their lives to keep your round.
+- aveu3 {} Vous gâchez leur vie pour garder une tournée. | You're ruining their lives to keep your route.
 - retour {} Il faut bien vivre. | A man has to make a living.
 = aveu3
 J'ai trois enfants. Et je soigne mon style : en dix ans, personne ne s'est plaint de l'orthographe. | I've got three children. And I take care over my style: in ten years, nobody's ever complained about the spelling.
@@ -47,13 +48,17 @@ Les gens ne s'aiment jamais tout seuls. Ils s'aiment contre quelqu'un. Trouvez-l
 - retour {} Contre qui ? | Against whom?
 - . {} J'y penserai. | I'll think about it.
 = rapport {give %RAPV 1; once 7 200}
-Un rapport par mois, pendant quatorze ans. Ils ne m'ont répondu qu'une fois, pour me rappeler la taille des marges. Tenez, mon double. Vous êtes le premier à vouloir le lire. | One report a month, for fourteen years. They only wrote back once, to remind me about the margins. Here, my copy. You're the first person who's ever wanted to read it.
+Un rapport par mois, pendant quatorze ans. Ils ne m'ont répondu qu'une fois, pour me rappeler la taille des marges. Tenez, mon double. Vous êtes <le premier^la première> à vouloir le lire. | One report a month, for fourteen years. They only wrote back once, to remind me about the margins. Here, my copy. You're the first person who's ever wanted to read it.
 - . {} Je respecterai les marges. | I'll respect the margins.
 = fin
-Deux tournées, un seul ennemi, et du courrier pour Providence trois fois par semaine. J'ai été augmenté. C'est ça, la paix : du volume. | Two rounds, a single enemy, and mail for Providence three times a week. I got a raise. That's what peace is: volume.
+Deux tournées, un seul ennemi, et du courrier pour Providence trois fois par semaine. J'ai été augmenté. C'est ça, la paix : du volume. | Two routes, a single enemy, and mail for Providence three times a week. I got a raise. That's what peace is: volume.
 - rapport {i%RAPV=0; $BILAN<2} Il me faudrait votre rapport d'observateur. | I need your observer's report.
 - . {} Félicitations. | Congratulations.
 = concours
 On m'a renvoyé, bien sûr. Puis on a ouvert un concours pour me remplacer. Je l'ai gagné : j'étais le seul à connaître le style. | They fired me, of course. Then they held a contest to replace me. I won: I was the only one who knew the style.
 - rapport {i%RAPV=0; $BILAN<2} Il me faudrait votre rapport d'observateur. | I need your observer's report.
-- . {} Evidemment. | Of course.
+- . {} Que le meilleur gagne. | May the best man win.
+= serein
+J'ai écrit : "Vos voisins vous méprisent." On m'a répondu : "Tant mieux pour eux." J'ai mis des menaces. On m'a renvoyé un gâteau. Dix ans de style, et plus un seul lecteur. | I wrote: "Your neighbors despise you." They wrote back: "Good for them." I tried threats. They sent me a cake. Ten years of style, and not one reader left.
+- rapport {i%RAPV=0; $BILAN<2} Il me faudrait votre rapport d'observateur. | I need your observer's report.
+- . {} Goûtez le café. | Try the coffee.

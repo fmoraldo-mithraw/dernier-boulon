@@ -1,6 +1,7 @@
 @ BOSCRIB | Scribe Théodule, Confrérie de l'Acier | Scribe Théodule, Brotherhood of Steel | Je suis non combattant ! C'est écrit sur ma robe ! | I'm a non-combatant! It says so on my robe! | bos | Scribe Théodule | Scribe Théodule
-! Un scribe en robe. Il note que vous le regardez. | A scribe in a robe. He writes down that you are looking at him.
+! Un scribe en robe. Il note que tu le regardes. | A scribe in a robe. He writes down that you are looking at him.
 * site6 {$BOS=9}
+* mort {$BOS=6}
 * fini {$BOS>=3}
 * retour {met}
 * accueil
@@ -9,7 +10,7 @@ Ne marchez pas là, c'est peut-être une relique ! ... Ah non, c'est une cassero
 = retour
 J'ai répertorié trois casseroles, un grille-pain et un homme qui s'appelle Gus. | I have catalogued three saucepans, a toaster and a man named Gus.
 + accueil,retour
-- pourquoi {} Que ferez-vous de l'abri, si vous le trouvez ? | What will you do with the vault, if you find it?
+- pourquoi {} Que ferez-vous de l'abri, si vous le trouvez ? | What will you do with the Vault, if you find it?
 - serenite {$DOSE>=1} Il y a là-dessous une molécule qui rend tout le monde content. | There's a molecule down there that makes everyone content.
 - doute {} Vous y croyez, à tout ça ? | Do you believe in all this?
 - . {} Bon inventaire. | Happy cataloguing.
@@ -20,7 +21,7 @@ L'étudier, le copier, le ranger dans une boîte, et ranger la boîte derrière 
 Une arme qui supprime l'envie de se battre ? C'est la plus dangereuse de toutes ! Qui voudrait encore d'une armure ? ... Ne dites rien au paladin. Il adore son armure. | A weapon that removes the urge to fight? That's the most dangerous one of all! Who would still want a suit of armor? ... Don't tell the paladin. He loves his armor.
 - retour {} Votre secret est bien gardé. | Your secret's safe.
 = doute
-J'y ai cru. Puis j'ai creusé à Bonne-Entente. La Confrérie dit que la technologie tue. Mais là-bas, il n'y avait pas de technologie. Il y avait un formulaire. | I used to. Then I dug at Goodwill. The Brotherhood says technology kills. But there was no technology there. There was a form.
+J'y ai cru. Puis j'ai creusé à Bonne-Entente. La Confrérie dit que la technologie tue. Mais là-bas, il n'y avait pas de technologie. Il y avait un formulaire. | I used to. Then I dug at Harmony. The Brotherhood says technology kills. But there was no technology there. There was a form.
 - conseil {$BOS<3} Et si vos paladins rentraient avec autre chose ? | What if your paladins went home with something else?
 - retour {} Notez-le quelque part. | Write that down somewhere.
 = conseil
@@ -31,7 +32,7 @@ J'ai compris au bout d'une heure. J'ai rédigé un rapport au paladin : neuf pag
 - site6_sort {} Vous voulez sortir ? | Do you want out?
 - . {} Continuez d'écrire. | Keep writing.
 = site6_sort
-Et où irais-je ? Ici, quelqu'un lit enfin ce que j'écris. La superviseure m'a même renvoyé une page, avec "bien" dans la marge. | And go where? Here, somebody finally reads what I write. The overseer even sent a page back with "good" in the margin.
+Et où irais-je ? Ici, quelqu'un lit enfin ce que j'écris. La dirigeante m'a même renvoyé une page, avec "bien" dans la marge. | And go where? Here, somebody finally reads what I write. The Overseer even sent a page back with "good" in the margin.
 - . {} Bien. | Good.
 = fini
 Mission accomplie, il paraît. J'ai écrit "accomplie" et j'ai laissé un blanc à côté. | Mission accomplished, they say. I wrote "accomplished" and left a blank next to it.
@@ -39,3 +40,7 @@ Mission accomplie, il paraît. J'ai écrit "accomplie" et j'ai laissé un blanc 
 ? {$BOS=8; area 62} J'ai demandé au paladin dans quelle colonne mettre les quarante-trois. Il a dit : "pertes évitées". J'ai vérifié. La colonne existe. | I asked the paladin which column the forty-three should go in. He said: "losses averted". I checked. There is such a column.
 ? {$BOS=3; area 62} J'ai catalogué 58 214 rapports. Personne ne les avait lus. Maintenant, c'est officiel : personne ne les lira. | I catalogued 58,214 reports. Nobody had ever read them. Now it's official: nobody ever will.
 - . {} Bonne route, scribe. | Safe travels, scribe.
+= mort
+Durance est mort. Dans mon rapport, j'ai écrit "victime d'un civil", puis j'ai rayé, et j'ai écrit "victime". On m'a demandé de remettre le reste. | Durance is dead. In my report I wrote "victim of a civilian", then I crossed that out and wrote "victim". They asked me to put the rest back.
+- . {} Vous aviez raison la deuxième fois. | You were right the second time.
+- . {} ... | ...

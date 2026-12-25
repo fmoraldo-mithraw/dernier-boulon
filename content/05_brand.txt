@@ -4,8 +4,8 @@
 * chomage {$PROG>=12}
 * retour {met}
 * accueil
-= accueil {met}
-Brandt, sécurité. Personne n'entre dans l'abri sans mon accord. Vous êtes entré<^e>. On va donc dire que j'étais d'accord. | Brandt, security. Nobody enters this vault without my approval. You entered. So let's say I approved.
+= accueil {met; $PROG=0?1}
+Brandt, sécurité. Personne n'entre dans l'abri sans mon accord. Vous êtes entré<^e>. On va donc dire que j'étais d'accord. | Brandt, security. Nobody enters this Vault without my approval. You entered. So let's say I approved.
 = retour
 Oui ? Je surveille. C'est un travail qui se voit peu. | Yes? I'm guarding. It's a job that doesn't show much.
 + accueil,retour
@@ -24,7 +24,7 @@ Ambitieux, non. Lucide. Vasseur dirige depuis vingt-six ans et elle a un dossier
 - dossier_ok {$DOSSIER:=1} Combien ? | How much?
 - . {} Pas mes affaires. | Not my business.
 = dossier2
-Pour le bien de l'abri. L'abri, c'est moi. Enfin, dès qu'elle sera partie. | For the good of the vault. The vault is me. Well, once she's gone.
+Pour le bien de l'abri. L'abri, c'est moi. Enfin, dès qu'elle sera partie. | For the good of the Vault. The Vault is me. Well, once she's gone.
 - dossier_ok {$DOSSIER:=1} Au moins, c'est clair. Combien ? | At least that's honest. How much?
 - . {} Très peu pour moi. | I'd rather not.
 = dossier_ok
@@ -38,12 +38,12 @@ Il lit la première page en remuant les lèvres. "Le siège est mort ? Depuis le
 - coup {} C'est-à-dire ? | Meaning?
 - . {} Je préfère ne pas savoir. | I'd rather not know.
 = coup
-Demain, la superviseure prend sa retraite. Dans sa chambre, porte fermée. Et le programme devient une entreprise. Vous savez ce que New Reno paierait pour une eau qui rend les gens heureux de perdre au jeu ? | Tomorrow the overseer retires. To her room, with the door locked. And the Program becomes a business. Do you know what New Reno would pay for water that makes people happy to lose at cards?
+Demain, la dirigeante prend sa retraite. Dans sa chambre, porte fermée. Et le programme devient une entreprise. Vous savez ce que New Reno paierait pour une eau qui rend les gens heureux de perdre au jeu ? | Tomorrow the Overseer retires. To her room, with the door locked. And the Program becomes a business. Do you know what New Reno would pay for water that makes people happy to lose at cards?
 - coup_ok {$PROG:=11; m11:=1; caps 800; give 242 1; xp 1000; karma -40} Faites. Et n'oubliez pas ma part. | Do it. And don't forget my cut.
 - coup_non {} Vous êtes pire qu'elle. | You're worse than she is.
 - . {} J'ai besoin d'y penser. | I need to think.
 = coup_ok
-Huit cents dollars, et le fusil de l'ancien chef. Il n'en aura plus besoin, l'ancien chef, c'était moi. Bienvenue chez Brandt et Associés. L'associé, c'est aussi moi. | Eight hundred dollars, and the old chief's shotgun. He won't need it any more, the old chief was me. Welcome to Brandt and Partners. I'm also the partner.
+Huit cents dollars, et le fusil de l'ancien chef. Il n'en aura plus besoin, l'ancien chef, c'était moi. Bienvenue chez Brandt et Associés. L'associé, c'est aussi moi. | Eight hundred dollars, and the old chief's shotgun. He won't need it anymore, the old chief was me. Welcome to Brandt and Partners. I'm also the partner.
 - . {} Longue vie à l'entreprise. | Long live the company.
 = coup_non
 Pire ? Elle le fait pour l'humanité. Moi, pour l'argent. Avec moi, au moins, on peut négocier. | Worse? She does it for humanity. I do it for money. At least you can bargain with me.
@@ -55,17 +55,33 @@ Elle vous a payé plus cher ? ... Combien ? Non, ne me dites rien. Je dois encor
 Delmas... Delmas... Rayée. Chute dans l'escalier. C'est ce que je mets toujours. | Delmas... Delmas... Struck off. Fell down the stairs. That's what I always put.
 - . {} Il n'y a pas d'escalier, ici. | There are no stairs here.
 = iris_non
-Le registre dit que personne ne sort. Ferdinand sort, mais lui, il n'est pas dans le registre. Voyez la superviseure. Ou rendez-moi service, d'abord. | The register says nobody leaves. Ferdinand leaves, but he's not in the register. See the overseer. Or do me a favor first.
+Le registre dit que personne ne sort. Ferdinand sort, mais lui, il n'est pas dans le registre. Voyez la dirigeante. Ou rendez-moi service, d'abord. | The register says nobody leaves. Ferdinand leaves, but he's not in the register. See the Overseer. Or do me a favor first.
 - retour {} Quel genre de service ? | What sort of favor?
-- . {} Je vois. | I see.
+- . {} Il a bon dos, le registre. | That register gets blamed for a lot.
 = bos
 En super-armure ? Combien ? ... Quatre ? Mes hommes ont des pistolets et un sifflet. S'ils trouvent la porte, je la leur tiendrai ouverte. C'est ce qu'on appelle un repli stratégique. | In power armor? How many? ... Four? My men have pistols and a whistle. If they find the door, I'll hold it open for them. That's what's called a strategic withdrawal.
 - . {} Quel courage. | Such courage.
 = chef
-Superviseur Brandt, s'il vous plaît. Le village paie l'eau, New Reno paie la recette, et moi je paie des gens pour compter. Vasseur ? Elle lit. Elle a le temps. | Overseer Brandt, if you please. The village pays for the water, New Reno pays for the recipe, and I pay people to count. Vasseur? She reads. She has the time.
+Dirigeant Brandt, s'il vous plaît. Le village paie l'eau, New Reno paie la recette, et moi je paie des gens pour compter. Vasseur ? Elle lit. Elle a le temps. | Overseer Brandt, if you please. The village pays for the water, New Reno pays for the recipe, and I pay people to count. Vasseur? She reads. She has the time.
 - iris {$IRIS=1} Rayez Iris Delmas du registre. | Strike Iris Delmas off the register.
+- impayes {$PRUD=2} Les Imprévus réclament trois mois de salaire. | The Contingencies want three months' pay.
 - . {} Bonnes affaires. | Good business.
+= impayes
+Des pillards salariés ? Et on me le dit maintenant ? ... Neuf cents dollars. Ou alors, écoutez : je leur en donne mille. En bouteilles. | Raiders on the payroll? And I only hear of it now? ... Nine hundred dollars. Or listen: I'll give them a thousand. In bottles.
+- impayes_eau {$PRUD:=6; xp 500; karma -10} Va pour les bouteilles. Ils avaient soif. | Bottles it is. They sounded thirsty.
+- impayes_ok {$PRUD:=3; caps 900} En billets. Ils ont des fusils. | Cash. They have rifles.
+- chef {} Je leur dirai que vous réfléchissez. | I'll tell them you're thinking about it.
+= impayes_eau
+Je les fais livrer ce soir. Notez que je garde les reçus : le jour où ils se réveilleront, je veux pouvoir prouver qu'ils étaient contents. | I'll have them delivered tonight. I'm keeping the receipts, mind you: the day they wake up, I want proof they were happy.
+- . {} Vous pensez à tout. | You think of everything.
+= impayes_ok
+Voilà. Et dites-leur de laisser les bouteilles, quand ils pillent. Les gens boivent davantage, après. | There. And tell them to leave the bottles when they raid. People drink more afterwards.
+- . {} Je transmettrai. | I'll pass it on.
 = chomage
 Il n'y a plus rien à surveiller. Je surveille quand même. C'est une question de dignité, et de retraite. | There's nothing left to guard. I guard it anyway. It's a matter of dignity, and pension.
 - iris {$IRIS=1} Rayez Iris Delmas du registre. | Strike Iris Delmas off the register.
-- . {} Courage. | Hang in there.
+- tard {i%DOSSIER>=1; $DOSSIER=1; take %DOSSIER 1; $DOSSIER:=3; caps 50; xp 200} J'ai votre dossier sur Vasseur. | I've got your file on Vasseur.
+- . {} Surveillez surtout la retraite. | Guard the pension, mostly.
+= tard
+Maintenant ? ... C'est m'apporter un parapluie après l'inondation. Voilà cinquante dollars. Je le lirai à la retraite : j'aime les romans dont je connais la fin. | Now? ... That's bringing me an umbrella after the flood. Here's fifty dollars. I'll read it when I retire: I like novels when I know how they end.
+- . {} Bonne lecture. | Enjoy the read.

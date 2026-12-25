@@ -1,8 +1,8 @@
 import sys,os; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 from drv import *
-S=('sk 14 280','sk 15 250','stat 4 9','stat 3 9','stat 0 9','give 41 5000','setg 680 3','setg 684 2','setg 672 1','setg 685 1')
+S=('sk 14 280','sk 15 250','stat 4 9','stat 3 9','stat 0 9','give 41 5000','setg 680 3','setg 684 2','setg 672 1','setg 685 1','setg 679 2')
 new(); cmd(*S)
-go(182,101,107,2); meet("Durance",2); shot('en0'); pick('Which'); pick('address'); pick('red copper'); pick('Certain'); pick('heavy'); time.sleep(3); gv(672,3); gv(685,15); go(173,72,103,0); meet('Basile',0); pick("What's new"); pick('village'); leave(); meet('Firmin',0); leave(); meet('Odile',0); leave(); meet('Josette',0); leave()
+go(182,101,107,2); meet("Durance",2); shot('en0'); pick('Such'); pick('address'); pick('red copper'); pick('Certain'); pick('heavy'); time.sleep(3); gv(672,3); gv(685,15); go(173,72,103,0); meet('Basile',0); pick("What's new"); pick('village'); leave(); meet('Firmin',0); leave(); meet('Odile',0); leave(); meet('Josette',0); leave()
 go(174,134,112,2); meet('Durance',2); leave(); meet('Théodule',2); leave(); cmd(f'tele {h(90,109)} 1'); meet('Auguste',1); leave()
 cmd('setg 685 1','setg 672 1'); go(173,72,103,0); go(174,64,100,2); meet('Iris',2); pick('Come with me'); leave(); meet('Corbin',2); leave(); meet('Vasseur',2); shot('en1'); pick('ends today'); pick('Fight'); time.sleep(5); shot('en2')
 for p in folk(2):

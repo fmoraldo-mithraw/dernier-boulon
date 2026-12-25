@@ -1,0 +1,36 @@
+@ BOPOTEA | Fulbert, trois rappels | Fulbert, three reminders | Et voilà ! Le quatrième rappel ! | There we go! The fourth reminder! | goes | Fulbert | Fulbert
+! Un homme attaché à un poteau, un formulaire épinglé sur la chemise. Le formulaire dit "Morel". | A man tied to a post, with a form pinned to his shirt. The form says "Morel".
+* libre {x(global_var($TROI) == 2 or global_var($TROI) == 3 or global_var($TROI) == 6)}
+* retour {met}
+* accueil
+= accueil {met; $TROI=0?1}
+Ne me parlez pas. On ne sait jamais, ça compte peut-être comme un rappel. | Don't talk to me. You never know, it might count as a reminder.
+= retour
+Il est quelle heure ? ... Non. Ne me le dites pas. | What time is it? ... No. Don't tell me.
++ accueil,retour
+- qui {} Qu'est-ce que vous avez fait ? | What did you do?
+- demain {} Et maintenant ? | What happens now?
+~ corde/corde_non 8 0 {} [Couper la corde pendant qu'ils comptent la file.] | [Cut the rope while they're counting the line.]
+- . {} Tenez-vous droit. | Stand up straight.
+= qui
+Rien. C'est une erreur. Le formulaire dit Morel, et moi, c'est Fulbert. Morel, c'est mon voisin. Je leur ai montré sa maison. Je leur ai même dit où était la clé. Ils ont répondu que moi, j'étais plus près. | Nothing. It's a mistake. The form says Morel, and I'm Fulbert. Morel's my neighbor. I showed them his house. I even told them where he keeps the key. They said I was closer.
+- retour {} Vous avez dénoncé votre voisin. | You turned in your neighbor.
+- lire {} Personne ne lit les formulaires, ici ? | Doesn't anybody read the forms here?
+= lire
+La capitaine ? Elle les tient à l'envers. Je n'ai pas osé le lui dire. Elle avait l'air si contente du tampon. | The captain? She holds them upside down. I didn't dare tell her. She looked so pleased with the stamp.
+- retour {} Quelqu'un pourrait les lui lire. | Somebody could read them to her.
+- . {} Bon courage, Morel. | Good luck, Morel.
+= demain
+C'est pour demain matin. Le petit est venu me voir. Il était très gêné. Il m'a demandé si je préférais de face ou de dos. J'ai dit : jeudi. | It's tomorrow morning. The kid came to see me. He was very embarrassed. He asked me if I'd rather have it from the front or the back. I said: Thursday.
+- retour {} On est quel jour ? | What day is it?
+- . {} Il tire très mal, vous savez. | He's a terrible shot, you know.
+= corde {$TROI:=6; xp 600; karma 15; vanish1}
+"Merci ! Merci !" Il se frotte les poignets, il fait trois pas, il revient. "Si vous passez chez Morel, ne lui dites rien, pour la clé. Je vais me cacher chez lui." | "Thank you! Thank you!" He rubs his wrists, takes three steps, and comes back. "If you see Morel, don't tell him about the key. I'm going to go hide at his place."
+- . {} Il appréciera. | He'll appreciate it.
+= corde_non
+Le premier de la file se retourne. "Hé ! Il n'a pas de ticket, celui-là !" Un Imprévu lève la tête. Tu fais semblant de lire le formulaire. | The first man in line turns around. "Hey! That one doesn't have a number!" A Contingency looks up. You pretend to be reading the form.
+- retour {} Bravo, la solidarité. | So much for solidarity.
+- . {} Très bien écrit. | Beautifully written.
+= libre
+On m'a détaché. Je reste un peu. La file est longue, et j'ai déjà un ticket : ce serait dommage. | They untied me. I'm staying a while. It's a long line, and I've already got a number: it'd be a shame.
+- . {} Vous l'avez bien mérité. | You've earned it.

@@ -1,22 +1,23 @@
-@ BOGASPA | Gaspard, le bookmaker | Gaspard, the bookmaker | Je ne prends pas ce pari-là ! | I'm not taking THAT bet! | vault | Gaspard | Gaspard
-! Il regarde vos mains, vos bottes et vos chances. Dans cet ordre. | He looks at your hands, your boots and your odds. In that order.
+@ BOGASPA | Gaspard, le bookmaker | Gaspard, the bookie | Je ne prends pas ce pari-là ! | I'm not taking THAT bet! | vault | Gaspard | Gaspard
+! Il regarde tes mains, tes bottes et tes chances. Dans cet ordre. | He looks at your hands, your boots and your odds. In that order.
 * gagne {m2=1; $PROG>=11}
 * retour {met}
 * accueil
 = accueil {met}
 Gaspard, statistiques appliquées. Les autres appellent ça des paris. Vous, je vous connais : l'étrang<er^ère>, douze contre un. J'ai perdu une montre. | Gaspard, applied statistics. Other people call it betting. You I know: the outsider, twelve to one. I lost a watch.
 = retour
-Les jeux sont faits, sauf si vous avez de l'argent. | All bets are closed, unless you have money.
+Les jeux sont faits, sauf si vous avez de l'argent. | No more bets. Unless you have money.
 + accueil,retour
 - mort {} Vous avez parié sur ma mort ? | You bet on my death?
 - quoi {} On parie sur quoi, ici ? | What do people bet on here?
 - circuit {x(global_var($MANNE) >= 1 or global_var($PRUD) >= 1)} Qui paie tout ça, au bout du compte ? | Who pays for all this, in the end?
-- panne {$PLAN=1; m10=0; c>=300} Combien, pour une panne de courant ? | How much for a power cut?
+- panne {$PLAN=1; m10=0; c>=300} Combien, pour une panne de courant ? | How much for a blackout?
 - part {m3=0} Le cheval réclame sa part. | The horse wants its cut.
 - pari {m2=0; $PROG<11; c>=100} Je veux parier. | I want to place a bet.
+- des {c>=50} Vous avez des dés ? | Got any dice?
 - . {} Bonne chance. | Good luck.
 = panne
-Une panne, ça se cote. La dernière fois, Paulin a servi du gris au lieu du gris, et personne n'a rien vu. Trois cents dollars, et j'ouvre les paris sur l'heure exacte. | A power cut has odds, like anything else. Last time, Paulin served grey instead of grey, and nobody noticed. Three hundred dollars, and I'll open the betting on the exact time.
+Une panne, ça se cote. La dernière fois, Paulin a servi du gris au lieu du gris, et personne n'a rien vu. Trois cents dollars, et j'ouvre les paris sur l'heure exacte. | A blackout has odds, like anything else. Last time, Paulin served gray instead of gray, and nobody noticed. Three hundred dollars, and I'll open the betting on the exact time.
 - panne_ok {m10:=1; caps -300; xp 100} Dans cinq minutes. | Five minutes from now.
 - retour {} C'est cher, le noir. | Darkness is expensive.
 = panne_ok
@@ -42,7 +43,19 @@ Voilà deux cents dollars. Un cheval syndiqué. On aura tout vu. | Here's two hu
 - . {} Hue. | Giddy up.
 = part_non {m3:=1}
 Vous ? Perdre exprès ? Vous êtes incapable de laisser un rat gagner. | You? Lose on purpose? You couldn't let a rat win.
-- . {} Hum. | Hmm.
+- . {} Les rats ne parient pas. | Rats don't place bets.
+= des
+Des dés du laboratoire. Ils font six une fois sur six, c'est prouvé. C'est pour ça que je n'y joue jamais avec un client. ... Cinquante dollars ? Asseyez-vous. | Laboratory dice. They roll a six one time in six, it's been proven. That's why I never use them with customers. ... Fifty dollars? Have a seat.
+~ des_gagne/des_perd 16 -15 {caps -50} [Lancer les dés.] | [Roll the dice.]
+- retour {} Je préfère les perdre en route. | I'd rather lose them on the way home.
+= des_gagne {caps 100; once 8 150}
+Un double six. ... Voilà cent dollars. Je vais devoir refaire toute l'étude. | Double sixes. ... Here's a hundred dollars. I'll have to redo the entire study.
+- des {c>=50} Encore. | Again.
+- . {} Publiez vite. | Publish quickly.
+= des_perd
+Un et deux. C'est exactement ce qui était prévu, et ça me coûte de vous le dire. Non. Ca ne me coûte rien. | A one and a two. Exactly as predicted, and it pains me to tell you. No. It doesn't pain me at all.
+- des {c>=50} Encore. | Again.
+- . {} La science progresse. | Science marches on.
 = pari
 La grosse cote du moment : "Le programme s'arrête ou change de mains avant la fin de l'année." Dix contre un. Il tient depuis cent soixante ans. | The long shot of the day: "The Program stops or changes hands before the year is out." Ten to one. It's lasted a hundred and sixty years.
 - pari_ok {m2:=1; caps -100} Cent dollars là-dessus. | A hundred dollars on that.

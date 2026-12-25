@@ -1,7 +1,7 @@
-@ BOVASSE | La superviseure Vasseur | Overseer Vasseur | Sécurité ! Protocole 4 ! | Security! Protocol 4! | vault | Superviseure Vasseur | Overseer Vasseur
+@ BOVASSE | La dirigeante Vasseur | Overseer Vasseur | Sécurité ! Protocole 4 ! | Security! Protocol 4! | vault | Dirigeante Vasseur | Overseer Vasseur
 ! Une femme très droite. Même son ombre a l'air repassée. | A woman with very good posture. Even her shadow looks ironed.
 * paye6 {$BOS=9; $PLAN=3}
-* sourde {$PLAN=4}
+* sourde {$PLAN=4; $PROG<12}
 * fin18 {$PROG=18}
 * fin12 {$PROG=12}
 * fin17 {$PROG=17}
@@ -10,41 +10,72 @@
 * retour {met}
 * accueil
 = accueil {met; $PROG=0?1}
-Asseyez-vous. Vous êtes l'étrang<er^ère> : une variable non contrôlée, arrivée à pied. Vous nous avez coûté seize rats, une panne de courant et deux ans de données. Félicitations. | Do sit down. You are the outsider: an uncontrolled variable, arrived on foot. You have cost us sixteen rats, one power cut and two years of data. Congratulations.
+Asseyez-vous. Vous êtes l'étrang<er^ère> : une variable non contrôlée, arrivée à pied. Vous nous avez coûté seize rats, une panne de courant et deux ans de données. Félicitations. | Do sit down. You are the outsider: an uncontrolled variable, arrived on foot. You have cost us sixteen rats, one blackout and two years of data. Congratulations.
+? {x(critter_inven_obj(dude_obj, 0) == 0)} Asseyez-vous. Un 13, dans le dos... L'Abri 13 devait rester fermé deux cents ans. Il en a tenu quatre-vingt-quatre, puis quelqu'un est sorti chercher une puce d'eau. Et vous voilà : seize rats, une panne de courant et deux ans de données. C'est de famille. | Do sit down. A 13, on your back... Vault 13 was meant to stay shut for two hundred years. It managed eighty-four, then somebody went out for a water chip. And here you are: sixteen rats, one blackout and two years of data. It runs in the family.
 = retour
 Je vous écoute. Je vous ai toujours écouté<^e>, d'ailleurs. | I'm listening. I always have been, in fact.
+? {x(global_var($PAYE) > 0 and global_var($DIT) >= 1 and global_var($PROG) < 10)} Basile a crié dans son puits : "Vous avez l'eau chaude, là-dessous ?" J'ai perdu une oreille et un agent. Je ne regrette que l'oreille. | Basile shouted down his well: "Do you have hot water down there?" I lost an ear and an agent. The ear is the only one I miss.
 + accueil,retour
 - prog {} Quelles données ? | What data?
+- idiot {iq -3} Gah ! | Guh!
 - agent {$PROG<10; $DIT<2} Vous n'auriez pas besoin de quelqu'un, dehors ? | Could you use an agent outside?
 - pacte {$DIT=2; $PROG<10} Dernier Boulon veut bien continuer. Mais payé. | Last Bolt is willing to go on. For pay.
 - papiers {x(((obj_is_carrying_obj_pid(dude_obj, %DOSSIER) > 0 or obj_is_carrying_obj_pid(dude_obj, %BILAN) > 0) and global_var($PROG) < 10) or obj_is_carrying_obj_pid(dude_obj, %LOG) > 0)} J'ai lu des choses. | I've been reading.
-- divers {x(global_var($PRUD) == 2 or global_var($IRIS) == 1 or global_var($FERDI) == 2 or global_var($BOS) == 1 or global_var($BILL) == 1)} Il y a autre chose. | There's something else.
+- divers {x(global_var($PRUD) == 2 or global_var($IRIS) == 1 or global_var($FERDI) == 2 or global_var($BOS) == 1 or global_var($BILL) == 1 or global_var($SOLE) == 1 or global_var($TROI) == 1 or (global_var(494) == 8 and (global_var($ONCE) bwand 33554432) == 0) or (global_var($LOG) >= 2 and (global_var($ONCE) bwand 512) == 0))} Il y a autre chose. | There's something else.
 - combat {} Ca s'arrête aujourd'hui. Pour vous aussi. | This ends today. So do you.
 - . {} Je m'en vais. | I'm leaving.
+= idiot
+Enfin un sujet qui n'essaie pas de nous plaire. Signez ici. ... Non, pas avec la langue. | At last, a subject who isn't trying to please us. Sign here. ... No, not with your tongue.
+- retour {iq 0} Gah. | Guh.
 = papiers
-Elle regarde vos papiers comme d'autres regardent une arme. "Posez cela sur la table. Lentement." | She looks at your papers the way other people look at a gun. "Put that on the table. Slowly."
+Elle regarde tes papiers comme d'autres regardent une arme. "Posez cela sur la table. Lentement." | She looks at your papers the way other people look at a gun. "Put that on the table. Slowly."
 - siege {i%DOSSIER>=1; $PROG<10} Le siège ne répond plus depuis 2077. Et vous le savez. | Headquarters hasn't answered since 2077. And you know it.
-- be {i%LOG>=1} Je reviens de Bonne-Entente. | I've just been to Goodwill.
+- be {i%LOG>=1} Je reviens de Bonne-Entente. | I've just been to Harmony.
 - bilan {i%BILAN>=1; $PROG<10} J'ai le bilan des quatre sites. | I have the findings from all four sites.
 - retour {} Plus tard. | Later.
 = divers
-Soyez bref. J'ai une réunion avec moi-même dans dix minutes. | Be brief. I have a meeting with myself in ten minutes.
+Soyez br<ef^ève>. J'ai une réunion avec moi-même dans dix minutes. | Be brief. I have a meeting with myself in ten minutes.
 - iris {$IRIS=1; $PROG<10} Cédez-moi une technicienne. Iris Delmas. | Let me have one of your technicians. Iris Delmas.
 - ferdi {$FERDI=2} Ferdinand revend les remèdes que vous lui donnez. | Ferdinand sells the remedies you give him.
 - bos {$BOS=1} La Confrérie de l'Acier vous cherche. | The Brotherhood of Steel is looking for you.
 - impayes {$PRUD=2; $PRUD:=3; caps 900} Les Imprévus réclament trois mois de salaire. | The Contingencies want three months' pay.
+- chambre {$LOG>=2; fresh 9} Moïse attend toujours sa chambre. | Moses is still waiting for his room.
+- recus {$LITS=1; $PROG=13} Neuf cents goules ont un reçu à votre nom. | Nine hundred ghouls have a receipt with your name on it.
+- noires {$SOLE=1} Des hommes en armure noire ont brûlé un frère de la Confrérie. | Men in black armor burned a Brotherhood man.
+- siege_vu {x(global_var(494) == 8); fresh 25} J'ai trouvé le siège. Il était en mer. | I found headquarters. It was out at sea.
 - chapeau {$BILL=1} Une Vasseur est entrée ici en 2077. Avec un chapeau vert. | A Vasseur came in here in 2077. In a green hat.
 - retour {} Rien d'important. | Nothing important.
+= chambre {mark 9; xp 100}
+Nous lui avons bien gardé une chambre. La même que pour les trois autres observateurs. Personne n'est jamais venu : nous y rangeons les chaises. Tenez, la clé. Dites-lui d'apporter un coussin. | We did keep him a room. The same one as for the other three observers. Nobody ever came, so we store chairs in it. Here's the key. Tell him to bring a cushion.
+- . {} Il va pleurer. | He's going to cry.
+- retour {} Il attend depuis vingt-quatre ans. | He's been waiting twenty-four years.
+= recus {$LITS:=5; xp 900; karma 15}
+"Des reçus... Montrez." Elle compte. "Des volontaires qui ne meurent pas, ne mangent pas et notent la date. Savez-vous ce que cela vaut, une étude sur trois siècles ?" Elle tamponne. "Dites-leur que leur dossier est en règle. Avec cent soixante-quatre ans de retard, et nos excuses pour l'attente." | "Receipts... Show me." She counts. "Volunteers who don't die, don't eat and write down the date. Do you know what a three-century study is worth?" She stamps it. "Tell them their file is in order. A hundred and sixty-four years late, with our apologies for the wait."
+- . {} Il reste quarante-trois lits. | There are still only forty-three beds.
+= noires {$SOLE:=4; caps 600; xp 400; karma -10}
+Son stylo s'arrête. "Noires. Neuves. Et la machine, elle portait un sigle ?" Elle te paie six cents dollars sans discuter, ce qui est mauvais signe. "Cinquante-huit mille rapports, et ils passaient au-dessus de nous." | Her pen stops. "Black. New. And the machine, did it carry a logo?" She pays you six hundred dollars without haggling, which is a bad sign. "Fifty-eight thousand reports, and they were flying right over us."
+- retour {} Vous voulez que je leur fasse signe ? | Want me to wave at them?
+- . {} Fermez bien la trappe. | Keep that hatch shut.
+= siege_vu {mark 25; xp 500}
+Elle remet son stylo bien droit. "Ont-ils reçu nos rapports ?" | She sets her pen very straight. "Did they get our reports?"
+- siege_boum {} Tout a explosé. | It all blew up.
+- siege_lu {karma 5} Tous. Ils les lisaient le soir. [Mentir.] | All of them. They read them in the evening. [Lie.]
+= siege_boum
+"Alors, c'était bien un problème de courrier." Elle a l'air soulagée. | "So it was a postal problem after all." She looks relieved.
+- . {} On peut dire ça. | You could call it that.
+= siege_lu
+Elle ne dit rien pendant longtemps. "Et les marges ? Ils ont remarqué les marges ?" | She says nothing for a long time. "And the margins? Did they notice the margins?"
+- . {} Ils n'ont parlé que de ça. | It's all they talked about.
 = chapeau {$BILL:=2; xp 200}
 Ma trisaïeule. Numéro 43. On raconte ça à chaque repas de famille : un homme barrait la porte, elle l'a bousculé. "Chez les Vasseur, on n'attend pas son tour." C'est brodé sur un coussin. Pourquoi ? | My great-great-grandmother. Number 43. We tell it at every family dinner: a man was blocking the door, and she shoved him aside. "A Vasseur doesn't wait her turn." It's embroidered on a cushion. Why?
 - chapeau2 {} Il s'était écarté. Il lui avait dit "après vous". | He stepped aside. He told her "after you".
 - . {} Pour rien. | No reason.
 = chapeau2
-Elle se tait. C'est la première fois que vous l'entendez se taire. "C'est très ennuyeux. Il va falloir refaire le coussin." | She falls silent. It's the first time you've heard her do that. "How very annoying. We'll have to redo the cushion."
+Elle se tait. C'est la première fois que tu l'entends se taire. "C'est très ennuyeux. Il va falloir refaire le coussin." | She falls silent. It's the first time you've heard her do that. "How very annoying. We'll have to redo the cushion."
 - retour {} Il est toujours vivant. | He's still alive.
 - . {} Bonne couture. | Happy sewing.
 = impayes
-Les pillards ? Ils sont dans le budget, entre la météo et les rats. Voilà neuf cents dollars. Et demandez un reçu : la dernière fois, ils ont attaqué le comptable. | The raiders? They're in the budget, between the weather and the rats. Here's nine hundred dollars. And get a receipt: last time, they attacked the accountant.
+Les pillards ? Ils sont dans le budget, entre la météo et les rats. Voilà neuf cents dollars. Ne traînez pas : la dernière fois, ils ont dévalisé le porteur. C'était leur paie. | The raiders? They're in the budget, between the weather and the rats. Here's nine hundred dollars. Don't dawdle: last time, they robbed the courier. He was carrying their pay.
 - retour {} Je leur porterai ça. | I'll take it to them.
 - . {} Je transmettrai. | I'll pass it on.
 = bilan
@@ -54,7 +85,7 @@ Elle lit la dernière ligne en premier, comme tous les chefs. "Le groupe témoin
 - retour {} Je le garde. | I'm keeping it.
 = bilan_vend
 Marché conclu. Cent soixante ans de science, au prix d'une bonne brahmine. Vous voyez, vous aussi, vous corrigez les résultats. | Done. A hundred and sixty years of science for the price of a good brahmin. You see, you correct the results too.
-- . {} ... | ...
+- . {} Les miens tiennent dans une poche. | Mine fit in a pocket.
 = fin17
 Vous savez ce qu'ils ont fait, après votre petite lecture ? Providence exige un dédommagement, Vis-à-Vis demande qu'on recommence, mais chez les voisins, et Dernier Boulon veut devenir le groupe témoin. J'avais raison, sur les gens. | Do you know what they did after your little reading? Providence is demanding compensation, Loggerheads wants us to start again, but next door, and Last Bolt wants to be the control group. I was right about people.
 - iris {$IRIS=1} Cédez-moi une technicienne. Iris Delmas. | Let me have one of your technicians. Iris Delmas.
@@ -66,8 +97,17 @@ Notez l'heure. Quelqu'un voudra savoir l'heure. | Write down the time. Someone w
 Le programme Bon Voisin. Depuis 2077, nous observons les communautés voisines. Nous leur retirons une chose : la lumière, un enfant, la santé. Puis nous comptons les jours avant qu'elles commencent à se voler entre elles. | The Good Neighbor Program. Since 2077 we have observed the communities around us. We take one thing away: light, a child, health. Then we count the days until they start stealing from one another.
 - leo {} Un enfant ? Léo, c'était vous ? | A child? Léo was your doing?
 - pourquoi {} Pourquoi ? | Why?
+- arroyo {} Et Arroyo ? C'est chez moi. | What about Arroyo? That's my home.
 - vous {} Et si on vous le faisait, à vous ? | What if someone did that to you?
 - retour {} Passons. | Moving on.
+= arroyo
+Arroyo. Le site 1. Nous vous avons pris l'eau, une fois. Vos anciens ont dansé trois jours, et il a plu. Le docteur a demandé un congé. | Arroyo. Site 1. We took your water away, once. Your elders danced for three days, and it rained. The doctor asked for leave.
+- seche {} Et la sécheresse, cette année ? | And this year's drought?
+- retour {} On dansera plus fort. | We'll dance harder.
+= seche
+Naturelle. Nous avons vérifié deux fois. Nous étions presque jaloux. | Natural. We checked twice. We were almost jealous.
+- vous {} Et si on vous le faisait, à vous ? | What if someone did that to you?
+- retour {} Gardez votre jalousie. | Keep your jealousy.
 = leo
 Un jouet, laissé près de l'échelle. L'enfant a fait le reste. Les enfants sont très coopératifs. | A toy, left by the ladder. The child did the rest. Children are very cooperative.
 - pourquoi {} Mais pourquoi ? | But why?
@@ -78,8 +118,8 @@ Parce que le monde a brûlé, et que personne n'avait mesuré à partir de quel 
 - vous {} Et si on vous le faisait, à vous ? | What if someone did that to you?
 - retour {} C'est presque convaincant. | That's almost convincing.
 = vous
-Mais on nous le fait. Vous croyez que Vault-Tec construisait des abris par bonté ? Nous sommes la première expérience. Nous avons seulement obtenu une promotion. | But someone does. Did you think Vault-Tec built vaults out of kindness? We are the first experiment. We merely got promoted.
-- retour {} ... | ...
+Mais on nous le fait. Vous croyez que Vault-Tec construisait des abris par bonté ? Nous sommes la première expérience. Nous avons seulement obtenu une promotion. | But someone does. Did you think Vault-Tec built Vaults out of kindness? We are the first experiment. We merely got promoted.
+- retour {} Et vos rapports à vous, qui les lit ? | And the reports on you, who reads them?
 = agent
 Ferdinand boit. Vous, vous marchez, vous tuez et vous revenez. Cinq cents dollars tout de suite, cent par semaine. En échange, le village ne sait rien, et le programme continue. | Ferdinand drinks. You walk, you kill and you come back. Five hundred dollars now, a hundred a week. In exchange, the village knows nothing and the Program goes on.
 - contrat {$DIT=0; $PROG:=10; caps 500; xp 700; karma -50; x$PAYE:=today} D'accord. Où est-ce que je signe ? | Deal. Where do I sign?
@@ -87,6 +127,7 @@ Ferdinand boit. Vous, vous marchez, vous tuez et vous revenez. Cinq cents dollar
 - . {} Non. | No.
 = trop
 Alors vous n'êtes pas un<^e> agent<^e>, vous êtes un<^e> journaliste. Je n'ai pas de budget pour ça. | Then you are not an agent, you are a journalist. I have no budget for that.
+? {x(global_var($PAYE) > 0)} Vous aviez un contrat. Une seule clause : se taire. Basile l'a répété au puits le soir même. Le puits, c'est moi. | You had a contract. One clause: keep quiet. Basile told the well all about it that same evening. I am the well.
 - retour {} Tant pis. | Too bad.
 = contrat
 Partout. Et ici, pour dire que personne ne vous a forcé<^e>. C'est la seule page que les gens relisent, plus tard. | Everywhere. And here, to say nobody forced you. It's the only page people ever go back and read.
@@ -98,13 +139,13 @@ Dernier Boulon se porte comme prévu. C'est-à-dire mal, mais avec régularité.
 - prog {} Rappelez-moi à quoi ça sert, déjà ? | Remind me what this is all for?
 - . {} Continuez comme ça. | Keep it up.
 = paye {caps 100; x$PAYE:=today}
-Cent dollars. Ne dites pas merci, c'est sur la fiche de paye. | A hundred dollars. Don't say thank you, it's printed on the payslip.
+Cent dollars. Votre silence est le seul que nous payons. Les autres se taisent pour rien. | A hundred dollars. Yours is the only silence we pay for. The others keep quiet for free.
 - . {} A la semaine prochaine. | See you next week.
 = bos
 Des chevaliers. Ils sauvent le monde de la technologie en la gardant pour eux. J'écoute leur radio : ils chantent, par roulement. S'ils entrent ici, ils mettront nos archives dans une boîte, et nous dehors. Voyez Bruno. Qu'il leur trouve quelque chose qui brille. | Knights. They save the world from technology by keeping it for themselves. I listen to their radio: they sing, in shifts. If they get in here, they'll put our archives in a box and us outside. See Bruno. Have him find them something shiny.
 - piege {$PLAN<2; $PROG<14} Et si je vous les amenais ? | What if I brought them to you?
 - pareil {} Eux aussi disent que c'est pour le bien des gens. | They also say it's for the good of the people.
-- retour {} J'irai le voir. | I'll go and see him.
+- retour {} J'irai le voir. | I'll go see him.
 = piege
 Elle repose son stylo, ce qui n'arrive jamais. "Quatre hommes armés, obéissants, certains d'avoir raison. Savez-vous depuis combien de temps je demande un site 6 ?" | She puts down her pen, which never happens. "Four armed men, obedient, convinced they are right. Do you know how long I have been requesting a Site 6?"
 - piege_theme {} Et vous étudieriez quoi ? | And what would you study?
@@ -116,7 +157,7 @@ L'obéissance. Un ordre par jour, glissé sous la porte, parfaitement absurde. N
 - retour {} Même pour vous, c'est beaucoup. | That's a lot, even for you.
 = piege_ok
 Donnez-leur l'adresse, la vraie. Le sas fera le reste. C'est l'avantage des gens en armure : ils entrent toujours par la porte. | Give them the address, the real one. The airlock will do the rest. That's the good thing about people in armor: they always use the door.
-- . {} Je vais les inviter. | I'll go and invite them.
+- . {} Je vais les inviter. | I'll go invite them.
 = paye6 {$PLAN:=6; caps 1200; xp 400}
 Ils sont entrés en chantant. Le scribe s'est arrêté au deuxième couplet, les autres n'ont rien remarqué. Voici douze cents dollars. Vous livrez des gens comme d'autres livrent du pain. | They walked in singing. The scribe stopped at the second verse; the others never noticed. Here is twelve hundred dollars. You deliver people the way others deliver bread.
 - retour {} Le pain, lui, se méfie. | Bread is harder to fool.
@@ -130,16 +171,16 @@ Vous me volez mes oreilles et vous me les revendez. Mademoiselle Delmas avait ra
 - retour {} Vous m'entendez mieux ? | Hearing me better now?
 - . {} Au plaisir. | A pleasure.
 = fin18
-Les rapports continuent. Je les invente. Hier, Basile est tombé amoureux et Gus a fait un discours. Auguste a pleuré. En cent soixante ans, c'est la première fois que quelqu'un lit un rapport jusqu'au bout. | The reports go on. I make them up. Yesterday Basile fell in love and Gus gave a speech. Auguste cried. In a hundred and sixty years, it's the first time anyone has read a report to the end.
+Les rapports continuent. Je les invente. Hier, Basile est tombé amoureux et Gus a fait un discours. Auguste a pleuré. Personne, avant lui, n'avait lu un rapport jusqu'au bout. | The reports go on. I make them up. Yesterday Basile fell in love and Gus gave a speech. Auguste cried. Nobody before him had ever read a report to the end.
 - iris {$IRIS=1} Cédez-moi une technicienne. Iris Delmas. | Let me have one of your technicians. Iris Delmas.
 - . {} Et ça finit comment ? | How does it end?
 = pareil
 Tout le monde le dit. La différence, c'est que moi, j'ai des chiffres. Et eux, un hymne. | Everybody says so. The difference is, I have figures. They have an anthem.
-- retour {} ... | ...
+- retour {} L'hymne se retient mieux. | The anthem's easier to remember.
 = pacte
 Payé... Un sujet payé sait qu'il est un sujet. Il ment, il cherche à plaire, il fausse tout. Vous me demandez de remplacer la science par la politique. | Paid... A paid subject knows he's a subject. He lies, he tries to please, he ruins everything. You are asking me to replace science with politics.
 - pacte_ok {$LOG=3} Le comité d'éthique a voté. A l'unanimité d'Auguste. | The Ethics Committee has voted. By a unanimous Auguste.
-- pacte_ok {i%DOSSIER>=1; take %DOSSIER 1} Signez, et ce dossier retourne à la cave. Celui sur le siège. | Sign, and this file goes back to the cellar. The one about headquarters.
+- pacte_ok {i%DOSSIER>=1; take %DOSSIER 1; $DOSSIER:=4} Signez, et ce dossier retourne à la cave. Celui sur le siège. | Sign, and this file goes back to the cellar. The one about headquarters.
 ~ pacte_ok/pacte_non 14 -20 {} Un sujet payé, au moins, ne vous tirera pas dessus. Mesurez donc ça. | At least a paid subject won't shoot you. Try measuring that.
 - retour {} Réfléchissez-y. | Think it over.
 = pacte_non
@@ -166,9 +207,9 @@ Marché conclu. Brandt vous en aurait donné quatre cents. Il ne lit pas, alors 
 - retour {} Autre chose. | Something else.
 - . {} Au plaisir. | A pleasure.
 = rendu_g
-Vous voyez ? Vous aussi, vous venez de décider pour quarante-trois personnes. On s'y fait. | You see? You too have just decided for forty-three people. One gets used to it.
+Quarante-trois personnes vous remercieraient, si on pouvait leur dire de quoi. | Forty-three people would thank you, if only we could tell them what for.
 - retour {} Autre chose. | Something else.
-- . {} ... | ...
+- . {} C'est bien ce qui m'inquiète. | That's what worries me.
 = be
 Protocole 9 : clôture de site. Ils avaient trouvé les micros. Soixante et une personnes. J'ai signé le matin, et j'ai déjeuné à midi. C'est ce que vous vouliez entendre ? | Protocol 9: site closure. They had found the microphones. Sixty-one people. I signed in the morning and had lunch at noon. Is that what you wanted to hear?
 - be_vend {take %LOG 1; $LOG:=4; caps 700; karma -30; xp 300} J'ai le journal de l'observateur. Sept cents dollars. | I have the observer's log. Seven hundred dollars.
@@ -176,13 +217,13 @@ Protocole 9 : clôture de site. Ils avaient trouvé les micros. Soixante et une 
 - retour {} Et vous avez bien mangé ? | And did you enjoy your lunch?
 = be_vend
 Sept cents. Onze dollars par personne, environ. Ne faites pas cette tête, c'est vous qui avez fixé le prix. | Seven hundred. About eleven dollars a head. Don't make that face, you're the one who set the price.
-- . {} ... | ...
+- . {} J'aurais dû demander plus. | I should have asked for more.
 = iris {$IRIS:=2; xp 150}
-Delmas ? Elle écrit neuf pages sur un marchand qui balaie. Prenez-la. Mais on ne quitte pas l'abri : on y meurt. Je vais donc la déclarer morte. Prévenez-la, cela évitera les malentendus. | Delmas? She writes nine pages about a shopkeeper sweeping. Take her. But nobody leaves the vault: they die in it. So I shall declare her dead. Do tell her, it will avoid misunderstandings.
+Delmas ? Elle écrit neuf pages sur un marchand qui balaie. Prenez-la. Mais on ne quitte pas l'abri : on y meurt. Je vais donc la déclarer morte. Prévenez-la, cela évitera les malentendus. | Delmas? She writes nine pages about a shopkeeper sweeping. Take her. But nobody leaves the Vault: they die in it. So I shall declare her dead. Do tell her, it will avoid misunderstandings.
 - . {} Je lui ferai part de votre deuil. | I'll pass on your condolences.
 = ferdi {$FERDI:=5; xp 150}
-Je sais. Cela nous dispense de le payer. La corruption est une ligne du budget, juste au-dessus du café. | I know. It saves us paying him. Corruption is a line in the budget, just above coffee.
-- retour {} Evidemment. | Of course it is.
+Je sais. Cela nous dispense de le payer. Et quand la vieille dame tousse, il augmente ses prix : c'est notre capteur le plus fiable. | I know. It saves us paying him. And when the old lady coughs, he raises his prices: he's our most reliable sensor.
+- retour {} Evidemment. | Of course he is.
 + fin10,fin13,fin17,fin18
 - papiers {i%LOG>=1} J'ai lu des choses. | I've been reading.
-- divers {x(global_var($PRUD) == 2 or global_var($FERDI) == 2 or global_var($BOS) == 1 or global_var($BILL) == 1)} Il y a autre chose. | There's something else.
+- divers {x(global_var($PRUD) == 2 or global_var($FERDI) == 2 or global_var($BOS) == 1 or global_var($BILL) == 1 or global_var($LITS) == 1 or (global_var(494) == 8 and (global_var($ONCE) bwand 33554432) == 0) or (global_var($LOG) >= 2 and (global_var($ONCE) bwand 512) == 0))} Il y a autre chose. | There's something else.

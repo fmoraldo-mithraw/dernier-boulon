@@ -5,44 +5,45 @@
 * apres {$LOG>=3}
 * retour {met}
 * accueil
-= accueil {met}
-Un visiteur ! Entrez, je suis le comité d'éthique. Nous étions cinq. Les quatre autres ont démissionné, de mort naturelle. Sauf deux. | A visitor! Come in, I am the Ethics Committee. There were five of us. The other four resigned, by natural causes. Except two.
+= accueil {met; $PROG=0?1}
+<Un visiteur^Une visiteuse> ! Entrez, je suis le comité d'éthique. Nous étions cinq. Les quatre autres ont démissionné, de mort naturelle. Sauf deux. | A visitor! Come in, I am the Ethics Committee. There were five of us. The other four resigned, of natural causes. Well, two of them.
 = seul19
 J'ai voté contre. Il y avait trop de bruit pour compter les voix. | I voted against it. There was too much noise to count the votes.
 - . {} ... | ...
 = retour
 Je n'ai pas bougé. A mon âge, c'est un choix. | I haven't moved. At my age, it's a choice.
 + accueil,retour
-- comite {} L'abri a un comité d'éthique ? | This vault has an Ethics Committee?
+- comite {} L'abri a un comité d'éthique ? | This Vault has an Ethics Committee?
 - demande {$LOG=0} Quelque chose vous tracasse ? | Something on your mind?
-- donne {i%LOG>=1; $LOG<3} J'ai le journal de Bonne-Entente. | I have the log from Goodwill.
-- rappel {$LOG=1} Où est Bonne-Entente ? | Where is Goodwill?
+- donne {i%LOG>=1; $LOG<3} J'ai le journal de Bonne-Entente. | I have the log from Harmony.
+- rappel {$LOG=1} Où est Bonne-Entente ? | Where is Harmony?
 - cle {i%CLE=0} Il paraît que vous avez la clé des archives. | I hear you have the key to the archives.
-- iris {$IRIS>=1} Vous êtes parent avec Iris ? | Are you related to Iris?
+- iris {$IRIS>=1; $IRIS!=7} Vous êtes parent avec Iris ? | Are you related to Iris?
+- iris_morte {$IRIS=7; fresh 23} Iris est morte. | Iris is dead.
 - . {} Portez-vous bien. | Take care.
 = comite
-C'est dans le règlement. "Toute expérience doit être approuvée par le comité." Il y a une case "sans objection". Je l'ai cochée quatre cents fois. J'avais un très joli stylo. | It's in the rules. "All experiments must be approved by the Committee." There's a box marked "no objection". I ticked it four hundred times. I had a very nice pen.
+C'est dans le règlement. "Toute expérience doit être approuvée par le comité." Il y a une case "sans objection". Je l'ai cochée quatre cents fois. J'avais un très joli stylo. | It's in the rules. "All experiments must be approved by the Committee." There's a box marked "no objection". I checked it four hundred times. I had a very nice pen.
 - retour {} Et l'autre case ? | And the other box?
-- . {} Je vois. | I see.
+- . {} Au moins, le stylo a servi. | At least the pen got some use.
 = demande
-Il y a vingt-quatre ans, on m'a fait approuver le Protocole 9 pour un village, Bonne-Entente. On m'a dit qu'il avait déménagé. Depuis, je me demande où. C'est long, vingt-quatre ans, pour un déménagement. | Twenty-four years ago they had me approve Protocol 9 for a village called Goodwill. They told me it had moved. I've been wondering where to. Twenty-four years is a long time for a move.
-- demande_ok {$LOG:=1; area $A_BE; xp 50} Je peux aller voir. | I could go and look.
+Il y a vingt-quatre ans, on m'a fait approuver le Protocole 9 pour un village, Bonne-Entente. On m'a dit qu'il avait déménagé. Depuis, je me demande où. C'est long, vingt-quatre ans, pour un déménagement. | Twenty-four years ago they had me approve Protocol 9 for a village called Harmony. They told me it had moved. I've been wondering where to. Twenty-four years is a long time for a move.
+- demande_ok {$LOG:=1; area $A_BE; xp 50} Je peux aller voir. | I could go look.
 - . {} Il vaut parfois mieux ne pas savoir. | Sometimes it's better not to know.
 = demande_ok
-A l'est de Dernier Boulon, je vous marque ça sur la carte. Il y avait un observateur sur place, avec un journal. Rapportez-le-moi. Vasseur m'a donné sa parole, et sa parole est impeccable. C'est bien ce qui m'inquiète. | East of Last Bolt, let me mark your map. There was an observer on site, with a log. Bring it to me. Vasseur gave me her word, and her word is flawless. That's what worries me.
+Au sud de Dernier Boulon, je vous marque ça sur la carte. Il y avait un observateur sur place, avec un journal. Rapportez-le-moi. Vasseur m'a donné sa parole, et sa parole est impeccable. C'est bien ce qui m'inquiète. | South of Last Bolt, let me mark your map. There was an observer on site, with a log. Bring it to me. Vasseur gave me her word, and her word is flawless. That's what worries me.
 - . {} Je trouverai. | I'll find it.
 = rappel
-A l'est de Dernier Boulon. Cherchez les tombes. J'espère qu'il n'y en a pas. | East of Last Bolt. Look for the graves. I hope there aren't any.
+Au sud de Dernier Boulon. Cherchez les tombes. J'espère qu'il n'y en a pas. | South of Last Bolt. Look for the graves. I hope there aren't any.
 - . {} J'y vais. | On my way.
 = donne {take %LOG 1; $LOG:=3; xp 700; karma 20; give %CLE 1}
-Il lit longtemps. "Ils n'ont pas déménagé." Il pose ses lunettes. "Il y avait une autre case, vous savez. Juste en dessous." Il sort un vieux stylo. "Le comité se réunit. Présents : moi. Il vote. Il est temps." Il vous tend une clé. | He reads for a long time. "They didn't move." He takes off his glasses. "There was another box, you know. Just below." He takes out an old pen. "The Committee is in session. Present: me. It votes. It's about time." He hands you a key.
-- . {} Je porterai votre vote à Vasseur. | I'll take your vote to Vasseur.
+Il lit longtemps. "Ils n'ont pas déménagé." Il pose ses lunettes. "Il y avait une autre case, vous savez. Juste en dessous." Il sort un vieux stylo. "Le comité se réunit. Présents : moi. Il vote. Il est temps." Il te tend une clé. | He reads for a long time. "They didn't move." He takes off his glasses. "There was another box, you know. Just below." He takes out an old pen. "The Committee is in session. Present: me. It votes. It's about time." He hands you a key.
+- . {$PROG<12} Je porterai votre vote à Vasseur. | I'll take your vote to Vasseur.
 - . {karma 5} Vous ne pouviez pas savoir. | You couldn't have known.
 - . {} Vous auriez pu demander. | You could have asked.
 = cle
-Pour l'armoire de Vasseur ? Brandt me l'a déjà demandée, avec des bonbons. Pourquoi vous la donnerais-je ? | For Vasseur's cabinet? Brandt already asked me, with sweets. Why should I give it to you?
-~ cle_ok/cle_non 14 10 {} Parce que vous êtes le comité, et que c'est votre dernière chance de lire quelque chose avant de cocher. | Because you're the Committee, and it's your last chance to read something before ticking the box.
-- cle_ok {i125>=1; take 125 1} J'ai mieux que des bonbons : une bouteille. | I've got something better than sweets: a bottle.
+Pour l'armoire de Vasseur ? Brandt me l'a déjà demandée, avec des bonbons. Pourquoi vous la donnerais-je ? | For Vasseur's cabinet? Brandt already asked me, with candy. Why should I give it to you?
+~ cle_ok/cle_non 14 10 {} Parce que vous êtes le comité, et que c'est votre dernière chance de lire quelque chose avant de cocher. | Because you're the Committee, and it's your last chance to read something before checking the box.
+- cle_ok {i125>=1; take 125 1} J'ai mieux que des bonbons : une bouteille. | I've got something better than candy: a bottle.
 - retour {} Oubliez ça. | Never mind.
 = cle_ok {give %CLE 1; once 3 100}
 Tenez. Si on vous attrape, dites que je suis sénile. Ca marche depuis des années. | Here. If they catch you, say I'm senile. It's been working for years.
@@ -52,34 +53,55 @@ Joli, mais non. J'ai entendu Vasseur parler. Vous, vous êtes un<^e> amat<eur^ri
 - retour {} Soit. | Very well.
 = iris
 C'est ma petite-fille. Elle écoute des inconnus toute la journée, et moi une fois par mois. Si vous pouvez la sortir d'ici, faites-le. Je dirai au comité que je n'ai pas d'objection. | She's my granddaughter. She listens to strangers all day, and to me once a month. If you can get her out of here, do it. I'll tell the Committee I have no objection.
+? {$IRIS=6} Elle est partie sans son casque, il paraît. Et sans vous. C'est le meilleur vote de la famille. | I hear she left without her headset. And without you. It's the best vote this family ever cast.
 ? {$IRIS=3} Alors, elle est morte, il paraît ? C'est la meilleure nouvelle depuis des années. | So I hear she's dead? Best news in years.
 - retour {} J'y veillerai. | I'll see to it.
 - . {} Au revoir. | Goodbye.
+= iris_morte
+Morte ? Oui, je sais, la chute dans l'escalier. J'ai ri toute la journée. ... Pourquoi ne riez-vous pas ? | Dead? Yes, I know, she fell down the stairs. I laughed all day. ... Why aren't you laughing?
+- morte_vrai {} Il n'y avait pas d'escalier. | There weren't any stairs.
+- morte_ment {} Pour rien. Elle dit qu'elle vous écrira. [Mentir.] | No reason. She says she'll write to you. [Lie.]
+= morte_vrai {mark 23; karma 5}
+Il cherche son stylo derrière son oreille. Il ne le trouve pas, il y est. "Le comité se réunit", dit-il enfin. "Présents..." Il ne finit pas la liste. | He reaches for the pen behind his ear. He can't find it. It's there. "The Committee is in session," he says at last. "Present..." He doesn't finish the list.
+- . {} [Rester un moment.] | [Stay a while.]
+= morte_ment {mark 23; karma -5}
+Neuf pages, j'imagine ? ... Dites-lui de ne rien couper. J'ai le temps. | Nine pages, I suppose? ... Tell her not to cut a thing. I've got time.
+- . {} Je lui dirai. | I'll tell her.
 = apres
 Le comité d'éthique siège tous les jours, maintenant. Hier, j'ai refusé un menu. | The Ethics Committee now sits every day. Yesterday I rejected a menu.
 ? {$LOG=4} On m'a dit que le journal était introuvable. C'est curieux, Vasseur souriait. | I'm told the log couldn't be found. Funny, Vasseur was smiling.
 - bilan {$BILAN=0; $LOG=3; $PROG<12} Et les autres villages ? | What about the other villages?
 - bilan {$BILAN=1; x(obj_is_carrying_obj_pid(dude_obj, %RAPV) == 0 or obj_is_carrying_obj_pid(dude_obj, %RAPP) == 0)} Il manque quels rapports ? | Which reports are missing?
 - bilan_ok {$BILAN=1; i%RAPV>=1; i%RAPP>=1; take %RAPV 1; take %RAPP 1} J'ai les deux autres rapports. | I have the other two reports.
+- bilan_tard {$BILAN=2; i%BILAN>=1; $PROG>=12; take %BILAN 1; $BILAN:=5} Le bilan n'a servi à rien. Je vous le rends. | The findings never came in useful. You can have them back.
 - cle {i%CLE=0} J'ai besoin de la clé des archives. | I need the key to the archives.
-- iris {$IRIS>=1} Et Iris ? | What about Iris?
+- iris {$IRIS>=1; $IRIS!=7} Et Iris ? | What about Iris?
+- iris_morte {$IRIS=7; fresh 23} Iris est morte. | Iris is dead.
 - . {} Continuez. | Keep it up.
 = seul
 Les messieurs en armure ont tout emballé. Moi, ils m'ont pris pour un meuble. J'ai une étiquette, regardez : "Archiviste, bois, un pied abîmé." | The gentlemen in armor packed everything up. Me, they took for furniture. I've got a label, look: "Archivist, wood, one damaged leg."
-- iris {$IRIS>=1} Et Iris ? | What about Iris?
+- iris {$IRIS>=1; $IRIS!=7} Et Iris ? | What about Iris?
+- iris_morte {$IRIS=7; fresh 23} Iris est morte. | Iris is dead.
+- donne {i%LOG>=1; $LOG<3} J'ai le journal de Bonne-Entente. | I have the Harmony log.
+- bilan_ok {$BILAN=1; i%RAPV>=1; i%RAPP>=1; take %RAPV 1; take %RAPP 1} J'ai les deux autres rapports. | I have the other two reports.
 - . {} Ne bougez pas trop. | Try not to move too much.
 = bilan {$BILAN=0?1; area $A_VV; area $A_PR}
 Il y avait quatre sites. J'ai signé quatre fois : "Aucun inconvénient prévu". Apportez-moi les rapports de Vis-à-Vis et de Providence. Je voudrais lire, une fois dans ma vie, ce que j'ai approuvé. | There were four sites. I signed four times: "No adverse effects expected". Bring me the reports from Loggerheads and Providence. Once in my life, I'd like to read what I approved.
 - . {} Je vous les apporte. | I'll bring them to you.
 = bilan_ok {give %BILAN 1; $BILAN:=2; xp 1200}
-Il étale les cahiers. "Dernier Boulon : on leur prend tout, ils volent. Providence : on leur donne tout, ils deviennent odieux. Vis-à-Vis : on les divise, ils se détestent. Et Bonne-Entente..." Il enlève ses lunettes. "C'était le groupe témoin. On ne leur a rien fait. Ils allaient bien." | He spreads out the notebooks. "Last Bolt: we take everything, they steal. Providence: we give them everything, they turn hateful. Loggerheads: we divide them, they loathe each other. And Goodwill..." He takes off his glasses. "That was the control group. We did nothing to them. They were fine."
+Il étale les cahiers. "Dernier Boulon : on leur prend tout, ils volent. Providence : on leur donne tout, ils deviennent odieux. Vis-à-Vis : on les divise, ils se détestent. Et Bonne-Entente..." Il retourne le cahier, au cas où il y aurait une suite. "C'était le groupe témoin. On ne leur a rien fait. Ils allaient bien." | He spreads out the notebooks. "Last Bolt: we take everything, they steal. Providence: we give them everything, they turn hateful. Loggerheads: we divide them, they loathe each other. And Harmony..." He turns the notebook over, in case there's more. "That was the control group. We did nothing to them. They were fine."
 - bilan2 {} Et c'est pour ça qu'on les a tués ? | And that's why they were killed?
 = bilan2
 Un groupe témoin heureux, ça prouve que tout le reste ne servait à rien. On ne pouvait pas l'écrire. Alors, on a corrigé le témoin. | A happy control group proves that all the rest was for nothing. We couldn't put that in writing. So we corrected the control group.
+- bilan_cite {} Et les autres abris témoins ? | What about other control groups?
 - bilan3 {$PROG<12} Que fait-on de ce bilan ? | What do we do with these findings?
 - bilan_tard {$PROG>=12; take %BILAN 1; $BILAN:=5} Et maintenant que tout est fini ? | And now that it's all over?
+= bilan_cite
+Il y en a un autre, loin à l'est. La Cité de l'Abri. On ne leur a rien fait non plus. Ils ont pris des serviteurs. | There's another one, far to the east. Vault City. We did nothing to them either. They took servants.
+- bilan3 {$PROG<12} Et nous, que fait-on de ce bilan ? | And what do we do with ours?
+- bilan_tard {$PROG>=12; take %BILAN 1; $BILAN:=5} Et maintenant que tout est fini ? | And now that it's all over?
 = bilan_tard {xp 300}
-Maintenant, il ne sert plus à rien. C'est ce qui le rend agréable à lire. Je le garde sur ma table de nuit. Chaque fois que j'aurai envie de cocher une case sans regarder, je l'ouvrirai. | Now it's no use to anyone. That's what makes it pleasant reading. I'll keep it by my bed. Whenever I feel like ticking a box without looking, I'll open it.
+Maintenant, il ne sert plus à rien. C'est ce qui le rend agréable à lire. Je le garde sur ma table de nuit. Chaque fois que j'aurai envie de cocher une case sans regarder, je l'ouvrirai. | Now it's no use to anyone. That's what makes it pleasant reading. I'll keep it by my bed. Whenever I feel like checking a box without looking, I'll open it.
 - . {} Bonne lecture. | Happy reading.
 = bilan3
 Vasseur vous le paierait très cher, pour qu'il disparaisse. Mais il y a des micros dans quatre villages, et ce qui écoute peut aussi parler. Bruno dira que c'est impossible. Puis il vous montrera quel fil inverser, sur la console. | Vasseur would pay you a fortune to make it disappear. But there are microphones in four villages, and whatever listens can also speak. Bruno will tell you it's impossible. Then he'll show you which wire to swap, on the console.

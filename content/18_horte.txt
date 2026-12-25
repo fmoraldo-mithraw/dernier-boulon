@@ -1,12 +1,16 @@
 @ BOHORTE | Hortense, côté pair | Hortense, the Even side | Les Impairs m'ont tuée ! Dites-le à tout le monde ! | The Odds have killed me! Tell everyone! | town | Hortense | Hortense
 ! Une femme solide, devant le numéro 2. Elle a peint le 2 elle-même, très gros. | A sturdy woman in front of number 2. She painted the 2 herself, very large.
 * union {$VIS=3}
+* serein {$VIS=4}
 * retour {met}
 * accueil
 = accueil {met}
 Stop ! Pair ou impair ? ... Vous n'avez pas de numéro ? Alors restez au milieu de la route. C'est la zone neutre, et c'est là qu'on jette les ordures. | Stop! Even or odd? ... You don't have a number? Then stay in the middle of the road. It's the neutral zone, and it's where we throw the garbage.
 = retour
 Toujours pas de numéro ? Méfiez-vous. Les gens sans opinion finissent toujours écrasés au milieu. | Still no number? Careful. People with no opinion always end up run over in the middle.
+? {$CONH=1} Mardi, on a regardé toute la nuit par-dessus la clôture. Personne. Les enfants demandent où est passé leur avenir. J'ai dit : quatre cents dollars, et un étranger très souriant. | On Tuesday we watched over the fence all night. Nobody came. The children are asking where their future went. I said: four hundred dollars, and a stranger with a nice smile.
+? {$CONH=2} C'est fait ! J'ai vu passer les plumes. Et le reçu ? Il me le faut, pour l'école : c'est la leçon de calcul. | It's done! I saw the feathers go by. And the receipt? I need it for the school: it's their arithmetic lesson.
+? {x(global_var($PROG) == 12 or global_var($PROG) >= 14)} Il paraît qu'un abri nous montait contre les Impairs, et qu'il a fermé. Dix ans qu'on se débrouille sans lui. Pas même une médaille. | They say a Vault was setting us against the Odds, and it's closed. Ten years we've managed without it. Not so much as a medal.
 + accueil,retour
 - pourquoi {} Pourquoi cette haine ? | Why all the hatred?
 - lettres {$LETTRES=0} C'est quoi, ce papier que vous serrez ? | What's that paper you're clutching?
@@ -14,18 +18,23 @@ Toujours pas de numéro ? Méfiez-vous. Les gens sans opinion finissent toujours
 - couple {x(global_var($SEPA) == 1 or global_var($SEPA) == 3)} Zoé quitte son Impair. Elle a besoin d'aide. | Zoé's leaving her Odd. She needs help.
 - raid {$CONH=0} Vous auriez besoin d'un service ? | Could you use a favor?
 - bete {iq -3} Gah ? | Guh?
+- cage {$CAGE>=1} Des Pairs vendent des Impairs à un esclavagiste. | Evens are selling Odds to a slaver.
 - . {} Je reste au milieu. | I'll stay in the middle.
 = bete
 Un<^e> indécis<^e>. Il y en a partout. | An undecided. They're everywhere.
 - . {} Gah. | Guh.
+= cage
+Vendre ? Nous ? On les raccompagne. Loin. Si quelqu'un paie le voyage, ça ne nous regarde pas. ... Trois cent UN ? Pour un IMPAIR ? Et la nôtre, trois cents tout rond ? | Sell them? Us? We see them home. A long way from home. If somebody pays for the trip, that's none of our business. ... Three hundred and ONE? For an ODD? And ours only made three hundred?
+- . {} C'est donc ça qui vous choque. | So that's the part that shocks you.
+- retour {} Vous connaissez les tarifs. | You know the going rate.
 = pourquoi
 Les Impairs empoisonnent le puits, volent les poules et chantent le dimanche. Avant, on était un seul village. C'était affreux : on n'avait personne à qui en vouloir. | The Odds poison the well, steal chickens and sing on Sundays. We used to be a single village. It was awful: there was nobody to blame.
 - preuve {} Vous les avez vus faire ? | Have you seen them do it?
-- retour {} Je vois. | I see.
+- retour {} Vous avez dû souffrir. | You must have suffered.
 = preuve
 Vu ? Non. Mais c'est écrit. Tous les mardis, une lettre. Anonyme, donc honnête. | Seen it? No. But it's in writing. Every Tuesday, a letter. Anonymous, therefore honest.
 - lettres {} Je peux lire ? | May I read it?
-- retour {} Evidemment. | Obviously.
+- retour {} Un menteur aurait signé. | A liar would have signed it.
 = lettres {$LETTRES=0?1}
 Lisez : "Un ami vous prévient : les Impairs comptent vos poules." Et c'est vrai ! Quand on regarde par-dessus la clôture pour les surveiller, on les voit qui nous surveillent ! | Read it: "A friend warns you: the Odds are counting your chickens." And it's true! When we look over the fence to watch them, we see them watching us!
 - enquete {} Et qui écrit ces lettres ? | And who writes these letters?
@@ -36,10 +45,10 @@ Un ami. C'est marqué. Si vous le trouvez, remerciez-le. | A friend. It says so.
 = sait
 Elle regarde par-dessus son épaule. "Vous croyez que je ne reconnais pas son écriture ? Mais les semaines sans lettre, les gens viennent me demander pourquoi le toit fuit." | She glances over her shoulder. "You think I don't recognize his handwriting? But on weeks without a letter, people come and ask me why the roof leaks."
 - sait2 {} Alors vous saviez ? | So you knew?
-- . {} ... | ...
+- . {} Et pourquoi il fuit ? | And why does it leak?
 = sait2
 Ecoutez. Sans les Impairs, je suis une dame qui crie sur une route. Avec les Impairs, je suis un rempart. Alors, taisez-vous, ou trouvez-moi un meilleur ennemi. | Listen. Without the Odds, I'm a lady shouting on a road. With the Odds, I'm a bulwark. So keep quiet, or find me a better enemy.
-- ennemi {$MANNE>=1} J'en ai un : Providence. Ils vous revendent tout au triple. | I've got one: Providence. They sell you everything at triple the price.
+- ennemi {$MANNE>=1; $VIS=0} J'en ai un : Providence. Ils vous revendent tout au triple. | I've got one: Providence. They sell you everything at triple the price.
 - tais {$LETTRES:=4; caps 200; xp 250; karma -15} Mon silence coûte deux cents dollars. | My silence costs two hundred dollars.
 - expose {$LETTRES:=5; xp 300} Je vais le dire à tout le monde. | I'm going to tell everyone.
 - . {} J'y réfléchis. | I'll think about it.
@@ -66,7 +75,10 @@ Et demandez un reçu. Au nom de l'école. | And get a receipt. Made out to the s
 - . {} Naturellement. | Naturally.
 = union
 Vous saviez qu'à Providence, ils numérotent leurs maisons en chiffres romains ? En chiffres ROMAINS ! C'est fou ce qu'on a de points communs, avec les Impairs, quand on déteste la même chose. | Did you know that in Providence they number their houses with Roman numerals? ROMAN numerals! It's amazing how much we have in common with the Odds, now that we hate the same thing.
-- . {} C'est beau, la paix. | Peace is a beautiful thing.
+- . {} Pourvu que Providence tienne bon. | Let's hope Providence holds out.
+= serein
+Les Impairs ? Des gens charmants. Ils ont pris mes poules. Elles avaient l'air contentes. ... Vous avez vu ma clôture ? Quelqu'un l'a prise aussi. C'est très bien. On voit plus loin. | The Odds? Charming people. They took my chickens. The chickens looked pleased. ... Have you seen my fence? Somebody took that too. It's very nice. You can see further.
+- . {} Vous reprendrez du café ? | More coffee?
 = couple {$SEPA=3?4; $SEPA=1?2; caps 150; xp 150}
 Encore ? Enfin ! La pauvre petite. Voilà cent cinquante dollars. On les gardait pour l'école, mais une Paire qui revient, c'est plus instructif. Il y a eu des casseroles ? | Again? At last! Poor little thing. Here's a hundred and fifty dollars. We were keeping it for the school, but an Even coming home is more educational. Were there saucepans?
 - . {} Deux. | Two.

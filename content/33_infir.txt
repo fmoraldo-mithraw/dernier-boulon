@@ -1,0 +1,60 @@
+@ BOINFIR | Frère Lambert, infirmier | Brother Lambert, medic | Pas ici ! C'est stérile ! Presque ! | Not in here! It's sterile! Almost! | fort | Frère Lambert | Brother Lambert
+! Un infirmier de la Confrérie. Sa blouse est blanche, son manuel aussi. | A Brotherhood medic. His coat is white, and so are the pages of his manual.
+* gueri {x(global_var($SOLE) == 2 or global_var($SOLE) == 3)}
+* parti {$SOLE=4}
+* retour {met}
+* accueil
+= accueil {met}
+Ne vous asseyez pas là, c'est réservé. Frère Lambert. Je soigne les entorses, les engelures et les coups de soleil. Surtout les coups de soleil. | Don't sit there, it's taken. Brother Lambert. I treat sprains, frostbite and sunburn. Mostly sunburn.
+= retour
+Il dort. Enfin, il a les yeux fermés. Il dit que derrière, c'est noir et neuf. | He's asleep. Well, his eyes are shut. He says that behind them, it's black and new.
++ accueil,retour
+- soleil {} Des coups de soleil, sous terre ? | Sunburn, underground?
+- soigne {$SOLE=1; s7>=60} C'est du plasma. Donnez-moi une lame propre et de l'eau. [Le soigner.] | That's plasma. Give me a clean blade and some water. [Treat him.]
+- stim {$SOLE=1; i144>=1; take 144 1} [Donner un super stimpak.] | [Give a super stimpak.]
+- . {} Mettez-lui un chapeau. | Put a hat on him.
+= soleil {$SOLE=0?1}
+Un frère de patrouille. Brûlure au plasma, la moitié du dos. Le Conseil s'est réuni : ceux qui ont fait ça n'existent pas, donc leur arme non plus. On a voté "coup de soleil". Alors je lui mets de la crème. | A brother from the patrols. Plasma burn, half his back. The Council met: the people who did it don't exist, so neither does their gun. They voted "sunburn". So I put cream on him.
+- creme {} Et la crème marche ? | Does the cream work?
+- retour {} Le Conseil a du coeur. | The Council's all heart.
+= creme
+Elle sent très bon. J'ai demandé un vrai remède. On m'a répondu que l'armoire était pour les blessures, et que je n'en avais pas. | It smells very nice. I asked for real medicine. They told me the cabinet was for wounds, and that I didn't have any.
+- . {} Je vais parler au Conseil. | I'll have a word with the Council.
+- retour {} Il va mourir d'un coup de soleil. | He's going to die of sunburn.
+= soigne {$SOLE:=3; xp 700; karma 15}
+Tu coupes, tu laves, tu recouds. Il ne crie qu'une fois, poliment. Lambert prend des notes à toute vitesse. "Et la crème, je la mets avant, ou après ?" | You cut, you clean, you stitch. He only screams once, politely. Lambert is taking notes as fast as he can. "And the cream, do I put that on before, or after?"
+- . {} Sur des tartines. | On toast.
+= stim {$SOLE:=3; xp 500; karma 15}
+Il lit l'étiquette trois fois. "C'est une relique !" Il hésite entre l'inventaire et le malade. Le malade gagne, de peu. | He reads the label three times. "This is a relic!" He hesitates between the inventory and the patient. The patient wins, narrowly.
+- . {} Gardez le tube, pour le musée. | Keep the tube for the museum.
+= gueri
+Il est debout ! Le rapport dit que la crème solaire est efficace contre le plasma. On en a commandé deux cents pots. | He's on his feet! The report says sunscreen works against plasma. We've ordered two hundred jars.
+? {$SOLE=2} L'armoire est ouverte le mardi, maintenant. Il faut tomber malade le lundi soir. On s'organise. | The cabinet's open on Tuesdays now. You have to fall ill on Monday night. We're managing.
+- . {} C'est la science. | That's science.
+= parti
+Le Conseil a appris que vous aviez raconté ça dehors. Alors ils ont revoté : il n'y a jamais eu de coup de soleil, et jamais eu de frère non plus. J'ai refait le lit. | The Council found out you'd told people outside. So they voted again: there never was any sunburn, and there never was any brother either. I've made up the bed.
+- . {} Il est bien fait, ce lit. | It's a well-made bed.
+@ BOBRULE | Frère Josse, coup de soleil | Brother Josse, sunburned | Pas le dos ! | Not the back! | fort | Frère Josse | Brother Josse
+! Un frère de la Confrérie, debout près d'un lit. Il ne peut plus s'y coucher. Son dos sent la noix de coco et le brûlé. | A Brotherhood brother, standing next to a bed. He can't lie down in it anymore. His back smells of coconut and burning.
+* gueri {x(global_var($SOLE) == 2 or global_var($SOLE) == 3)}
+* retour {met}
+* accueil
+= accueil {met}
+C'est un coup de soleil. Je l'ai signé. ... Il faisait nuit. | It's sunburn. I signed for it. ... It was at night.
+= retour
+Vous n'avez rien entendu, dehors ? Un bruit de moteur, en l'air ? | You didn't hear anything outside? An engine noise, up in the air?
++ accueil,retour
+- qui {} Qui vous a fait ça ? | Who did this to you?
+- pourquoi {} Et pourquoi vous ? | And why you?
+- . {} Restez à l'ombre. | Stay in the shade.
+= qui {$SOLE=0?1}
+Six hommes, dans des armures noires. Neuves. NEUVES, vous comprenez ? Sans une rayure. Ils sont descendus d'une machine qui tenait en l'air. Aldric a voulu la leur confisquer. | Six men, in black armor. New. NEW, do you understand? Not a scratch on it. They came down out of a machine that was hanging in the air. Aldric tried to confiscate it.
+- retour {} Et ils ont dit quoi ? | And what did they say?
+- . {} Vous avez eu de la chance. | You were lucky.
+= pourquoi
+Ils cherchaient des gens en bonne santé. Ils ont passé un appareil devant chacun de nous, et l'appareil a fait non. Alors ils nous ont regardés comme on regarde du vieux pain, et ils ont tiré. | They were looking for healthy people. They ran a device over each of us, and the device said no. So they looked at us the way you look at stale bread, and they opened fire.
+- retour {} Et s'il avait fait oui ? | And if it had said yes?
+- . {} Ils avaient l'air pressés ? | Did they seem in a hurry?
+= gueri
+Je peux m'asseoir ! On m'a promis une médaille, si je reste d'accord pour le coup de soleil. La nuit, je dors sous le lit. C'est plus prudent. | I can sit down! They've promised me a medal, as long as I still agree it was sunburn. At night I sleep under the bed. It's safer.
+- . {} Moi aussi, je regarderais en l'air. | I'd keep looking up, too.

@@ -3,8 +3,8 @@
 * fini {$DOSE=5}
 * retour {met}
 * accueil
-= accueil {met}
-Docteur Anselme Corbin. Quarante-deux articles publiés, et un seul lecteur : moi. C'est un public exigeant, mais fidèle. | Doctor Anselme Corbin. Forty-two published papers and a single reader: me. A demanding audience, but a loyal one.
+= accueil {met; $PROG=0?1}
+Docteur Corbin. Quarante-deux articles publiés, et un seul lecteur : moi. C'est un public exigeant, mais fidèle. | Doctor Corbin. Forty-two published papers and a single reader: me. A demanding audience, but a loyal one.
 = retour
 Vite, je suis sur le point de découvrir quelque chose. Ou d'éternuer. | Quickly, I'm about to discover something. Or sneeze.
 + accueil,retour
@@ -18,10 +18,11 @@ Vite, je suis sur le point de découvrir quelque chose. Ou d'éternuer. | Quickl
 - gouter {iq -3} Glou ? | Glug?
 - . {} Je vous laisse chercher. | I'll let you get on with it.
 = gouter
-Non, on ne boit pas ça. ... <Il^Elle> l'a bu. Notez l'heure. ... <Il^Elle> a l'air content<^e>. Comment savoir ? | No, we don't drink that. ... <He^She> drank it. Note the time. ... <He^She> looks happy. How would we tell?
+Non, on ne boit pas ça. ... <Il^Elle> l'a bu. Tout. ... <Il^Elle> a l'air content<^e>. Comment savoir ? | No, we don't drink that. ... <He^She> drank it. All of it. ... <He^She> looks happy. How would we tell?
 - . {} Glou. | Glug.
 = delmas {give %FICHE 1; $FICHE:=2; xp 200}
 Delmas ! Ma meilleure source ! Les autres écrivent : "Le sujet semble attaché à son fils." Elle, elle écrit neuf pages, et on sait exactement quoi prendre. Tenez, sa fiche. Elle ne l'a jamais demandée. Les bons éléments sont si modestes. | Delmas! My best source! The others write: "Subject appears attached to his son." She writes nine pages, and we know exactly what to take. Here, her form. She's never asked to see it. The good ones are always so modest.
+? {$DOSE=5} Delmas... Elle écrivait neuf pages, et moi, je soulignais ce qu'il fallait leur prendre. Tenez, sa fiche. Dites-lui que c'était de la science. Non. Ne lui dites pas ça. | Delmas... She wrote nine pages, and I underlined what to take from them. Here, her form. Tell her it was science. No. Don't tell her that.
 - . {} Elle croit qu'elle les protège. | She thinks she's protecting them.
 - . {} ... | ...
 = grosse
@@ -33,14 +34,14 @@ La Sérénité-7. Une molécule qui rend les gens satisfaits de ce qu'ils ont. L
 - retour {} Autre chose. | Something else.
 = serenite2
 Nous ? Quelle idée ! Il faut bien que quelqu'un reste mécontent. Sinon, qui ferait le ménage ? | Us? What an idea! Somebody has to stay dissatisfied. Otherwise, who'd do the cleaning?
-- retour {} Je vois. | I see.
+- retour {} Pourtant, vous avez l'air ravi. | And yet you look delighted.
 = dose
 La dose du puits a trois mois, et Ferdinand a mal au dos. Une fiole à verser, trois cents dollars. Personne ne saura rien, et tout le monde sera content. Littéralement. | The dose in the well is three months old, and Ferdinand has a bad back. One vial to pour, three hundred dollars. Nobody will know, and everybody will be happy. Literally.
 - dose_ok {$DOSE:=1; give %FIOLE 1} Donnez-moi ça. | Hand it over.
 - dose_non {} Vous droguez un village entier. | You're drugging an entire village.
 - . {} Non merci. | No thanks.
 = dose_non
-Je préfère "accompagner". Avant, ils se battaient pour une chèvre. Maintenant, ils n'ont plus de chèvre, et plus de bagarres non plus. | I prefer "supporting". They used to fight over a goat. Now they have no goat, and no more fights either.
+Je préfère "accompagner". Avant, ils se battaient pour une brahmine. Maintenant, on la leur a volée, et ils ont dit merci. | I prefer "supporting". They used to fight over a brahmin. Now somebody's stolen it, and they said thank you.
 - dose_ok {$DOSE:=1; give %FIOLE 1} Bon. Donnez-moi la fiole. | Fine. Give me the vial.
 - . {} Je passe mon tour. | I'll pass.
 = dose_ok
@@ -64,4 +65,5 @@ Il regarde la courbe. Puis le puits. Puis la courbe. "... Quarante-deux articles
 - . {} C'est votre première. | That's your first one.
 = fini
 Ne me parlez pas. J'écris un quarante-troisième article. Il s'appelle "Oups". | Don't talk to me. I'm writing a forty-third paper. It's called "Oops".
+- delmas {$FICHE=1} Une dernière chose. Les rapports d'Iris Delmas ? | One last thing. Iris Delmas's reports?
 - . {} J'attends le résumé. | I look forward to the abstract.

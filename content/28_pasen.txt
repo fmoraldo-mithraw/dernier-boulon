@@ -11,7 +11,11 @@ Toujours quatrième. C'est stable. On sent que ça se prépare. | Still fourth. 
 + accueil,retour
 - quoi {} Vous attendez quoi ? | What are you waiting for?
 - trois {} Le numéro 3 est mort. | Number 3 is dead.
+- cinq {iq -3} Gah ! | Guh!
 - . {} Bonne attente. | Enjoy the wait.
+= cinq
+Numéro 5 ! <Il^Elle> a la tête de quelqu'un qui n'essaiera pas la poignée. Mettez-vous là. Ne touchez à rien, n'espérez pas trop fort. | Number 5! <He^She> looks like somebody who won't try the handle. Stand there. Don't touch anything, and don't hope too loudly.
+- . {iq 0} Gah... | Guh...
 = quoi
 Que la Réserve ouvre. A Providence, on nous a dit : "Pas encore." Pas non ! Pas encore ! Il faut mériter, et attendre, c'est déjà mériter un peu. Ca fait onze ans. | For the storehouse to open. In Providence they told us: "Not yet." Not no! Not yet! You have to be deserving, and waiting is already a bit deserving. It's been eleven years.
 - poignee {$FILA<2} Et quelqu'un a essayé la poignée ? | Has anybody tried the handle?
@@ -21,7 +25,7 @@ Oui. Au printemps, il y a quatre ans. Il n'a pas bougé. Lui, au moins, il ne se
 - passer {} Vous pourriez passer devant lui. | You could go ahead of him.
 - retour {} Paix à son numéro. | May his number rest in peace.
 = passer
-Devant un mort ? Et l'ordre, alors ? On n'a rien à manger, rien sur le dos et pas de toit. Si en plus on n'a plus de file, on n'est plus que des pauvres. | Ahead of a dead man? And what about order? We've got nothing to eat, nothing on our backs and no roof. If we haven't got a line either, then we're just poor people.
+Devant un mort ? Et l'ordre, alors ? On n'a rien à manger, rien sur le dos et pas de toit. Si en plus on n'a plus de file, on n'est plus que des pauvres. | Ahead of a dead man? And what about order? We've got nothing to eat, nothing on our backs and no roof. If we don't even have a line, then we're just poor people.
 - retour {} C'est vrai qu'une file, ça structure. | A line does give a person structure.
 = poignee {$FILA=0?1}
 La poignée ? Essayer la POIGNEE ? C'est exactement ce que ferait quelqu'un qui ne mérite pas. | The handle? Try the HANDLE? That's exactly what an undeserving person would do.
@@ -32,7 +36,7 @@ La porte s'ouvre. Elle n'a jamais été fermée. Agathe regarde les caisses, pui
 - cri {$FILA:=3; xp 400; karma 15} [Crier à tout le monde que c'est ouvert.] | [Shout to everybody that it's open.]
 - silence {$FILA:=4; xp 200; karma -5; caps 60} Et mon silence, il vaut quoi ? | And what's my silence worth?
 = cri
-Il y a un grand cri, puis un grand bruit, puis plus de savon. "Il y en avait pour cent", dit Agathe. "On était neuf. On s'est battus, il n'en reste plus. Et maintenant, qu'est-ce qu'on attend ?" Personne ne sait. On sent qu'ils vous en veulent. | There's a loud shout, then a loud noise, then no more soap. "There was enough for a hundred", says Agathe. "There were nine of us. We fought over it, and it's all gone. So now what are we waiting for?" Nobody knows. You can tell they hold it against you.
+Il y a un grand cri, puis un grand bruit, puis plus de savon. "Il y en avait pour cent", dit Agathe. "On était neuf. On s'est battus, il n'en reste plus. Et maintenant, qu'est-ce qu'on attend ?" Personne ne sait. On sent qu'ils t'en veulent. | There's a loud shout, then a loud noise, then no more soap. "There was enough for a hundred," says Agathe. "There were nine of us. We fought over it, and it's all gone. So now what are we waiting for?" Nobody knows. You can tell they hold it against you.
 - . {} Vous êtes libres. | You're free.
 = silence
 Elle vide ses poches : soixante dollars, l'argent du jour où ça ouvrirait. "Et je vous donne la place du 5." Puis elle referme, tout doucement, et retourne attendre. Elle a l'air soulagée. | She empties her pockets: sixty dollars, saved for the day it opened. "And you can have number 5's place." Then she closes the door, very gently, and goes back to waiting. She looks relieved.
@@ -43,22 +47,23 @@ On a refait une file. On ne sait pas encore pour quoi, mais cette fois, je suis 
 = secret
 Hier, le numéro 2 a dit : "Et si c'était ouvert ?" On l'a renvoyé à la fin de la file. Il faut savoir protéger l'espoir. | Yesterday number 2 said: "What if it's open?" We sent him to the back of the line. Hope needs protecting.
 - . {} Surtout des gens. | Especially from people.
-@ BOCHARI | Dame Charité | Dame Charity | Après tout ce que j'ai donné ! | After everything I've given! | town | Dame Charité | Dame Charity
+@ BOCHARI | Dame Charité | Sister Charity | Après tout ce que j'ai donné ! | After everything I've given! | town | Dame Charité | Sister Charity
 ! Une dame de Providence. Elle porte des gants, et un panier avec un seul savon dedans. | A lady from Providence. She wears gloves, and carries a basket with a single bar of soap in it.
 * affaire {$SAVO=3}
 * parti {$SAVO=4}
 * retour {met}
 * accueil
 = accueil {met}
-Ah, un visiteur ! Vous venez pour les pauvres ? C'est le dimanche, après l'office. Ces dames donnent un savon chacune, on pleure un peu, et on rentre avant la chaleur. | Ah, a visitor! Are you here for the poor? That's Sundays, after the service. The ladies each give a bar of soap, we have a little cry, and we're home before it gets hot.
+Ah, <un visiteur^une visiteuse> ! Vous venez pour les pauvres ? C'est le dimanche, après l'office. Ces dames donnent un savon chacune, on pleure un peu, et on rentre avant la chaleur. | Ah, a visitor! Are you here for the poor? That's Sundays, after the service. The ladies each give a bar of soap, we have a little cry, and we're home before it gets hot.
 = retour
 Vous avez vu Barnabé ? Mon meilleur. Il avait un regard... Et maintenant, voyez ce gâchis : il est PROPRE. | Have you seen Barnabé? He was my best. The look in his eyes... And now just see the mess: he's CLEAN.
+? {$SAVO=2} Barnabé est redevenu IGNOBLE ! Il a même ajouté un tremblement. Dame Félicité a pleuré deux mouchoirs. Elle les a donnés à laver à un pauvre. | Barnabé is REVOLTING again! He's even added a tremble. Sister Felicity cried through two handkerchiefs. She gave them to a poor man to wash.
 + accueil,retour
-- gene {} Un pauvre propre, ça vous gêne ? | A clean poor man bothers you?
+- gene {$SAVO<2} Un pauvre propre, ça vous gêne ? | A clean poor man bothers you?
 - file {} Pourquoi ne pas leur ouvrir la Réserve ? | Why not open the storehouse for them?
-- . {} Quel dévouement. | Such devotion.
+- . {} Un savon. Pour tout le monde. | One bar of soap. For everybody.
 = gene
-Il s'est lavé avec le savon ! Mon savon ! On ne peut plus rien donner à un homme propre, les dames se demandent à quoi elles servent. La semaine dernière, Dame Félicité est repartie sans pleurer. Parlez-lui. Il y a cent cinquante dollars pour qu'il redevienne touchant. | He washed with the soap! My soap! You can't give a thing to a clean man, the ladies start wondering what they're for. Last week Dame Félicité went home without crying. Talk to him. There's a hundred and fifty dollars in it if he goes back to being moving.
+Il s'est lavé avec le savon ! Mon savon ! On ne peut plus rien donner à un homme propre, les dames se demandent à quoi elles servent. La semaine dernière, Dame Félicité est repartie sans pleurer. Parlez-lui. Il y a cent cinquante dollars pour qu'il redevienne touchant. | He washed with the soap! My soap! You can't give a thing to a clean man, the ladies start wondering what they're for. Last week Sister Felicity went home without crying. Talk to him. There's a hundred and fifty dollars in it if he's heartbreaking again by Sunday.
 - accepte {$SAVO=0?1} Je vais voir ce que je peux salir. | I'll see what I can dirty.
 - retour {} Vous vous entendez parler ? | Can you hear yourself?
 = accepte
@@ -71,7 +76,7 @@ La Réserve ? Mais voyons, si on leur donne tout, qu'est-ce qu'il nous restera �
 Barnabé demande dix dollars la visite, maintenant ! Et il a embauché deux figurants ! C'est odieux. Mais ces dames n'ont jamais autant pleuré. | Barnabé charges ten dollars a visit now! And he's hired two extras! It's appalling. But the ladies have never cried so much.
 - . {} Le talent se paie. | Talent has its price.
 = parti
-Barnabé est parti travailler. Travailler ! Après tout ce que j'ai fait pour lui ! Heureusement, j'ai trouvé un aveugle. Lui, au moins, on peut lui donner n'importe quoi. | Barnabé has gone off to work. To work! After everything I did for him! Luckily I've found a blind man. At least with him you can give him anything.
+Barnabé est parti travailler. Travailler ! Après tout ce que j'ai fait pour lui ! Heureusement, j'ai trouvé un aveugle. Lui, au moins, on peut lui donner n'importe quoi. | Barnabé has gone off to work. To work! After everything I did for him! Luckily I've found a blind man. You can hand him any old thing.
 - . {} Vous avez un don. | You have a gift.
 @ BOBARNA | Barnabé, un pauvre | Barnabé, a poor man | Hé ! C'est dimanche seulement ! | Hey! Sundays only! | town | Barnabé | Barnabé
 ! Un pauvre. Il est d'une propreté choquante. | A poor man. He is shockingly clean.
@@ -83,8 +88,9 @@ Barnabé est parti travailler. Travailler ! Après tout ce que j'ai fait pour lu
 Trois ans qu'elles me donnent du savon. Un par semaine. J'en ai fait un mur. Un matin, j'en ai essayé un. Personne ne m'avait prévenu que c'était symbolique. | Three years they've been giving me soap. One a week. I built a wall out of it. One morning I tried one. Nobody told me it was symbolic.
 = retour
 Elles ne viennent plus me voir. On m'a dit que je faisais "ingrat". | They've stopped coming to see me. I'm told I look "ungrateful".
+? {$SAVO=2} Une couche le samedi soir, une retouche avant l'office. Elles pleurent très bien. J'ai gardé un savon neuf, sous ma paillasse. Le dimanche soir, je le sens. | One coat on Saturday night, a touch-up before the service. They cry beautifully. I've kept one new bar of soap under my mattress. On Sunday nights, I smell it.
 + accueil,retour
-- charite {$SAVO=1} Dame Charité voudrait que vous vous salissiez un peu. | Dame Charity would like you to get a little dirty.
+- charite {$SAVO=1} Dame Charité voudrait que vous vous salissiez un peu. | Sister Charity would like you to get a little dirty.
 - . {} Vous sentez bon. | You smell nice.
 = charite
 Pour qu'elles pleurent ? Et moi, j'y gagne quoi ? Du savon ? | So they can cry? And what do I get out of it? Soap?

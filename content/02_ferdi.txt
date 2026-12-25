@@ -33,23 +33,28 @@ D'un laboratoire. Très propre. Très loin. Tiens, regarde, quel beau temps. | F
 Le hasard fait bien les choses. Surtout les choses chères. | Luck is a wonderful thing. Especially the expensive kind.
 - retour {} Mouais. | Uh-huh.
 = aveu {$FERDI:=2; $JOS=0?1}
-D'accord, d'accord ! Il y a un abri sous la colline. Ils me donnent les remèdes, je rapporte du cuivre et des nouvelles de la vieille. C'est eux qui la font tousser, remarque. On appelle ça fidéliser la clientèle. | All right, all right! There's a vault under the hill. They give me the remedies, I bring them copper and news of the old woman. They're the ones making her cough, mind you. It's called customer loyalty.
+D'accord, d'accord ! Il y a un abri sous la colline. Ils me donnent les remèdes, je rapporte du cuivre et des nouvelles de la vieille. C'est eux qui la font tousser, remarque. On appelle ça soigner la clientèle. | All right, all right! There's a Vault under the hill. They give me the remedies, I bring them copper and news of the old woman. They're the ones making her cough, mind you. It's called taking care of your customers.
 - aveu2 {} Ils te les donnent ? Et toi, tu les vends ? | They GIVE them to you? And you SELL them?
-- aveu3 {} Comment on entre dans cet abri ? | How do I get into this vault?
+- aveu3 {} Comment on entre dans cet abri ? | How do I get into this Vault?
 = aveu2
 Bien sûr. S'ils étaient gratuits, elle se méfierait. | Obviously. If they were free, she'd get suspicious.
-- aveu3 {} Comment on entre dans cet abri ? | How do I get into this vault?
+- aveu3 {} Comment on entre dans cet abri ? | How do I get into this Vault?
 = aveu3
 Par les galeries sous l'usine, il y a une trappe. Le mot de passe, c'est "cuivre rouge". Et je ne t'ai rien dit. Ou alors, très cher. | Through the tunnels under the factory, there's a hatch. The password is "red copper". And I never told you. Or if I did, it was very expensive.
-- gratuit {} Désormais, Josette aura ses remèdes pour rien. | From now on, Josette gets her remedies for free.
-- moitie {} Moitié-moitié, et je n'ai rien entendu. | Fifty-fifty, and I heard nothing.
+- gueri {$JOS=3} Josette est guérie. Remballe tes poudres. | Josette's cured. Pack up your powders.
+- gratuit {$JOS!=3} Désormais, Josette aura ses remèdes pour rien. | From now on, Josette gets her remedies for free.
+- moitie {$JOS!=3} Moitié-moitié, et je n'ai rien entendu. | Fifty-fifty, and I heard nothing.
 - . {} On en reparlera. | We'll talk about this later.
 = complice
 Tu n'as rien dit à personne ? Bien. On va pouvoir s'entendre, toi et moi. | You haven't told anyone? Good. You and I can come to an arrangement.
-- gratuit {} Josette aura ses remèdes pour rien, maintenant. | Josette gets her remedies for free now.
-- moitie {} Moitié-moitié, et je n'ai rien entendu. | Fifty-fifty, and I heard nothing.
-- aveu3 {} Rappelle-moi comment on entre dans l'abri. | Remind me how to get into the vault.
+- gueri {$JOS=3} Josette est guérie. Remballe tes poudres. | Josette's cured. Pack up your powders.
+- gratuit {$JOS!=3} Josette aura ses remèdes pour rien, maintenant. | Josette gets her remedies for free now.
+- moitie {$JOS!=3} Moitié-moitié, et je n'ai rien entendu. | Fifty-fifty, and I heard nothing.
+- aveu3 {} Rappelle-moi comment on entre dans l'abri. | Remind me how to get into the Vault.
 - . {} Pas maintenant. | Not now.
+= gueri {$FERDI:=3; xp 250; karma 10}
+Guérie ? Complètement ? Mais on ne guérit pas une cliente, on l'entretient ! ... Bon. Il reste le chien. | Cured? Completely? You don't cure a customer, you maintain her! ... Fine. There's still the dog.
+- . {} Laisse le chien. | Leave the dog alone.
 = gratuit
 Pour rien ? Mais c'est du vol ! Enfin, je veux dire, c'est le contraire, et c'est bien pire ! | For free? But that's theft! I mean, it's the opposite, which is much worse!
 ~ cede/cede_pas 14 20 {} Basile adorerait savoir qui la rend malade. Il a une corde neuve. | Basile would love to know who makes her sick. He's got a brand new rope.
@@ -61,15 +66,17 @@ D'accord ! Pour rien ! Ah, ça me fait mal de le dire. Pour... rien. Voilà. Tu 
 = cede_pas
 Basile ne sait pas faire un noeud. Essaie encore, mais avec de l'argent, cette fois. | Basile can't tie a knot. Try again, but with money this time.
 = moitie {$FERDI:=4; caps 150; xp 150; karma -20}
-Voilà quelqu'un de raisonnable ! Cent cinquante dollars d'avance. Tu vois, on commence par vouloir sauver une vieille dame, et on finit actionnaire. | Now there's a reasonable soul! A hundred and fifty dollars up front. See, you set out to save an old lady and you end up a shareholder.
+Voilà quelqu'un de raisonnable ! Cent cinquante dollars d'avance. Tu vois, on commence par vouloir sauver une vieille dame, et on finit par espérer qu'elle tousse. | Now there's a reasonable soul! A hundred and fifty dollars up front. See, you set out to save an old lady and you end up hoping she coughs.
 = apres
 Les affaires vont mal. Merci de demander. | Business is bad. Thanks for asking.
-? {$FERDI=4} <Mon associé^Mon associée> ! La vieille tousse très bien. Le trimestre s'annonce superbe. | My partner! The old woman's coughing beautifully. It's going to be a superb quarter.
+? {$FERDI=4; $JOS=3} Elle respire, <mon associé^mon associée>. A pleins poumons. Tu nous as ruinés tous les deux, et je ne sais même pas à qui envoyer la facture. | She's breathing, partner. With both lungs. You've ruined us both, and I don't even know who to bill.
+? {$FERDI=4; $PROG<12} <Mon associé^Mon associée> ! La vieille tousse très bien. L'hiver s'annonce superbe. | My partner! The old woman's coughing beautifully. It's going to be a superb winter.
 ? {$PROG=17} Tout le monde a tout entendu ! Tu te rends compte ? Un marchand vit de ce que les gens ne savent pas ! | Everybody heard everything! Do you realize? A trader lives off what people don't know!
-? {$PROG=15} La Confrérie a pris l'abri. Ils ne vendent rien, n'achètent rien, et ils ont l'air heureux. Ces gens me font peur. | The Brotherhood took the vault. They sell nothing, buy nothing, and they look happy. Those people scare me.
+? {$PROG=15} La Confrérie a pris l'abri. Ils ne vendent rien, n'achètent rien, et ils ont l'air heureux. Ces gens me font peur. | The Brotherhood took the Vault. They sell nothing, buy nothing, and they look happy. Those people scare me.
 ? {$PROG=19} La Confrérie m'a proposé un lot de quarante-trois combinaisons bleues, presque neuves. J'ai compté les trous. J'ai refusé. Même moi. | The Brotherhood offered me a batch of forty-three blue jumpsuits, nearly new. I counted the holes. I said no. Even me.
-? {$PROG=18} L'abri achète toujours. Mais ils ne savent plus rien de nous. Hier, j'ai doublé mes prix : ils m'ont cru ! | The vault's still buying. But they don't know a thing about us any more. Yesterday I doubled my prices, and they believed me!
-? {$PROG>=12} L'abri a fermé boutique. Un fournisseur de cent soixante ans d'âge ! Il n'y a plus de valeurs sûres. | The vault went out of business. A supplier a hundred and sixty years old! Nothing's safe any more.
-- . {} Courage. | Hang in there.
+? {$PROG=18} L'abri achète toujours. Mais ils ne savent plus rien de nous. Hier, j'ai doublé mes prix : ils m'ont cru ! | The Vault's still buying. But they don't know a thing about us anymore. Yesterday I doubled my prices, and they believed me!
+? {$PROG=13} L'abri paie les gens directement, maintenant. Sans intermédiaire. L'intermédiaire, c'était moi. | The Vault pays people directly now. No middleman. I was the middleman.
+? {$PROG>=12} L'abri a fermé boutique. Un fournisseur de cent soixante ans d'âge ! Il n'y a plus de valeurs sûres. | The Vault went out of business. A supplier a hundred and sixty years old! Nothing's safe anymore.
+- . {} Je n'achète toujours rien. | I'm still not buying anything.
 + cede,cede_pas,moitie
 - . {} Au revoir. | Goodbye.

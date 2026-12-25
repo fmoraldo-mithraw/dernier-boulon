@@ -1,10 +1,12 @@
-@ BOMANNE | La Manne | The Bounty | ... | ... | none | Manne | Bounty
+@ BOMANNE | La Manne | The Manna | ... | ... | none | Manne | Manna
 ! Un distributeur automatique, au milieu des offrandes. La plaque dit : "Vault-Tec. Site 3. Générosité automatique. Ne pas secouer." | A vending machine surrounded by offerings. The plate reads: "Vault-Tec. Site 3. Automatic generosity. Do not shake."
 * fini {$MANNE>=3}
+* tiede {x(global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)}
 * accueil
 = accueil {$MANNE=0?1}
 Derrière la machine, un tableau de bord : un registre, un sélecteur de destination et un petit voyant qui dit "GRATITUDE", éteint. | Behind the machine there's a control panel: a register, a destination selector and a little light marked "GRATITUDE". It's off.
-- registre {$MANNE<3} [Lire le registre.] | [Read the register.]
+- registre {$MANNE<2; xp 150} [Lire le registre.] | [Read the register.]
+- registre {$MANNE=2} [Relire le registre.] | [Read the register again.]
 - choix {s13>=45} [Ouvrir le sélecteur de destination.] | [Open the destination selector.]
 ~ choix/rate 13 0 {s13<45} [Tripoter le sélecteur de destination.] | [Fiddle with the destination selector.]
 ~ choix/rate 12 0 {} [Lire la notice.] | [Read the manual.]
@@ -13,7 +15,7 @@ Derrière la machine, un tableau de bord : un registre, un sélecteur de destina
 Le voyant clignote, un haut-parleur joue trois notes très gaies, et rien ne bouge. | The light blinks, a loudspeaker plays three very cheerful notes, and nothing moves.
 - accueil {} [Recommencer.] | [Try again.]
 - . {} [Partir.] | [Leave.]
-= registre {$MANNE:=2; xp 150}
+= registre {$MANNE:=2}
 "Retrait, site 5, Dernier Boulon : cuivre, savon, régulateur, un jouet. Livraison, site 3, Providence : cuivre, savon, vingt-neuf jouets. Ecart : frais de dossier." | "Withdrawal, site 5, Last Bolt: copper, soap, regulator, one toy. Delivery, site 3, Providence: copper, soap, twenty-nine toys. Difference: handling fee."
 - accueil {} [Refermer le registre.] | [Close the register.]
 - . {} [Partir.] | [Leave.]
@@ -34,4 +36,8 @@ La machine s'éteint. Pour la première fois en soixante ans, Providence va devo
 - . {} [Partir.] | [Leave.]
 = fini
 Le voyant "GRATITUDE" est toujours éteint. | The "GRATITUDE" light is still off.
+- . {} [Partir.] | [Leave.]
+= tiede {$MANNE=0?1}
+La machine est encore tiède. Quelqu'un a déposé un savon devant, avec un mot : "C'est nous qui vous l'avions donné, n'est-ce pas ?" Le voyant "GRATITUDE" clignote. C'est la pile. | The machine is still warm. Somebody has left a bar of soap in front of it, with a note: "It was us who gave you this, wasn't it?" The "GRATITUDE" light is blinking. It's the battery.
+- registre {$MANNE<2; xp 150} [Lire le registre.] | [Read the register.]
 - . {} [Partir.] | [Leave.]

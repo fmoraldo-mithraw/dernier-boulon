@@ -1,12 +1,13 @@
-@ BOMOISE | Moïse, de Bonne-Entente | Moses, of Goodwill | Enfin ! Quelqu'un qui se décide ! | Finally! Somebody made up their mind! | camp | Moïse | Moses
+@ BOMOISE | Moïse, de Bonne-Entente | Moses, of Harmony | Enfin ! Quelqu'un qui se décide ! | Finally! Somebody made up their mind! | camp | Moïse | Moses
 ! Un vieil homme bien coiffé, avec de la terre sous les ongles. | An old man with neatly combed hair and earth under his fingernails.
 * apres {$LOG>=2}
 * retour {met}
 * accueil
 = accueil {met}
-Bienvenue à Bonne-Entente. Population : moi. On était soixante-deux. Tu es de l'abri ? Tu viens pour ma chambre ? | Welcome to Goodwill. Population: me. There used to be sixty-two of us. Are you from the vault? Is it about my room?
+Bienvenue à Bonne-Entente. Population : moi. On était soixante-deux. Tu es de l'abri ? Tu viens pour ma chambre ? | Welcome to Harmony. Population: me. There used to be sixty-two of us. Are you from the Vault? Is it about my room?
 = retour
 Toujours là. Où veux-tu que j'aille ? Tout le monde est ici. | Still here. Where would I go? Everybody's here.
+? {$BOS=4} Des messieurs en fer creusent. Je leur ai demandé de remettre tout le monde dans l'ordre : ma liste suit les tombes. Le grand a répondu que l'ordre, c'était justement sa spécialité. | Some gentlemen made of iron are digging. I asked them to put everybody back in the right order: my list follows the graves. The big one said order happened to be his specialty.
 + accueil,retour
 - quoi {} Que s'est-il passé, ici ? | What happened here?
 - chambre {} Quelle chambre ? | What room?
@@ -21,32 +22,50 @@ On m'avait dit de dormir dehors, cette nuit-là. Il faisait doux. J'ai trouvé �
 - chambre {} Qui, "on" ? | Who's "they"?
 - retour {} ... | ...
 = chambre
-Ceux de l'abri. Ils ne nous faisaient rien, je devais juste noter. En échange, ils me gardaient une chambre avec l'eau chaude. Quand les autres ont trouvé les micros, je l'ai signalé. C'était mon travail. Vingt-quatre ans que j'attends la clé. | The vault people. They did nothing to us, I just had to take notes. In exchange, they were keeping me a room with hot water. When the others found the microphones, I reported it. It was my job. I've been waiting twenty-four years for the key.
+Ceux de l'abri. Ils ne nous faisaient rien, je devais juste noter. En échange, ils me gardaient une chambre avec l'eau chaude. Quand les autres ont trouvé les micros, je l'ai signalé. C'était mon travail. Vingt-quatre ans que j'attends la clé. | The Vault people. They did nothing to us, I just had to take notes. In exchange, they were keeping me a room with hot water. When the others found the microphones, I reported it. It was my job. I've been waiting twenty-four years for the key.
 - journal {$LOG=1} L'observateur, c'était toi. | You were the observer.
 - retour {} Ils ne viendront pas. | They're not coming.
 = journal
 Le journal ? C'est ma preuve. Sans lui, on dira que je n'ai jamais travaillé. Je te l'échange contre ma chambre. Ou contre trois cents dollars, je suis devenu raisonnable. | The log? It's my proof. Without it, they'll say I never did the work. I'll trade it for my room. Or three hundred dollars, I've become reasonable.
 - donne {c>=300; caps -300} Voilà trois cents dollars. | Here's three hundred dollars.
-- promis {karma -10} La superviseure m'envoie. Votre chambre est prête. [Mentir.] | The overseer sent me. Your room is ready. [Lie.]
+- promis {karma -10} La dirigeante m'a dit : "Sa chambre est prête." [Mentir.] | The Overseer told me: "His room is ready." [Lie.]
 ~ verite/refus 14 10 {} Ils se sont servis de toi, puis ils t'ont oublié. Laisse au moins quelqu'un lire leurs noms. | They used you, then forgot you. At least let somebody read their names.
 - refus {} Tu as tué soixante et une personnes pour une douche. | You killed sixty-one people for a shower.
 - . {} Je reviendrai. | I'll be back.
 = refus
-J'ai rempli un formulaire. C'est tout. C'est toujours tout ce qu'on fait. | I filled in a form. That's all. That's all anybody ever does.
+J'ai rempli un formulaire. C'est tout. C'est toujours tout ce qu'on fait. | I filled out a form. That's all. That's all anybody ever does.
 - journal {} Et ce journal ? | About that log...
 - . {} Reste ici, alors. | Stay here, then.
 = donne {$HLOG:=1; $LOG:=2; give %LOG 1; xp 200; m3:=1}
 Trois cents. Le prix de vingt-quatre ans. Tiens. Tout y est, même ce que je n'ai pas compris. Attention, j'entends des bottes. Ils viennent toujours quand on ouvre ce livre. | Three hundred. The price of twenty-four years. Here. It's all in there, even what I didn't understand. Careful, I hear boots. They always come when that book gets opened.
 = promis {$HLOG:=1; $LOG:=2; give %LOG 1; xp 250; m3:=1}
-Avec l'eau chaude ? Il pleure un peu, puis se recoiffe. "Prends le journal, je n'en ai plus besoin. Je vais les attendre ici, sur le banc. Ils sont en route, non ? J'entends des bottes." | With hot water? He weeps a little, then smooths his hair. "Take the log, I don't need it any more. I'll wait for them here, on the bench. They're on their way, aren't they? I hear boots."
+Avec l'eau chaude ? Il pleure un peu, puis se recoiffe. "Prends le journal, je n'en ai plus besoin. Je vais les attendre ici, sur le banc. Ils sont en route, non ? J'entends des bottes." | With hot water? He weeps a little, then smooths his hair. "Take the log, I don't need it anymore. I'll wait for them here, on the bench. They're on their way, aren't they? I hear boots."
 = verite {$HLOG:=1; $LOG:=2; give %LOG 1; xp 400; karma 10; m3:=1}
 Leurs noms... Je les ai tous écrits, à la fin. Le soir, je leur lis la liste, pour qu'ils ne s'ennuient pas. Prends-le. Et va-t'en vite : j'entends des bottes. | Their names... I wrote them all down, at the end. In the evening I read them the list, so they won't be bored. Take it. And go, quickly: I hear boots.
 + donne,promis,verite
 - . {} Des bottes ? | Boots?
 = apres
 Ils ont envoyé des hommes en armes, mais pas de clé. Bah. Demain, peut-être. | They sent men with guns, but no key. Oh well. Tomorrow, maybe.
+? {$BOS=4} Des messieurs en fer creusent. Ils sont polis : ils remettent les croix. Pas toujours sur les bons. Le soir, je lis la liste deux fois, pour ceux qui ont changé de place. | Some gentlemen made of iron are digging. They're polite: they put the crosses back. Not always on the right people. In the evening I read the list twice, for the ones who got moved.
+? {x((global_var($ONCE) bwand 2097152) != 0)} J'ai la clé. Je l'ai. Je peux y aller quand je veux. C'est pour ça que je reste. | I've got the key. I've got it. I can go whenever I like. That's why I'm staying.
+- clef {x((global_var($ONCE) bwand 512) != 0); fresh 21} La dirigeante m'a donné ta clé. | The Overseer gave me your key.
+- croise {x(party_member_obj(%IRISPID) != 0); fresh 22} Iris aussi écrivait des rapports. | Iris used to write reports too.
+- creuse {$BOS=4} Je ne vois pas qui les a envoyés. [Mentir.] | I can't think who sent them. [Lie.]
 - . {} Demain, peut-être. | Tomorrow, maybe.
 - viens {fresh 1} Viens à Dernier Boulon. Il y a du monde, là-bas. | Come to Last Bolt. There are people there.
 = viens {mark 1; karma 5}
 Du monde ? Et qui leur lirait la liste, le soir ? ... Non. Mais si tu repasses, apporte du café. J'en fais trop, et je n'en ai jamais assez. | People? And who would read them the list, in the evening? ... No. But if you come back this way, bring some coffee. I always make too much, and I never have enough.
 - . {} Je repasserai. | I'll come back.
+= clef {mark 21; xp 600; karma 10}
+Il la tient à deux mains. "Et l'eau, elle est chaude ?" Il fait trois pas vers la route, puis il revient, et il pose la clé sur la tombe de Petit Paul. "Garde-la-moi", dit-il. "J'irai quand ils dormiront." | He holds it in both hands. "And the water, is it hot?" He takes three steps toward the road, then he comes back, and lays the key on Little Paul's grave. "Look after it for me," he says. "I'll go when they're asleep."
+- . {} Ils ont le sommeil lourd. | They're heavy sleepers.
+- . {} ... | ...
+= croise {mark 22; xp 600}
+Ils se regardent comme deux personnes qui portent le même chapeau. "Vous écriviez combien de pages ?" demande Iris. "Une ligne. Et vous ?" "Neuf pages." Il réfléchit. "Alors, vous, on vous lisait." | They look at each other like two people wearing the same hat. "How many pages did you write?" asks Iris. "One line. You?" "Nine pages." He thinks about it. "Then somebody was reading yours."
+- croise2 {} [Les laisser.] | [Leave them to it.]
+= croise2
+Le soir tombe. Il commence la liste. Au douzième nom, elle prend la suite. Elle les prononce tous correctement, ce qui veut dire qu'ils étaient quelque part dans un tiroir. | Evening falls. He starts the list. At the twelfth name, she takes over. She pronounces every one of them correctly, which means they were in a drawer somewhere.
+- . {} [Attendre la fin.] | [Wait for the end.]
+= creuse {karma -5}
+Moi non plus. Mais quand on envoie quelqu'un, on signe quelque chose. Je reconnaîtrais le papier. | Neither can I. But when you send somebody, you sign something. I'd know the paper.
+- . {} Bonne nuit, Moïse. | Good night, Moses.

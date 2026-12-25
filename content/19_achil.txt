@@ -1,6 +1,7 @@
 @ BOACHIL | Achille, côté impair | Achille, the Odd side | C'est signé ! C'est un coup des Pairs ! | It's obvious! This is the Evens' doing! | town | Achille | Achille
 ! Un homme maigre, devant le numéro 1. Il se tient très droit, pour y ressembler. | A thin man in front of number 1. He stands very straight, to look like it.
 * union {$VIS=3}
+* serein {$VIS=4}
 * retour {met}
 * accueil
 = accueil {met}
@@ -11,13 +12,20 @@ Zéro est pair. ... Qui vous envoie ? | Zero is even. ... Who sent you?
 - retour {} Personne. | Nobody.
 = retour
 Achille, numéro 1. Je vous écoute, mais d'une seule oreille. Deux, ça ferait pair. | Achille, number 1. I'm listening, but with one ear only. Two would be even.
+? {$CONA=1} Toujours pas de raid chez les Pairs. J'avais déjà envoyé mes condoléances. Ils m'ont remercié. C'est très humiliant. | Still no raid on the Evens. I'd already sent my condolences. They thanked me. It's very humiliating.
+? {$CONA=2} Un raid très propre. J'ai envoyé mes condoléances à Hortense, en cinq lignes. Un nombre impair. Elle m'a répondu en six. | A very clean raid. I sent Hortense my condolences, in five lines. An odd number. She wrote back in six.
 + accueil,retour
 - pourquoi {} Qu'est-ce que vous reprochez aux Pairs ? | What have you got against the Evens?
 - hortense {} Hortense dit que vous empoisonnez le puits. | Hortense says you poison the well.
 - couple {x(global_var($SEPA) == 1 or global_var($SEPA) == 2)} Zéphyrin quitte sa Paire. Il a besoin d'aide. | Zéphyrin's leaving his Even. He needs help.
 - raid {$CONA=0} Vous auriez besoin d'un service ? | Could you use a favor?
 - idee {$VIS=1} J'ai entendu parler de votre idée. Elle est brillante. | I heard about your idea. It's brilliant.
+- cage {$CAGE>=1} Des Impairs vendent des Pairs à un esclavagiste. | Odds are selling Evens to a slaver.
 - . {} Je m'en vais. | I'm leaving.
+= cage
+Des Impairs, vendre des Pairs ? Calomnie. On en a vendu un. Un seul. En vendre deux, ce serait entrer dans leur jeu. | Odds, selling Evens? Slander. We sold one. Just one. Selling two would be playing their game.
+- retour {} Tout est dans la mesure. | Moderation in all things.
+- . {} Je leur dirai. Dans la cage. | I'll tell them. In the cage.
 = pourquoi
 Ils se croient supérieurs parce qu'ils sont divisibles. Un Impair, lui, reste entier. | They think they're better because they're divisible. An Odd stays whole.
 - retour {} C'est profond. | That's deep.
@@ -28,8 +36,12 @@ C'est faux. C'est elle. On en a encore parlé jeudi, autour d'un café, et on n'
 - retour {} Passons. | Moving on.
 = cafe
 Tous les jeudis, à la cave. Il faut bien coordonner. Si on criait tous les deux le même jour, les gens ne sauraient plus qui écouter. | Every Thursday, in the cellar. Somebody has to coordinate. If we both shouted on the same day, people wouldn't know whom to listen to.
+- serein_ok {i%FIOLE>=1; $VIS<3; take %FIOLE 1; $VIS:=4; $DOSE!=5?7; $LETTRES=1?3; $LETTRES=2?3; xp 700; karma -30} Jeudi, c'est moi qui fais le café. [Y verser la Sérénité-7.] | Thursday, I'll make the coffee. [Pour in the Serenity-7.]
 - retour {} Et les gens le savent ? | Do people know?
 - . {} J'en ai assez entendu. | I've heard enough.
+= serein_ok
+Vous ? C'est aimable. Un sucre, jamais deux. ... Le jeudi, on rit dans la cave. Le vendredi, il y en a pour tout le village. Le samedi, Achille retire le numéro 1 de sa porte, le regarde, et se demande ce que c'était. | You? How kind. One sugar, never two. ... On Thursday there's laughter in the cellar. On Friday there's enough for the whole village. On Saturday Achille takes the number 1 off his door, looks at it, and wonders what it was for.
+- . {} Il était bon, ce café. | That was good coffee.
 = raid
 Trois cents dollars, pour que le Péage rende visite au côté pair. Un raid propre, sans blessés graves. Je veux pouvoir leur envoyer mes condoléances. | Three hundred dollars for the Tollhouse to pay the Even side a visit. A clean raid, no serious injuries. I want to be able to send them my condolences.
 - raid_ok {$CONA:=1; caps 300; area $A_PE} Donnez. | Hand it over.
@@ -46,6 +58,9 @@ Tous ensemble... Une haine plus grande que nous ! Je vois déjà la banderole. O
 = union
 On a gardé la barrière, au cas où. Mais on y a mis des fleurs, côté pair et côté impair. Un nombre égal. Enfin, presque. | We kept the fence, just in case. But we put flowers on it, on the Even side and on the Odd side. An equal number. Well, almost.
 - . {} C'est touchant. | That's touching.
+= serein
+J'avais un numéro, je crois. Quelqu'un avait besoin de bois. ... Vous cherchez Hortense ? C'est la dame qui sourit. Il y en a plusieurs. | I used to have a number, I think. Somebody needed the wood. ... Are you looking for Hortense? She's the lady who's smiling. There are several.
+- . {} Je la trouverai. | I'll find her.
 = couple {$SEPA=2?4; $SEPA=1?3; caps 150; xp 150}
 Je l'avais dit ! Un et un, ça fait deux : c'est comme ça qu'on devient Pair ! Tenez, cent cinquante dollars. Cent cinquante et un, même, pour le principe. ... Non, rendez-moi le un, j'en ai besoin. | I said so! One and one makes two: that's how a man turns Even! Here, a hundred and fifty dollars. Make it a hundred and fifty-one, on principle. ... No, give me back the one, I need it.
 - . {} Il vous remercie. | He says thank you.

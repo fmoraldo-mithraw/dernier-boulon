@@ -13,16 +13,26 @@ Tout au fond des galeries, là où nichait la Grosse. Il y a un interphone à c�
 - . {} Je reviens te raconter. | I'll come back and tell you.
 = vu
 Alors ? Dis-moi que c'est une cave à vin. | Well? Tell me it's a wine cellar.
-- verite {} C'est un abri. On vous étudie depuis des générations. | It's a vault. They've been studying you for generations.
+- verite {} C'est un abri. On vous étudie depuis des générations. | It's a Vault. They've been studying you for generations.
 - mensonge {} Un vieux dépôt. Vide. [Mentir.] | An old storeroom. Empty. [Lie.]
 - . {} Je t'en parlerai plus tard. | I'll tell you later.
-= verite {$DIT:=1; $PORTE:=3; caps 100; xp 300; karma 15}
+= vu_tard {$PORTE:=3; $DIT:=1; xp 100}
+Un abri, hein ? J'ai compris quand ils sont montés me demander où était la douche. Tu aurais pu prévenir. J'aurais augmenté les prix avant. | A Vault, eh? I worked that out when they came up and asked me where the shower was. You could have warned me. I'd have raised my prices first.
+? {$PROG=14} Je sais. On est descendus quand ça n'a plus bourdonné. Je ne te demande pas ce que tu y as fait. Ne me demande pas ce qu'on a remonté. | I know. We went down when the humming stopped. I won't ask what you did there. Don't ask what we brought back up.
+? {$PROG=17} Tu l'as lu à voix haute dans mon puits. J'avais la bouche pleine. La prochaine fois, commence par le maire. | You read it out loud in my well. I had my mouth full. Next time, start with the mayor.
+? {$PROG=19} Un abri ? Tes amis m'ont dit qu'il n'y avait personne. Et toi ? ... Ne réponds pas. J'ai déjà rincé le puits. | A Vault? Your friends told me there was nobody. And you? ... Don't answer. I've already rinsed the well.
+- . {} Voilà. | That's that.
+= vide_plein
+Ton dépôt vide a mangé toute ma soupe. Quarante-trois assiettes. Tu te souviens des cinquante dollars que je t'ai donnés pour ta franchise ? | Your empty storeroom ate all my soup. Forty-three bowls. Remember the fifty dollars I gave you for being honest?
+- . {c>=100; caps -100; $DIT:=1; karma 5} Voilà cent dollars. Avec les intérêts. | Here's a hundred. With interest.
+- . {$DIT:=1; karma -5} Il était vide quand je suis passé<^e>. | It was empty when I looked.
+= verite {$DIT:=1; $PORTE:=3; $PROG=10?1; caps 100; xp 300; karma 15}
 Il s'appuie contre le mur. "Etudier ? L'eau, les rats, la génératrice, le petit Léo... tout ça ?" Il se tait un long moment. "Et dis-moi... ils ont l'eau chaude ?" | He leans against the wall. "Studying us? The water, the rats, the generator, little Léo... all of it?" He says nothing for a long while. "And tell me... do they have hot water?"
 - loyer {} C'est tout ce que ça te fait ? | Is that all you have to say?
 - mandat {$PROG<10} Je peux leur parler en votre nom. | I could talk to them on your behalf.
 - . {} Prends le temps d'y penser. | Take your time.
 = loyer
-J'ai cent bouches à nourrir. La colère, ça ne se mange pas. Mais ça se facture. S'ils nous regardent depuis cent soixante ans, ça fait cent soixante ans de loyer. | I've got a hundred mouths to feed. You can't eat anger. But you can bill for it. If they've been watching us for a hundred and sixty years, that's a hundred and sixty years of rent.
+J'ai cent bouches à nourrir. La colère, ça ne se mange pas. Mais ça se facture. S'ils nous regardent depuis cent soixante ans, ça fait cent soixante ans de loyer. Oui, je sais, le village en a quatre-vingts. Ils ont regardé le terrain. | I've got a hundred mouths to feed. You can't eat anger. But you can bill for it. If they've been watching us for a hundred and sixty years, that's a hundred and sixty years of rent. Yes, I know, the village is only eighty. They watched the land.
 - mandat {$PROG<10} Je peux leur porter la facture. | I could deliver the bill.
 - . {} Je te reconnais bien là. | That's so like you.
 = mandat {$DIT:=2; xp 100}
@@ -39,58 +49,99 @@ Ils sont venus nous protéger. De quoi, ils ne savent pas encore, mais ils sont 
 Tout est calme. Très calme, même. Je me sens d'un optimisme, ces temps-ci... C'est l'air, sans doute. | All's quiet. Very quiet, even. I've been feeling so optimistic lately... Must be the air.
 ? {$PROG=11} Un certain Brandt est passé. Il nous vend l'eau de notre puits, maintenant. En bouteille. Le progrès, il paraît. | A fellow named Brandt came by. He's selling us the water from our own well now. In bottles. Progress, they call it.
 ? {$PROG=12} On a des réfugiés en combinaison bleue. Ils n'ont jamais tenu une pelle, mais ils font de très beaux tableaux. Je leur loue le dortoir. Cher. | We've got refugees in blue suits. They've never held a shovel, but they draw up lovely charts. I'm renting them the dormitory. At a steep price.
-? {$PROG=13} Dernier Boulon, village pilote ! On remplit des formulaires le matin, et on est payés l'après-midi. J'ai mis "plutôt satisfait". Il ne faut pas les gâter. | Last Bolt, pilot village! We fill in forms in the morning and get paid in the afternoon. I put "fairly satisfied". Mustn't spoil them.
-? {$PROG=15} Les gens de l'abri campent dans le dortoir, et des types en armure gardent un trou. Ils nous ont interdit d'approcher, pour notre bien. Et ils ont confisqué ma casserole. | The vault people are camping in the dormitory, and fellows in armor are guarding a hole. They've forbidden us to go near it, for our own good. And they confiscated my saucepan.
+? {$PROG=13} Dernier Boulon, village pilote ! On remplit des formulaires le matin, et on est payés l'après-midi. J'ai mis "plutôt satisfait". Il ne faut pas les gâter. | Last Bolt, pilot village! We fill out forms in the morning and get paid in the afternoon. I put "fairly satisfied". You don't want to spoil them.
+? {$PROG=15} Les gens de l'abri campent dans le dortoir, et des types en armure gardent un trou. Ils nous ont interdit d'approcher, pour notre bien. Et ils ont confisqué ma casserole. | The Vault people are camping in the dormitory, and fellows in armor are guarding a hole. They've forbidden us to go near it, for our own good. And they confiscated my saucepan.
 ? {$PROG=17} On a tout entendu. Dans le puits, en plus : j'étais en train de boire. Le conseil a voté : on ne pardonne pas, mais on demande à être le groupe témoin, la prochaine fois. | We heard everything. Down the well, too: I was having a drink. The council took a vote: we don't forgive, but we'd like to be the control group next time.
 ? {$PROG=19} Tes amis en armure sont venus laver leurs bottes à mon puits. L'eau était rose. J'ai demandé qui il y avait, là-dessous. Ils ont dit : personne. Je leur ai quand même fait payer l'eau. | Your friends in armor came to wash their boots at my well. The water ran pink. I asked who was down there. They said: nobody. I charged them for the water all the same.
 ? {$PROG=18} C'est bizarre. Avant, quand je parlais au puits, j'avais l'impression qu'il écoutait. Maintenant, ce n'est plus qu'un trou. | It's a funny thing. When I used to talk to the well, I felt like it was listening. Now it's just a hole.
 ? {$PROG=16} On a entendu tirer toute la nuit, sous nos pieds. Au matin, des gens en bleu sont remontés, les mains en l'air. On leur a donné de l'eau. On la leur a fait payer, mais on la leur a donnée. | We heard shooting all night, under our feet. In the morning, people in blue came up with their hands in the air. We gave them water. We charged them for it, but we gave it.
-? {$PROG=14} Plus rien ne bourdonne, là-dessous. On a récupéré les ampoules, le savon et neuf baignoires. Personne ici n'a posé de question. Toi non plus, j'imagine. | Nothing hums down there any more. We salvaged the light bulbs, the soap and nine bathtubs. Nobody here asked any questions. Neither did you, I suppose.
+? {$PROG=14} Plus rien ne bourdonne, là-dessous. On a récupéré les ampoules, le savon et neuf baignoires. Personne ici n'a posé de question. Toi non plus, j'imagine. | Nothing hums down there anymore. We salvaged the light bulbs, the soap and nine bathtubs. Nobody here asked any questions. Neither did you, I suppose.
 - retour {} Autre chose. | Something else.
 - . {} Au revoir. | Goodbye.
-= fiole {take %FIOLE 1; $DOSE:=6; xp 300; karma 15}
+= fiole {take %FIOLE 1; $DOSE!=5?6; xp 300; karma 15}
 Et ça rend les gens contents de tout ? Donne. On va la garder sous clé. Pour les réunions du conseil. | And it makes people happy with everything? Give it here. We'll keep it under lock and key. For council meetings.
 - . {} Avec modération. | In moderation.
 = voisins
 Vis-à-Vis se dispute, Providence se félicite et le Péage prend sa part. Des voisins, quoi. | Loggerheads is bickering, Providence is congratulating itself and the Tollhouse is taking its cut. Neighbors, you know.
-? {$MANNE=3; x((game_time / 864000) - global_var($MANNEJ) >= 2)} Des caisses arrivent tous les dimanches ! Du savon, des jouets, du cuivre... On a mis une barrière, parce que des gens de Vis-à-Vis regardaient. Entre nous, je crois qu'on le mérite. Pas comme eux. | Crates come every Sunday! Soap, toys, copper... We've put up a fence, because people from Loggerheads were looking. Between you and me, I think we deserve it. Unlike them.
-? {$RAID=1} On s'est fait piller, jeudi. Très poliment. Ils m'ont laissé un reçu, une enquête de satisfaction et le double de ma propre clé. | We got raided on Thursday. Very politely. They left me a receipt, a satisfaction survey and a copy of my own key.
-? {$RAID=5} On a des gardes, maintenant. Ils ressemblent beaucoup aux pillards de l'an dernier. Je leur ai dit merci, il y en a un qui s'est mis à pleurer. | We've got guards now. They look a lot like last year's raiders. I said thank you, and one of them burst into tears.
-? {$RAID=4} Il paraît que Providence s'est fait piller. C'est affreux. J'ai ri toute la matinée. | I hear Providence got raided. Terrible. I laughed all morning.
+? {$MANNE=3; $PROG!=12; $PROG!=14; $PROG!=15; $PROG!=16; $PROG!=19; x((game_time / 864000) - global_var($MANNEJ) >= 2)} Des caisses arrivent tous les dimanches ! Du savon, des jouets, du cuivre... On a mis une barrière, parce que des gens de Vis-à-Vis regardaient. Entre nous, je crois qu'on le mérite. Pas comme eux. | Crates come every Sunday! Soap, toys, copper... We've put up a fence, because people from Loggerheads were looking. Between you and me, I think we deserve it. Unlike them.
 ? {$VIS=3} Vis-à-Vis s'est réconcilié. Ils défilent tous ensemble, le dimanche, contre Providence. On leur vend les pancartes. | Loggerheads has made up. They march together on Sundays, against Providence. We sell them the signs.
+? {$VIS=4} On est passés à Vis-à-Vis. Ils nous ont tout donné. Les poules, les portes, la clôture. On n'avait rien demandé. ... On y retourne jeudi. | We went over to Loggerheads. They gave us everything. The chickens, the doors, the fence. We hadn't asked for anything. ... We're going back Thursday.
 ? {$MANNE=4; x((game_time / 864000) - global_var($MANNEJ) >= 2)} Il paraît qu'une caisse tombe chaque dimanche au milieu de Vis-à-Vis. Ils ont tracé un trait au milieu de la caisse. | I hear a crate lands in the middle of Loggerheads every Sunday. They've drawn a line down the middle of the crate.
 - retour {} Autre chose. | Something else.
 - . {} Au revoir. | Goodbye.
+= pillards
+On s'est fait piller, jeudi. Très poliment. Ils m'ont rendu le double de ma propre clé, avec un reçu : trois sacs de clous, une lampe, deux ouvriers. J'ai recompté les ouvriers. Il en manque trois. Ils ont promis de corriger le reçu. | We got raided on Thursday. Very politely. They gave me back the copy of my own key, with a receipt: three sacks of nails, one lamp, two workers. I counted the workers again. We're three short. They've promised to correct the receipt.
+? {$RAID=5} On a des gardes, maintenant. Ils ressemblent beaucoup aux pillards de l'an dernier. Je leur ai dit merci, il y en a un qui s'est mis à pleurer. | We've got guards now. They look a lot like last year's raiders. I said thank you, and one of them burst into tears.
+? {$RAID=4} Il paraît que Providence s'est fait piller. C'est affreux. J'ai ri toute la matinée. | I hear Providence got raided. Terrible. I laughed all morning.
+- retour {} Autre chose. | Something else.
+- . {} Au revoir. | Goodbye.
+= dessous
+Des goules. SOUS le village. On ne les voit pas, on ne les sent pas, et la nuit on entend tondre un gazon. ... C'est les meilleurs voisins qu'on ait jamais eus. Ne leur répète pas. | Ghouls. UNDER the village. We can't see them, we can't smell them, and at night we hear somebody mowing a lawn. ... They're the best neighbors we've ever had. Don't tell them I said so.
+? {$LITS=5} Des goules, en bas, avec des formulaires. Il paraît qu'elles répondent "tout à fait satisfait". Elles font baisser nos tarifs. | Ghouls, down there, filling out forms. I'm told they answer "completely satisfied". They're driving our rates down.
+- retour {} Autre chose. | Something else.
+- . {} Au revoir. | Goodbye.
+= phrase {mark 28}
+J'ai dit ça, moi ? "Et en plus" ? C'était important ? ... Alors, j'avais sûrement raison. | Did I say that? "And what's more"? Was it important? ... Then I must have been right.
+- retour {} Quelqu'un attend la suite. | Somebody's waiting for the rest.
+- . {} Je transmettrai. | I'll pass it on.
 = neuf
 Assieds-toi. Tu veux la version courte, ou tu as une soirée devant toi ? | Have a seat. Do you want the short version, or have you got all evening?
+? {$EAU=1} Assieds-toi. Ce qu'il y a de neuf ? Rien que du bon. On a perdu deux brahmines, un toit et la recette du mois. Quelle belle semaine. | Have a seat. What's new? Nothing but good things. We lost two brahmin, a roof and the month's takings. What a lovely week.
+? {$DOSE=6} Assieds-toi. Le conseil vient de finir : quatre minutes, à l'unanimité, et on s'est embrassés. Je ne sais plus ce qu'on a voté. J'ai signé. | Have a seat. The council's just finished: four minutes, unanimous, and everybody hugged. I can't remember what we voted on. I signed it.
 - voisins {x(global_var($MANNE) >= 1 or global_var($RAID) >= 1 or global_var($VIS) >= 1 or global_var($PRUD) >= 1)} Et les voisins ? | What about the neighbors?
-- bos {$BOS>=1; $BOS<3} Et ces types en armure ? | What about those fellows in armor?
+- vide_plein {$PORTE=3; $DIT=0; x(global_var($PROG) == 12 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 17)} Pour ce dépôt vide... | About that empty storeroom...
+- pillards {x(global_var($RAID) == 1 or global_var($RAID) == 4 or global_var($RAID) == 5)} Et du côté du Péage ? | And over at the Tollhouse?
+- dessous {x(global_var($LITS) == 2 or global_var($LITS) == 5)} Et l'abri, il est de nouveau habité ? | So there's somebody in the Vault again?
+- phrase {fresh 28; x(global_var($PROG) == 12 or global_var($PROG) >= 15)} L'autre jour, au puits, tu disais : "Et en plus..." | The other day, at the well, you were saying: "And what's more..."
+- bos {$PORTE>=1; $BOS<3} Et ces types en armure ? | What about those fellows in armor?
 - apres {$PROG>=10} Comment va le village ? | How's the village?
-- petition {$PETI=0} C'est quoi, cette feuille avec des croix ? | What's that sheet with all the crosses on it?
+- petition {$PETI=0} C'est quoi, cette feuille avec des croix ? | What's that sheet with all the X's on it?
 - copie {$PETI=2} J'ai la réponse de Neuf-Cents. | I've got Nine Hundred's answer.
 - partis {$PETI=3} Les goules sont parties. [Mentir.] | The ghouls have left. [Lie.]
 - retour {} Une autre fois. | Another time.
 + accueil,retour
-- neuf {x(global_var($MANNE) >= 1 or global_var($RAID) >= 1 or global_var($VIS) >= 1 or global_var($PRUD) >= 1 or global_var($BOS) == 1 or global_var($PROG) >= 10 or global_var($PORTE) >= 1 or global_var($PETI) >= 1)} Quoi de neuf ? | What's new?
+- neuf {x(global_var($EAU) == 1 or global_var($DOSE) == 6 or global_var($MANNE) >= 1 or global_var($RAID) >= 1 or global_var($VIS) >= 1 or global_var($PRUD) >= 1 or global_var($BOS) == 1 or global_var($PROG) >= 10 or global_var($PORTE) >= 1 or global_var($PETI) >= 1)} Quoi de neuf ? | What's new?
 - trappe {$RATS=3; $PORTE=0} Tout va bien, sans les rats ? | Everything all right without the rats?
 - trappe_ok {$PORTE=1} Où est la trappe, déjà ? | Where's that hatch again?
-- vu {$PORTE=2; $PROG>=1} J'ai vu ce qu'il y a sous la trappe. | I've seen what's under the hatch.
-- mandat {$DIT=1; $PROG<10} Veux-tu que je parle à l'abri pour vous ? | Want me to talk to the vault for you?
+- vu {$PORTE=2; x((global_var($PROG) >= 1 and global_var($PROG) < 12) or global_var($PROG) == 18)} J'ai vu ce qu'il y a sous la trappe. | I've seen what's under the hatch.
+- vu_tard {$PORTE=2; $PROG>=12; $PROG!=18} Pour la trappe... | About the hatch...
+- mandat {$DIT=1; $PROG<10} Veux-tu que je parle à l'abri pour vous ? | Want me to talk to the Vault for you?
 - fiole {i%FIOLE>=1} On m'a payé pour verser ça dans ton puits. | I was paid to pour this into your well.
 = petition
-Une pétition ! C'est la première fois que toute la vallée est d'accord. Les Pairs, les Impairs, Providence, et même les pillards. On demande aux goules de Neuf-Cents d'aller mourir plus loin. Poliment. Seulement, personne ne veut la porter : il paraît qu'elles offrent de la tarte. | A petition! It's the first time the whole valley's agreed on anything. The Evens, the Odds, Providence, even the raiders. We're asking the ghouls of Nine Hundred to go and die further away. Politely. Only nobody wants to deliver it: they say they offer you pie.
+Une pétition ! C'est la première fois que toute la vallée est d'accord. Les Pairs, les Impairs, Providence, et même les pillards. On demande aux goules de Neuf-Cents d'aller mourir plus loin. Poliment. Seulement, personne ne veut la porter : il paraît qu'elles offrent de la tarte. | A petition! It's the first time the whole valley's agreed on anything. The Evens, the Odds, Providence, even the raiders. We're asking the ghouls of Nine Hundred to go die someplace farther off. Politely. Trouble is, nobody wants to deliver it: word is they give you pie.
 - porte {$PETI:=1; area $A_NC} Je la porte. | I'll deliver it.
 - fait {} Qu'est-ce qu'elles vous ont fait ? | What did they do to you?
 - retour {} Sans moi. | Count me out.
 = fait
 A nous ? Rien. Elles ont bâti le village, creusé le puits et soigné ma mère. Mais tu les as VUES ? | To us? Nothing. They built the village, dug the well and nursed my mother. But have you SEEN them?
+- aieul {} Je croyais que c'était ton grand-père. | I thought that was your grandfather.
 - porte {$PETI:=1; area $A_NC} Donne-moi ça. | Give me that.
 - retour {} Pas encore. | Not yet.
+= aieul
+Mon grand-père a trouvé le boulon. Elles ont construit le reste autour. On a nommé le village d'après notre part du travail. | My grandfather found the bolt. They built the rest around it. We named the village after our share of the work.
+- porte {$PETI:=1; area $A_NC} Donne-moi cette feuille. | Give me that sheet.
+- retour {} C'est un beau boulon. | It's a nice bolt.
+= peaux
+C'était dix, au début. Ils ont dit oui trop vite. | It was ten, at first. They said yes too quickly.
+~ peaux_ok/peaux_non 15 0 {mark 26} Ce sera de nouveau dix. Je sais compter, maintenant. | It's ten again, starting now. I've learned to count.
+- peaux_tais {mark 26; caps 100; karma -15} Cent dollars, et je ne sais plus compter. | A hundred dollars, and I've forgotten how to count.
+- retour {} On meurt de faim, là-haut. | We're starving, up there.
+= peaux_ok {xp 300; karma 15}
+Dix ! ... Une tribu qui sait compter. C'est la fin du commerce. Bon, dix. Mais ne leur apprends pas à lire. | Ten! ... A tribe that can count. It's the end of trade. All right, ten. But don't teach them to read.
+- . {} Trop tard. | Too late.
+= peaux_non
+Tu sais compter jusqu'à dix, et moi jusqu'à vingt. C'est moi qui ai les pointes. | You can count to ten, and I can count to twenty. And I'm the one with the spearheads.
+- . {} Garde tes pointes. | Keep your spearheads.
+= peaux_tais
+Voilà. Tu vois, toi aussi, tu as dit oui trop vite. J'aurais donné deux cents. | There. You see, you said yes too quickly too. I'd have given two hundred.
+- . {} C'est de famille. | It runs in the family.
++ arroyo
+- peaux {fresh 26} Vingt peaux ? Pour une pointe ? | Twenty hides? For one spearhead?
 = porte
-C'est à l'ouest, derrière la montagne. On les a mises là pour ne pas les voir. Ne touche à rien. Enfin, si la tarte est aux pommes, rapporte-m'en une part. | It's to the west, behind the mountain. We put them there so we wouldn't have to look at them. Don't touch anything. Although, if it's apple pie, bring me back a slice.
+C'est à l'ouest, derrière la montagne. On les a mises là pour ne pas les voir. Ne touche à rien. Enfin, si la tarte est aux pommes, rapporte-m'en une part : je n'ai jamais vu de pomme. | It's to the west, behind the mountain. We put them there so we wouldn't have to look at them. Don't touch anything. Although, if it's apple pie, bring me back a slice: I've never seen an apple.
 - . {} Quel courage. | Such bravery.
 = copie {$PETI:=5; xp 600; karma 15}
-Quatre sur vingt ? "Peut mieux faire" ? ... Attends. Je connais cette écriture. Elle est sur le mur de ma chambre, en dessous des centimètres. C'est ELLE, la dame Dolorès ? Elle me donnait des bonbons ! ... On va s'excuser. Dis, "excuses", ça prend un X ? | Four out of twenty? "Could do better"? ... Wait. I know that handwriting. It's on my bedroom wall, under the inches. SHE's old Miss Dolores? She used to give me candy! ... We'll apologize. Say, is there an X in "excuse us"?
+Quatre sur vingt ? "Peut mieux faire" ? ... Attends. Je connais cette écriture. Elle est sur le mur de ma chambre, en dessous des centimètres. C'est ELLE, la dame Dolorès ? Elle me donnait des bonbons ! ... On va s'excuser. Dis, "excuses", ça prend un X ? | Four out of twenty? "Needs improvement"? ... Wait. I know that handwriting. It's on my bedroom wall, under the inches. SHE's old Miss Dolores? She used to give me candy! ... We'll apologize. Say, is there an X in "excuse us"?
 - . {} Demande-lui. | Ask her.
 = partis {$PETI:=4; xp 200}
 Parties ! Enfin ! On va fêter ça ! ... Dis, tu ne sais pas qui répare les pompes, maintenant ? Et la génératrice ? Et mes dents ? | Gone! At last! This calls for a party! ... Say, you wouldn't know who fixes pumps now, would you? And the generator? And my teeth?
@@ -98,29 +149,30 @@ Parties ! Enfin ! On va fêter ça ! ... Dis, tu ne sais pas qui répare les pom
 +Firmin
 = abri
 Des gens enfermés depuis cent soixante ans, qui n'ont jamais rien acheté ? Quarante-trois clients neufs ? Dis-moi... ils font quelle pointure ? | People locked up for a hundred and sixty years who've never bought anything? Forty-three brand new customers? Tell me... what shoe size are they?
-- abri2 {} C'est eux qui ont attiré Léo en bas. | They're the ones who lured Léo down there.
+? {x(global_var($PROG) == 14 or global_var($PROG) == 19)} Quarante-trois clients, et pas un seul n'aura rien acheté. J'avais commandé des chaussettes. | Forty-three customers, and not one of them ever bought a thing. I'd ordered socks.
+- abri2 {$LEO=3; $PROG!=14; $PROG!=19} C'est eux qui ont attiré Léo en bas. | They're the ones who lured Léo down there.
 - retour {} Autre chose. | Something else.
 = abri2
 Il pose son balai. "Léo ?" Il le reprend. "Alors ce sera le double. Le triple pour les bottes." | He puts down his broom. "Léo?" He picks it up again. "Then it'll be double. Triple for boots."
 - retour {} Autre chose. | Something else.
 - . {} A plus tard. | See you later.
 + accueil,retour
-- abri {$DIT>=1} Tu es au courant, pour l'abri ? | Have you heard about the vault?
+- abri {$DIT>=1} Tu es au courant, pour l'abri ? | Have you heard about the Vault?
 = autour {area $A_VV; area $A_PR; area $A_PE}
 Le Péage, sur la route du sud : demande un reçu. Vis-à-Vis, plus bas, à l'ouest : deux moitiés, deux prix. Providence, tout au sud : n'achète rien là-bas, c'est mes propres casseroles, trois fois plus cher. Et derrière la montagne, il y a Neuf-Cents, mais on n'en parle pas. | The Tollhouse, on the road south: get a receipt. Loggerheads, further down, to the west: two halves, two prices. Providence, all the way south: don't buy anything there, it's my own saucepans at triple the price. And behind the mountain there's Nine Hundred, but we don't talk about that.
 - retour {} Autre chose. | Something else.
 - . {} A plus tard. | See you later.
 - goules {$PETI=0} Pourquoi on n'en parle pas ? | Why don't you talk about it?
 = goules {area $A_NC}
-Des goules. Je n'ai rien contre, note bien. J'en connais une qui paie comptant. Mais si tu y vas, ne me dis pas bonjour en revenant. | Ghouls. I've nothing against them, mind you. I know one who pays cash. But if you go there, don't say hello to me on your way back.
+Des goules. J'en connais une qui paie comptant. Je prends les billets avec une pince. Mais si tu y vas, ne me dis pas bonjour en revenant. | Ghouls. I know one who pays cash. I pick up the bills with tongs. But if you go there, don't say hello to me on your way back.
 - retour {} Autre chose. | Something else.
 = pompe
 Un cousin de Ferdinand. Un artiste ! Huit verres par jour, je bois. Je n'ai jamais été malade. | A cousin of Ferdinand's. An artist! I drink eight glasses a day. Never been sick.
 - pompe2 {$POMP:=2; xp 200} C'est une goule. Hubert, de Neuf-Cents. | It was a ghoul. Hubert, from Nine Hundred.
 - retour {} A la santé du cousin. | Here's to the cousin.
 = pompe2
-Il recrache. Il court. On entend des cris, puis la pompe qui s'arrête. Trois heures passent. On entend de nouveau la pompe. "On a voté", dit Firmin en revenant. "La pompe est innocente. Et puis, ce n'est peut-être pas une VRAIE goule. Il est peut-être juste vieux." Il se ressert un verre. | He spits it out. He runs off. There's shouting, then the pump stops. Three hours go by. The pump starts again. "We took a vote", says Firmin when he comes back. "The pump is innocent. And maybe he's not a REAL ghoul. Maybe he's just old." He pours himself another glass.
-- . {} A la vôtre. | Cheers.
+Il recrache. Il court. On entend des cris, puis la pompe qui s'arrête. Trois heures passent. On entend de nouveau la pompe. "On a voté", dit Firmin en revenant. "La pompe est innocente. Et puis, ce n'est peut-être pas une VRAIE goule. Il est peut-être juste vieux." Il se ressert un verre. | He spits it out. He runs off. There's shouting, then the pump stops. Three hours go by. The pump starts again. "We took a vote," says Firmin when he comes back. "The pump is innocent. And maybe he's not a REAL ghoul. Maybe he's just old." He pours himself another glass.
+- . {} A la tienne. | Cheers.
 + nouvelles
 - autour {} Et les villages du coin ? | What about the villages nearby?
 - pompe {$POMP=1} Tu sais qui a réparé la pompe du village ? | Do you know who fixed the village pump?
@@ -134,6 +186,10 @@ Qu'elle revienne. Avec les neuf pages. Je veux savoir ce qu'une inconnue a vu ch
 - aveu {$AVEU=1; x(party_member_obj(%IRISPID) != 0)} Quelqu'un voudrait te parler. | Somebody would like to talk to you.
 - aveu2 {$AVEU=2} Et Iris ? | What about Iris?
 - pages {$AVEU=5; x(party_member_obj(%IRISPID) != 0)} Iris a apporté les neuf pages. | Iris has brought the nine pages.
+- balai {$IRIS=7; $AVEU=7} Iris ne viendra plus. | Iris won't be coming anymore.
+= balai
+Elle ne vient pas balayer ? ... Laisse le balai dehors. De gauche à droite, le vent s'en charge. | She's not coming to sweep? ... Leave the broom outside. Left to right, the wind will see to it.
+- . {} [Laisser le balai.] | [Leave the broom.]
 = pages {$AVEU:=6; xp 1000; karma 10}
 Iris lit. Firmin écoute, le balai à l'envers. A la page quatre, il l'arrête. "Non. Je ne le compte pas trois fois. Je le compte jusqu'à ce qu'il rie." Elle sort son crayon. "Je peux corriger ?" Il réfléchit longtemps. "On vous laissait corriger, en bas ?" | Iris reads. Firmin listens, holding his broom upside down. On page four he stops her. "No. I don't count him three times. I count him until he laughs." She takes out her pencil. "May I correct that?" He thinks for a long time. "Did they let you correct things, down there?"
 - pages2 {} Et alors, Firmin ? | Well, Firmin?
@@ -143,24 +199,38 @@ Alors, c'est bien écrit. Ca ne change rien. Elle balaiera devant la boutique qu
 +Odile
 = abri
 Ils ont grillé mon régulateur exprès ? Pour voir ? ... Je vais leur envoyer la facture. Et mes ouvriers. Et combien ils le paient, le cuivre ? | They blew my regulator on purpose? Just to see? ... I'll send them the bill. And my workers. And how much do they pay for copper?
+? {x(global_var($PROG) == 14 or global_var($PROG) == 19)} Ils ont grillé mon régulateur exprès ? ... Et maintenant, à qui j'envoie la facture ? | They blew my regulator on purpose? ... And who do I send the bill to now?
 - retour {} Autre chose. | Something else.
 - . {} Au revoir. | Goodbye.
 + accueil,retour
-- abri {$DIT>=1} Tu as su, pour l'abri ? | Did you hear about the vault?
+- abri {$DIT>=1} Tu as su, pour l'abri ? | Did you hear about the Vault?
 +Nino
 = caravanier {$FERDI=0?1}
 Ferdinand. Il est toujours près de l'enclos, avec son sac. Il avait le remède dans la poche le jour même où elle a commencé à tousser. J'ai trouvé ça... C'était un coup de chance, non ? | Ferdinand. He's always by the corral, with his bag. He had the cure in his pocket the very day she started coughing. I thought that was... It was a stroke of luck, right?
-- . {} Je vais lui poser la question. | I'll go and ask him.
+- . {} Je vais lui poser la question. | I'll go ask him.
 = abri
-Ils ont rendu ma grand-mère malade pour voir si j'allais voler ? ... Et j'ai volé. Ils ont dû être contents. Ils ont dû cocher une case. | They made my grandmother sick to see if I'd steal? ... And I did. They must have been pleased. They must have ticked a box.
-- . {} Tu l'as fait pour elle. Ca, ils n'avaient pas de case pour ça. | You did it for her. They had no box for that.
+Ils ont rendu ma grand-mère malade pour voir si j'allais voler ? ... Et j'ai volé. Ils ont dû être contents. Ils ont dû cocher une case. | They made my grandmother sick to see if I'd steal? ... And I did. They must have been pleased. They must have checked a box.
+- . {} Ils avaient parié sur toi. Tu as fait des heureux. | They'd bet on you. You made some people very happy.
 - . {} C'est à peu près ça. | That's about it.
 + aveu,attend,promis,sauve
 - caravanier {$FERDI=0} Qui est ce caravanier ? | Who's this trader?
-- abri {$DIT>=1} C'est l'abri qui rendait Josette malade. | It was the vault that made Josette sick.
+- abri {$DIT>=1} C'est l'abri qui rendait Josette malade. | It was the Vault that made Josette sick.
 +Josette
 = remede {take %REMEDE 1; $JOS:=3; xp 350; karma 25}
 Elle boit d'un trait. "Oh ! On dirait de la menthe... et un peu de honte." Elle respire à fond, une fois, deux fois. "Tiens. J'avais oublié que ça allait jusqu'en bas." | She drinks it in one go. "Oh! It tastes of mint... and a little shame." She takes a deep breath, then another. "Well now. I'd forgotten it goes all the way down."
 - . {} Respirez, Josette. | Just breathe, Josette.
 + accueil,retour
-- remede {i%REMEDE>=1} Buvez ça. C'est le vrai remède, cette fois. | Drink this. It's the real cure this time.
+- remede {i%REMEDE>=1; $JOS<3} Buvez ça. C'est le vrai remède, cette fois. | Drink this. It's the real cure this time.
+= ancetre
+Ton grand-père ? ... Il a payé l'eau avec des capsules. Ma mère les a gardées toute sa vie : elle attendait que ça remonte. N'en dis rien à Basile, il te demanderait la différence. | Your grandfather? ... He paid for the water in caps. My mother kept them all her life: she was waiting for them to go back up. Don't tell Basile, he'd ask you for the difference.
+- retour {} Il buvait beaucoup, pour un héros. | He drank a lot, for a hero.
+- . {} Gardez la monnaie. | Keep the change.
++ vieux
+- ancetre {} C'était mon grand-père. | He was my grandfather.
++Leo
+= jouet
+Il était au pied de l'échelle, tout neuf, avec une étiquette bleue. Je suis descendu voir s'il y en avait d'autres. | It was at the foot of the ladder, brand new, with a blue tag on it. I went down to see if there were anymore.
+- retour {} Et il y en avait ? | And were there?
+- . {} Garde-le bien. | Hang on to it.
++ accueil,retour
+- jouet {} D'où sort ce jouet ? | Where did that toy come from?

@@ -1,6 +1,6 @@
-@ BOFELIC | Dame Félicité, de Providence | Dame Félicité, of Providence | Vous frappez le mérite en personne ! | You are striking merit itself! | town | Dame Félicité | Dame Félicité
-! Une femme en robe impeccable. Elle vous regarde comme on regarde une tache. | A woman in a spotless dress. She looks at you the way people look at a stain.
-* coupe {$MANNE>=3; $MANNE<6; x((game_time / 864000) - global_var($MANNEJ) >= 2)}
+@ BOFELIC | Dame Félicité, de Providence | Sister Felicity, of Providence | Vous frappez le mérite en personne ! | You are striking merit itself! | town | Dame Félicité | Sister Felicity
+! Une femme en robe impeccable. Elle te regarde comme on regarde une tache. | A woman in a spotless dress. She looks at you the way people look at a stain.
+* coupe {x((global_var($MANNE) >= 3 and ((game_time / 864000) - global_var($MANNEJ)) >= 2) or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)}
 * retour {met}
 * accueil
 = accueil {met}
@@ -12,22 +12,22 @@ Encore vous. Avez-vous mérité quelque chose, depuis la dernière fois ? | You 
 - autres {} Vous partagez avec les autres villages ? | Do you share with the other villages?
 - lazare {$LAZ=1} Pourquoi avez-vous chassé Lazare ? | Why did you drive Lazare out?
 - remede {$LAZ=2; i%REMEDE>=1} J'ai le flacon. | I have the bottle.
-- origine {$MANNE=2} Vos caisses, c'est ce que l'abri vole à Dernier Boulon. | Your crates are what the vault steals from Last Bolt.
+- origine {$MANNE=2} Vos caisses, c'est ce que l'abri vole à Dernier Boulon. | Your crates are what the Vault steals from Last Bolt.
 - . {} Au revoir. | Goodbye.
 = manne {$MANNE=0?1}
-Le Ciel. Tous les dimanches, la Manne s'illumine, et les caisses sont là. Du savon, du cuivre, des jouets, des remèdes. Nous ne remercions pas. Remercier, ce serait avouer qu'on en doutait. | Heaven. Every Sunday the Bounty lights up, and there are the crates. Soap, copper, toys, remedies. We don't say thank you. That would mean admitting we ever doubted it.
+Le Ciel. Tous les dimanches, la Manne s'illumine, et les caisses sont là. Du savon, du cuivre, des jouets, des remèdes. Nous ne remercions pas. Remercier, ce serait avouer qu'on en doutait. | Heaven. Every Sunday the Manna lights up, and there are the crates. Soap, copper, toys, remedies. We don't say thank you. That would mean admitting we ever doubted it.
 - retour {} C'est bien commode. | How convenient.
-- . {} Je vais aller voir cette Manne. | I'll go and see this Bounty.
+- . {} Je vais aller voir cette Manne. | I'll go see this Manna.
 = autres
 Nous leur vendons le surplus, au triple. Donner, ce serait les priver du mérite de gagner. Nous tenons énormément à leur mérite. | We sell them the surplus, at triple the price. Giving would deprive them of the merit of earning. We care deeply about their merit.
 - retour {} Quelle délicatesse. | How thoughtful.
 - . {} J'ai compris. | I get it.
 = lazare
-Il tousse. Quand on tousse, ici, c'est qu'on ne mérite plus. La règle est la même pour... Elle s'arrête, une main sur la bouche, toute rouge. "C'est la poussière." | He coughs. If you cough around here, it means you no longer deserve. The rule is the same for... She stops, a hand over her mouth, bright red. "It's the dust."
+Il tousse. Quand on tousse, ici, c'est qu'on ne mérite plus. La règle est la même pour... Elle s'arrête, une main sur la bouche, toute rouge. "C'est la poussière." | He coughs. Around here, a cough means you've stopped deserving. The rule is the same for... She stops, a hand over her mouth, bright red. "It's the dust."
 - tousse {} Vous toussez aussi. | You're coughing too.
 - retour {} A vos souhaits. | Bless you.
 = tousse {$LAZ:=2; xp 100}
-Plus bas ! ... Si les autres l'apprennent, je dormirai à côté de lui. L'abri... le Ciel a sûrement un remède. Six cents dollars pour un flacon. Un seul : pour Lazare, ce serait du gaspillage. | Keep your voice down! ... If the others find out, I'll be sleeping next to him. The vault... Heaven must have a cure. Six hundred dollars for one bottle. Just the one: for Lazare it would be a waste.
+Plus bas ! ... Si les autres l'apprennent, je dormirai à côté de lui. L'abri... le Ciel a sûrement un remède. Six cents dollars pour un flacon. Un seul : pour Lazare, ce serait du gaspillage. | Keep your voice down! ... If the others find out, I'll be sleeping next to him. The Vault... Heaven must have a cure. Six hundred dollars for one bottle. Just the one: for Lazare it would be a waste.
 - . {} Je vais voir ce que je trouve. | I'll see what I can find.
 = remede
 Donnez. Vite, avant l'office. | Give it to me. Quickly, before the service.
@@ -48,7 +48,12 @@ Vraiment ? ... Alors, Dernier Boulon le méritait moins que nous. Vous voyez : t
 - retour {} Rien ne vous arrête. | Nothing stops you, does it?
 - . {} Incroyable. | Unbelievable.
 = coupe
-Trois dimanches sans caisse. Les plus pieux accusent les plus gourmands. On a déjà chassé neuf personnes. Il faut bien que ce soit la faute de quelqu'un. | Three Sundays without a crate. The most pious are blaming the greediest. We've already driven out nine people. It has to be somebody's fault.
+Un dimanche sans caisse. Un seul ! Les plus pieux accusent déjà les plus gourmands, et on a chassé neuf personnes. Il faut bien que ce soit la faute de quelqu'un. | One Sunday without a crate. Just one! The most pious are already blaming the greediest, and we've driven out nine people. It has to be somebody's fault.
 - lazare {$LAZ=1} Et Lazare, pourquoi l'avoir chassé ? | And Lazare, why did you drive him out?
 - remede {$LAZ=2; i%REMEDE>=1} J'ai votre flacon. | I have your bottle.
+- chasses {} Et vous avez commencé par qui ? | And who did you start with?
 - . {} Et si vous travailliez ? | What if you worked?
+= chasses
+Par les plus maigres. Ils avaient l'air d'avoir quelque chose à se reprocher. | The thinnest. They looked like they had something on their conscience.
+- coupe {} C'est la faim. | That's hunger.
+- . {} Imparable. | Flawless.

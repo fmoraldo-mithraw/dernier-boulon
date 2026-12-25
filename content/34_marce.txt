@@ -1,0 +1,43 @@
+@ BOMARCE | Marcel, retraité de la presse | Marcel, retired from the press | Touche pas à la bouteille ! | Hands off the bottle! | town | Marcel | Marcel
+! Un vieux, assis contre un mur. Il lui reste quatre doigts, et il les a tous mis autour d'une bouteille. | An old man sitting against a wall. He's got four fingers left, and he's put them all around a bottle.
+* retour {met}
+* accueil
+= accueil {met}
+T'as pas soif ? Moi si. Marcel. Trente ans aux presses. J'y ai laissé six doigts, et j'ai demandé la retraite. Odile a compté ce qui restait. Elle a dit : encore quatre ans. | You thirsty? I am. Marcel. Thirty years on the presses. I left six fingers in there, and I asked to retire. Odile counted what was left. She said: four more years.
+= retour
+Ah, c'est toi. Ou l'autre. Asseyez-vous tous les deux. | Oh, it's you. Or the other one. Sit down, both of you.
++ accueil,retour
+- goutte {c>=5; caps -5} Qu'est-ce que tu bois ? [Lui payer un verre, 5 $] | What are you drinking? [Buy him one, $5]
+- achat {c>=20; caps -20; give 125 1} Vends-moi une bouteille. [20 $] | Sell me a bottle. [$20]
+- jet {} Pas de Jet, dans le coin ? | Any Jet around here?
+- odile {} Odile dit que tu bois ta paye. | Odile says you drink your wages.
+- . {} Fais attention à tes doigts. | Mind your fingers.
+= goutte
+C'est du refroidissement de la cuve numéro deux. Je le passe dans un bas. Si tu y vois encore après le deuxième verre, c'est que la cuvée est ratée. ... Tu m'as payé un coup, je te dois un secret. Lequel tu veux ? | It's coolant from vat number two. I strain it through a stocking. If you can still see after the second glass, it's a bad batch. ... You bought me a drink, I owe you a secret. Which one do you want?
+- puits {} Un gros. | A big one.
+- goule {} Un sale. | A dirty one.
+- cave {} Un vrai. | A true one.
+- retour {} Garde-le pour demain. | Save it for tomorrow.
+= puits
+Y a quelqu'un dans le puits. Je te jure. Il parle pas, il écoute. Un soir, je lui ai raconté ma vie, et quand j'ai fini, j'ai entendu qu'on tournait une page. Tout le monde rigole, quand je le dis. | There's somebody in the well. I swear. He don't talk, he listens. One night I told him my life story, and when I was done, I heard somebody turn a page. Everybody laughs when I tell 'em.
+? {$PROG=17} Y avait quelqu'un dans le puits ! Je l'avais dit ! Trente ans que je le dis ! ... Ils ont fait un silence, et puis ils ont dit que j'étais quand même saoul. | There WAS somebody in the well! I told 'em! Thirty years I've been telling 'em! ... They went quiet for a bit, and then they said I was still drunk.
+? {x(global_var($PROG) >= 12)} Y a plus personne dans le puits. Je lui ai raconté la fin de ma vie, hier. Pas une page. Ca m'a fichu le cafard. | There's nobody in the well anymore. I told him the end of my life story yesterday. Not a single page. Gave me the blues.
+= goule
+La pompe, c'est une goule qui la répare. La nuit. Je l'ai vue comme je te vois. Un peu mieux, même. Je lui ai offert un verre. Elle m'a rendu un doigt. C'était pas un des miens. | That pump, it's a ghoul who fixes it. At night. I saw him plain as I see you. Plainer, even. I offered him a glass. He gave me back a finger. It wasn't one of mine.
+= cave {$FERDI=0?1}
+Ferdinand, le caravanier. Il descend à la cave avec du cuivre, et il remonte avec des flacons. Par l'échelle ! Y a des flacons qui poussent, dans la cave ? ... Voilà. Celui-là, il est vrai. Dommage, c'est le seul que personne me demande. | Ferdinand, the trader. He goes down the cellar with copper, and he comes up with bottles. By the ladder! Do bottles grow in cellars? ... There. That one's true. Shame, it's the only one nobody ever asks for.
++ puits,goule,cave
+- goutte {c>=5; caps -5} Encore un. [5 $] | One more. [$5]
+- retour {} Tu devrais boire moins. | You should drink less.
+- . {} Je me lève doucement. | I'm getting up slowly.
+= achat
+Tiens. Bois assis. Et si tu vois quelqu'un que t'as pas vu depuis longtemps, lui réponds pas. | Here. Drink it sitting down. And if you see somebody you haven't seen in a long time, don't answer him.
+- . {} Merci, Marcel. | Thanks, Marcel.
+= jet
+Mon frère y a touché, à Redding. La première semaine, il faisait le travail de trois hommes. La deuxième, il a vendu ses bottes. La troisième, il a vendu les miennes. Non, moi, je bois. C'est plus lent, on profite. | My brother tried it, up in Redding. The first week he did the work of three men. The second, he sold his boots. The third, he sold mine. No, I drink. It's slower, you get to enjoy it.
+- retour {} Et ton frère ? | And your brother?
+- . {} A ta santé. | Your health.
+= odile
+C'est faux ! Elle me paie pas assez pour ça. | That's a lie! She doesn't pay me enough for that.
+- retour {} Et qui paie, alors ? | So who does pay?
+- . {} Au revoir, Marcel. | Goodbye, Marcel.

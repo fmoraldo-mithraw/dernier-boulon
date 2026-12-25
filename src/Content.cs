@@ -41,22 +41,22 @@ public static class A {
 public static class Content {
  static object[] P(params object[] o)=>o; const int SPEECH=14,REPAIR=13; const int PER=1,CHA=3; const int STIM=40,POWDER=273,PART=229,JACKET=74,CKNIFE=236;
  public static D Basile(){ var d=new D("BOBASIL","Basile, le maire","Va-t'en ! On t'a fait confiance !");
-  d.N("accueil","Tiens, une tête nouvelle ! Moi, c'est Basile. On m'appelle le maire, mais ici, ça veut surtout dire que c'est moi qui répare le puits. Bienvenue à Dernier Boulon.",A.Met());
+  d.N("accueil","Tiens, une tête nouvelle ! Moi, c'est Basile. On m'appelle le maire, parce que c'est moi qui répare le puits. Enfin, je vais me coucher, et le matin, il est réparé. C'est ça, l'autorité. Bienvenue à Dernier Boulon.",A.Met());
   d.N("retour","Te revoilà. Alors, quelles sont les nouvelles ?");
-  d.N("nom","Mon grand-père est arrivé ici avec une roue cassée. Il ne lui manquait qu'un boulon. Il en a trouvé un dans les ruines de l'usine, le dernier de la caisse. Il s'est dit qu'un endroit pareil portait chance, et il est resté.");
-  d.N("ville","On vit de l'usine. Odile et ses ouvriers font fondre la ferraille et en tirent des clous, des pointes de lance, des casseroles. Les caravanes de la Fosse nous les achètent. Enfin... quand l'usine tourne.");
-  d.N("arroyo","Le village de l'autre côté des collines, à l'ouest ? Bien sûr. Vos chasseurs nous échangent des peaux contre des pointes de lance. De braves gens. Pas très bavards.");
-  d.N("rats","Ce n'est pas de refus. Il y a des rats dans la cave de l'usine. Au début, trois ou quatre. Maintenant ils ont creusé des galeries, et plus personne n'ose descendre. Débarrasse-nous d'eux et le village te donnera 100 dollars.");
+  d.N("nom","Mon grand-père est arrivé ici avec une roue cassée. Il ne lui manquait qu'un boulon. Il en a trouvé un dans les ruines de l'usine, le dernier de la caisse. Le lendemain, un autre chariot est arrivé avec la même panne. Grand-père a caché le boulon. C'est comme ça qu'on a eu des voisins.");
+  d.N("ville","De l'usine, quand elle tourne. Odile et ses ouvriers font fondre la ferraille et en tirent des clous, des pointes de lance, des casseroles. Les caravanes de la Fosse achètent tout. Des chaînes, aussi. On s'est mis d'accord pour dire que c'est pour les brahmines.");
+  d.N("arroyo","Les tribals de derrière les montagnes ? Bien sûr. A Klamath, vos chasseurs donnent vingt peaux pour une de nos pointes de lance. De braves gens. On ne leur a jamais dit le prix, ça les aurait vexés.");
+  d.N("rats","Ce n'est pas de refus. Il y a des rats dans la cave de l'usine. Au début, trois ou quatre. On y a envoyé Gus, avec un balai. Maintenant, les rats ont des galeries, et Gus garde l'entrée du village : c'est ce qu'on a de plus loin de la cave. Débarrasse-nous d'eux et le village te donnera 100 dollars.");
   d.N("rats_info","L'échelle est au milieu de l'usine. Les petits mordent, sans plus. Mais les ouvriers ont entendu quelque chose de plus gros, tout au fond des galeries. Emporte de quoi te soigner.");
-  d.N("rats_ok","Merci. L'échelle est au milieu de l'usine, impossible de la rater. Reviens me voir quand il n'en restera plus un seul.");
+  d.N("rats_ok","Merci. L'échelle est au milieu de l'usine, impossible de la rater. Reviens me voir quand il n'en restera plus un seul. Si c'est l'inverse, ne te dérange pas.");
   d.N("rats_reste","Je les entends encore gratter sous le plancher. Cherche bien : il y a la cave, et les galeries en dessous.");
-  d.N("rats_fini","Plus un seul ? Je n'y croyais plus ! Tiens, voilà ton argent, tu l'as bien mérité. Et si tu repasses par ici, il y aura toujours une assiette pour toi.",A.Quest(Q.Rats,3),A.Caps(100),A.Xp(200),A.Karma(10));
-  d.N("bete","Hum. Je vois. Assieds-toi un peu à l'ombre, ça passera.");
+  d.N("rats_fini","Plus un seul ? ... Et moi qui avais promis cent dollars en pensant ne jamais les payer. Tiens. Et si tu repasses par ici, il y aura toujours une assiette pour toi. Je ne promets rien pour ce qu'il y a dedans.",A.Quest(Q.Rats,3),A.Caps(100),A.Xp(200),A.Karma(10));
+  d.N("bete","Hum. Je vois. Tu sais dessiner une croix ? Reviens le jour du vote.");
   d.Start("retour",C.Met(true)); d.Start("accueil");
   foreach(var n in new[]{"accueil","retour"}){
    d.R(n,"J'ai nettoyé la cave. Il n'y a plus un rat vivant.","rats_fini",P(C.Quest(Q.Rats,CondOp.LessThan,3),C.Is(M.RatsCellar,0),C.Is(M.RatsGallery,0)));
-   d.R(n,"Vous avez besoin d'un coup de main ?","rats",P(C.At(Q.Rats,0),C.Or(C.MVar(M.RatsCellar,CondOp.AtLeast,1)),C.MVar(M.RatsGallery,CondOp.AtLeast,1)));
-   d.R(n,"Il reste beaucoup de rats, à votre avis ?","rats_reste",P(C.At(Q.Rats,1),C.Or(C.MVar(M.RatsCellar,CondOp.AtLeast,1)),C.MVar(M.RatsGallery,CondOp.AtLeast,1)));
+   d.R(n,"Besoin d'un coup de main ?","rats",P(C.At(Q.Rats,0),C.Or(C.MVar(M.RatsCellar,CondOp.AtLeast,1)),C.MVar(M.RatsGallery,CondOp.AtLeast,1)));
+   d.R(n,"Il reste beaucoup de rats, à ton avis ?","rats_reste",P(C.At(Q.Rats,1),C.Or(C.MVar(M.RatsCellar,CondOp.AtLeast,1)),C.MVar(M.RatsGallery,CondOp.AtLeast,1)));
    d.R(n,"D'où vient ce nom, Dernier Boulon ?","nom"); d.R(n,"De quoi vivez-vous, ici ?","ville"); d.R(n,"Je viens d'Arroyo.","arroyo");
    d.R(n,"Gah ?","bete",null,-3); d.R(n,"Au revoir.",null,null,0); }
   d.R("nom,ville,arroyo,rats_reste","J'ai d'autres questions.","retour"); d.R("nom,ville,arroyo,rats_reste,rats_fini,bete,rats_ok","Au revoir.",null,null,0);
@@ -67,12 +67,12 @@ public static class Content {
   d.N("accueil","Bonjour, bonjour ! Firmin, marchand général. Si je ne l'ai pas, c'est que ça n'existe pas. Ou que je l'ai déjà vendu.",A.Met());
   d.N("retour","Qu'est-ce que je peux faire pour toi ?");
   d.N("nouvelles","La Fosse est au nord. Méfie-toi : on y vend des gens comme moi je vends des casseroles. Plus haut, c'est Klamath : des trappeurs, des peaux de gecko, et l'odeur qui va avec.");
-  d.N("leo","Ca se voit tant que ça ? C'est mon fils, Léo. Il a neuf ans et il n'a peur de rien, c'est bien le problème. Il voulait voir le nid des rats sous l'usine. Il n'est pas rentré depuis hier soir.");
+  d.N("leo","Ca se voit tant que ça ? Tous les soirs, je compte la caisse, et puis mon fils. Hier, la caisse était juste. Léo a neuf ans, il n'a peur de rien, et il voulait voir le nid des rats sous l'usine. Il n'est pas rentré.");
   d.N("leo_peur","J'ai essayé. Avec ma jambe, j'ai mis un quart d'heure à descendre l'échelle et dix secondes à la remonter. Les rats étaient trop nombreux.");
-  d.N("leo_ok","Merci... Il a dû descendre plus bas que la cave, dans les galeries. Ramène-le-moi, et tu auras ce que j'ai de mieux.");
-  d.N("leo_attend","Toujours rien ? Les galeries, sous la cave de l'usine. Il est là-bas, j'en suis sûr. Dépêche-toi, je t'en prie.");
-  d.N("leo_fini","Il est là, sale comme un peigne, et il ne parle que de toi ! Prends ça : c'est solide, et pour toi c'est gratuit. Et désormais, je te fais un prix.",A.Quest(Q.Leo,3),A.Give(JACKET,1),A.Give(STIM,2),A.Xp(200),A.Karma(20));
-  d.N("mort","On m'a raconté ce qui s'est passé en bas. Mon Léo... Sors de ma boutique. Sors, avant que j'oublie que je suis un homme calme.",A.Quest(Q.Leo,4));
+  d.N("leo_ok","Merci... Il a dû descendre plus bas que la cave, dans les galeries. Ramène-le-moi, et tu auras ce que j'ai de mieux. Enfin, presque. J'aurai un fils à nourrir.");
+  d.N("leo_attend","Toujours rien ? Les galeries, sous la cave de l'usine. Il a emporté des biscuits pour trois jours. Je le connais : il les a finis avant l'échelle.");
+  d.N("leo_fini","Il est là ! Un... un... un... Ca y est, il rit, le compte est bon. Tiens, prends ça : c'est solide, et pour toi, c'est gratuit. J'ai dit le mot, je ne le répéterai pas. Et désormais, je te fais un prix.",A.Quest(Q.Leo,3),A.Give(JACKET,1),A.Give(STIM,2),A.Xp(200),A.Karma(20));
+  d.N("mort","On m'a raconté, pour en bas. Ce soir, il ne me reste que la caisse à compter. Sors de ma boutique.",A.Quest(Q.Leo,4));
   d.N("bete","Toi vouloir acheter ? Montrer du doigt. Voilà. Comme ça.");
   d.Start("mort",C.Is(M.Leo,2)); d.Start("retour",C.Met(true)); d.Start("accueil");
   foreach(var n in new[]{"accueil","retour"}){
@@ -95,14 +95,14 @@ public static class Content {
   d.N("gen","Tout est arrêté. La génératrice est morte la semaine dernière : le régulateur a grillé. J'en ai un de rechange, une petite pièce mécanique, mais la caisse est restée dans la cave. Et dans la cave, il y a les rats.");
   d.N("gen_ok","Cherche une caisse en métal, en bas. Ensuite, monte la pièce sur la génératrice, au fond de l'atelier. Si tu t'y connais en mécanique, tu peux aussi essayer de la réparer sans pièce de rechange. Elle ne sera pas plus cassée qu'avant.");
   d.N("gen_attend","La pièce est dans une caisse en métal, à la cave. La génératrice est au fond de l'atelier, près des placards. Le reste, c'est de l'huile de coude.");
-  d.N("gen_fini","J'ai entendu ! J'avais oublié à quel point ce vacarme est agréable. Voilà 150 dollars, et un couteau sorti de nos presses. Tu ne trouveras pas mieux d'ici à la Fosse.",A.Quest(Q.Gen,3),A.Caps(150),A.Give(CKNIFE,1),A.Xp(250));
-  d.N("vol","Puisque tu demandes... Il me manque des pièces. Des boulons, du cuivre, des outils. Un peu chaque semaine. C'est quelqu'un d'ici, et ça me rend malade. Trouve qui, et dis-moi la vérité.");
-  d.N("vol_ok","Discrètement, hein. Je ne veux pas d'une chasse aux sorcières. Regarde dans les maisons, parle aux gens.");
+  d.N("gen_fini","J'ai entendu ! Quel vacarme. On ne les entend même plus se plaindre. Voilà 150 dollars, et un couteau sorti de nos presses. C'est pris sur la semaine qu'ils ont passée à ne rien faire.",A.Quest(Q.Gen,3),A.Caps(150),A.Give(CKNIFE,1),A.Xp(250));
+  d.N("vol","Puisque tu demandes... Il me manque des pièces. Des boulons, du cuivre, des outils. Un peu chaque semaine. C'est quelqu'un d'ici : un étranger aurait tout pris d'un coup. Trouve qui. Je veux un nom, pas une histoire.");
+  d.N("vol_ok","Discrètement, hein. Regarde dans les maisons, parle aux gens. S'ils se plaignent, je dirai que je ne te connais pas.");
   d.N("vol_attend","Alors ? Non ? Continue de chercher. Du cuivre, ça ne s'envole pas.");
   d.N("vol_qui","Je t'écoute.");
-  d.N("vol_nino","Nino... Je lui ai appris le métier. Bon. Un vol est un vol. Ce soir, il fera son sac. Voilà ce que je te dois.",A.Quest(Q.Vol,3),A.MVar(M.Nino,2),A.Caps(100),A.Xp(150));
-  d.N("vol_dur","Je l'aurais aidé, s'il était venu me voir. Il a préféré voler. Ce soir, il fera son sac. Voilà ce que je te dois.",A.Quest(Q.Vol,3),A.MVar(M.Nino,2),A.Caps(100),A.Xp(150));
-  d.N("vol_pardon","Josette est malade à ce point ? Et cette tête de mule n'a rien dit... Il gardera sa place, et l'usine paiera les remèdes. Merci d'avoir creusé un peu. Voilà ce que je te dois.",A.Quest(Q.Vol,4),A.MVar(M.Nino,1),A.Caps(100),A.Xp(300),A.Karma(30));
+  d.N("vol_nino","Nino ? C'était mon meilleur : il a encore ses dix doigts. Bon. Un vol est un vol. Ce soir, il fera son sac. Voilà ce que je te dois.",A.Quest(Q.Vol,3),A.MVar(M.Nino,2),A.Caps(100),A.Xp(150));
+  d.N("vol_dur","S'il était venu me voir, je l'aurais aidé. Enfin, je lui aurais dit non en face. Il a préféré voler. Ce soir, il fera son sac. Voilà ce que je te dois.",A.Quest(Q.Vol,3),A.MVar(M.Nino,2),A.Caps(100),A.Xp(150));
+  d.N("vol_pardon","Josette est malade à ce point ? Et cette tête de mule n'a rien dit... Il garde sa place, et l'usine paiera les remèdes. En échange, il fera les dimanches jusqu'à ce qu'elle guérisse. Ou le contraire. Voilà ce que je te dois.",A.Quest(Q.Vol,4),A.MVar(M.Nino,1),A.Caps(100),A.Xp(300),A.Karma(30));
   d.N("vol_rats","Les rats... Bien sûr. Et la nuit, ils reviennent tout remettre en place, maintenant ? Enfin. Le compte y est de nouveau, et c'est ce qui m'intéresse. Tiens, pour ta peine.",A.Quest(Q.Vol,4),A.Caps(50),A.Xp(250),A.Karma(10));
   d.N("bete","Pose ça. Non, pose. Voilà. Doucement.");
   d.Start("retour",C.Met(true)); d.Start("accueil");
@@ -123,17 +123,17 @@ public static class Content {
   d.R("vol_qui","Laisse-moi encore un peu de temps.",null,null,0);
   return d.Done(); }
  public static D Nino(){ var d=new D("BONINO","Nino","Ne m'approche pas !");
-  d.N("accueil","Hein ? Ah, salut. Moi, c'est Nino. Je travaille aux presses. Enfin, quand elles marchent.",A.Met()); d.Line("accueil","Hein ? Ah, salut. Moi, c'est Nino. Je travaille aux presses. Elles tournent de nouveau, tu entends ça ?",C.Is(M.Gen,1));
+  d.N("accueil","Hein ? C'est pas moi. ... Ah, salut. Moi, c'est Nino. Je travaille aux presses. Enfin, quand elles marchent.",A.Met()); d.Line("accueil","Hein ? C'est pas moi. ... Ah, salut. Moi, c'est Nino. Je travaille aux presses. Elles tournent de nouveau, tu entends ça ? C'est pas moi non plus.",C.Is(M.Gen,1));
   d.N("retour","Salut. Tu voulais quelque chose ?");
   d.N("travail","Tu poses la plaque, tu baisses le levier, tu retires tes doigts. Le plus important, c'est l'ordre.");
   d.N("non","Des pièces ? Quelles pièces ? Non. Rien vu. Demande aux autres.");
-  d.N("aveu","Pas si fort ! ... D'accord, c'est moi. Ma grand-mère est malade des poumons. Un caravanier me donne des remèdes contre du cuivre. J'aurais dû en parler à Odile, mais j'avais honte.",A.Quest(Q.Vol,2));
+  d.N("aveu","Pas si fort ! ... D'accord, c'est moi. Ma grand-mère est malade des poumons. Un caravanier me donne des remèdes contre du cuivre. J'aurais pu demander à Odile : elle aurait dit non, et j'aurais volé quand même. J'ai gagné du temps.",A.Quest(Q.Vol,2));
   d.N("attend","Alors ? Tu... tu as parlé à Odile ?");
   d.N("dire","Je comprends. Laisse-moi au moins prévenir ma grand-mère.");
   d.N("merci","Tu... tu me les donnes ? Je remettrai tout en place cette nuit, jusqu'au dernier boulon. C'est promis. Merci.",A.MVar(M.Nino,1),A.Xp(100),A.Karma(20));
-  d.N("promis","J'ai tout remis en place, je te le jure. Pour Odile... dis-lui ce que tu veux. Je l'ai mérité.");
-  d.N("sauve","Ma grand-mère respire mieux. Et moi aussi. Je ne l'oublierai pas.");
-  d.N("vire","Odile m'a donné jusqu'à ce soir pour partir. Tu dois avoir la conscience tranquille.");
+  d.N("promis","J'ai tout remis en place, je te le jure. Pour Odile... on pourrait dire que c'étaient les rats ? Ils ne diront pas le contraire.");
+  d.N("sauve","Ma grand-mère respire mieux. Ce matin, elle m'a crié dessus vingt minutes sans reprendre son souffle. C'était magnifique.");
+  d.N("vire","Odile m'a donné jusqu'à ce soir pour partir. Je vais à la Fosse. Il paraît que là-bas, on prend tout le monde : nourri, logé, et on n'a même pas à discuter la paye.");
   d.N("bete","Euh... oui. Pareil pour toi.");
   d.Start("vire",C.At(Q.Vol,3)); d.Start("sauve",C.At(Q.Vol,4)); d.Start("promis",C.At(Q.Vol,2),C.Is(M.Nino,1)); d.Start("attend",C.At(Q.Vol,2)); d.Start("retour",C.Met(true)); d.Start("accueil");
   foreach(var n in new[]{"accueil","retour"}){
@@ -150,9 +150,9 @@ public static class Content {
  public static D Josette(){ var d=new D("BOJOSET","Josette","Au secours !");
   d.N("accueil","Approche, je n'y vois plus grand-chose. Tu viens d'Arroyo, toi. Ca se sent : la sauge et la fumée. Moi, c'est Josette.",A.Met());
   d.N("retour","Ah, c'est encore toi. Assieds-toi, si tu trouves une chaise qui tient debout.");
-  d.N("sante","Je tousse. A mon âge, c'est presque une occupation. Mon petit-fils Nino me rapporte des remèdes, il est si gentil. Je ne sais pas où il les trouve."); d.Line("sante","Beaucoup mieux ! J'ai même grondé Nino ce matin, sans m'arrêter une seule fois pour tousser.",C.At(Q.Vol,4)); d.Line("sante","Mal. Nino est parti, et il ne m'a pas dit pourquoi. La maison est bien silencieuse.",C.At(Q.Vol,3));
-  d.N("argent","Avec sa paye de l'usine ? Non... Tiens, c'est vrai, ça. Tu ne vas pas lui faire d'ennuis, hein ? C'est un bon garçon.");
-  d.N("vieux","Quand ma mère était petite, des gens sont passés, qui montaient vers le nord. Leur chef portait une combinaison bleue avec un 13 dans le dos. Il lui a demandé de l'eau. Elle disait toujours qu'il avait l'air plus fatigué qu'un héros.");
+  d.N("sante","Je tousse. A mon âge, c'est presque une occupation. Mon petit-fils Nino me rapporte des remèdes, il est si gentil. Je ne lui demande pas où il les trouve : il serait obligé de me mentir."); d.Line("sante","Beaucoup mieux, et c'est bien le problème. Quand on tousse, les voisins vous apportent la soupe.",C.At(691,3)); d.Line("sante","Beaucoup mieux ! J'ai même grondé Nino ce matin, sans m'arrêter une seule fois pour tousser.",C.At(Q.Vol,4)); d.Line("sante","Mal. Nino est parti, et les remèdes avec. C'est devenu silencieux, ici. Entre deux quintes.",C.At(Q.Vol,3));
+  d.N("argent","Avec sa paye de l'usine ? Elle ne couvre même pas ses gants. ... Je n'ai rien dit. Je suis vieille, je tousse, je divague. Tu ne vas pas lui faire d'ennuis, hein ?");
+  d.N("vieux","Quand ma mère était petite, des gens sont passés, qui montaient vers le nord. Leur chef portait une combinaison bleue avec un 13 dans le dos. Il lui a demandé de l'eau. Elle disait toujours qu'il avait l'air bien fatigué, pour un héros.");
   d.N("bete","Pauvre petite chose. Tiens, prends un biscuit. Ah non, je n'en ai plus.");
   d.Start("retour",C.Met(true)); d.Start("accueil");
   foreach(var n in new[]{"accueil","retour"}){ d.R(n,"Comment vous sentez-vous ?","sante"); d.R(n,"Racontez-moi le vieux temps.","vieux"); d.R(n,"Gah ?","bete",null,-3); d.R(n,"Reposez-vous.",null,null,0); }
