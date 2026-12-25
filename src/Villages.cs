@@ -11,7 +11,7 @@ public static class Villages {
  static void House(Town t,string fam,int x0,int y0,int x1,int y1,int doorX,int doorY){ t.Clear(x0-1,y0-1,x1+2,y1+2); t.House(fam,x0,y0,x1,y1); if(doorY==y0&&fam=="brickworn") t.DoorAcross(doorX,y1,y0); else t.Door(doorX,doorY); if(doorY==y0||doorX==x0) t.Ways.Add((doorX,doorY,x0,y0,x1,y1)); }
  static void Fence(Town t,int x0,int x1,int y,int gap0,int gap1){ for(int x=x0;x<=x1;x++) if(x<gap0||x>gap1) t.Put(3,x%2==0?143:142,x,y); }
 
- public static Town VisAVis(){ var t=Ground("VISAVIS.MAP",21,58,103,new[]{(70,56,3),(70,150,3),(150,80,3),(150,126,3),(96,50,2),(96,156,2)},new[]{("Garden, DESRT11",132,72),("Garden, DESRT11",132,134)},true);   // the same woods and the same garden on each side of the road: they would hate to know
+ public static Town VisAVis(){ var t=Ground("VISAVIS.MAP",21,58,103,new[]{(84,62,3),(84,144,3),(112,64,2),(112,142,2)},new[]{("Garden, DESRT11",100,70),("Garden, DESRT11",100,134)},true);   // the same woods and the same garden on each side of the road: they would hate to know
   // even numbers to the north, odd numbers to the south, with the same three houses on both sides
   House(t,"brickworn",70,84,82,96,76,96); House(t,"patched",90,84,102,96,96,96); House(t,"shack",110,84,122,96,116,96);
   House(t,"brickworn",70,113,82,125,76,113); House(t,"patched",90,113,102,125,96,113); House(t,"shack",110,113,122,125,116,113);   // doors on the road side
@@ -21,7 +21,7 @@ public static class Villages {
   t.S(398,86,105); t.S(396,107,101); t.S(298,136,97); t.S(292,86,98); t.S(292,106,109); Letters1=t.S(596,92,99); Letters2=t.S(596,92,108); t.S(383,136,103);
   return t; }
 
- public static Town Providence(){ var t=Ground("PROVID.MAP",33,50,103,new[]{(66,60,3),(150,100,4),(50,120,2),(100,158,3)},new[]{("Garden, DESRT11",76,70),("Garden, COAST9 3",98,118),("Garden, DESERT9",142,116),("Garden, COAST8",52,88)},false);   // gardens everywhere: nobody here has ever had to eat them
+ public static Town Providence(){ var t=Ground("PROVID.MAP",33,50,103,new[]{(66,60,3),(150,100,4),(50,120,2),(100,158,3)},new[]{("Garden, DESRT11",76,70),("Garden, COAST9 3",98,118),("Garden, DESERT9",90,142),("Garden, COAST8",58,90)},false);   // gardens everywhere: nobody here has ever had to eat them
   // Paved lanes as in Vault City: the avenue, a lane in front of the southern row (an adobe door only fits a front wall), two lanes that join them, and the walk up to the hall.
   t.Paths((28,100,158,105),(64,126,129,131),(64,106,69,125),(124,106,129,125),(102,90,107,99));   // the kerb runs along the front walls: a door opens on the lane
   // the hall of merit
