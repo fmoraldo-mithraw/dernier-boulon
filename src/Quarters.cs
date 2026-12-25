@@ -23,7 +23,7 @@ public static class Quarters {
  public static List<MapObject> Holes=new List<MapObject>();
  public static Town Rivets(){ var t=Ground("RIVETS.MAP",51,100,46,new[]{(60,112,3),(136,60,3),(150,92,3),(64,74,2)},new[]{("Garden, COAST9 3",122,124)},(100,40,100,160));
   House(t,"shack",74,56,88,68,88,62); Fit(t,74,56,88,68,1); House(t,"patched",74,74,88,86,88,80); Fit(t,74,74,88,86,0); House(t,"shack",74,92,88,104,88,98); Fit(t,74,92,88,104,1); House(t,"patched",74,110,88,122,88,116); Fit(t,74,110,88,122,2);
-  House(t,"patched",112,56,126,68,119,68); Fit(t,112,56,126,68,3); House(t,"shack",112,76,126,88,119,88); Fit(t,112,76,126,88,0); House(t,"brickworn",112,96,126,108,119,108); Fit(t,112,96,126,108,2);
+  House(t,"patched",112,56,126,68,112,62); Fit(t,112,56,126,68,3); House(t,"shack",112,76,126,88,112,82); Fit(t,112,76,126,88,0); House(t,"brickworn",112,96,126,108,112,102); Fit(t,112,96,126,108,2);
   // the graveyard, at the end of the street: many holes, and nobody in them
   Pen(t,72,128,90,142,81); foreach(var (x,y) in new[]{(75,131),(79,131),(83,131),(87,131),(77,136),(81,136),(85,136)}){ Holes.Add(t.Put(0,344+(x+y)%4,x,y+1,0,false)); t.S(1013+(x+y)%4,x,y); }
   Many(t,true,(298,94,48),(292,92,52),(292,108,84),(292,92,108),(292,108,118),(1,108,72),(396,91,90),(401,127,72),(402,128,74),(399,110,92),(5,111,71)); Many(t,false,(612,107,72),(105,70,90),(102,72,108),(108,110,130));
@@ -31,7 +31,7 @@ public static class Quarters {
 
  // ---- Loggerheads: the dead end where the road stops
  public static Town Zero(){ var t=Ground("ZERO.MAP",61,48,107,new[]{(70,64,3),(136,84,3),(130,132,3),(60,140,2),(112,70,2)},new[]{("Junk, DESERT7",120,122)},(40,103,104,103));
-  House(t,"brickworn",60,84,72,96,66,96); Fit(t,60,84,72,96,1); House(t,"patched",80,84,92,96,86,96); Fit(t,80,84,92,96,2); House(t,"brickworn",60,113,72,125,66,125); Fit(t,60,113,72,125,1); House(t,"patched",80,113,92,125,86,125); Fit(t,80,113,92,125,2);
+  House(t,"brickworn",60,84,72,96,66,96); Fit(t,60,84,72,96,1); House(t,"patched",80,84,92,96,86,96); Fit(t,80,84,92,96,2); House(t,"brickworn",60,113,72,125,66,113); Fit(t,60,113,72,125,1); House(t,"patched",80,113,92,125,86,113); Fit(t,80,113,92,125,2);
   House(t,"plaster",112,92,126,106,112,99); Fit(t,112,92,126,106,0);   // number zero, right across the road
   Fence(t,42,94,103,60,64); Pen(t,98,114,110,124,104);                 // the fence stops, and so does the quarrel; the slaver's pen
   Many(t,true,(298,52,97),(1,104,96),(396,100,111),(401,96,112),(292,106,92),(292,106,110)); Many(t,false,(612,106,103),(279,98,100),(82,96,106));
@@ -41,13 +41,13 @@ public static class Quarters {
  public static MapObject Bones, Hatch;
  public static Town NotYets(){ var t=Ground("PASENC.MAP",71,88,142,new[]{(60,100,3),(146,92,3),(120,140,2),(80,58,2)},new[]{("2 tents, DESERT5",68,112),("Junk, DESERT7",126,120)});
   House(t,"ware",94,70,110,84,102,84); Many(t,true,(222,97,73),(401,100,72),(402,103,72),(178,106,73),(403,107,77),(220,97,78));   // the reserve, shut for eleven years
-  House(t,"shack",70,78,82,90,76,90); Fit(t,70,78,82,90,2); House(t,"shack",118,78,130,90,124,90); Fit(t,118,78,130,90,2); House(t,"patched",118,100,130,112,124,112); Fit(t,118,100,130,112,2);
+  House(t,"shack",70,78,82,90,76,90); Fit(t,70,78,82,90,2); House(t,"shack",118,78,130,90,124,90); Fit(t,118,78,130,90,2); House(t,"patched",118,100,130,112,118,106); Fit(t,118,100,130,112,2);
   Bones=t.S(890,102,94,0,false); Many(t,true,(298,92,140),(450,86,112),(5,99,88),(398,107,88),(326,94,118)); Many(t,false,(612,96,104),(82,110,100),(84,84,100),(105,90,96));
   return t; }
 
  // ---- Nine Hundred: what the ghouls remember of a suburb
  public static Town NineHundred(){ var t=Ground("NEUFCENT.MAP",91,48,103,new[]{(70,56,2),(140,72,3),(136,134,3),(56,142,2)},new[]{("Garden, DESRT11",140,74)},(40,103,158,103));
-  int n=0; foreach(var (x,y) in new[]{(64,80),(84,80),(104,80),(124,80),(48,116),(68,116),(88,116),(108,116)}){ bool north=y<100; House(t,"adobe",x,y,x+12,y+12,x+6,y+12); Fit(t,x,y,x+12,y+12,n%4==3?1:0);
+  int n=0; foreach(var (x,y) in new[]{(64,80),(84,80),(104,80),(124,80),(48,116),(68,116),(88,116),(108,116)}){ bool north=y<100; House(t,"adobe",x,y,x+12,y+12,x+6,north?y+12:y); Fit(t,x,y,x+12,y+12,n%4==3?1:0);
    int fy=north?95:113; for(int k=x-1;k<=x+13;k++) if(k<x+5||k>x+7) if(!CaveCheck.Blocked(t.M,0,T.Db).Contains(H(k,fy))) t.Put(3,k%2==0?143:142,k,fy); n++; }
   Many(t,true,(292,81,97),(292,101,97),(292,121,97),(2310,80,86),(2311,104,122),(450,140,98),(604,94,134),(1,98,136)); Many(t,false,(666,93,132),(666,95,132),(663,93,136),(663,95,136));
   return t; }
