@@ -7,7 +7,7 @@ public static class Goodwill {
   var kit=Prog.Kit; var plan=EncounterPlanner.Make(kit,new EncounterWish{Terrain="Desert",Map="DESERT3",Seed=11,Lots=0,Small=0,Woods=0,Rough=25}); plan.Start=H(60,104);
   void Wood(int x,int y,int r)=>plan.PaintWoods(Sq(x,y),r,true); Wood(70,56,3); Wood(150,96,3); Wood(144,120,3); Wood(66,142,2); Wood(96,48,3); Wood(100,152,3);
   EncounterPlan.Spot Lot(string label,int x,int y){ int s=Sq(x,y); var l=Prog.Kit.Lots.Concat(Prog.Kit.Small).First(z=>z.Label==label); return new EncounterPlan.Spot{Lot=l,X=s%100,Y=s/100}; }
-  foreach(var (l,x,y) in new[]{("Garden, DESRT11",128,72),("Garden, COAST9 3",56,118)}){ var sp=Lot(l,x,y); string why=plan.Problem(sp.Lot,sp.X,sp.Y); if(why!=null) Console.WriteLine("LOT "+why); plan.Lots.Add(sp); }
+  foreach(var (l,x,y) in new[]{("Garden, DESRT11",128,72),("Garden, COAST9 3",56,118),("Corral, DESRT11",138,114),("Shed, MOUNTN6",70,132)}){ var sp=Lot(l,x,y); string why=plan.Problem(sp.Lot,sp.X,sp.Y); if(why!=null) Console.WriteLine("LOT "+why); plan.Lots.Add(sp); }
   var m=EncounterBuilder.Build(kit,plan,"BONENT.MAP",out string rep); var t=new Town{M=m}; t.Log.Add(rep); m.Name="BONENT.MAP";
   t.Clear(69,75,86,92); t.House("patched",70,76,82,88); t.Door(76,88); t.Door(82,82,false); t.S(680,79,79); t.S(680,79,81,1); t.S(4,74,82); t.S(663,72,83); t.Put(0,128,76,77);
   t.Clear(93,69,111,86); t.House("shack",94,70,106,82); t.Door(100,82); t.Door(94,76,false); t.S(681,97,72); t.S(681,97,74,1); t.S(681,103,72); t.S(627,103,76,0); t.Put(0,188,100,71); t.S(4,99,78); t.S(666,101,77);
