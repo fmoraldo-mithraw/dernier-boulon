@@ -1,0 +1,39 @@
+@ BOLAZAR | Lazare, chassé de Providence | Lazare, driven out of Providence | Je l'ai sûrement mérité ! | I must have deserved it! | town | Lazare | Lazare
+! Un homme assis à côté d'un écriteau : "N'A PAS MERITE". L'écriture est très soignée. | A man sitting beside a sign: "UNDESERVING". The lettering is very neat.
+* conseil {$LAZ=3}
+* conseil {$LAZ=5}
+* seul {$LAZ=4}
+* retour {met}
+* accueil
+= accueil {met; $LAZ=0?1}
+N'approchez pas, je ne mérite pas. C'est officiel, il y a un écriteau. | Don't come any closer, I'm undeserving. It's official, there's a sign.
+= retour
+Toujours là. J'ai amélioré l'écriteau. | Still here. I've improved the sign.
++ accueil,retour
+- quoi {} Qu'avez-vous fait ? | What did you do?
+- soin {i%REMEDE>=1; take %REMEDE 1; $LAZ:=3; xp 400; karma 25} Buvez ça. C'est un remède. | Drink this. It's medicine.
+- remede {} Il existe un remède, vous savez. | There's a cure, you know.
+- . {} Bon courage. | Good luck.
+= quoi
+J'ai toussé pendant l'office. Deux fois. A la deuxième, mes affaires étaient déjà dehors. Très bien pliées, d'ailleurs. | I coughed during the service. Twice. By the second time, my things were already outside. Very neatly folded, mind you.
+- colere {} Et vous ne leur en voulez pas ? | And you're not angry with them?
+- retour {} C'est monstrueux. | That's monstrous.
+= colere
+Leur en vouloir ? J'ai voté l'expulsion des trois précédents. La règle est bonne. C'est juste que moi, je suis un cas particulier. | Angry? I voted to expel the last three. It's a good rule. It's just that I'm a special case.
+- retour {} Comme les trois autres. | Like the other three.
+- . {} Je vous laisse méditer. | I'll let you ponder that.
+= remede
+Alors il est pour quelqu'un de bien. Dame Félicité, par exemple. Elle ne tousse jamais. Elle sort beaucoup, pendant l'office, mais elle ne tousse jamais. | Then it's for someone worthy. Dame Félicité, for instance. She never coughs. She steps out a lot during the service, but she never coughs.
+- retour {} Tiens donc. | Is that so.
+- . {} Intéressant. | Interesting.
+= soin
+Il boit, respire, se lève, boutonne sa chemise. "Merci. Maintenant, si vous permettez, écartez-vous un peu. Vous n'avez pas l'air de mériter grand-chose." | He drinks, breathes, stands up and buttons his shirt. "Thank you. Now, if you don't mind, step aside a little. You don't look like you deserve very much."
+- . {} De rien. | You're welcome.
+= conseil
+Je siège de nouveau au conseil. On étudie le cas d'une femme qui a éternué. Je plaide la fermeté. | I'm back on the council. We're reviewing the case of a woman who sneezed. I'm arguing for firmness.
+- . {} Vous n'avez rien appris. | You've learned nothing.
+- . {karma 5} Souvenez-vous de l'écriteau. | Remember the sign.
+= seul
+Dame Félicité a guéri d'une chose qu'elle n'avait pas. C'est un miracle. Moi, je tousse encore. Au moins, comme ça, on est sûr que la règle marche. | Dame Félicité was cured of something she didn't have. It's a miracle. I'm still coughing. At least now we know the rule works.
+- soin {i%REMEDE>=1; take %REMEDE 1; $LAZ:=3; xp 400; karma 25} Buvez ça. Et taisez-vous. | Drink this. And be quiet.
+- . {} Je suis désolé. | I'm sorry.

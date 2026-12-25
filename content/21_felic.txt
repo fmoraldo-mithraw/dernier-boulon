@@ -1,0 +1,53 @@
+@ BOFELIC | Dame Félicité, de Providence | Dame Félicité, of Providence | Vous frappez le mérite en personne ! | You are striking merit itself! | town | Dame Félicité | Dame Félicité
+! Une femme en robe impeccable. Elle vous regarde comme on regarde une tache. | A woman in a spotless dress. She looks at you the way people look at a stain.
+* coupe {$MANNE>=3; $MANNE<6}
+* retour {met}
+* accueil
+= accueil {met}
+Bienvenue à Providence. Ici, tout nous est donné, parce que nous le méritons. Vous n'avez rien ? ... Je vois. C'est triste, mais c'est logique. | Welcome to Providence. Here, everything is given to us, because we deserve it. You have nothing? ... I see. It's sad, but it stands to reason.
+= retour
+Encore vous. Avez-vous mérité quelque chose, depuis la dernière fois ? | You again. Have you deserved anything since last time?
++ accueil,retour
+- manne {} Qui vous donne tout ça ? | Who gives you all this?
+- autres {} Vous partagez avec les autres villages ? | Do you share with the other villages?
+- lazare {$LAZ=1} Pourquoi avez-vous chassé Lazare ? | Why did you drive Lazare out?
+- remede {$LAZ=2; i%REMEDE>=1} J'ai le flacon. | I have the bottle.
+- origine {$MANNE=2} Vos caisses, c'est ce que l'abri vole à Dernier Boulon. | Your crates are what the vault steals from Last Bolt.
+- . {} Au revoir. | Goodbye.
+= manne {$MANNE=0?1}
+Le Ciel. Tous les dimanches, la Manne s'illumine, et les caisses sont là. Du savon, du cuivre, des jouets, des remèdes. Nous ne remercions pas. Remercier, ce serait avouer qu'on en doutait. | Heaven. Every Sunday the Bounty lights up, and there are the crates. Soap, copper, toys, remedies. We don't say thank you. That would mean admitting we ever doubted it.
+- retour {} C'est bien commode. | How convenient.
+- . {} Je vais aller voir cette Manne. | I'll go and see this Bounty.
+= autres
+Nous leur vendons le surplus, au triple. Donner, ce serait les priver du mérite de gagner. Nous tenons énormément à leur mérite. | We sell them the surplus, at triple the price. Giving would deprive them of the merit of earning. We care deeply about their merit.
+- retour {} Quelle délicatesse. | How thoughtful.
+- . {} J'ai compris. | I get it.
+= lazare
+Il tousse. Quand on tousse, ici, c'est qu'on ne mérite plus. La règle est la même pour... Elle s'arrête, une main sur la bouche, toute rouge. "C'est la poussière." | He coughs. If you cough around here, it means you no longer deserve. The rule is the same for... She stops, a hand over her mouth, bright red. "It's the dust."
+- tousse {} Vous toussez aussi. | You're coughing too.
+- retour {} A vos souhaits. | Bless you.
+= tousse {$LAZ:=2; xp 100}
+Plus bas ! ... Si les autres l'apprennent, je dormirai à côté de lui. L'abri... le Ciel a sûrement un remède. Six cents dollars pour un flacon. Un seul : pour Lazare, ce serait du gaspillage. | Keep your voice down! ... If the others find out, I'll be sleeping next to him. The vault... Heaven must have a cure. Six hundred dollars for one bottle. Just the one: for Lazare it would be a waste.
+- . {} Je vais voir ce que je trouve. | I'll see what I can find.
+= remede
+Donnez. Vite, avant l'office. | Give it to me. Quickly, before the service.
+- vendu {take %REMEDE 1; $LAZ:=4; caps 600; xp 300; karma -5} Six cents dollars. | Six hundred dollars.
+~ rentre/refus 14 0 {} Contre le retour de Lazare. Sinon, je tousse à votre place, très fort, pendant l'office. | In exchange for Lazare's return. Otherwise I'll do your coughing for you, very loudly, during the service.
+- . {} J'ai changé d'avis. | I've changed my mind.
+= refus
+Vous ne feriez pas ça. Vous êtes beaucoup trop bien élevé pour quelqu'un qui n'a rien. | You wouldn't. You're far too polite for someone who has nothing.
+- remede {} Réfléchissez encore. | Think again.
+= vendu
+Elle boit, et respire. "Vous voyez ? La foi guérit. Il faudra le dire à Lazare." Elle cache le flacon vide sous l'autel, avec les autres. | She drinks, and breathes. "You see? Faith heals. Somebody should tell Lazare." She hides the empty bottle under the altar, with the others.
+- . {} Les autres ? | The others?
+= rentre {take %REMEDE 1; $LAZ:=5; xp 700; karma 25}
+Soit. Nous dirons qu'il a fini par mériter. C'est toujours possible, avec un peu de pression. Partagez le flacon en deux, il en reste bien assez pour lui. | Very well. We'll say he finally deserved it. It's always possible, with a little pressure. Split the bottle in two, there's more than enough left for him.
+- . {} Vous êtes trop bonne. | You're too kind.
+= origine
+Vraiment ? ... Alors, Dernier Boulon le méritait moins que nous. Vous voyez : tout s'explique. | Really? ... Then Last Bolt deserved it less than we did. You see: everything makes sense.
+- retour {} Rien ne vous arrête. | Nothing stops you, does it?
+- . {} Incroyable. | Unbelievable.
+= coupe
+Trois dimanches sans caisse. Les plus pieux accusent les plus gourmands. On a déjà chassé neuf personnes. Il faut bien que ce soit la faute de quelqu'un. | Three Sundays without a crate. The most pious are blaming the greediest. We've already driven out nine people. It has to be somebody's fault.
+- remede {$LAZ=2; i%REMEDE>=1} J'ai votre flacon. | I have your bottle.
+- . {} Et si vous travailliez ? | What if you worked?

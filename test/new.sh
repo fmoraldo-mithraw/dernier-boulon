@@ -1,0 +1,5 @@
+#!/bin/bash
+# Lance une nouvelle partie dans le moteur de test (ecran virtuel :7).
+cd "$(dirname "$0")/bench"; pgrep -x fallout2-ce | xargs -r kill -9; sleep 0.5; export DISPLAY=:7 SDL_AUDIODRIVER=dummy; rm -f /tmp/f2cmd
+(setsid nohup ./fallout2-ce > ce.log 2>&1 < /dev/null; echo "exit $?" >> ce.log) > /dev/null 2>&1 &
+sleep 9; xdotool key n; sleep 3; xdotool key t; sleep 6; xdotool key Escape; sleep 5

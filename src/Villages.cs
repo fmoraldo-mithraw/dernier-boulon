@@ -1,0 +1,41 @@
+using System; using System.IO; using System.Linq; using System.Collections.Generic; using OFFalloutEditor;
+/// The three other sites of the program: Vis-a-Vis / Loggerheads, Providence, and the Tollhouse.
+public static class Villages {
+ public static MapObject Bounty, Board, Letters1, Letters2;
+ static int H(int x,int y)=>Town.H(x,y); static int Sq(int x,int y)=>BuildingGeometry.SquareOf(x,y);
+ static Town Ground(string map,int seed,int sx,int sy,(int x,int y,int r)[] woods,(string label,int x,int y)[] lots,bool street){
+  var kit=Prog.Kit; var plan=EncounterPlanner.Make(kit,new EncounterWish{Terrain="Desert",Map="DESERT3",Seed=seed,Lots=0,Small=0,Woods=0,Rough=28}); plan.Start=H(sx,sy); foreach(var w in woods) plan.PaintWoods(Sq(w.x,w.y),w.r,true);
+  foreach(var (label,x,y) in lots){ int s=Sq(x,y); var l=kit.Lots.Concat(kit.Small).First(z=>z.Label==label); string why=plan.Problem(l,s%100,s/100); if(why!=null) Console.WriteLine("LOT "+label+": "+why); plan.Lots.Add(new EncounterPlan.Spot{Lot=l,X=s%100,Y=s/100}); }
+  if(street) plan.Streets.Add((TownBuild.Street,Sq(40,103),Sq(158,103)));
+  var m=EncounterBuilder.Build(kit,plan,map,out string rep); m.Name=map; var t=new Town{M=m}; t.Log.Add(rep); m.GlobalVars.Clear(); m.GlobalVars.AddRange(new int[8]); return t; }
+ static void House(Town t,string fam,int x0,int y0,int x1,int y1,int doorX,int doorY){ t.Clear(x0-1,y0-1,x1+2,y1+2); t.House(fam,x0,y0,x1,y1); t.Door(doorX,doorY); }
+ static void Fence(Town t,int x0,int x1,int y,int gap0,int gap1){ for(int x=x0;x<=x1;x++) if(x<gap0||x>gap1) t.Put(3,x%2==0?143:142,x,y); }
+
+ public static Town VisAVis(){ var t=Ground("VISAVIS.MAP",21,58,103,new[]{(70,56,3),(150,86,3),(52,130,2),(120,150,3),(96,50,2)},new[]{("Garden, DESRT11",132,72),("Garden, COAST9 3",104,138)},true);
+  // even numbers to the north, odd numbers to the south, with the same three houses on both sides
+  House(t,"brickworn",70,84,82,96,76,96); House(t,"patched",90,84,102,96,96,96); House(t,"shack",110,84,122,96,116,96);
+  House(t,"brickworn",70,113,82,125,76,125); House(t,"patched",90,113,102,125,96,125); House(t,"shack",110,113,122,125,116,125);
+  foreach(int y in new[]{0,29}){ t.S(680,79,86+y); t.S(4,74,89+y); t.S(663,72,90+y); t.Put(0,128,77,86+y); t.S(681,92,86+y); t.S(681,92,88+y,1); t.S(683,100,85+y); t.S(3,97,91+y); t.S(681,119,86+y); t.S(4,113,91+y); t.S(666,114,90+y); t.Put(0,188,116,85+y); }
+  Fence(t,64,128,103,93,98);
+  foreach(var (id,x,y) in new[]{(98,0,0)}) {} foreach(var (id,x,y) in new[]{(82,72,102),(84,80,105),(278,88,102),(280,104,105),(85,112,102),(86,120,105),(279,100,102)}) t.S(id,x,y,0,false);
+  t.S(398,86,105); t.S(396,107,101); Letters1=t.S(596,92,99); Letters2=t.S(596,92,108); t.S(383,136,103);
+  return t; }
+
+ public static Town Providence(){ var t=Ground("PROVID.MAP",33,60,108,new[]{(66,60,3),(150,100,4),(146,126,3),(60,132,2),(100,154,3)},new[]{("Garden, DESRT11",76,70),("Garden, COAST9 3",112,132)},false);
+  // the hall of merit
+  House(t,"plaster",92,68,118,88,105,88); t.S(198,105,71); t.S(199,101,73); foreach(int y in new[]{77,80,83}) foreach(int x in new[]{97,101,109,113}) t.S(200,x,y); foreach(var (x,y) in new[]{(99,71),(111,71)}) t.S(141,x,y,0,false);
+  House(t,"adobe",70,84,84,98,77,98); t.CopyBox("MODINN.MAP",0,96,94,102,98,74,90,o=>(o.Pid>>24)==3&&new[]{467,468,469,471,472,473,474,475,476,622}.Contains(o.Pid&0xffffff)); t.Put(0,151,79,86); t.Put(0,151,75,86); t.S(2323,82,90); t.S(222,71,86);
+  House(t,"adobe",124,86,138,98,131,98); t.S(684,134,88); t.S(684,134,90,1); t.S(4,128,92); t.S(666,129,91); t.Put(0,128,132,88);
+  House(t,"adobe",72,112,86,124,79,124); t.S(681,82,114); t.S(681,82,116,1); t.S(681,75,114); t.S(4,79,119); t.S(663,78,120);
+  t.S(1416,105,100); Bounty=t.S(1820,106,112); foreach(var (id,x,y) in new[]{(401,102,113),(402,103,115),(178,110,113),(222,109,115),(403,111,111)}) t.S(id,x,y); foreach(var (id,x,y) in new[]{(117,104,116),(118,107,117)}) t.S(id,x,y,0,false); t.S(141,106,114,0,false); t.S(450,96,104);
+  t.S(1235,58,104); t.S(206,55,110,0,false); t.S(612,58,111,0,false);
+  return t; }
+
+ public static Town Tollhouse(){ var t=Ground("PEAGE.MAP",47,56,103,new[]{(70,60,3),(140,70,3),(150,130,3),(62,132,2)},new[]{("2 tents, DESERT5",88,80),("Junk, DESERT7",126,86),("Corral, DESERT6",96,140)},true);
+  House(t,"ware",96,112,112,126,104,126); t.S(2313,104,115); t.S(39,104,117); t.S(5,99,114); t.S(222,109,114); t.S(396,98,122); t.Put(0,188,110,118); t.Put(0,197,107,113); t.S(4,102,121); t.S(663,101,122);
+  // the barrier across the road
+  for(int y=92;y<=113;y++) if(y<101||y>104) t.Put(3,y%2==0?144:145,84,y); t.S(1,85,100); t.S(1,85,106); t.S(398,83,99); t.S(396,83,107); t.S(286,82,98); t.S(323,72,92); t.S(326,120,100);
+  t.S(612,92,92,0,false); t.S(401,95,88); t.S(402,97,90); t.S(178,99,88); Board=t.S(596,88,98);
+  return t; }
+ public static void Run(){ Prog.Learn(); TownBuild.Street=Prog.Kit.Streets.Kinds().FirstOrDefault(k=>Prog.Kit.Streets.Best(k,0).Worn); int i=0; foreach(var t in new[]{VisAVis(),Providence(),Tollhouse()}){ foreach(var l in t.Log.Where(l=>l.Contains("False")||l.StartsWith("LOT"))) Console.WriteLine(l); Grid.Shot(t.M,0,"shots/n"+(i++)+".png",1900,1200,H(98,102),0.75f,false,10); } }
+}

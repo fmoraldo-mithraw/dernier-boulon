@@ -1,0 +1,77 @@
+@ BOCONSO | Console du programme | Program console | ... | ... | none | Console | Console
+! L'écran vert clignote. Il a l'air d'attendre qu'on se trompe. | The green screen blinks. It seems to be waiting for you to get it wrong.
+* vide {$PLAN=4}
+* mort {$PROG>=12}
+* accueil
+= accueil
+PROGRAMME BON VOISIN. "PARCE QU'IL FAUT BIEN QUE QUELQU'UN REGARDE." MOT DE PASSE ? | GOOD NEIGHBOR PROGRAM. "BECAUSE SOMEBODY HAS TO WATCH." PASSWORD?
+- menu {m9=1} [motdepasse2] | [password2]
+~ menu/refus 12 -20 {} [Forcer l'accès.] | [Hack in.]
+- module {$PLAN=1; m10=1; give %COEUR 1; $PLAN:=4; xp 800; m10:=2} [Prendre le Coeur d'écoute, dans le noir.] | [Take the Listening Core, in the dark.]
+~ module/alarme 13 -20 {$PLAN=1; m10=0; m1=0} [Démonter le Coeur d'écoute.] | [Remove the Listening Core.]
+~ module/alerte 13 -20 {$PLAN=1; m10=0; m1=1} [Démonter le Coeur d'écoute. Encore.] | [Remove the Listening Core. Again.]
+- refus {} [Essayer "Vasseur".] | [Try "Vasseur".]
+- . {} [Partir.] | [Leave.]
+= module {}
+Il sort avec un petit bruit de succion, et il bat encore. Derrière vous, vingt personnes enlèvent leur casque et se regardent. Certaines ont l'air de se voir pour la première fois. | It comes out with a small sucking sound, still beating. Behind you, twenty people take off their headsets and look at one another. Some seem to be doing it for the first time.
+- . {} [Partir sans courir.] | [Leave without running.]
+= alarme {m1:=1}
+MAIN NON AUTORISEE DETECTEE. LA SECURITE ARRIVERA DES QU'ELLE AURA TROUVE SON SIFFLET. | UNAUTHORIZED HAND DETECTED. SECURITY WILL BE HERE AS SOON AS IT FINDS ITS WHISTLE.
+- . {} [Retirer la main.] | [Withdraw your hand.]
+= alerte {m1:=2; hostile}
+MEME MAIN. SIFFLET TROUVE. | SAME HAND. WHISTLE FOUND.
+- . {} [Retirer la main. Trop tard.] | [Withdraw your hand. Too late.]
+= vide
+AUCUN SIGNAL. AUCUN SIGNAL. AUCUN SIGNAL. IL Y A QUELQU'UN ? | NO SIGNAL. NO SIGNAL. NO SIGNAL. IS ANYBODY THERE?
+- . {} [Partir.] | [Leave.]
+= refus
+MOT DE PASSE INCORRECT. INDICE : "LE MOT DE PASSE, MAIS EN MIEUX". | INCORRECT PASSWORD. HINT: "THE PASSWORD, ONLY BETTER".
+- accueil {} [Recommencer.] | [Try again.]
+- . {} [Partir.] | [Leave.]
+= menu
+BIENVENUE, TECHNICIEN BRUNO. VOUS ETES CONNECTE DEPUIS 4 112 JOURS. | WELCOME, TECHNICIAN BRUNO. YOU HAVE BEEN LOGGED IN FOR 4,112 DAYS.
+- sites {} [Liste des sites.] | [List of sites.]
+- courrier {} [Courrier du siège.] | [Mail from headquarters.]
+- stop {$PROG<12} [Arrêter le programme.] | [Stop the Program.]
+- diffuse {i%BILAN>=1; $PROG<12} [Inverser les micros et lire le bilan.] | [Reverse the microphones and read out the findings.]
+- p9 {$PROG<12} [Protocole 9.] | [Protocol 9.]
+- . {} [Se déconnecter.] | [Log out.]
+= sites {area $A_VV; area $A_PR; area $A_PE}
+ARROYO : ABANDONNE, SUJETS TROP RELIGIEUX. LA FOSSE : INUTILE, LES HABITANTS S'EN CHARGENT. DERNIER BOULON : PRIVATION, EN COURS. PROVIDENCE : ABONDANCE, GRATITUDE NEANT. VIS-A-VIS : DIVISION, AUTONOME DEPUIS 2231. BONNE-ENTENTE : CLOTURE. PRESTATAIRE : LE PEAGE. | ARROYO: ABANDONED, SUBJECTS TOO RELIGIOUS. THE DEN: POINTLESS, RESIDENTS ARE HANDLING IT. LAST BOLT: DEPRIVATION, ONGOING. PROVIDENCE: ABUNDANCE, GRATITUDE NONE. LOGGERHEADS: DIVISION, SELF-SUSTAINING SINCE 2231. GOODWILL: CLOSED. CONTRACTOR: THE TOLLHOUSE.
+- menu {} [Retour.] | [Back.]
+= courrier
+DERNIER MESSAGE RECU DU SIEGE : 23 OCTOBRE 2077, 9 H 47. OBJET : "RE: RE: RE: FETE DE NOEL". 58 214 RAPPORTS EN ATTENTE D'ENVOI. | LAST MESSAGE FROM HEADQUARTERS: OCTOBER 23, 2077, 9:47 AM. SUBJECT: "RE: RE: RE: CHRISTMAS PARTY". 58,214 REPORTS WAITING TO BE SENT.
+- menu {} [Retour.] | [Back.]
+= stop
+VOULEZ-VOUS VRAIMENT QUITTER ? TOUTE EXPERIENCE NON ENREGISTREE SERA PERDUE. | ARE YOU SURE YOU WANT TO QUIT? ANY UNSAVED EXPERIMENT WILL BE LOST.
+- stop_ok {$PROG:=12; xp 1200; karma 40} [Oui.] | [Yes.]
+- menu {} [Non.] | [No.]
+= stop_ok
+PROGRAMME ARRETE. MERCI DE VOTRE PARTICIPATION. Quelque part, un ventilateur s'arrête. Puis des voix, dans le couloir : "Et maintenant, on fait quoi ?" | PROGRAM STOPPED. THANK YOU FOR PARTICIPATING. Somewhere a fan winds down. Then voices in the corridor: "So what do we do now?"
+- . {} [S'éloigner.] | [Walk away.]
+= diffuse
+DIFFUSION SUR TOUS LES SITES. CETTE FONCTION N'A JAMAIS ETE UTILISEE. CONTINUER ? | BROADCAST TO ALL SITES. THIS FUNCTION HAS NEVER BEEN USED. CONTINUE?
+- diffuse_iris {x(party_member_obj(%IRISPID) != 0); take %BILAN 1; $PROG:=17; $BILAN:=3; xp 3000; karma 60} [Donner le micro à Iris.] | [Hand Iris the microphone.]
+- diffuse_ok {take %BILAN 1; $PROG:=17; $BILAN:=3; xp 2500; karma 50} [Lire le bilan.] | [Read out the findings.]
+- menu {} [Annuler.] | [Cancel.]
+= diffuse_ok
+Vous lisez. Quatre villages vous entendent, dans les poutres, sous l'autel, au fond du puits. A la fin, un long silence. Puis la voix de Basile sort de la console : "Et les caisses, c'est qui qui les avait ?" | You read. Four villages can hear you, in the beams, under the altar, down the well. When you finish, there's a long silence. Then Basile's voice comes out of the console: "So who was getting the crates?"
+- . {} [Eteindre le micro.] | [Turn off the microphone.]
+= diffuse_iris
+Elle lit tout, sans un adjectif. A la fin, elle ajoute : "Bonjour. C'est moi qui écoutais." Un long silence. Puis la voix de Josette : "Tu dois avoir froid, là-dessous, ma petite. Monte." | She reads it all, without a single adjective. At the end, she adds: "Hello. I'm the one who was listening." A long silence. Then Josette's voice: "You must be cold down there, dear. Come on up."
+- . {} [La laisser répondre.] | [Let her answer.]
+= p9
+PROTOCOLE 9 : CLOTURE DE SITE. LE GAZ EST INODORE ET LA PROCEDURE CERTIFIEE CONFORME. CHOISISSEZ UN SITE. | PROTOCOL 9: SITE CLOSURE. THE GAS IS ODORLESS AND THE PROCEDURE FULLY CERTIFIED. SELECT A SITE.
+- p9_sur {} [Abri 47.] | [Vault 47.]
+- menu {} [Retour.] | [Back.]
+= p9_sur
+CE SITE EST OCCUPE PAR LE PERSONNEL. 43 PERSONNES. CONTINUER ? | THIS SITE IS OCCUPIED BY STAFF. 43 PEOPLE. CONTINUE?
+- p9_ok {$PROG:=14; m0:=1; xp 800; karma -250} [Oui.] | [Yes.]
+- menu {} [Non.] | [No.]
+= p9_ok
+PROCEDURE TERMINEE. AUCUNE OBJECTION. Il n'y a même pas eu de bruit. L'écran demande si vous souhaitez remplir un questionnaire de satisfaction. | PROCEDURE COMPLETE. NO OBJECTIONS. There wasn't even a sound. The screen asks if you would like to fill in a satisfaction survey.
+- . {} [Partir.] | [Leave.]
+= mort
+SESSION TERMINEE. BONNE JOURNEE. | SESSION ENDED. HAVE A NICE DAY.
+- module {$PLAN=1; give %COEUR 1; $PLAN:=4; xp 500} [Prendre le Coeur d'écoute.] | [Take the Listening Core.]
+- . {} [Partir.] | [Leave.]

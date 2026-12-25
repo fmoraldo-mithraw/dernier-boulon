@@ -1,0 +1,264 @@
+using System; using System.Text.RegularExpressions; using System.IO; using System.Linq; using System.Collections.Generic; using System.Text; using UnityEngine; using OFFalloutEditor;
+public static partial class Make {
+ public const string Mod="dernier_boulon", MapFile="BOULON2.MAP", Place="Dernier Boulon"; static readonly string Compiler=Paths.Full(Environment.GetEnvironmentVariable("SSLC")??"deps/sslc/build/bin/sslc"); static readonly string RpuHeaders=Paths.Full(Environment.GetEnvironmentVariable("RPU_HEADERS")??"deps/Fallout2_Restoration_Project/scripts_src/headers");
+ static readonly Encoding L1=Encoding.GetEncoding(28591); static GameFileSystem Fs=>T.Vfs; static ProtoDatabase Db=>T.Db; static readonly Dictionary<string,int> Index=new Dictionary<string,int>(); static readonly Dictionary<int,string> Names=new Dictionary<int,string>();
+ static string Src=>Path.Combine(T.Root,"scripts_src"); static int H(int x,int y)=>BuildingGeometry.Tile(x,y); static void Say(string s)=>Console.WriteLine(s);
+ /// The scripts of the first version, in its order: a saved game keeps the line numbers of the people it has met.
+ static readonly string[] First={"BOBASIL","BOFIRMI","BOODILE","BONINO","BOJOSET","BOLEO","BOLEO2","BOOUVRI","BOVILLA","BOGARDE","BORAT","BORATG","BOSTASH","BOLAMPE","BOGENER","BOULON"};
+ static int Register(string name,string about,int locals,string shown){ var g=new DialogueGraph{ScriptName=name,NpcName=about}; string[] lines=DialogueSetup.Lines(Fs); int old=Array.IndexOf(First,name);
+  if(DialogueSetup.LineOf(lines,First[0])<0){ GameList.Append(Fs,DialogueSetup.List,First.Select(n=>DialogueSetup.NewLine(new DialogueGraph{ScriptName=n,NpcName=n})).ToArray()); lines=DialogueSetup.Lines(Fs); }
+  if(old>=0){ int at=DialogueSetup.LineOf(lines,name); if(at<0||Index.ContainsKey(name)) throw new Exception("script line of "+name); lines[at]=Regex.Replace(DialogueSetup.NewLine(g),@"local_vars=\d+","local_vars="+locals); GameList.Write(Fs,DialogueSetup.List,L1.GetBytes(string.Join("\r\n",lines)+"\r\n"),false,false); Index[name]=at; if(shown!=null) Names[at+101]=shown; return at; }
+  if(DialogueSetup.LineOf(lines,name)>=0) throw new Exception("script exists "+name); string line=DialogueSetup.NewLine(g); line=System.Text.RegularExpressions.Regex.Replace(line,@"local_vars=\d+","local_vars="+locals); GameList.Append(Fs,DialogueSetup.List,new[]{line}); Index[name]=lines.Length; if(shown!=null) Names[lines.Length+101]=shown; return lines.Length; }
+ static void Compile(string name,string ssl){ Directory.CreateDirectory(Src); string path=Path.Combine(Src,name.ToLowerInvariant()+".ssl"), made=Path.Combine(Src,name.ToLowerInvariant()+".int"); File.WriteAllBytes(path,L1.GetBytes(ssl)); string log=DialogueExport.RunCompiler(Compiler,path,made,out bool ok); if(!ok) throw new Exception(name+" does not compile:\n"+log); foreach(string l in log.Split((char)10)) if((l.Contains("rror")||l.Contains("arning"))&&!l.Contains("ld.so")&&!l.Contains("CR+LF")) Say(name+": "+l); GameList.Write(Fs,"scripts/"+name.ToLowerInvariant()+".int",File.ReadAllBytes(made),false,false); File.Delete(made); }
+ static void Raw(string name,string about,int locals,string shown,string ssl,params string[] texts){ int i=Register(name,about,locals,shown); Compile(name,"/* "+name+" - "+about+". Dernier Boulon. */\r\n#define NAME ("+(i+1)+")   // ligne dans scripts.lst\r\n"+ssl.Replace("\r","").Replace("\n","\r\n")); var doc=DialogueDocument.CreateNew(name+".MSG"); doc.Entries.Clear(); for(int k=0;k<texts.Length;k++) doc.Entries.Add(new DialogueEntry{Id=100+k,Text=texts[k]}); Text(name,doc); }
+ static void Talk(D d,string shown,string extra,Func<string,string> change=null){ var g=d.G; int locals=g.LocalVarCount()+(g.ScriptName=="BOIRIS"?1:0); foreach(string i in g.Validate()) throw new Exception(g.ScriptName+": "+i); g.ScriptIndex=Register(g.ScriptName,g.NpcName,locals,shown); foreach(string w in g.Warnings()) if(!w.Contains("local_vars=")) Say("  "+g.ScriptName+" "+w);
+  string ssl=DialogueExport.WriteSsl(g); if(change!=null) ssl=change(ssl); Compile(g.ScriptName,ssl+"\r\n// ---- Comportement ----\r\n"+extra.Replace("\r","").Replace("\n","\r\n")); var doc=DialogueExport.WriteMsg(g); if(notes.TryGetValue(g.ScriptName,out var own)) foreach(var n in own) doc.Entries.Add(new DialogueEntry{Id=n.Key,Text=n.Value}); doc.Entries.Sort((a,b)=>a.Id.CompareTo(b.Id)); Text(g.ScriptName,doc); }
+ const string Defend="procedure damage_p_proc begin\n   if (source_obj == dude_obj) then set_map_var(6, 1);\nend\nprocedure critter_p_proc begin\n   if (map_var(6) == 1) then begin\n      if (obj_can_see_obj(self_obj, dude_obj)) then attack_complex(dude_obj, 0, 1, 0, 0, 30000, 0, 0);\n   end\nend\n";
+ const string Hurt="procedure damage_p_proc begin\n   if (source_obj == dude_obj) then set_map_var(6, 1);\nend\n";
+
+ static string Rat(bool boss)=>@"
+procedure start;
+procedure map_enter_p_proc;
+procedure critter_p_proc;
+procedure timed_event_p_proc;
+procedure destroy_p_proc;
+
+procedure start begin
+end
+
+procedure map_enter_p_proc begin
+   add_timer_event(self_obj, 10 * random(2, 8), 1);
+end
+
+procedure critter_p_proc begin
+   if (elevation(self_obj) == elevation(dude_obj)) then begin
+      if ((tile_distance_objs(self_obj, dude_obj) <= "+(boss?"9":"12")+@") and obj_can_see_obj(self_obj, dude_obj)) then attack_complex(dude_obj, 0, 1, 0, 0, 30000, 0, 0);
+   end
+end
+
+// Les rats vont et viennent tant que le joueur est au meme niveau.
+procedure timed_event_p_proc begin
+   if ((elevation(self_obj) == elevation(dude_obj)) and (combat_is_initialized == 0) and ((critter_state(self_obj) bwand 1) == 0)) then begin
+      reg_anim_func(2, self_obj);
+      reg_anim_func(1, 1);
+      reg_anim_obj_move_to_tile(self_obj, tile_num_in_direction(tile_num(self_obj), random(0, 5), random(1, 3)), -1);
+      reg_anim_func(3, 0);
+   end
+   add_timer_event(self_obj, 10 * random(4, 10), 1);
+end
+
+// Variable de carte 0 : rats de la cave. 1 : rats des galeries. GVAR 680 : la quete de Basile.
+procedure destroy_p_proc begin
+   variable where;
+   if (elevation(self_obj) == 2) then where := 1; else where := 0;
+   if (map_var(where) > 0) then set_map_var(where, map_var(where) - 1);
+"+(boss?"   display_msg(message_str(NAME, 101));\n":"")+@"   if ((map_var(0) == 0) and (map_var(1) == 0)) then begin
+      display_msg(message_str(NAME, 100));
+      if (global_var(680) == 1) then set_global_var(680, 2);
+   end
+end
+";
+ static string Floats(string pick)=>@"
+procedure start;
+procedure talk_p_proc;
+procedure critter_p_proc;
+procedure damage_p_proc;
+
+procedure start begin
+end
+
+procedure talk_p_proc begin
+   variable line;
+"+pick+@"
+   if (map_var(6) == 1) then line := 100;
+   float_msg(self_obj, message_str(NAME, line), 0);
+end
+
+procedure damage_p_proc begin
+   if (source_obj == dude_obj) then set_map_var(6, 1);
+end
+
+procedure critter_p_proc begin
+   if (map_var(6) == 1) then begin
+      if (obj_can_see_obj(self_obj, dude_obj)) then attack_complex(dude_obj, 0, 1, 0, 0, 30000, 0, 0);
+   end
+end
+";
+ static void Scripts(int car){
+  var old=new Dictionary<string,D>{{"Basile",Content.Basile()},{"Firmin",Content.Firmin()},{"Odile",Content.Odile()},{"Nino",Content.Nino()},{"Josette",Content.Josette()},{"Leo",Content.Leo()},{"LeoHome",Content.LeoHome()}}; Voices(old); Crowds(); Things();
+  Talk(old["Basile"],"Basile",Defend); 
+  Talk(old["Firmin"],"Firmin",Defend,s=>{ string at="set_local_var("; int i=s.IndexOf("procedure FillShop begin"); int j=s.IndexOf("then begin",i); int k=s.IndexOf("\r\n",j)+2; return s.Substring(0,k)+"      // L'usine tourne de nouveau : Firmin vend ses couteaux.\r\n      if ((global_var(682) >= 3) and (obj_is_carrying_obj_pid(self_obj, 236) == 0)) then begin\r\n         item_obj := create_object_sid(236, 0, 0, -1);\r\n         add_mult_objs_to_inven(self_obj, item_obj, 2);\r\n         item_obj := create_object_sid(45, 0, 0, -1);\r\n         add_mult_objs_to_inven(self_obj, item_obj, 4);\r\n      end\r\n"+s.Substring(k); });
+  Talk(old["Odile"],"Odile",Defend);
+  Talk(old["Nino"],"Nino",Defend+"// Renvoye par Odile, il a quitte la ville a la visite suivante.\nprocedure map_enter_p_proc begin\n   if (map_var(4) == 2) then destroy_object(self_obj);\nend\n");
+  Talk(old["Josette"],"Josette",Hurt);
+  Talk(old["Leo"],"Léo",Hurt+"// Une fois la voie libre, il remonte.\nprocedure go_home begin\n   if (map_var(5) == 1) then set_obj_visibility(self_obj, 1);\nend\nprocedure map_enter_p_proc begin\n   call go_home;\nend\nprocedure map_update_p_proc begin\n   call go_home;\nend\nprocedure destroy_p_proc begin\n   set_map_var(5, 2);\nend\n",s=>s.Replace("procedure start;","procedure start;\r\nprocedure go_home;"));
+  Talk(old["LeoHome"],"Léo",Hurt+"// Il n'est a la boutique qu'apres son sauvetage.\nprocedure here begin\n   if (map_var(5) == 1) then set_obj_visibility(self_obj, 0);\n   else set_obj_visibility(self_obj, 1);\nend\nprocedure map_enter_p_proc begin\n   call here;\nend\nprocedure map_update_p_proc begin\n   call here;\nend\n",s=>s.Replace("procedure start;","procedure start;\r\nprocedure here;"));
+  Raw("BOOUVRI","Ouvriers de l'usine",0,"Ouvrier",Floats("   if (map_var(2) == 1) then line := random(105, 108);\n   else line := random(101, 104);\n   if ((global_var(680) >= 2) and (random(1, 3) == 1)) then line := 109;"),
+   "On va te passer sous la presse !","Sans la génératrice, on astique les machines.","Odile est d'une humeur, en ce moment...","J'entends les rats gratter sous le plancher.","Encore une journée à trier des boulons.","Tu entends ça ? C'est la presse. Quelle musique !","Quarante pointes de lance par jour, si la cuve tient.","Grâce à toi, on a de nouveau mal au dos. Merci !","Ne mets pas tes doigts là-dedans.","On peut enfin redescendre à la cave.");
+  Raw("BOVILLA","Habitants",0,"Habitante",Floats("   line := random(101, 105);\n   if (map_var(5) == 1) then line := random(103, 106);\n   if ((global_var(684) >= 1) and (global_var(672) < 3) and (random(1, 3) == 1)) then line := 107;\n   if ((global_var(677) == 1) and (random(1, 2) == 1)) then line := 108;"),
+   "A l'aide !","Pauvre Firmin. Son petit Léo a disparu.","Les rats ont mangé la moitié de nos réserves.","Il fait chaud. Il fait toujours chaud.","Le puits est bon, tu peux boire.","Firmin vend de tout. C'est la maison de briques.","Le petit Léo est rentré ! Quel soulagement.","Les gens en armure ont confisqué mon réveil. Pour ma sécurité.","Tout va bien. Tout va très bien. Tu veux ma maison ?");
+  Raw("BOGARDE","Garde de l'entree",0,"Gus",Floats("   line := random(101, 104);\n   if ((global_var(684) >= 1) and (global_var(672) < 3) and (random(1, 2) == 1)) then line := 105;"),
+   "Tu vas le regretter !","Bienvenue à Dernier Boulon. Garde tes armes rangées et tout ira bien.","Klamath est à l'est, Arroyo à l'ouest. Entre les deux, il n'y a que nous.","Tu cherches le maire ? Basile est devant sa maison.","L'usine, c'est le grand bâtiment de tôle. Tu ne peux pas la rater.","Des boîtes de conserve géantes campent au nord. J'ai dit bonjour. Elles ont pris mon nom.");
+  Raw("BORAT","Rats de la cave",0,null,Rat(false),"Le silence est retombé sous l'usine. Il n'y a plus un rat vivant.","");
+  Raw("BORATG","La Grosse",0,"La Grosse",Rat(true),"Le silence est retombé sous l'usine. Il n'y a plus un rat vivant.","La Grosse s'effondre. Plus rien ne bouge dans son nid.");
+  Raw("BOSTASH","Caisse de Nino",0,null,@"
+procedure start;
+procedure use_p_proc;
+procedure description_p_proc;
+
+procedure start begin
+end
+
+procedure use_p_proc begin
+   if ((source_obj == dude_obj) and (map_var(3) == 0)) then begin
+      set_map_var(3, 1);
+      display_msg(message_str(NAME, 101));
+   end
+end
+
+procedure description_p_proc begin
+   script_overrides;
+   display_msg(message_str(NAME, 100));
+end
+","Une caisse poussée dans un coin, sous une vieille couverture.","Sous la couverture : des boulons neufs, du fil de cuivre, des outils. Le tout porte le poinçon de l'usine.");
+  Raw("BOLAMPE","Lampes de l'usine",0,null,@"
+procedure start;
+procedure map_enter_p_proc;
+procedure map_update_p_proc;
+procedure light;
+
+procedure start begin
+end
+
+// Les lampes ne brillent que si la generatrice tourne (variable de carte 2).
+procedure light begin
+   if (map_var(2) == 1) then obj_set_light_level(self_obj, 100, 8);
+   else obj_set_light_level(self_obj, 0, 0);
+end
+
+procedure map_enter_p_proc begin
+   call light;
+end
+
+procedure map_update_p_proc begin
+   call light;
+end
+","");
+  // The generator: S.H.E.L.T.E.R.'s "Use an item on it..."
+  var gen=new SceneryScript{Title="Generatrice de l'usine",Name="BOGENER",Look="La génératrice de l'usine. Le capot est ouvert et l'odeur de brûlé ne trompe pas."};
+  SceneryRule Rule(Action<SceneryRule> f){ var r=gen.AddRule(); r.Once=false; f(r); return r; }
+  void Works(SceneryRule r){ r.When.Add(C.Is(M.Gen,0)); r.Results.Add(A.MVar(M.Gen,1)); r.Results.Add(A.Quest(Q.Gen,2)); r.Results.Add(A.Xp(75)); }
+  Rule(r=>{r.Pid=229;r.UsedUp=true;r.Once=true;r.Says="Le nouveau régulateur se met en place avec un clic. La génératrice tousse, hoquette, puis se met à gronder. Les lampes s'allument.";Works(r);});
+  Rule(r=>{r.Skill=13;r.Once=true;r.Check=CheckKind.SkillRoll;r.CheckRef=13;r.CheckMod=-20;r.Says="Un bout de fil, deux coups de clé et beaucoup d'audace. La génératrice se met à gronder. Les lampes s'allument.";r.FailSays="Une gerbe d'étincelles, et plus rien. Ce n'est pas encore ça.";Works(r);});
+  Rule(r=>{r.Pid=0;r.UsedUp=false;r.When.Add(C.Is(M.Gen,0));r.Says="Rien. Le régulateur a grillé : il faut le remplacer, ou bien le réparer.";});
+  Rule(r=>{r.Pid=0;r.UsedUp=false;r.When.Add(C.Is(M.Gen,1));r.Says="La génératrice ronronne. Mieux vaut ne plus y toucher.";});
+  foreach(string p in gen.Problems()) throw new Exception("generator: "+p);
+  { var g=gen.ToGraph(); g.ScriptIndex=gen.ScriptIndex=Register(gen.Name,gen.Title,g.LocalVarCount(),null); Compile(gen.Name,DialogueExport.WriteSsl(g)); Text(gen.Name,DialogueExport.WriteMsg(g)); }
+  // The map script uses the headers of the Restoration Project for the light of day and for the car.
+  int me=Register("BOULON","Carte de Dernier Boulon",0,null); string link=Path.Combine(T.Root,"headers"); 
+  Compile("BOULON",("/* BOULON - Carte de Dernier Boulon. Se compile avec les en-tetes du Restoration Project. */\n#define SCRIPT_REALNAME \"boulon\"\n#include \""+RpuHeaders+"/define.h\"\n#include \""+RpuHeaders+"/updatmap.h\"\n#define NAME ("+(me+1)+")   // ligne dans scripts.lst\n#include \""+RpuHeaders+"/command.h\"\n"+@"
+procedure start;
+procedure map_enter_p_proc;
+procedure map_update_p_proc;
+procedure day_light;
+
+procedure start begin
+end
+
+procedure day_light begin
+   if (dude_elevation == 0) then begin
+      Lighting;
+   end else if (dude_elevation == 1) then set_light_level(BASEMENT_LIGHT);
+   else set_light_level(CAVERN_LIGHT);
+end
+
+procedure map_enter_p_proc begin
+   if (map_first_run) then display_msg(mstr(100));
+   Check_Create_Car("+car+@", 0)
+   call day_light;
+end
+
+procedure map_update_p_proc begin
+   call day_light;
+end
+").Replace("\r","").Replace("\n","\r\n"));
+  var md=DialogueDocument.CreateNew("BOULON.MSG"); md.Entries.Clear(); md.Entries.Add(new DialogueEntry{Id=100,Text="Quelques maisons de tôle le long d'une vieille route, une odeur de métal froid : voici Dernier Boulon."}); Text("BOULON",md);
+ }
+
+ static HashSet<int> Free(FalloutMap m,int e,int from){ int s=m.EnteringTile,l=m.EnteringElevation; var b=CaveCheck.Blocked(m,e,Db); foreach(var o in m.Objects[e].Where(o=>BuildingTemplate.IsDoor(Db,o.Pid))) b.Remove(o.Tile); var w=new HashSet<int>(CaveCheck.Walk(from,b)); foreach(var o in m.Objects[e]) if(o.ObjectType==ObjectType.Critter||BuildingTemplate.IsDoor(Db,o.Pid)||PidUtil.IsExitGrid(o.Pid)) w.Remove(o.Tile); return w; }
+ static int Near(FalloutMap m,int e,int from,int x,int y){ var w=Free(m,e,from); int want=H(x,y); int at=Enumerable.Range(0,8).SelectMany(r=>HexLattice.Disc(want,r)).First(w.Contains); if(at!=want) Say($"   moved {x},{y} e{e} -> {BuildingGeometry.Hx(at)},{BuildingGeometry.Hy(at)}"); return at; }
+ static MapObject Person(Town t,int e,int from,int pid,int x,int y,int rot,int team,string script){ t.E=e; int at=Near(t.M,e,from,x,y); var o=t.Put(1,pid,BuildingGeometry.Hx(at),BuildingGeometry.Hy(at),rot,false); o.Data[6]=team; if(script!=null) t.M.AttachObjectScript(o,Index[script]); t.E=0; return o; }
+ static void Hold(Town t,MapObject o,int item){ t.Item(o,item,1,2); Db.TryGet(item,out var p); int f=(o.Fid&~0xF000)|(p.WeaponLook<<12); string art=T.Art.ResolveObjectArt(f); if(art!=null&&Fs.FileExists(art)) o.Fid=f; else Say("no art for weapon "+item+" "+art); }
+ static void Link(FalloutMap m,MapObject from,int hex,int level,int turn=3){ if(!MapLink.TryRead(from,Db,20,out var l)) throw new Exception("no link"); l.Map=MapLink.NumberHere(l.Kind,0); l.Hex=hex; l.Level=level; l.Turn=turn; l.Write(from,20); }
+
+ public static void All(){
+  string dir=ModWork.FolderOf(T.Root,Mod); if(Directory.Exists(dir)) Directory.Delete(dir,true); if(Directory.Exists(Src)) Directory.Delete(Src,true); ModWork.SetOn(T.Root,Mod,false);
+  ModWork.Create(T.Root,Mod,"Fabien","Dernier Boulon : une petite ville entre Arroyo et Klamath, avec un marchand, une usine, une cave et des rats."); T.Open(); if(!Fs.UseMod(Mod)) throw new Exception("mod not loaded"); Prog.Learn();
+  string[] files={MapFile,"ABRI47.MAP","BONENT.MAP","VISAVIS.MAP","PROVID.MAP","PEAGE.MAP"}; var maps=MapMusic.Load(Fs); var number=files.Select(f=>maps.Add(f)).ToArray(); int area=WorldLocations.Load(Fs).Locations.Max(l=>l.AreaNumber)+1; Dsl.Numbers["A_DB"]=area; Dsl.Numbers["A_AB"]=area+1; Dsl.Numbers["A_BE"]=area+2; Dsl.Numbers["A_VV"]=area+3; Dsl.Numbers["A_PR"]=area+4; Dsl.Numbers["A_PE"]=area+5; Dsl.Numbers["M_DB"]=number[0]; Dsl.Numbers["M_AB"]=number[1]; Dsl.Numbers["M_BE"]=number[2]; Items(); IrisProto(); var vault=VaultBuild.Build(); var be=Goodwill.Build(); TownBuild.Street=Prog.Kit.Streets.Kinds().FirstOrDefault(k=>Prog.Kit.Streets.Best(k,0).Worn); var three=new[]{Villages.VisAVis(),Villages.Providence(),Villages.Tollhouse()}; foreach(var l in vault.Log.Concat(be.Log).Concat(three.SelectMany(z=>z.Log)).Where(l=>l.Contains("False"))) Say(l);
+  var t=TownBuild.Outside(); TownBuild.Cellar(t); TownBuild.Gallery(t); var m=t.M; foreach(var l in t.Log.Where(l=>l.Contains("False"))) Say(l);
+  Scripts(H(80,107)); MapScripts(H(66,108));
+  // ---- the ways down
+  t.E=1; var up1=t.S(139,95,92,0); var hole1=t.S(584,113,98,0,false); t.E=0; var up2=m.Objects[2].First(o=>Db.SubtypeOf(o.Pid)==3);
+  int Beside(int e,MapObject o,int dx,int dy)=>H(BuildingGeometry.Hx(o.Tile)+dx,BuildingGeometry.Hy(o.Tile)+dy);
+  int top=Beside(0,TownBuild.LadderDown,0,2), c1=Beside(1,up1,1,3), c2=Beside(1,hole1,0,2), g=Beside(2,up2,0,2);
+  Link(m,TownBuild.LadderDown,c1,1); Link(m,up1,top,0); Link(m,hole1,g,2); Link(m,up2,c2,1); Console.WriteLine($"cellar start {c1} gallery start {g}");
+  // ---- people of the town
+  int s0=m.EnteringTile; const int TEAM=231,RATS=230;
+  var mayor=Person(t,0,s0,445,72,99,3,TEAM,"BOBASIL"); var shop=Person(t,0,s0,424,91,89,3,TEAM,"BOFIRMI"); var boss=Person(t,0,s0,66,123,80,3,TEAM,"BOODILE"); var nino=Person(t,0,s0,63,114,86,2,TEAM,"BONINO"); var granny=Person(t,0,s0,64,114,117,3,TEAM,"BOJOSET"); var kid=Person(t,0,s0,52,95,92,4,TEAM,"BOLEO2");
+  var w1=Person(t,0,s0,67,113,93,1,TEAM,"BOOUVRI"); var w2=Person(t,0,s0,65,121,88,2,TEAM,"BOOUVRI"); var w3=Person(t,0,s0,65,104,108,2,TEAM,"BOOUVRI"); var v1=Person(t,0,s0,68,79,113,1,TEAM,"BOVILLA"); var v2=Person(t,0,s0,66,101,116,5,TEAM,"BOVILLA"); var guard=Person(t,0,s0,71,58,99,4,TEAM,"BOGARDE"); Hold(t,guard,7);
+  Person(t,0,s0,9,84,110,2,TEAM,null);
+  foreach(var o in new[]{mayor,boss,w1,w2}) t.Item(o,41,o==mayor?25:8); t.Item(granny,284,1); t.Item(nino,20,1);
+  // ---- Leo and the rats
+  Person(t,2,g,52,75,109,1,TEAM,"BOLEO"); int n1=0,n2=0;
+  foreach(var (p,x,y) in new[]{(11,101,102),(11,97,106),(11,111,96),(11,116,100),(11,111,105),(112,117,96)}){ Person(t,1,c1,p,x,y,(x+y)%6,RATS,"BORAT"); n1++; }
+  foreach(var (p,x,y) in new[]{(11,90,84),(11,82,78),(11,78,92),(11,112,68),(112,86,76),(112,124,66),(112,138,84),(113,134,92),(110,128,99)}){ Person(t,2,g,p,x,y,(x+y)%6,RATS,"BORAT"); n2++; } var big=Person(t,2,g,111,119,64,3,RATS,"BORATG"); n2++; t.Item(big,Dsl.Items["TAG"],1); Extra(t,s0,g,number,vault,be); Folk(three);
+  m.GlobalVars.Clear(); m.GlobalVars.AddRange(new[]{n1,n2,0,0,0,0,0,0});
+  // ---- things that do something
+  var genr=m.Objects[0].First(o=>o.Pid==(2<<24|656)); m.AttachObjectScript(genr,Index["BOGENER"]);
+  m.AttachObjectScript(TownBuild.Stash,Index["BOSTASH"]); t.Item(TownBuild.Stash,75,1); t.Item(TownBuild.Stash,98,2);
+  foreach(var (x,y) in new[]{(110,80),(118,80),(126,80),(112,90),(121,92),(128,88)}){ var o=t.S(141,x,y,0,false); m.AttachObjectScript(o,Index["BOLAMPE"]); }
+  foreach(var (x,y) in new[]{(91,88),(88,94),(70,89),(88,120),(112,115)}) t.S(141,x,y,0,false);
+  Under(t,c1,g);
+  foreach(var o in m.Objects[0].Where(o=>o.ObjectType==ObjectType.Critter&&o.Sid!=-1)) if(!Index.ContainsValue(m.FindScriptBySid(o.Sid).Index)) Say("other script on "+Town.Art(o)+": "+Db.ScriptNames[m.FindScriptBySid(o.Sid).Index]);
+  // ---- lists of the game
+  m.ScriptIndex=Index["BOULON"]+1; m.Name=MapFile; vault.M.MapIndex=number[1]; vault.M.ScriptIndex=Index["ABRI47"]+1; be.M.ScriptIndex=Index["BONENT"]+1; for(int i=0;i<3;i++) three[i].M.ScriptIndex=Index[files[3+i].Replace(".MAP","")]+1; string[] titles={Place,"Abri 47","Bonne-Entente","Vis-a-Vis","Providence","Le Peage"}, music={"18modoc","10labone","14necro","12junktn","22vcity","05raider"};
+  string wind="gntlwin1:20, gntlwind:20, gustwind:10, dogbark:10, animal:10, vulture:10";
+  for(int i=0;i<files.Length;i++){ maps.Put(files[i],"lookup_name",titles[i]); maps.Set(files[i],music[i]); maps.Put(files[i],"can_rest_here",i==1?"No,No,No":"Yes,No,No"); if(i!=1) maps.Put(files[i],"ambient_sfx",i!=2?wind:"gntlwin1:30, gntlwind:30, gustwind:20, gustwin1:20"); } GameList.Write(Fs,MapMusic.ListPath,L1.GetBytes(maps.Text),false,false);
+  var world=WorldLocations.Load(Fs); var arroyo=world.Locations.First(l=>l.Name=="Arroyo"); string Area(int n,string name,int x,int y,bool on)=>string.Join("\r\n",new[]{"","[Area "+n+"]","area_name="+name,"world_pos="+x+","+y,"start_state="+(on?"On":"Off"),"size=Small","townmap_art_idx=-1","townmap_label_art_idx=-1","entrance_0=On,-1,-1,"+name+",-1,-1,0"});
+  GameList.Append(Fs,WorldLocations.CityPath,new[]{Area(area,Place,arroyo.X+60,arroyo.Y,true),Area(area+1,"Abri 47",arroyo.X+60,arroyo.Y+50,false),Area(area+2,"Bonne-Entente",arroyo.X+110,arroyo.Y,false),Area(area+3,"Vis-a-Vis",arroyo.X+110,arroyo.Y+100,false),Area(area+4,"Providence",arroyo.X+10,arroyo.Y+100,false),Area(area+5,"Le Peage",arroyo.X+160,arroyo.Y+50,false)});
+  world=WorldLocations.Load(Fs); foreach(string p in world.Validate()) Say("world: "+p); foreach(var l in world.Locations.Where(l=>l.AreaNumber>=area)) Say($"area {l.AreaNumber} {l.Name} {l.X},{l.Y} on {l.StartOn} -> {l.Entrances[0].Map}"); Say("maps "+string.Join(",",number));
+  var where=new Dictionary<int,string>{{1500+area,"Dernier Boulon¦Last Bolt"},{1501+area,"Abri 47¦Vault 47"},{1502+area,"Bonne-Entente¦Goodwill"},{1503+area,"Vis-à-Vis¦Loggerheads"},{1504+area,"Providence¦Providence"},{1505+area,"Le Péage¦The Tollhouse"}}; string[][] floors={new[]{"Grand-rue¦Main street","Cave de l'usine¦Factory cellar","Galeries des rats¦Rat tunnels"},new[]{"Entrée¦Entrance","Quartiers¦Living quarters","Niveau scientifique¦Science level"},new[]{"Le village¦The village"},new[]{"La route¦The road"},new[]{"Le village¦The village"},new[]{"La barrière¦The barrier"}}; for(int i=0;i<files.Length;i++) for(int e=0;e<floors[i].Length;e++) where[200+number[i]*3+e]=floors[i][e];
+  Both(en=>{ foreach(var e in DialogueDocument.Read("map.msg",Fs.ReadFile("text/english/game/map.msg")).Entries) if(where.ContainsKey(e.Id)) throw new Exception("map.msg taken "+e.Id+" "+e.Text); }); Lists("map",where);
+  Lists("scrname",Names); Disks();
+  var qs=new[]{(area,Q.Rats,3,"Débarrasse la cave de l'usine de ses rats, pour Basile."),(area,Q.Leo,3,"Retrouve Léo, le fils de Firmin le marchand."),(area,Q.Gen,3,"Remets en marche la génératrice de l'usine, pour Odile."),(area,Q.Vol,3,"Découvre qui vole des pièces à l'usine."),
+   (area,684,3,"Découvre ce que cache la trappe, au fond des galeries, puis dis-le à Basile.¦Find out what's behind the hatch at the far end of the tunnels, then tell Basile."),(area,679,3,"Fais la lumière sur les remèdes de Ferdinand, le caravanier.¦Get to the bottom of the trader Ferdinand's remedies."),(area,691,3,"Trouve le vrai remède contre la toux de Josette.¦Find the real cure for Josette's cough."),(area,672,3,"La Confrérie de l'Acier cherche un abri. Décide si elle le trouvera.¦The Brotherhood of Steel is looking for a vault. Decide whether they'll find it."),
+   (area+1,685,10,"Décide du sort du programme Bon Voisin.¦Decide the fate of the Good Neighbor Program."),(area+1,686,4,"Verse la Sérénité-7 dans le puits de Dernier Boulon, pour le docteur Corbin.¦Pour the Serenity-7 into Last Bolt's well, for Doctor Corbin."),(area+1,687,3,"Prends le dossier de Vasseur aux archives, pour Brandt.¦Take Vasseur's file from the archives, for Brandt."),(area+1,688,3,"Aide Iris Delmas à quitter l'abri.¦Help Iris Delmas leave the vault."),(area+1,689,2,"Apporte trois iguanes en brochette à Paulin, le cuisinier.¦Bring three iguanas-on-a-stick to Paulin, the cook."),(area+1,690,3,"Retrouve le journal de l'observateur de Bonne-Entente, pour Auguste.¦Find the Goodwill observer's log, for Auguste."),(area+1,662,3,"Découvre pourquoi Iris Delmas refuse de quitter l'abri.¦Find out why Iris Delmas refuses to leave the vault."),(area+1,663,3,"Réunis les rapports des quatre sites, pour Auguste.¦Gather the reports from all four sites, for Auguste."),
+   (area,661,2,"Aide Iris à dire la vérité à Firmin.¦Help Iris tell Firmin the truth."),(area+3,666,3,"Découvre qui écrit les lettres anonymes de Vis-à-Vis.¦Find out who writes the anonymous letters in Loggerheads."),(area+4,668,3,"Trouve un remède pour les malades de Providence.¦Find a cure for the sick of Providence."),(area+4,669,3,"Découvre d'où vient la Manne de Providence, et décide où elle ira.¦Find out where Providence's Bounty comes from, and decide where it will go."),(area+5,665,4,"Règle les trois mois de salaire en retard des Imprévus.¦Settle the Contingencies' three months of back pay.")}; int id=3300; var qt=new Dictionary<int,string>(); var ql=new List<string>{"","# Dernier Boulon"}; foreach(var q in qs){ qt[id]=q.Item4; ql.Add($"{1500+q.Item1}, {id}, {q.Item2}, 1, {q.Item3}"); id++; }
+  Both(en=>{ if(DialogueDocument.Read("quests.msg",Fs.ReadFile("text/english/game/quests.msg")).Entries.Any(e=>qt.ContainsKey(e.Id))) throw new Exception("quest texts taken"); }); var book=QuestBook.Load(Fs); if(book.Quests.Any(q=>qs.Any(z=>z.Item2==q.Gvar))) throw new Exception("quest numbers taken"); Lists("quests",qt); GameList.Append(Fs,QuestBook.ListPath,ql); book=QuestBook.Load(Fs); foreach(string p in book.Validate(GameNames.Load(Fs))) if(qt.Values.Any(q=>p.Contains(Two(q).fr.Substring(0,12)))) Say("quest: "+p);
+  // ---- checks and the maps themselves
+  Fresh();
+  Save(m,"boulon2","Dernier Boulon",new[]{"MVAR_RATS_CAVE","MVAR_RATS_GALERIES","MVAR_GENERATRICE","MVAR_CAISSE_TROUVEE","MVAR_NINO","MVAR_LEO","MVAR_VILLE_HOSTILE","MVAR_CONFRERIE_HOSTILE"}); Save(vault.M,"abri47","Abri 47",new[]{"MVAR_PROTOCOLE_9","MVAR_MAIN_DETECTEE","MVAR_PARI","MVAR_PART_DU_CHEVAL","MVAR_LIBRE_4","MVAR_LIBRE_5","MVAR_ABRI_HOSTILE","MVAR_CONFRERIE_HOSTILE","MVAR_ARMOIRE","MVAR_MOT_DE_PASSE","MVAR_PANNE","MVAR_VASSEUR_ECARTEE"}); Save(be.M,"bonent","Bonne-Entente",new[]{"MVAR_LIBRE_0","MVAR_LIBRE_1","MVAR_LIBRE_2","MVAR_CLOTURE","MVAR_LIBRE_4","MVAR_LIBRE_5","MVAR_HOSTILE","MVAR_CONFRERIE_HOSTILE"});
+  for(int i=0;i<3;i++) Save(three[i].M,files[3+i].Replace(".MAP","").ToLowerInvariant(),titles[3+i],new[]{"MVAR_LIBRE_0","MVAR_LIBRE_1","MVAR_LIBRE_2","MVAR_LIBRE_3","MVAR_LIBRE_4","MVAR_LIBRE_5","MVAR_HOSTILE","MVAR_CONFRERIE_HOSTILE"});
+  foreach(string b in Directory.GetFiles(dir,"*.bak*",SearchOption.AllDirectories)) File.Delete(b);
+  if(Untold.Count>0){ File.WriteAllLines("work/untold.txt",Untold); Say("NO ENGLISH for "+Untold.Count+" texts"); }
+  for(int i=0;i<3;i++) Grid.Shot(three[i].M,0,"shots/n"+i+".png",1900,1200,H(98,102),0.75f,false,10); VaultBuild.Shots(vault); Grid.Shot(be.M,0,"shots/be.png",1900,1200,H(98,102),0.75f,false,10); Grid.Shot(m,0,"shots/final0.png",1900,1200,H(99,95),0.75f,false,10); Grid.Shot(m,2,"shots/final2.png",1300,850,H(103,85),0.62f,false,10);
+ }
+ static void Save(FalloutMap m,string name,string title,string[] vars){ var edges=MapEdgeFile.CreateDefault(m); var issues=MapValidator.Validate(m,CompatibilityOptions.Sfall|CompatibilityOptions.HiResPatch,Db,edges); Say("== "+title); foreach(var i in issues.GroupBy(i=>i.Severity+" "+i.Category+" "+i.Message).Take(40)) Say(i.Key+(i.Count()>1?" x"+i.Count():"")); Reach(m); if(vars.Length!=m.GlobalVars.Count) throw new Exception("map vars "+name);
+  byte[] data=FalloutMapIO.WriteBytes(m,Db.SubtypeOf); GameList.Write(Fs,"maps/"+name+".map",data,false,false); GameList.Write(Fs,"maps/"+name+".edg",MapEdgeFile.Write(edges,m),false,false);
+  GameList.Write(Fs,"maps/"+name+".gam",L1.GetBytes("// Variables de la carte "+title+"\r\n\r\nMAP_GLOBAL_VARS:\r\n\r\n"+string.Concat(vars.Select((v,i)=>v.PadRight(28)+":="+m.GlobalVars[i]+";    //      ("+i+")\r\n"))),false,false);
+  var back=FalloutMapIO.ReadBytes(File.ReadAllBytes(Path.Combine(ModWork.FolderOf(T.Root,Mod),"maps/"+name+".map")),Db.SubtypeOf); Say(name+" "+data.Length+" bytes, objects "+string.Join("/",back.Objects.Select(o=>o.Count))+", scripts "+back.Scripts.Sum(s=>s.Count)); }
+ static void Reach(FalloutMap m){ var r=MapReach.Check(m,Db); Say($"reach: start blocked {r.StartBlocked}, walk {r.Walkable}, exits {r.ExitsReached}/{r.Exits}, critters cut off {r.CrittersCutOff}: "+string.Join(" ",r.CutOff.Select(o=>Town.Art(o)+"@"+BuildingGeometry.Hx(o.Tile)+","+BuildingGeometry.Hy(o.Tile)))); }
+ static void Under(Town t,int c1,int g){ var m=t.M;
+  // the cellar: a stone room for the stock, and one the rats have taken
+  t.E=1; foreach(var o in m.Objects[1].Where(o=>BuildingTemplate.IsDoor(Db,o.Pid)).ToList()) m.RemoveObject(o);
+  t.S(2319,101,93); t.S(569,105,93,0); t.S(399,92,92); t.S(398,93,92); t.S(396,92,94); t.S(5,105,95); t.S(222,98,93); t.S(220,105,107); t.S(223,92,106); t.S(275,105,105); t.S(401,94,107);
+  t.S(276,119,93); t.S(221,117,92); t.S(274,110,92); t.S(273,113,93); t.S(2068,119,100); t.S(222,110,107); t.S(397,109,93); t.S(551,120,107); t.S(83,112,103,0,false); t.S(84,118,103,0,false); t.S(278,111,102,0,false); t.S(279,117,106,0,false);
+  var box=t.Put(0,197,119,96); t.Item(box,229,1); t.Item(box,79,3); t.Item(box,127,1); var crate=t.Put(0,180,94,105); t.Item(crate,124,3); t.Item(crate,126,2); var crate2=t.Put(0,180,111,94); t.Item(crate2,98,1); t.Item(crate2,41,17);
+  foreach(var (x,y) in new[]{(96,94),(102,104),(113,96),(116,104)}) t.S(141,x,y,0,false);
+  // the galleries
+  t.E=2; t.S(82,124,70,0,false); t.S(85,128,96,0,false); t.S(83,82,82,0,false); t.S(86,76,104,0,false); t.S(84,134,88,0,false); t.S(278,90,78,0,false); t.S(280,120,68,0,false); t.S(279,78,98,0,false); t.S(278,132,98,0,false);
+  int at=Near(m,2,g,133,103); var bag=t.Put(0,46,BuildingGeometry.Hx(at),BuildingGeometry.Hy(at)); t.Item(bag,40,2); t.Item(bag,45,3); t.Item(bag,41,62); t.Item(bag,79,2); t.S(82,BuildingGeometry.Hx(at)-1,BuildingGeometry.Hy(at),0,false);
+  at=Near(m,2,g,121,62); var nest=t.Put(0,107,BuildingGeometry.Hx(at),BuildingGeometry.Hy(at)); t.Item(nest,41,38); t.Item(nest,325,1); t.Item(nest,8,1); t.Item(nest,29,1);
+  foreach(var (x,y) in new[]{(100,97),(84,80),(74,106),(120,66),(134,92)}) t.S(141,x,y,0,false);
+  foreach(var o in new[]{box,crate,crate2}) o.Elevation=1; t.E=0; }
+}

@@ -1,0 +1,75 @@
+@ BOFERDI | Ferdinand, le caravanier | Ferdinand, the trader | Pas la figure ! C'est mon outil de travail ! | Not the face! I need it for work! | town | Ferdinand | Ferdinand
+! Un marchand ambulant avec un très gros sac et un très petit sourire. | A traveling salesman with a very big bag and a very small smile.
+* apres {$FERDI>=3}
+* complice {$FERDI=2}
+* retour {met}
+* accueil
+= accueil {met}
+Ferdinand, négoce et bonnes affaires. J'achète du cuivre, je vends de l'espoir. L'espoir est en poudre, trois prises par jour. | Ferdinand, fine trading. I buy copper, I sell hope. Hope comes as a powder, three doses a day.
+= retour
+Encore toi ? Le temps, c'est de l'argent, et le mien est en solde. | You again? Time is money, and mine's on sale.
++ accueil,retour
+- cuivre {} Que fais-tu de tout ce cuivre ? | What do you do with all that copper?
+- remede {} D'où viennent tes remèdes ? | Where do your remedies come from?
+- metier {} C'est un bon métier, caravanier ? | Is trading a good living?
+- bete {iq -3} Gah ? | Guh?
+- . {} Au revoir. | Goodbye.
+= bete
+Voilà le client idéal. Il ne lui manque que l'argent. | The perfect customer. All he's missing is money.
+- . {} Gah. | Guh.
+= metier
+Excellent. Tu achètes à des gens qui ne savent pas ce que ça vaut, et tu vends à des gens qui n'ont pas le choix. L'honnêteté, c'est quand les deux te disent merci. | Excellent. You buy from people who don't know what it's worth and sell to people who have no choice. Honesty is when both of them thank you.
+= cuivre
+Je le revends à des gens qui paient pour qu'on ne pose pas la question. D'ailleurs, le silence est compris dans le prix. Le tien aussi, j'espère. | I sell it to people who pay not to be asked. Silence is included in the price. Yours too, I hope.
+= remede
+D'un laboratoire. Très propre. Très loin. Tiens, regarde, quel beau temps. | From a laboratory. Very clean. Very far away. Oh look, what lovely weather.
+- aveu {t1>=7; xp 75} L'étiquette dit "Abri 47, lot 12". Et la colle est encore fraîche. | The label says "Vault 47, batch 12". And the glue's still wet.
+~ aveu/niet 14 0 {} Josette tousse, et toi tu as le remède avant même qu'elle soit malade. | Josette coughs, and you had the cure before she was even sick.
+- aveu {t0>=8} [Le soulever par le col.] Où, exactement ? | [Lift him by the collar.] Where, exactly?
++ metier,cuivre,remede
+- retour {} Autre chose... | Something else...
+- . {} Au revoir. | Goodbye.
+= niet
+Le hasard fait bien les choses. Surtout les choses chères. | Luck is a wonderful thing. Especially the expensive kind.
+- retour {} Mouais. | Uh-huh.
+= aveu {$FERDI:=2; $JOS=0?1}
+D'accord, d'accord ! Il y a un abri sous la colline. Ils me donnent les remèdes, je rapporte du cuivre et des nouvelles de la vieille. C'est eux qui la font tousser, remarque. On appelle ça fidéliser la clientèle. | All right, all right! There's a vault under the hill. They give me the remedies, I bring them copper and news of the old woman. They're the ones making her cough, mind you. It's called customer loyalty.
+- aveu2 {} Ils te les donnent ? Et toi, tu les vends ? | They GIVE them to you? And you SELL them?
+- aveu3 {} Comment on entre dans cet abri ? | How do I get into this vault?
+= aveu2
+Bien sûr. S'ils étaient gratuits, elle se méfierait. | Obviously. If they were free, she'd get suspicious.
+- aveu3 {} Comment on entre dans cet abri ? | How do I get into this vault?
+= aveu3
+Par les galeries sous l'usine, il y a une trappe. Le mot de passe, c'est "cuivre rouge". Et je ne t'ai rien dit. Ou alors, très cher. | Through the tunnels under the factory, there's a hatch. The password is "red copper". And I never told you. Or if I did, it was very expensive.
+- gratuit {} Désormais, Josette aura ses remèdes pour rien. | From now on, Josette gets her remedies for free.
+- moitie {} Moitié-moitié, et je n'ai rien entendu. | Fifty-fifty, and I heard nothing.
+- . {} On en reparlera. | We'll talk about this later.
+= complice
+Tu n'as rien dit à personne ? Bien. On va pouvoir s'entendre, toi et moi. | You haven't told anyone? Good. You and I can come to an arrangement.
+- gratuit {} Josette aura ses remèdes pour rien, maintenant. | Josette gets her remedies for free now.
+- moitie {} Moitié-moitié, et je n'ai rien entendu. | Fifty-fifty, and I heard nothing.
+- aveu3 {} Rappelle-moi comment on entre dans l'abri. | Remind me how to get into the vault.
+- . {} Pas maintenant. | Not now.
+= gratuit
+Pour rien ? Mais c'est du vol ! Enfin, je veux dire, c'est le contraire, et c'est bien pire ! | For free? But that's theft! I mean, it's the opposite, which is much worse!
+~ cede/cede_pas 14 20 {} Basile adorerait savoir qui la rend malade. Il a une corde neuve. | Basile would love to know who makes her sick. He's got a brand new rope.
+- cede {i41>=1; c>=100; caps -100} Tiens, cent dollars pour ta peine. | Here, a hundred dollars for your trouble.
+- moitie {} Très bien. Alors, moitié-moitié. | Fine. Fifty-fifty, then.
+- . {} J'y réfléchis. | I'll think about it.
+= cede {$FERDI:=3; xp 250; karma 20}
+D'accord ! Pour rien ! Ah, ça me fait mal de le dire. Pour... rien. Voilà. Tu es content ? Tu viens de tuer le commerce. | Fine! For free! Oh, it hurts to say it. For... free. There. Happy? You just killed commerce.
+= cede_pas
+Basile ne sait pas faire un noeud. Essaie encore, mais avec de l'argent, cette fois. | Basile can't tie a knot. Try again, but with money this time.
+= moitie {$FERDI:=4; caps 150; xp 150; karma -20}
+Voilà quelqu'un de raisonnable ! Cent cinquante dollars d'avance. Tu vois, on commence par vouloir sauver une vieille dame, et on finit actionnaire. | Now there's a reasonable soul! A hundred and fifty dollars up front. See, you set out to save an old lady and you end up a shareholder.
+= apres
+Les affaires vont mal. Merci de demander. | Business is bad. Thanks for asking.
+? {$FERDI=4} Mon associé ! La vieille tousse très bien. Le trimestre s'annonce superbe. | My partner! The old woman's coughing beautifully. It's going to be a superb quarter.
+? {$PROG=17} Tout le monde a tout entendu ! Tu te rends compte ? Un marchand vit de ce que les gens ne savent pas ! | Everybody heard everything! Do you realize? A trader lives off what people don't know!
+? {$PROG=15} La Confrérie a pris l'abri. Ils ne vendent rien, n'achètent rien, et ils ont l'air heureux. Ces gens me font peur. | The Brotherhood took the vault. They sell nothing, buy nothing, and they look happy. Those people scare me.
+? {$PROG=19} La Confrérie m'a proposé un lot de quarante-trois combinaisons bleues, presque neuves. J'ai compté les trous. J'ai refusé. Même moi. | The Brotherhood offered me a batch of forty-three blue jumpsuits, nearly new. I counted the holes. I said no. Even me.
+? {$PROG=18} L'abri achète toujours. Mais ils ne savent plus rien de nous. Hier, j'ai doublé mes prix : ils m'ont cru ! | The vault's still buying. But they don't know a thing about us any more. Yesterday I doubled my prices, and they believed me!
+? {$PROG>=12} L'abri a fermé boutique. Un fournisseur de cent soixante ans d'âge ! Il n'y a plus de valeurs sûres. | The vault went out of business. A supplier a hundred and sixty years old! Nothing's safe any more.
+- . {} Courage. | Hang in there.
++ cede,cede_pas,moitie
+- . {} Au revoir. | Goodbye.

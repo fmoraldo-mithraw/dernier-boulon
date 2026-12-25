@@ -1,0 +1,44 @@
+@ BOPAULI | Paulin, le cuisinier | Paulin, the cook | On ne frappe pas le cuisinier ! On le critique ! | You don't hit the cook! You criticize him! | vault | Paulin | Paulin
+! Un cuisinier. Sa toque est la seule chose qui monte, dans cette cuisine. | A cook. His hat is the only thing that rises in this kitchen.
+* apres {$CUISINE=2}
+* retour {met}
+* accueil
+= accueil {met}
+Chef Paulin. Au menu : du gris. Hier, c'était du beige. Les gens se lassent, ils n'ont pas de palais. | Chef Paulin. On the menu: grey. Yesterday it was beige. People get bored, they have no palate.
+= retour
+Vous venez pour le gris ? Il en reste. Il en reste toujours. | Here for the grey? There's some left. There's always some left.
++ accueil,retour
+- demande {$CUISINE=0} Et de la vraie nourriture ? | What about real food?
+- rappel {$CUISINE=1} C'était quoi, déjà, votre commande ? | What was your order again?
+- livre {$CUISINE=1; i81>=3; take 81 3} Trois iguanes en brochette. Presque chauds. | Three iguanas on a stick. Almost warm.
+~ rat/rat_non 14 10 {$CUISINE=1; $RATS>=2} J'ai mieux : de l'iguane des profondeurs. [Lui vendre les rats de la cave.] | I have something better: deep-cave iguana. [Sell him the rats from the cellar.]
+- gris {} C'est fait avec quoi, le gris ? | What's the grey made of?
+- . {} Je n'ai plus faim. | I've lost my appetite.
+= gris
+Avec du beige. | Beige.
+- retour {} Ah. | Ah.
+= demande
+Il regarde à gauche, puis à droite. "De la viande. Ferdinand m'en a parlé. Une bête avec des pattes, sur un bâton. Apportez-m'en trois, et je vous donne deux cents dollars." | He looks left, then right. "Meat. Ferdinand told me about it. An animal with legs, on a stick. Bring me three and I'll give you two hundred dollars."
+- demande2 {} Pour l'abri ? C'est gentil. | For the vault? That's kind.
+- . {$CUISINE:=1} Trois iguanes. Entendu. | Three iguanas. Got it.
+- . {} Je ne fais pas les courses. | I don't do groceries.
+= demande2
+Bien sûr, pour l'abri. La viande sera distribuée aux plus méritants. Le mérite est à cinquante dollars la bouchée. | For the vault, naturally. The meat will go to the most deserving. Merit costs fifty dollars a bite.
+- . {$CUISINE:=1} Je vous trouve ça. | I'll find you some.
+- . {} Sans moi. | Count me out.
+= rappel
+Trois bêtes à pattes, sur un bâton. Des iguanes, il paraît. Et pas un mot à la superviseure, elle voudrait goûter. | Three animals with legs, on a stick. Iguanas, I'm told. And not a word to the overseer, she'd want a taste.
+- . {} C'est noté. | Noted.
+= livre {$CUISINE:=2; caps 200; xp 250}
+Ca a une FORME ! Regardez, ça a même une tête ! Tenez, deux cents dollars. Ce soir, je suis l'homme le plus puissant de l'abri. | It has a SHAPE! Look, it's even got a head! Here, two hundred dollars. Tonight I'm the most powerful man in this vault.
+- . {} Bon appétit. | Enjoy your meal.
+= rat {$CUISINE:=2; caps 200; xp 350}
+Des profondeurs... C'est pour ça, la queue ? Magnifique. Je le vendrai plus cher. Voilà deux cents dollars. | Deep-cave... Is that why it has that tail? Magnificent. I'll charge extra. Here's two hundred dollars.
+- . {} C'est un produit rare. | It's a rare delicacy.
+= rat_non
+Il sent la bête, longuement. "Monsieur, je sers du gris depuis vingt ans. Je sais reconnaître un rat." | He sniffs the animal, at length. "I've been serving grey for twenty years. I know a rat when I smell one."
+- . {} Il fallait essayer. | It was worth a try.
+= apres
+On m'appelle Chef, maintenant. Avec la majuscule. Deux familles ne se parlent plus à cause d'une cuisse. C'est ça, la grande cuisine. | They call me Chef now. With a capital. Two families stopped speaking over a drumstick. That's what fine dining is all about.
+- gris {} Et le gris ? | And the grey?
+- . {} Bravo, Chef. | Bravo, Chef.

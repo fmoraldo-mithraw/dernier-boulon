@@ -1,0 +1,71 @@
+@ BOBRAND | Brandt, chef de la sécurité | Brandt, head of security | Tirez ! Mais pas sur les écrans ! | Fire! But not at the screens! | vault | Brandt | Brandt
+! Le chef de la sécurité. Il a poli son insigne, puis le bouton d'à côté, au cas où. | The head of security. He has polished his badge, then the button next to it, just in case.
+* chef {$PROG=11}
+* chomage {$PROG>=12}
+* retour {met}
+* accueil
+= accueil {met}
+Brandt, sécurité. Personne n'entre dans l'abri sans mon accord. Vous êtes entré. On va donc dire que j'étais d'accord. | Brandt, security. Nobody enters this vault without my approval. You entered. So let's say I approved.
+= retour
+Oui ? Je surveille. C'est un travail qui se voit peu. | Yes? I'm guarding. It's a job that doesn't show much.
++ accueil,retour
+- dossier {$DOSSIER=0} Vous avez l'air d'un homme ambitieux. | You look like an ambitious man.
+- rappel {$DOSSIER=1; i%DOSSIER=0} Rappelez-moi, pour le dossier ? | Remind me about that file?
+- donne {i%DOSSIER>=1; $DOSSIER<3; take %DOSSIER 1; $DOSSIER:=3; caps 400; xp 300} Voilà le dossier de Vasseur. | Here's Vasseur's file.
+- trop_tard {$DOSSIER=4} Vasseur a récupéré son dossier. | Vasseur got her file back.
+- coup {$DOSSIER=3; $PROG<10} Et maintenant, chef ? | What now, chief?
+- iris {$IRIS=1; $DOSSIER=3} Vous tenez le registre. Il y a une Iris Delmas en trop. | You keep the register. There's one Iris Delmas too many.
+- iris_non {$IRIS=1; $DOSSIER<3} Iris Delmas peut-elle sortir ? | Can Iris Delmas go outside?
+- bos {$BOS=1} Il y a des paladins en super-armure, là-haut. | There are paladins in power armor up there.
+- . {} Bonne surveillance. | Happy guarding.
+= dossier
+Ambitieux, non. Lucide. Vasseur dirige depuis vingt-six ans et elle a un dossier sur chacun. Il en existe un sur elle, aux archives. Je le veux. | Ambitious, no. Clear-sighted. Vasseur's been in charge for twenty-six years and has a file on everyone. There's one on her, in the archives. I want it.
+- dossier2 {} Pour quoi faire ? | What for?
+- dossier_ok {$DOSSIER:=1} Combien ? | How much?
+- . {} Pas mes affaires. | Not my business.
+= dossier2
+Pour le bien de l'abri. L'abri, c'est moi. Enfin, dès qu'elle sera partie. | For the good of the vault. The vault is me. Well, once she's gone.
+- dossier_ok {$DOSSIER:=1} Au moins, c'est clair. Combien ? | At least that's honest. How much?
+- . {} Très peu pour moi. | I'd rather not.
+= dossier_ok
+Quatre cents dollars. L'armoire fermée, dans la salle d'archives, au niveau de la cafétéria. Le vieux Auguste a la clé, s'il ne l'a pas mangée. | Four hundred dollars. The locked cabinet in the archive room, on the cafeteria level. Old Auguste has the key, unless he's eaten it.
+- . {} Je m'en occupe. | I'm on it.
+= rappel
+L'armoire fermée, aux archives, au niveau de la cafétéria. Auguste a la clé. Et si vous vous faites prendre, je vous arrête moi-même. Ce sera excellent pour ma carrière. | The locked cabinet in the archives, cafeteria level. Auguste has the key. And if you get caught, I'll arrest you myself. It'll do wonders for my career.
+- . {} Charmant. | Charming.
+= donne
+Il lit la première page en remuant les lèvres. "Le siège est mort ? Depuis le début ? Alors, tout ça ne sert à rien ? ... Mais c'est merveilleux. On peut tout vendre." | He reads the first page, moving his lips. "Headquarters is dead? Since day one? So all this is for nothing? ... But that's wonderful. We can sell everything."
+- coup {} C'est-à-dire ? | Meaning?
+- . {} Je préfère ne pas savoir. | I'd rather not know.
+= coup
+Demain, la superviseure prend sa retraite. Dans sa chambre, porte fermée. Et le programme devient une entreprise. Vous savez ce que New Reno paierait pour une eau qui rend les gens heureux de perdre au jeu ? | Tomorrow the overseer retires. To her room, with the door locked. And the Program becomes a business. Do you know what New Reno would pay for water that makes people happy to lose at cards?
+- coup_ok {$PROG:=11; m11:=1; caps 800; give 242 1; xp 1000; karma -40} Faites. Et n'oubliez pas ma part. | Do it. And don't forget my cut.
+- coup_non {} Vous êtes pire qu'elle. | You're worse than she is.
+- . {} J'ai besoin d'y penser. | I need to think.
+= coup_ok
+Huit cents dollars, et le fusil de l'ancien chef. Il n'en aura plus besoin, l'ancien chef, c'était moi. Bienvenue chez Brandt et Associés. L'associé, c'est aussi moi. | Eight hundred dollars, and the old chief's shotgun. He won't need it any more, the old chief was me. Welcome to Brandt and Partners. I'm also the partner.
+- . {} Longue vie à l'entreprise. | Long live the company.
+= coup_non
+Pire ? Elle le fait pour l'humanité. Moi, pour l'argent. Avec moi, au moins, on peut négocier. | Worse? She does it for humanity. I do it for money. At least you can bargain with me.
+- . {} C'est bien ce qui me fait peur. | That's what scares me.
+= trop_tard
+Elle vous a payé plus cher ? ... Combien ? Non, ne me dites rien. Je dois encore travailler ici. | She paid you more? ... How much? No, don't tell me. I still have to work here.
+- . {} Désolé. | Sorry.
+= iris {$IRIS:=2; xp 150}
+Delmas... Delmas... Rayée. Chute dans l'escalier. C'est ce que je mets toujours. | Delmas... Delmas... Struck off. Fell down the stairs. That's what I always put.
+- . {} Il n'y a pas d'escalier, ici. | There are no stairs here.
+= iris_non
+Le registre dit que personne ne sort. Ferdinand sort, mais lui, il n'est pas dans le registre. Voyez la superviseure. Ou rendez-moi service, d'abord. | The register says nobody leaves. Ferdinand leaves, but he's not in the register. See the overseer. Or do me a favor first.
+- retour {} Quel genre de service ? | What sort of favor?
+- . {} Je vois. | I see.
+= bos
+En super-armure ? Combien ? ... Trois ? Mes hommes ont des pistolets et un sifflet. S'ils trouvent la porte, je la leur tiendrai ouverte. C'est ce qu'on appelle un repli stratégique. | In power armor? How many? ... Three? My men have pistols and a whistle. If they find the door, I'll hold it open for them. That's what's called a strategic withdrawal.
+- . {} Quel courage. | Such courage.
+= chef
+Superviseur Brandt, s'il vous plaît. Le village paie l'eau, New Reno paie la recette, et moi je paie des gens pour compter. Vasseur ? Elle lit. Elle a le temps. | Overseer Brandt, if you please. The village pays for the water, New Reno pays for the recipe, and I pay people to count. Vasseur? She reads. She has the time.
+- iris {$IRIS=1} Rayez Iris Delmas du registre. | Strike Iris Delmas off the register.
+- . {} Bonnes affaires. | Good business.
+= chomage
+Il n'y a plus rien à surveiller. Je surveille quand même. C'est une question de dignité, et de retraite. | There's nothing left to guard. I guard it anyway. It's a matter of dignity, and pension.
+- iris {$IRIS=1} Rayez Iris Delmas du registre. | Strike Iris Delmas off the register.
+- . {} Courage. | Hang in there.

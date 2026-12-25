@@ -1,0 +1,11 @@
+#!/bin/bash
+# Prepare (ou met a jour) le banc d'essai : Fallout 2 CE modifie, avec le mod. A relancer apres chaque ./build.sh.
+# Paquets : cmake g++ xvfb xdotool imagemagick et les bibliotheques X11 de developpement (voir fallout2-ce).
+set -e; cd "$(dirname "$0")/.."; B=test/bench; G=work/game; mkdir -p $B
+if [ ! -d deps/fallout2-ce ]; then git clone https://github.com/alexbatalov/fallout2-ce deps/fallout2-ce; git -C deps/fallout2-ce checkout -q e97087b; git -C deps/fallout2-ce apply "$PWD/test/fallout2-ce.patch"; fi
+[ -x deps/fallout2-ce/build/fallout2-ce ] || { cmake -S deps/fallout2-ce -B deps/fallout2-ce/build -DCMAKE_BUILD_TYPE=RelWithDebInfo; cmake --build deps/fallout2-ce/build -j; }
+cp deps/fallout2-ce/build/fallout2-ce $B/; for f in master critter; do ln -sfn "$(readlink -f $G/$f.dat)" $B/$f.dat; done
+[ -f $B/fallout2.cfg ] || { cp test/fallout2.cfg $B/; cp test/ddraw.ini $B/ddraw.ini; cp test/f2_res.ini $B/f2_res.ini; }
+if [ ! -d $B/base ]; then for d in rpu rpu_french rpu_enhanced_worldmap; do [ -f $G/mods/$d.dat ] && python3 tools/undat.py $G/mods/$d.dat $B/base; done; rm -f $B/base/scripts/gl_*.int; fi  # ces scripts globaux de sfall plantent Fallout 2 CE
+rm -rf $B/data/proto $B/data/maps/*.SAV; mkdir -p $B/data/SAVEGAME; cp -r $B/base/. $B/data/; cp -r $G/mods/dernier_boulon/. $B/data/; chmod -R u+w $B/data
+python3 tools/mkdat.py $B/data $B/patch000.dat proto; echo "Banc pret."

@@ -1,0 +1,37 @@
+@ BOMANNE | La Manne | The Bounty | ... | ... | none | Manne | Bounty
+! Un distributeur automatique, au milieu des offrandes. La plaque dit : "Vault-Tec. Site 3. Générosité automatique. Ne pas secouer." | A vending machine surrounded by offerings. The plate reads: "Vault-Tec. Site 3. Automatic generosity. Do not shake."
+* fini {$MANNE>=3}
+* accueil
+= accueil {$MANNE=0?1}
+Derrière la machine, un tableau de bord : un registre, un sélecteur de destination et un petit voyant qui dit "GRATITUDE", éteint. | Behind the machine there's a control panel: a register, a destination selector and a little light marked "GRATITUDE". It's off.
+- registre {$MANNE<3} [Lire le registre.] | [Read the register.]
+- choix {s13>=45} [Ouvrir le sélecteur de destination.] | [Open the destination selector.]
+~ choix/rate 13 0 {s13<45} [Tripoter le sélecteur de destination.] | [Fiddle with the destination selector.]
+~ choix/rate 12 0 {} [Lire la notice.] | [Read the manual.]
+- . {} [Partir.] | [Leave.]
+= rate
+Le voyant clignote, un haut-parleur joue trois notes très gaies, et rien ne bouge. | The light blinks, a loudspeaker plays three very cheerful notes, and nothing moves.
+- accueil {} [Recommencer.] | [Try again.]
+- . {} [Partir.] | [Leave.]
+= registre {$MANNE:=2; xp 150}
+"Retrait, site 5, Dernier Boulon : cuivre, savon, régulateur, un jouet. Livraison, site 3, Providence : cuivre, savon, vingt-neuf jouets. Ecart : frais de dossier." | "Withdrawal, site 5, Last Bolt: copper, soap, regulator, one toy. Delivery, site 3, Providence: copper, soap, twenty-nine toys. Difference: handling fee."
+- accueil {} [Refermer le registre.] | [Close the register.]
+- . {} [Partir.] | [Leave.]
+= choix
+Le cadran a cinq positions. L'aiguille est rouillée sur "PROVIDENCE". | The dial has five positions. The needle has rusted on "PROVIDENCE".
+- vers_db {$MANNE:=3; xp 800; karma 15} [Dernier Boulon.] | [Last Bolt.]
+- vers_vv {$MANNE:=4; xp 800} [Vis-à-Vis.] | [Loggerheads.]
+- casse {$MANNE:=5; xp 500} [Arracher le cadran.] | [Rip out the dial.]
+- . {} [Ne rien toucher.] | [Touch nothing.]
+= vers_db
+L'aiguille grince. Dimanche, les caisses iront à ceux à qui on les avait prises. C'est presque de la justice. On verra ce qu'ils en font. | The needle creaks. On Sunday, the crates will go to the people they were taken from. It's almost justice. We'll see what they do with it.
+- . {} [Partir.] | [Leave.]
+= vers_vv
+L'aiguille grince. Dimanche, une caisse tombera exactement au milieu de la route, entre les Pairs et les Impairs. | The needle creaks. On Sunday, a crate will land exactly in the middle of the road, between the Evens and the Odds.
+- . {} [Partir.] | [Leave.]
+= casse
+La machine s'éteint. Pour la première fois en soixante ans, Providence va devoir se demander ce qu'on mange. | The machine goes dark. For the first time in sixty years, Providence will have to wonder what's for dinner.
+- . {} [Partir.] | [Leave.]
+= fini
+Le voyant "GRATITUDE" est toujours éteint. | The "GRATITUDE" light is still off.
+- . {} [Partir.] | [Leave.]

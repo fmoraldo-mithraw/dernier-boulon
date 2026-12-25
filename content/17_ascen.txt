@@ -1,0 +1,9 @@
+@ BOASCEN | Ascenseur de l'Abri 47 | Vault 47 elevator | ... | ... | none | Ascenseur | Elevator
+! L'ascenseur. Une étiquette dit : "En cas de panne, réfléchissez à vos choix." | The elevator. A label says: "In case of failure, reflect on your choices."
+* accueil
+= accueil
+Trois boutons, et une petite musique qui n'a pas changé depuis 2077. | Three buttons, and a little tune that hasn't changed since 2077.
+- . {iq 0; x(elevation(self_obj) != 0); go 0} [Niveau 1 : entrée, sécurité, infirmerie.] | [Level 1: entrance, security, infirmary.]
+- . {iq 0; x(elevation(self_obj) != 1); go 1} [Niveau 2 : quartiers d'habitation.] | [Level 2: living quarters.]
+- . {iq 0; x(elevation(self_obj) != 2); go 2} [Niveau 3 : écoute, laboratoire, cafétéria, réacteur.] | [Level 3: listening post, laboratory, cafeteria, reactor.]
+- . {} [Rester ici.] | [Stay here.]

@@ -1,0 +1,47 @@
+@ BOBRUNO | Bruno, technicien du réacteur | Bruno, reactor technician | Pas près du réacteur, malade ! | Not near the reactor, you maniac! | vault | Bruno | Bruno
+! Un technicien en bleu. Ses sourcils ont repoussé, mais pas au même endroit. | A technician in blue. His eyebrows grew back, though not in the same place.
+* fin {$PROG>=12}
+* retour {met}
+* accueil
+= accueil {met}
+Bruno, réacteur. Si je cours, courez aussi. Si je marche, c'est l'heure du café. | Bruno, reactor. If I run, you run too. If I walk, it's coffee time.
+= retour
+Je marche. Tout va bien. | I'm walking. All is well.
++ accueil,retour
+- console {m9=0} C'est quoi, cette console ? | What's that console?
+- rappel {m9=1} Le mot de passe, c'est quoi, déjà ? | What was the password again?
+- chapeaux {} Et ces caisses, là ? | What about those crates?
+- generatrice {} La génératrice du village, c'était vous ? | Was the village generator your work?
+- . {} Je vous laisse travailler. | I'll let you work.
+= chapeaux
+Vault-Tec devait nous livrer des pièces de rechange pour cent ans. On a reçu quatre mille chapeaux de fête. Quelque part, un autre abri a dû souffler dans nos joints d'étanchéité au Nouvel An. | Vault-Tec was supposed to send us a hundred years of spare parts. We got four thousand party hats. Somewhere, another vault must have blown our gaskets on New Year's Eve.
+- caisse {$BOS=1; i%CAISSE=0} Donnez-m'en une caisse. Scellée, avec le logo. | Give me a crate of them. Sealed, with the logo.
+- retour {} C'est bien triste. | How sad.
+= caisse {give %CAISSE 1; xp 100}
+Une caisse de moins à enjamber ! J'ajoute un tampon "CLASSE" et un mot savant... "Coniforme". Voilà. On jurerait une bombe. | One less crate to step over! I'll add a "CLASSIFIED" stamp and a clever word... "Coniform". There. You'd swear it was a bomb.
+- . {} C'est pour une bonne cause. | It's for a good cause.
+= generatrice
+Une surtension, un mardi. Ils ont tenu onze jours sans se voler. On avait prévu quatre. J'étais assez fier d'eux. Je l'ai mis dans le rapport, on m'a demandé de l'enlever. | A power surge, on a Tuesday. They lasted eleven days without stealing. We'd predicted four. I was rather proud of them. I put it in the report, they made me take it out.
+- retour {} Vous auriez pu leur dire. | You could have told them.
+= console
+La console du programme. De là, on peut tout arrêter. C'est un gros bouton, avec une question idiote. Il faut un mot de passe. | The Program's console. You can shut it all down from there. It's a big button, with a stupid question. You need a password.
+- mdp {} Que vous connaissez. | Which you know.
+- . {} Je n'y touche pas. | I won't touch it.
+= mdp
+Oui. Et j'aimerais bien que ça s'arrête. Mais je veux que ce soit la faute de quelqu'un d'autre. Signez là : "J'ai agi seul, le technicien dormait." | Yes. And I'd love for it to stop. But I want it to be somebody else's fault. Sign here: "I acted alone, the technician was asleep."
+- mdp_ok {m9:=1; xp 100} [Signer.] | [Sign.]
+- mdp_x {m9:=1; xp 100} [Signer "Brandt".] | [Sign "Brandt".]
+- . {} Vous êtes courageux, vous. | Aren't you the brave one.
+= mdp_ok
+Parfait. Le mot de passe, c'était "motdepasse". Après l'incident de 2080, ils ont renforcé la sécurité. Maintenant, c'est "motdepasse2". | Perfect. The password used to be "password". After the incident of 2080 they tightened security. Now it's "password2".
+- . {} Diabolique. | Diabolical.
+= mdp_x
+Belle écriture. Le mot de passe, c'est "motdepasse2". Avant, c'était "motdepasse", mais quelqu'un avait trouvé. | Lovely handwriting. The password is "password2". It used to be "password", but someone figured it out.
+- . {} On se demande comment. | One wonders how.
+= rappel
+"motdepasse2". Avec le deux à la fin. C'est le deux qui fait tout. | "password2". With a two at the end. It's the two that does it.
+- . {} Merci. | Thanks.
+= fin
+Je dormais. Demandez à n'importe qui. | I was asleep. Ask anyone.
+- chapeaux {} Et les chapeaux ? | And the hats?
+- . {} Dormez bien. | Sleep well.

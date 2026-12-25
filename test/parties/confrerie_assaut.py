@@ -1,0 +1,26 @@
+import sys,os; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
+from drv import *
+S=('sk 14 280','sk 15 250','sk 0 200','stat 4 9','stat 3 9','stat 0 9','give 41 5000','setg 680 3','setg 684 2','setg 672 1','setg 685 1','setg 688 2')
+def vis(e,*names): print('  vis',e,[(p[0],p[1:3],'mort' if p[3] else 'cache' if p[4] else 'la') for p in folk(e) if any(n in p[0] for n in names)])
+A=('Pala','Garde','Résid','Vasseur','Brandt','Corbin','Auguste','Iris','Scribe')
+new(); cmd(*S); go(174,64,100,2); meet('Iris',2); pick('êtes morte'); pick('Une chute'); pick('suspecte'); pick('commence bien'); [vis(e,'Résid') for e in (0,1,2)]
+for i,(x,y,e) in enumerate(((104,72,0),(90,90,1),(95,118,1),(72,98,2),(100,105,2),(128,122,2))): cmd(f'tele {h(x,y)} {e}'); shot(f'r{i}')
+go(173,97,72,0); meet('Durance',0); pick('Laquelle'); pick("l'adresse"); pick("Sous l'usine"); pick('quarante-trois'); pick('assaut'); pick("Donner l'assaut"); time.sleep(8)
+show(); pick('Bonne-Entente'); pick('...'); time.sleep(2); vis(0,*A); shot('k1'); gv(688,6); cmd('party')
+cmd('stat 7 900','heal')
+def fight(e,x,y,n):
+    cmd(f'tele {h(x,y)} {e}','heal'); time.sleep(6)
+    for i in range(n): cmd('heal',wait=0.2); key('space',wait=2.5)
+    vis(e,*A)
+fight(0,104,90,14); shot('k2'); fight(0,103,72,10); shot('k3')
+fight(1,95,114,14); shot('k4')
+cmd(f'tele {h(133,111)} 2','heal'); time.sleep(4)
+for p in folk(2):
+    if 'Vasseur' in p[0]: cmd(f'kill {h(p[1],p[2])} 2')
+gv(672,8); gv(685,19)
+for i in range(10): key('space',wait=2.5)
+key('Return'); time.sleep(3); shot('k5'); vis(2,*A)
+meet('Durance',2); pick('prévu la taille'); pick('...'); cmd('inv'); gv(658,7); shot('k7')
+go(173,72,103,0); vis(0,'Pala','Scribe','fugi'); meet('Basile',0); pick('Quoi de neuf'); pick('Comment va'); leave(); meet('Ferdinand',0); leave()
+go(174,100,109,0); [vis(e,*A) for e in (0,1,2)]; cmd(f'tele {h(134,114)} 2'); shot('k6'); meet('Durance',2); leave(); meet('Théodule',2); leave()
+print(FAIL)

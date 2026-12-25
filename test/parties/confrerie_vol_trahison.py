@@ -1,0 +1,16 @@
+import sys,os; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
+from drv import *
+S=('sk 14 280','sk 15 250','stat 4 9','stat 3 9','stat 0 9','give 41 5000','setg 680 3','setg 684 2','setg 672 1','setg 685 1')
+def vis(e,*names): print('  vis',[(p[0],p[1:3],'mort' if p[3] else 'cache' if p[4] else 'la') for p in folk(e) if any(n in p[0] for n in names)])
+new(); cmd(*S)
+print('=== Vol'); go(173,97,72,0); meet('Durance',0); pick('Laquelle'); pick('Combien') or pick('combien') or pick("l'adresse"); pick('sans bruit'); pick('je le trouve'); pick("m'en charge"); pick("L'honneur"); gv(658,1)
+go(174,103,98,2); meet('Gaspard',2); pick('panne de courant'); pick('Dans cinq'); pick('professionnels'); usex(142,110,2,(2<<24)|553); shot('h0'); pick('dans le noir'); pick('sans courir'); gv(658,4); meet('Vasseur',2); pick('Reposez')
+usex(142,110,2,(2<<24)|553); pick('Partir')
+go(173,97,72,0); meet('Durance',0); pick('Rappelez'); pick("Coeur d'écoute"); pick('Il écoute'); time.sleep(3); vis(0,'Pala','Scribe'); gv(672,7); gv(685,18); meet('Basile',0); pick('Quoi de neuf'); pick('Comment va'); leave()
+go(174,134,111,2); meet('Vasseur',2); leave(); f=[p for p in folk(2) if p[0]=='Résident']; [cmd(f'talk {h(f[0][1],f[0][2])} 2',wait=1) for _ in range(3)]
+print('=== Rancon'); cmd('setg 672 1','setg 685 1','setg 658 4','give 607 1'); cmd('inv'); meet('Vasseur',2); pick('Quinze cents'); leave(); gv(658,5)
+print('=== Trahison'); cmd('setg 658 0'); meet('Vasseur',2); pick('autre chose'); pick("Confrérie de l'Acier"); pick('je vous les amenais'); pick('étudieriez'); pick('chambre'); pick('inviter'); gv(658,3)
+go(173,97,72,0); meet('Durance',0); pick('Rappelez'); pick('Trahir'); pick('organe'); time.sleep(3); vis(0,'Pala','Scribe'); gv(672,9)
+go(174,97,94,1); vis(1,'Pala','Scribe'); cmd(f'tele {h(100,90)} 1'); shot('h1'); meet('Durance',1); pick("l'extérieur"); pick('expérience'); pick('Repos'); meet('Théodule',1); pick('sortir'); pick('Bien'); f=[p for p in folk(1) if p[0]=='Paladin' and not p[4]]; [cmd(f'talk {h(f[0][1],f[0][2])} 1',wait=1) for _ in range(3)]
+cmd(f'tele {h(133,111)} 2'); vis(2,'Pala','Scribe'); vis(0,'Pala'); meet('Vasseur',2); pick('Le pain'); leave(); gv(658,6)
+print(FAIL)

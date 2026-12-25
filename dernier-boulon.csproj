@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Compiles the runtime of SHELTER without Unity (stub/ replaces what is needed of it), with the plan of the mod. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><LangVersion>latest</LangVersion>
+    <NuGetAudit>false</NuGetAudit><Nullable>disable</Nullable><ImplicitUsings>disable</ImplicitUsings><EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <NoWarn>CS0649;CS0169;CS0414;CS0108;CS8632;SYSLIB0011;CS0618;CS0162</NoWarn><InvariantGlobalization>true</InvariantGlobalization>
+    <AssemblyName>town</AssemblyName><DefineConstants>$(DefineConstants);UNITY_STANDALONE</DefineConstants>
+    <ShelterDir>$(SHELTER_DIR)</ShelterDir><ShelterDir Condition="'$(ShelterDir)'==''">deps/SHELTER-Editor</ShelterDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(ShelterDir)/Assets/OFFalloutEditor/Runtime/*.cs" Exclude="$(ShelterDir)/Assets/OFFalloutEditor/Runtime/FalloutMapPlayEditor*.cs" />
+    <Compile Include="stub/*.cs" /><Compile Include="src/*.cs" />
+  </ItemGroup>
+</Project>

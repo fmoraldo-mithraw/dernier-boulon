@@ -1,0 +1,126 @@
++Basile
+= trappe
+Presque. En bouchant les galeries, les ouvriers ont trouvé une trappe en acier, peinte en bleu et jaune. Elle bourdonne. Il faudrait que quelqu'un aille voir. Quelqu'un qui ne soit pas d'ici, de préférence. | Almost. While filling in the tunnels, the workers found a steel hatch, painted blue and yellow. It hums. Somebody should take a look. Somebody who isn't from here, preferably.
+- trappe2 {} Pourquoi pas quelqu'un d'ici ? | Why not somebody from here?
+- trappe_ok {$PORTE=0?1} J'irai voir. | I'll take a look.
+- . {} Pas envie de savoir. | I'd rather not know.
+= trappe2
+Parce que quelqu'un d'ici me manquerait. Ne le prends pas mal. | Because I'd miss somebody from here. No offense.
+- trappe_ok {$PORTE=0?1} Au moins, c'est franc. J'y vais. | At least you're honest. I'll go.
+- . {} Alors ce sera sans moi. | Then count me out.
+= trappe_ok
+Tout au fond des galeries, là où nichait la Grosse. Il y a un interphone à côté. L'ouvrier a dit bonjour, et quelqu'un lui a répondu "non". | At the far end of the tunnels, where Big Mama had her nest. There's an intercom next to it. The worker said hello, and somebody answered "no".
+- . {} Je reviens te raconter. | I'll come back and tell you.
+= vu
+Alors ? Dis-moi que c'est une cave à vin. | Well? Tell me it's a wine cellar.
+- verite {} C'est un abri. On vous étudie depuis des générations. | It's a vault. They've been studying you for generations.
+- mensonge {} Un vieux dépôt. Vide. [Mentir.] | An old storeroom. Empty. [Lie.]
+- . {} Je t'en parlerai plus tard. | I'll tell you later.
+= verite {$DIT:=1; $PORTE:=3; caps 100; xp 300; karma 15}
+Il s'appuie contre le mur. "Etudier ? L'eau, les rats, la génératrice, le petit Léo... tout ça ?" Il se tait un long moment. "Et dis-moi... ils ont l'eau chaude ?" | He leans against the wall. "Studying us? The water, the rats, the generator, little Léo... all of it?" He says nothing for a long while. "And tell me... do they have hot water?"
+- loyer {} C'est tout ce que ça te fait ? | Is that all you have to say?
+- mandat {} Je peux leur parler en votre nom. | I could talk to them on your behalf.
+- . {} Prends le temps d'y penser. | Take your time.
+= loyer
+J'ai cent bouches à nourrir. La colère, ça ne se mange pas. Mais ça se facture. S'ils nous regardent depuis cent soixante ans, ça fait cent soixante ans de loyer. | I've got a hundred mouths to feed. You can't eat anger. But you can bill for it. If they've been watching us for a hundred and sixty years, that's a hundred and sixty years of rent.
+- mandat {} Je peux leur porter la facture. | I could deliver the bill.
+- . {} Je te reconnais bien là. | That's so like you.
+= mandat {$DIT:=2; xp 100}
+Alors dis-leur qu'on veut bien continuer. Mais payés, prévenus, et sans rats. Firmin a déjà fait une liste : du savon, des ampoules, et une baignoire. | Then tell them we're willing to go on. But paid, informed, and without rats. Firmin's already made a list: soap, light bulbs and a bathtub.
+- . {} Je transmets. | I'll pass it on.
+= mensonge {$DIT:=0; $PORTE:=3; caps 50; xp 100; karma -10}
+Vide ? Dommage. Ou tant mieux. On va laisser la trappe fermée et ne plus en parler. C'est comme ça qu'on règle les choses, ici. | Empty? Pity. Or maybe not. We'll keep the hatch shut and say no more about it. That's how we settle things around here.
+- . {} C'est plus sage. | Wiser that way.
+= bos
+Ils sont venus nous protéger. De quoi, ils ne savent pas encore, mais ils sont très motivés. En attendant, ils boivent comme des brahmines et ils paient l'eau. Prends ton temps. | They've come to protect us. From what, they don't know yet, but they're very keen. In the meantime they drink like brahmin and they pay for the water. Take your time.
+- retour {} Autre chose. | Something else.
+- . {} Au revoir. | Goodbye.
+= apres
+Tout est calme. Très calme, même. Je me sens d'un optimisme, ces temps-ci... C'est l'air, sans doute. | All's quiet. Very quiet, even. I've been feeling so optimistic lately... Must be the air.
+? {$PROG=11} Un certain Brandt est passé. Il nous vend l'eau de notre puits, maintenant. En bouteille. Le progrès, il paraît. | A fellow named Brandt came by. He's selling us the water from our own well now. In bottles. Progress, they call it.
+? {$PROG=12} On a des réfugiés en combinaison bleue. Ils n'ont jamais tenu une pelle, mais ils font de très beaux tableaux. Je leur loue le dortoir. Cher. | We've got refugees in blue suits. They've never held a shovel, but they draw up lovely charts. I'm renting them the dormitory. At a steep price.
+? {$PROG=13} Dernier Boulon, village pilote ! On remplit des formulaires le matin, et on est payés l'après-midi. J'ai mis "plutôt satisfait". Il ne faut pas les gâter. | Last Bolt, pilot village! We fill in forms in the morning and get paid in the afternoon. I put "fairly satisfied". Mustn't spoil them.
+? {$PROG=15} Les gens de l'abri campent dans le dortoir, et des types en armure gardent un trou. Ils nous ont interdit d'approcher, pour notre bien. Et ils ont confisqué ma casserole. | The vault people are camping in the dormitory, and fellows in armor are guarding a hole. They've forbidden us to go near it, for our own good. And they confiscated my saucepan.
+? {$PROG=17} On a tout entendu. Dans le puits, en plus : j'étais en train de boire. Le conseil a voté : on ne pardonne pas, mais on demande à être le groupe témoin, la prochaine fois. | We heard everything. Down the well, too: I was having a drink. The council took a vote: we don't forgive, but we'd like to be the control group next time.
+? {$PROG=19} Vos amis en armure sont venus laver leurs bottes à mon puits. L'eau était rose. J'ai demandé qui il y avait, là-dessous. Ils ont dit : personne. Je leur ai quand même fait payer l'eau. | Your friends in armor came to wash their boots at my well. The water ran pink. I asked who was down there. They said: nobody. I charged them for the water all the same.
+? {$PROG=18} C'est bizarre. Avant, quand je parlais au puits, j'avais l'impression qu'il écoutait. Maintenant, ce n'est plus qu'un trou. | It's a funny thing. When I used to talk to the well, I felt like it was listening. Now it's just a hole.
+? {$PROG=16} On a entendu tirer toute la nuit, sous nos pieds. Au matin, des gens en bleu sont remontés, les mains en l'air. On leur a donné de l'eau. On la leur a fait payer, mais on la leur a donnée. | We heard shooting all night, under our feet. In the morning, people in blue came up with their hands in the air. We gave them water. We charged them for it, but we gave it.
+? {$PROG=14} Plus rien ne bourdonne, là-dessous. On a récupéré les ampoules, le savon et neuf baignoires. Personne ici n'a posé de question. Toi non plus, j'imagine. | Nothing hums down there any more. We salvaged the light bulbs, the soap and nine bathtubs. Nobody here asked any questions. Neither did you, I suppose.
+- retour {} Autre chose. | Something else.
+- . {} Au revoir. | Goodbye.
+= fiole {take %FIOLE 1; $DOSE:=6; xp 300; karma 15}
+Et ça rend les gens contents de tout ? Donne. On va la garder sous clé. Pour les réunions du conseil. | And it makes people happy with everything? Give it here. We'll keep it under lock and key. For council meetings.
+- . {} Avec modération. | In moderation.
+= voisins
+Vis-à-Vis se dispute, Providence se félicite et le Péage prend sa part. Des voisins, quoi. | Loggerheads is bickering, Providence is congratulating itself and the Tollhouse is taking its cut. Neighbors, you know.
+? {$MANNE=3} Des caisses arrivent tous les dimanches ! Du savon, des jouets, du cuivre... On a mis une barrière, parce que des gens de Vis-à-Vis regardaient. Entre nous, je crois qu'on le mérite. Pas comme eux. | Crates come every Sunday! Soap, toys, copper... We've put up a fence, because people from Loggerheads were looking. Between you and me, I think we deserve it. Unlike them.
+? {$RAID=1} On s'est fait piller, jeudi. Très poliment. Ils m'ont laissé un reçu, une enquête de satisfaction et le double de ma propre clé. | We got raided on Thursday. Very politely. They left me a receipt, a satisfaction survey and a copy of my own key.
+? {$RAID=5} On a des gardes, maintenant. Ils ressemblent beaucoup aux pillards de l'an dernier. Je leur ai dit merci, il y en a un qui s'est mis à pleurer. | We've got guards now. They look a lot like last year's raiders. I said thank you, and one of them burst into tears.
+? {$RAID=4} Il paraît que Providence s'est fait piller. C'est affreux. J'ai ri toute la matinée. | I hear Providence got raided. Terrible. I laughed all morning.
+? {$VIS=3} Vis-à-Vis s'est réconcilié. Ils défilent tous ensemble, le dimanche, contre Providence. On leur vend les pancartes. | Loggerheads has made up. They march together on Sundays, against Providence. We sell them the signs.
+? {$MANNE=4} Il paraît qu'une caisse tombe chaque dimanche au milieu de Vis-à-Vis. Ils ont tracé un trait au milieu de la caisse. | I hear a crate lands in the middle of Loggerheads every Sunday. They've drawn a line down the middle of the crate.
+- retour {} Autre chose. | Something else.
+- . {} Au revoir. | Goodbye.
+= neuf
+Assieds-toi. Tu veux la version courte, ou tu as une soirée devant toi ? | Have a seat. Do you want the short version, or have you got all evening?
+- voisins {x(global_var($MANNE) >= 1 or global_var($RAID) >= 1 or global_var($VIS) >= 1 or global_var($PRUD) >= 1)} Et les voisins ? | What about the neighbors?
+- bos {$BOS>=1; $BOS<3} Et ces types en armure ? | What about those fellows in armor?
+- apres {$PROG>=10} Comment va le village ? | How's the village?
+- retour {} Une autre fois. | Another time.
++ accueil,retour
+- neuf {x(global_var($MANNE) >= 1 or global_var($RAID) >= 1 or global_var($VIS) >= 1 or global_var($PRUD) >= 1 or global_var($BOS) == 1 or global_var($PROG) >= 10)} Quoi de neuf ? | What's new?
+- trappe {$RATS=3; $PORTE=0} Tout va bien, sans les rats ? | Everything all right without the rats?
+- trappe_ok {$PORTE=1} Où est la trappe, déjà ? | Where's that hatch again?
+- vu {$PORTE=2; $PROG>=1} J'ai vu ce qu'il y a sous la trappe. | I've seen what's under the hatch.
+- mandat {$DIT=1; $PROG<10} Veux-tu que je parle à l'abri pour vous ? | Want me to talk to the vault for you?
+- fiole {i%FIOLE>=1} On m'a payé pour verser ça dans ton puits. | I was paid to pour this into your well.
++Firmin
+= abri
+Des gens enfermés depuis cent soixante ans, qui n'ont jamais rien acheté ? Quarante-trois clients neufs ? Dis-moi... ils font quelle pointure ? | People locked up for a hundred and sixty years who've never bought anything? Forty-three brand new customers? Tell me... what shoe size are they?
+- abri2 {} C'est eux qui ont attiré Léo en bas. | They're the ones who lured Léo down there.
+- retour {} Autre chose. | Something else.
+= abri2
+Il pose son balai. "Léo ?" Il le reprend. "Alors ce sera le double. Le triple pour les bottes." | He puts down his broom. "Léo?" He picks it up again. "Then it'll be double. Triple for boots."
+- retour {} Autre chose. | Something else.
+- . {} A plus tard. | See you later.
++ accueil,retour
+- abri {$DIT>=1} Tu es au courant, pour l'abri ? | Have you heard about the vault?
+= autour {area $A_VV; area $A_PR; area $A_PE}
+Vis-à-Vis, au sud-est : deux moitiés, deux prix. Providence, au sud-ouest : n'achète rien là-bas, c'est mes propres casseroles, trois fois plus cher. Et le Péage, sur la route de l'est. Demande un reçu. | Loggerheads, to the southeast: two halves, two prices. Providence, to the southwest: don't buy anything there, it's my own saucepans at three times the price. And the Tollhouse, on the road east. Get a receipt.
+- retour {} Autre chose. | Something else.
+- . {} A plus tard. | See you later.
++ nouvelles
+- autour {} Et les villages du coin ? | What about the villages nearby?
+= aveu {$AVEU:=2; xp 800; karma 20}
+Iris fait un pas. "C'est moi qui ai écrit que vous le comptiez trois fois." Firmin pose son balai. "Neuf pages, c'est ça ? ... Elles étaient comment ?" "C'est ce que j'ai fait de mieux." Il ouvre la porte. "Sortez." | Iris steps forward. "I'm the one who wrote that you count him three times." Firmin puts down his broom. "Nine pages, wasn't it? ... Were they any good?" "They're the best thing I've ever done." He opens the door. "Get out."
+- . {} [Sortir.] | [Leave.]
+= aveu2
+Qu'elle revienne. Avec les neuf pages. Je veux savoir ce qu'une inconnue a vu chez mon fils, et moi pas. Et dis-lui qu'elle balaiera. De gauche à droite. | Tell her to come back. With the nine pages. I want to know what a stranger saw in my son that I didn't. And tell her she'll be sweeping. From left to right.
+- retour {} Je lui dirai. | I'll tell her.
++ accueil,retour
+- aveu {$AVEU=1; x(party_member_obj(%IRISPID) != 0)} Quelqu'un voudrait te parler. | Somebody would like to talk to you.
+- aveu2 {$AVEU=2} Et Iris ? | What about Iris?
++Odile
+= abri
+Ils ont grillé mon régulateur exprès ? Pour voir ? ... Je vais leur envoyer la facture. Et mes ouvriers. Et combien ils le paient, le cuivre ? | They blew my regulator on purpose? Just to see? ... I'll send them the bill. And my workers. And how much do they pay for copper?
+- retour {} Autre chose. | Something else.
+- . {} Au revoir. | Goodbye.
++ accueil,retour
+- abri {$DIT>=1} Tu as su, pour l'abri ? | Did you hear about the vault?
++Nino
+= caravanier {$FERDI=0?1}
+Ferdinand. Il est toujours près de l'enclos, avec son sac. Il avait le remède dans la poche le jour même où elle a commencé à tousser. J'ai trouvé ça... C'était un coup de chance, non ? | Ferdinand. He's always by the corral, with his bag. He had the cure in his pocket the very day she started coughing. I thought that was... It was a stroke of luck, right?
+- . {} Je vais lui poser la question. | I'll go and ask him.
+= abri
+Ils ont rendu ma grand-mère malade pour voir si j'allais voler ? ... Et j'ai volé. Ils ont dû être contents. Ils ont dû cocher une case. | They made my grandmother sick to see if I'd steal? ... And I did. They must have been pleased. They must have ticked a box.
+- . {} Tu l'as fait pour elle. Ca, ils n'avaient pas de case pour ça. | You did it for her. They had no box for that.
+- . {} C'est à peu près ça. | That's about it.
++ aveu,attend,promis,sauve
+- caravanier {$FERDI=0} Qui est ce caravanier ? | Who's this trader?
+- abri {$DIT>=1} C'est l'abri qui rendait Josette malade. | It was the vault that made Josette sick.
++Josette
+= remede {take %REMEDE 1; $JOS:=3; xp 350; karma 25}
+Elle boit d'un trait. "Oh ! On dirait de la menthe... et un peu de honte." Elle respire à fond, une fois, deux fois. "Tiens. J'avais oublié que ça allait jusqu'en bas." | She drinks it in one go. "Oh! It tastes of mint... and a little shame." She takes a deep breath, then another. "Well now. I'd forgotten it goes all the way down."
+- . {} Respirez, Josette. | Just breathe, Josette.
++ accueil,retour
+- remede {i%REMEDE>=1} Buvez ça. C'est le vrai remède, cette fois. | Drink this. It's the real cure this time.

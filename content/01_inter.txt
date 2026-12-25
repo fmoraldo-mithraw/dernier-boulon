@@ -1,0 +1,37 @@
+@ BOINTER | Interphone de la trappe | Hatch intercom | ... | ... | none | Interphone | Intercom
+! Un interphone Vault-Tec. Quelqu'un a essuyé la poussière, mais seulement sur le bouton. | A Vault-Tec intercom. Someone has wiped off the dust, but only from the button.
+* ouvert {$PORTE>=2}
+* accueil
+= accueil
+Un grésillement. "Livraison ? Personne n'a parlé de livraison. Mot de passe ?" | A crackle. "Delivery? Nobody mentioned a delivery. Password?"
+- entre {$FERDI>=2; $PORTE:=2; msg Le verrou de la trappe claque.^The lock on the hatch snaps open.} "Cuivre rouge." | "Red copper."
+- entre_r {i%TAG>=1; $PORTE:=2; msg Le verrou de la trappe claque.^The lock on the hatch snaps open.} "Ici R-1. La Grosse est morte. Je rapporte l'étiquette." | "R-1 reporting. Big Mama is dead. I'm returning the ear tag."
+~ entre/non 14 10 {$PORTE:=2;} "C'est pour le cuivre. Le caravanier est malade, il m'envoie." | "It's about the copper. The trader's sick, he sent me."
+~ entre/non 12 -10 {} [Dévisser le boîtier et trouver le bon fil.] | [Unscrew the box and find the right wire.]
+- qui {} "Qui est là ?" | "Who's there?"
+- entre_rat {iq -3; $PORTE:=2; msg Le verrou de la trappe claque.^The lock on the hatch snaps open.} Squik ? | Squeak?
+- . {} [Partir.] | [Leave.]
+= qui
+"Personne. Vous parlez à un mur. Passez votre chemin." | "Nobody. You are talking to a wall. Move along."
+- mefiant {} "Un mur qui demande un mot de passe ?" | "A wall that asks for a password?"
+- . {} [Partir.] | [Leave.]
+= mefiant
+"C'est un mur méfiant." Un silence. "Vous êtes encore là ?" | "It's a suspicious wall." A pause. "Are you still there?"
+- accueil {} "Toujours." | "Still here."
+- . {} [Partir.] | [Leave.]
+= non
+"Non. Vraiment, non. Et puis, vous respirez trop près du micro." | "No. Really, no. Also, you're breathing too close to the microphone."
+- accueil {} [Insister.] | [Keep trying.]
+- . {} [Partir.] | [Leave.]
+= entre {$PORTE:=2}
+"Ah, enfin. Descendez, prenez le wagonnet et essuyez vos pieds. On sort d'une inspection." | "Finally. Climb down, take the cart, and wipe your feet. We just had an inspection."
+- . {} [Aller vers la trappe.] | [Go to the hatch.]
+= entre_r {$PORTE:=2}
+"La Grosse ? Mais elle avait encore trois ans de protocole ! ... Descendez. Le docteur va vouloir vous voir. Il pleurera peut-être un peu." | "Big Mama? But she had three years of protocol left! ... Come down. The doctor will want to see you. He may cry a little."
+- . {} [Aller vers la trappe.] | [Go to the hatch.]
+= entre_rat {$PORTE:=2}
+"Docteur ? Le rat parle. ... Non, il dit 'squik'. ... Oui, c'est prévu page douze. J'ouvre." | "Doctor? The rat is talking. ... No, it says 'squeak'. ... Yes, page twelve covers it. Opening."
+- . {} Squik ! | Squeak!
+= ouvert
+"La trappe est ouverte. Laissez-la comme vous auriez aimé la trouver." | "The hatch is open. Please leave it as you would have liked to find it."
+- . {} [Partir.] | [Leave.]

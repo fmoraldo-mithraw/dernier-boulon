@@ -1,0 +1,83 @@
+@ BOPRUDE | La capitaine Prudence | Captain Prudence | Ce n'était pas au planning ! | This wasn't on the schedule! | town | Capitaine Prudence | Captain Prudence
+! Une cheffe de pillards, avec un fusil dans une main et un carnet de reçus dans l'autre. Elle tient mieux le carnet. | A raider chief with a rifle in one hand and a receipt book in the other. She holds the book better.
+* apres {$RAID>=1}
+* cible {$PRUD>=4}
+* retour {met}
+* accueil
+= accueil {met; $PRUD=0?1}
+Halte, ceci est une attaque ! Enfin, un péage. Capitaine Prudence, les Imprévus, sous-traitance de catastrophes. Cinquante dollars, et je vous fais un reçu. | Halt, this is an attack! Well, a toll. Captain Prudence, the Contingencies, disaster subcontracting. Fifty dollars, and I'll write you a receipt.
+- paie {c>=50; caps -50; xp 50} Voilà cinquante dollars. | Here's fifty dollars.
+- gratuit {} Et si je ne paie pas ? | And if I don't pay?
+= paie
+Merci. Gardez-le bien : il vous évite d'être pillé une deuxième fois aujourd'hui. Nos concurrents n'offrent pas ça. | Thank you. Keep it safe: it stops you being robbed a second time today. Our competitors don't offer that.
+- retour {} Très professionnel. | Very professional.
+= gratuit
+Alors je coche "refus", et on vous envoie un rappel. Au troisième rappel, on vous pille. Ca prend environ six semaines. | Then I tick "refused" and we send you a reminder. After the third reminder, we rob you. It takes about six weeks.
+- retour {} Je prends le risque. | I'll take my chances.
+= retour
+Je vous écoute. Vite, j'ai un inventaire. | I'm listening. Quickly, I've got an inventory to do.
++ retour
+- metier {} Sous-traitance de catastrophes ? | Disaster subcontracting?
+- salaire {$PRUD=1} Et ça paie bien ? | Does it pay well?
+- rendre {$PRUD=3; c>=900} L'abri vous envoie neuf cents dollars. | The vault sends you nine hundred dollars.
+- garder {$PRUD=3; $PRUD:=5; xp 200; karma -10} L'abri refuse de payer. [Garder l'argent.] | The vault refuses to pay. [Keep the money.]
+- garder {$PRUD=2; $PROG>=12; $PRUD:=5; xp 200} L'abri a fermé. Définitivement. | The vault's closed. For good.
+- commande {x(global_var($CONH) == 1 or global_var($CONA) == 1)} J'ai une commande de Vis-à-Vis. | I've got an order from Loggerheads.
+- bos {$BOS=1} Vous avez vu les paladins ? | Have you seen the paladins?
+- . {} Je passe. | Just passing through.
+= metier
+L'abri commande, nous livrons. Un raid ici, un incendie là, selon le planning. On est ponctuels, propres et assurés. Quatorze ans sans un accident du travail. Côté pillards, je veux dire. | The vault orders, we deliver. A raid here, a fire there, according to schedule. We're punctual, clean and insured. Fourteen years without a workplace accident. On the raiders' side, I mean.
+- retour {} Et les victimes ? | And the victims?
+- . {} Impressionnant. | Impressive.
+= salaire {$PRUD:=2}
+Trois mois de retard. Neuf cents dollars. Mes hommes parlent de faire grève, et des pillards en grève, c'est très mauvais pour la région : on ne sait plus à quoi s'attendre. Allez voir la superviseure. | Three months overdue. Nine hundred dollars. My men are talking about a strike, and raiders on strike are very bad for the region: nobody knows what to expect any more. Go and see the overseer.
+- . {} Je vais plaider votre cause. | I'll plead your case.
+= rendre {caps -900; $PRUD:=4; xp 700; karma 10}
+Le compte y est. Vous êtes la première personne honnête que je rencontre, et ça me met très mal à l'aise. Le planning est vide : choisissez la prochaine catastrophe. C'est la maison qui offre. | It's all there. You're the first honest person I've ever met, and it makes me very uncomfortable. The schedule's empty: you pick the next disaster. It's on the house.
+- cible {} Voyons ça. | Let's see.
+= garder
+Alors, on est... libres ? C'est affreux. Choisissez quelque chose, vite, avant que mes hommes se mettent à réfléchir. | Then we're... free? That's awful. Pick something, quickly, before my men start thinking.
+- cible {} Voyons ça. | Let's see.
+= cible
+Où est-ce qu'on frappe ? | Where do we strike?
+- r_db {$RAID:=1; xp 300; karma -30} Dernier Boulon. | Last Bolt.
+- r_im {$RAID:=2; xp 300; karma -15; $CONH=1?2} Vis-à-Vis, côté impair. | Loggerheads, the Odd side.
+- r_pa {$RAID:=3; xp 300; karma -15; $CONA=1?2} Vis-à-Vis, côté pair. | Loggerheads, the Even side.
+- r_pr {$RAID:=4; xp 300; karma -5} Providence. | Providence.
+~ garde/garde_non 14 0 {} Nulle part. Devenez gardes. | Nowhere. Become guards.
+- . {} Je vais y penser. | I'll think about it.
+= garde {$RAID:=5; xp 900; karma 30}
+Gardes ? On ferait la même chose, au même endroit, avec les mêmes armes, mais les gens diraient merci ? ... Et c'est moins cher à assurer. Vendu ! | Guards? We'd do the same thing, in the same place, with the same guns, but people would thank us? ... And the insurance is cheaper. Sold!
+- . {} Bienvenue du bon côté. | Welcome to the right side.
+= garde_non
+Garder quoi ? Les gens n'ont plus rien. Je suis bien placée pour le savoir. | Guard what? People have nothing left. I should know.
+- cible {} C'était une idée. | It was just an idea.
+= commande
+De quel côté ? ... Des deux ? Ca arrive toutes les semaines. D'habitude, on fait les deux le même jour et on ne facture le déplacement qu'une fois. | Which side? ... Both? Happens every week. We usually do both on the same day and only charge for travel once.
+- r_im {$CONH=1; c>=400; caps -400; $CONH:=2; $RAID:=2; xp 250; karma -15} Hortense paie pour le côté impair. | Hortense is paying for the Odd side.
+- r_pa {$CONA=1; c>=300; caps -300; $CONA:=2; $RAID:=3; xp 250; karma -15} Achille paie pour le côté pair. | Achille is paying for the Even side.
+- r_deux {$CONH=1; $CONA=1; c>=700; caps -700; $CONH:=2; $CONA:=2; $RAID:=6; xp 600; karma -20} Les deux. Le même jour. | Both. On the same day.
+- retour {} Finalement, non. [Garder l'argent.] | Actually, never mind. [Keep the money.]
+= r_deux
+On appelle ça une campagne de sensibilisation. Ils vont se croiser au milieu de la route, chacun avec les poules de l'autre. | We call that an awareness campaign. They'll run into each other in the middle of the road, each with the other's chickens.
+- . {} C'est de l'art. | It's an art.
+= r_db
+Parfait. Basile ferme toujours à clé, mais ça fait trois ans qu'on a la clé. | Perfect. Basile always locks the door, but we've had the key for three years.
+- . {} Ne cassez rien. | Don't break anything.
+= r_im
+Les Impairs. On prendra une poule sur deux, pour le symbole. | The Odds. We'll take every other chicken, as a symbol.
+- . {} Quelle finesse. | How subtle.
+= r_pa
+Les Pairs. Avec le râteau rouge ou sans ? C'est une clause qui revient souvent. | The Evens. With or without the red rake? That clause comes up a lot.
+- . {} Sans. | Without.
+= r_pr
+Providence ? Personne n'a jamais osé. Ils vont se demander ce qu'ils ont fait pour mériter ça. Au sens propre. | Providence? Nobody's ever dared. They'll wonder what they did to deserve it. Literally.
+- . {} J'aimerais les entendre. | I'd love to hear it.
+= bos
+On a essayé de les attaquer mardi. Ils ont cru qu'on venait s'engager. Deux de mes hommes ont gardé la brochure. | We tried to attack them on Tuesday. They thought we'd come to enlist. Two of my men kept the brochure.
+- retour {} Et alors ? | And?
+= apres
+Catastrophe livrée dans les délais. Il me faudrait votre signature, là. Et là. Et une note sur cinq. | Disaster delivered on time. I'll need your signature here. And here. And a rating out of five.
+? {$RAID=5} Garde. C'est exactement comme pillard, mais debout. On a eu trois mercis hier. Un de mes hommes a pleuré. | Guard duty. It's exactly like raiding, but standing up. We got three thank-yous yesterday. One of my men cried.
+- metier {} Rappelez-moi votre métier ? | Remind me what you do?
+- . {} Cinq sur cinq. | Five out of five.

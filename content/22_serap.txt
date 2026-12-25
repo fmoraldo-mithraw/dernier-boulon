@@ -1,0 +1,47 @@
+@ BOSERAP | Séraphin, magasin de la Grâce | Séraphin, the Grace Store | Au voleur ! Au pauvre ! | Thief! Pauper! | town | Séraphin | Séraphin
+! Un marchand souriant. Il a une lime dans la poche et de la limaille de cuivre plein les manches. | A smiling merchant. There's a file in his pocket and his sleeves are full of copper dust.
+* retour {met}
+* accueil
+= accueil {met}
+Magasin de la Grâce. Nos prix sont élevés, parce que nos âmes le sont. | The Grace Store. Our prices are high, because our souls are.
+= retour
+Vous revoilà. J'ai augmenté les prix, pour vous donner une seconde chance de les mériter. | Back again. I've raised the prices, to give you a second chance to deserve them.
++ accueil,retour
+- retour {barter 60} Montrez-moi vos bienfaits. | Show me your blessings.
+- poincon {$MANNE<3} Ce cuivre porte le poinçon de Dernier Boulon. | This copper bears Last Bolt's stamp.
+- jouets {} D'où viennent ces jouets ? | Where do these toys come from?
+- rapport {l1=1; i%RAPP=0; $BILAN<2} Donnez-moi ce rapport. | Give me that report.
+- secher {$MANNE>=3} Plus de livraisons ? | No more deliveries?
+- . {} Que la grâce vous garde. | May grace keep you.
+= poincon {$MANNE=0?1}
+Portait. J'ai une lime. Vous n'imaginez pas le nombre de miracles qui arrivent avec une étiquette. | Used to. I've got a file. You wouldn't believe how many miracles turn up with a label on them.
+- savoir {} Vous savez d'où ça vient. | You know where it comes from.
+- retour {} Des miracles. Bien sûr. | Miracles. Of course.
+= savoir {l1:=1; xp 100}
+De l'abri. J'écris un rapport par mois : "Gratitude : néant." En échange, ils continuent. Le jour où quelqu'un ici dira merci, l'expérience sera finie. Alors je décourage la politesse. | The vault. I write one report a month: "Gratitude: none." In return, they keep it coming. The day somebody here says thank you, the experiment is over. So I discourage politeness.
+- rapport {i%RAPP=0; $BILAN<2} J'ai besoin de ce rapport. | I need that report.
+- retour {} C'est ignoble. | That's vile.
+- . {} Ingénieux. | Ingenious.
+= rapport
+Mon double ? Trois cents dollars. C'est un document historique : vingt ans sans un seul merci. | My copy? Three hundred dollars. It's a historical document: twenty years without a single thank you.
+- rapport_ok {c>=300; caps -300; give %RAPP 1; xp 200} Tenez. | Here.
+~ rapport_ok2/rapport_non 14 0 {} Donnez-le-moi, ou je dis merci. Très fort. Devant témoins. | Hand it over, or I'll say thank you. Very loudly. In front of witnesses.
+- . {} Plus tard. | Later.
+= rapport_ok
+Un plaisir. Ne le prêtez à personne, ça se vend. | A pleasure. Don't lend it to anyone, it sells.
+- . {} Merci. | Thank you.
+= rapport_ok2 {give %RAPP 1; xp 400}
+Vous n'oseriez pas ! ... Prenez-le. Et sortez à reculons, sans un mot aimable. | You wouldn't dare! ... Take it. And leave walking backwards, without a kind word.
+- . {} Sale type. | You creep.
+- . {} Au plaisir. | Pleased to meet you.
+= rapport_non
+Dites toujours. On vous croira malade, et vous savez ce qu'on fait des malades. | Go right ahead. They'll think you're ill, and you know what we do with the ill.
+- rapport {} Et si on parlait d'argent ? | How about we talk money?
+- . {} Hum. | Hmm.
+= jouets
+On nous en livre trente par an. Une fois, il en manquait un. Le bordereau disait : "Un exemplaire réservé au site 5, pour usage près d'une échelle." C'est précis, le Ciel. | They send us thirty a year. One time, one was missing. The slip said: "One unit reserved for site 5, for use near a ladder." Heaven is very specific.
+- retour {} ... | ...
+- . {$LEO>=1} Je connais l'enfant qui l'a ramassé. | I know the child who picked it up.
+= secher
+Rien depuis trois semaines. J'ai vendu les étagères. Hier, un client m'a demandé pardon. Je crois que c'est la faim. | Nothing for three weeks. I've sold the shelves. Yesterday a customer apologized to me. I think it's the hunger.
+- retour {} Pauvre Séraphin. | Poor Séraphin.

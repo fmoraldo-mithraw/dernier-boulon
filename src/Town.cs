@@ -1,0 +1,16 @@
+using System; using System.IO; using System.Linq; using System.Collections.Generic; using UnityEngine; using OFFalloutEditor;
+public class Town {
+ public FalloutMap M; public int E=0; public ProtoDatabase Db=T.Db; public List<BuildingTemplate> Styles=Prog.Styles; public EncounterKit Kit=Prog.Kit; public HashSet<MapObject> Mine=new HashSet<MapObject>();
+ public static int H(int x,int y)=>BuildingGeometry.Tile(x,y);
+ public List<string> Log=new List<string>();
+ public BuildingEdit House(string fam,int x0,int y0,int x1,int y1){ var s=Styles.First(z=>z.Family==fam); var r=s.Stamp(M,E,Db,x0,y0,x1,y1); Log.Add($"{fam} at {r.X0},{r.Y0} {r.W}x{r.H}: {r.Message}"); return r; }
+ public void Door(int x,int y,bool door=true){ var r=BuildingTemplates.AddOpening(M,E,Db,Styles,H(x,y),door); Log.Add($"{(door?"door":"window")} {x},{y}: {r.Done} {r.Message}"); }
+ public MapObject Put(int type,int id,int x,int y,int rot=0,bool block=true){ if(!Db.TryGet(type<<24|id,out var p)) throw new Exception("no proto "+type+":"+id); var o=MapObjectFactory.CreateFromProto(M,p,H(x,y),E,rot,false); M.Objects[E].Add(o); if(block&&(type==2||type==3)) SceneryBlockers.AddFor(M,o,Db,T.Art); return o; }
+ public MapObject S(int id,int x,int y,int rot=0,bool block=true)=>Put(2,id,x,y,rot,block);
+ /// Copies objects of a box of another map (as Select area + copy + paste do): keep decides which.
+ public int CopyBox(string map,int level,int x0,int y0,int x1,int y1,int toX,int toY,Func<MapObject,bool> keep,bool floor=false){ var src=T.Map(map); int n=0; int dx=toX-x0,dy=toY-y0; if((dx&1)!=0) throw new Exception("odd shift"); foreach(var o in src.Objects[level].OrderBy(o=>o.Id).ToList()){ if(o.Tile<0) continue; int x=BuildingGeometry.Hx(o.Tile),y=BuildingGeometry.Hy(o.Tile); if(x<x0||x>x1||y<y0||y>y1||!keep(o)) continue; var c=o.Clone(); c.Tile=H(x+dx,y+dy); c.Elevation=E; c.Id=M.AllocateObjectId(); c.Sid=-1; c.ScriptIndex=-1; c.Inventory.Clear(); M.Objects[E].Add(c); n++; }
+  if(floor){ if((dy&1)!=0) throw new Exception("odd floor shift"); for(int y=y0&~1;y<=y1;y+=2)for(int x=x0&~1;x<=x1;x+=2){ uint t=src.Tiles[level][BuildingGeometry.SquareOf(x,y)]&0xFFFF; int q=BuildingGeometry.SquareOf(x+dx,y+dy); M.Tiles[E][q]=(M.Tiles[E][q]&0xFFFF0000u)|t; } } Log.Add($"copied {n} objects from {map} ({x0},{y0})-({x1},{y1})"); return n; }
+ public void Clear(int x0,int y0,int x1,int y1){ foreach(var o in M.Objects[E].Where(o=>{int x=BuildingGeometry.Hx(o.Tile),y=BuildingGeometry.Hy(o.Tile);return x>=x0&&x<=x1&&y>=y0&&y<=y1&&!PidUtil.IsExitGrid(o.Pid)&&o.Pid!=0x0500000C;}).ToList()) M.RemoveObject(o); }
+ public static string Art(MapObject o)=>Path.GetFileNameWithoutExtension(T.Art.ResolveObjectArt(o.Fid)??"").ToLowerInvariant();
+ public MapObject Item(MapObject owner,int id,int n,int equip=0){ Db.TryGet(id,out var p); MapObjectFactory.AddInventoryItem(M,owner,p,n,equip); return owner; }
+}

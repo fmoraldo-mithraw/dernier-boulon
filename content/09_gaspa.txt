@@ -1,0 +1,55 @@
+@ BOGASPA | Gaspard, le bookmaker | Gaspard, the bookmaker | Je ne prends pas ce pari-là ! | I'm not taking THAT bet! | vault | Gaspard | Gaspard
+! Il regarde vos mains, vos bottes et vos chances. Dans cet ordre. | He looks at your hands, your boots and your odds. In that order.
+* gagne {m2=1; $PROG>=11}
+* retour {met}
+* accueil
+= accueil {met}
+Gaspard, statistiques appliquées. Les autres appellent ça des paris. Vous, je vous connais : l'étranger, douze contre un. J'ai perdu une montre. | Gaspard, applied statistics. Other people call it betting. You I know: the outsider, twelve to one. I lost a watch.
+= retour
+Les jeux sont faits, sauf si vous avez de l'argent. | All bets are closed, unless you have money.
++ accueil,retour
+- mort {} Vous avez parié sur ma mort ? | You bet on my death?
+- quoi {} On parie sur quoi, ici ? | What do people bet on here?
+- circuit {x(global_var($MANNE) >= 1 or global_var($PRUD) >= 1)} Qui paie tout ça, au bout du compte ? | Who pays for all this, in the end?
+- panne {$PLAN=1; m10=0; c>=300} Combien, pour une panne de courant ? | How much for a power cut?
+- part {m3=0} Le cheval réclame sa part. | The horse wants its cut.
+- pari {m2=0; $PROG<11; c>=100} Je veux parier. | I want to place a bet.
+- . {} Bonne chance. | Good luck.
+= panne
+Une panne, ça se cote. La dernière fois, Paulin a servi du gris au lieu du gris, et personne n'a rien vu. Trois cents dollars, et j'ouvre les paris sur l'heure exacte. | A power cut has odds, like anything else. Last time, Paulin served grey instead of grey, and nobody noticed. Three hundred dollars, and I'll open the betting on the exact time.
+- panne_ok {m10:=1; caps -300; xp 100} Dans cinq minutes. | Five minutes from now.
+- retour {} C'est cher, le noir. | Darkness is expensive.
+= panne_ok
+Je viens de miser sur "dans cinq minutes", à quarante contre un. Bruno dormait. Il dort toujours, mais dans le noir, c'est moins grave. | I just bet on "five minutes from now", at forty to one. Bruno was asleep. He still is, but in the dark it's less of an issue.
+- . {} J'aime travailler avec des professionnels. | I love working with professionals.
+= mort
+Sur la date. On n'est pas des monstres. | On the date. We're not monsters.
+- retour {} Me voilà rassuré. | What a relief.
+= quoi
+Sur le village. Qui va pleurer, qui va voler, qui va tomber dans le puits. Le jeune Nino a rapporté gros. Sa grand-mère est à trois contre un, mais personne n'ose le dire tout haut. | On the village. Who'll cry, who'll steal, who'll fall in the well. Young Nino paid out big. His grandmother's at three to one, but nobody dares say it out loud.
+- retour {} Vous êtes répugnant. | You're disgusting.
+- retour {} Et c'est rentable ? | Does it pay?
+= circuit
+Alors. On prend le cuivre à Dernier Boulon, on l'offre à Providence, qui le revend à Vis-à-Vis, qui paie le Péage, que nous payons déjà, pour piller Dernier Boulon. A chaque tour, il en disparaît un peu. Ca, c'est moi. | Right. We take copper from Last Bolt and give it to Providence, who sells it to Loggerheads, who pays the Tollhouse, whom we're already paying, to raid Last Bolt. A little disappears on every lap. That's me.
+- retour {} Tout le monde y gagne. | Everybody wins.
+= part
+Le cheval ? Les chevaux ne touchent rien, c'est la base du métier. | The horse? Horses don't get paid, it's the foundation of the trade.
+~ part_ok/part_non 15 10 {m3:=1} Le cheval peut aussi perdre exprès. | The horse can also lose on purpose.
+- part_ok {t0>=8; m3:=1} Le cheval peut aussi donner des coups. | The horse can also kick.
+- retour {} C'était pour rire. | Just joking.
+= part_ok {caps 200; xp 150; m3:=1}
+Voilà deux cents dollars. Un cheval syndiqué. On aura tout vu. | Here's two hundred dollars. A unionized horse. Now I've seen everything.
+- . {} Hue. | Giddy up.
+= part_non {m3:=1}
+Vous ? Perdre exprès ? Vous êtes incapable de laisser un rat gagner. | You? Lose on purpose? You couldn't let a rat win.
+- . {} Hum. | Hmm.
+= pari
+La grosse cote du moment : "Le programme s'arrête ou change de mains avant la fin de l'année." Dix contre un. Il tient depuis cent soixante ans. | The long shot of the day: "The Program stops or changes hands before the year is out." Ten to one. It's lasted a hundred and sixty years.
+- pari_ok {m2:=1; caps -100} Cent dollars là-dessus. | A hundred dollars on that.
+- . {} Non, merci. | No, thanks.
+= pari_ok
+Cent dollars de l'étranger. C'est presque du vol. J'aime ce moment. | A hundred dollars from the outsider. It's almost theft. I love this part.
+- . {} Moi aussi. | So do I.
+= gagne {m2:=2; caps 1000; xp 200}
+Mille dollars. Voilà. C'était mes économies, celles de ma femme et la caisse du personnel. Vous saviez, hein ? C'est du délit d'initié ! | A thousand dollars. There. That was my savings, my wife's and the staff fund. You knew, didn't you? That's insider trading!
+- . {} Non. C'est du travail. | No. It's hard work.

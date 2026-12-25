@@ -1,0 +1,47 @@
+@ BOACHIL | Achille, côté impair | Achille, the Odd side | C'est signé ! C'est un coup des Pairs ! | It's obvious! This is the Evens' doing! | town | Achille | Achille
+! Un homme maigre, devant le numéro 1. Il se tient très droit, pour y ressembler. | A thin man in front of number 1. He stands very straight, to look like it.
+* union {$VIS=3}
+* retour {met}
+* accueil
+= accueil {met}
+Halte ! Vous venez du côté pair ? Vous avez marché dedans ? Essuyez vos pieds. Ici, c'est le numéro 1. Vous connaissez un nombre avant le 1 ? | Halt! Did you come from the Even side? Did you step in it? Wipe your feet. This is number 1. Do you know any number that comes before 1?
+- zero {} Zéro. | Zero.
+= zero
+Zéro est pair. ... Qui vous envoie ? | Zero is even. ... Who sent you?
+- retour {} Personne. | Nobody.
+= retour
+Achille, numéro 1. Je vous écoute, mais d'une seule oreille. Deux, ça ferait pair. | Achille, number 1. I'm listening, but with one ear only. Two would be even.
++ accueil,retour
+- pourquoi {} Qu'est-ce que vous reprochez aux Pairs ? | What have you got against the Evens?
+- hortense {} Hortense dit que vous empoisonnez le puits. | Hortense says you poison the well.
+- raid {$CONA=0} Vous auriez besoin d'un service ? | Could you use a favor?
+- idee {$VIS=1} J'ai entendu parler de votre idée. Elle est brillante. | I heard about your idea. It's brilliant.
+- . {} Je m'en vais. | I'm leaving.
+= pourquoi
+Ils se croient supérieurs parce qu'ils sont divisibles. Un Impair, lui, reste entier. | They think they're better because they're divisible. An Odd stays whole.
+- retour {} C'est profond. | That's deep.
+- . {} Au revoir. | Goodbye.
+= hortense
+C'est faux. C'est elle. On en a encore parlé jeudi, autour d'un café, et on n'est pas d'accord. | That's a lie. She does it. We talked it over again on Thursday, over coffee, and we disagree.
+- cafe {} Vous prenez le café ensemble ? | You two have coffee together?
+- retour {} Passons. | Moving on.
+= cafe
+Tous les jeudis, à la cave. Il faut bien coordonner. Si on criait tous les deux le même jour, les gens ne sauraient plus qui écouter. | Every Thursday, in the cellar. Somebody has to coordinate. If we both shouted on the same day, people wouldn't know whom to listen to.
+- retour {} Et les gens le savent ? | Do people know?
+- . {} J'en ai assez entendu. | I've heard enough.
+= raid
+Trois cents dollars, pour que le Péage rende visite au côté pair. Un raid propre, sans blessés graves. Je veux pouvoir leur envoyer mes condoléances. | Three hundred dollars for the Tollhouse to pay the Even side a visit. A clean raid, no serious injuries. I want to be able to send them my condolences.
+- raid_ok {$CONA:=1; caps 300; area $A_PE} Donnez. | Hand it over.
+- . {} Débrouillez-vous sans moi. | Do it without me.
+= raid_ok
+Demandez-leur de laisser le râteau rouge. Il est à moi, je l'ai prêté avant la guerre. La nôtre, pas l'autre. | Ask them to leave the red rake. It's mine, I lent it out before the war. Ours, not the other one.
+- . {} Le râteau rouge. Bien. | The red rake. Right.
+= idee
+Mon idée ? Oui. Forcément. ... De laquelle parle-t-on ? | My idea? Yes. Of course. ... Which one are we talking about?
+- idee2 {} Haïr Providence, tous ensemble. | Hating Providence, all together.
+= idee2 {$VIS:=3; $LETTRES:=3; xp 1200; karma 10}
+Tous ensemble... Une haine plus grande que nous ! Je vois déjà la banderole. On arrête les raids entre voisins, on rouvre l'école, on y apprend à compter en chiffres romains, pour les insulter. Il va nous falloir des lettres. Célestin ! | All together... A hatred bigger than ourselves! I can already see the banner. We stop raiding each other, we reopen the school, we teach Roman numerals in it, so we can insult them. We'll need letters. Célestin!
+- . {} Voilà. La paix. | There you go. Peace.
+= union
+On a gardé la barrière, au cas où. Mais on y a mis des fleurs, côté pair et côté impair. Un nombre égal. Enfin, presque. | We kept the fence, just in case. But we put flowers on it, on the Even side and on the Odd side. An equal number. Well, almost.
+- . {} C'est touchant. | That's touching.
