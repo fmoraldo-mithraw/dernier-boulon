@@ -618,7 +618,7 @@ public static partial class Make {
   In(1,89,107,2,63,"BOAUGUS","nmoldd"); foreach(var (x,y,r,art) in new[]{(100,102,2,"nmvalt"),(106,113,4,"nfvalt"),(85,112,1,"nmvalt"),(96,122,3,"nfvalt"),(108,90,3,"nmvalt")}) In(1,x,y,r,65,"BORESID",art); Hold(v,In(1,84,104,2,72,"BOSECUR","hfmetl"),8);
   In(2,82,97,2,65,"BOCORBI","nmlabb"); In(2,104,85,3,65,"BOPAULI","nmvalt"); In(2,103,96,1,65,"BOGASPA","hmjmps"); In(2,134,109,4,66,"BOVASSE","hfjmps"); In(2,122,128,2,67,"BOBRUNO","hmjmps"); foreach(var (x,y,r,art) in new[]{(99,91,2,"nfvalt"),(111,117,4,"nmvalt")}) In(2,x,y,r,65,"BORESID",art);
   // the laboratory: two sociologists, one desk, one subject, eleven years
-  In(2,75,95,2,66,"BOEDMEE","nfvalt"); In(2,77,89,4,65,"BOOCTAV","nmlabb"); Hold(v,In(2,100,116,4,71,"BOSECUR","hmcmbt"),8); Hold(v,In(2,124,117,4,72,"BOSECUR","hfcmbt"),8);
+  In(2,80,90,4,66,"BOEDMEE","nfvalt"); In(2,77,89,1,65,"BOOCTAV","nmlabb");   // the same room, the same desk Hold(v,In(2,100,116,4,71,"BOSECUR","hmcmbt"),8); Hold(v,In(2,124,117,4,72,"BOSECUR","hfcmbt"),8);
   // somebody in a vault suit in every room
   int k=0; foreach(var (e,x,y,r) in new[]{(0,104,72,2),(1,76,84,2),(1,89,86,3),(1,99,86,2),(1,110,87,4),(1,79,121,1),(1,90,121,5),(1,102,121,0),(1,113,121,2),(2,101,102,3),(2,75,95,2),(2,64,92,3),(2,133,120,1),(2,124,130,5),(2,140,106,3),(2,88,100,2)}) In(e,x,y,r,k%2==0?65:66,"BORESID",k++%2==0?"nmvalt":"nfvalt");
   { var iris=Person(v,2,l,IrisPid&0xffffff,62,101,4,ABRI,"BOIRIS"); Db.TryGet(IrisPid,out var ip); iris.Data[5]=ip.AiPacket; Hold(v,iris,8); v.Item(iris,29,2); }
