@@ -7,7 +7,7 @@ public static class Quarters {
   foreach(var (label,x,y) in lots){ int s=Sq(x,y); var l=kit.Lots.Concat(kit.Small).First(z=>z.Label==label); string why=plan.Problem(l,s%100,s/100); if(why!=null) Console.WriteLine("LOT "+map+" "+label+": "+why); plan.Lots.Add(new EncounterPlan.Spot{Lot=l,X=s%100,Y=s/100}); }
   foreach(var s in streets) plan.Streets.Add((TownBuild.Street,Sq(s.x0,s.y0),Sq(s.x1,s.y1)));
   var m=EncounterBuilder.Build(kit,plan,map,out string rep); m.Name=map; var t=new Town{M=m}; t.Log.Add(rep); m.GlobalVars.Clear(); m.GlobalVars.AddRange(new int[8]); return t; }
- static void House(Town t,string fam,int x0,int y0,int x1,int y1,int doorX,int doorY){ t.Clear(x0-1,y0-1,x1+2,y1+2); t.House(fam,x0,y0,x1,y1); if(doorY==y0&&(fam=="adobe"||fam=="brickworn")) t.DoorAcross(doorX,y1,y0); else t.Door(doorX,doorY); if(doorY==y0||doorX==x0) t.Ways.Add((doorX,doorY,x0,y0,x1,y1)); }
+ static void House(Town t,string fam,int x0,int y0,int x1,int y1,int doorX,int doorY){ t.Clear(x0-1,y0-1,x1+2,y1+2); t.House(fam,x0,y0,x1,y1); if(doorY==y0&&fam=="brickworn") t.DoorAcross(doorX,y1,y0); else t.Door(doorX,doorY); if(doorY==y0||doorX==x0) t.Ways.Add((doorX,doorY,x0,y0,x1,y1)); }
  /// Furniture against the two walls the player sees: the far one (y0) and the right one (x1).
  static void Fit(Town t,int x0,int y0,int x1,int y1,int kind){
   switch(kind){
@@ -47,7 +47,7 @@ public static class Quarters {
 
  // ---- Nine Hundred: what the ghouls remember of a suburb
  public static Town NineHundred(){ var t=Ground("NEUFCENT.MAP",91,48,103,new[]{(70,56,2),(140,72,3),(136,134,3),(56,142,2)},new[]{("Garden, DESRT11",140,74)},(40,103,158,103));
-  int n=0; foreach(var (x,y) in new[]{(64,80),(84,80),(104,80),(124,80),(48,116),(68,116),(88,116),(108,116)}){ bool north=y<100; House(t,"adobe",x,y,x+12,y+12,x+6,north?y+12:y); Fit(t,x,y,x+12,y+12,n%4==3?1:0);
+  int n=0; foreach(var (x,y) in new[]{(64,80),(84,80),(104,80),(124,80),(48,116),(68,116),(88,116),(108,116)}){ bool north=y<100; House(t,"adobe",x,y,x+12,y+12,x+6,y+12);   // the arched adobe door only fits the front wall Fit(t,x,y,x+12,y+12,n%4==3?1:0);
    int fy=north?95:113; for(int k=x-1;k<=x+13;k++) if(k<x+5||k>x+7) if(!CaveCheck.Blocked(t.M,0,T.Db).Contains(H(k,fy))) t.Put(3,k%2==0?143:142,k,fy); n++; }
   Many(t,true,(292,81,97),(292,101,97),(292,121,97),(2310,80,86),(2311,104,122),(450,140,98),(604,94,134),(1,98,136)); Many(t,false,(666,93,132),(666,95,132),(663,93,136),(663,95,136));
   return t; }
