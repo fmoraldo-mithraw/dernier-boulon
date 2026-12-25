@@ -602,7 +602,7 @@ public static partial class Make {
   var a=v.M; int s=a.EnteringTile, q=VaultBuild.Lift[1], l=VaultBuild.Lift[2]; MapObject In(int e,int x,int y,int rot,int pid,string script,string art){ return Look(Person(v,e,e==0?s:e==1?q:l,pid,x,y,rot,ABRI,script),art); }
   In(0,117,65,3,68,"BOSOLEN","nfvalt"); Hold(v,In(0,120,75,4,134,"BOBRAND","hmcmbt"),8);
   // the guards wear combat or metal armor over the Vault suit: the door and its corridor first
-  foreach(var (x,y,r,a) in new[]{(105,84,3,"hmcmbt"),(103,86,3,"hmmetl"),(98,75,1,"hmcmbt"),(104,92,3,"hmmetl"),(102,80,0,"hfcmbt")}) Hold(v,In(0,x,y,r,a[1]=='f'?72:71,"BOSECUR",a),8);
+  foreach(var (x,y,r,suit) in new[]{(105,84,3,"hmcmbt"),(103,86,3,"hmmetl"),(98,75,1,"hmcmbt"),(104,92,3,"hmmetl"),(102,80,0,"hfcmbt")}) Hold(v,In(0,x,y,r,suit[1]=='f'?72:71,"BOSECUR",suit),8);
   In(1,89,107,2,63,"BOAUGUS","nmoldd"); foreach(var (x,y,r,art) in new[]{(100,102,2,"nmvalt"),(106,113,4,"nfvalt"),(85,112,1,"nmvalt"),(96,122,3,"nfvalt"),(108,90,3,"nmvalt")}) In(1,x,y,r,65,"BORESID",art); Hold(v,In(1,84,104,2,72,"BOSECUR","hfmetl"),8);
   In(2,82,97,2,65,"BOCORBI","nmlabb"); In(2,104,85,3,65,"BOPAULI","nmvalt"); In(2,103,96,1,65,"BOGASPA","hmjmps"); In(2,134,109,4,66,"BOVASSE","hfjmps"); In(2,122,128,2,67,"BOBRUNO","hmjmps"); foreach(var (x,y,r,art) in new[]{(76,87,1,"nmlabb"),(99,91,2,"nfvalt"),(111,117,4,"nmvalt"),(75,97,2,"nmlabb")}) In(2,x,y,r,65,"BORESID",art); Hold(v,In(2,100,116,4,71,"BOSECUR","hmcmbt"),8); Hold(v,In(2,124,117,4,72,"BOSECUR","hfcmbt"),8);
   // somebody in a vault suit in every room
