@@ -51,6 +51,7 @@ def load():
     for path in sorted(glob.glob('content/??_*.txt')):
         f=os.path.basename(path); who=None; attach=[]; cur=None; wants=False
         for n,raw in enumerate(open(path,encoding='utf-8'),1):
+            raw=re.sub(r'&([A-Z]+)(?=[=:!<>])',lambda m:(G.setdefault('SF'+m.group(1),9000+len(G)),'$SF'+m.group(1))[1],raw)   # &NOM : variable de sfall
             s=raw.rstrip('\n').rstrip()
             if not s: continue
             if wants: who.nodes[cur]['text']=two(f,n,s); wants=False; continue

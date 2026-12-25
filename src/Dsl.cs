@@ -9,6 +9,9 @@ public static class Dsl {
  static int Pid(string s)=>s[0]=='%'?Items[s.Substring(1)]:int.Parse(s);
  static CondOp Op(string s)=>s==">="?CondOp.AtLeast:s=="<="?CondOp.AtMost:s=="="?CondOp.Equal:s=="!="?CondOp.NotEqual:s=="<"?CondOp.LessThan:CondOp.MoreThan;
  class Parts { public List<DialogueCondition> If=new List<DialogueCondition>(); public List<DialogueAction> Do=new List<DialogueAction>(); public int Iq=int.MinValue; public object[] All=>If.Cast<object>().Concat(Do).ToArray(); }
+ /// A story slot beyond the game's global variables: a global of sfall, saved with the game, as many as one likes. Its key is eight letters, "bo" and the first six of the name, so the first six letters of a name tell it apart.
+ public static string Key(string name)=>("bo"+name.ToLowerInvariant()+"______").Substring(0,8);
+ public static string Sg(string name)=>"get_sfall_global_int(\""+Key(name)+"\")";
  static DialogueAction Run(string code)=>new DialogueAction{Kind=ActionKind.RunScript,Text=code};
  static DialogueCondition Fresh(string bit)=>new DialogueCondition{Kind=CondKind.Script,Text="((global_var("+G["ONCE"]+") bwand "+(1<<int.Parse(bit))+") == 0)"}; static DialogueAction Mark(string bit)=>Run("set_global_var("+G["ONCE"]+", global_var("+G["ONCE"]+") bwor "+(1<<int.Parse(bit))+");");
  static Parts Read(string body,bool tests){
@@ -33,6 +36,9 @@ public static class Dsl {
    else if(w=="vanish") p.Do.Add(Run("add_timer_event(self_obj, 1, 51);")); else if(w=="charge") p.Do.Add(Run("add_timer_event(self_obj, 1, 50);")); else if(w=="down") p.Do.Add(Run("add_timer_event(self_obj, 1, 53);")); else if(w=="gate") p.Do.Add(Run("add_timer_event(self_obj, 1, 54);"));
    else if(w=="join") p.Do.Add(new DialogueAction{Kind=ActionKind.BecomeFollower,Value=DialogueGraph.Middle}); else if(w=="waitf") p.Do.Add(new DialogueAction{Kind=ActionKind.FollowerWaits,Value=1}); else if(w=="leavef") p.Do.Add(new DialogueAction{Kind=ActionKind.FollowerLeaves,Value=1});
    else if(w=="near") p.Do.Add(new DialogueAction{Kind=ActionKind.FollowDistance,Value=DialogueGraph.Near}); else if(w=="far") p.Do.Add(new DialogueAction{Kind=ActionKind.FollowDistance,Value=DialogueGraph.Far});
+   else if((m=Regex.Match(w,@"^&([A-Z]+)(=|!=|<)(-?\d+)\?(-?\d+)$")).Success) p.Do.Add(Run("if ("+Sg(m.Groups[1].Value)+" "+(m.Groups[2].Value=="="?"==":m.Groups[2].Value)+" "+m.Groups[3].Value+") then set_sfall_global(\""+Key(m.Groups[1].Value)+"\", "+m.Groups[4].Value+");"));
+   else if((m=Regex.Match(w,@"^&([A-Z]+):=(-?\d+)$")).Success) p.Do.Add(Run("set_sfall_global(\""+Key(m.Groups[1].Value)+"\", "+m.Groups[2].Value+");"));
+   else if((m=Regex.Match(w,@"^&([A-Z]+)(>=|<=|!=|=|<|>)(-?\d+)$")).Success) p.If.Add(new DialogueCondition{Kind=CondKind.Script,Text="("+Sg(m.Groups[1].Value)+" "+(m.Groups[2].Value=="="?"==":m.Groups[2].Value)+" "+m.Groups[3].Value+")"});
    else if((m=Regex.Match(w,@"^\$([A-Z]+)(=|!=|<)(-?\d+)\?(\d+)$")).Success){ var q=A.Quest(G[m.Groups[1].Value],int.Parse(m.Groups[4].Value)); q.When.Add(C.Quest(G[m.Groups[1].Value],Op(m.Groups[2].Value),int.Parse(m.Groups[3].Value))); p.Do.Add(q); }
    else if((m=Regex.Match(w,@"^(\$[A-Z]+|[ml]\d+):=(-?\d+)$")).Success){ string v=m.Groups[1].Value; int n=int.Parse(m.Groups[2].Value); p.Do.Add(v[0]=='$'?A.Quest(G[v.Substring(1)],n):v[0]=='m'?A.MVar(int.Parse(v.Substring(1)),n):new DialogueAction{Kind=ActionKind.SetLocal,Ref=int.Parse(v.Substring(1)),Value=n}); }
    else if((m=Regex.Match(w,@"^(\$[A-Z]+|[mlst]\d+|i%?\w+|c)(>=|<=|!=|=|<|>)(-?\d+)$")).Success){ string v=m.Groups[1].Value; var c=new DialogueCondition{Op=Op(m.Groups[2].Value),Value=int.Parse(m.Groups[3].Value)}; string r=v.Substring(1);

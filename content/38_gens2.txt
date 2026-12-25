@@ -1,0 +1,81 @@
+@ BOHONOR | Honorine, registre du Mérite | Honorine, keeper of the Merit ledger | On s'en prend au registre ! | They're going for the ledger! | town | Honorine | Honorine
+! Une femme assise au pied de la statue, un gros registre sur les genoux. Toutes les pages sont blanches, sauf les titres. | A woman sitting at the foot of the statue, a big ledger on her knees. Every page is blank, except the headings.
+* fini {&MERITE>=2}
+* retour {met}
+* accueil
+= accueil {met; &MERITE=0?1}
+Le Mérite du mois. Vingt ans que je tiens le registre, vingt ans que la page est blanche : personne ici n'a jamais rien fait. C'est le principe. Mais la statue attend un nom, et Dame Félicité s'impatiente. Vous qui venez de dehors, où les gens font des choses : qui ? | The Merit of the Month. Twenty years I've kept the ledger, twenty years the page has been blank: nobody here has ever done anything. That's the whole idea. But the statue wants a name, and Sister Felicity is getting impatient. You're from outside, where people do things: who?
+= retour
+Alors ? Un nom. N'importe lequel. Enfin, non : pas n'importe lequel. C'est bien le problème. | Well? A name. Any name. Well, no: not any name. That's the trouble.
++ accueil,retour
+- lazare {&MERITE=1; &MERITE:=2; xp 300} Lazare. Il est malade, il est dehors, et il dit encore qu'il l'a mérité. | Lazare. He's sick, he's outside, and he still says he deserved it.
+- statue {&MERITE=1; &MERITE:=3; xp 200} La statue. Elle tient debout depuis vingt ans sans rien demander. | The statue. It's stood there twenty years and never asked for a thing.
+- moi {&MERITE=1; &MERITE:=4; caps 100} Moi. J'ai marché jusqu'ici. | Me. I walked all the way here.
+- . {} J'y réfléchis. | I'll think it over.
+= lazare
+Lazare ? Celui qu'on a chassé ? ... Elle écrit, lentement. "Mérite du mois : a su partir." Elle relit. "C'est la première chose que quelqu'un fait ici depuis vingt ans. Dame Félicité va être furieuse. Je mets votre nom en dessous, comme témoin." | Lazare? The one we drove out? ... She writes, slowly. "Merit of the Month: knew when to leave." She reads it over. "It's the first thing anybody's done here in twenty years. Sister Felicity will be furious. I'm putting your name underneath, as witness."
+- . {} C'est mérité. | Well deserved.
+= statue
+La statue ! Elle écrit : "Mérite du mois : le Mérite." Elle a l'air soulagée. "Personne ne sera jaloux. Enfin, si. Tout le monde. Mais d'une statue : ça ne casse rien." | The statue! She writes: "Merit of the Month: Merit." She looks relieved. "Nobody will be jealous. Well, yes. Everybody. But of a statue: nothing gets broken."
+- . {} Félicitez-la pour moi. | Give it my regards.
+= moi
+Vous ? Vous avez MARCHE ? Elle écrit, la main tremblante. "Mérite du mois : <un étranger^une étrangère>. Motif : est venu<^e>." Elle sort cent dollars d'une caisse. "C'est le prix. Personne ne l'avait jamais gagné. Partez vite : ils savent compter jusqu'à cent." | You? You WALKED? She writes, her hand shaking. "Merit of the Month: a stranger. Reason: came." She takes a hundred dollars out of a crate. "That's the prize. Nobody ever won it before. Leave quickly: they can count to a hundred."
+- . {} Merci. | Thanks.
+= fini
+Le registre a un nom. Je ne sais plus quoi faire de mes journées. Avant, j'attendais. | The ledger has a name in it. I don't know what to do with my days anymore. I used to wait.
+? {&MERITE=2} Lazare a son nom sur la statue, et il est toujours dehors. On lui a porté la plaque. Il l'a clouée sur son écriteau. | Lazare's name is on the statue, and he's still outside. We took him the plaque. He nailed it to his sign.
+? {&MERITE=4} Ils ont refait le compte. Il manque cent dollars et il y a votre nom. Ne revenez pas le mois prochain : vous seriez capable de le mériter encore. | They did the count again. A hundred dollars short, and there's your name. Don't come back next month: you might deserve it again.
+- . {} Bonne attente. | Happy waiting.
+@ BOURSUL | Ursule, pressée | Ursule, in a hurry | Mais j'ai un ticket ! | But I've got a number! | goes | Ursule | Ursule
+! Une voyageuse dans la file. Elle tient sa bourse à bout de bras, déjà ouverte, et regarde le soleil. | A traveler in the line. She holds her purse out at arm's length, already open, and keeps checking the sun.
+* fini {&URSULE>=2}
+* retour {met}
+* accueil
+= accueil {met; &URSULE=0?1}
+Trois heures que j'attends d'être pillée. J'ai une brahmine à livrer à Redding avant la nuit. Ils prennent une pause après chaque client, pour le reçu. Vous ne pourriez pas faire quelque chose ? | Three hours I've been waiting to be robbed. I've got a brahmin to deliver in Redding by nightfall. They take a break after every customer, for the receipt. Couldn't you do something?
+= retour
+Toujours là. Le monsieur devant moi a demandé une facture détaillée. | Still here. The gentleman ahead of me asked for an itemized bill.
++ accueil,retour
+- pille {&URSULE=1; &URSULE:=2; caps 50; karma -10} Donnez-moi la bourse. Voilà, vous êtes pillée. Filez. | Give me the purse. There, you've been robbed. Off you go.
+- contourne {&URSULE=1; &URSULE:=4; xp 300} La barrière fait trois mètres de large. Le désert, un peu plus. Contournez-la. | The barrier is ten feet wide. The desert, somewhat more. Walk around it.
+- . {} Patience. | Patience.
+= pille {vanish1}
+Oh, merci ! Et le reçu ? ... Non, tant pis. Vous êtes bien plus rapide qu'eux. Vous devriez ouvrir un guichet. | Oh, thank you! And the receipt? ... No, never mind. You're so much faster than they are. You ought to open a window.
+- . {} Bonne route. | Safe travels.
+= contourne {vanish1}
+Contourner ? Elle regarde à gauche de la barrière. Puis à droite. "Mais... il n'y a rien." Toute la file regarde. Quelqu'un dit : "Ca fait deux ans que je viens." Ils partent tous, par le désert, en courant un peu. | Walk around? She looks to the left of the barrier. Then to the right. "But... there's nothing there." The whole line looks. Somebody says: "I've been coming here two years." They all leave, across the desert, almost running.
+- . {} [Les regarder partir.] | [Watch them go.]
+= fini
+Je pars, je pars. | I'm going, I'm going.
+- . {} Bonne route. | Safe travels.
+@ BOPLACI | Placide, numéro 2 | Placide, number 2 | Je garde ma place ! | I'm keeping my place! | town | Placide | Placide
+! Un homme dans la file, juste devant un autre qui ne bouge pas du tout. Il se retourne souvent, et parle bas. | A man in the line, just ahead of another who doesn't move at all. He keeps turning around, and talks low.
+* fini {&TROIS>=2}
+* retour {met}
+* accueil
+= accueil {met; &TROIS=0?1}
+Chut. Le numéro 3, derrière moi. Il est mort mardi. Debout. Personne ne dit rien : si on le déclare, Dame Charité donne sa place à son fils, qui a huit ans, et on en reprend pour soixante ans. Tant qu'il tient debout, il fait la queue. | Shh. Number 3, behind me. He died Tuesday. Standing up. Nobody says a word: if we report it, Sister Charity gives his place to his son, who's eight, and that's sixty more years. As long as he's upright, he's in line.
+= retour
+Il tient toujours. On le cale le matin. Le vent se lève, là : ça m'inquiète. | He's holding up. We prop him every morning. Wind's picking up, though: that worries me.
++ accueil,retour
+- dire {&TROIS=1; &TROIS:=2; xp 200} Je vais le dire à Dame Charité. | I'm going to tell Sister Charity.
+~ nuit/nuit_non 8 0 {&TROIS=1} [L'emmener cette nuit, sans que personne le voie.] | [Take him away tonight, unseen.]
+- laisse {&TROIS=1; &TROIS:=4; xp 100} Laissez-le. Il attend mieux que vous tous. | Leave him. He waits better than any of you.
+- . {} Je n'ai rien vu. | I saw nothing.
+= dire
+Vous n'allez pas... Il soupire. "Bon. Le petit est gentil. Il dit bonjour. Soixante ans de bonjour." Il se retourne vers le numéro 3 et lui remet son chapeau droit. "Désolé, vieux. On a tenu quatre jours." | You're not going to... He sighs. "Fine. The kid's nice. Says good morning. Sixty years of good morning." He turns to number 3 and sets his hat straight. "Sorry, old man. We made it four days."
+- . {} C'est la règle. | Rules are rules.
+= nuit {&TROIS:=3; xp 400}
+A la nuit, tu le portes derrière la Réserve. Il ne pèse rien : il n'a jamais rien reçu. Au matin, la file a avancé d'un pas. Personne ne demande pourquoi. Agathe est numéro 3. Elle pleure de joie, sans bruit, pour ne pas perdre sa place. | After dark you carry him behind the storehouse. He weighs nothing: he never got anything. In the morning the line has moved up one step. Nobody asks why. Agathe is number 3. She cries for joy, quietly, so as not to lose her place.
+- . {} [Ne rien dire.] | [Say nothing.]
+= nuit_non
+Tu le prends sous les bras. Son chapeau tombe. Toute la file se retourne, puis regarde ailleurs, très fort. Tu le remets debout. | You take him under the arms. His hat falls off. The whole line turns around, then looks elsewhere, very hard. You stand him back up.
+- . {} [Reculer.] | [Step back.]
+= laisse
+C'est vrai. Il ne se plaint pas, il ne tousse pas, il ne demande pas l'heure. Dame Charité l'a cité en exemple, hier. | True. He doesn't complain, doesn't cough, doesn't ask the time. Sister Charity held him up as an example yesterday.
+- . {} Un modèle. | A role model.
+= fini
+On a avancé d'un pas. Un pas ! Je n'avais pas bougé depuis l'hiver. J'ai eu le vertige. | We moved up one step. A step! I hadn't moved since winter. I got dizzy.
+? {&TROIS=2} Le petit est derrière moi. Il dit bonjour tous les matins. Il a huit ans et il est numéro 3. A son âge, j'étais numéro 40. Les jeunes ont tout. | The kid's behind me. Says good morning every day. He's eight and he's number 3. At his age I was number 40. The young have it all.
+? {&TROIS=4} Il est toujours là. On lui a mis une écharpe. Il n'en a pas besoin, mais ça fait vivant. | He's still there. We gave him a scarf. He doesn't need it, but it makes him look alive.
+- . {} Bonne attente. | Happy waiting.
