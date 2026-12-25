@@ -40,7 +40,7 @@ public static class Quarters {
   return t; }
 
  // ---- Providence: behind the hill
- public static MapObject Bones, Hatch;
+ public static MapObject Bones, Hatch, ArmoryDoor;
  public static Town NotYets(){ var t=Ground("PASENC.MAP",71,88,142,new[]{(60,100,3),(146,92,3),(120,140,2),(80,58,2)},new[]{("2 tents, DESERT5",68,112),("Rocks and bones, DESERT8",112,124),("2 tents, COAST12",86,128),("Shed, DESRT11 1",80,70),("Junk, DESERT7",104,146)});   // nothing grows behind the hill
   House(t,"ware",94,70,110,84,102,84); Many(t,true,(222,97,73),(401,100,72),(402,103,72),(178,106,73),(403,107,77),(220,97,78));   // the reserve, shut for eleven years
   House(t,"shack",70,78,82,90,76,90); Fit(t,70,78,82,90,2); House(t,"shack",118,78,130,90,124,90); Fit(t,118,78,130,90,2); House(t,"patched",118,100,130,112,118,106); Fit(t,118,100,130,112,2);
@@ -65,10 +65,12 @@ public static class Quarters {
   // Tribute: the village that grew in the shade of the bunker and feeds it. Patched shacks, two small houses of worn brick, a pump, the gecko pen.
   House(t,"patched",116,104,128,116,122,116); Fit(t,116,104,128,116,2); House(t,"patched",70,78,82,90,76,90); Fit(t,70,78,82,90,2);
   House(t,"brickworn",120,60,132,72,126,72); Fit(t,120,60,132,72,1); House(t,"brickworn",68,128,80,140,74,128); Fit(t,68,128,80,140,1);
-  Pen(t,84,126,96,136,90); t.S(77,90,136); Many(t,true,(383,122,90),(157,97,99),(157,104,99));
+  Pen(t,84,126,96,136,90); t.S(77,90,136); Many(t,true,(383,122,90),(157,95,99),(157,105,99));
   for(int e=1;e<=2;e++){ t.M.EnsureElevation(e); t.E=e; t.House("base",70,72,130,124); Wall(t,70,92,130,92); Wall(t,70,104,130,104); foreach(int x in new[]{90,112}){ Wall(t,x,72,x,92); Wall(t,x,104,x,124); } foreach(int x in new[]{80,101,121}){ t.Door(x,92); t.Door(x,104); } }
   // level 1: training, lift, armoury / bunks, mess hall, infirmary
   t.E=1; Lifts.Add(t.S(38,101,82)); Many(t,true,(160,93,74),(160,110,74),(11,97,74));
+  ArmoryDoor=t.M.Objects[1].Where(o=>BuildingTemplate.IsDoor(t.Db,o.Pid)).OrderBy(o=>Math.Abs(BuildingGeometry.Hx(o.Tile)-121)+Math.Abs(BuildingGeometry.Hy(o.Tile)-92)).First();
+  foreach(var (pid,x,y) in new[]{(3,116,78),(3,118,79),(17,122,78),(17,124,79),(12,116,85),(13,118,87),(15,124,85),(28,126,83),(23,115,81),(23,126,88),(16,120,86),(24,122,86),(39,120,79),(39,121,80),(38,119,81),(36,117,82),(14,118,84),(25,123,82),(26,124,82)}) t.Put(0,pid,x,y);
   Many(t,false,(533,78,80),(534,84,80)); Many(t,true,(542,74,75),(542,79,75),(543,87,80),(540,74,87));
   Many(t,true,(2321,117,74),(2321,123,74),(2324,128,80),(2324,128,86),(604,120,82),(401,114,88),(402,115,86),(178,114,76));
   foreach(int x in new[]{76,82,88}) { t.S(190,x-1,107); t.S(190,x-1,114); } t.Put(0,188,73,120); t.Put(0,188,76,121); t.S(4,84,120); t.S(663,82,121);
