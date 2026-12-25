@@ -273,6 +273,7 @@ const string Cell="(elevation(self_obj) == 1 and tile_num(self_obj) < 18700)";
    ("global_var(653) == 4 and random(1, 2) == 1",L("Depuis qu'on a la lampe, mon mari rentre plus tôt. On voyait d'où il venait.¦Since we got the lamp, my husband comes home earlier. People could see where he was coming from.")),
    ("global_var(677) == 1 and random(1, 2) == 1",L("La presse lui a pris la main. Il lui a dit de la garder.¦The press took his hand. He told it to keep it.")),
    (null,L("Mon mari a encore neuf doigts. Les voisines sont jalouses.¦My husband's still got nine fingers. The neighbors are jealous.","Chez Bertille, on fait la queue. Mon oncle y était mercredi. Il y est encore jeudi.¦There's a line at Bertille's. My uncle was there Wednesday. He was still there Thursday.","Odile paie le samedi. Marcel boit le samedi. Le dimanche, on n'entend plus parler de l'argent.¦Odile pays on Saturday. Marcel drinks on Saturday. By Sunday nobody mentions money.","Je ne vole rien. J'emprunte la nuit, comme tout le monde.¦I don't steal. I borrow at night, like everybody else.")));
+  Raw("BOPORT47","Porte de l'Abri 47",0,"Porte d'abri¦Vault door","\nprocedure start;\nprocedure description_p_proc;\n\nprocedure start begin\nend\n\n"+Looks(100),"Une porte d'abri, neuve comme au premier jour. Le numéro a été meulé, puis repeint par-dessus. Vault-Tec numérotait tout, sauf ce qui n'existait pas.¦A Vault door, good as new. The number has been ground off, then painted over. Vault-Tec numbered everything, except what didn't exist.");
   // Dogs and chickens: they come and go around the spot where they were put.
   Raw("BOBETE","Chiens et poules",1,null,"\nprocedure start;\nprocedure map_enter_p_proc;\nprocedure timed_event_p_proc;\n\nprocedure start begin\nend\n\n"+Wander);
  }
@@ -589,6 +590,7 @@ public static partial class Make {
   Steel(v,2,l,136,112,3,15,"BOPALAD",189); Monk(v,2,l,99,111); Steel(v,2,l,92,113,2,28,"BOPALA2"); Steel(v,0,s,104,89,3,115,"BOPALA2"); Steel(v,0,s,99,105,3,15,"BOPALA2"); Steel(v,1,q,92,109,3,28,"BOPALA2"); Steel(v,2,l,95,115,3,15,"BOPALA2");
   // site 6: a flat of the living quarters
   Steel(v,1,q,99,87,3,0,"BOPALAD",189); Monk(v,1,q,97,90); Steel(v,1,q,102,83,2,0,"BOPALA2"); Steel(v,1,q,95,88,4,0,"BOPALA2");
+  if(VaultBuild.Door47!=null) a.AttachObjectScript(VaultBuild.Door47,Index["BOPORT47"]);
   a.AttachObjectScript(VaultBuild.Cabinet,Index["BOARCHI"]); a.AttachObjectScript(VaultBuild.Console_,Index["BOCONSO"]); foreach(var o in VaultBuild.Lifts) a.AttachObjectScript(o,Index["BOASCEN"]); foreach(var o in VaultBuild.Hats) a.AttachObjectScript(o,Index["BOCHAPO"]);
   int foot=Next(a,0,s,VaultBuild.LadderUp); LinkOut(VaultBuild.LadderUp,number[0],Next(m,2,g,trap),2); LinkOut(trap,number[1],foot,0);
   // the way out of the cave, to the world map

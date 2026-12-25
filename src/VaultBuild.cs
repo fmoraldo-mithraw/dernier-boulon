@@ -1,6 +1,7 @@
 using System; using System.IO; using System.Linq; using System.Collections.Generic; using OFFalloutEditor;
 /// The hidden vault, on the plans of the first Vault 13 (V13_ORIG.MAP), with the overseer's seat of the vault of Vault City.
 public static class VaultBuild {
+ public static MapObject Door47;
  static int X(MapObject o)=>BuildingGeometry.Hx(o.Tile); static int Y(MapObject o)=>BuildingGeometry.Hy(o.Tile); static bool Is(MapObject o,int type,params int[] ids)=>(o.Pid>>24)==type&&ids.Contains(o.Pid&0xffffff); static int H(int x,int y)=>Town.H(x,y);
  /// Where the player stands after the lift, on each level.
  public static readonly int[] Lift={H(95,72),H(95,114),H(88,88)};
@@ -12,6 +13,8 @@ public static class VaultBuild {
   foreach(var s in m.Scripts) s.Clear();
   // no numbers of the other vault on the doors
   for(int e=0;e<3;e++){ Swap(m,e,22,18); Swap(m,e,23,19); Swap(m,e,8,1931); }
+  // nor on the great door: the Restoration Project has the same one with no 13 on it (2056)
+  if(T.Db.TryGet(2<<24|2056,out _)){ Swap(m,0,174,2056); Door47=m.Objects[0].FirstOrDefault(o=>Is(o,2,2056)); }
   foreach(var o in m.Objects[0].Where(o=>Is(o,5,12)&&X(o)>=98&&X(o)<=108&&Y(o)>=78&&Y(o)<=112).ToList()) m.RemoveObject(o); // the view must follow through the gate
   for(int e=0;e<3;e++) foreach(var o in m.Objects[e].Where(o=>Is(o,2,1293)).ToList()) m.RemoveObject(o); // the game's own lift would lead elsewhere
   Lifts=new List<MapObject>(); for(int e=0;e<3;e++) Lifts.AddRange(m.Objects[e].Where(o=>Is(o,2,421)||Is(o,2,55,56)&&Math.Abs(X(o)-X(m.Objects[e].First(d=>Is(d,2,421))))<8));
