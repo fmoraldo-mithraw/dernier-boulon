@@ -1,0 +1,81 @@
+@ BOROSAL | Rosalie, un dollar le seau | Rosalie, a dollar a bucket | Mon puits ! Touchez pas à mon puits ! | My well! Hands off my well! | town | Rosalie | Rosalie
+! Une femme assise sur la margelle, un seau entre les genoux et une clé à molette à la ceinture. | A woman sitting on the rim of the well, a bucket between her knees and a wrench in her belt.
+* fini {&SEAU>=2}
+* retour {met}
+* accueil
+= accueil {met; &SEAU=0?1}
+Un dollar le seau. C'est mon puits : c'est moi qui l'ai trouvé, sous une plaque. L'eau de l'usine a un goût de boulon. La mienne a goût de rien. Le rien, ça se paie. | A dollar a bucket. It's my well: I found it, under a plate. Factory water tastes of bolts. Mine tastes of nothing. Nothing costs money.
+= retour
+Un dollar. C'est pas plus cher qu'hier, c'est juste que t'as plus soif. | A dollar. It's no dearer than yesterday, you're just thirstier.
++ accueil,retour
+- pourquoi {} Il n'y avait pas une pompe, dans la rue ? | Wasn't there a pump in the street?
+~ pompe/pompe_non 13 0 {&SEAU=1} [Réparer la pompe de la rue.] | [Fix the pump in the street.]
+- associe {&SEAU=1; c>=100; caps -100} Cent dollars. Je deviens ton associé<^e>. | A hundred dollars. I'm your partner.
+~ odile/odile_non 14 0 {&SEAU=1} Odile sait que tu vends l'eau de son terrain ? | Does Odile know you're selling water off her land?
+- . {} Je n'ai pas soif. | I'm not thirsty.
+= pourquoi
+Y en avait une. Elle est tombée en panne le jour où j'ai ouvert. Un hasard. J'avais une clé à molette à la main, mais j'en ai toujours une. | There was. It broke down the day I opened. Coincidence. I had a wrench in my hand, but then I always do.
+- retour {} Un hasard. | Coincidence.
+- . {} Je n'ai pas soif. | I'm not thirsty.
+= pompe {&SEAU:=2; xp 400; karma 10}
+Il manquait un écrou. Un seul, dévissé proprement. La pompe crache, tousse, puis coule. Derrière toi, Rosalie regarde son seau comme on regarde un chien mort. | One nut was missing. Just one, neatly unscrewed. The pump spits, coughs, then runs. Behind you, Rosalie looks at her bucket the way you look at a dead dog.
+- . {} C'était un hasard. | It was a coincidence.
+= pompe_non
+Tu serres ce qui n'avait pas besoin de l'être. La pompe fait un bruit nouveau. Rosalie sourit. "Un dollar le seau." | You tighten what didn't need tightening. The pump makes a new noise. Rosalie smiles. "A dollar a bucket."
+- retour {} Encore un essai. | One more try.
+- . {} Plus tard. | Later.
+= associe {&SEAU:=3}
+Associé<^e>. Bon. Première décision : on passe à deux dollars. Ils ont soif pareil, ils ont juste moins de choix. Repasse dans la semaine pour ta part. | Partner. Fine. First decision: we go to two dollars. They're just as thirsty, they've just got fewer options. Come by this week for your cut.
+- . {} A la semaine. | See you this week.
+= odile {&SEAU:=6; xp 300}
+Odile ? ... Laisse Odile où elle est. Trop tard : elle arrive, elle a entendu son nom. Elle regarde le puits, le seau, la clé à molette. "Moitié pour l'usine." Elle repart. Rosalie te regarde. "Trois dollars le seau. T'es content<^e> ?" | Odile? ... Leave Odile where she is. Too late: she's coming, she heard her name. She looks at the well, the bucket, the wrench. "Half for the factory." She leaves. Rosalie looks at you. "Three dollars a bucket. Happy now?"
+- . {} Pas spécialement. | Not especially.
+= odile_non
+Odile sait compter jusqu'à l'heure de la sirène. Mon puits, il est après la sirène. | Odile can count up to the whistle. My well comes after the whistle.
+- retour {} Autre chose. | Something else.
+- . {} Tant pis. | Never mind.
+= fini
+L'eau est gratuite. Je vends des seaux, maintenant. Deux dollars. Ils en ont besoin pour la porter, ta flotte gratuite. | Water's free. I sell buckets now. Two dollars. They need them to carry it, your free water.
+? {&SEAU=3} Deux dollars le seau, et personne est mort de soif. Enfin, personne qu'on connaisse. Voilà ta part. | Two dollars a bucket, and nobody's died of thirst. Well, nobody we know. Here's your cut.
+? {&SEAU=4} T'as eu ta part. Reviens pas tous les jours : ça fait riche, et les riches, ici, on leur dévisse des trucs. | You've had your cut. Don't come by every day: looks rich, and round here rich folks get things unscrewed.
+? {&SEAU=6} Trois dollars, dont la moitié pour l'usine. Je travaille pour Odile, maintenant, comme tout le monde. Merci bien. | Three dollars, half of it to the factory. I work for Odile now, like everybody else. Thanks a lot.
+- part {&SEAU=3; &SEAU:=4; caps 250; xp 200; karma -10} [Prendre ta part.] | [Take your cut.]
+- . {} Bonne vente. | Good selling.
+= part
+Deux cent cinquante dollars, mouillés. Un ouvrier fait la queue derrière toi. Il te regarde compter. Il a très soif. | Two hundred and fifty dollars, damp. A worker is in line behind you. He watches you count. He's very thirsty.
+- . {} [Partir.] | [Leave.]
+@ BOPERPE | Perpétue, qui compte les seaux | Perpétue, who counts the buckets | Le compte ! Je vais perdre le compte ! | The count! I'll lose the count! | town | Perpétue | Perpétue
+! Une vieille femme près du puits, un seau plein à la main. Elle ne le pose pas. Des deux côtés de la clôture, des gens attendent, une pierre dans chaque main. | An old woman by the well, a full bucket in her hand. She won't put it down. On both sides of the fence people are waiting, a stone in each hand.
+* fini {&MILLE>=2}
+* retour {met}
+* accueil
+= accueil {met; &MILLE=0?1}
+Le puits est sur la ligne. Seau pair : côté pair. Seau impair : côté impair. Je compte depuis dix-neuf ans. Celui-ci, c'est le millième. Ou le mille et unième : j'ai éternué vers le six cent quarante. Les deux côtés attendent, et moi j'ai le bras qui fatigue. | The well sits on the line. Even bucket: Even side. Odd bucket: Odd side. I've been counting nineteen years. This one's the thousandth. Or the thousand and first: I sneezed around six hundred and forty. Both sides are waiting, and my arm's getting tired.
+= retour
+Je le tiens toujours. Dites un chiffre. N'importe lequel. Non : pas n'importe lequel. | Still holding it. Say a number. Any number. No: not any number.
++ accueil,retour
+- pair {&MILLE=1} C'est le millième. Pair. | It's the thousandth. Even.
+- impair {&MILLE=1} Mille et un. Impair. | A thousand and one. Odd.
+- bois {&MILLE=1} [Boire le seau.] | [Drink the bucket.]
+~ renverse/renverse_non 14 0 {&MILLE=1} Reversez-le dans le puits. Un seau qui y retourne ne compte pas. | Pour it back in the well. A bucket that goes back doesn't count.
+- . {} Tenez bon. | Hold on.
+= pair {&MILLE:=2; xp 200}
+Pair. Elle tend le seau à droite. A gauche, dix-neuf pierres se lèvent, puis retombent : ils attendront le suivant. "Mille. Dix-neuf ans, et un chiffre rond. Je peux mourir." Elle ne meurt pas. Elle remonte un seau. | Even. She holds the bucket out to the right. On the left, nineteen stones go up, then come down: they'll wait for the next one. "A thousand. Nineteen years, and a round number. I can die now." She doesn't die. She hauls up another bucket.
+- . {} Au suivant. | Next.
+= impair {&MILLE:=3; xp 200}
+Impair. Elle tend le seau à gauche. A droite, on compte les pierres deux par deux, par habitude. "Mille et un. Alors j'ai mal compté depuis l'éternuement. Trois cent soixante seaux au mauvais côté." Elle regarde les Pairs. Elle ne le leur dira pas. | Odd. She holds the bucket out to the left. On the right they count their stones two by two, out of habit. "A thousand and one. So I've miscounted since the sneeze. Three hundred and sixty buckets to the wrong side." She looks at the Evens. She won't tell them.
+- . {} Au suivant. | Next.
+= bois {&MILLE:=4; xp 300}
+Tu bois. Tout. Plus de seau, plus de question. Un grand silence. Puis, pour la première fois en dix-neuf ans, les deux côtés sont d'accord : c'est toi qu'ils visent. | You drink it. All of it. No bucket, no question. A great silence. Then, for the first time in nineteen years, both sides agree: you're the one they're aiming at.
+- . {} [Reculer lentement.] | [Back away slowly.]
+= renverse {&MILLE:=5; xp 400}
+Elle le reverse. L'eau tombe longtemps. "Il ne compte pas. Ca fait neuf cent quatre-vingt-dix-neuf." Elle réfléchit. "Ou mille. Mon Dieu." Elle remonte un seau et recommence à ne pas savoir. | She pours it back. The water falls a long time. "It doesn't count. That makes nine hundred and ninety-nine." She thinks. "Or a thousand. Dear God." She hauls up a bucket and starts not knowing all over again.
+- . {} Bon courage. | Good luck.
+= renverse_non
+Le reverser ? De l'eau déjà tirée ? Elle a vu le jour. On ne remet pas au puits quelque chose qui a vu le jour. | Pour it back? Water that's been drawn? It's seen daylight. You don't put back in the well a thing that's seen daylight.
+- retour {} Alors choisissons. | Then let's choose.
+- . {} Tenez bon. | Hold on.
+= fini
+Je compte. Ne me parlez pas : la dernière fois que j'ai éternué, ça a duré dix-neuf ans. | I'm counting. Don't talk to me: the last time I sneezed, it lasted nineteen years.
+? {&MILLE=4} Vous avez bu le millième. Ou le mille et unième. Depuis, je recompte à partir de vous : vous êtes le zéro. Ne revenez pas, vous faussez tout. | You drank the thousandth. Or the thousand and first. I've been counting again from you: you're zero. Don't come back, you throw everything off.
+- . {} Bon compte. | Good counting.
