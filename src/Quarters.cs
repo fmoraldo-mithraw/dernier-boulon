@@ -51,7 +51,7 @@ public static class Quarters {
  public static Town NineHundred(){ Kind="Old side street, 3 wide, worn by sand";
   // Narrow old streets in a ring, as in a suburb: an arched adobe door only fits a front wall, so every row of houses has its own street.
   var t=Ground("NEUFCENT.MAP",91,48,98,new[]{(70,56,2),(140,72,3),(152,118,3),(56,150,2)},new[]{("Garden, DESRT11",140,74)},(28,98,158,98),(42,134,126,134),(42,98,42,134),(126,98,126,134)); Kind=null;   // the sidewalk starts at the doors
-  int n=0; foreach(var (x,y) in new[]{(64,80),(84,80),(104,80),(124,80),(48,116),(68,116),(88,116),(108,116)}){ bool north=y<100; House(t,"adobe",x,y,x+12,y+12,x+6,y+12); Fit(t,x,y,x+12,y+12,n%4==3?1:0);
+  int n=0; foreach(var (x,y) in new[]{(64,80),(84,80),(104,80),(124,80),(48,116),(68,116),(88,116),(108,116)}){ bool north=y<100; House(t,new[]{"brickworn","patched","brickworn","shack","patched","brickworn","shack","brickworn"}[n],x,y,x+12,y+12,x+6,y+12); Fit(t,x,y,x+12,y+12,n%4==3?1:0);
    n++; }
   Many(t,true,(292,81,93),(292,101,93),(292,121,93),(292,65,129),(292,85,129),(292,105,129),(2310,80,86),(2311,104,122),(450,140,107),(604,138,120),(1,142,122)); Many(t,false,(666,137,118),(666,139,118),(663,137,122),(663,139,122));
   return t; }
