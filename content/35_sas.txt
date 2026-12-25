@@ -1,0 +1,52 @@
+@ BOSAS | Terminal de la grande porte | Great door terminal | ... | ... | none | Terminal | Terminal
+! Un terminal Vault-Tec jaune, scellé dans la roche. Une seule touche du clavier est usée. | A yellow Vault-Tec terminal, sealed into the rock. Only one key on the keyboard is worn.
+* ouvert {m5=1}
+* libre {x(global_var($PLAN) == 2 or global_var($BOS) == 3 or global_var($BOS) == 8 or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)}
+* accueil
+= accueil
+L'écran s'allume. "ABRI 47. ACCES RESERVE AU PERSONNEL ET AUX LIVRAISONS. IDENTIFIEZ-VOUS." En dessous, en petit : "Cet abri n'existe pas. Merci de ne pas insister." | The screen lights up. "VAULT 47. STAFF AND DELIVERIES ONLY. IDENTIFY YOURSELF." Below, in small print: "This Vault does not exist. Thank you for not insisting."
+- attendu {$PORTE>=2} "Livraison. L'interphone m'a dit de descendre." | "Delivery. The intercom told me to come down."
+- pipboy {} [Brancher ton Pip-Boy sur la prise.] | [Plug your Pip-Boy into the socket.]
+~ menu/refus 12 0 {} [Chercher le menu de maintenance.] | [Look for the maintenance menu.]
+- frappe {} [Frapper à la porte.] | [Knock on the door.]
+- entre_bete {iq -3} [Coller ton Pip-Boy contre l'écran.] | [Press your Pip-Boy against the screen.]
+- . {} [Partir.] | [Leave.]
+= attendu {m5:=1; gate}
+"LIVRAISON ENREGISTREE. ESSUYEZ VOS PIEDS. CE N'EST PAS UNE SUGGESTION." La grande roue se met à tourner. | "DELIVERY LOGGED. WIPE YOUR FEET. THIS IS NOT A SUGGESTION." The great cog begins to turn.
+- . {} [Entrer.] | [Go in.]
+= pipboy
+L'écran réfléchit. "PIP-BOY 2000 RECONNU. MATERIEL VAULT-TEC. ABRI D'ORIGINE : 13. CET ABRI EST FERME JUSQU'EN 2277." Un temps. "VOUS NE POUVEZ DONC PAS ETRE DEHORS. VOUS ETES DEDANS. VEUILLEZ ENTRER POUR REGULARISER." | The screen thinks it over. "PIP-BOY 2000 RECOGNIZED. VAULT-TEC EQUIPMENT. VAULT OF ORIGIN: 13. THAT VAULT IS SEALED UNTIL 2277." A pause. "THEREFORE YOU CANNOT BE OUTSIDE. YOU ARE INSIDE. PLEASE ENTER TO SET THE RECORD STRAIGHT."
+- entre {} [Régulariser.] | [Set the record straight.]
+- . {} [Débrancher et partir.] | [Unplug and leave.]
+= entre {m5:=1; gate}
+"MERCI. VOTRE ABSENCE DE 164 ANS A ETE NOTEE. ELLE SERA RETENUE SUR VOS RATIONS." La grande roue se met à tourner. | "THANK YOU. YOUR ABSENCE OF 164 YEARS HAS BEEN NOTED. IT WILL BE DEDUCTED FROM YOUR RATIONS." The great cog begins to turn.
+- . {} [Entrer.] | [Go in.]
+= entre_bete {m5:=1; gate}
+"PIP-BOY RECONNU. UTILISATEUR NON RECONNU. COMME D'HABITUDE." La grande roue se met à tourner. | "PIP-BOY RECOGNIZED. USER NOT RECOGNIZED. AS USUAL." The great cog begins to turn.
+- . {} Gah. | Guh.
+= menu
+"MENU DE MAINTENANCE. 1 : OUVRIR. 2 : NE PAS OUVRIR. 3 : SIGNALER UN INTRUS." | "MAINTENANCE MENU. 1: OPEN. 2: DO NOT OPEN. 3: REPORT AN INTRUDER."
+- ouvre {} [1] | [1]
+- accueil {} [2] | [2]
+- intrus {} [3] | [3]
+= ouvre {m5:=1; gate}
+"OUVERTURE. MOTIF : MAINTENANCE. LE TECHNICIEN EST PRIE DE S'ENTRETENIR LUI-MEME." La grande roue se met à tourner. | "OPENING. REASON: MAINTENANCE. THE TECHNICIAN IS REQUESTED TO MAINTAIN HIMSELF." The great cog begins to turn.
+- . {} [Entrer.] | [Go in.]
+= intrus
+"INTRUS SIGNALE. DELAI DE TRAITEMENT : SIX A HUIT SEMAINES. MERCI DE RESTER SUR PLACE." | "INTRUDER REPORTED. PROCESSING TIME: SIX TO EIGHT WEEKS. PLEASE REMAIN WHERE YOU ARE."
+- menu {} [Revenir au menu.] | [Back to the menu.]
+- . {} [Partir.] | [Leave.]
+= refus
+"ACCES REFUSE. VOTRE TENTATIVE A ETE NOTEE : DEUX SUR DIX." | "ACCESS DENIED. YOUR ATTEMPT HAS BEEN GRADED: TWO OUT OF TEN."
+- accueil {} [Réessayer.] | [Try again.]
+- . {} [Partir.] | [Leave.]
+= frappe
+Tu frappes. Derrière l'acier, très loin, quelqu'un dit : "Entrez !" Puis, plus bas : "Non, attends, il faut un formulaire." | You knock. Behind the steel, very far away, somebody says: "Come in!" Then, lower: "No, wait, there's a form for that."
+- accueil {} [Revenir à l'écran.] | [Back to the screen.]
+- . {} [Partir.] | [Leave.]
+= ouvert
+"PORTE OUVERTE. MERCI DE LA REFERMER DERRIERE VOUS. PERSONNE NE LE FAIT." | "DOOR OPEN. PLEASE CLOSE IT BEHIND YOU. NOBODY EVER DOES."
+- . {} [Partir.] | [Leave.]
+= libre
+L'écran est allumé, mais plus personne ne le lit. "PORTE DEVERROUILLEE. MOTIF : NEANT." | The screen is on, but nobody reads it anymore. "DOOR UNLOCKED. REASON: NONE."
+- . {} [Partir.] | [Leave.]
