@@ -132,9 +132,9 @@ Elle range son casque dans un tiroir, rouvre le tiroir, et l'emporte. "Je sais t
 Oui ? Pardon, j'écoutais. | Yes? Sorry, I was listening.
 ? {x(critter_state(self_obj) bwand 2)} Je saigne. C'est très instructif. | I'm bleeding. It's very educational.
 - avis {} Que disent vos fiches sur cet endroit ? | What do your files say about this place?
-- firmin {area 61; $AVEU=0; $LEO=3; x(global_var($FICHE) == 3 or global_var($FICHE) == 4)} Vous regardez la boutique de Firmin. | You keep looking at Firmin's shop.
-- firmin5 {area 61; $AVEU=0; $LEO=3; $FICHE=5} Vous regardez la boutique de Firmin. | You keep looking at Firmin's shop.
-- firmin4 {area 61; $LEO=4; fresh 24; x(global_var($FICHE) == 3 or global_var($FICHE) == 4)} Vous regardez la boutique de Firmin. | You keep looking at Firmin's shop.
+- firmin {area 61; x(cur_map_index != $M_AB); $AVEU=0; $LEO=3; x(global_var($FICHE) == 3 or global_var($FICHE) == 4)} Vous regardez la boutique de Firmin. | You keep looking at Firmin's shop.
+- firmin5 {area 61; x(cur_map_index != $M_AB); $AVEU=0; $LEO=3; $FICHE=5} Vous regardez la boutique de Firmin. | You keep looking at Firmin's shop.
+- firmin4 {area 61; x(cur_map_index != $M_AB); $LEO=4; fresh 24; x(global_var($FICHE) == 3 or global_var($FICHE) == 4)} Vous regardez la boutique de Firmin. | You keep looking at Firmin's shop.
 - parle {} Parlons un peu. | Let's talk.
 - ordres {} J'ai une consigne. | I have some instructions.
 - suit {barter} Voyons ce que vous portez. | Let's see what you're carrying.
@@ -257,9 +257,9 @@ Page six : "Fouille les étagères des gens pendant qu'ils lui parlent." On a re
 - parle {} J'en ai assez lu. | I've read enough.
 = avis
 Rien. Une page blanche. Pour nous, vous savez, c'est presque un compliment. | Nothing. A blank page. Coming from us, that's almost a compliment.
+? {x(cur_map_index == $M_AB); $PROG=15} L'abri. Un homme en armure est assis à mon poste. Il écoute le casque débranché. Il a l'air de trouver ça très bien. | The Vault. A man in armor is sitting at my station. He's listening to the unplugged headset. He seems perfectly happy with it.
+? {x(cur_map_index == $M_AB)} L'abri ? C'est plus petit que dans mon souvenir. Et mon souvenir date d'hier. | The Vault? It's smaller than I remember. And I remember it from yesterday.
 ? {area 61} Dernier Boulon. Je pourrais vous dire ce que chacun a mangé mardi. Je préfère ne pas croiser leur regard. | Last Bolt. I could tell you what each of them ate on Tuesday. I'd rather not meet their eyes.
-? {area 62; $PROG=15} L'abri. Un homme en armure est assis à mon poste. Il écoute le casque débranché. Il a l'air de trouver ça très bien. | The Vault. A man in armor is sitting at my station. He's listening to the unplugged headset. He seems perfectly happy with it.
-? {area 62} L'abri ? C'est plus petit que dans mon souvenir. Et mon souvenir date d'hier. | The Vault? It's smaller than I remember. And I remember it from yesterday.
 ? {area 64} Vis-à-Vis. "Site autonome." Ca voulait dire qu'on n'avait plus besoin de rien faire. Corbin avait apporté un gâteau. | Loggerheads. "Self-sustaining site." It meant we didn't have to do anything anymore. Corbin brought a cake.
 ? {area 65} Providence. On a posé un micro sous l'autel, pour entendre le premier merci. La bande est vierge. Vingt ans de bande. | Providence. We put a microphone under the altar, to catch the first thank you. The tape is blank. Twenty years of tape.
 ? {area 66} Le Péage. Leur dossier est chez nous au service comptable. C'est le seul qui soit bien tenu. | The Tollhouse. Their file is in our accounting department. It's the only one that's properly kept.

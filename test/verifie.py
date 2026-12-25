@@ -27,7 +27,7 @@ WORDS={'hostile','fight','heal','healher','fade','vanish','vanish1','charge','do
 def is_cond(w): return w.startswith('x(') or w in('met','room','room=0') or w.startswith('fresh ') or re.match(r'^area \d',w) or COND.match(w)
 def known(f,n,w):
     for v in re.findall(r'\$([A-Z_]+)',w):
-        if v not in G and v not in AREAS: err(f,n,'variable inconnue $'+v)
+        if v not in G and v not in AREAS and not v.startswith('M_'): err(f,n,'variable inconnue $'+v)
     for v in re.findall(r'%([A-Z]+)',w):
         if v not in ITEMS: err(f,n,'objet inconnu %'+v)
     if w.startswith('x(') and w.count('(')!=w.count(')'): err(f,n,'parentheses : '+w)

@@ -24,7 +24,8 @@ public static class VaultBuild {
   void Loot(int id,int x,int y,params (int pid,int n)[] what){ var c=m.Objects[2].First(o=>(o.Pid&0xffffff)==id&&(o.Pid>>24)==0&&X(o)==x&&Y(o)==y); foreach(var w in what) t.Item(c,w.pid,w.n); }
   Loot(132,102,102,(40,1),(41,23)); Loot(132,98,102,(284,1)); Loot(134,102,106,(48,1),(41,60)); Loot(128,111,102,(125,2)); Loot(128,95,102,(29,1)); Loot(130,92,108,(230,1),(41,14)); Loot(130,114,104,(38,1));
   Hats=new List<MapObject>(); foreach(var (id,x,y) in new[]{(401,122,123),(402,124,122),(403,120,130),(401,122,132),(402,124,134),(178,126,124)}) { if(CaveCheck.Blocked(m,2,T.Db).Contains(H(x,y))) { Console.WriteLine("  hat box blocked "+x+","+y); continue; } Hats.Add(t.S(id,x,y)); }
-  // the cave before the gate: the ladder to the rats' tunnels, and the way out
+  // the cave before the gate: the ladder to the rats' tunnels is the only way out. The Vault lies under Last Bolt, so no exit grid leads to the world map from here.
+  foreach(var o in m.Objects[0].Where(o=>PidUtil.IsExitGrid(o.Pid)).ToList()) m.RemoveObject(o);
   t.E=0; LadderUp=t.S(139,95,111,0); 
   foreach(var (x,y) in new[]{(88,109),(104,106),(79,111),(100,113)}) t.S(141,x,y,0,false);
   Gate=H(103,102); m.EnteringTile=H(100,111); m.EnteringElevation=0;

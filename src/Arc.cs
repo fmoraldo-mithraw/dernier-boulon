@@ -472,8 +472,8 @@ end
 procedure day_light begin
    if ((global_var(685) == 14) or (global_var(672) == 3) or (global_var(672) == 8) or ((map_var(10) == 1) and (dude_elevation == 2))) then set_light_level(45);
    else set_light_level(100);
-   // Des que l'on connait la grande porte, l'abri est sur la carte du monde.
-   if (dude_elevation == 0) then mark_area_known(0, "+Dsl.Numbers["A_AB"]+@", 1);
+   // Des que l'on connait la grande porte, l'abri est une entree du plan de Dernier Boulon.
+   mark_area_known(1, cur_map_index, 1);
 end
 
 procedure map_enter_p_proc begin
