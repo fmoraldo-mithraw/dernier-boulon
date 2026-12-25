@@ -233,7 +233,7 @@ end
   // ---- Leo and the rats
   Person(t,2,g,52,75,109,1,TEAM,"BOLEO"); int n1=0,n2=0;
   foreach(var (p,x,y) in new[]{(11,101,102),(11,97,106),(11,111,96),(11,116,100),(11,111,105),(112,117,96)}){ Person(t,1,c1,p,x,y,(x+y)%6,RATS,"BORAT"); n1++; }
-  foreach(var (p,x,y) in new[]{(11,90,84),(11,82,78),(11,78,92),(11,112,68),(112,86,76),(112,124,66),(112,138,84),(113,134,92),(110,128,99)}){ Person(t,2,g,p,x,y,(x+y)%6,RATS,"BORAT"); n2++; } var big=Person(t,2,g,111,119,64,3,RATS,"BORATG"); n2++; t.Item(big,Dsl.Items["TAG"],1); Extra(t,s0,g,number,vault,be); Folk(three); town=t; villages=three; Folk2(four,number); Crowdfolk(t,three,four,vault);
+  foreach(var (p,x,y) in new[]{(11,90,84),(11,82,78),(11,78,92),(11,112,68),(112,86,76),(112,124,66),(112,138,84),(113,134,92),(110,128,99)}){ Person(t,2,g,p,x,y,(x+y)%6,RATS,"BORAT"); n2++; } var big=Person(t,2,g,111,119,64,3,RATS,"BORATG"); n2++; t.Item(big,Dsl.Items["TAG"],1); Extra(t,s0,g,number,vault,be); Folk(three); town=t; villages=three; Folk2(four,number); Crowdfolk(t,three,four,vault); Welcome(t,three,four,be);
   m.GlobalVars.Clear(); m.GlobalVars.AddRange(new[]{n1,n2,0,0,0,0,0,0});
   // ---- things that do something
   var genr=m.Objects[0].First(o=>o.Pid==(2<<24|656)); m.AttachObjectScript(genr,Index["BOGENER"]);
