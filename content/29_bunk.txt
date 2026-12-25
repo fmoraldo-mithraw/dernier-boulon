@@ -54,6 +54,8 @@ Avant, on envoyait les candidats chercher un objet au fond d'un cratère radioac
 Le Conseil des Anciens vous écoute. Il est au complet : l'Ancien Rouvre est mort, l'Ancien Taillefer est mort, et moi, je préside. Toutes nos décisions sont prises à l'unanimité. | The Council of Elders will hear you. We are all present: Elder Rouvre is dead, Elder Taillefer is dead, and I preside. All our decisions are unanimous.
 = retour
 Le Conseil a débattu de votre cas. L'Ancien Taillefer s'est tu, ce qui, chez lui, est un compliment. | The Council has debated your case. Elder Taillefer remained silent, which, coming from him, is a compliment.
+? {&AVANT>=3} Le poste avancé ne répond plus. Le Conseil a voté qu'il était en retard. Nous lui avons envoyé un rappel. Le messager non plus ne répond plus. | The forward post has stopped answering. The Council voted that it was running late. We sent a reminder. The messenger has stopped answering too.
+? {&PUITS=3} Il manque un joint au niveau 2. Quatre cents moins un. Le Conseil a voté que quatre cents était un chiffre rond, et qu'il le restait. | A gasket is missing on level 2. Four hundred minus one. The Council voted that four hundred was a round number, and remained one.
 ? {&GRILLE=3} Le Conseil a senti quelque chose. Nous avons voté : l'odeur est classée, la pièce 4012 est "en évaluation", et vous n'êtes jamais <venu^venue>. J'ai voté contre le dernier point. J'avais du beurre. | The Council smelled something. We voted: the smell is classified, item 4012 is "under evaluation", and you were never here. I voted against that last part. I had butter.
 ? {&GRILLE=4} Vous avez identifié une bombe que nous gardions depuis trente ans dans le réfectoire. Le Conseil vous remercie, et se demande ce que les deux autres étagères contiennent. Ne nous le dites pas. | You identified a bomb we had kept in the mess hall for thirty years. The Council thanks you, and wonders what is on the other two shelves. Don't tell us.
 ? {$BOS=3} Un abri entier, dans des caisses. Le Conseil a voté un jour de fête. L'Ancien Taillefer n'a pas dansé, mais il n'a pas voté contre. | A whole Vault, in crates. The Council voted for a day of celebration. Elder Taillefer did not dance, but he did not vote against.
@@ -112,10 +114,18 @@ Encore envie de donner ? | Feeling generous again?
 + accueil,retour
 - retour {barter 60} Voyons ce que je pourrais vous donner. | Let's see what I could donate.
 - jamais {} Ces armes servent, parfois ? | Do these weapons ever get used?
+~ rabais/rabais_non 15 0 {&RAVIT=1} Le tribut de jeudi sera court d'une brahmine. | Thursday's tribute will be one brahmin short.
 - . {} Une autre fois. | Some other time.
 = jamais
 Une fois. En 2162, contre des mutants. On en parle encore. Depuis, on les graisse. Un fusil qui n'a jamais tiré vaut le double, et un chevalier qui n'a jamais tiré vit trois fois plus vieux. | Once. In 2162, against mutants. We still talk about it. Since then, we oil them. A rifle that's never been fired is worth double, and a knight who's never fired lives three times as long.
 - retour {} La paix par la graisse. | Peace through grease.
+= rabais {&RAVIT:=3; xp 300}
+Court ? Elle ouvre le registre. "Une brahmine manquante, c'est un homme de corvée. C'est le tarif." Tu marchandes. Elle soupire, et écrit : "Brahmine : une, théorique." "Le Conseil ne descend jamais vérifier. Il a peur de l'escalier." | Short? She opens the ledger. "One brahmin missing is one man for chores. That's the rate." You haggle. She sighs, and writes: "Brahmin: one, theoretical." "The Council never comes down to check. It's afraid of the stairs."
+- . {} Merci, intendante. | Thank you, Quartermaster.
+= rabais_non
+Le tribut ne se négocie pas. Il se constate. Jeudi, je constaterai. | The tribute is not negotiated. It is observed. Thursday, I will observe.
+- . {} A jeudi. | Until Thursday.
+
 @ BOMELIS | Scribe Mélisande, archiviste | Scribe Mélisande, archivist | Pas les livres ! Prenez les gens ! | Not the books! Take the people! | fort | Scribe Mélisande | Scribe Mélisande
 ! Une scribe, derrière une pile d'inventaires. Elle inventorie les inventaires. | A scribe behind a pile of inventories. She is taking an inventory of the inventories.
 * rendu {$GPAI=3}

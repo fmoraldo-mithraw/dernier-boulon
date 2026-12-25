@@ -19,6 +19,7 @@ Oui ? Je surveille. C'est un travail qui se voit peu. | Yes? I'm guarding. It's 
 - iris_non {$IRIS=1; $DOSSIER<3} Iris Delmas peut-elle sortir ? | Can Iris Delmas go outside?
 - bos {$BOS=1} Il y a des paladins en super-armure, là-haut. | There are paladins in power armor up there.
 - fiche {&ACCES=0; x(not (global_var($PLAN) == 2 or global_var($BOS) == 3 or global_var($BOS) == 8 or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19 or map_var(4) >= 1))} Il me faut un badge pour l'ascenseur. | I need a badge for the elevator.
+- relais {&RELAIS=6} Le bunker de la Confrérie est tombé. Pour le compte de l'abri. | The Brotherhood bunker has fallen. On the Vault's account.
 - . {} Bonne surveillance. | Happy guarding.
 = dossier
 Ambitieux, non. Lucide. Vasseur dirige depuis vingt-six ans et elle a un dossier sur chacun. Il en existe un sur elle, aux archives. Je le veux. | Ambitious, no. Clear-sighted. Vasseur's been in charge for twenty-six years and has a file on everyone. There's one on her, in the archives. I want it.
@@ -111,3 +112,6 @@ Badge visiteur. Niveaux 1 et 2. Le 3, c'est la dirigeante : il faut une audience
 Le cuivre arrive par la trappe, dans un seau. Il n'a jamais eu besoin de badge. Il ne parle pas non plus, et je commence à l'apprécier. | The copper comes down the hatch in a bucket. It never needed a badge. It doesn't talk either, and I'm starting to appreciate that.
 - fiche {} Autre chose, alors. | Something else, then.
 - . {} Je repasserai. | I'll come back.
+= relais {&RELAIS:=10; caps 600; xp 600}
+La Confrérie ? Tombée ? Avec une vache ? Il ouvre un tiroir, compte six cents dollars. "Je note que vous savez faire tomber un bunker avec une vache. Je note surtout où vous dormez." | The Brotherhood? Fallen? To a cow? He opens a drawer, counts out six hundred dollars. "I'm noting that you can bring down a bunker with a cow. Mostly I'm noting where you sleep."
+- . {} Dormez bien aussi. | You sleep well too.
