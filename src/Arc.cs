@@ -626,8 +626,8 @@ public static partial class Make {
   foreach(var o in a.Objects[0].Where(o=>(o.Pid>>24)==2&&(o.Pid&0xffffff)==171).ToList()) a.AttachObjectScript(o,Index["BOSAS"]);   // the terminal by the great door: one talks one's way in
   a.AttachObjectScript(VaultBuild.Cabinet,Index["BOARCHI"]); a.AttachObjectScript(VaultBuild.Console_,Index["BOCONSO"]); foreach(var o in VaultBuild.Lifts) a.AttachObjectScript(o,Index["BOASCEN"]); foreach(var o in VaultBuild.Hats) a.AttachObjectScript(o,Index["BOCHAPO"]);
   int foot=Next(a,0,s,VaultBuild.LadderUp); LinkOut(VaultBuild.LadderUp,number[0],Next(m,2,g,trap),2); LinkOut(trap,number[1],foot,0);
-  // the way out of the cave, to the world map
-  v.E=0; int n=0; foreach(int hex in Free(a,0,s).Where(h=>BuildingGeometry.Hx(h)<=73).ToList()){ var o=v.Put(5,22,BuildingGeometry.Hx(hex),BuildingGeometry.Hy(hex)); o.Data[1]=-2; o.Data[2]=0; o.Data[3]=0; o.Data[4]=0; n++; } Say("vault way out: "+n+" hexes, ladder foot "+foot);
+  // No way out of the cave to the world map: the Vault lies under Last Bolt, and one leaves it by the ladder to the tunnels (or by the town map, once the entrance is known).
+  v.E=0; Say("vault: no exit grid, ladder foot "+foot);
   // ---- Goodwill
   var w=b.M; int z=w.EnteringTile; Look(Person(b,0,z,63,96,104,3,TEAM,"BOMOISE"),"nmoldd"); foreach(var o in Goodwill.Crosses) w.AttachObjectScript(o,Index["BOCROIX"]); foreach(var o in Goodwill.Mounds) w.AttachObjectScript(o,Index["BOTOMBE"]);
   foreach(var (x,y,gun) in new[]{(66,92,94),(63,96,8),(68,99,10)}){ var o=Look(Person(b,0,z,134,x,y,2,ABRI,"BOCLOT"),"hmmetl"); Hold(b,o,gun); Db.TryGet(gun,out var p); if(p.AmmoTypePid>0) b.Item(o,p.AmmoTypePid,1); b.Item(o,40,1); }
