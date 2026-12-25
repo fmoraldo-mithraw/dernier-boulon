@@ -41,7 +41,7 @@ public static class Quarters {
 
  // ---- Providence: behind the hill
  public static MapObject Bones, Hatch;
- public static Town NotYets(){ var t=Ground("PASENC.MAP",71,88,142,new[]{(60,100,3),(146,92,3),(120,140,2),(80,58,2)},new[]{("2 tents, DESERT5",68,112),("Rocks and bones, DESERT8",112,124),("2 tents, COAST12",86,128),("Shed, DESRT11 1",122,64),("Junk, DESERT7",104,146)});   // nothing grows behind the hill
+ public static Town NotYets(){ var t=Ground("PASENC.MAP",71,88,142,new[]{(60,100,3),(146,92,3),(120,140,2),(80,58,2)},new[]{("2 tents, DESERT5",68,112),("Rocks and bones, DESERT8",112,124),("2 tents, COAST12",86,128),("Shed, DESRT11 1",80,70),("Junk, DESERT7",104,146)});   // nothing grows behind the hill
   House(t,"ware",94,70,110,84,102,84); Many(t,true,(222,97,73),(401,100,72),(402,103,72),(178,106,73),(403,107,77),(220,97,78));   // the reserve, shut for eleven years
   House(t,"shack",70,78,82,90,76,90); Fit(t,70,78,82,90,2); House(t,"shack",118,78,130,90,124,90); Fit(t,118,78,130,90,2); House(t,"patched",118,100,130,112,118,106); Fit(t,118,100,130,112,2);
   Bones=t.S(890,102,94,0,false); Many(t,true,(298,92,140),(450,86,112),(5,99,88),(398,107,88),(326,94,118)); Many(t,false,(612,96,104),(82,110,100),(84,84,100),(105,90,96));
