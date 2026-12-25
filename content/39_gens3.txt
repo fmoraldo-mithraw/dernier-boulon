@@ -1,0 +1,123 @@
+@ BONARCI | Narcisse, récupérateur | Narcisse, scavenger | Hé ! J'ai rien pris de vivant ! | Hey! I took nothing off the living! | goes | Narcisse | Narcisse
+! Un récupérateur, une pelle sur l'épaule. Il lit les croix comme d'autres lisent une carte de restaurant. | A scavenger with a shovel on his shoulder. He reads the crosses the way other men read a menu.
+* fini {&TOMBE>=2}
+* retour {met}
+* accueil
+= accueil {met; &TOMBE=0?1}
+Soixante et une tombes, toutes en combinaison bleue. De la toile d'avant-guerre, qui ne s'use pas. A la Fosse, ça part à quarante dollars pièce, lavée. Le vieux veut pas vendre. Il dit qu'ils dorment. Moi je dis : ils dorment habillés pour rien. | Sixty-one graves, every one in a blue jumpsuit. Pre-War cloth, never wears out. In the Den that's forty dollars apiece, washed. The old man won't sell. Says they're sleeping. I say: they're sleeping dressed up for nothing.
+= retour
+Tu as réfléchi ? Soixante et un fois quarante. Je sais pas combien ça fait, mais ça fait beaucoup. | Thought it over? Sixty-one times forty. I don't know what that makes, but it makes a lot.
++ accueil,retour
+- chasse {&TOMBE=1; &TOMBE:=2; xp 300; karma 10; vanish1} Pose la pelle et prends la route. | Put the shovel down and hit the road.
+- associe {&TOMBE=1; &TOMBE:=3; caps 240; karma -20} Je distrais le vieux, tu creuses. Moitié-moitié. | I keep the old man busy, you dig. Fifty-fifty.
+~ reste/reste_non 14 0 {&TOMBE=1} Il fait du café pour soixante-deux tous les matins. Il en reste soixante et un. | He makes coffee for sixty-two every morning. Sixty-one go begging.
+- . {} Je regarde, c'est tout. | Just looking.
+= chasse
+Bon, bon. Je m'en vais. Mais c'est du gâchis, et le gâchis, dans ce pays, ça se paie toujours. Pas par moi, remarque. | All right, all right. I'm going. But it's a waste, and in this country waste always gets paid for. Not by me, mind you.
+- . {} La route est par là. | The road's that way.
+= associe
+Tu parles au vieux de son café. Derrière toi, la pelle travaille. Au soir, Narcisse te compte deux cent quarante dollars et douze numéros cousus dans le dos. "Le 14 était une dame. Très bien conservée. Je parle de la toile." | You talk to the old man about his coffee. Behind you, the shovel works. By evening Narcisse counts you out two hundred and forty dollars and twelve numbers stitched on the back. "Number 14 was a lady. Beautifully preserved. The cloth, I mean."
+- . {} [Prendre l'argent.] | [Take the money.]
+= reste {&TOMBE:=4; xp 400}
+Du café ? Du vrai ? ... Soixante et une tasses par jour, et pas un client. Il pose la pelle. "Je reste une semaine. Pour le café. Si je creuse, c'est pour planter, je te jure. Presque." | Coffee? Real coffee? ... Sixty-one cups a day and not one customer. He puts the shovel down. "I'll stay a week. For the coffee. If I dig, it's to plant, I swear. Nearly."
+- . {} Population : deux. | Population: two.
+= reste_non
+Du café. Tu me parles de café devant deux mille quatre cents dollars de toile. T'as jamais eu faim, toi. | Coffee. You're talking coffee to me in front of twenty-four hundred dollars of cloth. You've never been hungry, have you.
+- . {} Tant pis. | Never mind.
+= fini
+J'ai mis ma tasse à côté de la sienne. Il m'a donné la chambre du 9. Le 9 ronflait, il paraît. Moi aussi. Il est content. | I put my cup next to his. He gave me number 9's room. Number 9 snored, I'm told. So do I. He's pleased.
+? {&TOMBE=3} Encore quarante-neuf. Tu le distrais demain ? Parle-lui de sa femme, il en a pour la journée. Elle est au 3. Je l'ai gardée pour la fin, par respect. | Forty-nine to go. Keep him busy tomorrow? Ask about his wife, that's good for a whole day. She's number 3. I'm saving her for last, out of respect.
+- . {} A demain. | See you tomorrow.
+@ BOGEDEO | Gédéon, qui compte | Gédéon, who counts | Huit ! Non, sept ! A l'aide ! | Eight! No, seven! Help! | town | Gédéon | Gédéon
+! Un vieil homme avec une ardoise. Il compte les gens du Zéro tous les matins, et tous les matins ça tombe mal. | An old man with a slate. He counts the people of the Zero every morning, and every morning it comes out wrong.
+* fini {&COMPTE>=2}
+* retour {met}
+* accueil
+= accueil {met; &COMPTE=0?1}
+Sept. On est sept, au Zéro. C'est impair. Les Impairs l'ont appris : ils viennent jeudi nous "rapatrier". Avec des cordes. Il nous faudrait être huit. Ou six. J'ai retourné l'ardoise, ça fait toujours sept. | Seven. There's seven of us at the Zero. That's odd. The Odds found out: they're coming Thursday to "bring us home". With ropes. We need to be eight. Or six. I turned the slate over, it's still seven.
+= retour
+Toujours sept. J'ai recompté en commençant par la fin. | Still seven. I counted again starting from the other end.
++ accueil,retour
+- huit {&COMPTE=1; &COMPTE:=2; xp 300} Inscrivez-moi. Ca fait huit. | Put my name down. That's eight.
+- six {&COMPTE=1; &COMPTE:=3; xp 100; karma -15} Six, c'est plus vite fait que huit. | Six is quicker than eight.
+~ chien/chien_non 14 0 {&COMPTE=1} Vous avez compté le chien ? | Did you count the dog?
+- . {} Bon courage. | Good luck.
+= huit
+Vous ? Vous habitez ici ? ... Non, ne répondez pas. Il écrit ton nom, très gros. "Huit. On est pairs. Jeudi, ce sont les Pairs qui viendront nous chercher. Avec des cordes aussi, mais mieux nouées." Il réfléchit. "Il faudra être neuf." | You? You live here? ... No, don't answer. He writes your name, very large. "Eight. We're even. Thursday it'll be the Evens coming for us. With ropes too, but better knots." He thinks. "We'll need to be nine."
+- . {} Je repasserai. | I'll drop by.
+= six
+Six... Il regarde le vieil Anatole, qui tousse près du feu. Puis la cage de Malor. Puis toi. "Je n'ai rien entendu. Vous n'avez rien dit. Et Anatole ne dira rien non plus." | Six... He looks at old Anatole, coughing by the fire. Then at Malor's cage. Then at you. "I heard nothing. You said nothing. And Anatole won't say anything either."
+- . {} Je n'ai rien dit. | I said nothing.
+= chien {&COMPTE:=4; xp 400}
+Le chien ! Il habite ici. Il mange ici. Il mord les deux côtés, sans préférence. Il écrit : "8. Le chien." Puis, plus bas : "A le droit de vote." | The dog! He lives here. He eats here. He bites both sides, no favorites. He writes: "8. The dog." Then, lower down: "Has the vote."
+- . {} Félicitez-le. | Give him my best.
+= chien_non
+Le chien est un chien. Si je le compte, il faut compter les puces, et là on ne sait plus où on va. | The dog is a dog. If I count him I have to count the fleas, and then where does it end.
+- . {} En effet. | Fair enough.
+= fini
+Huit. Votre tente est prête. Personne n'y dort : c'est exactement comme ça qu'on vous imaginait. | Eight. Your tent's ready. Nobody sleeps in it: just how we pictured you.
+? {&COMPTE=3} Six. Anatole est parti jeudi matin, avant tout le monde. Malor m'a fait un prix : il l'a pris au poids. Je ne compte plus que jusqu'à six, c'est reposant. | Six. Anatole left Thursday morning, ahead of everybody. Malor gave me a price: took him by weight. I only count to six now, it's restful.
+? {&COMPTE=4} Huit avec le chien. Il a voté ce matin. Contre. On ne sait pas contre quoi, mais c'était net. | Eight with the dog. He voted this morning. Against. Nobody knows against what, but it was clear.
+- . {} Bon compte. | Good counting.
+@ BOYSOLD | Scribe Ysolde, pièces saisies | Scribe Ysolde, seized items | Alerte ! On touche aux scellés ! | Alarm! Somebody's at the seals! | fort | Scribe Ysolde | Scribe Ysolde
+! Une scribe devant une étagère d'objets étiquetés. Le plus gros porte trois sceaux de cire et sent encore le pain. | A scribe at a shelf of tagged objects. The biggest one carries three wax seals and still smells of bread.
+* fini {&GRILLE>=2}
+* retour {met}
+* accueil
+= accueil {met; &GRILLE=0?1}
+Pièce 4012. Saisie dans une ferme, en état de marche. Deux fentes, une résistance, un ressort. Le Conseil l'a classée "technologie thermique à éjection". Trente ans que les initiés mangent leur pain froid à deux mètres d'elle. Je dois rendre un avis. Je ne sais pas ce que c'est. | Item 4012. Seized on a farm, in working order. Two slots, one heating element, one spring. The Council filed it under "thermal ejection technology". Thirty years the initiates have eaten their bread cold six feet away from it. I'm to give an opinion. I don't know what it is.
+= retour
+La pièce 4012 n'a pas bougé. C'est ce qu'on lui demande. | Item 4012 hasn't moved. That's all we ask of it.
++ accueil,retour
+- classe {&GRILLE=1; &GRILLE:=2; xp 200} C'est dangereux. Laissez-la sous scellés. | It's dangerous. Leave it sealed.
+~ pain/pain_non 13 0 {&GRILLE=1} C'est un grille-pain. Donnez-moi du pain, je vous montre. | It's a toaster. Give me some bread, I'll show you.
+~ bombe/bombe_non 14 0 {&GRILLE=1} C'est une bombe. Il faut l'enterrer, loin, avec les honneurs. | It's a bomb. It has to be buried, far away, with honors.
+- . {} Je ne suis pas expert. | I'm no expert.
+= classe
+"Dangereux." Elle l'écrit, soulagée. "C'est l'avis que le Conseil préfère : il ne demande aucune suite." Elle ajoute un quatrième sceau. Un initié passe avec une tranche de pain froid et regarde l'étagère longtemps. | "Dangerous." She writes it down, relieved. "It's the opinion the Council likes best: nothing has to follow from it." She adds a fourth seal. An initiate walks by with a slice of cold bread and looks at the shelf for a long time.
+- . {} Bonne garde. | Guard it well.
+= pain {&GRILLE:=3; xp 500}
+Tu brises trois sceaux. Tu branches. Une minute. La tranche saute. Ysolde recule, la main sur son arme. Puis l'odeur arrive dans le couloir, et le couloir s'arrête de marcher. "Nous venons d'utiliser de la technologie", dit-elle tout bas. "Ne le répétez pas. Faites-en une autre." | You break three seals. You plug it in. One minute. The slice jumps. Ysolde steps back, hand on her weapon. Then the smell reaches the corridor, and the corridor stops walking. "We have just used technology," she says, very low. "Don't repeat that. Do another one."
+- . {} [Faire une autre tranche.] | [Do another slice.]
+= pain_non
+Tu tires sur le levier. Il te reste dans la main. Ysolde note : "Le civil a désarmé le mécanisme." Elle a l'air d'y croire. | You pull the lever. It comes off in your hand. Ysolde writes: "The civilian disarmed the mechanism." She seems to believe it.
+- . {} De rien. | You're welcome.
+= bombe {&GRILLE:=4; xp 300}
+Une bombe. Trente ans dans le réfectoire. Elle pâlit avec méthode. Dans l'heure, quatre paladins portent la pièce 4012 dehors, sur un brancard, et l'enterrent au clairon. L'initié Gontran salue. Il pleure un peu. Personne ne lui demande pourquoi. | A bomb. Thirty years in the mess hall. She turns pale, methodically. Within the hour four paladins carry item 4012 outside on a stretcher and bury it to a bugle. Initiate Gontran salutes. He cries a little. Nobody asks him why.
+- . {} Elle a bien servi. | It served well.
+= bombe_non
+Une bombe avec deux fentes ? Nous avons des bombes. Elles n'ont pas de tiroir à miettes. | A bomb with two slots? We have bombs. They don't come with a crumb tray.
+- . {} Simple hypothèse. | Just a theory.
+= fini
+Quatre sceaux. La pièce 4012 est en sécurité. Nous aussi, je suppose. | Four seals. Item 4012 is safe. So are we, I suppose.
+? {&GRILLE=3} Le Conseil a ouvert une enquête sur l'odeur. En attendant, la pièce 4012 est "en cours d'évaluation", deux fois par jour, au petit déjeuner et au souper. Les initiés se portent volontaires pour l'évaluer. | The Council has opened an inquiry into the smell. Meanwhile item 4012 is "under evaluation", twice a day, at breakfast and supper. The initiates volunteer to evaluate it.
+? {&GRILLE=4} Elle repose sous le troisième poteau. Il y a une plaque : "Pièce 4012. N'a jamais explosé. Exemple pour tous." | It lies under the third post. There's a plaque: "Item 4012. Never went off. An example to us all."
+- . {} Bonne continuation, scribe. | Carry on, scribe.
+@ BORECLA | Ghislaine, réclamations | Ghislaine, complaints | Sécurité ! Guichet fermé ! | Security! Window closed! | vault | Ghislaine | Ghislaine
+! Une résidente derrière une boîte en fer, fendue sur le dessus. La boîte est pleine. Les six boîtes derrière elle aussi. | A resident behind an iron box with a slot on top. The box is full. So are the six boxes behind her.
+* fini {&RECLAM>=2}
+* retour {met}
+* accueil
+= accueil {met; &RECLAM=0?1}
+Bureau des réclamations. Ouvert depuis 2077. Aucune n'a été traitée : le formulaire de traitement devait arriver avec les pièces de rechange. Nous avons reçu des chapeaux. La première est du jour de la fermeture : "Il n'y a pas de fenêtre." Cent soixante-quatre ans que ce monsieur attend. Il est mort, mais sa réclamation court toujours. | Complaints office. Open since 2077. Not one has been processed: the processing form was due with the spare parts. We got hats. The first is dated the day the door closed: "There is no window." A hundred and sixty-four years that gentleman has been waiting. He's dead, but his complaint is still pending.
+= retour
+Onze mille quatre cents. Douze, depuis ce matin : quelqu'un se plaint du gris. | Eleven thousand four hundred. Twelve, as of this morning: somebody's complaining about the gray.
++ accueil,retour
+- tampon {&RECLAM=1; &RECLAM:=2; xp 300} Tamponnez tout "traité". Qui ira vérifier ? | Stamp them all "processed". Who's going to check?
+- brule {&RECLAM=1; &RECLAM:=3; xp 200} Bruno cherche de quoi faire tourner le réacteur. | Bruno's looking for something to feed the reactor.
+- repond {&RECLAM=1; &RECLAM:=4; xp 400} Répondez à la première. "Refusé." | Answer the first one. "Denied."
+- . {} Bon courage. | Good luck.
+= tampon
+Tout ? Sans formulaire ? ... Elle prend le tampon d'Auguste, qui traînait. Onze mille quatre cents coups. A la fin elle a le poignet bleu et l'air de quelqu'un qui vient de finir la guerre. "Traité. Tout est traité. Il n'y a plus de problème dans l'abri. C'est officiel." | All of them? Without a form? ... She picks up Auguste's stamp, which was lying around. Eleven thousand four hundred strokes. At the end her wrist is blue and she looks like somebody who just finished the War. "Processed. All processed. There are no more problems in the Vault. It's official."
+- . {} Félicitations. | Congratulations.
+= brule
+Au réacteur ? Les réclamations ? ... Elle regarde les sept boîtes. "Elles ont toujours voulu servir à quelque chose." Bruno vient les chercher en marchant. Il repart en marchant aussi, mais plus vite. | The reactor? The complaints? ... She looks at the seven boxes. "They always did want to be useful." Bruno comes for them at a walk. He leaves at a walk too, but faster.
+- . {} Bon feu. | Burn well.
+= repond
+"Refusé." Elle l'écrit sous "Il n'y a pas de fenêtre", et signe. Elle regarde la feuille longtemps. "C'est la première décision prise dans cet abri depuis 2077. Je vais m'asseoir." Elle est déjà assise. Elle se relève pour pouvoir le faire. | "Denied." She writes it under "There is no window" and signs. She looks at the sheet a long time. "That is the first decision made in this Vault since 2077. I need to sit down." She's already sitting. She gets up so she can.
+- . {} Au suivant. | Next.
+= fini
+Guichet fermé. Il n'y a plus de réclamations. Les gens sont inquiets : ils ne savent plus où mettre ce qui ne va pas. | Window closed. No more complaints. People are worried: they don't know where to put what's wrong anymore.
+? {&RECLAM=3} Guichet fermé. Les réclamations ont chauffé l'abri trois jours. Les gens sont venus se plaindre de la chaleur. Je les ai envoyés chez Bruno : il prend tout. | Window closed. The complaints heated the Vault for three days. People came to complain about the heat. I sent them to Bruno: he'll take anything.
+? {&RECLAM=4} J'en traite une par jour. "Refusé." Il m'en reste pour trente et un ans. Je n'ai jamais été aussi utile. On m'a adressé une réclamation à ce sujet. Refusée. | I process one a day. "Denied." I've got thirty-one years' worth. I've never been so useful. Somebody filed a complaint about it. Denied.
+- . {} Bonne journée. | Good day.
