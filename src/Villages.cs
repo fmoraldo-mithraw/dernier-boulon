@@ -23,7 +23,7 @@ public static class Villages {
 
  public static Town Providence(){ var t=Ground("PROVID.MAP",33,60,108,new[]{(66,60,3),(150,100,4),(150,122,2),(50,120,2),(100,158,3)},new[]{("Garden, DESRT11",76,70),("Garden, COAST9 3",98,118)},false);
   // Paved lanes as in Vault City: the avenue, a lane in front of the southern row (an adobe door only fits a front wall), two lanes that join them, and the walk up to the hall.
-  t.Paths((28,102,158,107),(64,128,131,133),(64,108,69,127),(126,108,131,127),(102,90,107,101));
+  t.Paths((28,100,158,105),(64,126,129,131),(64,106,69,125),(124,106,129,125),(102,90,107,99));   // the kerb runs along the front walls: a door opens on the lane
   // the hall of merit
   House(t,"plaster",92,68,118,88,105,88); t.S(198,105,71); t.S(199,101,73); foreach(int y in new[]{77,80,83}) foreach(int x in new[]{97,101,109,113}) t.S(200,x,y); foreach(var (x,y) in new[]{(99,71),(111,71)}) t.S(141,x,y,0,false);
   House(t,"adobe",70,84,84,98,77,98); t.CopyBox("MODINN.MAP",0,96,94,102,98,74,90,o=>(o.Pid>>24)==3&&new[]{467,468,469,471,472,473,474,475,476,622}.Contains(o.Pid&0xffffff)); t.Put(0,151,79,86); t.Put(0,151,75,86); t.S(2323,82,90); t.S(222,71,86);
