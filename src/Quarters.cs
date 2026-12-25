@@ -7,7 +7,7 @@ public static class Quarters {
   foreach(var (label,x,y) in lots){ int s=Sq(x,y); var l=kit.Lots.Concat(kit.Small).First(z=>z.Label==label); string why=plan.Problem(l,s%100,s/100); if(why!=null) Console.WriteLine("LOT "+map+" "+label+": "+why); plan.Lots.Add(new EncounterPlan.Spot{Lot=l,X=s%100,Y=s/100}); }
   foreach(var s in streets) plan.Streets.Add((TownBuild.Street,Sq(s.x0,s.y0),Sq(s.x1,s.y1)));
   var m=EncounterBuilder.Build(kit,plan,map,out string rep); m.Name=map; var t=new Town{M=m}; t.Log.Add(rep); m.GlobalVars.Clear(); m.GlobalVars.AddRange(new int[8]); return t; }
- static void House(Town t,string fam,int x0,int y0,int x1,int y1,int doorX,int doorY){ t.Clear(x0-1,y0-1,x1+2,y1+2); t.House(fam,x0,y0,x1,y1); t.Door(doorX,doorY); }
+ static void House(Town t,string fam,int x0,int y0,int x1,int y1,int doorX,int doorY){ t.Clear(x0-1,y0-1,x1+2,y1+2); t.House(fam,x0,y0,x1,y1); if(doorY==y0&&(fam=="adobe"||fam=="brickworn")) t.DoorAcross(doorX,y1,y0); else t.Door(doorX,doorY); }
  /// Furniture against the two walls the player sees: the far one (y0) and the right one (x1).
  static void Fit(Town t,int x0,int y0,int x1,int y1,int kind){
   switch(kind){
@@ -31,7 +31,7 @@ public static class Quarters {
 
  // ---- Loggerheads: the dead end where the road stops
  public static Town Zero(){ var t=Ground("ZERO.MAP",61,48,107,new[]{(70,64,3),(136,84,3),(130,132,3),(60,140,2),(112,70,2)},new[]{("Junk, DESERT7",120,122)},(40,103,104,103));
-  House(t,"brickworn",60,84,72,96,66,96); Fit(t,60,84,72,96,1); House(t,"patched",80,84,92,96,86,96); Fit(t,80,84,92,96,2); House(t,"brickworn",60,113,72,125,60,116); Fit(t,60,113,72,125,1); House(t,"patched",80,113,92,125,86,113); Fit(t,80,113,92,125,2);
+  House(t,"brickworn",60,84,72,96,66,96); Fit(t,60,84,72,96,1); House(t,"patched",80,84,92,96,86,96); Fit(t,80,84,92,96,2); House(t,"brickworn",60,113,72,125,66,113); Fit(t,60,113,72,125,1); House(t,"patched",80,113,92,125,86,113); Fit(t,80,113,92,125,2);
   House(t,"plaster",112,92,126,106,112,99); Fit(t,112,92,126,106,0);   // number zero, right across the road
   Fence(t,42,94,103,60,64); Pen(t,98,114,110,124,104);                 // the fence stops, and so does the quarrel; the slaver's pen
   Many(t,true,(298,52,97),(1,104,96),(396,100,111),(401,96,112),(292,106,92),(292,106,110)); Many(t,false,(612,106,103),(279,98,100),(82,96,106));
@@ -47,7 +47,7 @@ public static class Quarters {
 
  // ---- Nine Hundred: what the ghouls remember of a suburb
  public static Town NineHundred(){ var t=Ground("NEUFCENT.MAP",91,48,103,new[]{(70,56,2),(140,72,3),(136,134,3),(56,142,2)},new[]{("Garden, DESRT11",140,74)},(40,103,158,103));
-  int n=0; foreach(var (x,y) in new[]{(64,80),(84,80),(104,80),(124,80),(48,116),(68,116),(88,116),(108,116)}){ bool north=y<100; House(t,"adobe",x,y,x+12,y+12,north?x+6:x,north?y+12:y+3);   // no door drawing for the back wall of adobe: the side, next to the road Fit(t,x,y,x+12,y+12,n%4==3?1:0);
+  int n=0; foreach(var (x,y) in new[]{(64,80),(84,80),(104,80),(124,80),(48,116),(68,116),(88,116),(108,116)}){ bool north=y<100; House(t,"adobe",x,y,x+12,y+12,x+6,north?y+12:y); Fit(t,x,y,x+12,y+12,n%4==3?1:0);
    int fy=north?95:113; for(int k=x-1;k<=x+13;k++) if(k<x+5||k>x+7) if(!CaveCheck.Blocked(t.M,0,T.Db).Contains(H(k,fy))) t.Put(3,k%2==0?143:142,k,fy); n++; }
   Many(t,true,(292,81,97),(292,101,97),(292,121,97),(2310,80,86),(2311,104,122),(450,140,98),(604,94,134),(1,98,136)); Many(t,false,(666,93,132),(666,95,132),(663,93,136),(663,95,136));
   return t; }

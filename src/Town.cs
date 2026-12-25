@@ -4,6 +4,9 @@ public class Town {
  public static int H(int x,int y)=>BuildingGeometry.Tile(x,y);
  public List<string> Log=new List<string>();
  public BuildingEdit House(string fam,int x0,int y0,int x1,int y1){ var s=Styles.First(z=>z.Family==fam); var r=s.Stamp(M,E,Db,x0,y0,x1,y1); Log.Add($"{fam} at {r.X0},{r.Y0} {r.W}x{r.H}: {r.Message}"); return r; }
+ /// The same door as on the front wall, set on the wall across: brick and adobe have no door drawn for their back wall, and a house by the road opens on the road.
+ public void DoorAcross(int x,int yFront,int yBack){ var list=M.Objects[E]; var before=list.ToList(); Door(x,yFront); var added=list.Except(before).ToList(); var cut=before.Except(list).ToList(); if(added.Count==0) return; int dy=yBack-yFront; int Over(MapObject o)=>H(BuildingGeometry.Hx(o.Tile),BuildingGeometry.Hy(o.Tile)+dy);
+  var gone=cut.Select(Over).ToHashSet(); foreach(var o in list.Where(o=>(o.Pid>>24)==3&&gone.Contains(o.Tile)).ToList()) M.RemoveObject(o); foreach(var o in cut) list.Add(o); foreach(var o in added) o.Tile=Over(o); Log.Add($"door across {x},{yBack}: {added.Count} pieces for {cut.Count} of wall"); }
  public void Door(int x,int y,bool door=true){ var r=BuildingTemplates.AddOpening(M,E,Db,Styles,H(x,y),door); Log.Add($"{(door?"door":"window")} {x},{y}: {r.Done} {r.Message}"); }
  public MapObject Put(int type,int id,int x,int y,int rot=0,bool block=true){ if(!Db.TryGet(type<<24|id,out var p)) throw new Exception("no proto "+type+":"+id); var o=MapObjectFactory.CreateFromProto(M,p,H(x,y),E,rot,false); M.Objects[E].Add(o); if(block&&(type==2||type==3)) SceneryBlockers.AddFor(M,o,Db,T.Art); return o; }
  public MapObject S(int id,int x,int y,int rot=0,bool block=true)=>Put(2,id,x,y,rot,block);
