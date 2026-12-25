@@ -17,7 +17,8 @@ Le voyant clignote, un haut-parleur joue trois notes très gaies, et rien ne bou
 - . {} [Partir.] | [Leave.]
 = registre {$MANNE:=2}
 "Retrait, site 5, Dernier Boulon : cuivre, savon, régulateur, un jouet. Livraison, site 3, Providence : cuivre, savon, vingt-neuf jouets. Ecart : frais de dossier." | "Withdrawal, site 5, Last Bolt: copper, soap, regulator, one toy. Delivery, site 3, Providence: copper, soap, twenty-nine toys. Difference: handling fee."
-- accueil {} [Refermer le registre.] | [Close the register.]
+- accueil {x(global_var($PROG) != 12 and global_var($PROG) != 14 and global_var($PROG) != 15 and global_var($PROG) != 16 and global_var($PROG) != 19)} [Refermer le registre.] | [Close the register.]
+- tiede {x(global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)} [Refermer le registre.] | [Close the register.]
 - . {} [Partir.] | [Leave.]
 = choix
 Le cadran a cinq positions. L'aiguille est rouillée sur "PROVIDENCE". | The dial has five positions. The needle has rusted on "PROVIDENCE".
@@ -38,6 +39,6 @@ La machine s'éteint. Pour la première fois en soixante ans, Providence va devo
 Le voyant "GRATITUDE" est toujours éteint. | The "GRATITUDE" light is still off.
 - . {} [Partir.] | [Leave.]
 = tiede {$MANNE=0?1}
-La machine est encore tiède. Quelqu'un a déposé un savon devant, avec un mot : "C'est nous qui vous l'avions donné, n'est-ce pas ?" Le voyant "GRATITUDE" clignote. C'est la pile. | The machine is still warm. Somebody has left a bar of soap in front of it, with a note: "It was us who gave you this, wasn't it?" The "GRATITUDE" light is blinking. It's the battery.
+La machine est encore tiède. Quelqu'un a déposé un savon devant, avec un mot : "On vous en rend un. On en attend trente." Le voyant "GRATITUDE" clignote. C'est la pile. | The machine is still warm. Somebody has left a bar of soap in front of it, with a note: "Here's one back. We're expecting thirty." The "GRATITUDE" light is blinking. It's the battery.
 - registre {$MANNE<2; xp 150} [Lire le registre.] | [Read the register.]
 - . {} [Partir.] | [Leave.]

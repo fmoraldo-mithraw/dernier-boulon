@@ -1,5 +1,5 @@
 using System; using System.IO; using System.Linq; using System.Collections.Generic; using OFFalloutEditor;
-public static partial class Prog { public static void Main(string[] a){ System.Text.Encoding.RegisterProvider(System.Text.CodePagesEncodingProvider.Instance); T.Open(); switch(a[0]){
+public static partial class Prog { public static void Main(string[] a){ System.Text.Encoding.RegisterProvider(System.Text.CodePagesEncodingProvider.Instance); if(a[0]=="ssl"){ Make.Scripts0(); return; } T.Open(); switch(a[0]){
  case "info": { Console.WriteLine(T.Vfs.ArchiveSummary+" | "+T.Vfs.ModSummary); Console.WriteLine(T.Db.LoadedFileCount+" protos, missing "+T.Db.MissingFileCount+", scripts "+T.Db.ScriptNames.Length);
    var w=WorldLocations.Load(T.Vfs); foreach(var l in w.Locations) Console.WriteLine($"{l.AreaNumber} {l.Name} {l.X},{l.Y} {l.Size} start={l.StartOn} art={l.TownmapArt}/{l.TownmapLabelArt} {string.Join(" ; ",l.Entrances.Select(e=>e.Map+"/"+e.Tile))}"); Console.WriteLine("maps "+w.Maps.Count+" last "+w.Maps.Last().Index+" "+w.Maps.Last().LookupName); break; }
  case "whole": { var m=T.Map(a[1]); T.Whole(m,int.Parse(a[2]),a[3],1600,1000); break; }

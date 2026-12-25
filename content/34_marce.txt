@@ -11,7 +11,7 @@ Ah, c'est toi. Ou l'autre. Asseyez-vous tous les deux. | Oh, it's you. Or the ot
 - achat {c>=20; caps -20; give 125 1} Vends-moi une bouteille. [20 $] | Sell me a bottle. [$20]
 - jet {} Pas de Jet, dans le coin ? | Any Jet around here?
 - odile {} Odile dit que tu bois ta paye. | Odile says you drink your wages.
-- . {} Fais attention à tes doigts. | Mind your fingers.
+- . {} Fais attention à tes doigts. | Watch your fingers.
 = goutte
 C'est du refroidissement de la cuve numéro deux. Je le passe dans un bas. Si tu y vois encore après le deuxième verre, c'est que la cuvée est ratée. ... Tu m'as payé un coup, je te dois un secret. Lequel tu veux ? | It's coolant from vat number two. I strain it through a stocking. If you can still see after the second glass, it's a bad batch. ... You bought me a drink, I owe you a secret. Which one do you want?
 - puits {} Un gros. | A big one.
@@ -21,7 +21,7 @@ C'est du refroidissement de la cuve numéro deux. Je le passe dans un bas. Si tu
 = puits
 Y a quelqu'un dans le puits. Je te jure. Il parle pas, il écoute. Un soir, je lui ai raconté ma vie, et quand j'ai fini, j'ai entendu qu'on tournait une page. Tout le monde rigole, quand je le dis. | There's somebody in the well. I swear. He don't talk, he listens. One night I told him my life story, and when I was done, I heard somebody turn a page. Everybody laughs when I tell 'em.
 ? {$PROG=17} Y avait quelqu'un dans le puits ! Je l'avais dit ! Trente ans que je le dis ! ... Ils ont fait un silence, et puis ils ont dit que j'étais quand même saoul. | There WAS somebody in the well! I told 'em! Thirty years I've been telling 'em! ... They went quiet for a bit, and then they said I was still drunk.
-? {x(global_var($PROG) >= 12)} Y a plus personne dans le puits. Je lui ai raconté la fin de ma vie, hier. Pas une page. Ca m'a fichu le cafard. | There's nobody in the well anymore. I told him the end of my life story yesterday. Not a single page. Gave me the blues.
+? {$PROG>=12; $PROG!=13} Y a plus personne dans le puits. Je lui ai raconté la fin de ma vie, hier. Pas une page. Ca m'a fichu le cafard. | There's nobody in the well anymore. I told him the end of my life story yesterday. Not a single page. Gave me the blues.
 = goule
 La pompe, c'est une goule qui la répare. La nuit. Je l'ai vue comme je te vois. Un peu mieux, même. Je lui ai offert un verre. Elle m'a rendu un doigt. C'était pas un des miens. | That pump, it's a ghoul who fixes it. At night. I saw him plain as I see you. Plainer, even. I offered him a glass. He gave me back a finger. It wasn't one of mine.
 = cave {$FERDI=0?1}

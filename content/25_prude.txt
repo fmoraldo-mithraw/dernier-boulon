@@ -17,14 +17,14 @@ Alors je coche "refus", et on vous envoie un rappel. Au troisième, on vient de 
 - retour {} Je prends le risque. | I'll take my chances.
 = retour
 Je vous écoute. Vite, j'ai un inventaire. | I'm listening. Quickly, I've got an inventory to do.
-? {$APPR=3} On m'a pris le petit Colin. Pas volé : engagé. Son père a fait l'attaque de la caravane de Redding, et le fils range des grille-pain. Le vieux ne mange plus. | They took young Colin from me. Not stolen: hired. His father was in on the Redding caravan job, and the son tidies toasters. The old man's off his food.
+? {$APPR=3} On m'a pris le petit Colin. Pas volé : engagé. Son père a fait l'attaque de la caravane de Redding, et le fils range des grille-pain. Le vieux ne mange plus. | They took young Colin from me. Not stolen: hired. His father was in on the Redding caravan job, and the son tidies toasters. The old man's stopped eating.
 + retour
 - metier {} Du pillage sur commande ? | Custom raiding?
 - idiot {iq -3} Gah ? | Guh?
 - salaire {$PRUD=1} Et ça paie bien ? | Does it pay well?
 - rendre {$PRUD=3; c>=900} L'abri vous envoie neuf cents dollars. | The Vault sends you nine hundred dollars.
 - garder {$PRUD=3; $PRUD:=5; xp 200; karma -10} L'abri refuse de payer. [Garder l'argent.] | The Vault refuses to pay. [Keep the money.]
-- garder {$PRUD=2; x(global_var($PROG) == 12 or global_var($PROG) >= 14); $PRUD:=5; xp 200} L'abri a fermé. Définitivement. | The Vault's closed. For good.
+- garder {$PRUD=2; x(global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19); $PRUD:=5; xp 200} L'abri a fermé. Définitivement. | The Vault's closed. For good.
 - commande {x(global_var($CONH) == 1 or global_var($CONA) == 1)} J'ai une commande de Vis-à-Vis. | I've got an order from Loggerheads.
 - poteau {$TROI=1} Cet homme, au poteau... | That man, tied to the post...
 - bos {$BOS=1} Vous avez vu les paladins ? | Have you seen the paladins?
@@ -44,6 +44,7 @@ Alors, on est... libres ? C'est affreux. Choisissez quelque chose, vite, avant q
 - cible {} Voyons ça. | Let's see.
 = cible
 Où est-ce qu'on frappe ? | Where do we strike?
+- poteau {$TROI=1} Avant ça, l'homme au poteau... | First, that man at the post...
 - r_db {$RAID:=1; mark 2; x$RAIDJ:=today; xp 300; karma -30} Dernier Boulon. | Last Bolt.
 - r_im {$RAID:=2; mark 2; x$RAIDJ:=today; xp 300; karma -15; $CONH=1?2} Vis-à-Vis, côté impair. | Loggerheads, the Odd side.
 - r_pa {$RAID:=3; mark 2; x$RAIDJ:=today; xp 300; karma -15; $CONA=1?2} Vis-à-Vis, côté pair. | Loggerheads, the Even side.
@@ -82,15 +83,18 @@ Vous ne savez pas lire non plus ? Asseyez-vous. On va s'entendre. | You can't re
 - retour {iq 0} Gah. | Guh.
 = poteau
 Lui ? Trois rappels, zéro dollar. Demain matin, Colin s'en occupe. C'est son examen. Vous pouvez regarder : dix dollars la place assise. | Him? Three reminders, zero dollars. Tomorrow morning Colin takes care of it. It's his exam. You can watch: ten dollars for a seat.
+? {$APPR=3} Lui ? Trois rappels, zéro dollar. Il devait servir d'examen à Colin. Demain matin, c'est le père qui s'en charge : il a besoin de sortir. Dix dollars la place assise. | Him? Three reminders, zero dollars. He was meant to be Colin's exam. Tomorrow morning it's the father who takes care of it: he needs to get out more. Ten dollars for a seat.
 - poteau_paie {c>=150; caps -150; $TROI:=2; xp 400; karma 20} Cent cinquante dollars. Ses trois rappels. | A hundred and fifty dollars. All three reminders.
 ~ poteau_nom/poteau_non 14 0 {} Le formulaire dit "Morel". Celui-là s'appelle Fulbert. | The form says "Morel". This one's called Fulbert.
-- poteau_rate {$TROI:=4; xp 150; karma -30; fade} Une place assise. [Rester jusqu'au matin.] | One seat, please. [Stay until morning.]
+- poteau_rate {c>=10; caps -10; $TROI:=4; xp 150; karma -30; fade} Une place assise. [Rester jusqu'au matin.] | One seat, please. [Stay until morning.]
 - . {} Je repasserai. | I'll be back.
 = poteau_paie
 Le compte y est. Détachez-le ! ... Non, attendez, il faut un reçu. Colin, range ça. Tu passeras l'examen sur un épouvantail, comme les autres. | It's all there. Untie him! ... No, wait, he needs a receipt. Colin, put that away. You'll take the exam on a scarecrow, like everybody else.
+? {$APPR=3} Le compte y est. Détachez-le ! ... Non, attendez, il faut un reçu. Et dites au père de Colin de se rhabiller. Il avait mis sa chemise propre. | It's all there. Untie him! ... No, wait, he needs a receipt. And tell Colin's father he can change. He'd put on his clean shirt.
 - . {} Il sera soulagé. | He'll be relieved.
 = poteau_nom {$TROI:=3; xp 500; karma -10}
-Vous savez LIRE ? ... M, O, R... Bon. Mes hommes ont pris la maison la plus près. C'est vrai que Morel habite en haut d'une côte. Détachez-le, et montez chercher l'autre. Colin ! On a trouvé le bon ! | You can READ? ... M, O, R... Fine. My men took the nearest house. Morel does live at the top of a hill. Untie him, and go up and fetch the other one. Colin! We've found the right one!
+Vous savez LIRE ? ... Montrez du doigt. ... Bon. Mes hommes ont pris la maison la plus près. C'est vrai que Morel habite en haut d'une côte. Détachez-le, et montez chercher l'autre. Colin ! On a trouvé le bon ! | You can READ? ... Show me with your finger. ... Fine. My men took the nearest house. Morel does live at the top of a hill. Untie him, and go up and fetch the other one. Colin! We've found the right one!
+? {$APPR=3} Vous savez LIRE ? ... Bon. Mes hommes ont pris la maison la plus près. C'est vrai que Morel habite en haut d'une côte. Détachez-le, et montez chercher l'autre. Et dites au vieux de ne pas ranger son fusil. | You can READ? ... Fine. My men took the nearest house. Morel does live at the top of a hill. Untie him, and go up and fetch the other one. And tell the old man not to put his gun away.
 - . {} La justice est passée. | Justice is served.
 = poteau_non
 Morel, Fulbert... Ils ont tous des noms, au poteau. S'il fallait les écouter, on n'attacherait que des innocents. | Morel, Fulbert... They've all got names, at the post. If you listened to them, we'd never tie up anybody but innocent men.
@@ -98,7 +102,8 @@ Morel, Fulbert... Ils ont tous des noms, au poteau. S'il fallait les écouter, o
 - . {} C'est une école. | That's one school of thought.
 = poteau_rate
 Le petit tremble tellement qu'il rate trois fois. A chaque fois, il demande pardon, et l'autre dit : "Ce n'est rien." La quatrième est la bonne. Prudence tamponne. "Reçu", dit-elle. | The kid shakes so badly that he misses three times. He says sorry each time, and the other one says: "Never mind." The fourth does it. Prudence brings down the stamp. "Passed," she says.
-- . {} J'étais mal assis. | It wasn't a good seat.
+? {$APPR=3} Le père de Colin ne tremble pas. Il tire une fois, puis il cherche quelqu'un à qui expliquer comment on fait. Il n'y a que toi. Prudence tamponne. "Reçu", dit-elle. | Colin's father doesn't shake. He fires once, then looks around for somebody to explain it to. There's only you. Prudence brings down the stamp. "Passed," she says.
+- . {} J'étais mal assis<^e>. | It wasn't a good seat.
 = bouteilles
 Mes hommes ont bu leur salaire. Hier, ils ont rendu une poule. ILS L'ONT RENDUE. Il y en a un qui repeint la barrière. En jaune. Qu'est-ce que vous leur avez fait ? | My men drank their wages. Yesterday they gave back a chicken. THEY GAVE IT BACK. One of them is repainting the barrier. Yellow. What have you done to them?
 - poteau {$TROI=1} Et l'homme, au poteau ? | What about the man at the post?
@@ -109,7 +114,7 @@ On a essayé de les attaquer, mardi. On était neuf. Ils ont cru qu'on venait s'
 - retour {} Et alors ? | And?
 = apres
 Catastrophe livrée, à l'heure et à la bonne adresse. Signez là. L'abri y tient. Moi, je ne sais pas lire, mais j'aime bien le bruit du tampon. | Disaster delivered, on time and at the right address. Sign here. The Vault insists. I can't read, myself, but I do like the sound of the stamp.
-? {$RAID!=5; x(global_var($PROG) == 12 or global_var($PROG) >= 14)} Plus de planning, plus de salaire. Hier, mes hommes ont pillé au hasard. Ils se sont pillés entre eux. Personne n'a su remplir le reçu. | No schedule, no pay. Yesterday my men raided at random. They raided each other. Nobody knew how to fill out the receipt.
+? {$RAID!=5; x(global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)} Plus de planning, plus de salaire. Hier, mes hommes ont pillé au hasard. Ils se sont pillés entre eux. Personne n'a su remplir le reçu. | No schedule, no pay. Yesterday my men raided at random. They raided each other. Nobody knew how to fill out the receipt.
 ? {$RAID!=5; x((game_time / 864000) - global_var($RAIDJ) < 1)} L'équipe est partie, avec le formulaire et les échelles. Repassez demain pour le bilan. On n'improvise pas une catastrophe. | The team's on its way, with the form and the ladders. Come back tomorrow for the summary. You can't improvise a disaster.
 ? {$RAID=5} Garde. La même barrière, les mêmes heures, les mêmes cinquante dollars. Hier, un type a refusé de payer. On l'a frappé, comme avant, et la foule a applaudi. | Guard duty. Same barrier, same hours, same fifty dollars. Yesterday a fellow wouldn't pay. We hit him, same as before, and the crowd applauded.
 - metier {} Rappelez-moi votre métier ? | Remind me what you do?
@@ -118,7 +123,7 @@ Catastrophe livrée, à l'heure et à la bonne adresse. Signez là. L'abri y tie
 - salaire {$PRUD=1} Et l'abri vous paie bien ? | Does the Vault pay you well?
 - rendre {$PRUD=3; c>=900} L'abri vous envoie neuf cents dollars. | The Vault sends you nine hundred dollars.
 - garder {$PRUD=3; $PRUD:=5; xp 200; karma -10} L'abri refuse de payer. [Garder l'argent.] | The Vault refuses to pay. [Keep the money.]
-- garder {$PRUD=2; x(global_var($PROG) == 12 or global_var($PROG) >= 14); $PRUD:=5; xp 200} L'abri a fermé. Définitivement. | The Vault's closed. For good.
+- garder {$PRUD=2; x(global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19); $PRUD:=5; xp 200} L'abri a fermé. Définitivement. | The Vault's closed. For good.
 - commande {$RAID!=5; x(global_var($CONH) == 1 or global_var($CONA) == 1)} J'ai une autre commande de Vis-à-Vis. | I've got another order from Loggerheads.
 - poteau {$TROI=1} Cet homme, au poteau... | That man, tied to the post...
 - cible {$PRUD>=4; fresh 2; $RAID!=5} Et la prochaine catastrophe ? | What about the next disaster?

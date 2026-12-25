@@ -8,16 +8,16 @@
 * parti {l3=1}
 * retour {met}
 * accueil
-= refus {$IRIS:=6}
+= refus {$IRIS:=6; $AVEU=1?8; $AVEU=3?8}
 Quarante-trois. Je les reconnais tous à leur respiration. Vous voulez que je vous dise lequel ronfle ? ... Non. Alors ce sera sans moi. | Forty-three. I know every one of them by their breathing. Would you like me to tell you which one snores? ... No. Then you'll do this without me.
 - . {leavef} Restez en arrière, alors. | Stay behind, then.
-- refus_bis {} Ils ont tué Bonne-Entente. | They killed Harmony.
+- refus_bis {} Ils ont tué Bonne-Entente. | They wiped out Harmony.
 = refus_bis
 Deux d'entre eux. Les autres ont voté pour les frites. Je croyais que c'était nous, les gens qui ne faisaient pas la différence. | Two of them did. The others voted for the french fries. I thought we were the ones who couldn't tell the difference.
 - . {leavef} ... | ...
-= massacre {$IRIS:=6}
+= massacre {$IRIS:=6; $AVEU=1?8; $AVEU=3?8}
 J'avais enlevé mon casque. Je les ai entendus quand même. Ne me suivez pas. | I had taken off my headset. I heard them anyway. Don't follow me.
-? {$PROG=14} Elle écoute. Il n'y a rien à écouter. "Papi avait coché 'sans objection' pour Bonne-Entente. Vous, vous n'avez même pas eu besoin de lui." Elle pose son casque sur la console, bien droit. | She listens. There's nothing to listen to. "Grandpa checked 'no objection' for Harmony. You didn't even need him." She lays her headset on the console, very straight.
+? {$PROG=14} Elle écoute. Il n'y a rien à écouter. "Papi avait coché 'sans objection' pour Bonne-Entente. Vous, vous n'avez même pas eu besoin de lui." Elle pose son casque sur une chaise, bien droit. | She listens. There's nothing to listen to. "Grandpa checked 'no objection' for Harmony. You didn't even need him." She lays her headset on a chair, very straight.
 - . {leavef} ... | ...
 = accueil {met; $PROG=0?1}
 Ne touchez pas au casque. Attendez... Cette voix. Vous êtes l'étrang<er^ère> ! Dites quelque chose, n'importe quoi. Le micro de Firmin coupe les aigus. | Don't touch the headset. Wait... That voice. You're the outsider! Say something, anything. Firmin's microphone cuts the treble.
@@ -80,21 +80,23 @@ Tous les soirs, je leur dis bonne nuit. Le micro ne marche que dans un sens. Je 
 Brandt le tient, Vasseur le signe. Elle, elle me déteste avec raison. Lui, il rend service à ceux qui lui en rendent. | Brandt keeps it, Vasseur signs it. She dislikes me, for good reasons. He does favors for people who do him favors.
 - . {} Je m'en occupe. | I'll handle it.
 = libre
-Plus personne ne tient le registre à jour. Je crois que je n'existe plus. C'est très léger. On y va ? | Nobody's keeping the register up to date anymore. I don't think I exist. It's quite a load off. Shall we go?
-- complet {room=0; $IRIS:=2} J'ai déjà trop de monde avec moi. | I've got too many people with me already.
+Avec tout ça, plus personne n'ouvre le registre. Je crois que je n'existe plus. C'est très léger. On y va ? | With all this going on, nobody opens the register anymore. I don't think I exist. It's quite a load off. Shall we go?
+- complet {room=0} J'ai déjà trop de monde avec moi. | I've got too many people with me already.
 - avec {room; $IRIS:=3; $IRISP:=1; xp 400; join} On y va. | Let's go.
 - . {} Un instant. | One moment.
-= silence
+= silence {mark 27}
 Six ans que je les écoute, et ça s'est arrêté au milieu d'une phrase. Basile disait : "Et en plus..." Je ne saurai jamais. | Six years I've been listening to them, and it stopped in the middle of a sentence. Basile was saying: "And what's more..." I'll never know.
-? {$PROG=17} Vous avez entendu le silence, après la lecture ? Quatre villages qui se taisent ensemble. C'est mon meilleur enregistrement, et je n'ai plus personne à qui l'envoyer. | Did you hear the silence after the reading? Four villages, quiet at the same time. It's my best recording, and I've got nobody left to send it to.
+? {$PROG=17} Vous avez entendu le silence, après la lecture ? Trois villages qui se taisent ensemble. C'est mon meilleur enregistrement, et je n'ai plus personne à qui l'envoyer. | Did you hear the silence after the reading? Three villages, quiet at the same time. It's my best recording, and I've got nobody left to send it to.
 ? {$PROG=15} Ils ont mis mon casque dans une boîte. J'ai demandé si je pouvais garder le silence. Ils ont vérifié dans le Codex. | They put my headset in a box. I asked if I could keep the silence. They looked it up in the Codex.
-- silence2 {} Vous pourriez aller lui demander. | You could go ask him.
+- silence2 {$PROG!=15; $PROG!=17} Vous pourriez aller lui demander. | You could go ask him.
+- silence2 {x(global_var($PROG) == 15 or global_var($PROG) == 17)} Vous pourriez aller leur parler. | You could go and talk to them.
 - phrase_iris {x((global_var($ONCE) bwand 268435456) != 0)} J'ai demandé la fin de la phrase à Basile. | I asked Basile how the sentence ended.
 - . {} Il y a pire que le silence. | There are worse things than silence.
 = silence2
 Lui demander... Dehors ? Avec ma vraie voix ? ... Plus personne ne tient le registre. Je n'ai même pas à m'évader. C'est presque vexant. | Ask him... Out there? In my own voice? ... Nobody keeps the register anymore. I don't even have to escape. It's almost insulting.
+? {x(global_var($PROG) == 15 or global_var($PROG) == 17)} Leur parler... Dehors ? Avec ma vraie voix ? ... Plus personne ne tient le registre. Je n'ai même pas à m'évader. C'est presque vexant. | Talk to them... Out there? In my own voice? ... Nobody keeps the register anymore. I don't even have to escape. It's almost insulting.
 - avec {room; $IRIS:=3; $IRISP:=1; $FICHE<3?5; xp 300; join} Venez avec moi. | Come with me.
-- complet {room=0; $IRIS:=2; $FICHE<3?5} J'ai déjà trop de monde avec moi. | I've got too many people with me already.
+- complet {room=0; $IRIS:=1; $FICHE<3?5} J'ai déjà trop de monde avec moi. | I've got too many people with me already.
 - phrase_iris {x((global_var($ONCE) bwand 268435456) != 0)} J'ai demandé la fin de la phrase à Basile. | I asked Basile how the sentence ended.
 - . {} Réfléchissez-y. | Think about it.
 = phrase_iris
@@ -180,7 +182,7 @@ Il balaie de gauche à droite. Je le savais. ... Je devrais lui dire, pour la pa
 - taire {$AVEU:=3; xp 300} Taisez-vous. Ca vous soulagerait plus que lui. | Say nothing. It would ease your mind, not his.
 - . {} Ce n'est pas à moi de décider. | That's not for me to decide.
 = firmin4 {mark 24}
-Il balaie encore. De gauche à droite. Il ne compte plus rien. ... J'aurais dû écrire qu'il aimait sa caisse. Ils lui auraient pris sa caisse. | He's still sweeping. From left to right. He's stopped counting. ... I should have written that he loved his till. They'd have taken his till.
+Il balaie encore. De gauche à droite. Il ne compte plus que sa caisse. ... J'aurais dû écrire que c'était elle qu'il aimait. Ils lui auraient pris sa caisse. | He's still sweeping. From left to right. The till is all he counts now. ... I should have written that he loved it best. They'd have taken his till.
 - . {} Venez. | Come on.
 = avouer
 D'accord. Entrez <le premier^la première>. Si je parle avant vous, je vais commencer par "Sujet : Firmin". | All right. You go in first. If I speak before you do, I'll start with "Subject: Firmin".
@@ -276,10 +278,10 @@ Rien. Une page blanche. Pour nous, vous savez, c'est presque un compliment. | No
 ? {area 14} San Francisco. Des scientifiques, une secte et un bateau en panne. On dirait la cafétéria un lundi. | San Francisco. Scientists, a cult and a broken-down ship. It's like the cafeteria on a Monday.
 ? {area 6} Les Collines Brisées. "Humains, goules et mutants vivent ensemble. Faute de frappe probable." On n'a jamais vérifié. | Broken Hills. "Humans, ghouls and mutants live together. Probable typing error." We never checked.
 ? {area 9} L'Abri 15. "Mélanger toutes les opinions, fermer la porte, attendre." Chez nous, on n'avait gardé qu'une opinion. C'était plus calme. | Vault 15. "Mix every opinion, shut the door, wait." We only kept the one opinion. It was quieter.
-? {area 11; $BILAN>=2} L'Abri 13. Notre fiche dit : "Groupe témoin". Je sais ce qu'on fait des groupes témoins. Ne traînons pas. | Vault 13. Our file says: "Control group". I know what we do to control groups. Let's not linger.
+? {area 11; $BILAN>=2} L'Abri 13. Notre fiche dit : "Isolement. Deux cents ans." Chez nous, quand un site ne plaisait plus, on le vidait. Ne traînons pas. | Vault 13. Our file says: "Isolation. Two hundred years." Back home, when a site stopped pleasing us, we emptied it. Let's not linger.
 ? {area 11} L'Abri 13. Tout le protocole, c'était de garder la porte fermée deux cents ans. Elle en a tenu quatre-vingt-quatre. On l'a su en écoutant Arroyo : ils en ont fait une religion. | Vault 13. The whole protocol was to keep the door shut for two hundred years. It lasted eighty-four. We found out by listening to Arroyo: they'd made a religion of it.
-? {area 12} Mariposa. Le dossier est classé "sujets volontaires". Au crayon, quelqu'un a ajouté un point d'interrogation, puis l'a gommé. | Mariposa. The file is marked "volunteer subjects". Somebody added a question mark in pencil, then rubbed it out.
-? {area 15} Ils ont le même papier à en-tête que notre siège. On leur a écrit cinquante-huit mille rapports, et ils étaient au bord de la mer. | They've got the same letterhead as our headquarters. We wrote them fifty-eight thousand reports, and they were at the seaside.
+? {area 12} Mariposa. Le dossier est classé "sujets volontaires". Au crayon, quelqu'un a ajouté un point d'interrogation, puis l'a gommé. | Mariposa. The file is marked "volunteer subjects". Somebody added a question mark in pencil, then erased it.
+? {area 15} Ils ont le même papier à en-tête que notre siège. On leur a écrit cinquante-huit mille rapports, et ils étaient au bord de la mer. | They've got the same letterhead as our headquarters. We wrote them fifty-eight thousand reports, and they were at the beach.
 ? {area 16} Il y a un casier à notre nom, ici. "Abri 47 : en attente." Il est vide, et très propre. Quelqu'un l'a épousseté pendant cent soixante ans. | There's a pigeonhole with our name on it here. "Vault 47: pending." It's empty, and very clean. Somebody has been dusting it for a hundred and sixty years.
 - suit {} Autre chose. | Something else.
 - . {} Instructif. | Educational.

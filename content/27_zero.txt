@@ -1,9 +1,14 @@
 @ BOZOE | Zoé, une Paire | Zoé, an Even | Zéphyrin ! Fais quelque chose d'impair ! | Zéphyrin! Do something odd! | town | Zoé | Zoé
 ! Une Paire. Elle tient la main d'un Impair, et surveille la route pour savoir quand la lâcher. | An Even. She's holding an Odd's hand, and keeping an eye on the road to know when to let go of it.
 * union {$VIS=3}
+* calme {$VIS=4}
 * fini {$SEPA>=5}
 * retour {met}
 * accueil
+= calme {$SEPA=1?6; $SEPA=2?6; $SEPA=3?6}
+On nous a invités à dîner. Des deux côtés, à la même table. J'ai lancé une assiette, pour voir. Ils ont applaudi. Neuf ans de métier, et plus un seul client. | We got invited to dinner. Both sides, same table. I threw a plate, to see. They clapped. Nine years in the business, and not one customer left.
+- paix {$SEPA=4; c>=200; $SEPA:=5; caps -200; xp 500; karma 10} La dernière récolte. Deux cents dollars, ma part est déjà partie. | The last take. Two hundred dollars, my share's already gone.
+- . {} Reprenez du café. | Have some more coffee.
 = accueil {met}
 Ne le dites à personne : je suis du 2, il est du 3, et on s'aime depuis neuf ans. Aucun des deux côtés ne veut de nous. Alors on habite au zéro. | Don't tell anyone: I'm from number 2, he's from number 3, and we've been in love for nine years. Neither side will have us. So we live at number zero.
 = retour
@@ -40,11 +45,11 @@ Ils ont fait la paix, vous savez ? Plus personne ne nous paie pour nous séparer
 - paix {$SEPA=4; c>=200; $SEPA:=5; caps -200; xp 500; karma 10} La dernière récolte. Deux cents dollars, ma part est déjà partie. | The last take. Two hundred dollars, my share's already gone.
 - . {} Il vous reste les assiettes. | You've still got the plates.
 = paix
-Deux cents dollars ! De quoi racheter des assiettes. Les dernières, on les a cassées pour rien. | Two hundred dollars! Enough for new plates. We broke the last lot for nothing.
+Deux cents dollars ! De quoi racheter des assiettes. Les dernières, on les a cassées pour rien. | Two hundred dollars! Enough for new plates. We broke the last set for nothing.
 - . {} Visez bien. | Aim well.
 @ BOZEPH | Zéphyrin, un Impair | Zéphyrin, an Odd | Zoé ! Là, ce n'est pas dans le scénario ! | Zoé! This isn't in the script! | town | Zéphyrin | Zéphyrin
 ! Un Impair. Il a une bosse en forme d'assiette. | An Odd. He has a lump in the shape of a plate.
-* union {$VIS=3}
+* union {$VIS>=3}
 * accueil
 = accueil {met}
 Elle vise bien, hein ? Au début, elle me ratait exprès. Puis un jour, Achille a dit que ça manquait de sincérité. | Good arm on her, huh? In the beginning she'd miss on purpose. Then one day Achille said it lacked sincerity.
@@ -69,10 +74,10 @@ Malor, de la Guilde des Esclavagistes, à la Fosse. D'habitude, je cours après 
 ? {x(party_member_obj(16777278) != 0)} Vic ! Metzger te cherche partout. Enfin, il cherche sa radio. ... Malor, de la Guilde. Ne vous levez pas, personne ne se lève. Ici, les Pairs me livrent un Impair, les Impairs me livrent un Pair, et tout le monde dit merci. | Vic! Metzger's looking for you everywhere. Well, for his radio. ... Malor, from the Guild. Don't get up, nobody ever does. Here the Evens bring me an Odd, the Odds bring me an Even, and everybody says thank you.
 ? {x(party_member_obj(16777313) != 0)} Un grand, avec un os dans le nez ! J'en ai vendu une, l'an dernier, qui avait le même. ... Qu'il arrête de me regarder comme ça. Malor, de la Guilde. Ici, les Pairs me livrent un Impair, les Impairs me livrent un Pair. Moitié prix, et merci. | A big one, with a bone in his nose! I sold one last year who had the same. ... Tell him to stop looking at me like that. Malor, from the Guild. Here the Evens bring me an Odd, the Odds bring me an Even. Half price, and thank you.
 ? {x(global_var(470) != 0)} Malor, de la Guilde. Enfin, de ce qu'il en reste : quelqu'un a tué Metzger. On a tous pleuré, puis on s'est partagé ses clients. Moi, j'ai eu ce village. Les Pairs me livrent un Impair, les Impairs me livrent un Pair. Moitié prix, et ils disent merci. | Malor, from the Guild. Or what's left of it: somebody killed Metzger. We all wept, then we split up his customers. I got this village. The Evens bring me an Odd, the Odds bring me an Even. Half price, and they say thank you.
-? {x(global_var(11) == 1)} Joli front. Metzger a la main lourde, hein ? Malor. Un conseil entre collègues : arrête de courir après les tribus. Ici, les Pairs me livrent un Impair, les Impairs me livrent un Pair. Moitié prix, et ils disent merci. | Nice forehead. Metzger's got a heavy hand, hasn't he? Malor. A tip, between colleagues: stop running after tribals. Here the Evens bring me an Odd, the Odds bring me an Even. Half price, and they say thank you.
+? {x(global_var(11) == 1)} Joli front. Metzger a la main lourde, hein ? Malor. Un conseil entre collègues : arrête de courir après les tribus. Ici, les Pairs me livrent un Impair, les Impairs me livrent un Pair. Moitié prix, et ils disent merci. | Nice forehead. Metzger's got a heavy hand, huh? Malor. A tip, between colleagues: stop running after tribals. Here the Evens bring me an Odd, the Odds bring me an Even. Half price, and they say thank you.
 = retour
 Alors, on achète ? Je pars demain. Ca fait trois semaines que je pars demain : on n'arrête pas de m'en apporter. | So, are you buying? I'm leaving tomorrow. I've been leaving tomorrow for three weeks: they keep bringing me more.
-? {$VIS=4} Ils montent dans la cage tout seuls. Il y en a un qui m'a tenu la porte. J'ai baissé les prix de moitié, je n'ai plus le coeur à l'ouvrage. | They climb into the cage by themselves. One of them held the gate for me. I've halved my prices, my heart's not in it anymore.
+? {$VIS=4} Ils montent dans la cage tout seuls. Il y en a un qui m'a tenu la porte. Je n'ai pas baissé les prix. Mais j'y ai pensé, et ça m'a fait peur. | They climb into the cage by themselves. One of them held the gate for me. I haven't cut my prices. But I thought about it, and it scared me.
 + accueil,retour
 - honte {} Vendre des gens... | Selling people...
 - nino {x(global_var(683) == 3)} Vous n'auriez pas croisé un certain Nino ? | You haven't come across a kid called Nino?

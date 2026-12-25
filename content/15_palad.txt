@@ -8,7 +8,7 @@
 * accueil
 = accueil {met; $BOS=0?1; xp 100}
 Le sol tremble un peu à chaque pas. "Paladin Durance, Confrérie de l'Acier. N'ayez pas peur, civil. Nous sommes ici pour vous protéger d'une technologie dangereuse." | The ground shakes a little with every step. "Paladin Durance, Brotherhood of Steel. Do not be afraid, civilian. We are here to protect you from dangerous technology."
-? {x(party_member_obj(16777377) != 0)} Le sol tremble. Il s'arrête devant Marcus et lève la tête, ce qui ne lui arrive jamais. "Un super mutant ? ... Celui de Jacob ? On raconte cette histoire aux novices pour leur faire peur : un paladin qui s'est fait un ami. Paladin Durance. Je m'adresserai au civil." | The ground shakes. He stops in front of Marcus and looks up, which never happens to him. "A super mutant? ... Jacob's? We tell that story to the initiates to scare them: a paladin who made a friend. Paladin Durance. I will address the civilian."
+? {x(party_member_obj(16777377) != 0)} Le sol tremble. Il s'arrête devant Marcus et lève la tête, ce qui ne lui arrive jamais. "Un super mutant ? ... Celui de Jacob ? On raconte cette histoire aux novices pour leur faire peur : un paladin qui s'est fait un ami. Paladin Durance. Je m'adresserai au civil : nous cherchons une technologie dangereuse." | The ground shakes. He stops in front of Marcus and looks up, which never happens to him. "A super mutant? ... Jacob's? We tell that story to the initiates to scare them: a paladin who made a friend. Paladin Durance. I will address the civilian: we are looking for dangerous technology."
 - quelle {} Laquelle ? | Such as?
 - bizarre {iq -3} Gros robot ? | Big robot?
 - armure {} Vous portez un char d'assaut. | You're wearing a tank.
@@ -56,6 +56,7 @@ Vous en êtes certain<^e> ? Une fois que nous serons entrés, nous ne ressortiro
 - offre {} Attendez. | Wait.
 = traite_ok
 Merci, civil. Le savoir de cet abri est désormais en sécurité : personne ne pourra plus s'en servir. Ses habitants ont été invités à respirer l'air pur. | Thank you, civilian. This Vault's knowledge is now safe: nobody will ever be able to use it. Its residents have been invited to enjoy the fresh air.
+? {$PROG=14} Merci, civil. Quarante-trois occupants, et pas une plainte. Nos hommes ont salué la discipline. Ce savoir est désormais en sécurité : personne ne viendra le réclamer. | Thank you, civilian. Forty-three occupants, and not one complaint. Our men were impressed by the discipline. This knowledge is now safe: nobody will be coming to claim it.
 - . {} C'est lourd, une armure de combat. | Combat armor sure is heavy.
 = gens
 Elles figurent à l'inventaire, dans la colonne "divers". Nous les inviterons à sortir. Si elles refusent, le Codex prévoit une seconde invitation, plus chaude. | They're on the inventory, under "miscellaneous". We will invite them to leave. If they decline, the Codex provides for a second invitation. A warmer one.

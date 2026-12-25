@@ -78,7 +78,13 @@ Basile m'a envoyé une lettre d'excuses. Onze fautes ! Mais il y a mis du coeur.
 - lits_morts {$LITS=1; $PROG=14} L'Abri 47 a quarante-trois lits libres. | Vault 47 has forty-three beds free.
 - lits_pris {$LITS=1; x(global_var($PROG) == 15 or global_var($PROG) == 19)} L'Abri 47 est fermé. La Confrérie l'a pris. | Vault 47 is closed. The Brotherhood took it.
 - nom {$LITS=0} Neuf-Cents ? | Nine Hundred?
+- blaise {$GOUL=5} Vous avez eu de la visite, il paraît. | I hear you've had a visitor.
 - . {} C'est l'intention qui compte. | It's the thought that counts.
+= regle
+En règle ? Avec le tampon ? ... Elle montre une valise, derrière la porte. Elle est faite depuis le 23 octobre 2077. "Dites-leur qu'on arrive. Et qu'on a déjà mangé." | In order? With the stamp? ... She points to a suitcase behind the door. It's been packed since October 23, 2077. "Tell them we're on our way. And that we've already eaten."
+- . {} Ils ont l'eau chaude. | They've got hot water.
++ accueil,retour,fini
+- regle {$LITS=5} L'Abri 47 a retrouvé votre dossier. Il est en règle. | Vault 47 has found your file. It's in order.
 @ BOHUBER | Hubert, réparateur | Hubert, repairman | Attention, je suis fragile ! | Careful, I come apart! | town | Hubert | Hubert
 ! Une goule en bleu de travail. Il a plus d'outils que de doigts. | A ghoul in overalls. He has more tools than fingers.
 * fini {$POMP=3}
@@ -132,7 +138,8 @@ Oui. J'étais le quarante-troisième, en fait. La porte se fermait. Une dame est
 - retour {} C'était élégant. | That was gallant.
 = regret
 En cent soixante ans, je n'ai perdu que mes cheveux, mon nez et mes amis. Mais ce geste-là, je l'ai encore. Je me demande seulement si elle s'en est souvenue. | In a hundred and sixty years, all I've lost is my hair, my nose and my friends. But I still have that gesture. I only wonder whether she remembered it.
-- . {$BILL=0?1} Il y a encore une Vasseur, en bas. Je lui demanderai. | There's still a Vasseur down there. I'll ask her.
+- . {x(global_var($PROG) < 14 or global_var($PROG) == 17 or global_var($PROG) == 18); $BILL=0?1} Il y a encore une Vasseur, en bas. Je lui demanderai. | There's still a Vasseur down there. I'll ask her.
+- ment {x(global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19); $BILL=0?1} Il y avait encore une Vasseur, en bas. | There was still a Vasseur, down there.
 - . {} J'en suis sûr<^e>. | I'm sure she did.
 = dit
 Il enlève son chapeau. Une mèche part avec. "Et alors ? Elle savait ? On lui avait raconté ?" | He takes off his hat. A lock of hair goes with it. "Well? Did she know? Had they told her?"
@@ -160,6 +167,7 @@ Une belle journée, n'est-ce pas ? J'ai raconté l'histoire aux enfants. Enfin, 
 = lit
 On m'a offert le lit quarante-trois. J'y suis allé, avec mon ticket. Il y avait une dame derrière moi. Elle n'avait pas de chapeau, mais enfin... J'ai dit : "Après vous." | They offered me bed forty-three. I went, with my ticket. There was a lady behind me. She had no hat, but still... I said: "After you."
 ? {$BILL=3} On m'a offert le lit quarante-trois. Il y avait une dame derrière moi. Cette fois, je l'ai bousculée. ... Le matelas est excellent. Je ne dors pas. | They offered me bed forty-three. There was a lady behind me. This time I shoved her. ... The mattress is excellent. I don't sleep.
+- ticket {$BILL=0} Ce n'est pas la première fois. | It's not the first time.
 - dit {$BILL=2} J'ai parlé à la descendante de l'autre dame. | I spoke to the other lady's descendant.
 - ment {$BILL=1} Au sujet de l'autre dame... | About the other lady...
 - . {} Après vous. | After you.

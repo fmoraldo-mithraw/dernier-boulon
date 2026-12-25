@@ -17,13 +17,14 @@ Alors ? Dis-moi que c'est une cave à vin. | Well? Tell me it's a wine cellar.
 - mensonge {} Un vieux dépôt. Vide. [Mentir.] | An old storeroom. Empty. [Lie.]
 - . {} Je t'en parlerai plus tard. | I'll tell you later.
 = vu_tard {$PORTE:=3; $DIT:=1; xp 100}
-Un abri, hein ? J'ai compris quand ils sont montés me demander où était la douche. Tu aurais pu prévenir. J'aurais augmenté les prix avant. | A Vault, eh? I worked that out when they came up and asked me where the shower was. You could have warned me. I'd have raised my prices first.
+Un abri, hein ? J'ai compris quand ils sont montés me demander où était la douche. Tu aurais pu prévenir. J'aurais augmenté les prix avant. | A Vault, eh? I figured that out when they came up and asked me where the shower was. You could have warned me. I'd have raised my prices first.
 ? {$PROG=14} Je sais. On est descendus quand ça n'a plus bourdonné. Je ne te demande pas ce que tu y as fait. Ne me demande pas ce qu'on a remonté. | I know. We went down when the humming stopped. I won't ask what you did there. Don't ask what we brought back up.
 ? {$PROG=17} Tu l'as lu à voix haute dans mon puits. J'avais la bouche pleine. La prochaine fois, commence par le maire. | You read it out loud in my well. I had my mouth full. Next time, start with the mayor.
 ? {$PROG=19} Un abri ? Tes amis m'ont dit qu'il n'y avait personne. Et toi ? ... Ne réponds pas. J'ai déjà rincé le puits. | A Vault? Your friends told me there was nobody. And you? ... Don't answer. I've already rinsed the well.
 - . {} Voilà. | That's that.
 = vide_plein
 Ton dépôt vide a mangé toute ma soupe. Quarante-trois assiettes. Tu te souviens des cinquante dollars que je t'ai donnés pour ta franchise ? | Your empty storeroom ate all my soup. Forty-three bowls. Remember the fifty dollars I gave you for being honest?
+? {$PROG=17} Ton dépôt vide m'a parlé pendant une heure, dans mon propre puits. Tu te souviens des cinquante dollars que je t'ai donnés pour ta franchise ? | Your empty storeroom talked to me for an hour, out of my own well. Remember the fifty dollars I gave you for being honest?
 - . {c>=100; caps -100; $DIT:=1; karma 5} Voilà cent dollars. Avec les intérêts. | Here's a hundred. With interest.
 - . {$DIT:=1; karma -5} Il était vide quand je suis passé<^e>. | It was empty when I looked.
 = verite {$DIT:=1; $PORTE:=3; $PROG=10?1; caps 100; xp 300; karma 15}
@@ -77,7 +78,7 @@ On s'est fait piller, jeudi. Très poliment. Ils m'ont rendu le double de ma pro
 - . {} Au revoir. | Goodbye.
 = dessous
 Des goules. SOUS le village. On ne les voit pas, on ne les sent pas, et la nuit on entend tondre un gazon. ... C'est les meilleurs voisins qu'on ait jamais eus. Ne leur répète pas. | Ghouls. UNDER the village. We can't see them, we can't smell them, and at night we hear somebody mowing a lawn. ... They're the best neighbors we've ever had. Don't tell them I said so.
-? {$LITS=5} Des goules, en bas, avec des formulaires. Il paraît qu'elles répondent "tout à fait satisfait". Elles font baisser nos tarifs. | Ghouls, down there, filling out forms. I'm told they answer "completely satisfied". They're driving our rates down.
+? {$LITS=5; $PROG=13} Des goules, en bas, avec des formulaires. Il paraît qu'elles répondent "tout à fait satisfait". Elles font baisser nos tarifs. | Ghouls, down there, filling out forms. I'm told they answer "completely satisfied". They're driving our rates down.
 - retour {} Autre chose. | Something else.
 - . {} Au revoir. | Goodbye.
 = phrase {mark 28}
@@ -86,13 +87,13 @@ J'ai dit ça, moi ? "Et en plus" ? C'était important ? ... Alors, j'avais sûre
 - . {} Je transmettrai. | I'll pass it on.
 = neuf
 Assieds-toi. Tu veux la version courte, ou tu as une soirée devant toi ? | Have a seat. Do you want the short version, or have you got all evening?
-? {$EAU=1} Assieds-toi. Ce qu'il y a de neuf ? Rien que du bon. On a perdu deux brahmines, un toit et la recette du mois. Quelle belle semaine. | Have a seat. What's new? Nothing but good things. We lost two brahmin, a roof and the month's takings. What a lovely week.
+? {$EAU=1} Assieds-toi. Ce qu'il y a de neuf ? Rien que du bon. On a perdu deux brahmines, un toit et la recette du mois. Quelle belle semaine. | Have a seat. What's new? Nothing but good things. We lost two brahmin, a roof and the month's take. What a lovely week.
 ? {$DOSE=6} Assieds-toi. Le conseil vient de finir : quatre minutes, à l'unanimité, et on s'est embrassés. Je ne sais plus ce qu'on a voté. J'ai signé. | Have a seat. The council's just finished: four minutes, unanimous, and everybody hugged. I can't remember what we voted on. I signed it.
 - voisins {x(global_var($MANNE) >= 1 or global_var($RAID) >= 1 or global_var($VIS) >= 1 or global_var($PRUD) >= 1)} Et les voisins ? | What about the neighbors?
 - vide_plein {$PORTE=3; $DIT=0; x(global_var($PROG) == 12 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 17)} Pour ce dépôt vide... | About that empty storeroom...
 - pillards {x(global_var($RAID) == 1 or global_var($RAID) == 4 or global_var($RAID) == 5)} Et du côté du Péage ? | And over at the Tollhouse?
-- dessous {x(global_var($LITS) == 2 or global_var($LITS) == 5)} Et l'abri, il est de nouveau habité ? | So there's somebody in the Vault again?
-- phrase {fresh 28; x(global_var($PROG) == 12 or global_var($PROG) >= 15)} L'autre jour, au puits, tu disais : "Et en plus..." | The other day, at the well, you were saying: "And what's more..."
+- dessous {$PORTE>=3; x(global_var($LITS) == 2 or global_var($LITS) == 3 or global_var($LITS) == 5)} Et là-dessous, il y a du monde ? | Anybody living down there?
+- phrase {$IRIS=0; fresh 28; x((global_var($ONCE) bwand 134217728) != 0 and (global_var($PROG) == 12 or global_var($PROG) == 16 or global_var($PROG) == 18))} L'autre jour, au puits, tu disais : "Et en plus..." | The other day, at the well, you were saying: "And what's more..."
 - bos {$PORTE>=1; $BOS<3} Et ces types en armure ? | What about those fellows in armor?
 - apres {$PROG>=10} Comment va le village ? | How's the village?
 - petition {$PETI=0} C'est quoi, cette feuille avec des croix ? | What's that sheet with all the X's on it?
@@ -149,7 +150,7 @@ Parties ! Enfin ! On va fêter ça ! ... Dis, tu ne sais pas qui répare les pom
 +Firmin
 = abri
 Des gens enfermés depuis cent soixante ans, qui n'ont jamais rien acheté ? Quarante-trois clients neufs ? Dis-moi... ils font quelle pointure ? | People locked up for a hundred and sixty years who've never bought anything? Forty-three brand new customers? Tell me... what shoe size are they?
-? {x(global_var($PROG) == 14 or global_var($PROG) == 19)} Quarante-trois clients, et pas un seul n'aura rien acheté. J'avais commandé des chaussettes. | Forty-three customers, and not one of them ever bought a thing. I'd ordered socks.
+? {x(global_var($PROG) == 14 or global_var($PROG) == 19)} Quarante-trois clients, et pas un seul n'aura acheté quoi que ce soit. J'avais commandé des chaussettes. | Forty-three customers, and not one of them ever bought a thing. I'd ordered socks.
 - abri2 {$LEO=3; $PROG!=14; $PROG!=19} C'est eux qui ont attiré Léo en bas. | They're the ones who lured Léo down there.
 - retour {} Autre chose. | Something else.
 = abri2
@@ -229,7 +230,7 @@ Ton grand-père ? ... Il a payé l'eau avec des capsules. Ma mère les a gardée
 - ancetre {} C'était mon grand-père. | He was my grandfather.
 +Leo
 = jouet
-Il était au pied de l'échelle, tout neuf, avec une étiquette bleue. Je suis descendu voir s'il y en avait d'autres. | It was at the foot of the ladder, brand new, with a blue tag on it. I went down to see if there were anymore.
+Il était au pied de l'échelle, tout neuf, avec une étiquette bleue. Je suis descendu voir s'il y en avait d'autres. | It was at the foot of the ladder, brand new, with a blue tag on it. I went down to see if there were any more.
 - retour {} Et il y en avait ? | And were there?
 - . {} Garde-le bien. | Hang on to it.
 + accueil,retour
