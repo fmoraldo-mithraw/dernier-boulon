@@ -36,7 +36,7 @@ public static class Villages {
   House(t,"ware",96,112,112,126,104,126); t.S(2313,104,115); t.S(39,104,117); t.S(5,99,114); t.S(222,109,114); t.S(396,98,122); t.Put(0,188,110,118); t.Put(0,197,107,113); t.S(4,102,121); t.S(663,101,122);
   // the barrier across the road
   for(int y=92;y<=113;y++) if(y<101||y>104) t.Put(3,y%2==0?144:145,84,y); t.S(1,85,100); t.S(1,85,106); t.S(398,83,99); t.S(396,83,107); t.S(286,82,98); t.S(323,72,92); t.S(326,120,100);
-  t.S(612,92,92,0,false); t.S(401,95,88); t.S(402,97,90); t.S(178,99,88); Board=t.S(596,88,98); t.S(384,98,107);   // the post, for the third reminder
+  t.S(612,92,92,0,false); t.S(401,95,88); t.S(402,97,90); t.S(178,99,88); Board=t.S(596,88,98); t.S(141,98,107);   // the post, for the third reminder
   return t; }
  public static void Run(){ Prog.Learn(); TownBuild.Street=Prog.Kit.Streets.Kinds().FirstOrDefault(k=>Prog.Kit.Streets.Best(k,0).Worn); int i=0; foreach(var t in new[]{VisAVis(),Providence(),Tollhouse()}){ foreach(var l in t.Log.Where(l=>l.Contains("False")||l.StartsWith("LOT"))) Console.WriteLine(l); Grid.Shot(t.M,0,"shots/n"+(i++)+".png",1900,1200,H(98,102),0.75f,false,10); } }
 }
