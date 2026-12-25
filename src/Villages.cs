@@ -21,7 +21,7 @@ public static class Villages {
   t.S(398,86,105); t.S(396,107,101); t.S(298,136,97); t.S(292,86,98); t.S(292,106,109); Letters1=t.S(596,92,99); Letters2=t.S(596,92,108); t.S(383,136,103);
   return t; }
 
- public static Town Providence(){ var t=Ground("PROVID.MAP",33,50,103,new[]{(66,60,3),(150,100,4),(50,120,2),(100,158,3)},new[]{("Garden, DESRT11",76,70),("Garden, COAST9 3",98,118),("Garden, DESERT9",90,142),("Shed, DESERT6",146,70)},false);   // gardens everywhere: nobody here has ever had to eat them
+ public static Town Providence(){ var t=Ground("PROVID.MAP",33,50,103,new[]{(66,60,3),(150,100,4),(50,120,2),(100,158,3)},new[]{("Garden, DESRT11",76,70),("Garden, COAST9 3",98,118),("Garden, DESERT9",90,142),("Shed, DESERT6",140,66)},false);   // gardens everywhere: nobody here has ever had to eat them
   // Paved lanes as in Vault City: the avenue, a lane in front of the southern row (an adobe door only fits a front wall), two lanes that join them, and the walk up to the hall.
   t.Paths((28,100,158,105),(64,126,129,131),(64,106,69,125),(124,106,129,125),(102,90,107,99));   // the kerb runs along the front walls: a door opens on the lane
   // the hall of merit
@@ -34,7 +34,7 @@ public static class Villages {
   t.S(286,60,113); t.S(206,55,116,0,false); t.S(612,58,117,0,false); t.S(298,104,60);
   return t; }
 
- public static Town Tollhouse(){ var t=Ground("PEAGE.MAP",47,56,103,new[]{(70,60,3),(140,70,3),(150,130,3),(62,132,2)},new[]{("2 tents, DESERT5",88,80),("Junk, DESERT7",126,86),("Corral, DESERT6",96,140),("4 tents, COAST8",108,60),("Junk, COAST9",136,78)},true);
+ public static Town Tollhouse(){ var t=Ground("PEAGE.MAP",47,56,103,new[]{(70,60,3),(140,70,3),(150,130,3),(62,132,2)},new[]{("2 tents, DESERT5",88,80),("Junk, DESERT7",126,86),("Corral, DESERT6",96,140),("4 tents, COAST8",108,64),("Junk, COAST9",136,78)},true);
   House(t,"ware",96,112,112,126,102,112); t.S(2313,104,115); t.S(39,104,117); t.S(5,99,114); t.S(222,109,114); t.S(396,98,122); t.Put(0,188,110,118); t.Put(0,197,107,113); t.S(4,102,121); t.S(663,101,122);
   // the barrier across the road
   for(int y=92;y<=113;y++) if(y<101||y>104) t.Put(3,y%2==0?144:145,84,y); t.S(1,85,100); t.S(1,85,106); t.S(398,83,99); t.S(396,83,107); t.S(286,82,98); t.S(323,72,92); t.S(326,120,100);
