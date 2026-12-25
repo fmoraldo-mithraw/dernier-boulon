@@ -23,7 +23,7 @@ public static class Quarters {
 
  // ---- Last Bolt: the workers' street
  public static List<MapObject> Holes=new List<MapObject>();
- public static Town Rivets(){ var t=Ground("RIVETS.MAP",51,100,46,new[]{(60,112,3),(136,60,3),(150,92,3),(64,74,2)},new[]{("2 tents, COAST12",136,100)},(100,40,100,160));   // those the factory has not housed yet
+ public static Town Rivets(){ var t=Ground("RIVETS.MAP",51,100,46,new[]{(60,112,3),(136,60,3),(150,92,3),(64,74,2)},new[]{("2 tents, DESERT5",124,116)},(100,40,100,160));   // those the factory has not housed yet
   House(t,"shack",74,56,88,68,88,62); Fit(t,74,56,88,68,1); House(t,"patched",74,74,88,86,88,80); Fit(t,74,74,88,86,0); House(t,"shack",74,92,88,104,88,98); Fit(t,74,92,88,104,1); House(t,"patched",74,110,88,122,88,116); Fit(t,74,110,88,122,2);
   House(t,"patched",112,56,126,68,112,62); Fit(t,112,56,126,68,3); House(t,"shack",112,76,126,88,112,82); Fit(t,112,76,126,88,0); House(t,"brickworn",112,96,126,108,112,102); Fit(t,112,96,126,108,2);
   // the graveyard, at the end of the street: many holes, and nobody in them
@@ -32,7 +32,7 @@ public static class Quarters {
   return t; }
 
  // ---- Loggerheads: the dead end where the road stops
- public static Town Zero(){ var t=Ground("ZERO.MAP",61,48,107,new[]{(70,64,3),(136,84,3),(130,132,3),(60,140,2),(112,70,2)},new[]{("Junk, DESERT7",120,122),("Rocks and bones, DESERT5",76,136),("2 tents, DESERT5",100,72),("2 tents, COAST12",102,140)},(40,103,104,103));   // no side, no house: tents
+ public static Town Zero(){ var t=Ground("ZERO.MAP",61,48,107,new[]{(70,64,3),(136,84,3),(130,132,3),(60,140,2),(112,70,2)},new[]{("Junk, DESERT7",120,122),("Rocks and bones, DESERT5",76,136),("2 tents, DESERT5",100,72),("2 tents, COAST12",96,140)},(40,103,104,103));   // no side, no house: tents
   House(t,"brickworn",60,84,72,96,66,96); Fit(t,60,84,72,96,1); House(t,"patched",80,84,92,96,86,96); Fit(t,80,84,92,96,2); House(t,"brickworn",60,113,72,125,66,113); Fit(t,60,113,72,125,1); House(t,"patched",80,113,92,125,86,113); Fit(t,80,113,92,125,2);
   House(t,"plaster",112,92,126,106,112,99); Fit(t,112,92,126,106,0);   // number zero, right across the road
   Fence(t,42,94,103,60,64); Pen(t,98,114,110,124,104);                 // the fence stops, and so does the quarrel; the slaver's pen
@@ -60,7 +60,7 @@ public static class Quarters {
  public static readonly int[] Lift={H(100,93),H(101,89),H(101,89)}; public static List<MapObject> Lifts=new List<MapObject>(); public static MapObject Toaster;
  static void Wall(Town t,int x0,int y0,int x1,int y1){ var w=BuildingTemplates.DrawWall(t.M,t.E,T.Db,t.Styles.First(z=>z.Family=="base"),H(x0,y0),H(x1,y1),t.Styles); t.Log.Add("wall "+w.Done+" "+w.Message); }
  public static Town Bunker(){ var t=Ground("BUNKER.MAP",81,60,120,new[]{(66,70,3),(146,100,3),(120,146,3),(56,96,2)},new (string,int,int)[0]);
-  House(t,"base",92,82,108,96,100,96); Many(t,false,(141,100,90)); Lifts.Add(t.S(38,101,87)); t.S(1606,112,82); t.S(286,87,116); Many(t,true,(292,88,100),(292,112,100),(401,111,90),(402,112,92),(396,90,92));
+  House(t,"base",92,82,108,96,100,96); Many(t,false,(141,100,90)); Lifts.Add(t.S(38,101,87)); t.S(286,87,116); Many(t,true,(292,88,100),(292,112,100),(401,111,90),(402,112,92),(396,90,92));
   for(int y=104;y<=122;y++) if(y<111||y>115) t.Put(3,y%2==0?144:145,86,y);
   for(int e=1;e<=2;e++){ t.M.EnsureElevation(e); t.E=e; t.House("base",70,72,130,124); Wall(t,70,92,130,92); Wall(t,70,104,130,104); foreach(int x in new[]{90,112}){ Wall(t,x,72,x,92); Wall(t,x,104,x,124); } foreach(int x in new[]{80,101,121}){ t.Door(x,92); t.Door(x,104); } }
   // level 1: training, lift, armoury / bunks, mess hall, infirmary
