@@ -2,7 +2,7 @@ using System; using System.IO; using System.Linq; using System.Collections.Gener
 /// Reads the bilingual dialogue files of content/. Texts stay together as "fr¦en" until they are written.
 public class Talker { public D D; public string Kind="", Shown="", Look=""; }
 public static class Dsl {
- public static readonly Dictionary<string,int> G=new Dictionary<string,int>{ ["RATS"]=680,["LEO"]=681,["PORTE"]=684,["PROG"]=685,["DOSE"]=686,["DOSSIER"]=687,["IRIS"]=688,["CUISINE"]=689,["LOG"]=690,["JOS"]=691,["FERDI"]=679,["EAU"]=677,["DIT"]=676,["ETHIQUE"]=675,["IRISP"]=674,["PAYE"]=673,["BOS"]=672,["LETTRES"]=666,["VIS"]=667,["LAZ"]=668,["MANNE"]=669,["PRUD"]=665,["RAID"]=664,["BILAN"]=663,["FICHE"]=662,["AVEU"]=661,["CONH"]=660,["CONA"]=659,["HLOG"]=671,["HDOS"]=670,["PLAN"]=658 };
+ public static readonly Dictionary<string,int> G=new Dictionary<string,int>{ ["RATS"]=680,["LEO"]=681,["PORTE"]=684,["PROG"]=685,["DOSE"]=686,["DOSSIER"]=687,["IRIS"]=688,["CUISINE"]=689,["LOG"]=690,["JOS"]=691,["FERDI"]=679,["EAU"]=677,["DIT"]=676,["ETHIQUE"]=675,["IRISP"]=674,["PAYE"]=673,["BOS"]=672,["LETTRES"]=666,["VIS"]=667,["LAZ"]=668,["MANNE"]=669,["PRUD"]=665,["RAID"]=664,["BILAN"]=663,["FICHE"]=662,["AVEU"]=661,["CONH"]=660,["CONA"]=659,["HLOG"]=671,["HDOS"]=670,["PLAN"]=658,["MANNEJ"]=657,["RAIDJ"]=656,["ONCE"]=655,["IGUA"]=654,["GOUL"]=653,["SEPA"]=652,["CAGE"]=651,["FILA"]=650,["SAVO"]=649,["APPR"]=648,["SUBT"]=647,["BUNK"]=646,["GPAI"]=645,["RECR"]=644,["PETI"]=643,["POMP"]=642,["BILL"]=641 };
  public static readonly Dictionary<string,int> Items=new Dictionary<string,int>(), Numbers=new Dictionary<string,int>();
  public static string Both(string s){ int i=s.IndexOf(" | "); if(i<0) throw new Exception("no English: "+s); return s.Substring(0,i).Trim()+"¦"+s.Substring(i+3).Trim(); }
  static string Var(string s)=>Regex.Replace(s,@"\$([A-Z_]+)",m=>G.TryGetValue(m.Groups[1].Value,out int n)?n.ToString():Numbers.TryGetValue(m.Groups[1].Value,out n)?n.ToString():throw new Exception("no variable "+m.Value)).Replace("%","%"); static string Pids(string s)=>Regex.Replace(s,@"%([A-Z]+)",m=>Items[m.Groups[1].Value].ToString());
@@ -10,6 +10,7 @@ public static class Dsl {
  static CondOp Op(string s)=>s==">="?CondOp.AtLeast:s=="<="?CondOp.AtMost:s=="="?CondOp.Equal:s=="!="?CondOp.NotEqual:s=="<"?CondOp.LessThan:CondOp.MoreThan;
  class Parts { public List<DialogueCondition> If=new List<DialogueCondition>(); public List<DialogueAction> Do=new List<DialogueAction>(); public int Iq=int.MinValue; public object[] All=>If.Cast<object>().Concat(Do).ToArray(); }
  static DialogueAction Run(string code)=>new DialogueAction{Kind=ActionKind.RunScript,Text=code};
+ static DialogueCondition Fresh(string bit)=>new DialogueCondition{Kind=CondKind.Script,Text="((global_var("+G["ONCE"]+") bwand "+(1<<int.Parse(bit))+") == 0)"}; static DialogueAction Mark(string bit)=>Run("set_global_var("+G["ONCE"]+", global_var("+G["ONCE"]+") bwor "+(1<<int.Parse(bit))+");");
  static Parts Read(string body,bool tests){
   var p=new Parts(); foreach(string raw in body.Split(';')){ string w=raw.Trim(); if(w.Length==0) continue; Match m; string[] a=w.Split(' ');
    if(w=="met"){ if(tests) p.If.Add(C.Met(true)); else p.Do.Add(A.Met()); }
@@ -18,7 +19,11 @@ public static class Dsl {
    else if(a[0]=="area"&&a[1][0]=='$') p.Do.Add(new DialogueAction{Kind=ActionKind.MarkArea,Ref=Numbers[a[1].Substring(1)],Value=1});
    else if(a[0]=="area") p.If.Add(new DialogueCondition{Kind=CondKind.InTown,Ref=int.Parse(a[1]),Op=CondOp.Equal,Value=1});
    else if(w.StartsWith("x(")) p.If.Add(new DialogueCondition{Kind=CondKind.Script,Text=Pids(Var(w.Substring(1)))});
-   else if(w=="x$PAYE:=today") p.Do.Add(new DialogueAction{Kind=ActionKind.SetGlobal,Ref=G["PAYE"],Script="(game_time / 864000)"});
+   else if((m=Regex.Match(w,@"^x\$([A-Z]+):=today$")).Success) p.Do.Add(new DialogueAction{Kind=ActionKind.SetGlobal,Ref=G[m.Groups[1].Value],Script="(game_time / 864000)"});
+   // What pays only once: one bit of GVAR 655 for each. once 3 100 = 100 experience, the first time; fresh 3 = not done yet; mark 3 = done.
+   else if(a[0]=="once"){ var x=A.Xp(int.Parse(a[2])); x.When.Add(Fresh(a[1])); p.Do.Add(x); p.Do.Add(Mark(a[1])); }
+   else if(a[0]=="fresh") p.If.Add(Fresh(a[1])); else if(a[0]=="mark") p.Do.Add(Mark(a[1]));
+   else if(w=="vanish1") p.Do.Add(Run("add_timer_event(self_obj, 1, 52);"));
    else if(a[0]=="xp") p.Do.Add(A.Xp(int.Parse(a[1]))); else if(a[0]=="caps") p.Do.Add(A.Caps(int.Parse(a[1]))); else if(a[0]=="karma") p.Do.Add(A.Karma(int.Parse(a[1])));
    else if(a[0]=="give") p.Do.Add(A.Give(Pid(a[1]),int.Parse(a[2]))); else if(a[0]=="take") p.Do.Add(A.Take(Pid(a[1]),int.Parse(a[2])));
    else if(a[0]=="msg") p.Do.Add(A.Msg(w.Substring(4).Replace("^","¦")));
@@ -36,13 +41,13 @@ public static class Dsl {
   return p; }
  static string To(string t)=>t=="."?null:t;
  public static List<Talker> Load(IDictionary<string,D> old){
-  var all=new List<Talker>(); foreach(string file in Directory.GetFiles("content","??_*.txt").OrderBy(f=>f)){ D d=null; Talker who=null; string node=null,attach=null; bool wants=false; var grown=new Dictionary<(D d,string id),int>(); int line=0;
+  var all=new List<Talker>(); foreach(string file in Directory.GetFiles("content","??_*.txt").OrderBy(f=>f)){ D d=null; Talker who=null; string node=null,attach=null; bool wants=false; var grown=new Dictionary<(D d,string id),int>(); var added=new HashSet<DialogueNode>(); int line=0;
    foreach(string raw in File.ReadAllLines(file)){ line++; string s=raw.TrimEnd(); if(s.Length==0) continue; try {
     if(wants){ d.ids[node].NpcText=Both(s); wants=false; continue; }
-    if(s[0]=='@'){ var f=s.Substring(1).Split('|').Select(z=>z.Trim()).ToArray(); d=new D(f[0],f[1],f[3]+"¦"+f[4]); d.Name2=f[2]; who=new Talker{D=d,Kind=f[5],Shown=f[6]+"¦"+f[7]}; d.HostileVar=f[5]=="none"||f[5]=="iris"?-1:f[5]=="bos"?7:M.Hostile; all.Add(who); continue; }
+    if(s[0]=='@'){ var f=s.Substring(1).Split('|').Select(z=>z.Trim()).ToArray(); d=new D(f[0],f[1],f[3]+"¦"+f[4]); d.Name2=f[2]; who=new Talker{D=d,Kind=f[5],Shown=f[6]+"¦"+f[7]}; d.HostileVar=f[5]=="none"||f[5]=="iris"?-1:f[5]=="bos"||f[5]=="fort"?7:f[5]=="slaver"?5:M.Hostile; all.Add(who); continue; }
     if(s[0]=='!'){ who.Look=Both(s.Substring(1)); continue; }
     if(s[0]=='+'&&char.IsUpper(s[1])){ d=old[s.Substring(1).Trim()]; foreach(var k in d.ids) grown[(d,k.Key)]=k.Value.Replies.Count; continue; }
-    string rest=s.Substring(1).Trim(); if(s[0]=='+'){ attach=rest; foreach(string z in rest.Split(',')) if(!d.ids.ContainsKey(z)) throw new Exception("no node "+z); continue; }
+    string rest=s.Substring(1).Trim(); if(s[0]=='+'){ attach=rest; foreach(string z in rest.Split(',')){ if(!d.ids.ContainsKey(z)) throw new Exception("no node "+z); if(who!=null&&who.D==d) added.Add(d.ids[z]); } continue; }
     int open=rest.IndexOf('{'),shut=rest.IndexOf('}'); string head=open<0?rest:rest.Substring(0,open).Trim(), body=open<0?"":rest.Substring(open+1,shut-open-1), text=open<0?"":rest.Substring(shut+1).Trim();
     if(s[0]=='*') d.Start(head,Read(body,true).If.ToArray());
     else if(s[0]=='='){ if(d.ids.ContainsKey(head)) throw new Exception("twice "+head); node=attach=head; var p=Read(body,false); if(p.If.Count>0) throw new Exception("test in a node"); d.N(head,"",p.Do.ToArray()); wants=true; }
@@ -50,6 +55,8 @@ public static class Dsl {
     else if(s[0]=='-'){ var p=Read(body,false); d.R(attach,Both(text),To(head),p.All,p.Iq!=int.MinValue?p.Iq:head=="."?0:4); }
     else if(s[0]=='~'){ var h=head.Split(' '); var t=h[0].Split('/'); var p=Read(body,false); d.Roll(attach,Both(text),int.Parse(h[1]),int.Parse(h[2]),To(t[0]),To(t[1]),p.All); }
     else throw new Exception("line?"); } catch(Exception e){ throw new Exception(file+":"+line+": "+e.Message+"\n"+s+"\n"+e.StackTrace); } }
+   // Answers added to a node that has its goodbye go above it.
+   foreach(var n in added){ var bye=n.Replies.FirstOrDefault(r=>r.Conditions.Count==0&&r.Actions.Count==0&&r.Check==CheckKind.None&&n.Replies.IndexOf(r)<n.Replies.Count-1); var home=all.Select(z=>z.D).First(z=>z.ids.ContainsValue(n)); if(bye!=null) home.Later(()=>{ if(bye.Target==-1){ n.Replies.Remove(bye); n.Replies.Add(bye); } }); }
    // In a talk that already was there the goodbye stays last.
    foreach(var k in grown){ var home=k.Key.d; var r=home.ids[k.Key.id].Replies; if(r.Count==k.Value||k.Value==0) continue; int bye=k.Value-1; home.Later(()=>{ if(r[bye].Target==-1){ var last=r[bye]; r.RemoveAt(bye); r.Add(last); } }); } }
   // Someone who hardly speaks can leave every talk too.

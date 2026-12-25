@@ -1,0 +1,38 @@
+@ BOCOLIN | Colin, apprenti pillard | Colin, apprentice raider | Oh non oh non oh non ! | Oh no oh no oh no! | goes | Colin | Colin
+! Un tout jeune pillard. Il a une armure trop grande, et un pistolet qu'il tient par le mauvais bout. | A very young raider. His armor is too big, and he's holding his pistol by the wrong end.
+* fini {$APPR=2}
+* retour {met}
+* accueil
+= accueil {met; $APPR=0?1}
+Haut les mains ! ... S'il vous plaît. ... Vous pouvez les baisser, si ça tire dans les épaules. | Hands up! ... Please. ... You can put them down if it hurts your shoulders.
+= retour
+C'est encore moi. La bourse ou... la bourse. Je n'ai pas de balles. | It's me again. Your money or... your money. I haven't got any bullets.
++ accueil,retour
+- quoi {} C'est ta première fois ? | Is this your first time?
+- donne {c>=10; caps -10; $APPR:=2; xp 250; karma 5} [Lever les mains. Lui donner 10 $.] | [Put your hands up. Give him $10.]
+~ vole/vole_non 10 10 {} [Lui voler son pistolet pendant qu'il parle.] | [Steal his pistol while he's talking.]
+- acier {$RECR=1} Tu sais que la Confrérie recrute ? Elle fournit l'armure. | You know the Brotherhood's recruiting? They supply the armor.
+- . {} Travaille ta voix. | Work on your voice.
+= quoi
+La onzième. Le premier m'a donné une claque. La deuxième m'a donné une soupe. Si je ne rapporte rien, la capitaine dit que c'est moi qu'on vendra à la Fosse. Elle dit ça gentiment. | The eleventh. The first one slapped me. The second one gave me soup. If I don't bring anything back, the captain says I'm the one they'll sell in the Den. She says it kindly.
+- maman {} Et tes parents ? | What about your parents?
+- retour {} Dur métier. | Tough trade.
+= maman
+Pillards tous les deux. Papa a fait l'attaque de la caravane de Redding. Il en parle à chaque repas. Moi, je voulais élever des brahmines. | Both raiders. Dad was in on the Redding caravan job. He brings it up at every meal. I wanted to raise brahmin.
+- retour {} La famille, c'est lourd. | Family's a burden.
+= donne
+Il regarde les dix dollars, et sa main, et les dix dollars. "J'ai VOLE quelqu'un ! ... Merci ! Enfin, non, pas merci. Tremblez !" Il court le montrer aux autres. Il revient. "Vous voulez un reçu ?" | He looks at the ten dollars, and his hand, and the ten dollars. "I ROBBED somebody! ... Thank you! I mean, no, not thank you. Tremble!" He runs off to show the others. He comes back. "Would you like a receipt?"
+- . {} [Trembler.] | [Tremble.]
+= vole {$APPR:=2; give 8 1; xp 300; karma -5}
+Vous m'avez... C'est MON pistolet ! Comment vous avez fait ? ... Attendez, je prends des notes. Donc, on parle, et pendant ce temps, l'autre main. C'est la meilleure leçon que j'aie jamais eue. | You just... That's MY pistol! How did you do that? ... Wait, let me write this down. So you talk, and meanwhile, the other hand. That's the best lesson I ever had.
+- . {} De rien. | Don't mention it.
+= vole_non
+Vous cherchez quelque chose dans ma poche ? Il y a un biscuit. Vous pouvez en prendre la moitié. | Are you looking for something in my pocket? There's a biscuit. You can have half.
+- retour {} ... Merci. | ... Thanks.
+= acier {$APPR:=3; $RECR:=2; xp 400; vanish1}
+Une armure à MA taille ? Et on a le droit de prendre les affaires des gens, et ils disent que c'est pour les protéger ? Mais c'est exactement comme ici ! Avec un toit ! J'y vais ! Ne dites rien à papa. | Armor in MY size? And you get to take people's things, and say it's to protect them? But that's exactly like here! With a roof! I'm going! Don't tell Dad.
+- . {} Ils vont t'adorer. | They'll love you.
+= fini
+J'ai eu ma première attaque ! Une dame ! Elle m'a tout donné, et puis elle m'a recousu un bouton. | I pulled off my first robbery! A lady! She gave me everything she had, and then she sewed a button back on for me.
+- acier {$RECR=1} Tu sais que la Confrérie recrute ? | You know the Brotherhood's recruiting?
+- . {} Tu es un monstre. | You're a monster.

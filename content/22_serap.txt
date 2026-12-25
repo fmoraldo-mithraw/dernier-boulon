@@ -11,7 +11,7 @@ Vous revoilà. J'ai augmenté les prix, pour vous donner une seconde chance de l
 - poincon {$MANNE<3} Ce cuivre porte le poinçon de Dernier Boulon. | This copper bears Last Bolt's stamp.
 - jouets {} D'où viennent ces jouets ? | Where do these toys come from?
 - rapport {l1=1; i%RAPP=0; $BILAN<2} Donnez-moi ce rapport. | Give me that report.
-- secher {$MANNE>=3} Plus de livraisons ? | No more deliveries?
+- secher {$MANNE>=3; x((game_time / 864000) - global_var($MANNEJ) >= 2)} Plus de livraisons ? | No more deliveries?
 - . {} Que la grâce vous garde. | May grace keep you.
 = poincon {$MANNE=0?1}
 Portait. J'ai une lime. Vous n'imaginez pas le nombre de miracles qui arrivent avec une étiquette. | Used to. I've got a file. You wouldn't believe how many miracles turn up with a label on them.
@@ -24,13 +24,13 @@ De l'abri. J'écris un rapport par mois : "Gratitude : néant." En échange, ils
 - . {} Ingénieux. | Ingenious.
 = rapport
 Mon double ? Trois cents dollars. C'est un document historique : vingt ans sans un seul merci. | My copy? Three hundred dollars. It's a historical document: twenty years without a single thank you.
-- rapport_ok {c>=300; caps -300; give %RAPP 1; xp 200} Tenez. | Here.
+- rapport_ok {c>=300; caps -300; give %RAPP 1; once 5 200} Tenez. | Here.
 ~ rapport_ok2/rapport_non 14 0 {} Donnez-le-moi, ou je dis merci. Très fort. Devant témoins. | Hand it over, or I'll say thank you. Very loudly. In front of witnesses.
 - . {} Plus tard. | Later.
 = rapport_ok
 Un plaisir. Ne le prêtez à personne, ça se vend. | A pleasure. Don't lend it to anyone, it sells.
 - . {} Merci. | Thank you.
-= rapport_ok2 {give %RAPP 1; xp 400}
+= rapport_ok2 {give %RAPP 1; once 5 400}
 Vous n'oseriez pas ! ... Prenez-le. Et sortez à reculons, sans un mot aimable. | You wouldn't dare! ... Take it. And leave walking backwards, without a kind word.
 - . {} Sale type. | You creep.
 - . {} Au plaisir. | Pleased to meet you.

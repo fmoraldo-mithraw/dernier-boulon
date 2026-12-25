@@ -11,11 +11,12 @@ Toujours pas de numéro ? Méfiez-vous. Les gens sans opinion finissent toujours
 - pourquoi {} Pourquoi cette haine ? | Why all the hatred?
 - lettres {$LETTRES=0} C'est quoi, ce papier que vous serrez ? | What's that paper you're clutching?
 - sait {$LETTRES=2} Les lettres, c'est Célestin qui les écrit. | It's Célestin who writes the letters.
+- couple {x(global_var($SEPA) == 1 or global_var($SEPA) == 3)} Zoé quitte son Impair. Elle a besoin d'aide. | Zoé's leaving her Odd. She needs help.
 - raid {$CONH=0} Vous auriez besoin d'un service ? | Could you use a favor?
 - bete {iq -3} Gah ? | Guh?
 - . {} Je reste au milieu. | I'll stay in the middle.
 = bete
-Un indécis. Il y en a partout. | An undecided. They're everywhere.
+Un<^e> indécis<^e>. Il y en a partout. | An undecided. They're everywhere.
 - . {} Gah. | Guh.
 = pourquoi
 Les Impairs empoisonnent le puits, volent les poules et chantent le dimanche. Avant, on était un seul village. C'était affreux : on n'avait personne à qui en vouloir. | The Odds poison the well, steal chickens and sing on Sundays. We used to be a single village. It was awful: there was nobody to blame.
@@ -66,3 +67,7 @@ Et demandez un reçu. Au nom de l'école. | And get a receipt. Made out to the s
 = union
 Vous saviez qu'à Providence, ils numérotent leurs maisons en chiffres romains ? En chiffres ROMAINS ! C'est fou ce qu'on a de points communs, avec les Impairs, quand on déteste la même chose. | Did you know that in Providence they number their houses with Roman numerals? ROMAN numerals! It's amazing how much we have in common with the Odds, now that we hate the same thing.
 - . {} C'est beau, la paix. | Peace is a beautiful thing.
+= couple {$SEPA=3?4; $SEPA=1?2; caps 150; xp 150}
+Encore ? Enfin ! La pauvre petite. Voilà cent cinquante dollars. On les gardait pour l'école, mais une Paire qui revient, c'est plus instructif. Il y a eu des casseroles ? | Again? At last! Poor little thing. Here's a hundred and fifty dollars. We were keeping it for the school, but an Even coming home is more educational. Were there saucepans?
+- . {} Deux. | Two.
+- . {} Des assiettes, surtout. | Plates, mostly.

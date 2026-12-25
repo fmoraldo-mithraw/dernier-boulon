@@ -1,0 +1,118 @@
+@ BOZOE | Zoé, une Paire | Zoé, an Even | Zéphyrin ! Fais quelque chose d'impair ! | Zéphyrin! Do something odd! | town | Zoé | Zoé
+! Une Paire. Elle tient la main d'un Impair, et surveille la route pour savoir quand la lâcher. | An Even. She's holding an Odd's hand, and keeping an eye on the road to know when to let go of it.
+* union {$VIS=3}
+* fini {$SEPA>=5}
+* retour {met}
+* accueil
+= accueil {met}
+Ne le dites à personne : je suis du 2, il est du 3, et on s'aime depuis neuf ans. Aucun des deux côtés ne veut de nous. Alors on habite au zéro. | Don't tell anyone: I'm from number 2, he's from number 3, and we've been in love for nine years. Neither side will have us. So we live at number zero.
+= retour
+Chut. Si quelqu'un arrive, je lui jette une assiette. C'est convenu. | Shh. If anyone comes, I throw a plate at him. We've agreed on it.
++ accueil,retour
+- vivre {} Et vous vivez de quoi ? | What do you two live on?
+- paye {$SEPA=4; $SEPA:=5; caps -200; xp 500; karma 10} Voilà la récolte des deux côtés. Trois cents dollars. [En garder cent.] | Here's the take from both sides. Three hundred dollars. [Keep a hundred.]
+- garde {$SEPA=4; $SEPA:=6; xp 200; karma -15} Ils n'ont rien voulu donner. [Tout garder.] | They wouldn't give a cent. [Keep it all.]
+- . {} Tous mes voeux. | I wish you well.
+= vivre
+De notre séparation. Les deux côtés cotisent. Les Pairs paient pour que je rentre, les Impairs paient pour qu'il rentre. On se quitte en public, on pleure, on encaisse. C'est la cinquième fois. | Our break-up. Both sides chip in. The Evens pay for me to come home, the Odds pay for him to come home. We split up in public, we cry, we collect. This is our fifth time.
+- marche {} Et ils y croient ? | And they fall for it?
+- retour {} C'est ingénieux. | That's clever.
+= marche
+Dans ce pays, les gens n'ont rien pour réparer le puits. Mais pour empêcher deux personnes d'être heureuses, on trouve toujours cent cinquante dollars. Seulement, ils ne nous croient plus sur parole. Il faudrait quelqu'un de neutre. | Around here, people haven't a cent to fix the well. But to stop two people being happy, there's always a hundred and fifty dollars to be found. Trouble is, they've stopped taking our word for it. We need somebody neutral.
+- collecte {$SEPA=0?1} Je passe chez Hortense et chez Achille ? | Shall I call on Hortense and Achille?
+- retour {} J'admire. | I'm impressed.
+= collecte
+Dites-leur que c'est fini, que c'est laid, et que cette fois il y a eu des casseroles. Un tiers pour vous. | Tell them it's over, it's ugly, and this time there were saucepans involved. A third of it's yours.
+- . {} Je sais mentir. | I know how to lie.
+= paye
+Le compte y est ! Avec ça, on tient jusqu'à l'hiver. On se remettra ensemble en mars : il faut leur laisser le temps d'espérer. | It's all there! That'll get us through to winter. We'll get back together in March: you have to give them time to hope.
+- . {} C'est beau, l'amour. | Love is a beautiful thing.
+= garde
+Rien ? ... Alors, ils sont devenus tolérants. C'est la fin. Zéphyrin ! On va devoir travailler ! | Nothing? ... Then they've grown tolerant. We're finished. Zéphyrin! We're going to have to work!
+- . {} Courage. | Hang in there.
+= fini
+On s'est quittés mardi. C'était magnifique. Hortense m'a prise dans ses bras. Achille a prêté un mouchoir. Je crois que c'est le seul jour de l'année où ils sont vraiment gentils. | We broke up on Tuesday. It was magnificent. Hortense took me in her arms. Achille lent us a handkerchief. I think it's the only day of the year when they're truly kind.
+- . {} Vivement le prochain. | Can't wait for the next one.
+= union
+Ils ont fait la paix, vous savez ? Plus personne ne nous paie pour nous séparer. Du coup, on se dispute. Pour de vrai. Il laisse traîner ses bottes. Neuf ans que je n'avais rien remarqué. | They've made peace, did you hear? Nobody pays us to split up any more. So now we argue. For real. He leaves his boots lying about. Nine years, and I'd never noticed.
+- . {} La paix a toujours un prix. | Peace always has a price.
+@ BOZEPH | Zéphyrin, un Impair | Zéphyrin, an Odd | Zoé ! Là, ce n'est pas dans le scénario ! | Zoé! This isn't in the script! | town | Zéphyrin | Zéphyrin
+! Un Impair. Il a une bosse en forme d'assiette. | An Odd. He has a lump in the shape of a plate.
+* union {$VIS=3}
+* accueil
+= accueil {met}
+Elle vise bien, hein ? Au début, elle me ratait exprès. Puis un jour, Achille a dit que ça manquait de sincérité. | Good aim, hasn't she? In the beginning she'd miss on purpose. Then one day Achille said it lacked sincerity.
+- numero {} Pourquoi rester entre les deux camps ? | Why stay between the two sides?
+- malor {$CAGE<2} Et votre voisin, avec la cage ? | And your neighbor, with the cage?
+- . {} Mettez une casserole. | Try wearing a saucepan.
+= numero
+On a essayé de partir. A la Fosse, un homme nous a demandé pourquoi on se cachait. On lui a expliqué. Il a ri pendant dix minutes, et il nous a volé nos sacs. Ici, au moins, on nous déteste pour une raison. | We tried leaving. In the Den, a man asked us why we were hiding. We explained. He laughed for ten minutes, then he stole our bags. Here, at least, they hate us for a reason.
+- . {} Tout le monde a besoin d'un chez-soi. | Everybody needs a home.
+= malor
+Malor ? Très poli. Il nous a demandé combien on valait, tous les deux. Séparément, bien sûr : par paire, il ne prend pas, ça fait partisan. | Malor? Very polite. He asked what the two of us were worth. Separately, of course: he won't buy in pairs, it looks like taking sides.
+- . {} Un homme de principes. | A man of principle.
+= union
+Avant, elle me jetait des assiettes pour de l'argent. Maintenant, elle le fait gratuitement. | She used to throw plates at me for money. Now she does it for free.
+- . {} C'est ça, le mariage. | That's marriage for you.
+@ BOMALOR | Malor, esclavagiste | Malor, slaver | Tu abîmes la marchandise ! | You're damaging the merchandise! | slaver | Malor | Malor
+! Un esclavagiste de la Fosse. Il a des dents en or. Elles n'ont pas toutes la même taille. | A slaver from the Den. He has gold teeth. They're not all the same size.
+* retour {met}
+* accueil
+= accueil {met; $CAGE=0?1}
+Malor, de la guilde de la Fosse. D'habitude, je cours après les gens. Ici, je m'assieds, et on me les apporte. La nuit, les Pairs me livrent un Impair. Une heure après, les Impairs me livrent un Pair. Je leur donne la moitié du prix, et ils disent merci. | Malor, of the Den guild. Normally I have to chase people. Here I sit down and they get brought to me. At night the Evens deliver me an Odd. An hour later the Odds deliver me an Even. I give them half price, and they say thank you.
+= retour
+Alors, on achète ? Je pars demain. Ca fait trois semaines que je pars demain : on n'arrête pas de m'en apporter. | So, are you buying? I'm leaving tomorrow. I've been leaving tomorrow for three weeks: they keep bringing me more.
++ accueil,retour
+- honte {} Vendre des gens... | Selling people...
+- prix {} Combien pour ces deux-là ? | How much for those two?
+- . {} Je repasserai. | I'll be back.
+= honte
+Moi, je les nourris, je les compte et je sais leur nom. Leurs voisins, eux, ont juste demandé si le sac était compris. Alors, la honte, tu iras la distribuer en face. Il en faut pour les deux côtés. | I feed them, I count them and I know their names. Their neighbors only asked if they'd get the sack back. So if you're handing out shame, try across the road. They could use some, both sides.
+- retour {} Vu comme ça. | When you put it that way.
+- . {} Vous me dégoûtez. | You make me sick.
+= prix
+Trois cents la dame, trois cent un le monsieur. Il a insisté pour le un. | Three hundred for the lady, three hundred and one for the gentleman. He insisted on the one.
+- achat {c>=601; caps -601; $CAGE:=2; xp 700; karma 30; vanish1} Les deux. Ouvrez la cage. [601 $] | Both. Open the cage. [$601]
+~ peur/peur_non 14 -10 {} La Confrérie de l'Acier patrouille par ici. Elle confisque ce qui brille. | The Brotherhood of Steel patrols around here. They confiscate anything shiny.
+- combat {} Gardez vos chiffres. Je prends la clé. | Keep your numbers. I'll take the key.
+- retour {} C'est cher. | That's a lot.
+= achat
+Un plaisir. Tu sais que tu viens de payer plein tarif des gens que leurs voisins donnaient ? Voilà la clé. Moi, je rentre à la Fosse, j'ai de quoi. | A pleasure. You know you just paid full price for people their neighbors were giving away? Here's the key. I'm off home to the Den. I'm set up.
+- . {} N'y revenez pas. | Don't come back.
+= peur {$CAGE:=3; xp 700; karma 30; vanish1}
+Il ferme la bouche. Vite. "Ils confisquent les DENTS ?" ... Tiens, la clé. Je ne les ai jamais vus, tu ne m'as jamais vu, et ces deux-là, c'est de la famille. | He shuts his mouth. Fast. "They confiscate TEETH?" ... Here, the key. I've never seen them, you've never seen me, and those two are family.
+- . {} Souriez, sur la route. | Smile, on your way.
+= peur_non
+Les boîtes de conserve ? Je leur vends des aspirants. Trouve autre chose. | The tin cans? I sell them recruits. Try something else.
+- retour {} Hum. | Hmm.
+= combat {m5:=1}
+Il soupire, comme un homme qui va devoir baisser un prix. "Vivant, tu valais quatre cents." | He sighs, like a man about to mark something down. "Alive, you were worth four hundred."
+- . {fight} [Se battre.] | [Fight.]
+@ BOODETT | Odette, une Paire en cage | Odette, an Even in a cage | Pas moi ! Lui ! | Not me! Him! | town | Odette | Odette
+! Une Paire, assise du côté pair de la cage. | An Even, sitting on the even side of the cage.
+* libre {$CAGE>=2}
+* accueil
+= accueil {met}
+C'est mon beau-frère qui m'a livrée. Il voulait ma chaise. Enfin, le pire, ce n'est pas la cage. C'est qu'on m'a mise avec LUI. | It was my brother-in-law who turned me in. He wanted my chair. Still, the cage isn't the worst of it. They put me in with HIM.
+- sortir {} Je vais vous faire sortir. | I'm going to get you out.
+- . {} Tenez bon. | Hang on.
+= sortir
+Bien. Mais lui d'abord. Je ne veux pas qu'il puisse raconter qu'une Paire est passée devant. ... Non. Moi d'abord. ... Laissez-moi réfléchir. | Good. But him first. I don't want him telling people an Even went ahead of him. ... No. Me first. ... Let me think.
+- . {} Je repasse demain. | I'll come back tomorrow.
+= libre
+La porte est ouverte, je sais. Mais si je sors la première, il dira que les Pairs fuient. Si je sors la deuxième, il dira que les Pairs suivent. Alors j'attends. On est très bien, ici. | The gate's open, I know. But if I go out first, he'll say Evens run away. If I go out second, he'll say Evens follow. So I'm waiting. It's perfectly nice in here.
+- . {} ... Evidemment. | ... Naturally.
+@ BODENIS | Denis, un Impair en cage | Denis, an Odd in a cage | Pas moi ! Elle ! | Not me! Her! | town | Denis | Denis
+! Un Impair en cage. Il a gravé "301" sur un piquet. | An Odd in a cage. He has carved "301" on a post.
+* libre {$CAGE>=2}
+* accueil
+= accueil {met}
+Trois cent un. Elle, trois cents. C'est officiel, il l'a écrit. Vous pouvez le répéter en face ? Fort ? | Three hundred and one. Her, three hundred. It's official, he wrote it down. Could you repeat that across the road? Loudly?
+- qui {} Qui vous a vendu ? | Who sold you?
+- . {} Félicitations. | Congratulations.
+= qui
+Les Pairs ! Enfin... c'est mon cousin qui tenait le sac. Mais c'est un Pair qui l'avait cousu ! | The Evens! Well... it was my cousin holding the sack. But it was an Even who sewed it!
+- . {} Tout s'explique. | That explains it.
+= libre
+Libre ? Moi, je l'étais déjà, dans ma tête. Je sortirai quand elle sera sortie. Et pas une seconde avant. On a une dignité, ou on n'en a pas. | Free? I already was, inside. I'll come out when she's out. And not a second before. Either you have your dignity or you don't.
+- . {} Bonne éternité. | Enjoy eternity.

@@ -41,7 +41,7 @@ public static partial class TownBuild {
  static void Dorm(Town t){ t.S(681,84,117); t.S(681,84,119,1); t.S(681,89,117); t.S(681,89,119,1); t.S(681,94,117); t.S(681,94,119,1); t.Put(0,188,86,116); t.Put(0,188,91,116); t.S(4,89,122); t.S(663,87,123); t.S(666,89,121); }
  static void NinoHouse(Town t){ t.S(680,116,114); t.S(680,116,116,1); t.S(683,110,113); t.S(3,111,118); t.S(663,109,119); t.S(206,113,113); Stash=t.Put(0,180,114,119); t.S(2062,108,112); }
  public static MapObject Stash;
- static void Yard(Town t){ t.S(2310,140,86); t.S(2311,136,83); t.S(2305,134,80); t.S(2304,142,92); t.S(399,133,82); t.S(398,133,84); t.S(396,135,91); }
+ static void Yard(Town t){ t.S(298,76,128); t.S(292,82,98); t.S(292,100,110); t.S(292,121,110); t.S(2310,140,86); t.S(2311,136,83); t.S(2305,134,80); t.S(2304,142,92); t.S(399,133,82); t.S(398,133,84); t.S(396,135,91); }
  public static void Cellar(Town t){ t.E=1; t.M.EnsureElevation(1);
   var h=t.House("temple",91,91,121,109); var w=BuildingTemplates.DrawWall(t.M,1,T.Db,t.Styles.First(z=>z.Family=="temple"),H(107,92),H(107,108),t.Styles); t.Log.Add("inner "+w.Done+" "+w.Message);
   t.Door(107,101); t.E=0; }

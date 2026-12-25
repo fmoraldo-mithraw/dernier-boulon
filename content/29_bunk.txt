@@ -1,0 +1,164 @@
+@ BOPATRO | Chevalier Aldric, Confrérie de l'Acier | Knight Aldric, Brotherhood of Steel | Contact ! Civil hostile ! | Contact! Hostile civilian! | bos | Chevalier Aldric | Knight Aldric
+! Un chevalier de la Confrérie de l'Acier, en patrouille. Il monte la garde autour d'un réveil. | A Brotherhood of Steel knight on patrol. He is standing guard over an alarm clock.
+* retour {met}
+* accueil
+= accueil {met; $BUNK=0?1}
+Circulez, civil. Patrouille de la Confrérie de l'Acier. Nous cherchons une technologie dangereuse. Pour l'instant, nous avons saisi un réveil, deux fourchettes et un aimant. | Move along, civilian. Brotherhood of Steel patrol. We're searching for dangerous technology. So far we've seized an alarm clock, two forks and a magnet.
+= retour
+Encore vous. Le réveil n'a rien avoué. | You again. The alarm clock hasn't confessed.
++ accueil,retour
+- qui {} Et si quelqu'un savait quelque chose ? | What if somebody knew something?
+- radio {} Pourquoi ici ? | Why here?
+- . {} Je circule. | Moving along.
+= radio
+Nos appareils bourdonnent, sous cette colline. Un abri, peut-être. Ou alors une très grosse abeille. Les deux nous intéressent. | Our instruments hum, under this hill. A vault, maybe. Or a very large bee. We're interested in either.
+- qui {} Et si quelqu'un savait quelque chose ? | What if somebody knew something?
+- . {} Bonne chasse. | Happy hunting.
+= qui
+Alors il irait au bunker, au sud, passé les montagnes, et il demanderait le paladin Durance. Je vous le montre sur votre carte. L'emplacement est secret, alors pliez-la bien. | Then he'd go to the bunker, to the south, past the mountains, and ask for Paladin Durance. I'll show you on your map. The location's secret, so fold it neatly.
+- carte {area $A_BK; $BUNK:=2; xp 100} [Lui tendre la carte.] | [Hand him the map.]
+- . {} Je n'ai rien dit. | I didn't say anything.
+= carte
+Il dessine une croix, puis une flèche, puis "SECRET", souligné. "Si on vous demande le chemin, vous ne savez pas. Si vous êtes perdu<^e>, demandez à un paysan : ils savent tous." | He draws a cross, then an arrow, then "SECRET", underlined. "If anyone asks you the way, you don't know. If you get lost, ask a farmer: they all know."
+- . {} Discrétion assurée. | My lips are sealed.
+@ BOINITI | Initié Gontran | Initiate Gontran | Alerte ! Alerte ! C'est par où, l'alarme ? | Alert! Alert! Where's the alarm? | fort | Initié Gontran | Initiate Gontran
+! Un initié de la Confrérie, en robe, devant une porte. Il a un fusil, et une notice pour le fusil. | A Brotherhood initiate in a robe, standing by a door. He has a rifle, and the manual for the rifle.
+* retour {met}
+* accueil
+= accueil {met}
+Halte ! Donnez le mot de passe ! ... Vous ne l'avez pas ? Tant mieux. Moi non plus, je l'ai oublié, et je n'ose pas le leur dire. | Halt! Give the password! ... You don't have it? Good. I've forgotten it too, and I don't dare tell them.
+= retour
+Entrez, entrez. L'ascenseur est au milieu. Ne lui parlez pas, il est sacré. | Go on in. The lift's in the middle. Don't talk to it, it's sacred.
++ accueil,retour
+- lieu {} C'est quoi, cet endroit ? | What is this place?
+- entrer {} Comment entre-t-on dans la Confrérie ? | How does one join the Brotherhood?
+- . {} Je descends. | I'm going down.
+= lieu
+Un avant-poste des Collines Perdues. On y met à l'abri les merveilles de l'ancien monde, pour que plus personne ne se blesse avec. Il y a trois niveaux, quatorze frères et deux cent treize grille-pain. | An outpost of the Lost Hills. We keep the wonders of the old world here, so that nobody hurts themselves with them again. There are three levels, fourteen brothers and two hundred and thirteen toasters.
+- retour {} Vous m'avez convaincu<^e>. | Say no more.
+= entrer
+Avant, on envoyait les candidats chercher un objet au fond d'un cratère radioactif. C'était une plaisanterie. Il y en a un qui est revenu. Depuis, les Anciens ont peur de faire de l'humour. | We used to send applicants to fetch something from the bottom of a radioactive crater. It was a joke. One of them came back. Since then the Elders have been afraid to be funny.
+- retour {} Je comprends mieux. | That explains a lot.
+@ BOANCIE | L'Ancien Hautmont | Elder Hautmont | Vous levez la main sur le Codex ! | You raise your hand against the Codex! | fort | Ancien Hautmont | Elder Hautmont
+! Un très vieil homme, assis entre deux fauteuils vides. Il se tourne vers l'un, puis vers l'autre, et hoche la tête. | A very old man, sitting between two empty chairs. He turns to one, then to the other, and nods.
+* merci {$RECR=2}
+* retour {met}
+* accueil
+= accueil {met}
+Le Conseil des Anciens vous écoute. Il est au complet : l'Ancien Rouvre est mort, l'Ancien Taillefer est mort, et moi, je préside. Toutes nos décisions sont prises à l'unanimité. | The Council of Elders will hear you. We are all present: Elder Rouvre is dead, Elder Taillefer is dead, and I preside. All our decisions are unanimous.
+= retour
+Le Conseil a débattu de votre cas. L'Ancien Taillefer s'est tu, ce qui, chez lui, est un compliment. | The Council has debated your case. Elder Taillefer remained silent, which, coming from him, is a compliment.
++ accueil,retour
+- but {} A quoi sert la Confrérie, au juste ? | What exactly is the Brotherhood for?
+- jeunes {$RECR=0} Vous n'êtes plus très nombreux. | There aren't many of you left.
+- jeunes2 {$RECR=1} Rappelez-moi, pour le recrutement ? | Remind me about the recruiting?
+- . {} Messieurs. | Gentlemen.
+= but
+L'humanité a eu le feu, et elle s'est brûlée. Alors nous gardons les allumettes. Un jour, elle sera assez sage pour qu'on les lui rende. Nous le saurons à un signe : elle ne les demandera plus. | Mankind had fire, and got burned. So we keep the matches. One day it will be wise enough to have them back. We'll know by a sign: it will have stopped asking for them.
+- grandouest {} On dit que d'autres ont de meilleures armures que vous. | They say others have better armor than you.
+- retour {} Et s'il fait froid ? | What if it's cold?
+= grandouest
+Il ferme les yeux. "On les a vus voler. Dans des machines. Des armures noires, plus neuves que les nôtres. Le Conseil a voté : ils n'existent pas." Il écoute le fauteuil de gauche. "L'Ancien Rouvre maintient son vote." | He closes his eyes. "They have been seen flying. In machines. Black armor, newer than ours. The Council has voted: they do not exist." He listens to the chair on his left. "Elder Rouvre stands by his vote."
+- retour {} Quelle sérénité. | Such serenity.
+= jeunes {$RECR:=1}
+On ne naît plus beaucoup, dans la Confrérie. Les armures sont inconfortables. Nous avons ouvert les rangs à l'extérieur, et personne n'est venu. Trouvez-nous un jeune homme. Pas trop curieux. Idéalement, quelqu'un qui aime prendre des choses et qui a besoin qu'on lui dise pourquoi. | Few are born into the Brotherhood these days. The armor is uncomfortable. We opened our ranks to outsiders, and nobody came. Find us a young man. Not too curious. Ideally somebody who likes taking things and needs to be told why.
+- . {area $A_PE} Je connais un endroit. Il y a une barrière et une file d'attente. | I know a place. There's a barrier and a line.
+- . {} Je garderai l'oeil ouvert. | I'll keep an eye out.
+= jeunes2
+Un jeune homme qui aime prendre des choses. Au Péage, on nous dit qu'il y en a beaucoup, mais ils ont déjà un uniforme. | A young man who likes taking things. We hear there are plenty at the Tollhouse, but they already have a uniform.
+- . {} Je cherche. | I'm looking.
+= merci {$RECR:=3; caps 300; give 38 2; xp 600}
+Le jeune Colin est arrivé. Il a braqué l'initié Gontran, qui lui a donné son fusil et l'a remercié. Le Conseil est bouleversé : c'est la première vocation en vingt-deux ans. | Young Colin has arrived. He held up Initiate Gontran, who gave him his rifle and thanked him. The Council is deeply moved: it's our first vocation in twenty-two years.
+- . {} Il ira loin. | He'll go far.
+@ BOARMUR | Chevalière Berthe, intendante | Knight Berthe, quartermaster | Pas dans l'armurerie ! C'est chargé ! | Not in the armory! It's loaded! | fort | Chevalière Berthe | Knight Berthe
+! Une chevalière de la Confrérie. Elle compte des cartouches comme d'autres comptent des moutons, et ça l'endort aussi. | A Brotherhood knight. She counts cartridges the way other people count sheep, and it puts her to sleep too.
+* retour {met}
+* accueil
+= accueil {met}
+Intendante Berthe. La Confrérie ne vend pas d'armes à l'extérieur. C'est interdit. Elle les confie à des donateurs. | Quartermaster Berthe. The Brotherhood does not sell weapons to outsiders. It's forbidden. We entrust them to donors.
+= retour
+Encore envie de donner ? | Feeling generous again?
++ accueil,retour
+- retour {barter 60} Voyons ce que je pourrais vous donner. | Let's see what I could donate.
+- jamais {} Ces armes servent, parfois ? | Do these weapons ever get used?
+- . {} Une autre fois. | Some other time.
+= jamais
+Une fois. En 2162, contre des mutants. On en parle encore. Depuis, on les graisse. Un fusil qui n'a jamais tiré vaut le double, et un chevalier qui n'a jamais tiré vit trois fois plus vieux. | Once. In 2162, against mutants. We still talk about it. Since then, we oil them. A rifle that's never been fired is worth double, and a knight who's never fired lives three times as long.
+- retour {} La paix par la graisse. | Peace through grease.
+@ BOMELIS | Scribe Mélisande, archiviste | Scribe Mélisande, archivist | Pas les livres ! Prenez les gens ! | Not the books! Take the people! | fort | Scribe Mélisande | Scribe Mélisande
+! Une scribe, derrière une pile d'inventaires. Elle inventorie les inventaires. | A scribe behind a pile of inventories. She is taking an inventory of the inventories.
+* rendu {$GPAI=3}
+* cache {$GPAI=4}
+* retour {met}
+* accueil
+= accueil {met}
+Ne touchez à rien ! ... Vous avez touché à l'air. Bon. Scribe Mélisande. Je veille sur soixante mille pages que personne n'a le droit de lire. | Don't touch anything! ... You touched the air. Fine. Scribe Mélisande. I watch over sixty thousand pages that nobody is allowed to read.
+= retour
+Deux cent douze. J'ai recompté. Il y en a toujours deux cent douze. | Two hundred and twelve. I counted again. There are still two hundred and twelve.
++ accueil,retour
+- quoi {$GPAI=0} Deux cent douze quoi ? | Two hundred and twelve what?
+- rend {$GPAI=2; i%PAIN>=1; take %PAIN 1; $GPAI:=3; caps 250; xp 500} Voici le numéro 213. | Here's number 213.
+- lire {} Et si quelqu'un les lisait, ces pages ? | What if somebody read those pages?
+- . {} Je respire ailleurs. | I'll breathe somewhere else.
+= quoi
+Grille-pain. La relique 213 a disparu lundi. Un modèle chromé, deux fentes, thermostat intact. Entre de mauvaises mains, on pourrait... il s'en sert peut-être en ce moment même ! | Toasters. Relic 213 vanished on Monday. A chrome model, two slots, thermostat intact. In the wrong hands, someone could... they might be using it this very minute!
+- cherche {$GPAI:=1} J'ouvre l'oeil. Et le nez. | I'll keep my eyes open. And my nose.
+- . {} L'horreur. | The horror.
+= cherche
+Deux cent cinquante dollars. Et si vous le trouvez chaud, ne me le dites pas. | Two hundred and fifty dollars. And if you find it warm, don't tell me.
+- . {} Promis. | You have my word.
+= lire
+Quelqu'un l'a fait. En 2190. Il est sorti avec une idée. Il a fallu la lui confisquer. | Somebody did. In 2190. He came out with an idea. We had to confiscate it.
+- retour {} Juste à temps. | Just in time.
+= rend
+Elle le prend avec des pinces. Une miette tombe. Elle la regarde longtemps. "C'est une miette d'avant la guerre", décide-t-elle, et elle lui donne un numéro. | She takes it with tongs. A crumb falls out. She looks at it for a long time. "That is a pre-war crumb", she decides, and gives it a number.
+- . {} C'est plus sage. | Wiser that way.
+= rendu
+Deux cent treize. Et une miette. Je dors. | Two hundred and thirteen. And one crumb. I can sleep.
+- . {} Bonne nuit. | Good night.
+= cache
+Deux cent douze. J'ai corrigé l'inventaire : il y en a toujours eu deux cent douze. Vous sentez cette odeur de pain grillé ? Moi non plus. | Two hundred and twelve. I've corrected the inventory: there were always two hundred and twelve. Do you smell toast? Neither do I.
+- . {} Rien du tout. | Not a thing.
+@ BOCOLAS | Initié Colas | Initiate Colas | Ce n'est pas ce que vous croyez ! | It's not what you think! | fort | Initié Colas | Initiate Colas
+! Un initié. Il a des miettes sur la robe et de la peur dans les yeux. | An initiate. He has crumbs on his robe and fear in his eyes.
+* fini {$GPAI=3}
+* amis {$GPAI=4}
+* retour {met}
+* accueil
+= accueil {met}
+Je ne mange rien ! ... Je veux dire : bonjour. | I'm not eating anything! ... I mean: hello.
+= retour
+Vous n'avez rien senti, hein ? | You didn't smell anything, did you?
++ accueil,retour
+- pain {$GPAI=1; $GPAI:=2; xp 150} Ca sent le pain grillé. | It smells of toast.
+- decide {$GPAI=2; i%PAIN=0} A propos du grille-pain... | About that toaster...
+- . {} Rien du tout. | Not a thing.
+= pain
+Il s'effondre. "Il FONCTIONNE ! On m'avait dit que c'était une arme. Je l'ai branché, pour voir. Et il a... il a fait du PAIN GRILLE ! Vous comprenez ? Toutes ces choses, en bas... peut-être qu'elles SERVENT à quelque chose !" | He breaks down. "It WORKS! They told me it was a weapon. I plugged it in, just to see. And it... it made TOAST! Do you understand? All those things downstairs... maybe they're FOR something!"
+- decide {} Et maintenant ? | And now?
+= decide
+Si vous le dites, ils m'enverront compter les rivets de la porte, dehors, jusqu'à ma mort. J'ai neuf ans de service et je n'avais jamais mangé chaud. | If you tell, they'll send me to count the rivets on the door, outside, for the rest of my life. Nine years I've served, and I'd never had a hot meal.
+- prend {give %PAIN 1} Donnez-le-moi. | Hand it over.
+- garde {$GPAI:=4; xp 500; karma 10} Gardez-le. Mais ouvrez une fenêtre. | Keep it. But open a window.
+- . {} Je n'ai pas encore décidé. | I haven't decided yet.
+= prend
+Il le pose dans vos mains. Il est encore tiède. "Dites-lui que c'était la gauche qui grillait le mieux." | He lays it in your hands. It's still warm. "Tell her the left slot browned best."
+- . {} Elle appréciera. | She'll appreciate it.
+= garde
+Une fenêtre ? On est à trente mètres sous terre. ... Tenez, une tartine. C'est la plus grande découverte de la Confrérie depuis quarante ans, et il ne faut en parler à personne. | A window? We're a hundred feet underground. ... Here, have a slice. It's the Brotherhood's greatest discovery in forty years, and nobody must ever know.
+- . {} Il manque du beurre. | It could use some butter.
+= fini
+Je mange froid, je dors bien et je ne me pose plus de questions. Ils disent que je suis presque prêt pour l'armure. | I eat cold, I sleep well and I've stopped asking questions. They say I'm nearly ready for the armor.
+- . {} Félicitations. | Congratulations.
+= amis
+On est six, maintenant. On se retrouve la nuit. Hier, quelqu'un a apporté de la confiture. Si les Anciens l'apprennent, c'est la guerre civile. | There are six of us now. We meet at night. Yesterday somebody brought jam. If the Elders find out, it'll be civil war.
+- . {} Vive la révolution. | Long live the revolution.
+@ BOLIFT2 | Ascenseur du bunker | Bunker lift | ... | ... | none | Ascenseur du bunker | Bunker lift
+! Une plate-forme ronde, avec une rambarde. Quelqu'un a déposé une bougie devant. | A round platform with a railing. Somebody has left a candle in front of it.
+* accueil
+= accueil
+Trois boutons. Sous chacun, une prière d'usage. | Three buttons. Under each one, a prayer for its use.
+- . {iq 0; x(elevation(self_obj) != 0); go 0} [Surface.] | [Surface.]
+- . {iq 0; x(elevation(self_obj) != 1); go 1} [Niveau 1 : entraînement, armurerie, dortoir, réfectoire, infirmerie.] | [Level 1: training, armory, bunks, mess hall, infirmary.]
+- . {iq 0; x(elevation(self_obj) != 2); go 2} [Niveau 2 : archives, Conseil, reliques, commandement.] | [Level 2: archives, Council, relics, command.]
+- . {} [Rester ici.] | [Stay here.]

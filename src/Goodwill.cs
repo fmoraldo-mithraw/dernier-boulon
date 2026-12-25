@@ -12,9 +12,8 @@ public static class Goodwill {
   t.Clear(69,75,86,92); t.House("patched",70,76,82,88); t.Door(76,88); t.Door(82,82,false); t.S(680,79,79); t.S(680,79,81,1); t.S(4,74,82); t.S(663,72,83); t.Put(0,128,76,77);
   t.Clear(93,69,111,86); t.House("shack",94,70,106,82); t.Door(100,82); t.Door(94,76,false); t.S(681,97,72); t.S(681,97,74,1); t.S(681,103,72); t.S(627,103,76,0); t.Put(0,188,100,71); t.S(4,99,78); t.S(666,101,77);
   t.Clear(112,88,130,105); t.House("patched",113,89,125,101); t.Door(119,101); t.Door(113,95,false); t.S(680,121,91); t.S(680,121,93,1); t.S(683,115,90); t.S(3,117,97); t.S(663,115,98); t.Put(0,188,118,90);
-  t.S(450,96,100);  // the well, and one long table for everybody
-  for(int i=0;i<4;i++){ int x=80+i*4,y=96+i*0; t.S(62,x,y+(i%2)); t.S(51,x+2,y+1,0,false); t.S(52,x,y-2,0,false); t.S(53,x-1,y+2,0,false); }
-  t.S(612,90,104,0,false);
+  t.S(450,99,100); t.S(612,95,107,0,false);  // the well and the fire
+  Hall(t);
   // one grave for each family, inside a wooden fence made like the graveyard of the Den (DENBUS2.MAP)
   int x0=79,x1=103,y0=112,y1=131; foreach(var o in m.Objects[0].Where(o=>{int x=BuildingGeometry.Hx(o.Tile),y=BuildingGeometry.Hy(o.Tile);return (o.Pid>>24)==2&&x>=x0-1&&x<=x1+1&&y>=y0-1&&y<=y1+1;}).ToList()) m.RemoveObject(o);
   void F(int id,int x,int y){ if(y==y0&&x>=89&&x<=93) return; t.Put(3,id,x,y); }
@@ -24,5 +23,11 @@ public static class Goodwill {
   foreach(var (id,x,y) in new[]{(102,83,117),(105,92,115),(108,97,118),(103,87,122),(102,94,123),(105,85,129),(110,99,128),(103,92,129),(126,101,123)}) t.S(id,x,y,0,false);
   m.GlobalVars.Clear(); m.GlobalVars.AddRange(new int[8]);
   return t; }
- public static void Run(){ Prog.Learn(); var t=Build(); foreach(var l in t.Log) Console.WriteLine(l); Grid.Shot(t.M,0,"shots/be.png",1900,1200,H(98,102),0.75f,false,10); Grid.Shot(t.M,0,"shots/ber.png",1900,1200,H(98,102),0.75f,true,50); }
+ /// The village's dining hall: one long table for everybody, straight along the walls, and a wooden chair at every place.
+ static void Hall(Town t){ t.Clear(71,91,94,109); t.House("shack",72,92,92,106); t.Door(82,106); t.Door(72,99,false); t.Door(92,99);
+  foreach(int x in new[]{77,81,85}) t.S(494,x+1,99);
+  for(int x=76;x<=88;x+=2){ t.S(666,x,97,0,false); t.S(663,x,101,0,false); }
+  t.S(682,75,94); t.S(2323,79,93); t.S(2061,84,94); t.S(2062,86,94); t.S(220,90,94); t.S(5,74,104);
+  foreach(var (x,y) in new[]{(78,99),(86,99)}) t.S(141,x,y,0,false); }
+ public static void Run(){ Prog.Learn(); var t=Build(); foreach(var l in t.Log) Console.WriteLine(l); Grid.Shot(t.M,0,"shots/be.png",1900,1200,H(98,102),0.75f,false,10); Grid.Shot(t.M,0,"shots/hall.png",1300,800,H(83,99),1.3f,false,5); Grid.Shot(t.M,0,"shots/ber.png",1900,1200,H(98,102),0.75f,true,50); }
 }

@@ -333,10 +333,10 @@ index af0122d..9033680 100644
      interpreterRegisterOpcode(0x8212, opGetVersionPatch);
 diff --git a/src/testhook.cc b/src/testhook.cc
 new file mode 100644
-index 0000000..05c6d12
+index 0000000..c1d5f62
 --- /dev/null
 +++ b/src/testhook.cc
-@@ -0,0 +1,69 @@
+@@ -0,0 +1,71 @@
 +#include <stdio.h>
 +#include <string.h>
 +#include <unistd.h>
@@ -345,6 +345,7 @@ index 0000000..05c6d12
 +#include "combat.h"
 +#include "combat_ai.h"
 +#include "critter.h"
++#include "endgame.h"
 +#include "game.h"
 +#include "interpreter.h"
 +#include "inventory.h"
@@ -401,6 +402,7 @@ index 0000000..05c6d12
 +        else if (!strcmp(c, "look")) { Object* o = at(a, b, d >> 24, d); if (o) _obj_examine(gDude, o); else fprintf(stderr, "[T] look nothing\n"); }
 +        else if (!strcmp(c, "party")) { for (int k = 1; k < 9000; k++) { Object* o = partyMemberFindByPid(0x1000000 | k); if (o) fprintf(stderr, "[T] party %s pid %d tile %d,%d e%d hp %d/%d sg %d dead %d\n", critterGetName(o), k, 199 - o->tile % 200, o->tile / 200, o->elevation, critterGetHitPoints(o), critterGetStat(o, STAT_MAXIMUM_HIT_POINTS), skillGetValue(o, 0), critterIsDead(o)); } }
 +        else if (!strcmp(c, "world")) { scriptsRequestWorldMap(); }
++        else if (!strcmp(c, "slides")) { fprintf(stderr, "[T] slides\n"); endgamePlaySlideshow(); fprintf(stderr, "[T] slides end\n"); }
 +        else if (!strcmp(c, "where")) { fprintf(stderr, "[T] map %d elev %d tile %d light %d\n", gMapHeader.index, gElevation, gDude->tile, 0); }
 +        else fprintf(stderr, "[T] ? %s\n", c);
 +    }

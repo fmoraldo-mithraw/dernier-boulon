@@ -44,7 +44,7 @@ public static class Content {
   d.N("accueil","Tiens, une tête nouvelle ! Moi, c'est Basile. On m'appelle le maire, mais ici, ça veut surtout dire que c'est moi qui répare le puits. Bienvenue à Dernier Boulon.",A.Met());
   d.N("retour","Te revoilà. Alors, quelles sont les nouvelles ?");
   d.N("nom","Mon grand-père est arrivé ici avec une roue cassée. Il ne lui manquait qu'un boulon. Il en a trouvé un dans les ruines de l'usine, le dernier de la caisse. Il s'est dit qu'un endroit pareil portait chance, et il est resté.");
-  d.N("ville","On vit de l'usine. Odile et ses ouvriers font fondre la ferraille et en tirent des clous, des pointes de lance, des casseroles. Les caravanes de Klamath nous les achètent. Enfin... quand l'usine tourne.");
+  d.N("ville","On vit de l'usine. Odile et ses ouvriers font fondre la ferraille et en tirent des clous, des pointes de lance, des casseroles. Les caravanes de la Fosse nous les achètent. Enfin... quand l'usine tourne.");
   d.N("arroyo","Le village de l'autre côté des collines, à l'ouest ? Bien sûr. Vos chasseurs nous échangent des peaux contre des pointes de lance. De braves gens. Pas très bavards.");
   d.N("rats","Ce n'est pas de refus. Il y a des rats dans la cave de l'usine. Au début, trois ou quatre. Maintenant ils ont creusé des galeries, et plus personne n'ose descendre. Débarrasse-nous d'eux et le village te donnera 100 dollars.");
   d.N("rats_info","L'échelle est au milieu de l'usine. Les petits mordent, sans plus. Mais les ouvriers ont entendu quelque chose de plus gros, tout au fond des galeries. Emporte de quoi te soigner.");
@@ -66,7 +66,7 @@ public static class Content {
  public static D Firmin(){ var d=new D("BOFIRMI","Firmin, le marchand","La boutique est fermée. Pour toi, elle le restera !");
   d.N("accueil","Bonjour, bonjour ! Firmin, marchand général. Si je ne l'ai pas, c'est que ça n'existe pas. Ou que je l'ai déjà vendu.",A.Met());
   d.N("retour","Qu'est-ce que je peux faire pour toi ?");
-  d.N("nouvelles","Klamath est à l'est : des trappeurs, des peaux de gecko, et l'odeur qui va avec. Si tu vas plus loin, méfie-toi de la Fosse. On y vend des gens comme moi je vends des casseroles.");
+  d.N("nouvelles","La Fosse est au nord. Méfie-toi : on y vend des gens comme moi je vends des casseroles. Plus haut, c'est Klamath : des trappeurs, des peaux de gecko, et l'odeur qui va avec.");
   d.N("leo","Ca se voit tant que ça ? C'est mon fils, Léo. Il a neuf ans et il n'a peur de rien, c'est bien le problème. Il voulait voir le nid des rats sous l'usine. Il n'est pas rentré depuis hier soir.");
   d.N("leo_peur","J'ai essayé. Avec ma jambe, j'ai mis un quart d'heure à descendre l'échelle et dix secondes à la remonter. Les rats étaient trop nombreux.");
   d.N("leo_ok","Merci... Il a dû descendre plus bas que la cave, dans les galeries. Ramène-le-moi, et tu auras ce que j'ai de mieux.");
@@ -95,7 +95,7 @@ public static class Content {
   d.N("gen","Tout est arrêté. La génératrice est morte la semaine dernière : le régulateur a grillé. J'en ai un de rechange, une petite pièce mécanique, mais la caisse est restée dans la cave. Et dans la cave, il y a les rats.");
   d.N("gen_ok","Cherche une caisse en métal, en bas. Ensuite, monte la pièce sur la génératrice, au fond de l'atelier. Si tu t'y connais en mécanique, tu peux aussi essayer de la réparer sans pièce de rechange. Elle ne sera pas plus cassée qu'avant.");
   d.N("gen_attend","La pièce est dans une caisse en métal, à la cave. La génératrice est au fond de l'atelier, près des placards. Le reste, c'est de l'huile de coude.");
-  d.N("gen_fini","J'ai entendu ! J'avais oublié à quel point ce vacarme est agréable. Voilà 150 dollars, et un couteau sorti de nos presses. Tu ne trouveras pas mieux d'ici à Klamath.",A.Quest(Q.Gen,3),A.Caps(150),A.Give(CKNIFE,1),A.Xp(250));
+  d.N("gen_fini","J'ai entendu ! J'avais oublié à quel point ce vacarme est agréable. Voilà 150 dollars, et un couteau sorti de nos presses. Tu ne trouveras pas mieux d'ici à la Fosse.",A.Quest(Q.Gen,3),A.Caps(150),A.Give(CKNIFE,1),A.Xp(250));
   d.N("vol","Puisque tu demandes... Il me manque des pièces. Des boulons, du cuivre, des outils. Un peu chaque semaine. C'est quelqu'un d'ici, et ça me rend malade. Trouve qui, et dis-moi la vérité.");
   d.N("vol_ok","Discrètement, hein. Je ne veux pas d'une chasse aux sorcières. Regarde dans les maisons, parle aux gens.");
   d.N("vol_attend","Alors ? Non ? Continue de chercher. Du cuivre, ça ne s'envole pas.");

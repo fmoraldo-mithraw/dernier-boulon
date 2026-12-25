@@ -1,6 +1,6 @@
 @ BOFELIC | Dame Félicité, de Providence | Dame Félicité, of Providence | Vous frappez le mérite en personne ! | You are striking merit itself! | town | Dame Félicité | Dame Félicité
 ! Une femme en robe impeccable. Elle vous regarde comme on regarde une tache. | A woman in a spotless dress. She looks at you the way people look at a stain.
-* coupe {$MANNE>=3; $MANNE<6}
+* coupe {$MANNE>=3; $MANNE<6; x((game_time / 864000) - global_var($MANNEJ) >= 2)}
 * retour {met}
 * accueil
 = accueil {met}
@@ -35,7 +35,7 @@ Donnez. Vite, avant l'office. | Give it to me. Quickly, before the service.
 ~ rentre/refus 14 0 {} Contre le retour de Lazare. Sinon, je tousse à votre place, très fort, pendant l'office. | In exchange for Lazare's return. Otherwise I'll do your coughing for you, very loudly, during the service.
 - . {} J'ai changé d'avis. | I've changed my mind.
 = refus
-Vous ne feriez pas ça. Vous êtes beaucoup trop bien élevé pour quelqu'un qui n'a rien. | You wouldn't. You're far too polite for someone who has nothing.
+Vous ne feriez pas ça. Vous êtes beaucoup trop bien élevé<^e> pour quelqu'un qui n'a rien. | You wouldn't. You're far too polite for someone who has nothing.
 - remede {} Réfléchissez encore. | Think again.
 = vendu
 Elle boit, et respire. "Vous voyez ? La foi guérit. Il faudra le dire à Lazare." Elle cache le flacon vide sous l'autel, avec les autres. | She drinks, and breathes. "You see? Faith heals. Somebody should tell Lazare." She hides the empty bottle under the altar, with the others.
@@ -49,5 +49,6 @@ Vraiment ? ... Alors, Dernier Boulon le méritait moins que nous. Vous voyez : t
 - . {} Incroyable. | Unbelievable.
 = coupe
 Trois dimanches sans caisse. Les plus pieux accusent les plus gourmands. On a déjà chassé neuf personnes. Il faut bien que ce soit la faute de quelqu'un. | Three Sundays without a crate. The most pious are blaming the greediest. We've already driven out nine people. It has to be somebody's fault.
+- lazare {$LAZ=1} Et Lazare, pourquoi l'avoir chassé ? | And Lazare, why did you drive him out?
 - remede {$LAZ=2; i%REMEDE>=1} J'ai votre flacon. | I have your bottle.
 - . {} Et si vous travailliez ? | What if you worked?

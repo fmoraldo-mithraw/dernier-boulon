@@ -1,4 +1,4 @@
-@ BOPALAD | Paladin Durance, Confrérie de l'Acier | Paladin Durance, Brotherhood of Steel | Escouade ! Protégez ce civil contre lui-même ! | Squad! Protect this civilian from himself! | bos | Paladin Durance | Paladin Durance
+@ BOPALAD | Paladin Durance, Confrérie de l'Acier | Paladin Durance, Brotherhood of Steel | Escouade ! Protégez ce civil contre lui-même ! | Squad! Protect this civilian from their own mistakes! | bos | Paladin Durance | Paladin Durance
 ! Une super-armure de la Confrérie de l'Acier. Il y a sûrement quelqu'un dedans. | A suit of Brotherhood of Steel power armor. There is probably somebody inside.
 * prise {$BOS=8; $PLAN=2}
 * site6 {$BOS=9}
@@ -34,7 +34,7 @@ Bien sûr. Et demain, ils auraient besoin d'une deuxième pompe. C'est comme ça
 - offre {} Admettons. Combien ? | Say I believe you. How much?
 - . {} C'est une façon de voir. | That's one way to see it.
 = offre
-Mille dollars, une armure de combat et la reconnaissance éternelle de la Confrérie. Les deux premières choses sont dans la voiture. | One thousand dollars, a suit of combat armor and the eternal gratitude of the Brotherhood. The first two are in the car.
+Mille dollars, une armure de combat et la reconnaissance éternelle de la Confrérie. Les deux premières choses sont à l'armurerie. | One thousand dollars, a suit of combat armor and the eternal gratitude of the Brotherhood. The first two are in the armory.
 - coeur {i%COEUR>=1; take %COEUR 1; $BOS:=7; $PROG<10?18; $PLAN:=6; caps 1200; xp 1200; karma -10; vanish} Voici votre Coeur d'écoute. | Here's your Listening Core.
 - piege {$PLAN=3; $BOS:=9; caps 1000; give 17 1; xp 1200; karma -20; vanish} Sous l'usine. Après vous, paladin. [Trahir.] | Under the factory. After you, paladin. [Betray them.]
 - traite {$PORTE>=2; $PLAN!=3} Sous l'usine. Mot de passe : "cuivre rouge". | Under the factory. The password is "red copper".
@@ -45,7 +45,7 @@ Mille dollars, une armure de combat et la reconnaissance éternelle de la Confr�
 = traite
 Vous en êtes certain ? Une fois que nous serons entrés, nous ne ressortirons pas. C'est ce que nous appelons une libération. | Are you certain? Once we go in, we will not be coming out. That is what we call a liberation.
 - gens {$PROG<14} Et les quarante-trois personnes qui vivent là-dedans ? | What about the forty-three people who live in there?
-- traite_ok {$BOS:=3; $PROG!=14?15; caps 1000; give 17 1; xp 1000; karma -30; vanish} Certain. Où est la voiture ? | Certain. Where's the car?
+- traite_ok {$BOS:=3; $PROG!=14?15; caps 1000; give 17 1; xp 1000; karma -30; vanish} Certain. Où est l'armurerie ? | Certain. Where's the armory?
 - offre {} Attendez. | Wait.
 = traite_ok
 Merci, civil. Le savoir de cet abri est désormais en sécurité : personne ne pourra plus s'en servir. Ses habitants ont été invités à respirer l'air pur. | Thank you, civilian. This vault's knowledge is now safe: nobody will ever be able to use it. Its residents have been invited to enjoy the fresh air.
@@ -118,4 +118,4 @@ La Confrérie n'oublie jamais ses amis. Elle les classe. | The Brotherhood never
 ? {$BOS=4; area 63} Quatre mètres de profondeur, et toujours rien. C'est excellent : cela prouve qu'ils se cachent très bien. | Four meters down and still nothing. That's excellent: it proves they're hiding extremely well.
 ? {$BOS=8; area 62} L'abri est à nous. Le scribe compte les occupants. Il s'est arrêté à vingt, il dit qu'il a mal à la main. | The vault is ours. The scribe is counting the occupants. He stopped at twenty. He says his hand hurts.
 ? {$BOS=3; area 62} Tout est en caisses. Dans cent ans, si l'humanité s'est montrée sage, nous envisagerons de lui dire qu'il y avait des caisses. | Everything is in crates. In a hundred years, if mankind has behaved, we will consider telling it there were crates.
-- . {} Ad victoriam, ou quelque chose comme ça. | Ad victoriam, or something.
+- . {} Rangez-moi à la lettre A, comme "ami". | File me under F, for "friend".

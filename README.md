@@ -1,7 +1,7 @@
 # Dernier Boulon
 
 Un arc de quêtes pour Fallout 2 (avec RPU 2.4.34), en français et en anglais selon la langue du jeu.
-Six cartes, 21 quêtes au Pip-Boy, une compagne (Iris), l'Abri 47 et la Confrérie de l'Acier.
+Onze cartes au sud de la Fosse, 33 quêtes au Pip-Boy, une compagne (Iris), l'Abri 47, un bunker de la Confrérie de l'Acier et une ville de goules.
 
 Tout le mod est décrit en **texte** (C# et fichiers de dialogue). Les fichiers binaires du jeu
 (`.map`, `.int`, `.pro`) sont fabriqués par le code de [SHELTER](https://github.com/fmoraldo-mithraw/SHELTER-Editor) :
@@ -26,6 +26,7 @@ Pour utiliser une copie de SHELTER déjà présente : `export SHELTER_DIR=/mnt/e
 |---|---|
 | `content/` | les dialogues, français et anglais sur la même ligne |
 | `src/` | les cartes, les personnages, les quêtes, les scripts et les fins |
+| `art/` | plans de ville et étiquettes de la carte du monde, faits par `tools/townmap.py` |
 | `stub/` | le peu d'Unity dont SHELTER a besoin pour tourner sans Unity |
 | `test/` | des parties jouées toutes seules dans Fallout 2 CE |
 

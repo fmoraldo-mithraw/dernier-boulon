@@ -4,6 +4,7 @@
 * refus {$PLAN=2; $PROG<19; x(party_member_obj(%IRISPID) == self_obj)}
 * morte {$IRIS=2}
 * libre {$IRIS=1; $PROG>=11}
+* silence {$IRIS=0; x(global_var($PROG) == 12 or global_var($PROG) >= 15)}
 * parti {l3=1}
 * retour {met}
 * accueil
@@ -18,11 +19,11 @@ Deux d'entre eux. Les autres ont voté pour les frites. Je croyais que c'était 
 J'avais enlevé mon casque. Je les ai entendus quand même. Ne me suivez pas. | I had taken off my headset. I heard them anyway. Don't follow me.
 - . {leavef} ... | ...
 = accueil {met}
-Ne touchez pas au casque. Attendez... Cette voix. Vous êtes l'étranger ! Dites quelque chose, n'importe quoi. Le micro de Firmin coupe les aigus. | Don't touch the headset. Wait... That voice. You're the outsider! Say something, anything. Firmin's microphone cuts the treble.
+Ne touchez pas au casque. Attendez... Cette voix. Vous êtes l'étrang<er^ère> ! Dites quelque chose, n'importe quoi. Le micro de Firmin coupe les aigus. | Don't touch the headset. Wait... That voice. You're the outsider! Say something, anything. Firmin's microphone cuts the treble.
 = retour
-Vous revoilà. En vrai, vous êtes plus petit qu'à l'oreille. | You're back. You're shorter in person than by ear.
+Vous revoilà. En vrai, vous êtes plus petit<^e> qu'à l'oreille. | You're back. You're shorter in person than by ear.
 + accueil,retour
-- ecoute {} Vous m'avez écouté ? | You've been listening to me?
+- ecoute {} Vous m'avez écouté<^e> ? | You've been listening to me?
 - leo {} Vous saviez, pour Léo ? | Did you know about Léo?
 - viens {$IRIS=0; $FICHE=0} Venez avec moi. | Come with me.
 - viens2 {$IRIS=0; $FICHE=1} Vous ne voulez toujours pas partir ? | Still don't want to leave?
@@ -69,7 +70,7 @@ Elle lit. Elle relit. "Page quatre. C'est ma meilleure phrase." Elle plie la feu
 - pret {} Venez avec moi. | Come with me.
 = mens
 Besoin de moi ? ... On ne me l'avait jamais dit. Enfin si : Corbin, une fois par an, avec une médaille en carton. | They need me? ... Nobody's ever told me that. Well, Corbin does, once a year, with a cardboard medal.
-- pret {} Moi, je suis sérieux. | I mean it.
+- pret {} Moi, je suis sérieu<x^se>. | I mean it.
 = pret {$IRIS:=1}
 Six ans que je les écoute, et je n'ai jamais dit bonjour. Je veux dire une phrase, une vraie, à quelqu'un qui peut répondre. Mais je suis au registre : si je sors, on me ramène. | Six years I've been listening to them, and I've never once said hello. I want to say one sentence, a real one, to somebody who can answer. But I'm on the register: if I leave, they bring me back.
 - attend {} Qui tient ce registre ? | Who keeps this register?
@@ -82,6 +83,17 @@ Plus personne ne tient le registre à jour. Je crois que je n'existe plus. C'est
 - complet {room=0; $IRIS:=2} J'ai déjà trop de monde avec moi. | I've got too many people with me already.
 - avec {room; $IRIS:=3; $IRISP:=1; xp 400; join} On y va. | Let's go.
 - . {} Un instant. | One moment.
+= silence
+Six ans que je les écoute, et ça s'est arrêté au milieu d'une phrase. Basile disait : "Et en plus..." Je ne saurai jamais. | Six years I've been listening to them, and it stopped in the middle of a sentence. Basile was saying: "And what's more..." I'll never know.
+? {$PROG=17} Vous avez entendu le silence, après la lecture ? Quatre villages qui se taisent ensemble. C'est mon meilleur enregistrement, et je n'ai plus personne à qui l'envoyer. | Did you hear the silence after the reading? Four villages, quiet at the same time. It's my best recording, and I've got nobody left to send it to.
+? {$PROG=15} Ils ont mis mon casque dans une boîte. J'ai demandé si je pouvais garder le silence. Ils ont vérifié dans le Codex. | They put my headset in a box. I asked if I could keep the silence. They looked it up in the Codex.
+- silence2 {} Vous pourriez aller lui demander. | You could go and ask him.
+- . {} Il y a pire que le silence. | There are worse things than silence.
+= silence2
+Lui demander... Dehors ? Avec ma vraie voix ? ... Plus personne ne tient le registre. Je n'ai même pas à m'évader. C'est presque vexant. | Ask him... Out there? In my own voice? ... Nobody keeps the register any more. I don't even have to escape. It's almost insulting.
+- avec {room; $IRIS:=3; $IRISP:=1; $FICHE<3?5; xp 300; join} Venez avec moi. | Come with me.
+- complet {room=0; $IRIS:=2} J'ai déjà trop de monde avec moi. | I've got too many people with me already.
+- . {} Réfléchissez-y. | Think about it.
 = morte
 Alors ? Vous avez vu quelqu'un ? | Well? Did you talk to someone?
 - mortedequoi {} Vous êtes morte. Félicitations. | You're dead. Congratulations.
@@ -162,11 +174,13 @@ C'est lui ! Il recompte sa caisse ! Il a l'air plus triste qu'à l'oreille. Vous
 - . {$AVEU:=4; karma -10} Aucune idée. | No idea.
 - . {} Plus tard. | Later.
 = verite5
-Elle lit la fiche au milieu de la rue. "Vous l'aviez depuis l'abri." Un silence. "Vous m'avez fait sortir avec une seule phrase bien choisie. Vous auriez été excellent, chez nous." | She reads the form in the middle of the street. "You've had this since the vault." A pause. "You got me out with a single well-chosen sentence. You'd have done very well down there."
+Elle lit la fiche au milieu de la rue. "Vous l'aviez depuis l'abri." Un silence. "Vous m'avez fait sortir avec une seule phrase bien choisie. Vous auriez été excellent<^e>, chez nous." | She reads the form in the middle of the street. "You've had this since the vault." A pause. "You got me out with a single well-chosen sentence. You'd have done very well down there."
 - firmin {} Et maintenant ? | What now?
-- . {} Je suis désolé. | I'm sorry.
+- . {} Je suis désolé<^e>. | I'm sorry.
 = aveu
 Il m'a mise dehors. Six ans que j'attendais une vraie conversation, elle a duré quarante secondes, et je n'en changerais pas un mot. Si. Un adjectif. | He threw me out. I waited six years for a real conversation, it lasted forty seconds, and I wouldn't change a word. Actually, I would. One adjective.
+? {$AVEU=5} Il veut que je revienne ? Avec les neuf pages ? ... J'en ai une copie sur moi. J'ai une copie de tout. Ne le prenez pas mal. | He wants me to come back? With the nine pages? ... I've got a copy on me. I've got a copy of everything. Don't take it personally.
+? {$AVEU=6} Il m'a fait payer le balai. Douze dollars. C'est la première fois qu'on me vend quelque chose. J'ai gardé le reçu. | He made me pay for the broom. Twelve dollars. It's the first time anybody's ever sold me anything. I kept the receipt.
 ? {$AVEU=3} Vous aviez raison. Il balaie, son fils court partout, et je suis la seule à mal dormir. C'est propre. C'est exactement comme en bas. | You were right. He sweeps, his son runs around, and I'm the only one losing sleep. It's tidy. It's exactly like down there.
 ? {$AVEU=4} Quand on lui parle de l'abri, il me regarde un peu trop longtemps. Vous me cachez quelque chose ? ... Non, ne dites rien. C'est mon ancien métier, de deviner. | Whenever the vault comes up, he looks at me a little too long. Are you hiding something from me? ... No, don't answer. Guessing used to be my job.
 - parle {} Autre chose. | Something else.

@@ -15,7 +15,7 @@ Toujours là. Où veux-tu que j'aille ? Tout le monde est ici. | Still here. Whe
 = quoi
 Rien. C'est ça qui est terrible. Un soir, ils se sont couchés. Le matin, il n'y avait plus que moi pour faire le café. J'en ai fait pour soixante-deux. L'habitude. | Nothing. That's the terrible part. One night they went to bed. In the morning there was only me to make coffee. I made enough for sixty-two. Force of habit.
 - quoi2 {} Et toi, pourquoi pas toi ? | Why not you?
-- retour {} Désolé. | I'm sorry.
+- retour {} Désolé<^e>. | I'm sorry.
 = quoi2
 On m'avait dit de dormir dehors, cette nuit-là. Il faisait doux. J'ai trouvé ça gentil. | They told me to sleep outside that night. It was mild out. I thought it was kind of them.
 - chambre {} Qui, "on" ? | Who's "they"?
@@ -28,7 +28,7 @@ Ceux de l'abri. Ils ne nous faisaient rien, je devais juste noter. En échange, 
 Le journal ? C'est ma preuve. Sans lui, on dira que je n'ai jamais travaillé. Je te l'échange contre ma chambre. Ou contre trois cents dollars, je suis devenu raisonnable. | The log? It's my proof. Without it, they'll say I never did the work. I'll trade it for my room. Or three hundred dollars, I've become reasonable.
 - donne {c>=300; caps -300} Voilà trois cents dollars. | Here's three hundred dollars.
 - promis {karma -10} La superviseure m'envoie. Votre chambre est prête. [Mentir.] | The overseer sent me. Your room is ready. [Lie.]
-~ verite/refus 14 10 {karma 10} Ils se sont servis de toi, puis ils t'ont oublié. Laisse au moins quelqu'un lire leurs noms. | They used you, then forgot you. At least let somebody read their names.
+~ verite/refus 14 10 {} Ils se sont servis de toi, puis ils t'ont oublié. Laisse au moins quelqu'un lire leurs noms. | They used you, then forgot you. At least let somebody read their names.
 - refus {} Tu as tué soixante et une personnes pour une douche. | You killed sixty-one people for a shower.
 - . {} Je reviendrai. | I'll be back.
 = refus
@@ -39,11 +39,14 @@ J'ai rempli un formulaire. C'est tout. C'est toujours tout ce qu'on fait. | I fi
 Trois cents. Le prix de vingt-quatre ans. Tiens. Tout y est, même ce que je n'ai pas compris. Attention, j'entends des bottes. Ils viennent toujours quand on ouvre ce livre. | Three hundred. The price of twenty-four years. Here. It's all in there, even what I didn't understand. Careful, I hear boots. They always come when that book gets opened.
 = promis {$HLOG:=1; $LOG:=2; give %LOG 1; xp 250; m3:=1}
 Avec l'eau chaude ? Il pleure un peu, puis se recoiffe. "Prends le journal, je n'en ai plus besoin. Je vais les attendre ici, sur le banc. Ils sont en route, non ? J'entends des bottes." | With hot water? He weeps a little, then smooths his hair. "Take the log, I don't need it any more. I'll wait for them here, on the bench. They're on their way, aren't they? I hear boots."
-= verite {$HLOG:=1; $LOG:=2; give %LOG 1; xp 400; m3:=1}
+= verite {$HLOG:=1; $LOG:=2; give %LOG 1; xp 400; karma 10; m3:=1}
 Leurs noms... Je les ai tous écrits, à la fin. Le soir, je leur lis la liste, pour qu'ils ne s'ennuient pas. Prends-le. Et va-t'en vite : j'entends des bottes. | Their names... I wrote them all down, at the end. In the evening I read them the list, so they won't be bored. Take it. And go, quickly: I hear boots.
 + donne,promis,verite
 - . {} Des bottes ? | Boots?
 = apres
 Ils ont envoyé des hommes en armes, mais pas de clé. Bah. Demain, peut-être. | They sent men with guns, but no key. Oh well. Tomorrow, maybe.
 - . {} Demain, peut-être. | Tomorrow, maybe.
-- . {karma 5} Viens à Dernier Boulon. Il y a du monde, là-bas. | Come to Last Bolt. There are people there.
+- viens {fresh 1} Viens à Dernier Boulon. Il y a du monde, là-bas. | Come to Last Bolt. There are people there.
+= viens {mark 1; karma 5}
+Du monde ? Et qui leur lirait la liste, le soir ? ... Non. Mais si tu repasses, apporte du café. J'en fais trop, et je n'en ai jamais assez. | People? And who would read them the list, in the evening? ... No. But if you come back this way, bring some coffee. I always make too much, and I never have enough.
+- . {} Je repasserai. | I'll come back.
