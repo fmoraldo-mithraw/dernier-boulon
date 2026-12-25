@@ -29,7 +29,7 @@ public static class Quarters {
   // the graveyard, at the end of the street: many holes, and nobody in them
   Pen(t,72,128,90,142,81); foreach(var (x,y) in new[]{(75,131),(79,131),(83,131),(87,131),(77,136),(81,136),(85,136)}){ Holes.Add(t.Put(0,344+(x+y)%4,x,y+1,0,false)); t.S(1013+(x+y)%4,x,y); }
   Many(t,true,(298,94,48),(292,92,52),(292,108,84),(292,92,108),(292,108,118),(1,108,72),(396,91,90),(401,127,72),(402,128,74),(399,110,92),(5,111,71)); Many(t,false,(612,107,72),(105,70,90),(102,72,108),(108,110,130));
-  return t; }
+  Many(t,true,(383,118,116)); return t; }
 
  // ---- Loggerheads: the dead end where the road stops
  public static Town Zero(){ var t=Ground("ZERO.MAP",61,48,107,new[]{(70,64,3),(136,84,3),(130,132,3),(60,140,2),(112,70,2)},new[]{("Junk, DESERT7",120,122),("Rocks and bones, DESERT5",76,136),("2 tents, DESERT5",100,72),("2 tents, COAST12",96,140),("Junk, COAST9",58,126)},(40,103,104,103));   // no side, no house: tents
@@ -89,11 +89,11 @@ public static class Quarters {
  static void Shots(Town t,int e,string name,int x,int y){ Grid.Shot(t.M,e,"shots/"+name+".png",1900,1200,H(x,y),0.75f,false,10); }
  /// The Relay: an old station on the road from Lost Hills, where the Roadcutters open the Brotherhood's crates. Far from the valley.
  public static Town Relay(){ var t=Ground("RELAIS.MAP",97,60,110,new[]{(70,64,3),(140,80,3),(130,136,3),(60,140,2)},new[]{("4 tents, COAST8",108,90),("Junk, COAST9",124,112),("Junk, DESERT7",92,118),("Rocks and bones, DESERT8",72,96)});
-  House(t,"patched",112,96,124,108,112,102); Fit(t,112,96,124,108,2); Pen(t,80,106,92,118,86);
+  House(t,"patched",112,96,124,108,112,102); Fit(t,112,96,124,108,2); Pen(t,80,106,92,118,86); Many(t,true,(383,100,110));
   return t; }
  /// The forward post: two tents, crates, a fence across the caravan road.
  public static Town Outpost(){ var t=Ground("AVANT.MAP",103,60,110,new[]{(70,64,2),(140,84,3),(128,138,2)},new[]{("2 tents, DESERT5",104,88),("Junk, DESERT7",118,112)},(40,106,150,106));
-  Fence(t,90,112,110,98,102); Many(t,true,(401,108,96),(402,110,97),(396,94,96),(612,102,95),(4,98,93),(234,96,94),(234,99,91),(401,109,94),(402,112,95),(403,106,92),(398,92,93));
+  Fence(t,90,112,110,98,102); Many(t,true,(401,108,96),(402,110,97),(396,94,96),(612,102,95),(4,98,93),(234,96,94),(234,99,91),(401,109,94),(402,112,95),(403,106,92),(398,92,93),(383,86,95));
   return t; }
  public static void Run(){ Prog.Learn(); TownBuild.Street=Prog.Kit.Streets.Kinds().FirstOrDefault(k=>Prog.Kit.Streets.Best(k,0).Worn); var all=new[]{Rivets(),Zero(),NotYets(),Bunker(),NineHundred()}; for(int i=0;i<4;i++){ foreach(var l in all[i].Log.Where(l=>l.Contains("False")||l.StartsWith("door")||l.StartsWith("wall"))) Console.WriteLine(l); Shots(all[i],0,"q"+i,98,102); } Shots(all[4],0,"q6",98,102); Shots(all[3],1,"q4",100,98); Shots(all[3],2,"q5",100,98); Reach(all[4],(0,all[4].M.EnteringTile)); for(int i=0;i<3;i++) Reach(all[i],(0,all[i].M.EnteringTile)); Reach(all[3],(0,all[3].M.EnteringTile),(1,Lift[1]),(2,Lift[2])); }
 }
