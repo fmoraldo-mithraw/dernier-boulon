@@ -640,7 +640,7 @@ public static partial class Make {
   Man(q[1],"BOZERO",VILLAGE,(66,92,"nmpeas"),(86,120,"nmbpea")); Woman(q[1],"BOZERO",VILLAGE,(86,92,"nfpeas"),(66,121,"nfbrlp")); Kids(q[1],VILLAGE,(92,99)); Beasts(q[1],DOG,(76,107));
   Man(v[1],"BOPROVH",VILLAGE,(103,84,"nmboxx"),(99,81,"nmbsnp"),(110,97,"nmboxx"),(78,118,"nmbpea"),(131,94,"nmboxx"),(90,98,"nmbsnp")); Kids(v[1],VILLAGE,(98,97),(100,98));
   Man(q[2],"BOPASE",VILLAGE,(102,109,"nmpeas"),(124,107,"nmbpea")); Woman(q[2],"BOPASE",VILLAGE,(102,112,"nfbrlp"),(124,85,"nfpeas")); Kids(q[2],VILLAGE,(99,106));
-  foreach(var (x,y,pid) in new[]{(91,132,159),(96,133,179),(70,88,159),(90,88,258),(54,124,179),(74,124,159),(114,124,179),(132,104,159)}) P(q[4],pid,x,y,"BONEUF",null);
+  foreach(var (x,y,pid) in new[]{(128,121,159),(133,120,179),(70,88,159),(90,88,258),(54,124,179),(74,124,159),(114,124,179),(132,104,159)}) P(q[4],pid,x,y,"BONEUF",null);
   // forty-three people live in the Vault: three more at the tables and the screens
   int k=0; foreach(var (x,y) in new[]{(108,89),(101,87),(82,90)}){ var o=Person(vault,2,VaultBuild.Lift[2],k%2==0?65:66,x,y,(x+y)%6,ABRI,"BORESID"); Look(o,k++%2==0?"nmvalt":"nfvalt"); }
  }
