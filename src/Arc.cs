@@ -678,9 +678,9 @@ public static partial class Make {
   Sign(v[2],201,58,110); Set(v[2],(228,52,114),(224,66,116),(7,60,113)); Who(v[2],71,61,110,"BOPARK","nmlthr",RAIDER);   // the car park of the Tollhouse
   Sign(q[0],203,94,48); Set(q[0],(1,106,50),(7,107,52),(368,92,52));
   Sign(q[1],205,52,110); Set(q[1],(101,50,112),(101,55,111),(368,57,113));
-  Sign(q[2],205,92,138); Set(q[2],(1,84,138));
+  Sign(q[2],205,92,138); Set(q[2],(1,84,138)); Who(q[2],65,95,136,"BOPASE","nmpeas",VILLAGE); Who(q[2],66,97,133,"BOPASE","nfbrlp",VILLAGE);   // the end of the line
   Sign(q[3],201,64,117);
-  Sign(q[4],203,46,93); foreach(int x in new[]{64,84,104,124}) Set(q[4],(257,x+2,93)); foreach(int x in new[]{48,68,88,108}) Set(q[4],(257,x+2,129)); Set(q[4],(243,62,93),(243,102,129),(226,92,102),(2311,62,138));   // mailboxes, hydrants, and the cars of 2077 still parked
+  Sign(q[4],203,58,93); foreach(int x in new[]{64,84,104,124}) Set(q[4],(257,x+2,93)); foreach(int x in new[]{48,68,88,108}) Set(q[4],(257,x+2,129)); Set(q[4],(243,62,93),(243,102,129),(226,92,102),(2311,62,138));   // mailboxes, hydrants, and the cars of 2077 still parked
  }
  static Town town; static Town[] villages;
  /// Who lives in the three villages.
