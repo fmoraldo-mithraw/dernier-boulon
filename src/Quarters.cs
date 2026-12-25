@@ -65,7 +65,7 @@ public static class Quarters {
   // Tribute: the village that grew in the shade of the bunker and feeds it. Patched shacks, two small houses of worn brick, a pump, the gecko pen.
   House(t,"patched",116,104,128,116,122,116); Fit(t,116,104,128,116,2); House(t,"patched",70,78,82,90,76,90); Fit(t,70,78,82,90,2);
   House(t,"brickworn",120,60,132,72,126,72); Fit(t,120,60,132,72,1); House(t,"brickworn",68,128,80,140,74,128); Fit(t,68,128,80,140,1);
-  Pen(t,84,126,96,136,90); t.S(77,90,136); Many(t,true,(383,122,90));
+  Pen(t,84,126,96,136,90); t.S(77,90,136); Many(t,true,(383,122,90),(157,97,99),(157,104,99));
   for(int e=1;e<=2;e++){ t.M.EnsureElevation(e); t.E=e; t.House("base",70,72,130,124); Wall(t,70,92,130,92); Wall(t,70,104,130,104); foreach(int x in new[]{90,112}){ Wall(t,x,72,x,92); Wall(t,x,104,x,124); } foreach(int x in new[]{80,101,121}){ t.Door(x,92); t.Door(x,104); } }
   // level 1: training, lift, armoury / bunks, mess hall, infirmary
   t.E=1; Lifts.Add(t.S(38,101,82)); Many(t,true,(160,93,74),(160,110,74),(11,97,74));
@@ -78,10 +78,10 @@ public static class Quarters {
   // level 2: archives, lift, council / relics, command, machines
   t.E=2; Lifts.Add(t.S(38,101,82)); Many(t,true,(160,93,74),(160,110,74));
   foreach(int y in new[]{74,80,86}) foreach(int x in new[]{75,81}) t.S(2319,x,y); Many(t,true,(2322,88,79),(11,87,74),(604,86,88)); 
-  t.S(376,120,82,0,false); Many(t,true,(39,117,76),(39,121,76),(39,125,76),(164,128,74),(164,114,74));
+  t.S(376,120,82,0,false); Many(t,true,(39,117,87),(39,121,87),(39,125,87),(164,128,74),(164,114,74),(522,121,77),(526,121,82),(184,121,73));
   Many(t,true,(2320,75,106),(2320,81,106),(2323,88,110),(2323,88,117),(401,74,114),(402,75,116),(403,74,120),(178,84,120)); Toaster=t.S(1896,80,115);
   Many(t,true,(11,95,106),(12,109,109),(9,109,113),(404,101,106),(604,101,115)); foreach(int k in new[]{-3,0,3}) t.S(663,101+k,118,0,false);
-  Many(t,true,(656,122,108),(585,118,116),(553,115,106),(1651,127,117));
+  Many(t,true,(656,122,108),(585,118,116),(553,115,106),(1651,127,117),(1838,100,111),(823,105,105),(158,94,111),(159,108,118));
   foreach(var (x,y) in new[]{(80,84),(101,84),(121,84),(80,114),(101,114),(121,114),(76,98),(90,98),(104,98),(118,98),(128,98)}) t.S(141,x,y,0,false);
   for(int e=1;e<=2;e++) for(int i=0;i<t.M.Tiles[e].Length;i++) t.M.Tiles[e][i]=t.M.Tiles[e][i]&0xFFFF|0x10000;   // no roof under the ground
   t.E=0; return t; }
@@ -93,7 +93,7 @@ public static class Quarters {
   return t; }
  /// The forward post: two tents, crates, a fence across the caravan road.
  public static Town Outpost(){ var t=Ground("AVANT.MAP",103,60,110,new[]{(70,64,2),(140,84,3),(128,138,2)},new[]{("Tent, DESERT5",98,88),("Tent, COAST10 1",112,88),("Junk, DESERT7",118,112)},(40,106,150,106));
-  Fence(t,90,112,110,98,102); Many(t,true,(401,108,96),(402,110,97),(396,94,96),(612,102,95),(4,98,93),(234,96,94),(234,99,91),(401,109,94),(402,112,95),(403,106,92),(398,92,93),(383,86,95));
+  Fence(t,90,112,110,98,102); Many(t,true,(401,108,96),(402,110,97),(396,94,96),(612,102,95),(4,98,93),(234,96,94),(234,99,91),(401,109,94),(402,112,95),(403,106,92),(398,92,93),(383,86,95),(157,104,97));
   return t; }
  public static void Run(){ Prog.Learn(); TownBuild.Street=Prog.Kit.Streets.Kinds().FirstOrDefault(k=>Prog.Kit.Streets.Best(k,0).Worn); var all=new[]{Rivets(),Zero(),NotYets(),Bunker(),NineHundred()}; for(int i=0;i<4;i++){ foreach(var l in all[i].Log.Where(l=>l.Contains("False")||l.StartsWith("door")||l.StartsWith("wall"))) Console.WriteLine(l); Shots(all[i],0,"q"+i,98,102); } Shots(all[4],0,"q6",98,102); Shots(all[3],1,"q4",100,98); Shots(all[3],2,"q5",100,98); Reach(all[4],(0,all[4].M.EnteringTile)); for(int i=0;i<3;i++) Reach(all[i],(0,all[i].M.EnteringTile)); Reach(all[3],(0,all[3].M.EnteringTile),(1,Lift[1]),(2,Lift[2])); }
 }
