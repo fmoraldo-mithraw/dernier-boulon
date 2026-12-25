@@ -23,7 +23,7 @@ public static class Quarters {
 
  // ---- Last Bolt: the workers' street
  public static List<MapObject> Holes=new List<MapObject>();
- public static Town Rivets(){ var t=Ground("RIVETS.MAP",51,100,46,new[]{(60,112,3),(136,60,3),(150,92,3),(64,74,2)},new[]{("Junk, COAST9",130,114)},(100,40,100,160));
+ public static Town Rivets(){ var t=Ground("RIVETS.MAP",51,100,46,new[]{(60,112,3),(136,60,3),(150,92,3),(64,74,2)},new (string,int,int)[0],(100,40,100,160));
   House(t,"shack",74,56,88,68,88,62); Fit(t,74,56,88,68,1); House(t,"patched",74,74,88,86,88,80); Fit(t,74,74,88,86,0); House(t,"shack",74,92,88,104,88,98); Fit(t,74,92,88,104,1); House(t,"patched",74,110,88,122,88,116); Fit(t,74,110,88,122,2);
   House(t,"patched",112,56,126,68,112,62); Fit(t,112,56,126,68,3); House(t,"shack",112,76,126,88,112,82); Fit(t,112,76,126,88,0); House(t,"brickworn",112,96,126,108,112,102); Fit(t,112,96,126,108,2);
   // the graveyard, at the end of the street: many holes, and nobody in them
@@ -41,7 +41,7 @@ public static class Quarters {
 
  // ---- Providence: behind the hill
  public static MapObject Bones, Hatch;
- public static Town NotYets(){ var t=Ground("PASENC.MAP",71,88,142,new[]{(60,100,3),(146,92,3),(120,140,2),(80,58,2)},new[]{("2 tents, DESERT5",68,112),("Rocks and bones, DESERT8",112,124),("Rocks and bones, DESRT13",76,128)});   // nothing grows behind the hill
+ public static Town NotYets(){ var t=Ground("PASENC.MAP",71,88,142,new[]{(60,100,3),(146,92,3),(120,140,2),(80,58,2)},new[]{("2 tents, DESERT5",68,112),("Rocks and bones, DESERT8",112,124)});   // nothing grows behind the hill
   House(t,"ware",94,70,110,84,102,84); Many(t,true,(222,97,73),(401,100,72),(402,103,72),(178,106,73),(403,107,77),(220,97,78));   // the reserve, shut for eleven years
   House(t,"shack",70,78,82,90,76,90); Fit(t,70,78,82,90,2); House(t,"shack",118,78,130,90,124,90); Fit(t,118,78,130,90,2); House(t,"patched",118,100,130,112,118,106); Fit(t,118,100,130,112,2);
   Bones=t.S(890,102,94,0,false); Many(t,true,(298,92,140),(450,86,112),(5,99,88),(398,107,88),(326,94,118)); Many(t,false,(612,96,104),(82,110,100),(84,84,100),(105,90,96));
