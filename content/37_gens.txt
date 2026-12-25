@@ -1,0 +1,148 @@
+@ BOANICE | Anicet, l'aîné des trois frères | Anicet, eldest of the three brothers | Pas la botte ! | Not the boot! | town | Anicet | Anicet
+! Un Impair. Il porte une seule botte, au pied gauche, et il en est fier. | An Odd. He wears a single boot, on the left foot, and he's proud of it.
+* fini {$BOTTE>=3}
+* retour {met}
+* accueil
+= accueil {met; $BOTTE=0?1}
+Trois frères, trois bottes. Une chacun. C'est un nombre impair, et c'est la seule chose qu'on ait réussie dans la famille. Le problème, c'est qu'on boite. | Three brothers, three boots. One each. It's an odd number, and it's the only thing this family ever got right. Trouble is, we limp.
+= retour
+Tu as vu la veuve d'en face ? Elle a la quatrième. Elle la garde sur sa cheminée. Une botte toute seule, chez les Pairs ! Elle doit en souffrir. | Seen the widow across the road? She's got the fourth. Keeps it on her mantel. One boot, all alone, among the Evens! It must be killing her.
++ accueil,retour
+- pourquoi {} Pourquoi ne pas en acheter d'autres ? | Why not buy more?
+- donne {$BOTTE=2; $BOTTE:=3; xp 400} J'ai la quatrième botte. Tenez. | I've got the fourth boot. Here.
+- garde {$BOTTE=2; $BOTTE:=5; xp 200; caps 60} J'ai la quatrième botte. Soixante dollars. | I've got the fourth boot. Sixty dollars.
+- . {} Bonne marche. | Walk well.
+= pourquoi
+Quatre bottes, ça fait deux paires. Tu veux qu'on nous pende ? Non : il nous en faudrait cinq. Ou alors qu'un de nous trois perde une jambe. On a tiré à la courte paille. On a tous triché. | Four boots makes two pairs. You want us hanged? No: we'd need five. Or one of us could lose a leg. We drew straws. Everybody cheated.
+- retour {} Autre chose. | Something else.
+- . {} Bonne marche. | Walk well.
+= donne
+Il la regarde longtemps. "Quatre." Ses frères reculent. "Deux paires. On est des Pairs." Il s'assoit. "Vingt ans qu'on leur jette des pierres. Ils visent mieux que nous. On va enfin être du bon côté des pierres." | He looks at it for a long time. "Four." His brothers step back. "Two pairs. We're Evens." He sits down. "Twenty years we've been throwing stones at them. They aim better than we do. At last we'll be on the right side of the stones."
+- . {} Bienvenue en face. | Welcome across the road.
+= garde
+Soixante dollars pour ne PAS l'avoir ? Tiens. Et brûle-la. Non, attends : enterre-la. Pas chez nous. | Sixty dollars NOT to have it? Here. And burn it. No, wait: bury it. Not on our side.
+- . {} Marché conclu. | Deal.
+= fini
+On a déménagé en face. Trois frères, quatre bottes : il y en a toujours un qui garde la maison. Les Pairs nous ont offert une pierre de bienvenue. A la main. | We moved across the road. Three brothers, four boots: one of us always stays home. The Evens gave us a welcome stone. By hand.
+? {$BOTTE=4} La veuve a nos trois bottes. Elle en a quatre, maintenant. Nous, on a zéro. On a demandé au Zéro si zéro, c'était pair. Ils ont dit : "Bienvenue." | The widow's got our three boots. She has four now. We've got zero. We asked the folks at the Zero whether zero was even. They said: "Welcome."
+? {$BOTTE=5} On boite toujours. Mais on sait qu'elle n'est plus sur sa cheminée, et ça, ça aide à marcher. | We still limp. But we know it's not on her mantel anymore, and that helps a man walk.
+- . {} Bonne marche. | Walk well.
+@ BOLEONI | Léonie, veuve | Léonie, widow | Au voleur ! Côté impair, évidemment ! | Thief! From the Odd side, naturally! | town | Léonie | Léonie
+! Une Paire. Sur sa cheminée, entre deux chandeliers, une botte d'homme. Une seule. Elle l'époussette. | An Even. On her mantel, between two candlesticks, a man's boot. Just one. She dusts it.
+* fini {$BOTTE>=2}
+* retour {met}
+* accueil
+= accueil {met}
+Vous regardez la botte. Tout le monde la regarde. C'est celle de mon mari. L'autre est partie avec lui, et avec sa jambe. Une veuve Paire avec une seule botte : on ne m'invite plus. | You're looking at the boot. Everybody does. It was my husband's. The other one left with him, and with his leg. An Even widow with one boot: I don't get invited anymore.
+= retour
+Elle est toujours là. Toute seule. Comme moi, mais mieux cirée. | Still there. All alone. Like me, only better polished.
++ accueil,retour
+- achat {$BOTTE=1; c>=80; caps -80; $BOTTE:=2} Je vous l'achète. Quatre-vingts dollars. | I'll buy it. Eighty dollars.
+~ vol/vol_non 10 0 {$BOTTE=1} [Prendre la botte pendant qu'elle époussette.] | [Take the boot while she's dusting.]
+~ troc/troc_non 14 0 {$BOTTE=1} Les trois frères d'en face ont trois bottes. Avec la vôtre, ça ferait deux paires. Chez vous. | The three brothers across the road have three boots. With yours, that makes two pairs. In your house.
+- . {} Mes condoléances. | My condolences.
+= achat
+Quatre-vingts ? Un nombre pair. Vous êtes bien élevé<^e>. Prenez. Je dirai qu'elle est partie le rejoindre. | Eighty? An even number. You were raised right. Take it. I'll say it went to join him.
+- . {} Elle sera entre de bonnes mains. | It'll be in good hands.
+= vol {$BOTTE:=2; karma -5}
+Elle époussette le chandelier de gauche. Puis celui de droite. Entre les deux, il n'y a plus rien. Elle ne se retourne pas. Tu crois l'entendre soupirer d'aise. | She dusts the left candlestick. Then the right one. There's nothing between them anymore. She doesn't turn around. You think you hear her sigh with relief.
+- . {} [Sortir.] | [Leave.]
+= vol_non
+Bas les pattes ! Les Impairs volent toujours par un. C'est à ça qu'on les reconnaît. | Hands off! Odds always steal one at a time. That's how you can tell.
+- . {} Je suis de passage. | I'm just passing through.
+= troc {$BOTTE:=4; xp 400}
+Deux paires... Elle compte sur ses doigts, deux par deux. "Allez leur dire que je les prends. Les bottes, pas les frères. Je leur laisse leurs pieds : ça leur en fait six, ils seront contents." | Two pairs... She counts on her fingers, two by two. "Go tell them I'll take them. The boots, not the brothers. They can keep their feet: that's six, they'll like that."
+- . {} Six pieds, zéro botte. | Six feet, no boots.
+= troc_non
+Leurs bottes ? Elles ont marché côté impair. Je ne les mettrais pas sur ma cheminée. Sur celle de la voisine, peut-être. | Their boots? They've walked on the Odd side. I wouldn't put them on my mantel. On the neighbor's, maybe.
+- . {} Tant pis. | Never mind.
+= fini
+La cheminée est vide. On m'a réinvitée jeudi. J'ai apporté deux gâteaux. | The mantel's empty. I got invited again, Thursday. I brought two cakes.
+? {$BOTTE=4} Quatre bottes sur ma cheminée. Deux paires. Les voisines viennent les voir par deux. Je n'ai jamais été aussi heureuse depuis sa jambe. | Four boots on my mantel. Two pairs. The neighbors come to see them two by two. I haven't been this happy since his leg.
+? {$BOTTE=3} Les trois frères ont emménagé à côté. Ils ont MA botte aux pieds. Enfin, à un pied. Je ne dis rien : ils sont quatre, avec elle. | The three brothers moved in next door. They're wearing MY boot. Well, one of them is. I say nothing: with it, they're four.
+- . {} Bonne journée. | Good day.
+@ BOCLOVI | Clovis, sous la tente | Clovis, in the tent | Je l'avais dit que ça arriverait ! | I said this would happen! | town | Clovis | Clovis
+! Un homme assis devant une tente. Il tient une liste, et il regarde les baraques comme d'autres regardent mûrir les fruits. | A man sitting outside a tent. He holds a list, and watches the shacks the way other men watch fruit ripen.
+* fini {$LISTE>=2}
+* retour {met}
+* accueil
+= accueil {met; $LISTE=0?1}
+J'attends un lit à l'usine. Il y en a un qui se libère chaque fois que la presse prend quelqu'un. Je suis quatrième sur la liste. Les trois premiers sont morts en attendant. Ca avance. | I'm waiting on a bunk at the factory. One comes free every time the press takes somebody. I'm fourth on the list. The first three died waiting. It's moving along.
+= retour
+Rien de neuf ? Personne n'a crié, ce matin ? Je dors mal quand personne ne crie. | Anything new? Nobody screamed this morning? I sleep badly when nobody screams.
++ accueil,retour
+- liste {} C'est quoi, cette liste ? | What's that list?
+- vide {$LISTE=1; $LISTE:=2; xp 300} La dernière baraque à gauche est vide. | The last shack on the left is empty.
+~ odile/odile_non 14 0 {$LISTE=1} Je peux parler de vous à Odile. | I can put in a word with Odile.
+- attendre {$LISTE=1; $LISTE:=4; xp 100} Continuez d'attendre. Ca finit toujours par crier. | Keep waiting. Somebody always screams in the end.
+- . {} Bon courage. | Good luck.
+= liste
+Les gars de l'usine, par nombre de doigts. Moins ils en ont, plus ils sont près de la sortie. Celui-là, sept. Celui-là, six et demi. Je leur dis bonjour tous les matins. Ils répondent moins. | The factory boys, by number of fingers. The fewer they've got, the closer they are to the door. That one, seven. That one, six and a half. I say good morning to them every day. They answer less and less.
+- retour {} Autre chose. | Something else.
+- . {} Bon courage. | Good luck.
+= vide
+Vide ? Et celui qui y vivait ? ... Non, me dis pas. Bertille vend des brochettes juste en face, j'ai pas envie de savoir si je l'ai connu. Je prends. | Empty? What about the fellow who lived there? ... No, don't tell me. Bertille sells skewers right across the street, I'd rather not know if I knew him. I'll take it.
+- . {} Il y a des bottes sous le lit. | There are boots under the bed.
+= odile {$LISTE:=3; xp 400}
+Tu lui en parlerais ? A Odile ? Dis-lui que j'ai dix doigts. Dis-lui bien dix. C'est ma seule qualification, mais elle est complète. | You'd tell her? Odile? Tell her I've got ten fingers. Be sure to say ten. It's my only qualification, but it's a full set.
+- . {} Dix. C'est noté. | Ten. Got it.
+= odile_non
+Odile ? Elle m'a déjà vu. Elle a dit : "Trop pressé. Les pressés, la presse les aime." | Odile? She's seen me already. She said: "Too eager. The press loves the eager ones."
+- . {} Elle n'a pas tort. | She's not wrong.
+= attendre
+C'est ce que je me dis. Faut juste être là le bon matin. | That's what I tell myself. You just have to be here on the right morning.
+- . {} A demain. | See you tomorrow.
+= fini
+Je suis dans la baraque. Les bottes me vont. Il y avait une facture dans la gauche : "une épaule, deux cuisses". J'ai rien dit. J'ai un toit. | I'm in the shack. The boots fit. There was a bill in the left one: "one shoulder, two thighs". I said nothing. I've got a roof.
+? {$LISTE=3} Odile m'a pris. Dix doigts lundi. On est jeudi, j'en ai toujours dix. Les autres me regardent avec une liste. | Odile took me on. Ten fingers on Monday. It's Thursday, still ten. The others look at me with a list.
+? {$LISTE=4} J'attends. Hier, quelqu'un a crié. C'était de joie. J'ai été déçu toute la journée. | I'm waiting. Somebody screamed yesterday. For joy. I was let down all day.
+- . {} Bonne continuation. | Carry on.
+@ BOHECTO | Hector, marié depuis 2077 | Hector, married since 2077 | Hermine ! On nous attaque ! Enfin, moi ! | Hermine! We're under attack! Well, I am! | town | Hector | Hector
+! Une goule en cravate. Il parle très fort, pour quelqu'un qui habite à deux mètres de la personne à qui il ne parle plus. | A ghoul in a necktie. He talks very loud, for somebody living six feet from the person he's stopped talking to.
+* fini {$DIVORCE>=3}
+* retour {met}
+* accueil
+= accueil {met; $DIVORCE=0?1}
+Cent soixante-quatre ans de mariage. "Jusqu'à ce que la mort nous sépare." On a attendu. Elle n'est pas venue. Hermine veut divorcer, et le dernier juge du comté a fondu en 2077. | A hundred and sixty-four years of marriage. "Till death do us part." We waited. It never came. Hermine wants a divorce, and the last judge in the county melted in 2077.
+= retour
+Vous avez trouvé un juge ? Un tampon ? N'importe quoi d'officiel. Même un facteur. | Did you find a judge? A stamp? Anything official. Even a mailman.
++ accueil,retour
+- quoi {} Pourquoi divorcer maintenant ? | Why divorce now?
+- papier {$DIVORCE=2; $DIVORCE:=3; xp 500} L'Abri 47 a tamponné votre divorce. | Vault 47 stamped your divorce.
+- morts {$DIVORCE=1; $DIVORCE:=5; xp 300} D'après les registres, vous êtes morts tous les deux en 2077. Le mariage est fini. | According to the records, you both died in 2077. The marriage is over.
+~ reste/reste_non 14 0 {$DIVORCE=1} Cent soixante-quatre ans, et vous abandonnez si près du but ? | A hundred and sixty-four years, and you're quitting this close to the end?
+- . {} Je vais voir. | I'll see what I can do.
+= quoi
+Elle dit que je mâche fort. Je n'ai plus de lèvres ! Tout le monde mâche fort, ici. Elle m'a supporté quand j'avais un nez. C'est maintenant qu'elle fait la difficile. | She says I chew loud. I've got no lips! Everybody chews loud around here. She put up with me when I had a nose. Now she gets picky.
+- retour {} Autre chose. | Something else.
+- . {} Je vais voir. | I'll see what I can do.
+= papier
+Un tampon ! Un vrai ! Hermine ! On est divorcés ! ... Elle ne répond pas. Elle ne me parle plus. C'est fou comme rien ne change. | A stamp! A real one! Hermine! We're divorced! ... She's not answering. She's stopped speaking to me. Funny how nothing changes.
+- . {} Tous mes voeux. | My best wishes.
+= morts
+Morts ? Tous les deux ? ... Alors je suis veuf. Et elle aussi. Il regarde vers la cuisine. "Hermine ! Mes condoléances !" Une voix répond : "Les miennes aussi !" Ils n'ont pas été aussi polis depuis la guerre. | Dead? Both of us? ... Then I'm a widower. And so is she. He looks toward the kitchen. "Hermine! My condolences!" A voice answers: "Mine too!" They haven't been this polite since the war.
+- . {} Reposez en paix. | Rest in peace.
+= reste {$DIVORCE:=4; xp 300}
+Si près du but... Vous croyez qu'il y a un but ? Hermine ! Le Peaudouce dit qu'on y est presque ! ... Elle demande : "Presque où ?" Je lui dirai que c'est une surprise. | This close to the end... You think there's an end? Hermine! The smoothskin says we're almost there! ... She wants to know: "Almost where?" I'll tell her it's a surprise.
+- . {} Tenez bon. | Hang in there.
+= reste_non
+Le but ? On l'a dépassé en 2130. On ne s'est pas arrêtés, on se disputait. | The end? We passed it in 2130. We didn't stop, we were arguing.
+- . {} Je comprends. | I see.
+= fini
+Divorcés. Elle a gardé la maison, j'ai gardé la maison. Il n'y en a qu'une. On a tracé un trait à la craie. | Divorced. She kept the house, I kept the house. There's only one. We drew a line in chalk.
+? {$DIVORCE=4} On est toujours mariés. Elle attend la surprise. Moi aussi. | Still married. She's waiting for the surprise. So am I.
+? {$DIVORCE=5} Veuf depuis cent soixante-quatre ans, et personne ne m'avait prévenu. Je porte le deuil. Elle aussi. On se croise au cimetière, on se salue. | A widower for a hundred and sixty-four years and nobody told me. I'm in mourning. So is she. We meet at the cemetery and nod.
+- . {} Au revoir, Hector. | Goodbye, Hector.
+@ BOHERMI | Hermine, mariée depuis 2077 | Hermine, married since 2077 | Hector ! Fais quelque chose, pour une fois ! | Hector! Do something, for once! | town | Hermine | Hermine
+! Une goule en robe à fleurs. Les fleurs ont mieux vieilli qu'elle, et elle le leur reproche. | A ghoul in a flowered dress. The flowers have aged better than she has, and she holds it against them.
+* fini {$DIVORCE>=3}
+* accueil
+= accueil {$DIVORCE=0?1}
+Vous avez parlé à Hector ? Alors vous savez. Cent soixante-quatre ans. Je voulais un mari, pas un bail. Trouvez-moi quelqu'un qui tamponne. Il paraît qu'il y a un abri plein de formulaires, quelque part. | You've talked to Hector? Then you know. A hundred and sixty-four years. I wanted a husband, not a lease. Find me somebody with a stamp. I hear there's a Vault full of forms somewhere.
+- . {} Je vais chercher un tampon. | I'll go find a stamp.
+- . {} Bon courage, madame. | Good luck, ma'am.
+= fini
+Divorcée. J'ai repris mon nom de jeune fille. Je ne m'en souvenais plus : j'en ai pris un joli. | Divorced. I took back my maiden name. I couldn't remember it, so I picked a nice one.
+? {$DIVORCE=4} Il dit qu'il y a une surprise au bout. Je le connais : c'est encore une cravate. | He says there's a surprise at the end. I know him: it's another necktie.
+? {$DIVORCE=5} Veuve. Enfin. Je l'ai pleuré dix minutes. Il était dans la pièce, ça m'a gênée. | A widow. At last. I cried for him ten minutes. He was in the room, it put me off.
+- . {} Au revoir, madame. | Goodbye, ma'am.
