@@ -8,7 +8,7 @@
 * accueil
 = accueil {met; $BOS=0?1; xp 100}
 Le sol tremble un peu à chaque pas. "Paladin Durance, Confrérie de l'Acier. N'ayez pas peur, civil. Nous sommes ici pour vous protéger d'une technologie dangereuse." | The ground shakes a little with every step. "Paladin Durance, Brotherhood of Steel. Do not be afraid, civilian. We are here to protect you from dangerous technology."
-? {x(party_member_obj(16777377) != 0)} Le sol tremble. Il s'arrête devant Marcus et lève la tête, ce qui ne lui arrive jamais. "Un super mutant ? ... Celui de Jacob ? On raconte cette histoire aux novices pour leur faire peur : un paladin qui s'est fait un ami. Paladin Durance. Je m'adresserai au civil : nous cherchons une technologie dangereuse." | The ground shakes. He stops in front of Marcus and looks up, which never happens to him. "A super mutant? ... Jacob's? We tell that story to the initiates to scare them: a paladin who made a friend. Paladin Durance. I will address the civilian: we are looking for dangerous technology."
+? {x(party_member_obj(16777377) != 0)} Le sol tremble. Il s'arrête devant Marcus et lève la tête, ce qui ne lui arrive jamais. "Un super mutant ? ... Celui de Jacob ? On raconte cette histoire aux initiés pour leur faire peur : un paladin qui s'est fait un ami. Paladin Durance. Je m'adresserai au civil : nous cherchons une technologie dangereuse." | The ground shakes. He stops in front of Marcus and looks up, which never happens to him. "A super mutant? ... Jacob's? We tell that story to the initiates to scare them: a paladin who made a friend. Paladin Durance. I will address the civilian: we are looking for dangerous technology."
 - quelle {} Laquelle ? | Such as?
 - bizarre {iq -3} Gros robot ? | Big robot?
 - armure {} Vous portez un char d'assaut. | You're wearing a tank.
@@ -46,7 +46,7 @@ Mille dollars, une armure de combat et la reconnaissance éternelle de la Confr�
 - goules {$PETI>=1} Soixante goules connaissent l'adresse. Vous leur avez demandé ? | Sixty ghouls know the address. Did you ask them?
 - . {} Je vais y réfléchir. | I'll think about it.
 = goules
-Interroger une goule ? Le Codex les classe avec les courroies. On n'interroge pas une courroie, civil. On la remplace. | Question a ghoul? The Codex files them with the fan belts. One does not question a fan belt, civilian. One replaces it.
+Interroger une goule ? Le Manuel les classe avec les courroies. On n'interroge pas une courroie, civil. On la remplace. | Question a ghoul? The Manual files them with the fan belts. One does not question a fan belt, civilian. One replaces it.
 - offre {} Elles ont pourtant gardé les reçus. | They did keep the receipts, though.
 - . {} Bonne chasse. | Happy hunting.
 = traite
@@ -59,7 +59,7 @@ Merci, civil. Le savoir de cet abri est désormais en sécurité : personne ne p
 ? {$PROG=14} Merci, civil. Quarante-trois occupants, et pas une plainte. Nos hommes ont salué la discipline. Ce savoir est désormais en sécurité : personne ne viendra le réclamer. | Thank you, civilian. Forty-three occupants, and not one complaint. Our men were impressed by the discipline. This knowledge is now safe: nobody will be coming to claim it.
 - . {} C'est lourd, une armure de combat. | Combat armor sure is heavy.
 = gens
-Elles figurent à l'inventaire, dans la colonne "divers". Nous les inviterons à sortir. Si elles refusent, le Codex prévoit une seconde invitation, plus chaude. | They're on the inventory, under "miscellaneous". We will invite them to leave. If they decline, the Codex provides for a second invitation. A warmer one.
+Elles figurent à l'inventaire, dans la colonne "divers". Nous les inviterons à sortir. Si elles refusent, le Manuel prévoit une seconde invitation, plus chaude. | They're on the inventory, under "miscellaneous". We will invite them to leave. If they decline, the Manual provides for a second invitation. A warmer one.
 - assaut {$PLAN:=2; karma -100} Sautez la première. Je passe devant. [Prendre l'abri d'assaut.] | Skip the first one. I'll lead the way. [Storm the Vault.]
 - traite_ok {$BOS:=3; $PROG!=14?15; caps 1000; give 17 1; xp 1000; karma -30; vanish} La première suffira. | The first one will do.
 - offre {} Je dois y réfléchir. | I need to think about it.
@@ -67,7 +67,7 @@ Elles figurent à l'inventaire, dans la colonne "divers". Nous les inviterons à
 Il pose une main sur ton épaule, qui s'enfonce de trois centimètres. "Enfin un civil qui comprend la paix. Tuez leur dirigeante, nous nous occupons du reste. Vous passez devant : c'est un honneur, et c'est plus prudent pour nous." | He lays a hand on your shoulder, which sinks an inch. "At last, a civilian who understands peace. Kill their Overseer, and we'll handle the rest. You go first: it's an honor, and it's safer for us."
 - . {charge} [Donner l'assaut.] | [Attack.]
 = assaut2
-La dirigeante est toujours en vie. Le Codex appelle cela "un dossier ouvert". | Their Overseer is still alive. The Codex calls that "an open file".
+La dirigeante est toujours en vie. Le Manuel appelle cela "un dossier ouvert". | Their Overseer is still alive. The Manual calls that "an open file".
 - . {} J'y retourne. | I'm on it.
 = prise {$PLAN:=7; caps 1500; give 239 1; xp 2500}
 Il regarde le couloir, puis ses bottes. "Quarante-trois ennemis du savoir, et pas un qui sache tirer. C'est justement ce qui les rendait si dangereux." Il te tend une armure à ta taille. Elle était déjà prête. | He looks down the corridor, then at his boots. "Forty-three enemies of knowledge, and not one of them could shoot. That's exactly what made them so dangerous." He hands you a suit of armor in your size. It was already waiting.
@@ -114,7 +114,7 @@ Mon scribe y a déjà creusé. Il a trouvé soixante et un corps et il ne dort p
 - offre {} Laissez-moi réfléchir. | Let me think.
 - . {} Au temps pour moi. | My mistake.
 = caisse {$BOS:=5; xp 1000; caps 500; karma 20; vanish}
-Il ouvre la caisse et reste longtemps immobile. "Quatre mille exemplaires. Coniques. Avec un élastique." Il referme avec respect. "Le Codex les classera comme casques légers, fonction inconnue. La mission est accomplie." | He opens the crate and stands still for a long time. "Four thousand units. Conical. With an elastic band." He closes it with reverence. "The Codex will list them as light helmets, function unknown. Mission accomplished."
+Il ouvre la caisse et reste longtemps immobile. "Quatre mille exemplaires. Coniques. Avec un élastique." Il referme avec respect. "Le Manuel les classera comme casques légers, fonction inconnue. La mission est accomplie." | He opens the crate and stands still for a long time. "Four thousand units. Conical. With an elastic band." He closes it with reverence. "The Manual will list them as light helmets, function unknown. Mission accomplished."
 - . {} N'en portez jamais deux à la fois. | Never wear two at once.
 = retour
 Civil. Avez-vous retrouvé la mémoire ? | Civilian. Has your memory come back?

@@ -19,7 +19,7 @@ Chut. Si quelqu'un arrive, je lui jette une assiette. C'est convenu. | Shh. If a
 - garde {$SEPA=4; $SEPA:=6; xp 200; karma -15} Ils n'ont rien voulu donner. [Tout garder.] | They wouldn't give a cent. [Keep it all.]
 - . {} Tous mes voeux. | I wish you well.
 = vivre
-De notre séparation. Les deux côtés cotisent. Les Pairs paient pour que je rentre, les Impairs paient pour qu'il rentre. On se quitte en public, on pleure, on encaisse. C'est la cinquième fois. | Our breakup. Both sides chip in. The Evens pay for me to come home, the Odds pay for him to come home. We split up in public, we cry, we collect. This is our fifth time.
+De notre séparation. Les deux côtés cotisent. Les Pairs paient pour que je rentre, les Impairs paient pour qu'il rentre. On se quitte en public, on pleure, on encaisse. C'est la neuvième fois. | Our breakup. Both sides chip in. The Evens pay for me to come home, the Odds pay for him to come home. We split up in public, we cry, we collect. This is our ninth time.
 - marche {} Et ils y croient ? | And they fall for it?
 - retour {} C'est ingénieux. | That's clever.
 = marche
@@ -75,8 +75,10 @@ Malor, de la Guilde des Esclavagistes, à la Fosse. D'habitude, je cours après 
 ? {x(party_member_obj(16777313) != 0)} Un grand, avec un os dans le nez ! J'en ai vendu une, l'an dernier, qui avait le même. ... Qu'il arrête de me regarder comme ça. Malor, de la Guilde. Ici, les Pairs me livrent un Impair, les Impairs me livrent un Pair. Moitié prix, et merci. | A big one, with a bone in his nose! I sold one last year who had the same. ... Tell him to stop looking at me like that. Malor, from the Guild. Here the Evens bring me an Odd, the Odds bring me an Even. Half price, and thank you.
 ? {x(global_var(470) != 0)} Malor, de la Guilde. Enfin, de ce qu'il en reste : quelqu'un a tué Metzger. On a tous pleuré, puis on s'est partagé ses clients. Moi, j'ai eu ce village. Les Pairs me livrent un Impair, les Impairs me livrent un Pair. Moitié prix, et ils disent merci. | Malor, from the Guild. Or what's left of it: somebody killed Metzger. We all wept, then we split up his customers. I got this village. The Evens bring me an Odd, the Odds bring me an Even. Half price, and they say thank you.
 ? {x(global_var(11) == 1)} Joli front. Metzger a la main lourde, hein ? Malor. Un conseil entre collègues : arrête de courir après les tribus. Ici, les Pairs me livrent un Impair, les Impairs me livrent un Pair. Moitié prix, et ils disent merci. | Nice forehead. Metzger's got a heavy hand, huh? Malor. A tip, between colleagues: stop running after tribals. Here the Evens bring me an Odd, the Odds bring me an Even. Half price, and they say thank you.
+? {$VIS=3} Malor, de la Guilde des Esclavagistes, à la Fosse. Ici, les Pairs me livraient un Impair, les Impairs me livraient un Pair. Puis quelqu'un les a réconciliés. Maintenant, ils me promettent Providence. J'attends : je suis payé à la tête, pas à l'heure. | Malor, Slaver's Guild, out of the Den. The Evens used to bring me an Odd, the Odds used to bring me an Even. Then somebody got them to make up. Now they're promising me Providence. I'm waiting: I get paid by the head, not by the hour.
 = retour
 Alors, on achète ? Je pars demain. Ca fait trois semaines que je pars demain : on n'arrête pas de m'en apporter. | So, are you buying? I'm leaving tomorrow. I've been leaving tomorrow for three weeks: they keep bringing me more.
+? {$VIS=3} Ils ont fait la paix : plus une livraison. Hier, les deux côtés sont venus ensemble me demander ce que je donnais pour quelqu'un de Providence. J'ai dit : moitié prix. Ils ont dit merci. Je reste. | They've made peace: not one delivery since. Yesterday both sides came to me together and asked what I'd pay for somebody from Providence. I said: half price. They said thank you. I'm staying.
 ? {$VIS=4} Ils montent dans la cage tout seuls. Il y en a un qui m'a tenu la porte. Je n'ai pas baissé les prix. Mais j'y ai pensé, et ça m'a fait peur. | They climb into the cage by themselves. One of them held the gate for me. I haven't cut my prices. But I thought about it, and it scared me.
 + accueil,retour
 - honte {} Vendre des gens... | Selling people...
@@ -85,7 +87,7 @@ Alors, on achète ? Je pars demain. Ca fait trois semaines que je pars demain : 
 - prix {} Combien pour ces deux-là ? | How much for those two?
 - . {} Je repasserai. | I'll be back.
 = nino
-De Dernier Boulon ? La semaine dernière. Dix doigts ! C'est rare, là-bas. Il est venu me voir tout seul, avec son sac. Il m'a demandé quand tombait la paye. | From Last Bolt? Last week. Ten fingers! That's rare, down there. He came to me all by himself, with his bag. He asked me when payday was.
+De Dernier Boulon ? L'autre jour. Dix doigts ! C'est rare, là-bas. Il est venu me voir tout seul, avec son sac. Il m'a demandé quand tombait la paye. | From Last Bolt? The other day. Ten fingers! That's rare, down there. He came to me all by himself, with his bag. He asked me when payday was.
 - retour {} Et où est-il ? | And where is he?
 - . {} ... | ...
 = idiot
@@ -134,6 +136,7 @@ Il soupire, comme un homme qui va devoir baisser un prix. "Vivant<^e>, tu valais
 * accueil
 = accueil {met}
 C'est mon beau-frère qui m'a livrée. Il voulait ma chaise. Enfin, le pire, ce n'est pas la cage. C'est qu'on m'a mise avec LUI. | It was my brother-in-law who turned me in. He wanted my chair. Still, the cage isn't the worst of it. They put me in with HIM.
+? {$VIS=3} Dehors, ils se sont réconciliés, il paraît. Personne n'est venu nous chercher : mon beau-frère a gardé la chaise. Et le pire, c'est que je n'ai plus le droit de LE détester. | They've made up out there, I hear. Nobody came for us: my brother-in-law kept the chair. And the worst of it is, I'm not allowed to hate HIM anymore.
 - sortir {} Je vais vous faire sortir. | I'm going to get you out.
 - . {} Tenez bon. | Hang on.
 = sortir

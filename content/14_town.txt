@@ -44,6 +44,7 @@ Vide ? Dommage. Ou tant mieux. On va laisser la trappe fermée et ne plus en par
 - . {} C'est plus sage. | Wiser that way.
 = bos
 Ils sont venus nous protéger. De quoi, ils ne savent pas encore, mais ils sont très motivés. En attendant, ils boivent comme des brahmines et ils paient l'eau. Prends ton temps. | They've come to protect us. From what, they don't know yet, but they're very keen. In the meantime they drink like brahmin and they pay for the water. Take your time.
+? {$BOS=6} Ils ne boivent plus. Ils font la liste des civils. Ils m'ont demandé combien on était. J'ai dit cent. Ils ont noté quatre-vingt-dix-neuf, et ils m'ont regardé. | They've stopped drinking. They're making a list of civilians. They asked me how many of us there were. I said a hundred. They wrote down ninety-nine, and looked at me.
 - retour {} Autre chose. | Something else.
 - . {} Au revoir. | Goodbye.
 = apres
@@ -94,7 +95,7 @@ Assieds-toi. Tu veux la version courte, ou tu as une soirée devant toi ? | Have
 - pillards {x(global_var($RAID) == 1 or global_var($RAID) == 4 or global_var($RAID) == 5)} Et du côté du Péage ? | And over at the Tollhouse?
 - dessous {$PORTE>=3; x(global_var($LITS) == 2 or global_var($LITS) == 3 or global_var($LITS) == 5)} Et là-dessous, il y a du monde ? | Anybody living down there?
 - phrase {$IRIS=0; fresh 28; x((global_var($ONCE) bwand 134217728) != 0 and (global_var($PROG) == 12 or global_var($PROG) == 16 or global_var($PROG) == 18))} L'autre jour, au puits, tu disais : "Et en plus..." | The other day, at the well, you were saying: "And what's more..."
-- bos {$PORTE>=1; $BOS<3} Et ces types en armure ? | What about those fellows in armor?
+- bos {$PORTE>=1; x(global_var($BOS) < 3 or global_var($BOS) == 6)} Et ces types en armure ? | What about those fellows in armor?
 - apres {$PROG>=10} Comment va le village ? | How's the village?
 - petition {$PETI=0} C'est quoi, cette feuille avec des croix ? | What's that sheet with all the X's on it?
 - copie {$PETI=2} J'ai la réponse de Neuf-Cents. | I've got Nine Hundred's answer.
@@ -165,7 +166,7 @@ Le Péage, sur la route du sud : demande un reçu. Vis-à-Vis, plus bas, à l'ou
 - . {} A plus tard. | See you later.
 - goules {$PETI=0} Pourquoi on n'en parle pas ? | Why don't you talk about it?
 = goules {area $A_NC}
-Des goules. J'en connais une qui paie comptant. Je prends les billets avec une pince. Mais si tu y vas, ne me dis pas bonjour en revenant. | Ghouls. I know one who pays cash. I pick up the bills with tongs. But if you go there, don't say hello to me on your way back.
+Des goules. J'en connais une qui paie comptant. Je prends les pièces avec une pince. Mais si tu y vas, ne me dis pas bonjour en revenant. | Ghouls. I know one who pays cash. I pick up the coins with tongs. But if you go there, don't say hello to me on your way back.
 - retour {} Autre chose. | Something else.
 = pompe
 Un cousin de Ferdinand. Un artiste ! Huit verres par jour, je bois. Je n'ai jamais été malade. | A cousin of Ferdinand's. An artist! I drink eight glasses a day. Never been sick.
@@ -205,6 +206,11 @@ Ils ont grillé mon régulateur exprès ? Pour voir ? ... Je vais leur envoyer l
 - . {} Au revoir. | Goodbye.
 + accueil,retour
 - abri {$DIT>=1} Tu as su, pour l'abri ? | Did you hear about the Vault?
+- pillage {$RAID=1} Il paraît que les pillards sont passés. | I hear the raiders came through.
+= pillage
+Trois ouvriers. Vingt-huit doigts à eux trois : ils ont pris les plus complets. Des connaisseurs. Si tu les croises à la Fosse, dis-leur que c'est retenu sur leur paye. | Three workers. Twenty-eight fingers between them: they took the most complete ones. Connoisseurs. If you run into them in the Den, tell them it's coming out of their pay.
+- retour {} Autre chose. | Something else.
+- . {} Au revoir. | Goodbye.
 +Nino
 = caravanier {$FERDI=0?1}
 Ferdinand. Il est toujours près de l'enclos, avec son sac. Il avait le remède dans la poche le jour même où elle a commencé à tousser. J'ai trouvé ça... C'était un coup de chance, non ? | Ferdinand. He's always by the corral, with his bag. He had the cure in his pocket the very day she started coughing. I thought that was... It was a stroke of luck, right?
@@ -228,6 +234,12 @@ Ton grand-père ? ... Il a payé l'eau avec des capsules. Ma mère les a gardée
 - . {} Gardez la monnaie. | Keep the change.
 + vieux
 - ancetre {} C'était mon grand-père. | He was my grandfather.
+= abri
+Pour voir ? Il leur a fallu un abri entier ? J'ai toussé, Nino a volé, les voisins ont apporté la soupe. Je leur aurais dit tout ça d'avance, pour un biscuit. | To see what would happen? And they needed a whole Vault for that? I coughed, Nino stole, the neighbors brought soup. I could have told them all that in advance, for a cookie.
+- retour {} Ils n'en avaient pas non plus. | They were out of those too.
+- . {} Reposez-vous. | Get some rest.
++ accueil,retour
+- abri {$DIT>=1} C'est l'abri qui vous faisait tousser. Pour voir. | It was the Vault making you cough. To see what would happen.
 +Leo
 = jouet
 Il était au pied de l'échelle, tout neuf, avec une étiquette bleue. Je suis descendu voir s'il y en avait d'autres. | It was at the foot of the ladder, brand new, with a blue tag on it. I went down to see if there were any more.

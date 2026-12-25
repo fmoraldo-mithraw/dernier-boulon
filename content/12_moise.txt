@@ -37,7 +37,7 @@ J'ai rempli un formulaire. C'est tout. C'est toujours tout ce qu'on fait. | I fi
 - journal {} Et ce journal ? | About that log...
 - . {} Reste ici, alors. | Stay here, then.
 = donne {$HLOG:=1; $LOG:=2; give %LOG 1; xp 200; m3:=1}
-Trois cents. Le prix de vingt-quatre ans. Tiens. Tout y est, même ce que je n'ai pas compris. Attention, j'entends des bottes. Ils viennent toujours quand on ouvre ce livre. | Three hundred. The price of twenty-four years. Here. It's all in there, even what I didn't understand. Careful, I hear boots. They always come when that book gets opened.
+Trois cents. Le prix de vingt-quatre ans. Tiens. Tout y est, même ce que je n'ai pas compris. Attention, j'entends des bottes. Ils viennent toujours quand on sort ce journal. | Three hundred. The price of twenty-four years. Here. It's all in there, even what I didn't understand. Careful, I hear boots. They always come when that log comes out.
 = promis {$HLOG:=1; $LOG:=2; give %LOG 1; xp 250; m3:=1}
 Avec l'eau chaude ? Il pleure un peu, puis se recoiffe. "Prends le journal, je n'en ai plus besoin. Je vais les attendre ici, sur le banc. Ils sont en route, non ? J'entends des bottes." | With hot water? He weeps a little, then smooths his hair. "Take the log, I don't need it anymore. I'll wait for them here, on the bench. They're on their way, aren't they? I hear boots."
 = verite {$HLOG:=1; $LOG:=2; give %LOG 1; xp 400; karma 10; m3:=1}
@@ -46,6 +46,7 @@ Leurs noms... Je les ai tous écrits, à la fin. Le soir, je leur lis la liste, 
 - . {} Des bottes ? | Boots?
 = apres
 Ils ont envoyé des hommes en armes, mais pas de clé. Bah. Demain, peut-être. | They sent men with guns, but no key. Oh well. Tomorrow, maybe.
+? {$PROG=17} L'autre soir, les poutres ont parlé. Tout le bilan. Il paraît qu'on était le groupe témoin : ceux à qui on ne fait rien. Je l'ai répété aux autres, après la liste. Ils l'ont bien pris. | The other night, the beams started talking. The whole findings. It seems we were the control group: the ones nothing gets done to. I told the others, after the list. They took it well.
 ? {$BOS=4} Des messieurs en fer creusent. Ils sont polis : ils remettent les croix. Pas toujours sur les bons. Le soir, je lis la liste deux fois, pour ceux qui ont changé de place. | Some gentlemen made of iron are digging. They're polite: they put the crosses back. Not always on the right people. In the evening I read the list twice, for the ones who got moved.
 ? {x((global_var($ONCE) bwand 2097152) != 0)} J'ai la clé. Je l'ai. Je peux y aller quand je veux. C'est pour ça que je reste. | I've got the key. I've got it. I can go whenever I like. That's why I'm staying.
 - clef {x((global_var($ONCE) bwand 512) != 0); fresh 21} La dirigeante m'a donné ta clé. | The Overseer gave me your key.

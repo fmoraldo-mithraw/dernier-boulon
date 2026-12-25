@@ -10,6 +10,7 @@ N'approchez pas, je ne mérite pas. C'est officiel, il y a un écriteau. | Don't
 = retour
 Toujours là. J'ai amélioré l'écriteau. | Still here. I've improved the sign.
 ? {$LAZ=6} Toujours là. Il paraît que le remède est mort avec ceux qui le gardaient. J'ai ajouté une ligne à l'écriteau : "ET C'EST DEFINITIF". | Still here. I hear the remedy died with the people who were keeping it. I've added a line to the sign: "AND THAT'S FINAL".
+? {x((global_var($MANNE) >= 3 and ((game_time / 864000) - global_var($MANNEJ)) >= 2) or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)} Toujours là. On est dix, maintenant. Les neuf autres n'ont pas d'écriteau. Ils regardent le mien. J'ai dit que c'était à l'ancienneté. | Still here. There are ten of us now. The other nine don't have a sign. They keep looking at mine. I told them it goes by seniority.
 + accueil,retour
 - quoi {} Qu'avez-vous fait ? | What did you do?
 - soin {i%REMEDE>=1; take %REMEDE 1; $LAZ:=3; xp 400; karma 25} Buvez ça. C'est un remède. | Drink this. It's medicine.

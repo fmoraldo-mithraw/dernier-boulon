@@ -59,7 +59,7 @@ Ca chauffe, ça chauffe ! Vingt dollars le bâton. D'où ça vient ? Et toi, tu 
 = fini
 Vingt dollars ? Non, dix. Depuis qu'ils savent, ils demandent des morceaux précis. | Twenty dollars? No, ten. Now that they know, they ask for particular cuts.
 = complice
-Tiens, l'associé<^e>. Je t'en ai gardé une. Ne fais pas cette tête, celle-là, c'est vraiment de l'iguane. Je crois. | Well, if it isn't my partner. I kept one back for you. Don't make that face, this one really is iguana. I think.
+Tiens, l'associé<^e>. Je t'en ai gardé une. Fais pas cette tête, celle-là, c'est vraiment de l'iguane. Je crois. | Well, if it isn't my partner. I kept one back for you. Don't make that face, this one really is iguana. I think.
 = rats
 Du rat ! Dans MES brochettes ! Le pire, c'est qu'ils trouvent ça meilleur. Vingt ans de métier, humiliée par une cave. | Rat! In MY kebabs! The worst of it is they like it better. Twenty years in the trade, humiliated by a cellar.
 + accueil,retour,fini,complice,rats
@@ -82,15 +82,17 @@ C'est une bête très discrète. | They're very shy animals.
 - accuse {$IGUA=1} Ceux-là viennent du cimetière. J'ai suivi la brouette. | These ones come from the graveyard. I followed the wheelbarrow.
 - retour {} Surtout sur un bâton. | Especially on a stick.
 = accuse {$IGUA:=2; xp 150}
-Elle retourne une brochette. "Et alors ? Vivants, ils se plaignaient d'avoir faim. Morts, ils nourrissent toute la rue. Raymond n'avait jamais rendu service à personne. Tu crois que je devrais avoir honte ? Goûte, avant de répondre." | She turns a stick over. "So what? Alive, they complained they were hungry. Dead, they feed the whole street. Raymond never did a soul a good turn in his life. You think I should be ashamed? Taste it before you answer."
+Elle retourne une brochette. "Et alors ? Vivants, ils se plaignaient d'avoir faim. Morts, ils nourrissent toute la rue. Raymond avait jamais rendu service à personne. Tu crois que je devrais avoir honte ? Goûte, avant de répondre." | She turns a stick over. "So what? Alive, they complained they were hungry. Dead, they feed the whole street. Raymond never did a soul a good turn in his life. You think I should be ashamed? Taste it before you answer."
 - part {$IGUA:=4; caps 300; xp 200; karma -30} Trois cents dollars, et je n'ai rien vu. | Three hundred dollars, and I saw nothing.
-~ rat_ok/rat_non 14 -10 {} L'usine est pleine de rats. Ils sont gratuits, et ils n'ont pas de famille. | The factory's full of rats. They're free, and they've got no next of kin.
+~ rat_ok/rat_non 14 -10 {$RATS<2} L'usine est pleine de rats. Ils sont gratuits, et ils n'ont pas de famille. | The factory's full of rats. They're free, and they've got no next of kin.
+~ rat_ok/rat_non 14 -10 {$RATS>=2} L'usine est pleine de rats morts. Ils sont gratuits, et ils n'ont plus de famille. | The factory's full of dead rats. They're free, and they've got no next of kin left.
 - . {} Anselme va être content de le savoir. | Anselme will be glad to know.
 = part
-Voilà un esprit pratique. Tiens. Et si un jour il t'arrivait malheur, sois tranquille : tu ne seras pas gâché<^e>. | Now there's a practical mind. Here. And if anything should ever happen to you, don't you worry: you won't go to waste.
+Voilà un esprit pratique. Tiens. Et si un jour il t'arrivait malheur, sois tranquille : tu seras pas gâché<^e>. | Now there's a practical mind. Here. And if anything should ever happen to you, don't you worry: you won't go to waste.
 - . {} Ca me touche. | I'm touched.
 = rat_ok {$IGUA:=5; xp 600; karma 20}
 Du rat, et j'écris "iguane" ? Mais c'est malhonnête ! ... Vingt dollars le bâton, et la viande vient toute seule. D'accord. Mais les gens ont droit à la vérité : je leur dirai que c'est du chien. | Rat, and I call it "iguana"? But that's dishonest! ... Twenty dollars a stick, and the meat walks in by itself. All right. But people have a right to the truth: I'll tell them it's dog.
+? {$RATS>=2} Du rat, et j'écris "iguane" ? Mais c'est malhonnête ! ... Vingt dollars le bâton, et personne viendra réclamer la viande. D'accord. Mais les gens ont droit à la vérité : je leur dirai que c'est du chien. | Rat, and I call it "iguana"? But that's dishonest! ... Twenty dollars a stick, and nobody's coming to claim the meat. All right. But people have a right to the truth: I'll tell them it's dog.
 - . {} Ton honnêteté te perdra. | That honesty will be the end of you.
 = rat_non
 Du rat ? J'ai une réputation, moi ! Les gens me font confiance. Il y en a même qui viennent en famille, et qui repartent chacun de leur côté. | Rat? I've got a reputation! People trust me. Some even come as a family, and leave separately.

@@ -69,7 +69,7 @@ Dirigeant Brandt, s'il vous plaît. Le village paie l'eau, New Reno paie la rece
 = impayes
 Des pillards salariés ? Et on me le dit maintenant ? ... Neuf cents dollars. Ou alors, écoutez : je leur en donne mille. En bouteilles. | Raiders on the payroll? And I only hear of it now? ... Nine hundred dollars. Or listen: I'll give them a thousand. In bottles.
 - impayes_eau {$PRUD:=6; xp 500; karma -10} Va pour les bouteilles. Ils avaient soif. | Bottles it is. They sounded thirsty.
-- impayes_ok {$PRUD:=3; caps 900} En billets. Ils ont des fusils. | Cash. They have rifles.
+- impayes_ok {$PRUD:=3; caps 900} En dollars. Ils ont des fusils. | Cash. They have rifles.
 - chef {} Je leur dirai que vous réfléchissez. | I'll tell them you're thinking about it.
 = impayes_eau
 Je les fais livrer ce soir. Notez que je garde les reçus : le jour où ils se réveilleront, je veux pouvoir prouver qu'ils étaient contents. | I'll have them delivered tonight. I'm keeping the receipts, mind you: the day they wake up, I want proof they were happy.
@@ -79,6 +79,10 @@ Voilà. Et dites-leur de laisser les bouteilles, quand ils pillent. Les gens boi
 - . {} Je transmettrai. | I'll pass it on.
 = chomage
 Il n'y a plus rien à surveiller. Je surveille quand même. C'est une question de dignité, et de retraite. | There's nothing left to guard. I guard it anyway. It's a matter of dignity, and pension.
+? {$PROG=16} La dirigeante est morte. J'ai eu son fauteuil dans l'heure. Il ne reste rien à diriger : c'est le poste que j'ai toujours voulu. | The Overseer is dead. I had her chair within the hour. There's nothing left to run: it's the job I always wanted.
+? {$PROG=13} Des volontaires. On les paie pour nous dire ce qu'on écoutait gratuitement. Mes hommes escortent la paie jusqu'en haut. Garder de l'argent qui sort : c'est contre nature. | Volunteers. We pay them to tell us what we used to overhear for free. My men escort the payroll up top. Guarding money on its way out: it's unnatural.
+? {$PROG=18} On a volé le Coeur pendant mon service. J'ai mené l'enquête : c'était pendant le service de quelqu'un d'autre. Affaire classée. | The Core was stolen on my watch. I investigated: it was on somebody else's watch. Case closed.
+? {$PROG=17} Depuis votre lecture, les villageois descendent voir. Personne n'entre sans mon accord. Ce matin, j'ai été d'accord soixante fois. | Since your little reading, the villagers come down for a look. Nobody enters without my approval. This morning I approved sixty times.
 - iris {$IRIS=1} Rayez Iris Delmas du registre. | Strike Iris Delmas off the register.
 - tard {i%DOSSIER>=1; $DOSSIER=1; take %DOSSIER 1; $DOSSIER:=3; caps 50; xp 200} J'ai votre dossier sur Vasseur. | I've got your file on Vasseur.
 - . {} Surveillez surtout la retraite. | Guard the pension, mostly.

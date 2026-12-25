@@ -9,7 +9,7 @@ Le paladin Durance est mort. Le rapport dit : "par un civil". Nous avons donc dr
 = accueil {met; $BUNK=0?1}
 Circulez, civil. Patrouille de la Confrérie de l'Acier. Nous cherchons une technologie dangereuse. Pour l'instant, nous avons saisi un réveil, deux fourchettes et un aimant. | Move along, civilian. Brotherhood of Steel patrol. We're searching for dangerous technology. So far we've seized an alarm clock, two forks and a magnet.
 = retour
-Encore vous. Le réveil n'a rien avoué. | You again. The alarm clock hasn't confessed.
+Encore vous. Le réveil n'a rien avoué. Son propriétaire a avoué pour deux. | You again. The alarm clock hasn't confessed. Its owner confessed enough for two.
 + accueil,retour
 - qui {} Et si quelqu'un savait quelque chose ? | What if somebody knew something?
 - radio {} Pourquoi ici ? | Why here?
@@ -34,6 +34,7 @@ Il dessine une croix, puis une flèche, puis "SECRET", souligné. "Si on vous de
 Halte ! Donnez le mot de passe ! ... Vous ne l'avez pas ? Tant mieux. Moi non plus, je l'ai oublié, et je n'ose pas le leur dire. | Halt! Give the password! ... You don't have it? Good. I've forgotten it too, and I don't dare tell them.
 = retour
 Entrez, entrez. L'ascenseur est au milieu. Ne lui parlez pas, il est sacré. | Go on in. The elevator's in the middle. Don't talk to it, it's sacred.
+? {$RECR>=2} Entrez, entrez. Le nouveau a gardé mon fusil. On m'a laissé la notice. Je monte la garde à la page quatre. | Go on in. The new boy kept my rifle. They let me keep the manual. I'm standing guard on page four.
 + accueil,retour
 - lieu {} C'est quoi, cet endroit ? | What is this place?
 - entrer {} Comment entre-t-on dans la Confrérie ? | How does one join the Brotherhood?
@@ -44,7 +45,7 @@ Un avant-poste des Collines Perdues. On y met à l'abri les merveilles de l'anci
 = entrer
 Avant, on envoyait les candidats chercher un objet au fond d'un cratère radioactif. C'était une plaisanterie. Il y en a un qui est revenu. Depuis, les Anciens ont peur de faire de l'humour. | We used to send applicants to fetch something from the bottom of a radioactive crater. It was a joke. One of them came back. Since then the Elders have been afraid to be funny.
 - retour {} Je comprends mieux. | That explains a lot.
-@ BOANCIE | L'Ancien Hautmont | Elder Hautmont | Vous levez la main sur le Codex ! | You raise your hand against the Codex! | fort | Ancien Hautmont | Elder Hautmont
+@ BOANCIE | L'Ancien Hautmont | Elder Hautmont | Vous levez la main sur le Manuel ! | You raise your hand against the Manual! | fort | Ancien Hautmont | Elder Hautmont
 ! Un très vieil homme, assis entre deux fauteuils vides. Il se tourne vers l'un, puis vers l'autre, et hoche la tête. | A very old man, sitting between two empty chairs. He turns to one, then to the other, and nods.
 * merci {$RECR=2}
 * retour {met}

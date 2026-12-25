@@ -27,6 +27,7 @@ Aérosol 12. Groupe traité : Josette. Groupe témoin : le chien. Le chien va tr
 Dans l'armoire, là. Deux cents doses. On ne l'a jamais distribué : ça aurait faussé les résultats. | In that cabinet. Two hundred doses. We never handed it out: it would have skewed the results.
 - aero_ok {c>=150; caps -150} Je vous en achète une. [150 dollars] | I'll buy one. [$150]
 - aero_ok {$DOSE=5} Le docteur Corbin a tout arrêté. | Doctor Corbin has called everything off.
+- aero_ok {$DOSE!=5; x(global_var($PROG) == 12 or global_var($PROG) == 16)} Il n'y a plus de résultats à fausser. | There are no results left to skew.
 - aero_ok {s7>=60} Avec ce dosage, le chien toussera aussi dans un mois. Regardez la formule. | At that dosage the dog will be coughing too in a month. Look at the formula.
 ~ aero_ok/aero_non 14 0 {} Vous l'avez comptée pendant des années. Vous pourriez la soigner une fois. | You've been counting her for years. You could treat her once.
 - . {} Je reviendrai. | I'll be back.
@@ -40,6 +41,7 @@ Une dose, à boire d'un trait. Et si on vous demande, vous l'avez volée. J'ai m
 = flacon
 Pour Providence ? On leur donne tout, à eux. Même la toux. Le protocole dit : "Observer s'ils partagent le remède." La première année, j'avais préparé un flacon de plus, au cas où. Il a eu le temps de périmer. | For Providence? They get everything. Even the cough. The protocol says: "Observe whether they share the cure." The first year, I set aside a spare bottle, just in case. It had time to expire.
 ? {$JOS=2} Josette tousse toujours. On l'entend d'ici. A qui avez-vous donné la dose ? ... Non, ne me le dites pas. J'aime mieux croire que vous l'avez perdue. | Josette's still coughing. We can hear her from here. Who did you give the dose to? ... No, don't tell me. I'd rather think you lost it.
+? {x(global_var($PROG) == 12 or global_var($PROG) == 16)} Pour Providence ? On leur donnait tout, à eux. Même la toux. Les caisses se sont arrêtées avec le programme. La toux, non : elle n'a jamais eu besoin de nous. | For Providence? They used to get everything. Even the cough. The crates stopped with the Program. The cough didn't: it never needed us.
 - flacon_ok {c>=150; caps -150; give %REMEDE 1} Un flacon. [150 dollars] | One bottle. [$150]
 - . {} Je reviendrai. | I'll be back.
 = flacon_ok

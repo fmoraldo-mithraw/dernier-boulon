@@ -87,7 +87,7 @@ Avec tout ça, plus personne n'ouvre le registre. Je crois que je n'existe plus.
 = silence {mark 27}
 Six ans que je les écoute, et ça s'est arrêté au milieu d'une phrase. Basile disait : "Et en plus..." Je ne saurai jamais. | Six years I've been listening to them, and it stopped in the middle of a sentence. Basile was saying: "And what's more..." I'll never know.
 ? {$PROG=17} Vous avez entendu le silence, après la lecture ? Trois villages qui se taisent ensemble. C'est mon meilleur enregistrement, et je n'ai plus personne à qui l'envoyer. | Did you hear the silence after the reading? Three villages, quiet at the same time. It's my best recording, and I've got nobody left to send it to.
-? {$PROG=15} Ils ont mis mon casque dans une boîte. J'ai demandé si je pouvais garder le silence. Ils ont vérifié dans le Codex. | They put my headset in a box. I asked if I could keep the silence. They looked it up in the Codex.
+? {$PROG=15} Ils ont mis mon casque dans une boîte. J'ai demandé si je pouvais garder le silence. Ils ont vérifié dans le Manuel. | They put my headset in a box. I asked if I could keep the silence. They looked it up in the Manual.
 - silence2 {$PROG!=15; $PROG!=17} Vous pourriez aller lui demander. | You could go ask him.
 - silence2 {x(global_var($PROG) == 15 or global_var($PROG) == 17)} Vous pourriez aller leur parler. | You could go and talk to them.
 - phrase_iris {x((global_var($ONCE) bwand 268435456) != 0)} J'ai demandé la fin de la phrase à Basile. | I asked Basile how the sentence ended.
@@ -258,6 +258,7 @@ Page six : "Fouille les étagères des gens pendant qu'ils lui parlent." On a re
 = avis
 Rien. Une page blanche. Pour nous, vous savez, c'est presque un compliment. | Nothing. A blank page. Coming from us, that's almost a compliment.
 ? {area 61} Dernier Boulon. Je pourrais vous dire ce que chacun a mangé mardi. Je préfère ne pas croiser leur regard. | Last Bolt. I could tell you what each of them ate on Tuesday. I'd rather not meet their eyes.
+? {area 62; $PROG=15} L'abri. Un homme en armure est assis à mon poste. Il écoute le casque débranché. Il a l'air de trouver ça très bien. | The Vault. A man in armor is sitting at my station. He's listening to the unplugged headset. He seems perfectly happy with it.
 ? {area 62} L'abri ? C'est plus petit que dans mon souvenir. Et mon souvenir date d'hier. | The Vault? It's smaller than I remember. And I remember it from yesterday.
 ? {area 64} Vis-à-Vis. "Site autonome." Ca voulait dire qu'on n'avait plus besoin de rien faire. Corbin avait apporté un gâteau. | Loggerheads. "Self-sustaining site." It meant we didn't have to do anything anymore. Corbin brought a cake.
 ? {area 65} Providence. On a posé un micro sous l'autel, pour entendre le premier merci. La bande est vierge. Vingt ans de bande. | Providence. We put a microphone under the altar, to catch the first thank you. The tape is blank. Twenty years of tape.
