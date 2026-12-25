@@ -23,7 +23,7 @@ def two(f,n,s):
     return a.strip(),b.strip()
 COND=re.compile(r'^(\$[A-Z]+|[mlst]\d+|i%?\w+|c)(>=|<=|!=|=|<|>)(-?\d+)$')
 SETQ=re.compile(r'^\$([A-Z]+)(=|!=|<)(-?\d+)\?(\d+)$'); SET=re.compile(r'^(\$[A-Z]+|[ml]\d+):=(-?\d+)$')
-WORDS={'hostile','fight','heal','healher','fade','vanish','vanish1','charge','join','waitf','leavef','near','far','barter'}
+WORDS={'hostile','fight','heal','healher','fade','vanish','vanish1','charge','down','join','waitf','leavef','near','far','barter'}
 def is_cond(w): return w.startswith('x(') or w in('met','room','room=0') or w.startswith('fresh ') or re.match(r'^area \d',w) or COND.match(w)
 def known(f,n,w):
     for v in re.findall(r'\$([A-Z_]+)',w):

@@ -4,7 +4,7 @@
 * accueil
 = accueil
 Un grésillement. "Livraison ? Personne n'a parlé de livraison. Mot de passe ?" | A crackle. "Delivery? Nobody mentioned a delivery. Password?"
-- entre {$FERDI>=2; $PORTE:=2; msg Le verrou de la trappe claque.^The lock on the hatch snaps open.} "Cuivre rouge." | "Red copper."
+- entre {x((global_var($ONCE) bwand 536870912) != 0); $PORTE:=2; msg Le verrou de la trappe claque.^The lock on the hatch snaps open.} "Cuivre rouge." | "Red copper."
 - entre_r {i%TAG>=1; $PORTE:=2; msg Le verrou de la trappe claque.^The lock on the hatch snaps open.} "Ici R-1. La Grosse est morte. Je rapporte l'étiquette." | "R-1 reporting. Big Mama is dead. I'm returning the ear tag."
 ~ entre/non 14 10 {} "C'est pour le cuivre. Le caravanier est malade, il m'envoie." | "It's about the copper. The trader's sick, he sent me."
 ~ entre/non 12 -10 {} [Dévisser le boîtier et trouver le bon fil.] | [Unscrew the box and find the right wire.]
@@ -31,13 +31,16 @@ Un grésillement. "Livraison ? Personne n'a parlé de livraison. Mot de passe ?"
 - . {} [Partir.] | [Leave.]
 = entre {$PORTE:=2}
 "Ah, enfin. Descendez, prenez le wagonnet et essuyez vos pieds. On sort d'une inspection." | "Finally. Climb down, take the cart, and wipe your feet. We just had an inspection."
-- . {} [Aller vers la trappe.] | [Go to the hatch.]
+- . {down} [Descendre par la trappe.] | [Climb down the hatch.]
+- . {} [Plus tard.] | [Later.]
 = entre_r {$PORTE:=2}
 "La Grosse ? Mais elle avait encore trois ans de protocole ! ... Descendez. Le docteur va vouloir vous voir. Il pleurera peut-être un peu." | "Big Mama? But she had three years of protocol left! ... Come down. The doctor will want to see you. He may cry a little."
-- . {} [Aller vers la trappe.] | [Go to the hatch.]
+- . {down} [Descendre par la trappe.] | [Climb down the hatch.]
+- . {} [Plus tard.] | [Later.]
 = entre_rat {$PORTE:=2}
 "Docteur ? Le rat parle. ... Non, il dit 'squik'. ... Oui, c'est prévu page douze. J'ouvre." | "Doctor? The rat is talking. ... No, it says 'squeak'. ... Yes, page twelve covers it. Opening."
-- . {} Squik ! | Squeak!
+- . {down} Squik ! | Squeak!
 = ouvert
 "La trappe est ouverte. Laissez-la comme vous auriez aimé la trouver." | "The hatch is open. Please leave it as you would have liked to find it."
+- . {down} [Descendre par la trappe.] | [Climb down the hatch.]
 - . {} [Partir.] | [Leave.]

@@ -105,7 +105,7 @@ end
  static readonly string[] Newer={"BOPOTEA","BOINFIR","BOBRULE","BOMARCE"}; static readonly List<Talker> later=new List<Talker>();
  static void Voice(Talker who){ { var d=who.D; string n=d.Name,extra="",shown=who.Shown.StartsWith("Console")||who.Shown.StartsWith("Interphone")||who.Shown.StartsWith("Ascenseur")?null:who.Shown; Func<string,string> change=null; string p9=Var(P9);
    switch(who.Kind){
-    case "none": extra=Machine+(n=="BOASCEN"?Level(VaultBuild.Lift):n=="BOLIFT2"?Level(Quarters.Lift):""); break;
+    case "none": extra=Machine+(n=="BOASCEN"?Level(VaultBuild.Lift):n=="BOLIFT2"?Level(Quarters.Lift):n=="BOINTER"?"// Le verrou ouvert, on descend aussi depuis l'interphone : la trappe peut manquer dans une vieille sauvegarde.\nprocedure timed_event_p_proc begin\n   if (fixed_param == 53) then load_map("+Dsl.Numbers["M_AB"]+", 0);\nend\n":""); break;
     case "goes": extra=n=="BOPOTEA"?Acts(6,"global_var(639) == 2 or global_var(639) == 3 or global_var(639) == 6","global_var(639) == 4","   if (global_var(639) < 2) then set_global_var(639, 5);\n",fights:false,onlyEnter:true)+Leave:Acts(6,n=="BOBLAIS"?"global_var(653) == 3 or global_var(653) == 5":"global_var(648) == 3",null,onlyEnter:true)+Leave; break;
     case "slaver": extra=Acts(5,"global_var(651) >= 2",null,"   if (global_var(651) < 2) then set_global_var(651, 3);\n",onlyEnter:true)+Leave; break;
     case "fort": extra=n=="BOBRULE"?Acts(7,"global_var(638) == 4",null,onlyEnter:true):Acts(7,null,null); if(n=="BOARMUR"){ var g=d.G.Shop; foreach(var (pid,lo,hi) in new[]{(40,2,4),(48,1,2),(29,2,5),(30,2,5),(38,1,4),(39,1,3),(31,1,3),(95,1,3),(2,0,1),(9,0,1),(15,0,1),(17,0,1),(74,1,1),(25,1,3),(144,0,1)}) if(hi>0&&(Dry||T.Db.TryGet(pid,out _))) g.Goods.Add(new ShopGood{Pid=pid,Min=lo,Max=hi}); g.CapsMin=800; g.CapsMax=1800; g.Days=6; } break;
@@ -335,7 +335,7 @@ procedure description_p_proc begin
    script_overrides;
    display_msg(message_str(NAME, 100));
 end
-","Une trappe en acier, bleue et jaune. Le numéro 47 a été gratté, puis repeint, puis gratté.¦A steel hatch, blue and yellow. The number 47 has been scratched off, painted back, and scratched off again.","La trappe est verrouillée de l'intérieur. Il y a un interphone, juste à côté.¦The hatch is locked from the inside. There's an intercom right beside it.","La serrure cède avec un petit bruit vexé.¦The lock gives way with an offended little click.","La serrure tient bon. Quelqu'un, en dessous, tousse discrètement.¦The lock holds. Somebody below coughs discreetly.");
+","Un puits cerclé d'acier bleu et jaune, avec une échelle. Sur le bord, le numéro 47 a été gratté, puis repeint, puis gratté.¦A shaft ringed with blue and yellow steel, with a ladder. On the rim, the number 47 has been scratched off, painted back, and scratched off again.","Une grille ferme le puits, verrouillée de l'intérieur. Il y a un interphone, contre la paroi.¦A grate closes the shaft, locked from the inside. There's an intercom on the wall.","La serrure cède avec un petit bruit vexé.¦The lock gives way with an offended little click.","La serrure tient bon. Quelqu'un, en dessous, tousse discrètement.¦The lock holds. Somebody below coughs discreetly.");
   Raw("BOPUITS","Puits du village",0,null,@"
 procedure start;
 procedure use_p_proc;
@@ -590,7 +590,9 @@ public static partial class Make {
  /// People and things of the new story, on the three maps.
  static void Extra(Town t,int s0,int g,int[] number,Town v,Town b){ const int TEAM=231,ABRI=232,ACIER=233; var m=t.M;
   // ---- the town: hatch, intercom, well, trader, refugees and the Brotherhood's camp
-  t.E=2; int at=Near(m,2,g,128,64); var trap=t.S(197,BuildingGeometry.Hx(at),BuildingGeometry.Hy(at),0,false); m.AttachObjectScript(trap,Index["BOTRAPP"]); at=Near(m,2,g,130,66); var box=t.S(57,1,1); m.RemoveObject(box); box=t.S(171,BuildingGeometry.Hx(at),BuildingGeometry.Hy(at),0,false); m.AttachObjectScript(box,Index["BOINTER"]); t.S(141,128,65,0,false);
+  t.E=2; int at=Near(m,2,g,122,68); int hx=BuildingGeometry.Hx(at), hy=BuildingGeometry.Hy(at); var trap=t.S(197,hx,hy,0,false); m.AttachObjectScript(trap,Index["BOTRAPP"]);
+  // in the open, with no rock over it and a light beside it: the cave used to bury it under its boulders
+  foreach(var o in m.Objects[2].Where(o=>o!=trap&&(o.Pid>>24)==2&&o.ScriptIndex<0&&Math.Abs(BuildingGeometry.Hx(o.Tile)-hx)<=3&&Math.Abs(BuildingGeometry.Hy(o.Tile)-hy)<=3).ToList()) m.RemoveObject(o); t.S(141,hx+1,hy,0,false); at=Near(m,2,g,130,66); var box=t.S(57,1,1); m.RemoveObject(box); box=t.S(171,BuildingGeometry.Hx(at),BuildingGeometry.Hy(at),0,false); m.AttachObjectScript(box,Index["BOINTER"]); t.S(141,128,65,0,false);
   t.E=0; var well=t.S(383,80,94); m.AttachObjectScript(well,Index["BOPUITS"]);
   Hold(t,Person(t,0,s0,59,77,111,1,TEAM,"BOFERDI"),4);
   foreach(var (x,y,art) in new[]{(98,130,"nmvalt"),(94,131,"nfvalt"),(102,122,"nmvalt"),(80,124,"nfvalt"),(107,107,"nmvalt")}) Look(Person(t,0,s0,65,x,y,(x+y)%6,TEAM,"BOREFUG"),art);

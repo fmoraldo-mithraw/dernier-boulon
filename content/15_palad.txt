@@ -38,8 +38,8 @@ Bien sûr. Et demain, ils auraient besoin d'une deuxième pompe. C'est comme ça
 Mille dollars, une armure de combat et la reconnaissance éternelle de la Confrérie. Les deux premières choses sont à l'armurerie. | One thousand dollars, a suit of combat armor and the eternal gratitude of the Brotherhood. The first two are in the armory.
 - coeur {i%COEUR>=1; take %COEUR 1; $BOS:=7; $PROG<11?18; $PLAN:=6; caps 1200; xp 1200; karma -10; vanish} Voici votre Coeur d'écoute. | Here's your Listening Core.
 - piege {$PLAN=3; $PROG!=11; $PROG<14; $BOS:=9; caps 1000; give 17 1; xp 1200; karma -20; vanish} Sous l'usine. Après vous, paladin. [Trahir.] | Under the factory. After you, paladin. [Betray them.]
-- traite {$PORTE>=2; $FERDI>=2; x(global_var($PLAN) != 3 or global_var($PROG) == 11 or global_var($PROG) >= 14)} Sous l'usine. Mot de passe : "cuivre rouge". | Under the factory. The password is "red copper".
-- traite {$PORTE>=2; $FERDI<2; x(global_var($PLAN) != 3 or global_var($PROG) == 11 or global_var($PROG) >= 14)} Sous l'usine. Une trappe, au fond des galeries. | Under the factory. There's a hatch at the far end of the tunnels.
+- traite {$PORTE>=2; x((global_var($ONCE) bwand 536870912) != 0); x(global_var($PLAN) != 3 or global_var($PROG) == 11 or global_var($PROG) >= 14)} Sous l'usine. Mot de passe : "cuivre rouge". | Under the factory. The password is "red copper".
+- traite {$PORTE>=2; x((global_var($ONCE) bwand 536870912) == 0); x(global_var($PLAN) != 3 or global_var($PROG) == 11 or global_var($PROG) >= 14)} Sous l'usine. Une trappe, au fond des galeries. | Under the factory. There's a hatch at the far end of the tunnels.
 - vol {$PORTE>=2; $PLAN=0; $PROG<14} Et si je vous rapportais tout ça sans bruit ? | What if I quietly brought it to you?
 ~ leurre/leurre_non 14 0 {$LOG>=1} A Bonne-Entente. Creusez profond. [Mentir.] | At Harmony. Dig deep. [Lie.]
 - caisse {i%CAISSE>=1; take %CAISSE 1} J'ai mieux : une caisse Vault-Tec, sous scellés. | I have something better: a sealed Vault-Tec crate.

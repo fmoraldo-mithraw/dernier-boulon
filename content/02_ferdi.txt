@@ -39,7 +39,7 @@ D'accord, d'accord ! Il y a un abri sous la colline. Ils me donnent les remèdes
 = aveu2
 Bien sûr. S'ils étaient gratuits, elle se méfierait. | Obviously. If they were free, she'd get suspicious.
 - aveu3 {} Comment on entre dans cet abri ? | How do I get into this Vault?
-= aveu3
+= aveu3 {mark 29}
 Par les galeries sous l'usine, il y a une trappe. Le mot de passe, c'est "cuivre rouge". Et je ne t'ai rien dit. Ou alors, très cher. | Through the tunnels under the factory, there's a hatch. The password is "red copper". And I never told you. Or if I did, it was very expensive.
 - gueri {$JOS=3} Josette est guérie. Remballe tes poudres. | Josette's cured. Pack up your powders.
 - gratuit {$JOS!=3} Désormais, Josette aura ses remèdes pour rien. | From now on, Josette gets her remedies for free.
@@ -78,6 +78,10 @@ Les affaires vont mal. Merci de demander. | Business is bad. Thanks for asking.
 ? {$PROG=18} L'abri achète toujours. Mais ils ne savent plus rien de nous. Hier, j'ai doublé mes prix : ils m'ont cru ! | The Vault's still buying. But they don't know a thing about us anymore. Yesterday I doubled my prices, and they believed me!
 ? {$PROG=13} L'abri paie les gens directement, maintenant. Sans intermédiaire. L'intermédiaire, c'était moi. | The Vault pays people directly now. No middleman. I was the middleman.
 ? {$PROG>=12} L'abri a fermé boutique. Un fournisseur de cent soixante ans d'âge ! Il n'y a plus de valeurs sûres. | The Vault went out of business. A supplier a hundred and sixty years old! Nothing's safe anymore.
+- motdepasse {fresh 29} Au fait, comment on entre dans cet abri ? | By the way, how do I get into that Vault?
 - . {} Je n'achète toujours rien. | I'm still not buying anything.
+= motdepasse {mark 29}
+Je ne te l'ai pas dit ? Par les galeries sous l'usine, il y a une trappe. Le mot de passe, c'est "cuivre rouge". C'est le dernier renseignement gratuit de ma carrière. | Didn't I tell you? Through the tunnels under the factory, there's a hatch. The password is "red copper". That's the last free tip of my career.
+- . {} Mets-le sur ma note. | Put it on my tab.
 + cede,cede_pas,moitie
 - . {} Au revoir. | Goodbye.
