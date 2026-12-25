@@ -69,9 +69,8 @@ public static class Quarters {
   // level 1: training, lift, armoury / bunks, mess hall, infirmary
   t.E=1; Lifts.Add(t.S(38,101,82)); Many(t,true,(160,93,74),(160,110,74),(11,97,74));
   ArmoryDoor=t.M.Objects[1].Where(o=>BuildingTemplate.IsDoor(t.Db,o.Pid)).OrderBy(o=>Math.Abs(BuildingGeometry.Hx(o.Tile)-121)+Math.Abs(BuildingGeometry.Hy(o.Tile)-92)).First();
-  foreach(var (pid,x,y) in new[]{(3,116,78),(3,118,79),(17,122,78),(17,124,79),(12,116,85),(13,118,87),(15,124,85),(28,126,83),(23,115,81),(23,126,88),(16,120,86),(24,122,86),(39,120,79),(39,121,80),(38,119,81),(36,117,82),(14,118,84),(25,123,82),(26,124,82)}) t.Put(0,pid,x,y);
   // Lockers and footlockers of the armoury, locked (their script locks them once): armour, weapons, ammunition.
-  foreach(var (box,x,y,loot) in new[]{(188,114,73,new[]{(3,1),(39,50)}),(188,120,73,new[]{(17,1),(23,1),(36,150)}),(188,126,73,new[]{(15,1),(39,40)}),(188,129,77,new[]{(12,1),(36,300)}),(128,114,79,new[]{(16,1),(24,1),(38,80)}),(128,126,80,new[]{(25,6),(26,4),(14,6)}),(128,122,88,new[]{(40,8),(144,3),(17,1)})}){ var o=t.Put(0,box,x,y); foreach(var (pid,n) in loot) t.Item(o,pid,n); Chests.Add(o); }
+  foreach(var (box,x,y,loot) in new[]{(188,114,73,new[]{(3,2),(39,60)}),(188,120,73,new[]{(17,2),(23,2),(36,200)}),(188,126,73,new[]{(15,2),(28,1),(39,60)}),(188,129,77,new[]{(12,2),(36,400)}),(128,114,79,new[]{(16,2),(24,2),(38,120)}),(128,126,80,new[]{(13,1),(14,8),(25,8),(26,6)}),(128,122,88,new[]{(40,10),(144,4),(17,1),(3,1)})}){ var o=t.Put(0,box,x,y); foreach(var (pid,n) in loot) t.Item(o,pid,n); Chests.Add(o); }
   Many(t,false,(533,78,80),(534,84,80)); Many(t,true,(542,74,75),(542,79,75),(543,87,80),(540,74,87));
   Many(t,true,(2321,117,74),(2321,123,74),(2324,128,80),(2324,128,86),(604,120,82),(401,114,88),(402,115,86),(178,114,76));
   foreach(int x in new[]{76,82,88}) { t.S(190,x-1,107); t.S(190,x-1,114); } t.Put(0,188,73,120); t.Put(0,188,76,121); t.S(4,84,120); t.S(663,82,121);
