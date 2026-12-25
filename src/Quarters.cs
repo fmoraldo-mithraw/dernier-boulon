@@ -59,11 +59,11 @@ public static class Quarters {
  // ---- the Brotherhood's bunker: a hut on the surface, two levels below, after the one of the Lost Hills
  public static readonly int[] Lift={H(100,93),H(101,89),H(101,89)}; public static List<MapObject> Lifts=new List<MapObject>(); public static MapObject Toaster;
  static void Wall(Town t,int x0,int y0,int x1,int y1){ var w=BuildingTemplates.DrawWall(t.M,t.E,T.Db,t.Styles.First(z=>z.Family=="base"),H(x0,y0),H(x1,y1),t.Styles); t.Log.Add("wall "+w.Done+" "+w.Message); }
- public static Town Bunker(){ var t=Ground("BUNKER.MAP",81,60,120,new[]{(66,70,3),(146,100,3),(120,146,3),(56,96,2)},new[]{("2 tents, DESERT5",136,96),("Tent, DESERT7 1",84,64),("Corral, DESERT6",104,138),("Junk, DESERT7",112,128)});
+ public static Town Bunker(){ var t=Ground("BUNKER.MAP",81,60,120,new[]{(66,70,3),(146,100,3),(120,146,3),(56,96,2)},new[]{("2 tents, DESERT5",128,94),("Tent, DESERT7 1",84,64),("Corral, DESERT6",104,138),("Junk, DESERT7",112,128)});
   House(t,"base",92,82,108,96,100,96); Many(t,false,(141,100,90)); Lifts.Add(t.S(38,101,87)); t.S(286,87,116); Many(t,true,(292,88,100),(292,112,100),(401,111,90),(402,112,92),(396,90,92));
   for(int y=104;y<=122;y++) if(y<111||y>115) t.Put(3,y%2==0?144:145,86,y);
   // Tribute: the village that grew in the shade of the bunker and feeds it. Patched shacks, two small houses of worn brick, a pump, the gecko pen.
-  House(t,"patched",116,104,128,116,122,116); Fit(t,116,104,128,116,2); House(t,"patched",64,76,76,88,70,88); Fit(t,64,76,76,88,2);
+  House(t,"patched",116,104,128,116,122,116); Fit(t,116,104,128,116,2); House(t,"patched",70,78,82,90,76,90); Fit(t,70,78,82,90,2);
   House(t,"brickworn",120,60,132,72,126,72); Fit(t,120,60,132,72,1); House(t,"brickworn",68,128,80,140,74,128); Fit(t,68,128,80,140,1);
   Pen(t,84,126,96,136,90); Many(t,true,(383,122,90));
   for(int e=1;e<=2;e++){ t.M.EnsureElevation(e); t.E=e; t.House("base",70,72,130,124); Wall(t,70,92,130,92); Wall(t,70,104,130,104); foreach(int x in new[]{90,112}){ Wall(t,x,72,x,92); Wall(t,x,104,x,124); } foreach(int x in new[]{80,101,121}){ t.Door(x,92); t.Door(x,104); } }
