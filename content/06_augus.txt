@@ -23,6 +23,7 @@ Je n'ai pas bougé. A mon âge, c'est un choix. | I haven't moved. At my age, it
 - divorce {$DIVORCE=1} Deux goules de Neuf-Cents veulent divorcer. Il leur faut un tampon. | Two ghouls in Nine Hundred want a divorce. They need a stamp.
 - iris {$IRIS>=1; $IRIS!=7} Vous êtes parent avec Iris ? | Are you related to Iris?
 - iris_morte {$IRIS=7; fresh 23} Iris est morte. | Iris is dead.
+- audience {&ACCES=1; x(not (global_var($PLAN) == 2 or global_var($BOS) == 3 or global_var($BOS) == 8 or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19 or map_var(4) >= 1))} Il me faut une audience avec la dirigeante. | I need an audience with the Overseer.
 - . {} Portez-vous bien. | Take care.
 = comite
 C'est dans le règlement. "Toute expérience doit être approuvée par le comité." Il y a une case "sans objection". Je l'ai cochée quatre cents fois. J'avais un très joli stylo. | It's in the rules. "All experiments must be approved by the Committee." There's a box marked "no objection". I checked it four hundred times. I had a very nice pen.
@@ -113,3 +114,21 @@ Vasseur vous le paierait très cher, pour qu'il disparaisse. Mais il y a des mic
 = divorce {$DIVORCE:=2}
 Un divorce ? Nous avons le formulaire 12-D, "Dissolution d'un foyer d'observation". Mariés en 2077 ? Alors ils sont dans nos registres : clients, file d'attente, non admis. Il tamponne. "Motif : durée excessive de l'expérience." Il coche "sans objection". | A divorce? We have form 12-D, "Dissolution of an observed household". Married in 2077? Then they're in our records: customers, waiting line, not admitted. He stamps. "Reason: experiment ran too long." He checks "no objection".
 - . {} Ils vous remercieront. Ou pas. | They'll thank you. Or not.
+= audience
+Formulaire 7-B. Quarante cases, délai de six à huit semaines. Il existe une procédure accélérée : une question de contrôle, tirée du règlement. Case 12 : "L'Abri 47 existe-t-il ?" | Form 7-B. Forty boxes, six to eight weeks' processing. There is an expedited procedure: one control question, taken from the regulations. Box 12: "Does Vault 47 exist?"
+- aud_ok {&QUIZ=0} "Non." | "No."
+- aud_faux {&QUIZ=0} "Oui. J'y suis." | "Yes. I'm standing in it."
+~ aud_ok/aud_refus 14 0 {&QUIZ=1} Cochez "urgent". Ca doit bien exister, "urgent". | Check "urgent". There has to be an "urgent".
+~ aud_ok/aud_refus 12 0 {&QUIZ=1} [Remplir toi-même les quarante cases.] | [Fill in the forty boxes yourself.]
+- . {} Je reviendrai. | I'll be back.
+= aud_ok {&ACCES=1?2; xp 250; msg Ton badge ouvre maintenant le niveau 3.^Your badge now opens level 3.}
+Exact. Il coche, tamponne, coche le tampon. "Audience accordée. Niveau 3. La dirigeante vous attend : elle vous a entendu<^e> arriver depuis le puits. Elle entend tout le monde arriver." | Correct. He checks, stamps, checks the stamp. "Audience granted. Level 3. The Overseer is expecting you: she heard you coming all the way from the well. She hears everybody coming."
+- . {} Merci, Auguste. | Thank you, Auguste.
+= aud_faux {&QUIZ:=1}
+Inexact. C'est écrit sur la porte. Il coche "échec" avec soin. "Vous pourrez repasser le contrôle dans six à huit semaines. D'ici là, il reste les voies ordinaires." | Incorrect. It's written on the door. He checks "failed", carefully. "You may retake the control in six to eight weeks. Until then, there are the ordinary channels."
+- audience {} Quelles voies ordinaires ? | What ordinary channels?
+- . {} Je reviendrai. | I'll be back.
+= aud_refus
+Il n'y a pas de case "urgent". Il y a "non urgent" et "sans objet". Je peux cocher les deux. | There is no "urgent" box. There is "not urgent" and "not applicable". I can check both.
+- audience {} Reprenons. | Let's start over.
+- . {} Je reviendrai. | I'll be back.

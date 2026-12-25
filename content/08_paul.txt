@@ -16,6 +16,7 @@ Vous venez pour le gris ? Il en reste. Il en reste toujours. | Here for the gray
 ~ rat/rat_non 14 10 {$CUISINE=1; $RATS>=2} J'ai mieux : de l'iguane des profondeurs. [Lui vendre les rats de la cave.] | I have something better: deep-cave iguana. [Sell him the rats from the cellar.]
 - frites {$PROG<11} On m'a parlé de frites. | Somebody mentioned french fries.
 - gris {} C'est fait avec quoi, le gris ? | What's the gray made of?
+- pause {&SALLE=0; $PROG<12} Il faudrait que la salle d'écoute se vide dix minutes. | I need the listening room empty for ten minutes.
 - . {} Je n'ai plus faim. | I've lost my appetite.
 = gris
 Avec du beige. | Beige.
@@ -59,3 +60,15 @@ Il sent la bête, longuement. "<Monsieur^Madame>, je sers du gris depuis vingt a
 On m'appelle Chef, maintenant. Avec la majuscule. Deux familles ne se parlent plus à cause d'une cuisse. C'est ça, la grande cuisine. | They call me Chef now. Capital C. Two families stopped speaking over a drumstick. That's what fine dining is all about.
 - gris {} Et le gris ? | And the gray?
 - . {} Bravo, Chef. | Bravo, Chef.
+= pause
+Vingt personnes, le casque sur les oreilles depuis la naissance. Ils ne se lèvent que quand je sonne. Et ils ne viennent plus : c'est gris. Il me faudrait une couleur. | Twenty people with headsets on since birth. They only get up when I ring. And they've stopped coming: it's gray. I'd need a color.
+~ salle/salle_non 14 0 {} Annoncez du rouge. Personne n'a dit qu'il fallait en servir. | Announce red. Nobody said you had to serve any.
+- salle {c>=100; caps -100} Cent dollars. Ferdinand vend de la couleur, là-haut. | A hundred dollars. Ferdinand sells color, up top.
+- . {} Je vais y penser. | I'll think about it.
+= salle {&SALLE=0?1; xp 200}
+Il sonne. Un silence. Puis vingt chaises reculent en même temps, pour la première fois depuis des années. "Dix minutes. Après, ils auront goûté, et ils retourneront écouter pour se consoler." | He rings. A silence. Then twenty chairs scrape back at once, for the first time in years. "Ten minutes. After that they'll have tasted it, and they'll go back to listening for comfort."
+- . {} Dix minutes suffiront. | Ten minutes will do.
+= salle_non
+Du rouge ? Je leur ai déjà promis du jaune en 2229. Ils s'en souviennent. Ils ont l'ouïe fine. | Red? I already promised them yellow back in 2229. They remember. They've got good ears.
+- pause {} Autre idée. | Another idea.
+- . {} Tant pis. | Never mind.

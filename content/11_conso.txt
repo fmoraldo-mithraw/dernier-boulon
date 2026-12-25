@@ -38,9 +38,10 @@ MOT DE PASSE INCORRECT. INDICE : "LE MOT DE PASSE, MAIS EN MIEUX". | INCORRECT P
 BIENVENUE, TECHNICIEN BRUNO. VOUS ETES CONNECTE DEPUIS 4 112 JOURS. | WELCOME, TECHNICIAN BRUNO. YOU HAVE BEEN LOGGED IN FOR 4,112 DAYS.
 - sites {} [Liste des sites.] | [List of sites.]
 - courrier {} [Courrier du siège.] | [Mail from headquarters.]
-- stop {$PROG<12} [Arrêter le programme.] | [Stop the Program.]
-- diffuse {i%BILAN>=1; $PROG<12} [Inverser les micros et lire le bilan.] | [Reverse the microphones and read out the findings.]
-- p9 {$PROG<12} [Protocole 9.] | [Protocol 9.]
+- valid {$PROG<12} [Validations requises.] | [Required validations.]
+- stop {$PROG<12; &TECH>=1; &CODE>=1; &SALLE>=1} [Arrêter le programme.] | [Stop the Program.]
+- diffuse {i%BILAN>=1; $PROG<12; &TECH>=1; &CODE>=1; &SALLE>=1} [Inverser les micros et lire le bilan.] | [Reverse the microphones and read out the findings.]
+- p9 {$PROG<12; &TECH>=1; &CODE>=1} [Protocole 9.] | [Protocol 9.]
 - . {} [Se déconnecter.] | [Log out.]
 = sites {area $A_VV; area $A_PR; area $A_PE}
 ARROYO : ABANDONNE, SUJETS TROP RELIGIEUX. LA FOSSE : INUTILE, LES HABITANTS S'EN CHARGENT. DERNIER BOULON : PRIVATION, EN COURS. PROVIDENCE : ABONDANCE, GRATITUDE NEANT. VIS-A-VIS : DIVISION, AUTONOME DEPUIS 2231. BONNE-ENTENTE : CLOTURE. PRESTATAIRE : LE PEAGE. | ARROYO: ABANDONED, SUBJECTS TOO RELIGIOUS. THE DEN: POINTLESS, RESIDENTS ARE HANDLING IT. LAST BOLT: DEPRIVATION, ONGOING. PROVIDENCE: ABUNDANCE, GRATITUDE NONE. LOGGERHEADS: DIVISION, SELF-SUSTAINING SINCE 2231. HARMONY: CLOSED. CONTRACTOR: THE TOLLHOUSE.
@@ -81,3 +82,23 @@ PROCEDURE TERMINEE. AUCUNE OBJECTION. Il n'y a même pas eu de bruit. L'écran d
 SESSION TERMINEE. BONNE JOURNEE. | SESSION ENDED. HAVE A NICE DAY.
 - module {$PLAN=1} [Prendre le Coeur d'écoute.] | [Take the Listening Core.]
 - . {} [Partir.] | [Leave.]
+= valid
+ARRET ET DIFFUSION : TROIS VALIDATIONS. PROTOCOLE 9 : DEUX. TECHNIQUE : LE TECHNICIEN MET LE REACTEUR EN VEILLE. DIRECTION : CODE A SIX CHIFFRES. SALLE D'ECOUTE : VIDE. "UNE DECISION PRISE SEUL EST UNE ERREUR SANS TEMOIN." | STOP AND BROADCAST: THREE VALIDATIONS. PROTOCOL 9: TWO. TECHNICAL: THE TECHNICIAN PUTS THE REACTOR ON STANDBY. MANAGEMENT: SIX-DIGIT CODE. LISTENING ROOM: EMPTY. "A DECISION MADE ALONE IS A MISTAKE WITH NO WITNESS."
+? {&TECH>=1; &CODE>=1; &SALLE>=1} TECHNIQUE : VALIDEE. DIRECTION : VALIDEE. SALLE D'ECOUTE : VIDE. VOUS N'AVEZ PLUS D'EXCUSE. | TECHNICAL: VALIDATED. MANAGEMENT: VALIDATED. LISTENING ROOM: EMPTY. YOU HAVE RUN OUT OF EXCUSES.
+- code {&CODE=0} [Entrer le code de la direction.] | [Enter the management code.]
+~ salle/alarme 8 -10 {&SALLE=0} [Débrancher les vingt casques, un par un, sans bruit.] | [Unplug the twenty headsets, one by one, quietly.]
+- menu {} [Retour.] | [Back.]
+= code
+CODE DIRECTION. SIX CHIFFRES. INDICE : "LE DERNIER JOUR OU QUELQU'UN NOUS A REPONDU." | MANAGEMENT CODE. SIX DIGITS. HINT: "THE LAST DAY ANYBODY ANSWERED US."
+- code_ok {i%DOSSIER>=1} [Lire le code dans le dossier de Vasseur.] | [Read the code from Vasseur's file.]
+- alarme {} [010177] | [010177]
+- code_ok {} [231077] | [102377]
+- alarme {} [251277] | [122577]
+- alarme {} [000047] | [000047]
+- valid {} [Retour.] | [Back.]
+= code_ok {&CODE=0?1; xp 200}
+CODE ACCEPTE. BONJOUR, MADAME LA DIRIGEANTE. VOUS AVEZ 58 214 RAPPORTS NON LUS. | CODE ACCEPTED. GOOD MORNING, MADAM OVERSEER. YOU HAVE 58,214 UNREAD REPORTS.
+- valid {} [Retour.] | [Back.]
+= salle {&SALLE=0?1; xp 200}
+Vingt prises, vingt petits clics. Personne ne se retourne : ils écoutent encore, par habitude, un casque qui ne dit plus rien. Certains hochent la tête. | Twenty plugs, twenty small clicks. Nobody turns around: they go on listening, out of habit, to a headset that says nothing now. Some of them nod.
+- valid {} [Retour à la console.] | [Back to the console.]

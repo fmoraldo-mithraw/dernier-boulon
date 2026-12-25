@@ -132,6 +132,7 @@ def evalx(st,w):
     e=re.sub(r'obj_is_carrying_obj_pid\(dude_obj, %([A-Z]+)\)',lambda m:str(st.get('i%'+m.group(1),0)),e)
     e=e.replace('(game_time / 864000)',str(st['day'])).replace('party_member_obj(%IRISPID) == self_obj','0').replace('party_member_obj(%IRISPID)',str(st.get('party',0)))
     e=re.sub(r'party_member_obj\(\d+\)','0',e).replace('critter_inven_obj(dude_obj, 0)',str(st['armor'])).replace('elevation(self_obj)','0').replace('bwand','&')
+    e=re.sub(r'map_var\((\d+)\)',lambda m:str(st.get('m'+m.group(1),0)),e)
     if 'critter' in e: return False
     return bool(eval(e))
 def cond(st,w,who):

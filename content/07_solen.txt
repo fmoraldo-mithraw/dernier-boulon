@@ -12,6 +12,7 @@ Vous avez votre ticket ? | Got your ticket?
 - flacon {$JOS>=2; i%REMEDE=0; x(global_var($JOS) == 2 or (global_var($LAZ) >= 1 and global_var($LAZ) != 3 and global_var($LAZ) != 5))} Il me faudrait un autre flacon. | I need another bottle.
 - josette {$JOS=3} Josette est guérie. | Josette's cured.
 - metier {} C'est quoi, votre travail, au juste ? | What exactly is your job?
+- visite {&SANTE=0; &ACCES=0; x(not (global_var($PLAN) == 2 or global_var($BOS) == 3 or global_var($BOS) == 8 or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19 or map_var(4) >= 1))} Brandt veut un certificat de l'infirmerie. | Brandt wants a certificate from the infirmary.
 - . {} Je vais bien, merci. | I'm fine, thanks.
 = soin
 Voilà. Vous êtes en meilleur état que la moyenne. La moyenne est morte, mais tout de même. | There. You're in better shape than average. The average is dead, but still.
@@ -50,3 +51,19 @@ Voilà. Si par miracle ils partagent, dites-le-moi. Je ne le noterai pas. Je vou
 = josette
 Je sais, on l'a entendue rire sur le canal quatre. Tout le service s'est tu. Puis quelqu'un est allé vérifier le micro. | I know, we heard her laugh on channel four. The whole ward went quiet. Then somebody went to check the microphone.
 - . {} Ne réparez rien. | Don't fix anything.
+= visite
+Le certificat d'entrée. Vous venez de dehors : de la poussière, du soleil, des gens. Je dois vous déclarer sain<^e>, et je n'ai aucun moyen de le savoir. Nos appareils sont réglés sur des habitants qui n'ont jamais vu le ciel. Il y a trois façons de faire. | The entry certificate. You're from outside: dust, sun, people. I have to declare you healthy, and I have no way of knowing. Our instruments are set for residents who've never seen the sky. There are three ways to do this.
+- sante {c>=60; caps -60} Soixante dollars, et je suis en pleine santé. | Sixty dollars says I'm in perfect health.
+~ sante/sante_refus 7 0 {} Je me suis examiné<^e>. Voici mon pouls, ma tension et mes dents. | I examined myself. Here's my pulse, my pressure and my teeth.
+- sante_pique {} Faites-moi le vaccin de l'abri. | Give me the Vault's vaccine.
+- . {} Je vais réfléchir. | I'll think about it.
+= sante {&SANTE=0?1}
+Sain<^e>, par présomption. Elle signe. "Si vous tombez malade, faites-le au niveau 2. Ici, j'ai des statistiques à tenir." | Healthy, by presumption. She signs. "If you get sick, do it on level 2. I have statistics to keep up here."
+- . {} Merci. | Thanks.
+= sante_refus
+Un pouls à cent vingt ? Soit vous mentez, soit vous mourez. Dans les deux cas, je ne signe pas. | A pulse of a hundred and twenty? Either you're lying or you're dying. Either way I'm not signing.
+- visite {} Reprenons. | Let's start over.
+- . {} Je repasserai. | I'll come back.
+= sante_pique {&SANTE=0?2}
+Elle pique. "Lot 44. Le docteur Corbin va être ravi : il n'a jamais eu de sujet arrivé à pied." Elle signe. "Si vous entendez un petit déclic en avalant, c'est normal. Si vous n'entendez rien, dites-le-moi vite." | She jabs. "Batch 44. Doctor Corbin will be thrilled: he's never had a subject who walked in." She signs. "If you hear a little click when you swallow, that's normal. If you hear nothing, tell me fast."
+- . {} ... Un déclic ? | ... A click?

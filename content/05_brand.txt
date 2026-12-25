@@ -8,6 +8,7 @@
 Brandt, sécurité. Personne n'entre dans l'abri sans mon accord. Vous êtes entré<^e>. On va donc dire que j'étais d'accord. | Brandt, security. Nobody enters this Vault without my approval. You entered. So let's say I approved.
 = retour
 Oui ? Je surveille. C'est un travail qui se voit peu. | Yes? I'm guarding. It's a job that doesn't show much.
+? {&ALERTE=1} Quelqu'un a tripoté le lecteur de mon ascenseur. Trois sur dix. Je ne dis pas que c'est vous : je dis que le lecteur, lui, le dit. | Somebody's been fiddling with my elevator's reader. Three out of ten. I'm not saying it was you: I'm saying the reader is.
 + accueil,retour
 - dossier {$DOSSIER=0} Vous avez l'air d'un homme ambitieux. | You look like an ambitious man.
 - rappel {$DOSSIER=1; i%DOSSIER=0} Rappelez-moi, pour le dossier ? | Remind me about that file?
@@ -17,6 +18,7 @@ Oui ? Je surveille. C'est un travail qui se voit peu. | Yes? I'm guarding. It's 
 - iris {$IRIS=1; $DOSSIER=3} Vous tenez le registre. Il y a une Iris Delmas en trop. | You keep the register. There's one Iris Delmas too many.
 - iris_non {$IRIS=1; $DOSSIER<3} Iris Delmas peut-elle sortir ? | Can Iris Delmas go outside?
 - bos {$BOS=1} Il y a des paladins en super-armure, là-haut. | There are paladins in power armor up there.
+- fiche {&ACCES=0; x(not (global_var($PLAN) == 2 or global_var($BOS) == 3 or global_var($BOS) == 8 or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19 or map_var(4) >= 1))} Il me faut un badge pour l'ascenseur. | I need a badge for the elevator.
 - . {} Bonne surveillance. | Happy guarding.
 = dossier
 Ambitieux, non. Lucide. Vasseur dirige depuis vingt-six ans et elle a un dossier sur chacun. Il en existe un sur elle, aux archives. Je le veux. | Ambitious, no. Clear-sighted. Vasseur's been in charge for twenty-six years and has a file on everyone. There's one on her, in the archives. I want it.
@@ -89,3 +91,23 @@ Il n'y a plus rien à surveiller. Je surveille quand même. C'est une question d
 = tard
 Maintenant ? ... C'est m'apporter un parapluie après l'inondation. Voilà cinquante dollars. Je le lirai à la retraite : j'aime les romans dont je connais la fin. | Now? ... That's bringing me an umbrella after the flood. Here's fifty dollars. I'll read it when I retire: I like novels when I know how they end.
 - . {} Bonne lecture. | Enjoy the read.
+= fiche
+Un badge. Fiche d'entrée, trois cases. Un : un certificat de l'infirmerie, parce que vous venez de dehors et que dehors, ça s'attrape. Deux : un motif. Trois : quelqu'un pour répondre de vous. La case trois, c'est moi, et je ne réponds de personne gratuitement. | A badge. Entry form, three boxes. One: a certificate from the infirmary, because you come from outside and outside is catching. Two: a reason. Three: somebody to vouch for you. Box three is me, and I vouch for nobody free of charge.
+- fiche_non {&SANTE=0} Je n'ai pas de certificat. | I have no certificate.
+- badge {&SANTE>=1; $DOSSIER>=1} Votre dossier est aux archives. Niveau 2. Vous voyez le problème. | Your file is in the archives. Level 2. You see the problem.
+- badge {&SANTE>=1; &ALERTE=0; c>=200; caps -200} Deux cents dollars répondent de moi. | Two hundred dollars will vouch for me.
+- badge {&SANTE>=1; &ALERTE=1; c>=400; caps -400} Quatre cents dollars répondent de moi, et du lecteur. | Four hundred dollars will vouch for me, and for the reader.
+~ badge/badge_refus 14 -10 {&SANTE>=1} Je suis la livraison de cuivre. Sans badge, pas de cuivre ; sans cuivre, pas d'écrans. | I'm the copper delivery. No badge, no copper; no copper, no screens.
+- badge {iq -3} Gah ? | Guh?
+- . {} Je repasserai. | I'll come back.
+= fiche_non
+Infirmerie, au fond du couloir. Solène vous regardera les dents. Elle signe tout ce qui respire encore, mais elle le fait payer. Comme tout le monde ici : on a appris le commerce en vous écoutant, là-haut. | Infirmary, end of the corridor. Solène will look at your teeth. She'll sign anything still breathing, but she charges for it. Like everybody here: we learned business listening to you people up top.
+- . {} J'y vais. | On my way.
+= badge {&ACCES=0?1; xp 150; msg Tu as un badge visiteur : niveaux 1 et 2.^You have a visitor badge: levels 1 and 2.}
+Badge visiteur. Niveaux 1 et 2. Le 3, c'est la dirigeante : il faut une audience, et l'audience se demande à Auguste, aux archives. Formulaire 7-B. Bonne chance. Moi, j'attends la mienne depuis onze ans. | Visitor badge. Levels 1 and 2. Level 3 is the Overseer: you need an audience, and you ask Auguste for that, in the archives. Form 7-B. Good luck. I've been waiting for mine eleven years.
+? {iq -3} Il te regarde. Il regarde sa fiche. Il écrit "mascotte" dans la case motif et te tend un badge. "Niveaux 1 et 2. Ne mangez pas le badge." | He looks at you. He looks at his form. He writes "mascot" in the reason box and hands you a badge. "Levels 1 and 2. Don't eat the badge."
+- . {} Merci, chef. | Thanks, chief.
+= badge_refus
+Le cuivre arrive par la trappe, dans un seau. Il n'a jamais eu besoin de badge. Il ne parle pas non plus, et je commence à l'apprécier. | The copper comes down the hatch in a bucket. It never needed a badge. It doesn't talk either, and I'm starting to appreciate that.
+- fiche {} Autre chose, alors. | Something else, then.
+- . {} Je repasserai. | I'll come back.

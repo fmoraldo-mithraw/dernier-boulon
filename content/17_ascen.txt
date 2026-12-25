@@ -4,6 +4,29 @@
 = accueil
 Trois boutons, et une petite musique qui n'a pas changé depuis 2077. | Three buttons, and a little tune that hasn't changed since 2077.
 - . {iq 0; x(elevation(self_obj) != 0); go 0} [Niveau 1 : entrée, sécurité, infirmerie.] | [Level 1: entrance, security, infirmary.]
-- . {iq 0; x(elevation(self_obj) != 1); go 1} [Niveau 2 : quartiers d'habitation.] | [Level 2: living quarters.]
-- . {iq 0; x(elevation(self_obj) != 2); go 2} [Niveau 3 : écoute, laboratoire, cafétéria, réacteur.] | [Level 3: listening post, laboratory, cafeteria, reactor.]
+- . {iq 0; x(elevation(self_obj) != 1); &ACCES>=1; go 1} [Niveau 2 : quartiers d'habitation.] | [Level 2: living quarters.]
+- . {iq 0; x(elevation(self_obj) != 1); &ACCES=0; x(global_var($PLAN) == 2 or global_var($BOS) == 3 or global_var($BOS) == 8 or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19 or map_var(4) >= 1); go 1} [Niveau 2 : quartiers d'habitation.] | [Level 2: living quarters.]
+- nobadge {iq 0; x(elevation(self_obj) != 1); &ACCES=0; x(not (global_var($PLAN) == 2 or global_var($BOS) == 3 or global_var($BOS) == 8 or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19 or map_var(4) >= 1))} [Niveau 2 : quartiers d'habitation.] | [Level 2: living quarters.]
+- . {iq 0; x(elevation(self_obj) != 2); &ACCES>=2; go 2} [Niveau 3 : écoute, laboratoire, cafétéria, réacteur.] | [Level 3: listening post, laboratory, cafeteria, reactor.]
+- . {iq 0; x(elevation(self_obj) != 2); &ACCES<2; x(global_var($PLAN) == 2 or global_var($BOS) == 3 or global_var($BOS) == 8 or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19 or map_var(4) >= 1); go 2} [Niveau 3 : écoute, laboratoire, cafétéria, réacteur.] | [Level 3: listening post, laboratory, cafeteria, reactor.]
+- nobadge3 {iq 0; x(elevation(self_obj) != 2); &ACCES<2; x(not (global_var($PLAN) == 2 or global_var($BOS) == 3 or global_var($BOS) == 8 or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19 or map_var(4) >= 1))} [Niveau 3 : écoute, laboratoire, cafétéria, réacteur.] | [Level 3: listening post, laboratory, cafeteria, reactor.]
+~ force/force_non 9 -30 {&ACCES<2; x(not (global_var($PLAN) == 2 or global_var($BOS) == 3 or global_var($BOS) == 8 or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19 or map_var(4) >= 1))} [Forcer le lecteur de badge.] | [Force the badge reader.]
+- . {iq -3; x(elevation(self_obj) != 0); go 0} [Bouton du haut.] | [Top button.]
+- . {iq -3; x(elevation(self_obj) != 1); go 1} [Bouton du milieu.] | [Middle button.]
+- . {iq -3; x(elevation(self_obj) != 2); go 2} [Bouton du bas.] | [Bottom button.]
 - . {} [Rester ici.] | [Stay here.]
+= nobadge
+Une voix douce : "Badge visiteur requis. Adressez-vous à la sécurité, niveau 1. Dans tous les cas, la sécurité s'adressera à vous." | A gentle voice: "Visitor badge required. Please apply to security, level 1. In any event, security will apply to you."
+- accueil {} [Revenir aux boutons.] | [Back to the buttons.]
+- . {} [Sortir.] | [Step out.]
+= nobadge3
+La voix douce : "Niveau réservé. Une audience se demande aux archives, niveau 2, formulaire 7-B. Attente moyenne : une génération." | The gentle voice: "Restricted level. An audience is requested at the archives, level 2, form 7-B. Average wait: one generation."
+- accueil {} [Revenir aux boutons.] | [Back to the buttons.]
+- . {} [Sortir.] | [Step out.]
+= force {&ACCES:=2; xp 300}
+Tu relies deux contacts derrière le lecteur. L'ascenseur réfléchit, puis te prend pour la dirigeante. "Bonjour, madame. Votre musique habituelle ?" Elle est pire que l'autre. | You bridge two contacts behind the reader. The elevator thinks it over, then takes you for the Overseer. "Good morning, ma'am. Your usual music?" It's worse than the other one.
+- accueil {} [Revenir aux boutons.] | [Back to the buttons.]
+= force_non {&ALERTE:=1}
+Le lecteur te note : "Trois sur dix." Quelque part, très loin, une sonnerie polie. Personne ne court. On t'a simplement ajouté<^e> à une liste. | The reader grades you: "Three out of ten." Somewhere far off, a polite chime. Nobody runs. You've simply been added to a list.
+- accueil {} [Revenir aux boutons.] | [Back to the buttons.]
+- . {} [Sortir.] | [Step out.]
