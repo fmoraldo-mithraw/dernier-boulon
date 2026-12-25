@@ -4,6 +4,13 @@ public class Town {
  public static int H(int x,int y)=>BuildingGeometry.Tile(x,y);
  public List<string> Log=new List<string>();
  public BuildingEdit House(string fam,int x0,int y0,int x1,int y1){ var s=Styles.First(z=>z.Family==fam); var r=s.Stamp(M,E,Db,x0,y0,x1,y1); Log.Add($"{fam} at {r.X0},{r.Y0} {r.W}x{r.H}: {r.Message}"); return r; }
+ /// Paved lanes as in Vault City, three squares wide, with their kerbs and corners. The tiles are those of VCTYDWTN.MAP (./build.sh tiles VCTYDWTN.MAP 0): lane 2274, kerbs 2263 to 2265 and 2268, outer corners 2262, 2266, 2267, 2269, inner corners 2270 to 2273.
+ public void Paths(params (int x0,int y0,int x1,int y1)[] lanes){ var p=new HashSet<(int,int)>(); foreach(var l in lanes) for(int sy=l.y0/2;sy<=l.y1/2;sy++) for(int sx=l.x0/2;sx<=l.x1/2;sx++) if(sx>=0&&sx<100&&sy>=0&&sy<100) p.Add((sx,sy));
+  void Set(int sx,int sy,int tile){ if(sx<0||sx>=100||sy<0||sy>=100) return; int q=sy*100+(99-sx); M.Tiles[E][q]=(M.Tiles[E][q]&0xFFFF0000u)|(uint)tile; }
+  bool P(int sx,int sy)=>p.Contains((sx,sy));
+  foreach(var (sx,sy) in p) Set(sx,sy,2274);
+  var rim=new HashSet<(int,int)>(); foreach(var (sx,sy) in p) for(int dy=-1;dy<=1;dy++) for(int dx=-1;dx<=1;dx++) if(!P(sx+dx,sy+dy)) rim.Add((sx+dx,sy+dy));
+  foreach(var (sx,sy) in rim){ bool n=P(sx,sy-1),s=P(sx,sy+1),w=P(sx-1,sy),e=P(sx+1,sy); Set(sx,sy,s&&e?2269:s&&w?2262:n&&e?2266:n&&w?2267:s?2268:n?2265:e?2264:w?2263:P(sx+1,sy-1)?2272:P(sx-1,sy-1)?2271:P(sx+1,sy+1)?2273:2270); } }
  /// Doors moved to the road side: what the room had put behind them is taken away, so that a door never opens on a bed.
  public List<(int x,int y,int x0,int y0,int x1,int y1)> Ways=new List<(int,int,int,int,int,int)>();
  public void OpenWays(){ foreach(var w in Ways) for(int e=0;e<1;e++){ var gone=M.Objects[e].Where(o=>((o.Pid>>24)==2||(o.Pid>>24)==0)&&!Mine.Contains(o)&&In(o,w)).ToList(); foreach(var o in gone) M.RemoveObject(o); Log.Add($"way {w.x},{w.y}: {gone.Count} moved out"); } }

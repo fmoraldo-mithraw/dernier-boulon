@@ -46,10 +46,12 @@ public static class Quarters {
   return t; }
 
  // ---- Nine Hundred: what the ghouls remember of a suburb
- public static Town NineHundred(){ var t=Ground("NEUFCENT.MAP",91,48,103,new[]{(70,56,2),(140,72,3),(150,120,3),(44,124,2)},new[]{("Garden, DESRT11",140,74)},(40,103,158,103),(40,139,158,139));   // two streets, as in a suburb: every arched door opens on its own street
+ public static Town NineHundred(){ var t=Ground("NEUFCENT.MAP",91,48,103,new[]{(70,56,2),(140,72,3),(152,118,3),(56,150,2)},new[]{("Garden, DESRT11",140,74)});
+  // Paved lanes as in Vault City, in a ring: an arched adobe door only fits a front wall, so every row of houses has its own lane.
+  t.Paths((28,98,158,103),(40,132,129,137),(40,104,45,131),(124,104,129,131));
   int n=0; foreach(var (x,y) in new[]{(64,80),(84,80),(104,80),(124,80),(48,116),(68,116),(88,116),(108,116)}){ bool north=y<100; House(t,"adobe",x,y,x+12,y+12,x+6,y+12); Fit(t,x,y,x+12,y+12,n%4==3?1:0);
    int fy=y+15; for(int k=x-1;k<=x+13;k++) if(k<x+5||k>x+7) if(!CaveCheck.Blocked(t.M,0,T.Db).Contains(H(k,fy))) t.Put(3,k%2==0?143:142,k,fy); n++; }
-  Many(t,true,(292,81,97),(292,101,97),(292,121,97),(292,65,133),(292,85,133),(292,105,133),(2310,80,86),(2311,104,122),(450,140,98),(604,130,120),(1,134,122)); Many(t,false,(666,129,118),(666,131,118),(663,129,122),(663,131,122));
+  Many(t,true,(292,81,97),(292,101,97),(292,121,97),(292,65,131),(292,85,131),(292,105,131),(2310,80,86),(2311,104,122),(450,140,107),(604,138,120),(1,142,122)); Many(t,false,(666,137,118),(666,139,118),(663,137,122),(663,139,122));
   return t; }
 
  // ---- the Brotherhood's bunker: a hut on the surface, two levels below, after the one of the Lost Hills
