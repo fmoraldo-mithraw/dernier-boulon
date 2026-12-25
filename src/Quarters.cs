@@ -7,7 +7,7 @@ public static class Quarters {
   foreach(var (label,x,y) in lots){ int s=Sq(x,y); var l=kit.Lots.Concat(kit.Small).First(z=>z.Label==label); string why=plan.Problem(l,s%100,s/100); if(why!=null) Console.WriteLine("LOT "+map+" "+label+": "+why); plan.Lots.Add(new EncounterPlan.Spot{Lot=l,X=s%100,Y=s/100}); }
   foreach(var s in streets) plan.Streets.Add((TownBuild.Street,Sq(s.x0,s.y0),Sq(s.x1,s.y1)));
   var m=EncounterBuilder.Build(kit,plan,map,out string rep); m.Name=map; var t=new Town{M=m}; t.Log.Add(rep); m.GlobalVars.Clear(); m.GlobalVars.AddRange(new int[8]); return t; }
- static void House(Town t,string fam,int x0,int y0,int x1,int y1,int doorX,int doorY){ t.Clear(x0-1,y0-1,x1+2,y1+2); t.House(fam,x0,y0,x1,y1); if(doorY==y0&&(fam=="adobe"||fam=="brickworn")) t.DoorAcross(doorX,y1,y0); else t.Door(doorX,doorY); }
+ static void House(Town t,string fam,int x0,int y0,int x1,int y1,int doorX,int doorY){ t.Clear(x0-1,y0-1,x1+2,y1+2); t.House(fam,x0,y0,x1,y1); if(doorY==y0&&(fam=="adobe"||fam=="brickworn")) t.DoorAcross(doorX,y1,y0); else t.Door(doorX,doorY); if(doorY==y0||doorX==x0) t.Ways.Add((doorX,doorY,x0,y0,x1,y1)); }
  /// Furniture against the two walls the player sees: the far one (y0) and the right one (x1).
  static void Fit(Town t,int x0,int y0,int x1,int y1,int kind){
   switch(kind){

@@ -4,6 +4,10 @@ public class Town {
  public static int H(int x,int y)=>BuildingGeometry.Tile(x,y);
  public List<string> Log=new List<string>();
  public BuildingEdit House(string fam,int x0,int y0,int x1,int y1){ var s=Styles.First(z=>z.Family==fam); var r=s.Stamp(M,E,Db,x0,y0,x1,y1); Log.Add($"{fam} at {r.X0},{r.Y0} {r.W}x{r.H}: {r.Message}"); return r; }
+ /// Doors moved to the road side: what the room had put behind them is taken away, so that a door never opens on a bed.
+ public List<(int x,int y,int x0,int y0,int x1,int y1)> Ways=new List<(int,int,int,int,int,int)>();
+ public void OpenWays(){ foreach(var w in Ways) for(int e=0;e<1;e++){ var gone=M.Objects[e].Where(o=>((o.Pid>>24)==2||(o.Pid>>24)==0)&&!Mine.Contains(o)&&In(o,w)).ToList(); foreach(var o in gone) M.RemoveObject(o); Log.Add($"way {w.x},{w.y}: {gone.Count} moved out"); } }
+ static bool In(MapObject o,(int x,int y,int x0,int y0,int x1,int y1) w){ int x=BuildingGeometry.Hx(o.Tile), y=BuildingGeometry.Hy(o.Tile); return x>w.x0&&x<w.x1&&y>w.y0&&y<w.y1&&Math.Abs(x-w.x)<=3&&Math.Abs(y-w.y)<=3; }
  /// The same door as on the front wall, set on the wall across: brick and adobe have no door drawn for their back wall, and a house by the road opens on the road.
  public void DoorAcross(int x,int yFront,int yBack){ var list=M.Objects[E]; var before=list.ToList(); Door(x,yFront); var added=list.Except(before).ToList(); var cut=before.Except(list).ToList(); if(added.Count==0) return; int dy=yBack-yFront; int Over(MapObject o)=>H(BuildingGeometry.Hx(o.Tile),BuildingGeometry.Hy(o.Tile)+dy);
   var gone=cut.Select(Over).ToHashSet(); foreach(var o in list.Where(o=>(o.Pid>>24)==3&&gone.Contains(o.Tile)).ToList()) M.RemoveObject(o); foreach(var o in cut) list.Add(o); foreach(var o in added) o.Tile=Over(o); Log.Add($"door across {x},{yBack}: {added.Count} pieces for {cut.Count} of wall"); }
