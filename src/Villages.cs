@@ -3,10 +3,10 @@ using System; using System.IO; using System.Linq; using System.Collections.Gener
 public static class Villages {
  public static MapObject Bounty, Board, Letters1, Letters2;
  static int H(int x,int y)=>Town.H(x,y); static int Sq(int x,int y)=>BuildingGeometry.SquareOf(x,y);
- static Town Ground(string map,int seed,int sx,int sy,(int x,int y,int r)[] woods,(string label,int x,int y)[] lots,bool street){
+ static Town Ground(string map,int seed,int sx,int sy,(int x,int y,int r)[] woods,(string label,int x,int y)[] lots,bool street,int second=0){
   var kit=Prog.Kit; var plan=EncounterPlanner.Make(kit,new EncounterWish{Terrain="Desert",Map="DESERT3",Seed=seed,Lots=0,Small=0,Woods=0,Rough=28}); plan.Start=H(sx,sy); foreach(var w in woods) plan.PaintWoods(Sq(w.x,w.y),w.r,true);
   foreach(var (label,x,y) in lots){ int s=Sq(x,y); var l=kit.Lots.Concat(kit.Small).First(z=>z.Label==label); string why=plan.Problem(l,s%100,s/100); if(why!=null) Console.WriteLine("LOT "+label+": "+why); plan.Lots.Add(new EncounterPlan.Spot{Lot=l,X=s%100,Y=s/100}); }
-  if(street) plan.Streets.Add((TownBuild.Street,Sq(40,103),Sq(158,103)));
+  if(street) plan.Streets.Add((TownBuild.Street,Sq(40,103),Sq(158,103))); if(second>0) plan.Streets.Add((TownBuild.Street,Sq(40,second),Sq(158,second)));
   var m=EncounterBuilder.Build(kit,plan,map,out string rep); m.Name=map; var t=new Town{M=m}; t.Log.Add(rep); m.GlobalVars.Clear(); m.GlobalVars.AddRange(new int[8]); return t; }
  static void House(Town t,string fam,int x0,int y0,int x1,int y1,int doorX,int doorY){ t.Clear(x0-1,y0-1,x1+2,y1+2); t.House(fam,x0,y0,x1,y1); if(doorY==y0&&fam=="brickworn") t.DoorAcross(doorX,y1,y0); else t.Door(doorX,doorY); if(doorY==y0||doorX==x0) t.Ways.Add((doorX,doorY,x0,y0,x1,y1)); }
  static void Fence(Town t,int x0,int x1,int y,int gap0,int gap1){ for(int x=x0;x<=x1;x++) if(x<gap0||x>gap1) t.Put(3,x%2==0?143:142,x,y); }
@@ -21,13 +21,13 @@ public static class Villages {
   t.S(398,86,105); t.S(396,107,101); t.S(298,136,97); t.S(292,86,98); t.S(292,106,109); Letters1=t.S(596,92,99); Letters2=t.S(596,92,108); t.S(383,136,103);
   return t; }
 
- public static Town Providence(){ var t=Ground("PROVID.MAP",33,60,108,new[]{(66,60,3),(150,100,4),(146,126,3),(60,132,2),(100,154,3)},new[]{("Garden, DESRT11",76,70),("Garden, COAST9 3",112,136)},true);
+ public static Town Providence(){ var t=Ground("PROVID.MAP",33,60,108,new[]{(66,60,3),(150,100,4),(150,122,2),(50,120,2),(100,158,3)},new[]{("Garden, DESRT11",76,70),("Garden, COAST9 3",98,118)},true,136);   // two streets, as in Vault City: an adobe door only fits a front wall, so every row has its street
   // the hall of merit
   House(t,"plaster",92,68,118,88,105,88); t.S(198,105,71); t.S(199,101,73); foreach(int y in new[]{77,80,83}) foreach(int x in new[]{97,101,109,113}) t.S(200,x,y); foreach(var (x,y) in new[]{(99,71),(111,71)}) t.S(141,x,y,0,false);
   House(t,"adobe",70,84,84,98,77,98); t.CopyBox("MODINN.MAP",0,96,94,102,98,74,90,o=>(o.Pid>>24)==3&&new[]{467,468,469,471,472,473,474,475,476,622}.Contains(o.Pid&0xffffff)); t.Put(0,151,79,86); t.Put(0,151,75,86); t.S(2323,82,90); t.S(222,71,86);
   House(t,"adobe",124,86,138,98,131,98); t.S(684,134,88); t.S(684,134,90,1); t.S(4,128,92); t.S(666,129,91); t.Put(0,128,132,88);
-  House(t,"plaster",72,112,86,124,79,112); t.S(681,82,114); t.S(681,82,116,1); t.S(681,75,114); t.S(4,79,119); t.S(663,78,120);
-  t.S(1416,112,95); House(t,"plaster",110,113,122,125,116,113); t.S(680,119,115); t.S(680,119,117,1); t.S(682,112,115); t.S(4,115,120); t.S(666,116,119); foreach(var (id,x,y) in new[]{(292,90,96),(292,121,111),(292,68,96),(3,99,94),(200,108,93)}) t.S(id,x,y);  // the avenue of Merit
+  House(t,"adobe",72,112,86,124,79,124); t.S(681,82,114); t.S(681,82,116,1); t.S(681,75,114); t.S(4,79,119); t.S(663,78,120);
+  t.S(1416,112,95); House(t,"adobe",110,113,122,125,116,125); t.S(680,119,115); t.S(680,119,117,1); t.S(682,112,115); t.S(4,115,120); t.S(666,116,119); foreach(var (id,x,y) in new[]{(292,90,96),(292,121,111),(292,68,96),(3,99,94),(200,108,93)}) t.S(id,x,y);  // the avenue of Merit
   Bounty=t.S(1820,102,115); foreach(var (id,x,y) in new[]{(401,98,115),(402,99,117),(178,106,115),(222,105,117),(403,107,114)}) t.S(id,x,y); foreach(var (id,x,y) in new[]{(117,100,118),(118,103,119)}) t.S(id,x,y,0,false); t.S(141,102,116,0,false); t.S(450,95,94);
   t.S(286,60,113); t.S(206,55,116,0,false); t.S(612,58,117,0,false); t.S(298,104,60);
   return t; }
