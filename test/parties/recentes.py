@@ -19,7 +19,7 @@ for _ in range(8):   # ils bougent : on relit leur place a chaque coup
 print('   OK embuscade finie' if not f else '!!! il en reste %d'%len(f)); OPEN[0]=0
 cmd('endcombat','heal'); time.sleep(2); meet('Onésime',0); pick('ceux qui restaient'); pick('Merci'); gv(694,3)
 print('=== Leonard et son fils'); cmd('sk 13 200','sk 8 250','setg 672 0','setg 694 0'); go(182,96,104,0); meet('Léonard',0); pick('regardez souvent'); pick('Je lui dirai'); OPEN[0]=0; cmd(f'tele {h(100,98)} 1'); time.sleep(1); meet('Colas',1); pick("s'assoit devant"); pick('manque un joint'); pick('Pour la pompe'); OPEN[0]=0; cmd(f'tele {h(96,104)} 0'); time.sleep(1); meet('Léonard',0); pick("J'ai vu Colas"); pick('Bon matin'); OPEN[0]=0
-print('=== Site 7'); go(185,64,118,0); meet('Horace',0); pick('Je vais chercher'); OPEN[0]=0; gv(695,1); cmd('setg 685 1'); go(174,134,112,2); meet('Vasseur',2); pick('cabine vide'); pick('Donnez'); gv(374,1); OPEN[0]=0; go(185,64,118,0); meet('Clémence',0); pick('veut mettre une voix'); pick('Vingt personnes'); gv(374,4); pick('Continuez'); OPEN[0]=0; go(174,134,112,2); meet('Vasseur',2); leave(); OPEN[0]=0
-go(185,64,118,0); meet('Tibère',0); pick('Le suivre'); pick('Prendre la'); OPEN[0]=0; shot('n5')
+print('=== Site 7'); go(186,64,118,0); meet('Horace',0); pick('Je vais chercher'); OPEN[0]=0; gv(695,1); cmd('setg 685 1'); go(174,134,112,2); meet('Vasseur',2); pick('cabine vide'); pick('Donnez'); gv(374,1); OPEN[0]=0; go(186,64,118,0); meet('Clémence',0); pick('veut mettre une voix'); pick('Vingt personnes'); gv(374,4); pick('Continuez'); OPEN[0]=0; go(174,134,112,2); meet('Vasseur',2); leave(); OPEN[0]=0
+go(186,64,118,0); meet('Tibère',0); pick('Le suivre'); pick('Prendre la'); OPEN[0]=0; shot('n5')
 print('=== Basile'); go(173,93,100,0); meet('Basile',0); pick('dans la vallée'); leave(); OPEN[0]=0
 print("ECHECS",FAIL)
