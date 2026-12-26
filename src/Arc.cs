@@ -733,7 +733,7 @@ public static partial class Make {
   // Last Bolt: three workers share the dormitory, the mayor lives alone, two women talk at Firmin's door.
   Man(home,"BOHABIT",TEAM,(86,121,"nmpeas"),(89,122,"nmbrlp"),(92,121,"nmbpea"),(76,76,"nmbpea"),(66,108,"nmpeas"),(99,99,"nmoldd")); Woman(home,"BOVILLA",TEAM,(88,99,"nfpeas"),(90,100,"nfbrlp"),(114,128,"nfpeas")); Kids(home,TEAM,(86,104),(88,105),(97,113)); Beasts(home,DOG,(112,126));
   // The Rivets: three men to a shack, a family next door, and the last house on the left empty: its tenant is in the graveyard, or on a skewer.
-  Man(q[0],"BORIVE",TEAM,(82,62,"nmbrlp"),(84,65,"nmpeas"),(80,79,"nmpeas"),(106,75,"nmbrlp"),(107,78,"nmpeas"),(98,104,"nmoldd")); Woman(q[0],"BORIVF",TEAM,(82,81,"nfpeas"),(108,74,"nfbrlp")); Kids(q[0],TEAM,(84,82),(97,90),(99,92)); P(q[0],65,72,100,"BOCLOVI","nmbpea",TEAM); P(q[0],66,117,118,"BOROSAL","nfbrlp",TEAM); Beasts(q[0],DOG,(110,75));
+  Man(q[0],"BORIVE",TEAM,(82,62,"nmbrlp"),(84,65,"nmpeas"),(80,79,"nmpeas"),(106,75,"nmbrlp"),(107,78,"nmpeas"),(98,104,"nmoldd")); Woman(q[0],"BORIVF",TEAM,(82,81,"nfpeas"),(108,74,"nfbrlp")); Kids(q[0],TEAM,(84,82),(97,90),(99,92)); P(q[0],65,72,100,"BOCLOVI","nmbpea",TEAM); P(q[0],66,117,134,"BOROSAL","nfbrlp",TEAM); Beasts(q[0],DOG,(110,75));
   // Loggerheads: the same on both sides. A family, then an empty house (Odette's, Denis's: they are in the slaver's pen), then somebody alone.
   Woman(v[0],"BOPAIR",VILLAGE,(75,90,"nfpeas"),(77,92,"nfbrlp"),(100,75,"nfpeas"),(108,99,"nfbrlp")); Man(v[0],"BOIMPA",VILLAGE,(75,119,"nmpeas"),(77,121,"nmbrlp"),(100,138,"nmpeas"),(104,109,"nmoldd")); P(v[0],65,78,120,"BOANICE","nmbpea"); P(v[0],66,116,91,"BOLEONI","nfvred"); P(v[0],64,138,103,"BOPERPE","nfpeas"); Kids(v[0],VILLAGE,(78,90),(78,118),(96,103),(95,105)); Beasts(v[0],DOG,(100,104));
   // The Zero: a couple, a family of three, two houses nobody wanted.
@@ -750,7 +750,7 @@ public static partial class Make {
   // Nine Hundred: couples of a hundred and sixty-four years, three who share, and the houses of those still waiting in line.
   foreach(var (x,y,pid) in new[]{(136,121,159),(141,120,179),(109,87,179),(111,88,159),(110,86,258),(73,123,179),(75,124,159),(114,124,179),(132,104,159)}) P(q[4],pid,x,y,"BONEUF",null); P(q[4],159,69,87,"BOHECTO",null); P(q[4],258,71,89,"BOHERMI",null);
   // The two bars: the Last Glass in the Rivets (Last Bolt), the Bicentennial at Nine Hundred. Each keeper has a stock, and two regulars.
-  { var o=Person(q[0],0,q[0].M.EnteringTile,65,124,124,3,TEAM,"BOGASTO"); Look(o,"nmbrlp"); q[0].Item(o,124,8); q[0].Item(o,125,5); q[0].Item(o,106,4); Man(q[0],"BORIVE",TEAM,(116,129,"nmpeas"),(119,131,"nmbpea"));
+  { var o=Person(q[0],0,q[0].M.EnteringTile,65,122,115,3,TEAM,"BOGASTO"); Look(o,"nmbrlp"); q[0].Item(o,124,8); q[0].Item(o,125,5); q[0].Item(o,106,4); Man(q[0],"BORIVE",TEAM,(116,119,"nmpeas"),(118,121,"nmbpea"));
     o=Person(q[4],0,q[4].M.EnteringTile,258,134,79,3,VILLAGE,"BOGINET"); q[4].Item(o,124,6); q[4].Item(o,125,6); q[4].Item(o,106,6); P(q[4],159,124,84,"BONEUF",null); P(q[4],179,127,86,"BONEUF",null); }
   // forty-three people live in the Vault: three more at the tables and the screens
   int k=0; foreach(var (x,y) in new[]{(108,89)}){ var o=Person(vault,2,VaultBuild.Lift[2],66,x,y,(x+y)%6,ABRI,"BORECLA"); Look(o,"nfvalt"); k++; }
