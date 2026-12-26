@@ -54,11 +54,12 @@ public static class Quarters {
  public static Town NineHundred(){ Kind="Old side street, 3 wide, worn by sand";
   // Narrow old streets in a ring, as in a suburb: an arched adobe door only fits a front wall, so every row of houses has its own street.
   var t=Ground("NEUFCENT.MAP",91,48,98,new[]{(70,56,2),(140,72,3),(150,146,2),(56,150,2)},new[]{("Garden, DESRT11",140,74),("Garden, COAST8",80,108),("Garden, MOUNTN6",104,108),("2 tents, DESERT5",100,64)},(28,98,158,98),(42,134,126,134),(42,98,42,134),(126,98,126,134)); Kind=null;   // the sidewalk starts at the doors
-  int n=0; foreach(var (x,y) in new[]{(64,80),(84,80),(104,80),(124,80),(48,116),(68,116),(88,116),(108,116)}){ bool north=y<100; House(t,new[]{"brickworn","patched","brickworn","shack","patched","brickworn","shack","brickworn"}[n],x,y,x+12,y+12,x+6,y+12); Fit(t,x,y,x+12,y+12,n%4==3?1:0);
+  int n=0; foreach(var (x,y) in new[]{(64,80),(84,80),(104,80),(124,80),(48,116),(68,116),(88,116),(108,116)}){ bool north=y<100;
+   // The Bicentennial takes the fourth lot of the north row: a deeper house, its door on the kerb, furnished like the Harp, the ghouls' own bar in Gecko.
+   if(n==3){ House(t,"brickworn",118,72,138,92,128,92); t.CopyBox("GECKSETL.MAP",0,112,94,128,108,120,76,o=>(o.Pid>>24)==2); n++; continue; }
+   House(t,new[]{"brickworn","patched","brickworn","shack","patched","brickworn","shack","brickworn"}[n],x,y,x+12,y+12,x+6,y+12); Fit(t,x,y,x+12,y+12,n%4==3?1:0);
    if(n%3==0){ t.S(309,x+10,y+6); t.S(325,x+9,y+9); }
    n++; }
-  // The Bicentennial: east of the cross street, its door on that street; the furniture is the Harp's, the ghouls' own bar in Gecko.
-  House(t,"brickworn",132,104,150,122,132,113); t.CopyBox("GECKSETL.MAP",0,112,94,128,108,134,106,o=>(o.Pid>>24)==2);
   Many(t,true,(292,81,93),(292,101,93),(292,121,93),(292,65,129),(292,85,129),(292,105,129),(2310,80,86),(2311,104,122),(450,140,107),(604,138,120),(1,142,122)); Many(t,false,(666,137,118),(666,139,118),(663,137,122),(663,139,122));
   return t; }
 
