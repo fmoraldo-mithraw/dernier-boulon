@@ -11,9 +11,9 @@ public static class Goodwill {
   EncounterPlan.Spot Lot(string label,int x,int y){ int s=Sq(x,y); var l=Prog.Kit.Lots.Concat(Prog.Kit.Small).First(z=>z.Label==label); return new EncounterPlan.Spot{Lot=l,X=s%100,Y=s/100}; }
   foreach(var (l,x,y) in new[]{("Garden, DESRT11",128,72),("Garden, COAST9 3",56,118),("Shed, DESRT11 1",70,132)}){ var sp=Lot(l,x,y); string why=plan.Problem(sp.Lot,sp.X,sp.Y); if(why!=null) Console.WriteLine("LOT "+why); plan.Lots.Add(sp); }
   var m=EncounterBuilder.Build(kit,plan,"BONENT.MAP",out string rep); var t=new Town{M=m}; t.Log.Add(rep); m.Name="BONENT.MAP";
-  t.Clear(53,83,68,97); t.House("patched",54,84,66,96); t.Door(60,96); t.S(680,63,85); t.S(680,63,87,1); t.S(4,58,90); t.S(663,56,91); t.Put(0,128,60,85);
-  t.Clear(97,83,112,97); t.House("shack",98,84,110,96); t.Door(104,96); t.S(681,102,85); t.S(681,102,87,1); t.S(681,107,85); t.S(681,107,87,1); t.S(627,107,91,0); t.Put(0,188,100,85); t.S(4,103,92); t.S(666,105,91);
-  t.Clear(115,83,130,97); t.House("patched",116,84,128,96); t.Door(122,96); t.S(680,124,85); t.S(680,124,87,1); t.S(683,118,85); t.S(3,120,92); t.S(663,118,93); t.Put(0,188,121,85);
+  t.Clear(59,83,74,97); t.House("patched",60,84,72,96); t.Door(66,96); t.S(680,69,85); t.S(680,69,87,1); t.S(4,64,90); t.S(663,62,91); t.Put(0,128,66,85);
+  t.Clear(101,83,116,97); t.House("shack",102,84,114,96); t.Door(108,96); t.S(681,106,85); t.S(681,106,87,1); t.S(681,111,85); t.S(681,111,87,1); t.S(627,111,91,0); t.Put(0,188,104,85); t.S(4,107,92); t.S(666,109,91);
+  t.Clear(119,83,134,97); t.House("patched",120,84,132,96); t.Door(126,96); t.S(680,128,85); t.S(680,128,87,1); t.S(683,122,85); t.S(3,124,92); t.S(663,122,93); t.Put(0,188,125,85);
   t.S(450,110,117); t.S(612,112,122,0,false);  // the well and the fire, beside the graveyard
   Hall(t);
   // one grave for each family, inside a wooden fence made like the graveyard of the Den (DENBUS2.MAP)
@@ -26,10 +26,10 @@ public static class Goodwill {
   m.GlobalVars.Clear(); m.GlobalVars.AddRange(new int[8]);
   return t; }
  /// The village's dining hall: one long table for everybody, straight along the walls, and a wooden chair at every place.
- static void Hall(Town t){ t.Clear(71,81,94,97); t.House("shack",72,82,92,96); t.Door(82,96);
-  foreach(int x in new[]{77,81,85}) t.S(494,x+1,89);
-  for(int x=76;x<=88;x+=2){ t.S(666,x,87,0,false); t.S(663,x,91,0,false); }
-  t.S(682,75,84); t.S(2323,79,83); t.S(2061,84,84); t.S(2062,86,84); t.S(220,90,84); t.S(5,74,94);
-  foreach(var (x,y) in new[]{(78,89),(86,89)}) t.S(141,x,y,0,false); }
- public static void Run(){ Prog.Learn(); var t=Build(); foreach(var l in t.Log) Console.WriteLine(l); Grid.Shot(t.M,0,"shots/be.png",1900,1200,H(98,102),0.75f,false,10); Grid.Shot(t.M,0,"shots/hall.png",1300,800,H(83,89),1.3f,false,5); Grid.Shot(t.M,0,"shots/ber.png",1900,1200,H(98,102),0.75f,true,50); }
+ static void Hall(Town t){ t.Clear(75,81,98,97); t.House("shack",76,82,96,96); t.Door(86,96);
+  foreach(int x in new[]{81,85,89}) t.S(494,x+1,89);
+  for(int x=80;x<=92;x+=2){ t.S(666,x,87,0,false); t.S(663,x,91,0,false); }
+  t.S(682,79,84); t.S(2323,83,83); t.S(2061,88,84); t.S(2062,90,84); t.S(220,94,84); t.S(5,78,94);
+  foreach(var (x,y) in new[]{(82,89),(90,89)}) t.S(141,x,y,0,false); }
+ public static void Run(){ Prog.Learn(); var t=Build(); foreach(var l in t.Log) Console.WriteLine(l); Grid.Shot(t.M,0,"shots/be.png",1900,1200,H(98,102),0.75f,false,10); Grid.Shot(t.M,0,"shots/hall.png",1300,800,H(87,89),1.3f,false,5); Grid.Shot(t.M,0,"shots/ber.png",1900,1200,H(98,102),0.75f,true,50); }
 }

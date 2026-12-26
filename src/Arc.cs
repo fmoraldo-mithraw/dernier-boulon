@@ -685,10 +685,10 @@ public static partial class Make {
   // No way out of the cave to the world map: the Vault lies under Last Bolt, and one leaves it by the ladder to the tunnels (or by the town map, once the entrance is known).
   v.E=0; Say("vault: no exit grid, ladder foot "+foot);
   // ---- Goodwill
-  var w=b.M; int z=w.EnteringTile; Look(Person(b,0,z,63,94,111,3,TEAM,"BOMOISE"),"nmoldd"); Look(Person(b,0,z,65,98,112,5,TEAM,"BONARCI"),"nmlthr"); foreach(var o in Goodwill.Crosses) w.AttachObjectScript(o,Index["BOCROIX"]); foreach(var o in Goodwill.Mounds) w.AttachObjectScript(o,Index["BOTOMBE"]);
-  foreach(var (x,y,gun) in new[]{(68,99,94),(64,100,8),(71,100,10)}){ var o=Look(Person(b,0,z,134,x,y,2,ABRI,"BOCLOT"),"hmmetl"); Hold(b,o,gun); Db.TryGet(gun,out var p); if(p.AmmoTypePid>0) b.Item(o,p.AmmoTypePid,1); b.Item(o,40,1); }
+  var w=b.M; int z=w.EnteringTile; Look(Person(b,0,z,63,94,111,3,TEAM,"BOMOISE"),"nmoldd"); Look(Person(b,0,z,65,96,110,5,TEAM,"BONARCI"),"nmlthr"); foreach(var o in Goodwill.Crosses) w.AttachObjectScript(o,Index["BOCROIX"]); foreach(var o in Goodwill.Mounds) w.AttachObjectScript(o,Index["BOTOMBE"]);
+  foreach(var (x,y,gun) in new[]{(72,99,94),(68,100,8),(75,100,10)}){ var o=Look(Person(b,0,z,134,x,y,2,ABRI,"BOCLOT"),"hmmetl"); Hold(b,o,gun); Db.TryGet(gun,out var p); if(p.AmmoTypePid>0) b.Item(o,p.AmmoTypePid,1); b.Item(o,40,1); }
   Steel(b,0,z,110,111,3,15,"BOPALAD",189); Monk(b,0,z,106,112); Steel(b,0,z,114,116,2,115,"BOPALA2"); Steel(b,0,z,98,111,4,28,"BOPALA2");
-  foreach(var (x,y,what) in new[]{(60,85,284),(121,85,126),(100,85,325)}){ var c=w.Objects[0].First(o=>(o.Pid>>24)==0&&Math.Abs(BuildingGeometry.Hx(o.Tile)-x)<2&&Math.Abs(BuildingGeometry.Hy(o.Tile)-y)<2); b.Item(c,what,2); }
+  foreach(var (x,y,what) in new[]{(66,85,284),(125,85,126),(104,85,325)}){ var c=w.Objects[0].First(o=>(o.Pid>>24)==0&&Math.Abs(BuildingGeometry.Hx(o.Tile)-x)<2&&Math.Abs(BuildingGeometry.Hy(o.Tile)-y)<2); b.Item(c,what,2); }
  }
  /// The second zones and the bunker.
  static void Folk2(Town[] q,int[] number){ const int TEAM=231,VILLAGE=234,FORT=236,SQUAD=233,SLAVER=237; int[] elev={0,0,0,0};
