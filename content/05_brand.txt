@@ -14,7 +14,9 @@ Ah, c'est encore vous. Ne vous occupez pas de moi, je suis en train de surveille
 % Il y a autre chose ? Faites vite, je suis de service. | Was there something else? Make it quick, I'm on duty.
 + accueil,retour
 - donne_faux {$PROG<11; $DOSSIER=1; &FAUXDO=1; &FAUXDO:=2; $DOSSIER:=3; caps 400; xp 450} Voilà le dossier de Vasseur que vous vouliez. [Lui donner le faux.] | Here's that file on Vasseur you wanted. [Give him the fake.]
-- dossier {$PROG<11; $DOSSIER=0} Vous m'avez l'air d'un homme ambitieux, Brandt. | You strike me as an ambitious man, Brandt.
+- dossier {$PROG<11; $DOSSIER=0; &DOSVU=0; &AMBIT=1} Régis dit que vous avez déjà choisi la place de votre fauteuil. | Regis says you've already picked the spot for your armchair.
+- dossier {$PROG<11; $DOSSIER=0; &DOSVU=0; &AMBIT=2} Vous vouliez me parler d'un papier, aux archives. | You wanted to talk to me about some paper in the archives.
+- dossier_ok {$PROG<11; $DOSSIER=0; &DOSVU=1; $DOSSIER:=1} Ce dossier sur Vasseur, vous en donneriez combien ? | That file on Vasseur, how much would you give for it?
 - rappel {$PROG<11; $DOSSIER=1; i%DOSSIER=0} Vous pouvez me rappeler où se trouve ce dossier ? | Can you remind me where that file is?
 - donne {$PROG<11; $DOSSIER=1; i%DOSSIER>=1; $DOSSIER<3; take %DOSSIER 1; $DOSSIER:=3; caps 400; xp 300} Voilà le dossier de Vasseur que vous vouliez. | Here's that file on Vasseur you wanted.
 - trop_tard {$DOSSIER=4; $BOS!=3; $BOS!=8; &DOSDEM=1; &DOSDEM:=2} Pour le dossier, c'est trop tard : Vasseur l'a récupéré. | About that file, it's too late: Vasseur got it back.
@@ -27,8 +29,8 @@ Ah, c'est encore vous. Ne vous occupez pas de moi, je suis en train de surveille
 - badge {iq -3; &ACCES=0} Gah ? | Guh?
 - relais {&RELAIS=6} Une vache malade a fait tomber le bunker de la Confrérie. C'est moi qui l'ai fait livrer. | A sick cow brought down the Brotherhood bunker. I'm the one who had it delivered.
 - . {} Je vous laisse surveiller. | I'll let you get back to keeping watch.
-= dossier {&VASCON=0?1; &DOSDEM=0?1}
-Ambitieux, je n'irais pas jusque-là. Disons que je réfléchis à l'avenir. Vasseur nous dirige depuis vingt-six ans, et elle garde aux archives un dossier sur chacun de nous. Seulement, il en existe aussi un sur elle, et celui-là, j'aimerais beaucoup le lire avant qu'elle ne le brûle. | Ambitious, I wouldn't go that far. Let's say I think about the future. Vasseur has been running us for twenty-six years, and she keeps a file on every one of us in the archives. But there's one on her too, and that one I'd very much like to read before she burns it.
+= dossier {&VASCON=0?1; &DOSDEM=0?1; &DOSVU=0?1}
+Il regarde le plafond, il pousse une chaise sous le ventilateur et il te fait signe d'approcher. "Ici, le micro n'entend que les pales. Vasseur a un dossier sur chacun de nous, aux archives, alors mes hommes ne bougeront jamais. Vous, vous venez de dehors, elle n'a rien sur vous. Or il existe aussi un dossier sur elle, et j'aimerais beaucoup le lire avant qu'elle ne le brûle." | He looks at the ceiling, pushes a chair under the fan and waves you closer. "Over here, all the microphone hears is the blades. Vasseur has a file on every one of us in the archives, so my men will never lift a finger. You come from outside, she's got nothing on you. Now, there's also a file on her, and I'd very much like to read it before she burns it."
 - dossier2 {} Et qu'est-ce que vous en feriez, de ce dossier ? | And what would you do with it, this file?
 - dossier_ok {$DOSSIER:=1} Ca doit pouvoir s'arranger. Vous paieriez combien ? | That can probably be arranged. What would you pay?
 - . {} Vos histoires de bureau ne m'intéressent pas. | Your office politics don't interest me.
@@ -39,6 +41,8 @@ Je m'en servirais pour le bien de l'abri, évidemment. Et comme je serai à la t
 = dossier_ok
 Je vous en donne quatre cents dollars. Le dossier est dans l'armoire fermée à clé de la salle d'archives, au niveau de la cafétéria. C'est le vieil Auguste qui a la clé, à moins qu'il ne l'ait avalée en la prenant pour un cachet. | I'll give you four hundred dollars for it. The file's in the locked cabinet in the archive room, on the cafeteria level. Old Auguste has the key, unless he's swallowed it thinking it was a pill.
 - donne {i%DOSSIER>=1; take %DOSSIER 1; $DOSSIER:=3; caps 400; xp 300} Vous tombez bien, je l'ai déjà sur moi. | As it happens, I already have it on me.
+- badge {&ACCES=0; &SANTE>=1} Alors il me faut l'ascenseur. La voilà, ma raison. | Then I'll need the elevator. There's your reason.
+- fiche {&ACCES=0; &SANTE=0; &CERTIF=0} Et comment est-ce que je descends jusque-là ? | And how do I get down there?
 - . {} D'accord, je m'en occupe. | I'm on it.
 = rappel
 Dans l'armoire fermée à clé de la salle d'archives, au niveau de la cafétéria. Il vous faudra la clé d'Auguste. Et soyez prudent<^e> : si on vous surprend, je serai obligé de vous arrêter moi-même, et je le ferai de bon coeur, parce que ce serait excellent pour ma carrière. | In the locked cabinet in the archive room, on the cafeteria level. You'll need Auguste's key. And be careful: if you get caught, I'll have to arrest you myself, and I'll do it gladly, because it would be excellent for my career.
@@ -134,6 +138,7 @@ C'est maintenant que vous me l'apportez ? C'est un peu comme tendre un parapluie
 Un badge, oui, c'est possible, mais il me faut trois choses. D'abord un certificat de l'infirmerie, parce qu'on ne sait jamais ce que les gens de l'extérieur transportent. Ensuite, une raison d'être ici. Et enfin quelqu'un qui réponde de vous. En général, c'est moi, mais je ne réponds de personne gratuitement. | A badge, yes, that's possible, but I need three things. First, a certificate from the infirmary, because you never know what people from outside are carrying. Next, a reason to be here. And last, somebody to vouch for you. That's usually me, but I vouch for nobody free of charge.
 ? {&SANTE>=1} Pour le badge ? Vous avez votre certificat, très bien, ça fait déjà une case de remplie. Il me manque encore une raison de vous laisser descendre, et quelqu'un qui réponde de vous. En général, c'est moi, mais je ne réponds de personne gratuitement. | About the badge? You've got your certificate, good, that's one box filled in. I still need a reason to let you go down, and somebody to vouch for you. That's usually me, but I vouch for nobody free of charge.
 - fiche_non {&SANTE=0} Je n'ai pas encore de certificat. | I don't have a certificate yet.
+- dossier {&SANTE>=1; $PROG<11; $DOSSIER=0; &DOSVU=0} Et vous rendre un service, est-ce que ce serait une bonne raison ? | What if I did you a favor, would that be a good reason?
 - badge {&SANTE>=1; $DOSSIER=1} Il me faut l'ascenseur pour aller chercher votre dossier. La voilà, ma raison. | I need the elevator to go and get your file. There's your reason.
 - badge {&SANTE>=1; $DOSSIER=3} Après le dossier que je vous ai rapporté, vous pouvez bien répondre de moi. | After the file I brought you, you can surely vouch for me.
 - badge {&SANTE>=1; &ALERTE=0; c>=200; caps -200} Est-ce que deux cents dollars suffiraient pour que vous répondiez de moi ? | Would two hundred dollars be enough for you to vouch for me?
@@ -157,6 +162,7 @@ Voilà votre badge de visiteur, il est valable pour les niveaux 1 et 2. Le nivea
 = badge_onze
 Deux pistolets. J'avais tout prévu : le discours, les chiffres, et même un dessin. Depuis, j'ai refait le dessin trois fois, parce que les hommes ont vieilli. | Two pistols. I had it all ready: the speech, the figures, even a drawing. I've redone the drawing three times since, because the men have gotten older.
 - retour {} Si je la vois, je lui en toucherai un mot. | If I see her, I'll put in a word.
+- dossier {$PROG<11; $DOSSIER=0; &DOSVU=0} Onze ans sans réponse. A votre place, je n'attendrais plus. | Eleven years without an answer. In your place, I'd stop waiting.
 - retour {} Il vous restait le sifflet. | You still had the whistle.
 = badge_refus
 Le cuivre nous arrive dans un seau, par la trappe, et il n'a jamais eu besoin de badge pour ça. Je vous avoue d'ailleurs que je l'apprécie de plus en plus : lui, au moins, il ne discute pas. | The copper reaches us in a bucket, down the hatch, and it never needed a badge for that. I'll admit I'm growing fonder of it by the day: the copper, at least, doesn't argue.
@@ -188,10 +194,10 @@ Oh, merci ! Vous pourriez le redire un peu plus fort, en direction du plafond ? 
 = ton_non
 Les deux autres ont un sifflet, et on tourne : celui qui a le sifflet le lundi reçoit un pistolet le mercredi. En général, ça se passe bien. Une fois, seulement, un de mes hommes a confondu les deux, et il a soufflé dans le mauvais. | The other two have a whistle, and we rotate: whoever has the whistle on Monday gets a pistol on Wednesday. It usually goes fine. Just once, one of my men mixed up the two, and he blew into the wrong one.
 - q3 {} Et il s'en est remis ? | And did he recover?
-= q1
-Rien de compliqué, c'est une histoire de papiers. Il y a aux archives un dossier que j'aimerais beaucoup lire. Parlez-moi un peu de mon avenir et de mes ambitions, un de ces jours, et je vous expliquerai de quoi il s'agit. | Nothing complicated, it's a matter of paperwork. There's a file in the archives I'd very much like to read. Talk to me a little about my future and my ambitions one of these days, and I'll explain what it's about.
+= q1 {&AMBIT=0?2}
+Rien de compliqué, c'est une histoire de papiers. Il y a aux archives un dossier que j'aimerais beaucoup lire. Seulement, ce n'est pas une conversation à avoir debout sous un micro. Dites-moi quand vous aurez cinq minutes. | Nothing complicated, it's a matter of paperwork. There's a file in the archives I'd very much like to read. Only, that's not a conversation to have standing under a microphone. Tell me when you've got five minutes.
 + q1
-- dossier {} J'ai le temps maintenant. Parlons donc de votre avenir. | I have time now. Let's talk about your future, then.
+- dossier {} J'ai cinq minutes maintenant. | I've got five minutes right now.
 = q2
 Une fois par an. Ils touchent la grande porte, on leur raconte ce qu'il y a derrière, ils pleurent, et ils rentrent goûter. C'est au programme de l'école depuis toujours. | Once a year. They touch the big door, we tell them what's behind it, they cry, and they go home for their snack. It's been part of the curriculum forever.
 - retour {} Moi aussi, j'ai failli pleurer. Mais j'ai une question. | I nearly cried too. But I've got a question.
