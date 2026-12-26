@@ -1,0 +1,12 @@
+import sys,os; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
+from drv import *
+# Arreter le programme : le joint de Colas au reacteur, le code de la direction, la salle videe par la voix d'Horace.
+S=('sk 14 280','sk 12 250','sk 13 250','sk 8 250','stat 4 9','stat 3 9','stat 0 9','give 41 5000','setg 680 3','setg 684 2','setg 685 1','setg 672 0')
+new(); cmd(*S)
+def end_talk(): leave(); OPEN[0]=0
+print('=== le joint'); go(182,96,104,0); meet('Léonard',0); pick('regardez souvent'); pick('Je lui dirai'); OPEN[0]=0; cmd(f'tele {h(100,98)} 1'); time.sleep(1); meet('Colas',1); pick("s'assoit devant"); pick('manque un joint'); pick('Pour la pompe'); OPEN[0]=0
+print('=== Horace et le site 7'); go(185,64,118,0); meet('Horace',0); end_talk(); go(174,134,112,2); meet('Vasseur',2); pick('cabine vide'); pick('Donnez'); OPEN[0]=0; go(185,64,118,0); meet('Clémence',0); pick('veut mettre une voix'); pick('Vingt personnes'); gv(374,4); pick('Continuez'); OPEN[0]=0
+print('=== Bruno'); go(174,134,112,2); e=next((e for e in (1,2,0) if any('Bruno' in p[0] for p in folk(e))),1); meet('Bruno',e); pick('validation technique'); pick('joint de Colas'); pick('trop'); OPEN[0]=0
+print('=== la console'); usex(142,110,2,(2<<24)|553); pick('Forcer') ; pick('Validations'); pick('Entrer le code'); pick('231077') ; pick('Retour'); pick('Retour'); pick('Arrêter le programme'); pick('Oui'); gv(685,12); end_talk()
+print('=== apres'); go(182,96,104,0); meet('Onésime',0); end_talk(); meet('Léonard',0); end_talk(); go(173,93,100,0); meet('Basile',0); pick('dans la vallée'); end_talk()
+print("ECHECS",FAIL)

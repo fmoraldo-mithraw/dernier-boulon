@@ -16,7 +16,7 @@ cmd(f'look {h(92,99)} 0 {(2<<24)|596}',f'look {h(92,108)} 0 {(2<<24)|596}')
 print('=== Providence'); go(177,64,108,0); shot('g1'); meet('Lazare',0); pick("Qu'avez"); pick('en voulez'); pick('Comme les trois'); pick('Il existe'); pick('Tiens donc'); pick('Bon courage'); gv(668,1)
 meet('Félicité',0); pick('Qui vous donne'); pick('commode'); pick('Vous partagez'); pick('délicatesse'); pick('chassé Lazare'); pick('toussez aussi'); pick('Je vais voir'); gv(668,2)
 meet('Séraphin',0); pick('poinçon'); pick('Vous savez'); pick('besoin de ce rapport'); pick('je dis merci'); pick('Sale type'); meet('Séraphin',0); pick('jouets'); pick('...'); pick('bienfaits'); time.sleep(1); shot('g2'); key('Escape'); time.sleep(1); leave()
-usex(102,115,0,(2<<24)|1820); pick('registre'); pick('Refermer'); gv(669,2); pick('Ouvrir'); pick('[Dernier Boulon.]'); pick('Partir'); gv(669,3)
+usex(103,88,0,(2<<24)|1820); pick('registre'); pick('Refermer'); gv(669,2); pick('Ouvrir'); pick('[Dernier Boulon.]'); pick('Partir'); gv(669,3)
 cmd('give 601 1'); OPEN[0]=0; meet('Félicité',0); pick("flacon"); pick('retour de Lazare'); pick('trop bonne'); gv(668,5); meet('Lazare',0); pick('Souvenez'); f=[p for p in folk(0) if p[0]=='Bienheureuse']; [cmd(f'talk {h(f[0][1],f[0][2])} 0',wait=1) for _ in range(2)]
 print('=== Paix'); go(176,93,100,0); meet('Hortense',0); pick("c'est Célestin"); pick('vous saviez'); pick('Providence'); pick('son idée'); meet('Achille',0); pick('votre idée'); pick('Haïr'); pick('La paix'); gv(667,3); gv(666,3); meet('Célestin',0); leave(); meet('Hortense',0); leave()
 print(FAIL)
