@@ -107,7 +107,7 @@ end
  static readonly string[] Newest={"BOSAS","BOEDMEE","BOOCTAV","BOANICE","BOLEONI","BOCLOVI","BOHECTO","BOHERMI","BOHONOR","BOURSUL","BOPLACI","BONARCI","BOGEDEO","BOYSOLD","BORECLA","BOINSTR","BORECRU"}; static readonly List<Talker> last=new List<Talker>(), last2=new List<Talker>();
  /// Talkers that came after the Relay: registered after its map script and its crowds, for good.
  /// Talkers that came after the door of the armoury (registered after it, for good).
- static readonly string[] Newest3={}; static readonly List<Talker> last3=new List<Talker>();
+ static readonly string[] Newest3={"BOHORAC","BOCLEME","BOTIBER"}; static readonly List<Talker> last3=new List<Talker>();
  static readonly string[] Newest2={"BOONESI","BOLEONA","BOCARMI","BOROSAL","BOPERPE"};
  /// The bunker has fallen to the Roadcutters.
  static string Fall=>"("+Dsl.Sg("RELAIS")+" == 6 or "+Dsl.Sg("RELAIS")+" == 7 or "+Dsl.Sg("RELAIS")+" >= 10)";
@@ -356,6 +356,13 @@ const string Cell="(elevation(self_obj) == 1 and tile_num(self_obj) < 18700)";
   Crowd("BOCARAV","Caravaniers du Tribut","Caravanier¦Caravaneer","Un caravanier. Il compte ses caisses, puis toi, puis de nouveau ses caisses.¦A caravaneer. He counts his crates, then you, then his crates again.","Aux wagons !¦To the wagons!",6,Acts(6,null,null),
    (Fall,L("La Confrérie est morte ? On livre quand même. Le client change, la route reste.¦Brotherhood's dead? We still deliver. The customer changes, the road stays.")),
    (null,L("On livre à la Confrérie. Ils paient en protection. La protection, on l'a jamais vue. Le prix, si.¦We deliver to the Brotherhood. They pay in protection. Never seen the protection. Seen the price.","Trois wagons au départ. Les Coupe-Route en ont gardé un. Ils appellent ça un péage.¦Three wagons when we left. The Roadcutters kept one. They call it a toll.","La brahmine de gauche boite. Celle de droite aussi. Ca s'équilibre.¦The left brahmin limps. So does the right one. It evens out.","Touche pas aux caisses. Le dernier qui a touché est dans la troisième.¦Hands off the crates. The last one who touched is in the third.")));
+  // Church-City: a stone church, tents, a well, and ten people who pray to a blue police box.
+  MapScript("EGLISE","Carte de Church-City",0,"\nprocedure start;\nprocedure map_enter_p_proc;\nprocedure map_update_p_proc;\nprocedure day_light;\n\nprocedure start begin\nend\n\nprocedure map_enter_p_proc begin\n   if (map_first_run) then display_msg(mstr(100));\n   Check_Create_Car("+H(64,114)+", 0)\n   call day_light;\nend\n\nprocedure map_update_p_proc begin\n   call day_light;\nend\n\nprocedure day_light begin\n   if (dude_elevation == 0) then begin\n      Lighting;\n   end else set_light_level(100);\nend\n","Church-City. Une église de pierre, des tentes tout autour, un puits. Par la porte, on voit du bleu.¦Church-City. A stone church, tents all around it, a well. Through the door, something blue.",NoVoice);
+  Crowd("BOZELOT","Fideles de Church-City","Fidèle de la Cabine¦Faithful of the Box","Quelqu'un qui attend. Depuis longtemps, et avec le sourire.¦Somebody waiting. For a long time, and with a smile.","Il reviendra ! Il te trouvera !¦He'll be back! He'll find you!",6,Acts(6,null,null),
+   ("("+Dsl.Sg("CABINE")+" == 3)",L("Il y a une piscine. Dedans. Je ne sais pas nager, mais je crois.¦There's a swimming pool. Inside. I can't swim, but I believe.")),
+   ("("+Dsl.Sg("CABINE")+" == 2 and random(1, 2) == 1)",L("Plus petit dedans. Il s'est fait tout petit, pour nous.¦Smaller inside. He made himself small, for us.")),
+   ("("+Dsl.Sg("DOCTEU")+" == 2 and random(1, 2) == 1)",L("Docteur ! ... Pardon. Vous êtes encore dehors. On ne s'y fait pas.¦Doctor! ... Sorry. You're still outside. Takes some getting used to.")),
+   (null,L("C'est plus grand dedans.¦It's bigger on the inside.","Il a dit : je reviens. Il n'a pas dit quand. C'est ça, la foi.¦He said: I'll be right back. He didn't say when. That's faith.","Mon grand-père a entendu le bruit. Vworp. Non : vwooorp. On se dispute encore.¦My grandfather heard the noise. Vworp. No: vwooorp. We still argue about it.","On ne frappe pas à la porte. Le dernier qui a frappé attend encore qu'on lui ouvre. Il est enterré devant.¦We don't knock. The last one who knocked is still waiting for an answer. He's buried out front.")));
   foreach(var who in last3) Voice(who); last3.Clear();
  }
  /// Walks a few steps now and then, never far from where it started (local variable 0).
@@ -746,13 +753,17 @@ public static partial class Make {
   int k=0; foreach(var (x,y) in new[]{(108,89)}){ var o=Person(vault,2,VaultBuild.Lift[2],66,x,y,(x+y)%6,ABRI,"BORECLA"); Look(o,"nfvalt"); k++; }
  }
  /// ./build.sh ssl: writes and compiles every script without the game. Maps, places and items get stand-in numbers.
- public static void Scripts0(){ Dry=true; for(int i=0;i<8;i++) Dsl.Numbers[new[]{"A_DB","A_AB","A_BE","A_VV","A_PR","A_PE","A_BK","A_NC"}[i]]=60+i; Dsl.Numbers["A_RL"]=68; Dsl.Numbers["M_RL"]=181; Dsl.Numbers["A_AV"]=69; Dsl.Numbers["M_AV"]=182; int k=170; foreach(var n in new[]{"M_DB","M_AB","M_BE","M_VV","M_PR","M_PE","M_RI","M_ZE","M_PA","M_BK","M_NC"}) Dsl.Numbers[n]=k++; int pid=700; foreach(var n in new[]{"TAG","FIOLE","DOSSIER","LOG","REMEDE","RAPV","RAPP","FICHE","BILAN","CLE","COEUR","CAISSE","PAIN"}) Dsl.Items[n]=pid++; IrisPid=1<<24|500; Dsl.Items["IRISPID"]=IrisPid;
+ public static void Scripts0(){ Dry=true; for(int i=0;i<8;i++) Dsl.Numbers[new[]{"A_DB","A_AB","A_BE","A_VV","A_PR","A_PE","A_BK","A_NC"}[i]]=60+i; Dsl.Numbers["A_RL"]=68; Dsl.Numbers["M_RL"]=181; Dsl.Numbers["A_AV"]=69; Dsl.Numbers["M_AV"]=182; Dsl.Numbers["A_EG"]=70; Dsl.Numbers["M_EG"]=183; int k=170; foreach(var n in new[]{"M_DB","M_AB","M_BE","M_VV","M_PR","M_PE","M_RI","M_ZE","M_PA","M_BK","M_NC"}) Dsl.Numbers[n]=k++; int pid=700; foreach(var n in new[]{"TAG","FIOLE","DOSSIER","LOG","REMEDE","RAPV","RAPP","FICHE","BILAN","CLE","COEUR","CAISSE","PAIN"}) Dsl.Items[n]=pid++; IrisPid=1<<24|500; Dsl.Items["IRISPID"]=IrisPid;
   Scripts(H(80,107)); MapScripts(H(66,108)); Late(); Say(Index.Count+" scripts in work/ssl"+(Untold.Count>0?", NO ENGLISH for "+Untold.Count+" texts: "+string.Join(" / ",Untold.Take(5)):"")); }
  /// The Relay, far to the southeast: Carmin, his Roadcutters, and the brahmins of the caravans.
  public static void RelayFolk(Town c){ const int RAIDER=235; int s=c.M.EnteringTile; MapObject R(int pid,int x,int y,int r,string script,string art,int gun){ var o=Person(c,0,s,pid,x,y,r,RAIDER,script); Look(o,art); if(gun>0) Hold(c,o,gun); return o; }
   R(71,100,98,3,"BOCARMI","hmlthr",8); foreach(var (x,y,a,g) in new[]{(96,104,"nmlthr",7),(106,102,"nmlthr",8),(110,94,"hmmetl",8),(92,96,"hmlthr",7),(104,90,"nmlthr",8),(112,104,"hmlthr",7)}) R(71,x,y,(x+y)%6,"BOCOUPE",a,g);
   foreach(var (x,y) in new[]{(84,112),(88,114),(86,110)}){ var o=Person(c,0,s,10,x,y,(x+y)%6,0,"BOBETE"); } }
  /// The forward post of the Brotherhood on the caravan road: two paladins in power armor and an initiate in combat armor, heavily armed.
+ /// Church-City: the keeper, the heretic, the sexton, and ten faithful, six of them in the pews.
+ public static void ChurchFolk(Town c){ const int VILLAGE=234; int s=c.M.EnteringTile;
+  Look(Person(c,0,s,65,105,97,4,VILLAGE,"BOHORAC"),"nmoldd"); Look(Person(c,0,s,65,104,94,1,VILLAGE,"BOTIBER"),"nmbrlp"); Look(Person(c,0,s,66,126,112,4,VILLAGE,"BOCLEME"),"nfpeas");
+  foreach(var (x,y,a) in new[]{(96,93,"nmpeas"),(99,93,"nfpeas"),(102,93,"nmbpea"),(96,99,"nfbrlp"),(99,99,"nmoldd"),(102,99,"nmpeas"),(84,100,"nfpeas"),(80,105,"nmbrlp"),(110,110,"nfbrlp"),(74,92,"nmbpea")}) Look(Person(c,0,s,a[1]=='f'?66:65,x,y,1,VILLAGE,"BOZELOT"),a); }
  public static void OutpostFolk(Town c){ const int FORT=236; int s=c.M.EnteringTile; foreach(var (pid,x,y,r,art,gun) in new[]{(190,100,98,3,(string)null,28),(190,106,102,2,(string)null,115),(65,96,102,4,"hmcmbt",15)}){ var o=Person(c,0,s,pid,x,y,r,FORT,"BOAVANT"); o.Data[5]=22; if(art!=null) Look(o,art); Hold(c,o,gun); Db.TryGet(gun,out var p); if(p.AmmoTypePid>0) c.Item(o,p.AmmoTypePid,3); } }
 
  /// What stands where one arrives: a sign with something to read, somewhere to leave the car, somebody at the gate. Every drawing was looked at first (work/captures/ref).

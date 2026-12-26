@@ -99,6 +99,11 @@ public static class Quarters {
   House(t,"patched",112,96,124,108,112,102); Fit(t,112,96,124,108,2); Pen(t,80,106,92,118,86); Many(t,true,(383,100,110));
   return t; }
  /// The forward post: two tents, crates, a fence across the caravan road.
+ /// Church-City: a stone church in the middle, canvas tents around it, a well; the blue police box stands where the altar would.
+ public static Town Church(){ Kind=null; Trail=new[]{(60,95,91,98),(60,95,63,111),(86,82,89,110),(86,82,118,85),(115,82,118,110),(86,107,118,110)};
+  var t=Ground("EGLISE.MAP",113,60,110,new[]{(70,62,3),(146,90,3),(130,140,3),(56,140,2)},new[]{("Tent, DESERT7 1",72,84),("Tent, DESRT10 2",128,82),("Tent, DESERT7 2",130,114),("Tent, DESRT10 3",76,120),("Tent, MOUNTN4",102,124),("Tent, DESERT5",102,68),("Shed, DESRT11 1",142,100)});
+  House(t,"temple",92,88,112,104,92,96); t.S(658,108,96); foreach(int x in new[]{96,99,102}){ t.S(262,x,91); t.S(262,x,101); } Many(t,true,(383,82,103));
+  return t; }
  public static Town Outpost(){ var t=Ground("AVANT.MAP",103,60,110,new[]{(70,64,2),(140,84,3),(128,138,2)},new[]{("Tent, DESERT5",98,88),("Tent, COAST10 1",112,88),("Shed, DESRT11 1",124,96),("Junk, DESERT7",118,112)},(40,106,150,106));
   Many(t,true,(401,108,96),(402,110,97),(396,94,96),(612,102,95),(4,98,93),(234,96,94),(234,99,91),(401,109,94),(402,112,95),(403,106,92),(398,92,93),(383,86,95),(157,104,97));
   return t; }

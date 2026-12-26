@@ -1,0 +1,106 @@
+@ BOHORAC | Frère Horace, gardien de la Cabine | Brother Horace, keeper of the Box | Profanateur ! | Defiler! | town | Frère Horace | Brother Horace
+! Un vieil homme devant une cabine bleue. Il lui tourne le dos par respect, et se retourne toutes les dix secondes par inquiétude. | An old man in front of a blue box. He keeps his back to it out of respect, and turns around every ten seconds out of worry.
+* docteur {&DOCTEU=2}
+* savant {&DOCTEU=3}
+* retour {met}
+* accueil
+= accueil {met; &DOCTEU=0?1}
+Bienvenue à Church-City. Ceci est la Cabine. Elle est apparue un matin, avec un bruit. Mon arrière-grand-père a entendu le bruit. Il l'a imité jusqu'à sa mort, on ne lui avait rien demandé. Dedans, il y a le Docteur. Il est sorti une fois, il a dit "je reviens", et il est rentré. Depuis, on attend. Vous n'êtes pas docteur, par hasard ? | Welcome to Church-City. This is the Box. It appeared one morning, with a noise. My great-grandfather heard the noise. He did it for the rest of his life; nobody had asked. Inside is the Doctor. He came out once, said "I'll be right back", and went back in. We've been waiting since. You wouldn't happen to be a doctor?
+= retour
+La Cabine n'a pas bougé. C'est ce qu'elle fait de mieux. Vous avez trouvé un docteur ? | The Box hasn't moved. It's what it does best. Found a doctor?
++ accueil,retour
+- dogme {} Qu'est-ce qu'il y a, dedans ? | What's inside?
+~ medecin/medecin_non 7 0 {&DOCTEU=1} Je soigne les gens. Ca compte ? | I patch people up. Does that count?
+~ menteur/menteur_non 14 -10 {&DOCTEU=1} C'est moi. Je suis revenu<^e>. | It's me. I'm back.
+- tibere {&TIBERE=1} Votre bedeau mange les repas du Docteur. | Your sexton eats the Doctor's meals.
+- . {} Je vais chercher. | I'll look around.
+= dogme
+C'est plus grand dedans que dehors. C'est le dogme. Personne n'a vérifié : vérifier, c'est douter, et douter, c'est dehors. Soeur Clémence a vérifié le dehors. Un mètre vingt. Elle dort sous la tente du fond, maintenant. | It's bigger inside than outside. That's the dogma. Nobody's checked: checking is doubting, and doubting is outside. Sister Clémence checked the outside. Four feet. She sleeps in the far tent now.
+- retour {} Je vois. | I see.
+- . {} Je vous laisse attendre. | I'll leave you to your waiting.
+= medecin {&DOCTEU:=2; xp 300}
+Tu lui montres ta trousse. Il la regarde, puis toi, puis la Cabine. "Un docteur. Dehors. Alors... il y en a deux ? Ou alors vous êtes sorti<^e> par derrière." Il s'agenouille, par prudence. Les autres suivent, par habitude. | You show him your kit. He looks at it, then at you, then at the Box. "A doctor. Outside. So... there are two? Or else you came out the back." He kneels, to be safe. The others follow, out of habit.
+- . {} Relevez-vous. Enfin, comme vous voulez. | Get up. Or don't.
+= medecin_non
+"Vous tenez le pansement à l'envers. Le Docteur ne ferait pas ça. Enfin, on ne sait pas : il n'a jamais soigné personne." | "You're holding the bandage upside down. The Doctor wouldn't do that. Well, we don't know: he never treated anyone."
+- . {} J'ai eu un doute. | I had a doubt.
+= menteur {&DOCTEU:=2; xp 300; karma -5}
+"Vous avez changé de tête." Il fouille sa mémoire, puis celle des autres. "Les textes disent qu'il change de tête. C'est le seul passage qu'on n'avait jamais compris." Tout le monde s'agenouille. Quelqu'un fait le bruit. | "You've changed your face." He searches his memory, then everyone else's. "The texts say he changes his face. It's the one passage we never understood." Everybody kneels. Somebody does the noise.
+- . {} Je reviens. | I'll be right back.
+= menteur_non
+"Le Docteur a dit : je reviens. Vous dites : je suis revenu<^e>. Ce n'est pas la même personne, grammaticalement." | "The Doctor said: I'll be right back. You say: I'm back. Not the same person, grammatically."
+- . {} Un détail. | A detail.
+= tibere {&TIBERE:=2; xp 200}
+"Tibère mange les repas du Docteur ?" Il réfléchit longtemps. "Alors le Docteur mange. Par Tibère. Tibère est sa Bouche. Je le savais : cet homme a une vocation, ça se voit de profil. Double ration." | "Tibère eats the Doctor's meals?" He thinks for a long time. "Then the Doctor eats. Through Tibère. Tibère is his Mouth. I knew it: the man has a calling, you can see it in profile. Double rations."
+- . {} Ce n'est pas ce que je voulais dire. | That's not what I meant.
+= docteur
+Docteur. Vous êtes resté<^e> dehors plus de cinq minutes. Certains commencent à dire que vous êtes peut-être seulement quelqu'un. Vous pourriez rentrer dans la Cabine, pour la forme ? | Doctor. You've been outside more than five minutes. Some are starting to say you may be just somebody. Could you step back into the Box, for form's sake?
+- dime {&DIME=0; &DIME:=1; caps 150} Et la quête de la semaine ? | And this week's collection?
+- tibere {&TIBERE=1} Votre bedeau mange mes repas. | Your sexton eats my meals.
+- . {} Plus tard. Je reviens. | Later. I'll be right back.
+= dime
+Il te tend la corbeille à deux mains. "Cent soixante-quatre ans de quête. On a dépensé le reste en peinture bleue." Derrière lui, quelqu'un pleure de joie : tu as dit "je reviens". | He holds the basket out in both hands. "A hundred and sixty-four years of collections. We spent the rest on blue paint." Behind him somebody weeps for joy: you said "I'll be right back".
+- . {} Gardez la foi. | Keep the faith.
+= savant
+Le docteur Octave a fait dire qu'il viendrait jeudi. Il ne soigne rien, il prend des notes. Un docteur qui annonce sa venue : c'est dans les textes. On a tout nettoyé. Il a demandé si nous étions "représentatifs". On a dit oui, c'était plus poli. | Doctor Octave sent word he'd come Thursday. He cures nothing, he takes notes. A doctor who announces his coming: it's in the texts. We've cleaned everything. He asked if we were "representative". We said yes; it seemed polite.
+- tibere {&TIBERE=1} Votre bedeau mange les repas du Docteur. | Your sexton eats the Doctor's meals.
+- . {} A jeudi, alors. | Thursday, then.
+
+@ BOCLEME | Soeur Clémence, qui a mesuré | Sister Clémence, who measured | Ma ficelle ! | My string! | town | Soeur Clémence | Sister Clémence
+! Une femme assise à l'écart, une ficelle à noeuds sur les genoux. Elle mesure tout ce qui passe à portée, toi compris. | A woman sitting apart, a knotted string on her knees. She measures whatever comes within reach, you included.
+* fini {&CABINE>=2}
+* retour {met}
+* accueil
+= accueil {met; &CABINE=0?1}
+Un mètre vingt de large. Deux mètres dix de haut. Je l'ai mesurée de nuit, à la ficelle. Ils disent que c'est plus grand dedans. Moi je dis : montrez. Ils m'ont montré la tente du fond. Tu sais crocheter une serrure ? | Four feet wide. Seven feet high. I measured it at night, with string. They say it's bigger inside. I say: show me. They showed me the far tent. Can you pick a lock?
+= retour
+Un mètre vingt. Ca n'a pas changé. C'est ça, mon problème avec les miracles. | Four feet. Hasn't changed. That's my trouble with miracles.
++ accueil,retour
+~ ouvre/ouvre_non 9 -10 {&CABINE=1} [Crocheter la Cabine, de nuit.] | [Pick the lock of the Box, by night.]
+- refus {&CABINE=1} Je n'ouvrirai pas ça. Ils ont l'air heureux. | I won't open that. They look happy.
+- . {} Plus tard. | Later.
+= ouvre
+Le pêne cède. Dedans : un mètre vingt. Un balai. Un téléphone, avec rien au bout du fil. Et l'odeur de cent soixante-quatre ans d'attente. Clémence passe sa ficelle. "Un mètre dix-huit. C'est plus petit dedans." Elle est ravie. Elle va le leur dire. | The bolt gives. Inside: four feet. A broom. A telephone, with nothing on the end of the cord. And the smell of a hundred and sixty-four years of waiting. Clémence runs her string. "Three foot eleven. It's smaller inside." She's delighted. She's going to tell them.
+- verite {} Dis-leur. | Tell them.
+~ grand/verite 14 0 {} Attends. On leur dit que c'est immense. | Wait. We tell them it's huge.
+= verite {&CABINE:=2; xp 500}
+Elle le leur dit. Silence. Puis frère Horace : "Plus petit dedans. C'est donc un miracle plus grand : il y tient." La moitié du village reste avec lui. L'autre moitié suivra Clémence sur la route, une ficelle chacun. | She tells them. Silence. Then Brother Horace: "Smaller inside. Then it's a greater miracle: he fits." Half the village stays with him. The other half will follow Clémence onto the road, a string apiece.
+- . {} Bonne route. | Safe travels.
+= grand {&CABINE:=3; xp 500; karma -5; caps 100}
+Clémence te regarde longtemps. "Immense." Elle range sa ficelle. "D'accord. Mais c'est moi qui raconte, et il y a un escalier." Au matin elle prêche. Il y a un escalier, une bibliothèque et une piscine. On te remet la quête de la semaine. | Clémence looks at you a long while. "Huge." She puts her string away. "All right. But I tell it, and there's a staircase." By morning she's preaching. There's a staircase, a library and a swimming pool. They hand you the week's collection.
+- . {} Une piscine. | A swimming pool.
+= ouvre_non
+Le crochet casse dans la serrure. Un bruit. Dans les tentes, quelqu'un imite le bruit. Clémence soupire. "Ca va leur faire un deuxième miracle." | The pick snaps in the lock. A noise. In the tents, somebody does the noise. Clémence sighs. "That'll make them a second miracle."
+- retour {} Encore un essai. | One more try.
+- . {} Plus tard. | Later.
+= refus {&CABINE:=4; xp 200}
+"Heureux. Oui. C'est bien ce que je leur reproche." Elle reprend sa ficelle et te mesure le tour de tête, sans commentaire. | "Happy. Yes. That's just what I hold against them." She picks up her string and measures round your head, no comment.
+- . {} Au revoir. | Goodbye.
+= fini
+On part demain. Onze, avec onze ficelles. On mesurera les villes. Dernier Boulon fait moins que ce qu'ils disent, je le sens. | We leave tomorrow. Eleven of us, eleven strings. We'll measure towns. Last Bolt is smaller than they say, I can feel it.
+? {&CABINE=3} Un escalier, une bibliothèque, une piscine. Hier j'ai ajouté une cuisine. Personne ne mesure un mensonge : c'est reposant. | A staircase, a library, a pool. Yesterday I added a kitchen. Nobody measures a lie: it's restful.
+? {&CABINE=4} Tu n'as pas ouvert. Un mètre vingt dehors, et dedans on ne saura pas. Je continue de mesurer. Toi, tu as rétréci depuis la dernière fois. | You didn't open it. Four feet outside, and inside we'll never know. I keep measuring. You've shrunk since last time.
+- . {} Bonne mesure. | Measure well.
+
+@ BOTIBER | Tibère, bedeau | Tibère, sexton | Pas le repas ! | Not the meal! | town | Tibère | Tibère
+! Un bedeau rond dans un village maigre. Il porte une écuelle vers la Cabine avec beaucoup de précaution. | A round sexton in a thin village. He carries a bowl toward the Box with great care.
+* bouche {&TIBERE=2}
+* complice {&TIBERE=3}
+* retour {met}
+* accueil
+= accueil {met; &TIBERE=0?1}
+Chut. C'est le repas du Docteur. Je le glisse sous la porte, trois fois par jour. Il ne laisse jamais rien. C'est bon signe : il a de l'appétit. ... Tu regardes l'écuelle. Elle est vide, et la porte n'a pas de dessous. | Hush. It's the Doctor's meal. I slide it under the door, three times a day. He never leaves a thing. Good sign: healthy appetite. ... You look at the bowl. It's empty, and the door has no gap under it.
+= retour
+Trois repas par jour. Il mange bien. Moi aussi, par solidarité. | Three meals a day. He eats well. So do I, in solidarity.
++ accueil,retour
+- part {&TIBERE=1; &TIBERE:=3; caps 60} La moitié des offrandes, et je n'ai rien vu. | Half the offerings, and I saw nothing.
+- . {} Bon appétit à lui. | Tell him to enjoy it.
+= part
+"La moitié. Le Docteur va maigrir." Il te tend une bourse et un demi-pain. "C'est un sacrilège. Enfin, deux demi-sacrilèges." | "Half. The Doctor will lose weight." He hands you a purse and half a loaf. "It's a sacrilege. Well, two half-sacrileges."
+- . {} Bon appétit. | Enjoy.
+= bouche
+Tu m'as dénoncé. Frère Horace a réfléchi : si je mange pour le Docteur, je suis sa Bouche. Double ration, et on m'appelle "Votre Appétit". Je te dois une fière chandelle. Je l'ai mangée. | You turned me in. Brother Horace thought it over: if I eat for the Doctor, I'm his Mouth. Double rations, and they call me "Your Appetite". I owe you a candle. I ate it.
+- . {} De rien. | Don't mention it.
+= complice
+Moitié-moitié. Le Docteur fait un régime. Il paraît que c'est spirituel. | Half and half. The Doctor's on a diet. I hear it's spiritual.
+- . {} Très. | Very.
