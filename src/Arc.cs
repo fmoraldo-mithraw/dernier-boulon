@@ -157,8 +157,9 @@ procedure critter_p_proc begin
          if ((game_time / 10) > get_sfall_global_int(""bocloti_"")) then set_map_var(3, 1);
       end
       else if ({C} == 0) then begin
+         if (get_sfall_global_int(""bocloapp"") == 1) then return;   // l'un d'eux va parler ; c'est son accueil qui pose {K}
          if ((tile_distance_objs(self_obj, dude_obj) < 7) and obj_can_see_obj(self_obj, dude_obj)) then begin
-            set_sfall_global(""{K}"", 1);
+            set_sfall_global(""bocloapp"", 1);
             dialogue_system_enter;
          end
          else if (anim_busy(self_obj) == 0) then animate_move_obj_to_tile(self_obj, tile_num(dude_obj), 0);

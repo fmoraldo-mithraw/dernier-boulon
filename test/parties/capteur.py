@@ -25,7 +25,7 @@ print('=== Bonne-Entente : l equipe de cloture parle d abord'); cmd('setg 690 1'
 for _ in range(30):
     time.sleep(1); 
     if 'service de cl' in log()[-6000:]: break
-time.sleep(1); show(); shot('cloture'); check(pick('Pour trois cents dollars'),'ils parlent avant de tirer'); pick('jamais été aussi'); time.sleep(3); cmd('who 0'); shot('partis'); check(meet('Moïse',0),'pas de combat'); leave(); OPEN[0]=0
+time.sleep(1); show(); shot('cloture'); check('service de cl' in log()[-6000:],'ils se presentent'); check(pick('Pour trois cents dollars'),'ils parlent avant de tirer'); pick('jamais été aussi'); time.sleep(3); cmd('who 0'); shot('partis'); check(meet('Moïse',0),'pas de combat'); leave(); OPEN[0]=0
 print('=== chacun a sa place'); go(183,90,99,0); check(meet('Dolorès',0),'Dolores au jardin'); shot('dolores'); leave(); OPEN[0]=0; check(any('Pradel' in str(f[0]) for f in folk(0)),'Pradel est au bar')
 go(182,96,108,0); check(meet('Léonard',0),'Leonard devant le puits'); shot('leonard'); leave(); OPEN[0]=0
 print("ECHECS",FAIL)
