@@ -48,7 +48,7 @@ public static partial class Make {
   var set=new FollowerSetup{Pid=1<<24|line,Name="IRIS",FirstPacket=packet-4,FirstLine=first,Chance=30,BestWeapon=4,Keeps=0,Targets=0,Drugs=2,FleeAt=3}; for(int i=0;i<says.Length;i++) set.Says[i]=string.Join("\n",says[i].Select(z=>Two(z).fr));
   string p=set.Packet(4); GameList.Write(Fs,"data/ai.txt",L1.GetBytes(ai+(ai.EndsWith("\n")?"":"\r\n")+"\r\n"+p),false,false);
   var words=new Dictionary<int,string>(); for(int i=0;i<says.Length;i++) for(int k=0;k<says[i].Length;k++) words[first+i*10+k]=says[i][k]; Lists("combatai",words);
-  W(0,1<<24|line); W(1,text); W(2,ArtOf("hfjmps")); W(7,-1); W(8,-1); W(9,packet); W(10,0); W(11,0); int[] spec={5,8,5,6,8,7,6}; for(int i=0;i<7;i++) W(12+i,spec[i]); for(int i=0;i<35;i++) W(47+i,0);
+  W(0,1<<24|line); W(1,text); W(2,ArtOf("nfvalt")); W(7,-1); W(8,-1); W(9,packet); W(10,0); W(11,0); int[] spec={5,8,5,6,8,7,6}; for(int i=0;i<7;i++) W(12+i,spec[i]); for(int i=0;i<35;i++) W(47+i,0);
   W(19,42); W(20,8); W(21,7); W(24,150); W(25,2); W(26,14); W(27,1); W(28,6); W(12+33,29); W(12+34,1); int[] sk={52,20,10,30,25,20,25,20,45,40,20,30,60,55,45,20,15,25}; for(int i=0;i<18;i++) W(82+i,sk[i]); W(101,120); W(102,1);
   if(T.Db.Catalog.Any(q=>(q.Pid>>24)==1&&q.MessageId==text)) throw new Exception("critter text taken"); string name=GameList.FreeProtoName(Fs,"critters",lines,line); GameList.Write(Fs,"proto/critters/"+name,raw,false,true); GameList.Append(Fs,list,new[]{name}); Lists("pro_crit",new Dictionary<int,string>{{text,"Iris"},{text+1,"Une technicienne en combinaison bleue. Elle penche la tête, comme si le monde parlait trop bas.¦A technician in a blue suit. She tilts her head, as if the world were speaking too softly."}});
   IrisPid=1<<24|line; Dsl.Items["IRISPID"]=IrisPid; Fresh(); Say("Iris "+line+" "+name+" packet "+packet+" lines "+first); }
@@ -675,7 +675,7 @@ public static partial class Make {
   // the guards wear combat or metal armor over the Vault suit: the door and its corridor first
   foreach(var (x,y,r,suit) in new[]{(105,84,3,"hmcmbt"),(103,86,3,"hmmetl"),(98,75,1,"hmcmbt"),(104,92,3,"hmmetl"),(102,80,0,"hfcmbt")}) Hold(v,In(0,x,y,r,suit[1]=='f'?72:71,"BOSECUR",suit),8);
   In(1,89,107,2,63,"BOAUGUS","nmoldd"); foreach(var (x,y,r,art) in new[]{(100,102,2,"nmvalt"),(106,113,4,"nfvalt"),(85,112,1,"nmvalt"),(96,122,3,"nfvalt"),(108,90,3,"nmvalt")}) In(1,x,y,r,65,"BORESID",art); Hold(v,In(1,84,104,2,72,"BOSECUR","hfmetl"),8);
-  In(2,82,97,2,65,"BOCORBI","nmlabb"); In(2,104,85,3,65,"BOPAULI","nmvalt"); In(2,103,96,1,65,"BOGASPA","hmjmps"); In(2,134,109,4,66,"BOVASSE","hfjmps"); In(2,122,128,2,67,"BOBRUNO","hmjmps"); foreach(var (x,y,r,art) in new[]{(99,91,2,"nfvalt"),(111,117,4,"nmvalt")}) In(2,x,y,r,65,"BORESID",art);
+  In(2,82,97,2,65,"BOCORBI","nmlabb"); In(2,104,85,3,65,"BOPAULI","nmvalt"); In(2,103,96,1,65,"BOGASPA","nmvalt"); In(2,134,109,4,66,"BOVASSE","nfvalt"); In(2,122,128,2,67,"BOBRUNO","nmvalt"); foreach(var (x,y,r,art) in new[]{(99,91,2,"nfvalt"),(111,117,4,"nmvalt")}) In(2,x,y,r,65,"BORESID",art);
   // the laboratory: two sociologists, one desk, one subject, eleven years
   In(2,80,90,4,66,"BOEDMEE","nfvalt"); In(2,77,89,1,65,"BOOCTAV","nmlabb"); Hold(v,In(2,100,116,4,71,"BOSECUR","hmcmbt"),8); Hold(v,In(2,124,117,4,72,"BOSECUR","hfcmbt"),8);
   // somebody in a vault suit in every room
@@ -707,7 +707,7 @@ public static partial class Make {
   foreach(var (x,y,r,a) in new[]{(76,100,2,"nmbpea"),(98,96,3,"nfbrlp"),(86,107,0,"nmbrlp"),(116,110,5,"nmoldd")}) P(1,0,s,65,x,y,r,VILLAGE,"BOZERO",a);
   s=q[4].M.EnteringTile; P(4,0,s,159,97,99,3,VILLAGE,"BODOLOR",null,0,60); P(4,0,s,179,113,111,2,VILLAGE,"BOHUBER",null,0,25); P(4,0,s,258,74,99,1,VILLAGE,"BOTICKE",null); P(4,0,s,179,92,111,1,VILLAGE,"BOBLAI2",null); foreach(var (x,y,r,pid) in new[]{(70,109,1,159),(118,98,3,179),(86,99,4,159),(104,109,0,258),(125,110,5,159),(66,99,2,179),(100,118,3,159)}) P(4,0,s,pid,x,y,r,VILLAGE,"BONEUF",null);
   s=q[2].M.EnteringTile; P(2,0,s,66,102,97,0,VILLAGE,"BOAGATH","nfpeas"); P(2,0,s,65,102,88,0,VILLAGE,"BOPASE","nmbpea"); P(2,0,s,66,102,91,0,VILLAGE,"BOPASE","nfbrlp"); foreach(var (x,y,r,a) in new[]{(102,103,0,"nmbrlp"),(102,106,0,"nmoldd"),(76,84,2,"nfbrlp"),(92,110,3,"nmpeas")}) P(2,0,s,65,x,y,r,VILLAGE,"BOPASE",a);
-  P(2,0,s,66,90,118,1,VILLAGE,"BOCHARI","nfvred",0,150); P(2,0,s,65,98,116,4,VILLAGE,"BOBARNA","nmpeas");
+  P(2,0,s,66,90,118,1,VILLAGE,"BOCHARI","nfbrlp",0,150); P(2,0,s,65,98,116,4,VILLAGE,"BOBARNA","nmpeas");
   // ---- the bunker
   var b=q[3]; s=b.M.EnteringTile; int one=Quarters.Lift[1], two=Quarters.Lift[2]; void Steel(int e,int from,int x,int y,int rot,int gun,string script,int pid=190,int team=FORT){ var o=Person(b,e,from,pid,x,y,rot,team,script); o.Data[5]=22; if(script=="BOPALAD") o.Data[8]=150; if(gun>0){ Hold(b,o,gun); Db.TryGet(gun,out var p); if(p.AmmoTypePid>0) b.Item(o,p.AmmoTypePid,2); } }
   P(3,0,s,63,96,100,3,FORT,"BOINITI","harobe"); P(3,0,s,63,112,110,2,VILLAGE,"BOONESI","nmoldd"); P(3,0,s,65,106,111,2,VILLAGE,"BOLEONA","nmbrlp"); Steel(0,s,106,101,3,15,"BOPALA2",190,SQUAD); Steel(0,s,90,113,4,28,"BOPALA2",190,SQUAD);
@@ -735,11 +735,11 @@ public static partial class Make {
   // The Rivets: three men to a shack, a family next door, and the last house on the left empty: its tenant is in the graveyard, or on a skewer.
   Man(q[0],"BORIVE",TEAM,(82,62,"nmbrlp"),(84,65,"nmpeas"),(80,79,"nmpeas"),(106,75,"nmbrlp"),(107,78,"nmpeas"),(98,104,"nmoldd")); Woman(q[0],"BORIVF",TEAM,(82,81,"nfpeas"),(108,74,"nfbrlp")); Kids(q[0],TEAM,(84,82),(97,90),(99,92)); P(q[0],65,72,100,"BOCLOVI","nmbpea",TEAM); P(q[0],66,117,134,"BOROSAL","nfbrlp",TEAM); Beasts(q[0],DOG,(110,75));
   // Loggerheads: the same on both sides. A family, then an empty house (Odette's, Denis's: they are in the slaver's pen), then somebody alone.
-  Woman(v[0],"BOPAIR",VILLAGE,(75,90,"nfpeas"),(77,92,"nfbrlp"),(100,75,"nfpeas"),(108,99,"nfbrlp")); Man(v[0],"BOIMPA",VILLAGE,(75,119,"nmpeas"),(77,121,"nmbrlp"),(100,138,"nmpeas"),(104,109,"nmoldd")); P(v[0],65,78,120,"BOANICE","nmbpea"); P(v[0],66,116,91,"BOLEONI","nfvred"); P(v[0],64,138,103,"BOPERPE","nfpeas"); Kids(v[0],VILLAGE,(78,90),(78,118),(96,103),(95,105)); Beasts(v[0],DOG,(100,104));
+  Woman(v[0],"BOPAIR",VILLAGE,(75,90,"nfpeas"),(77,92,"nfbrlp"),(100,75,"nfpeas"),(108,99,"nfbrlp")); Man(v[0],"BOIMPA",VILLAGE,(75,119,"nmpeas"),(77,121,"nmbrlp"),(100,138,"nmpeas"),(104,109,"nmoldd")); P(v[0],65,78,120,"BOANICE","nmbpea"); P(v[0],66,116,91,"BOLEONI","nfbrlp"); P(v[0],64,138,103,"BOPERPE","nfpeas"); Kids(v[0],VILLAGE,(78,90),(78,118),(96,103),(95,105)); Beasts(v[0],DOG,(100,104));
   // The Zero: a couple, a family of three, two houses nobody wanted.
   Man(q[1],"BOZERO",VILLAGE,(85,91,"nmpeas"),(65,119,"nmbpea")); Woman(q[1],"BOZERO",VILLAGE,(87,92,"nfpeas"),(67,121,"nfbrlp")); Kids(q[1],VILLAGE,(68,118)); P(q[1],63,84,94,"BOGEDEO","nmoldd"); Beasts(q[1],DOG,(76,107));
   // Providence: the hall is full, three men share a house, and the house of Lazare, who was driven out, stays empty.
-  Man(v[1],"BOPROVH",VILLAGE,(103,84,"nmboxx"),(99,81,"nmbsnp"),(110,97,"nmboxx"),(77,118,"nmbpea"),(80,119,"nmboxx"),(90,98,"nmbsnp")); Kids(v[1],VILLAGE,(98,97),(100,98)); P(v[1],66,110,94,"BOHONOR","nfvred");
+  Man(v[1],"BOPROVH",VILLAGE,(103,84,"nmfatt"),(99,81,"nmbsnp"),(110,97,"nmmyrn"),(77,118,"nmbpea"),(80,119,"nmmyrn"),(90,98,"nmbsnp")); Kids(v[1],VILLAGE,(98,97),(100,98)); P(v[1],66,110,94,"BOHONOR","nfpeas");
   // The Not-Yets: three sleep in one shack by turns, the others wait in line.
   Man(q[2],"BOPASE",VILLAGE,(102,109,"nmpeas"),(125,86,"nmbpea")); Woman(q[2],"BOPASE",VILLAGE,(102,112,"nfbrlp"),(123,84,"nfpeas")); Kids(q[2],VILLAGE,(126,83)); P(q[2],65,102,94,"BOPLACI","nmoldd");
   // Tribute, around the bunker: families in the shacks and the tents, children, a dog, the geckos in their pen; and the Roadcutters who sit there once the bunker has fallen.
@@ -795,7 +795,7 @@ public static partial class Make {
   Sign(home,203,56,97); Set(home,(1,61,96),(7,54,97),(323,50,90));                                   // the guard's fire, the factory's truck
   Sign(be,202,58,100); Set(be,(410,54,110),(257,62,100));                                              // a car nobody came back for
   Sign(v[0],203,62,98); Sign(v[0],204,62,108); Who(v[0],66,64,99,"BOPAIR","nfpeas",VILLAGE); Who(v[0],65,64,107,"BOIMPA","nmpeas",VILLAGE);   // one welcome on each side of the fence
-  Sign(v[1],202,46,98); Set(v[1],(250,44,99),(250,44,106)); Who(v[1],65,52,101,"BOPROVH","nmboxx",VILLAGE);   // two lamps for a gate
+  Sign(v[1],202,46,98); Set(v[1],(250,44,99),(250,44,106)); Who(v[1],65,52,101,"BOPROVH","nmfatt",VILLAGE);   // two lamps for a gate
   Sign(v[2],201,58,110); Set(v[2],(228,52,114),(224,66,116),(7,60,113)); Who(v[2],71,61,110,"BOPARK","nmlthr",RAIDER); Who(v[2],66,82,106,"BOURSUL","nfbrlp",VILLAGE);   // the car park of the Tollhouse
   Sign(q[0],203,94,48); Set(q[0],(1,106,50),(7,107,52),(368,92,52));
   Sign(q[1],205,52,110); Set(q[1],(101,50,112),(101,55,111),(368,57,113));
@@ -807,7 +807,7 @@ public static partial class Make {
  /// Who lives in the three villages.
  static void Folk(Town[] t){ const int VILLAGE=234,RAIDER=235; void P(int i,int pid,int x,int y,int rot,string script,string art,int gun=0,int item=0){ var w=t[i]; var o=Person(w,0,w.M.EnteringTile,pid,x,y,rot,i==2&&script!="BOPOTEA"&&script!="BOFILE"?RAIDER:VILLAGE,script); if(art!=null) Look(o,art); if(gun>0){ Hold(w,o,gun); Db.TryGet(gun,out var p); if(p.AmmoTypePid>0) w.Item(o,p.AmmoTypePid,1); } if(item>0) w.Item(o,41,item); }
   P(0,66,78,99,3,"BOHORTE","nfpeas",item:30); P(0,65,78,109,0,"BOACHIL","nmpeas",item:25); P(0,63,95,104,4,"BOCELES","nmbsnp"); foreach(var (x,y,r) in new[]{(98,99,3),(116,99,2),(118,88,4),(88,99,3)}) P(0,66,x,y,r,"BOPAIR",(x+y)%2==0?"nfbrlp":"nfpeas"); foreach(var (x,y,r) in new[]{(96,109,0),(114,109,5),(118,118,3),(88,110,0)}) P(0,65,x,y,r,"BOIMPA",(x+y)%2==0?"nmbrlp":"nmpeas");
-  P(1,66,105,76,3,"BOFELIC","nfvred",item:120); P(1,63,78,93,3,"BOSERAP","nmboxx"); P(1,63,60,115,4,"BOLAZAR","nmbpea"); foreach(var (x,y,r,a) in new[]{(100,79,0,"nfvred"),(110,82,0,"nfmaxx"),(108,95,2,"nfvred"),(107,111,4,"nfpeas"),(90,111,1,"nfvred"),(118,121,3,"nfpeas"),(100,96,3,"nfmaxx")}) P(1,66,x,y,r,"BOPROV",a);
+  P(1,66,105,76,3,"BOFELIC","nfbrlp",item:120); P(1,63,78,93,3,"BOSERAP","nmfatt"); P(1,63,60,115,4,"BOLAZAR","nmbpea"); foreach(var (x,y,r,a) in new[]{(100,79,0,"nfbrlp"),(110,82,0,"nfpeas"),(108,95,2,"nfpeas"),(107,111,4,"nfpeas"),(90,111,1,"nfbrlp"),(118,121,3,"nfpeas"),(100,96,3,"nfpeas")}) P(1,66,x,y,r,"BOPROV",a);
   P(2,60,92,103,4,"BOPRUDE","hflthr",10,60); foreach(var (x,y,r,g,a) in new[]{(87,98,4,8,"nmlthr"),(87,107,4,94,"hmlthr"),(94,94,3,7,"nmlthr"),(100,96,2,0,"nfmetl"),(104,119,3,94,"nmlthr"),(78,86,2,0,"hmlthr")}) P(2,71,x,y,r,"BOIMPR",a,g,12); P(2,71,76,103,4,"BOCOLIN","nmlthr",8,3); P(2,65,98,109,3,"BOPOTEA","nmbpea",0,2); foreach(var (x,y,r,a) in new[]{(80,105,1,"nmbrlp"),(77,106,1,"nfpeas"),(74,106,1,"nmpeas")}) P(2,a[1]=='f'?66:65,x,y,r,"BOFILE",a,0,50);
   t[1].M.AttachObjectScript(Villages.Bounty,Index["BOMANNE"]); t[2].M.AttachObjectScript(Villages.Board,Index["BOCALEN"]); t[0].M.AttachObjectScript(Villages.Letters1,Index["BOAFFIC"]); t[0].M.AttachObjectScript(Villages.Letters2,Index["BOAFFIC"]);
   void In(int i,int x,int y,params (int pid,int n)[] what){ var c=t[i].M.Objects[0].Where(o=>(o.Pid>>24)==0).OrderBy(o=>Math.Abs(BuildingGeometry.Hx(o.Tile)-x)+Math.Abs(BuildingGeometry.Hy(o.Tile)-y)).First(); foreach(var w in what) t[i].Item(c,w.pid,w.n); }
