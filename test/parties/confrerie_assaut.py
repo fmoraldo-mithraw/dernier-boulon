@@ -6,7 +6,7 @@ A=('Pala','Garde','Résid','Vasseur','Brandt','Corbin','Auguste','Iris','Scribe'
 new(); cmd(*S); cmd('sets boaccre_ 2'); go(174,64,100,2); meet('Iris',2); pick('êtes morte'); pick("Vous êtes tombée dans l'escalier."); pick("C'est bien pour ça que personne"); pick('commence bien'); [vis(e,'Résid') for e in (0,1,2)]
 for i,(x,y,e) in enumerate(((104,72,0),(90,90,1),(95,118,1),(72,98,2),(100,105,2),(128,122,2))): cmd(f'tele {h(x,y)} {e}'); shot(f'r{i}')
 go(182,101,107,2); meet("Durance",2); pick('De quelle technologie dangereuse parlez-vous ?'); pick("l'adresse"); pick("Sous l'usine"); pick('qui vivent là-dedans'); pick('assaut'); pick("Donner l'assaut"); time.sleep(8)
-show(); pick('Bonne-Entente'); pick('...'); time.sleep(2); vis(0,*A); shot('k1'); gv(688,6); cmd('party')
+show(); pick('Bonne-Entente'); pick('La laisser partir'); time.sleep(2); vis(0,*A); shot('k1'); gv(688,6); cmd('party')
 cmd('stat 7 900','heal')
 def fight(e,x,y,n):
     cmd(f'tele {h(x,y)} {e}','heal'); time.sleep(6)
