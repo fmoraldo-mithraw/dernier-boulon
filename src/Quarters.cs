@@ -63,7 +63,7 @@ public static class Quarters {
   int n=0; foreach(var (x,y) in new[]{(64,80),(84,80),(104,80),(124,80),(48,116),(68,116),(88,116),(108,116)}){ bool north=y<100;
    // The Bicentennial takes the fourth lot of the north row: a deeper house, its door on the kerb, furnished like the Harp, the ghouls' own bar in Gecko.
    if(n==3){ House(t,"brickworn",118,70,138,92,128,92); Wall(t,118,76,138,76,"brickworn"); t.Door(124,76); t.CopyBox("GECKSETL.MAP",0,112,96,128,108,120,78,o=>((o.Pid>>24)==2&&!Poster(o))||Counter(o));
-    Many(t,true,(1000,132,73),(398,136,73),(401,122,72),(402,124,73),(220,128,72),(401,121,74)); n++; continue; }   // the back room: crates, barrels, and the still the house whiskey comes from
+    Many(t,true,(1000,132,73),(398,136,73),(401,122,72),(402,124,73),(402,128,72),(401,121,74),(401,127,74)); n++; continue; }   // the back room: crates, barrels, and the still the house whiskey comes from
    House(t,new[]{"brickworn","patched","brickworn","shack","patched","brickworn","shack","brickworn"}[n],x,y,x+12,y+12,x+6,y+12); Fit(t,x,y,x+12,y+12,n%4==3?1:0);
    if(n%3==0){ t.S(309,x+10,y+6); t.S(325,x+9,y+9); }
    n++; }
