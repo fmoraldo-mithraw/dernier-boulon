@@ -29,8 +29,8 @@ public static partial class TownBuild {
   t.S(331,124,88); t.S(656,128,80);
   foreach(int x in new[]{111,117,121}) { t.Put(0,157,x,78); t.Put(0,158,x,78); }
   t.S(194,114,78); LadderDown=t.S(583,123,83,0,false);
-  t.S(572,129,91); t.S(2324,129,91,1,false);
-  t.S(5,130,84); t.S(398,130,86); t.S(396,129,84); t.S(5,110,79); t.S(6,108,78); t.S(222,106,83); t.S(275,107,95); t.S(1963,106,94);
+  // the shelf that stood here hid the side door
+  t.S(5,130,84); t.S(398,128,82); t.S(396,129,84); t.S(5,110,79); t.S(6,108,78); t.S(222,106,83); t.S(275,107,95); t.S(1963,106,94);
   t.Put(0,188,124,78); t.Put(0,188,125,78);
  }
  static void Shop(Town t){

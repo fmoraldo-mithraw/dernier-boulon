@@ -18,7 +18,7 @@ public static class Quarters {
   switch(kind){
    case 0: t.S(680,x1-3,y0); t.S(680,x1-3,y0+2,1); t.S(682,x0+2,y0); t.S(4,x0+5,y0+7); t.S(663,x0+4,y0+8); t.S(666,x0+5,y0+5,0,false); t.Put(0,128,x0+6,y0+2); break;       // a couple
    case 1: t.S(681,x1-3,y0); t.S(681,x1-3,y0+2,1); t.S(681,x1-7,y0); t.S(681,x1-7,y0+2,1); t.Put(0,188,x0+2,y0); t.S(3,x0+4,y0+7); t.S(663,x0+3,y0+8); break;                    // workers
-   case 2: t.S(206,x1-3,y0+1); t.S(206,x0+4,y0+1); t.S(220,x1-2,y0+7); t.S(2061,x0+2,y0+6); t.S(5,x0+7,y0+2); break;                                                                 // poor
+   case 2: t.S(206,x1-3,y0+1); t.S(206,x0+4,y0+1);  t.S(2061,x0+2,y0+6); t.S(5,x0+7,y0+2); break;                                                                 // poor
    case 3: t.S(683,x0+3,y0+2); t.S(494,x0+7,y0+6); t.S(1299,x1-3,y0+2,0,false); t.S(1302,x1-5,y0+3,0,false); t.S(5,x1-2,y0+6); t.S(5,x1-2,y0+8); t.S(2323,x0+8,y0+1); break; } }   // butcher
  static void Fence(Town t,int x0,int x1,int y,int gap0,int gap1){ for(int x=x0;x<=x1;x++) if(x<gap0||x>gap1) t.Put(3,x%2==0?143:142,x,y); }
  static void Pen(Town t,int x0,int y0,int x1,int y1,int gate){ void F(int id,int x,int y)=>t.Put(3,id,x,y); F(149,x0,y0); F(152,x1,y0); F(141,x0,y1); F(146,x1,y1); for(int x=x0+1;x<x1;x++){ F(x%2==0?151:150,x,y0); if(Math.Abs(x-gate)>1) F(x%2==0?143:142,x,y1); } for(int y=y0+1;y<y1;y++){ F(y%2==0?144:145,x0,y); F(y%2==0?148:147,x1,y); } }
@@ -67,7 +67,7 @@ public static class Quarters {
   int n=0; foreach(var (x,y) in new[]{(64,80),(84,80),(104,80),(124,80),(48,116),(68,116),(88,116),(108,116)}){ bool north=y<100;
    // The Bicentennial takes the fourth lot of the north row: a deeper house, its door on the kerb, furnished like the Harp, the ghouls' own bar in Gecko.
    if(n==3){ House(t,"brickworn",118,70,138,92,128,92); Wall(t,118,76,138,76,"shack"); t.Door(124,76); t.CopyBox("GECKSETL.MAP",0,112,96,128,108,120,78,o=>((o.Pid>>24)==2&&!Poster(o)&&o.Pid!=(2<<24|94))||Counter(o));
-    t.S(94,134,76); Many(t,true,(1000,132,73),(398,136,73),(401,122,72),(402,124,73),(402,128,72),(401,121,74),(401,127,74)); n++; continue; }   // the back room: crates, barrels, and the still the house whiskey comes from
+    t.S(94,134,76); Many(t,true,(1000,132,73),(398,136,73),(401,122,72),(402,130,73),(402,128,72),(401,121,74),(401,127,74)); n++; continue; }   // the back room: crates, barrels, and the still the house whiskey comes from
    House(t,new[]{"brickworn","patched","brickworn","shack","patched","brickworn","shack","brickworn"}[n],x,y,x+12,y+12,x+6,y+12); Fit(t,x,y,x+12,y+12,n%4==3?1:0);
    if(n%3==0){ t.S(309,x+10,y+6); t.S(325,x+9,y+9); }
    n++; }
@@ -77,6 +77,9 @@ public static class Quarters {
  // ---- the Brotherhood's bunker: a hut on the surface, two levels below, after the one of the Lost Hills
  public static readonly int[] Lift={H(100,93),H(101,89),H(101,89)}; public static List<MapObject> Lifts=new List<MapObject>(); public static MapObject Toaster;
  static void Wall(Town t,int x0,int y0,int x1,int y1,string family="base"){ var w=BuildingTemplates.DrawWall(t.M,t.E,T.Db,t.Styles.First(z=>z.Family==family),H(x0,y0),H(x1,y1),t.Styles); t.Log.Add("wall "+w.Done+" "+w.Message); }
+ public static readonly (int,int,int)[] LiftOne={(160,92,72),(11,95,72),(11,98,72),(160,110,72),(2323,110,77),(2323,110,84),(604,106,81),(178,107,74),(604,95,80)}, LiftOneFlat={(184,101,73),(823,104,73),(666,94,78),(663,95,82)},
+  LiftTwo={(160,92,72),(160,110,72),(604,95,80),(39,110,77),(39,110,80),(39,110,83)}, LiftTwoFlat={(184,101,73),(823,96,73),(823,106,73),(39,95,77)};
+ public static readonly (int,int,int)[] Engines={(555,118,115),(656,127,114)};
  public static Town Bunker(){ Trail=new[]{(60,118,101,121),(98,97,101,121),(86,97,112,100),(74,91,77,100),(74,97,98,100),(102,118,123,121),(120,117,123,121)}; var t=Ground("BUNKER.MAP",81,60,120,new[]{(66,70,3),(146,100,3),(120,146,3),(56,96,2)},new[]{("2 tents, DESERT5",128,94),("Tent, DESERT7 1",84,64),("Corral, DESERT6",104,138),("Junk, DESERT7",112,128),("Shed, DESRT11 1",104,68),("Garden, DESRT11",140,72),("Garden, COAST8",62,112)});
   House(t,"base",92,82,108,96,100,96); Many(t,false,(141,100,90)); Lifts.Add(t.S(38,101,87)); t.S(286,87,116); Many(t,true,(292,88,100),(292,112,100),(401,111,90),(402,112,92),(396,90,92));
   // Tribute: the village that grew in the shade of the bunker and feeds it. Patched shacks, two small houses of worn brick, a pump, the gecko pen.
@@ -86,23 +89,26 @@ public static class Quarters {
   foreach(var (wx,wy) in new[]{(80,112),(72,111)}) for(int x=wx-3;x<=wx+1;x++) for(int y=wy-1;y<=wy+1;y++) if(!(x==wx&&y==wy)&&!(x==71&&y==110)) t.S(67,x,y);   // the game rings each wagon with unseen blocks
   for(int e=1;e<=2;e++){ t.M.EnsureElevation(e); t.E=e; t.House("base",70,72,130,124); Wall(t,70,92,130,92); Wall(t,70,104,130,104); foreach(int x in new[]{90,112}){ Wall(t,x,72,x,92); Wall(t,x,104,x,124); } foreach(int x in new[]{80,101,121}){ t.Door(x,92); t.Door(x,104); } }
   // level 1: training, lift, armoury / bunks, mess hall, infirmary
-  t.E=1; Lifts.Add(t.S(38,101,82)); Many(t,true,(160,93,74),(160,110,74),(11,97,74));
+  t.E=1; Lifts.Add(t.S(38,101,82));
+  // the quartermaster's post, round the lift: consoles and emblem on the back wall, ammunition on the right, the guards' table on the left
+  Many(t,true,LiftOne); Many(t,false,LiftOneFlat);
   ArmoryDoor=t.M.Objects[1].Where(o=>BuildingTemplate.IsDoor(t.Db,o.Pid)).OrderBy(o=>Math.Abs(BuildingGeometry.Hx(o.Tile)-121)+Math.Abs(BuildingGeometry.Hy(o.Tile)-92)).First();
   // Lockers and footlockers of the armoury, locked (their script locks them once): armour, weapons, ammunition.
   foreach(var (box,x,y,loot) in new[]{(188,114,74,new[]{(3,2),(39,60)}),(128,118,86,new[]{(17,2),(23,2),(36,200)}),(188,128,74,new[]{(15,2),(28,1),(39,60)}),(128,115,84,new[]{(12,2),(36,400)}),(128,117,80,new[]{(16,2),(24,2),(38,120)}),(128,122,79,new[]{(13,1),(14,8),(25,8),(26,6)}),(128,124,85,new[]{(40,10),(144,4),(17,1),(3,1)})}){ var o=t.Put(0,box,x,y); foreach(var (pid,n) in loot) t.Item(o,pid,n); Chests.Add(o); }
   Many(t,false,(533,78,80),(534,84,80)); Many(t,true,(542,74,75),(542,79,75),(543,87,80),(540,74,87));
   Many(t,true,(2321,118,74),(2321,124,74),(2323,127,80),(2323,127,86),(604,120,82),(401,114,88),(402,115,86),(178,114,76));
-  foreach(int x in new[]{76,82,88}) t.S(190,x-1,105); Many(t,true,(616,88,110),(616,88,113),(619,88,116)); t.Put(0,188,73,120); t.Put(0,188,76,121); t.S(4,84,120); t.S(663,82,121);
-  foreach(int x in new[]{96,102,108}) { t.S(604,x,113); foreach(int k in new[]{-1,1}){ t.S(666,x+k,111,0,false); t.S(663,x+k,115,0,false); } } Many(t,true,(682,93,107),(2320,98,106),(194,110,107),(5,92,121));
-  Many(t,true,(591,118,109),(591,118,115),(15,126,109),(2323,127,117),(11,122,106)); t.Put(0,128,115,106);
+  foreach(var (x,y) in new[]{(75,105),(75,113),(87,105)}) t.S(190,x,y);   // none before the door
+   Many(t,true,(616,88,110),(616,88,113),(619,88,116)); t.Put(0,188,73,120); t.Put(0,188,76,121); t.S(4,84,120); t.S(663,82,121);
+  foreach(int x in new[]{96,102,108}) { t.S(604,x,113); foreach(int k in new[]{-1,1}){ t.S(666,x+k,111,0,false); t.S(663,x+k,115,0,false); } } Many(t,true,(682,93,107),(2320,104,106),(194,110,107),(5,92,121));
+  Many(t,true,(591,118,109),(591,118,115),(15,126,109),(2323,127,117),(11,124,106)); t.Put(0,128,115,106);
   foreach(var (x,y) in new[]{(80,84),(101,84),(121,84),(80,114),(101,114),(121,114),(76,98),(90,98),(104,98),(118,98),(128,98)}) t.S(141,x,y,0,false);
   // level 2: archives, lift, council / relics, command, machines
-  t.E=2; Lifts.Add(t.S(38,101,82)); Many(t,true,(160,93,74),(160,110,74));
+  t.E=2; Lifts.Add(t.S(38,101,82)); Many(t,true,LiftTwo); Many(t,false,LiftTwoFlat);   // the waiting room of the Council
   foreach(int y in new[]{74,80,86}) foreach(int x in new[]{75,81}) t.S(2319,x,y); Many(t,true,(2322,88,79),(11,87,74),(604,86,88)); 
   t.S(376,120,82,0,false); Many(t,true,(39,117,87),(39,121,87),(39,125,87),(164,128,74),(164,114,74),(522,121,77),(526,121,82),(184,121,73));
-  Many(t,true,(2320,75,106),(2320,81,106),(2323,88,110),(2323,88,117),(401,74,114),(402,75,116),(403,74,120),(178,84,120)); Toaster=t.S(1896,80,115);
-  Many(t,true,(11,95,106),(12,109,109),(9,109,113),(404,101,106),(604,101,115)); foreach(int k in new[]{-3,0,3}) t.S(663,101+k,118,0,false);
-  Many(t,true,(656,122,108),(585,118,116),(553,115,106),(1651,127,117),(1838,100,111),(823,105,105),(158,94,111),(159,108,118));
+  Many(t,true,(2320,73,111),(2320,85,106),(2323,88,110),(2323,88,117),(401,74,114),(402,75,116),(403,74,120),(178,84,120)); Toaster=t.S(1896,80,115);
+  Many(t,true,(11,95,106),(12,109,109),(9,109,113),(11,105,106),(604,101,115)); foreach(int k in new[]{-3,0,3}) t.S(663,101+k,118,0,false); Many(t,true,Engines);   // whole machines: a big one of the game comes in pieces that show a cut edge when they stand alone
+  Many(t,true,(656,122,108),(553,115,106),(1838,100,111),(823,105,105),(158,94,111),(159,108,118));
   foreach(var (x,y) in new[]{(80,84),(101,84),(121,84),(80,114),(101,114),(121,114),(76,98),(90,98),(104,98),(118,98),(128,98)}) t.S(141,x,y,0,false);
   for(int e=1;e<=2;e++) for(int i=0;i<t.M.Tiles[e].Length;i++) t.M.Tiles[e][i]=t.M.Tiles[e][i]&0xFFFF|0x10000;   // no roof under the ground
   t.E=0; return t; }
