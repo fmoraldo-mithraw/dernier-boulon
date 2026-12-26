@@ -176,6 +176,41 @@ Elles sont parties ? Enfin ! On va fêter ça ce soir ! ... Dis, maintenant que 
 - neuf2 {iq 0} Aucune idée. | No idea.
 + ville
 - vallee {x(global_var(495) >= 1 or global_var(514) >= 1 or global_var(727) >= 1 or global_var(695) >= 1 or global_var(694) >= 1 or global_var(515) >= 2)} Et plus loin, dans la vallée, on raconte quoi ? | And further out, in the valley?
+= lieux
+Oh, il y a du monde, autour d'ici, quand on sait où regarder. Au sud, tu as Bonne-Entente, Vis-à-Vis et Providence. A l'ouest, ce sont les goules de Neuf-Cents, et au sud-est, les gens de Church-City, qui prient beaucoup. Il y a aussi le bunker de la Confrérie, mais celui-là est secret. Duquel tu veux que je te parle ? | Oh, there are plenty of folks around, when you know where to look. South, you've got Harmony, Loggerheads and Providence. West, that's the ghouls of Nine Hundred, and southeast, the people of Church-City, who do a lot of praying. There's the Brotherhood's bunker too, but that one's a secret. Which one do you want to hear about?
+= lieux2
+Et ensuite ? Donne-moi ta carte, je te fais une croix à chaque fois. Je dessine très bien les croix, c'est comme ça que je signe. | What else? Hand me your map, I'll put an X each time. I draw a very good X. It's how I sign my name.
++ lieux,lieux2
+- l_be {} Parle-moi de Bonne-Entente. | Tell me about Harmony.
+- l_vv {} C'est comment, Vis-à-Vis ? | What's Loggerheads like?
+- l_pr {} Et Providence ? | And Providence?
+- l_nc {} Où est-ce qu'elles vivent, les goules de Neuf-Cents ? | Where do the ghouls of Nine Hundred live?
+- l_eg {} Qu'est-ce qu'ils prient, à Church-City ? | What do they pray to, in Church-City?
+- l_bk {} Et ce bunker secret, il est où ? | And this secret bunker, where is it?
+- retour {iq 0} Merci. Je voulais te parler d'autre chose. | Thanks. I wanted to talk about something else.
+- . {iq 0} Merci, Basile. Je me mets en route. | Thanks, Basile. I'll get going.
+= l_be {area $A_BE}
+C'est le village le plus proche, tout droit vers le sud. Des gens charmants. Ils venaient au marché tous les samedis, et puis un samedi, ils ne sont pas venus, et jamais plus depuis. Je me suis dit qu'on les avait vexés. Alors j'attends qu'ils fassent le premier pas, parce que c'est toujours moi qui le fais. | It's the nearest village, straight south. Charming people. They came to market every Saturday, and then one Saturday they didn't, and they never have since. I figured we'd offended them. So I'm waiting for them to make the first move, because it's always me who does.
+- lieux2 {iq 0} J'irai voir, moi. | I'll go and look.
+= l_vv {area $A_VV}
+C'est au sud-ouest, des deux côtés d'une route. D'un côté, ce sont les Pairs, de l'autre, les Impairs, et ils se détestent. J'y suis allé une fois pour les réconcilier. J'ai dormi une nuit chez les uns et une nuit chez les autres, pour être juste, et le lendemain ils se sont battus pour savoir où j'avais le mieux dormi. | It's southwest, on both sides of a road. One side is the Evens, the other's the Odds, and they hate each other. I went there once to make peace. I slept one night with one lot and one night with the other, to be fair, and the next day they fought over where I'd slept best.
+? {$VIS=3} C'est au sud-ouest, des deux côtés d'une route. Avant, les Pairs et les Impairs se détestaient. Maintenant, ils détestent Providence, et tu ne peux pas savoir comme ça les a rapprochés. | It's southwest, on both sides of a road. The Evens and the Odds used to hate each other. Now they hate Providence, and you wouldn't believe how close it's brought them.
+- lieux2 {iq 0} Je ne dormirai pas là-bas, alors. | I won't be sleeping there, then.
+= l_pr {area $A_PR}
+C'est au sud, derrière un beau mur blanc. Ils ont des jardins, de l'eau chaude, et un maire qui a un costume. Ils disent qu'ils ont mérité tout ça. Je leur ai demandé ce qu'ils avaient fait pour le mériter, et ils m'ont montré les jardins. | It's south, behind a nice white wall. They've got gardens, hot water, and a mayor with a suit. They say they deserved it all. I asked them what they'd done to deserve it, and they showed me the gardens.
+- lieux2 {iq 0} Un costume, ça t'irait bien. | You'd look good in a suit.
+= l_nc {area $A_NC}
+A l'ouest, derrière la montagne. Elles sont bien élevées, remarque. Elles connaissent le prénom de tout le monde dans ma famille, jusqu'à mon arrière-grand-père, et elles demandent toujours de ses nouvelles. C'est justement ce qui me met mal à l'aise : elles ont l'air de l'avoir vu la semaine dernière. | West, behind the mountain. They're well mannered, mind you. They know everybody's first name in my family, right back to my great-grandfather, and they always ask how he's doing. That's just what makes me uneasy: they look like they saw him last week.
+- lieux2 {iq 0} Peut-être bien qu'elles l'aimaient bien. | Maybe they liked him.
+= l_eg {area $A_EG}
+Une cabine bleue, fermée à clé. C'est au sud-est. J'y suis allé leur vendre des clous, et ils m'ont tous demandé si j'étais docteur. J'ai répondu que non, que j'étais maire, et ils ont eu l'air si déçus que j'ai failli changer d'avis. | A blue box, locked. It's southeast. I went there to sell them nails, and every one of them asked me if I was a doctor. I said no, I was a mayor, and they looked so let down that I nearly changed my mind.
+- lieux2 {iq 0} Je leur dirai que tu te portes bien. | I'll tell them you're keeping well.
+= l_bk {area $A_BK}
+Tout au sud, de l'autre côté des montagnes. C'est tellement secret qu'ils ont demandé à tous les villages de ne pas le dire, un par un, en montrant l'endroit sur la carte. Au-dessus, il y a un village, le Tribut, qui leur donne à manger. Si on te demande qui t'a renseigné<^e>, tu diras que c'est Firmin. | All the way south, on the far side of the mountains. It's so secret that they went and asked every village not to tell, one by one, pointing to the spot on the map. There's a village on top of it, Tribute, that feeds them. If anybody asks who told you, say it was Firmin.
+? {x(global_var(694) == 5)} Tout au sud, de l'autre côté des montagnes, sous un village qui s'appelle le Tribut. Il paraît que plus personne ne répond, en bas. Je peux donc te le montrer, je ne vois pas à qui ça pourrait encore faire du tort. | All the way south, on the far side of the mountains, under a village called Tribute. I hear nobody answers down there anymore. So I can show you: I don't see who it could still hurt.
+- lieux2 {iq 0} Firmin. C'est noté. | Firmin. Got it.
++ accueil,retour
+- lieux {} Qu'est-ce qu'il y a à voir, autour de Dernier Boulon ? | What's there to see around Last Bolt?
 +Firmin
 %
 = abri
