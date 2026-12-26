@@ -23,7 +23,7 @@ public static class Quarters {
 
  // ---- Last Bolt: the workers' street
  public static List<MapObject> Holes=new List<MapObject>();
- public static Town Rivets(){ var t=Ground("RIVETS.MAP",51,100,46,new[]{(60,112,3),(136,60,3),(150,92,3),(64,74,2)},new[]{("2 tents, DESERT5",60,94),("Junk, COAST9",140,84),("Shed, DESRT11 2",130,76)},(100,40,100,160));   // those the factory has not housed yet
+ public static Town Rivets(){ var t=Ground("RIVETS.MAP",51,100,46,new[]{(60,112,3),(136,60,3),(150,92,3),(64,74,2)},new[]{("2 tents, DESERT5",60,94),("Junk, COAST9",140,84),("Shed, DESRT11 1",130,76)},(100,40,100,160));   // those the factory has not housed yet
   House(t,"shack",74,56,88,68,88,62); Fit(t,74,56,88,68,1); House(t,"patched",74,74,88,86,88,80); Fit(t,74,74,88,86,0); House(t,"shack",74,92,88,104,88,98); Fit(t,74,92,88,104,1); House(t,"patched",74,110,88,122,88,116); Fit(t,74,110,88,122,2);
   House(t,"patched",112,56,126,68,112,62); Fit(t,112,56,126,68,3); House(t,"shack",112,76,126,88,112,82); Fit(t,112,76,126,88,0); House(t,"brickworn",112,96,126,108,112,102); Fit(t,112,96,126,108,2);
   // the graveyard, at the end of the street: many holes, and nobody in them
