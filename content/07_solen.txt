@@ -20,7 +20,7 @@ Ah, c'est vous. Vous tenez encore debout, c'est très bien, je n'en demande pas 
 - . {} Je vais bien, merci. | I'm fine, thanks.
 = soin
 Voilà, c'est recousu. Vous êtes en bien meilleur état que la moyenne de mes patients. Il faut dire que la plupart étaient morts en arrivant, mais tout de même, c'est encourageant. | There. You're in better shape than average. The average is dead, but still.
-- . {} C'est très rassurant. | Reassuring.
+- retour {iq 0} C'est très rassurant. | Reassuring.
 = metier
 Je soigne les gens d'en bas, et je compte les malades d'en haut, sans avoir le droit de les soigner. Une fois, j'ai demandé à faire l'inverse pendant une semaine, juste pour voir. On m'a répondu que j'étais fatiguée, et on m'a donné trois jours de repos. Je les ai passés ici, sur cette chaise. Je n'avais nulle part où aller. | I treat the ones down here. I count the ones up there. I asked to swap, for one week, just to see. They gave me three days' leave. I spent it here, on this chair. I had nowhere to go.
 - retour {} Et vous avez repris le travail. | And you came back.
@@ -43,7 +43,7 @@ Ne me demandez pas ça, je vous en prie. Si j'ouvre cette armoire pour elle, il 
 - . {} Tant pis. | Too bad.
 = aero_ok {$JOS:=2; give %REMEDE 1; xp 100}
 Tenez, prenez-la vite, avant que je change d'avis. Elle doit la boire d'un seul trait. Et si on vous pose la question, vous l'avez volée, d'accord ? Dites que j'ai crié. ... Il en reste cent quatre-vingt-dix-neuf. C'est bizarre, je n'arrive pas à refermer cette porte. | Here. Quick. To be drunk in one go. You stole it, all right? Say I was screaming. ... That leaves a hundred and ninety-nine. I can't seem to shut the door.
-- . {} Alors laissez-la ouverte. | Leave it open.
+- retour {iq 0} Alors laissez-la ouverte. | Leave it open.
 = flacon
 C'est pour Providence, je suppose ? Là-bas, on leur donne tout ce qu'ils veulent, et on leur a donné la toux aussi. Le protocole dit : "Observer s'ils partagent le remède." La première année, j'avais préparé un flacon de plus, au cas où ils en demanderaient un pour quelqu'un d'autre. Il est resté là jusqu'à la date de péremption. | For Providence? They get everything. Even the cough. The protocol says: "Observe whether they share the cure." The first year, I set aside a spare bottle, just in case. It had time to expire.
 ? {$JOS=2} Un autre ? Mais Josette tousse toujours, on l'entend d'ici. A qui est-ce que vous avez donné la première dose ? ... Non, ne me répondez pas. Je suis trop fatiguée pour être en colère, et j'aime mieux croire que vous l'avez perdue. | Josette's still coughing. We can hear her from here. Who did you give the dose to? ... No, don't tell me. I'd rather think you lost it.
@@ -52,13 +52,13 @@ C'est pour Providence, je suppose ? Là-bas, on leur donne tout ce qu'ils veulen
 - . {} Je reviendrai. | I'll be back.
 = flacon_ok
 Le voilà. Si jamais ils le partagent avec quelqu'un, est-ce que vous voudrez bien venir me le dire ? Je ne l'écrirai dans aucun rapport. C'est seulement que j'aimerais le savoir. | Here. If by some miracle they do share, tell me. I won't write it down. I'd just like to know.
-- . {} N'y comptez pas trop. | Don't hold your breath.
+- retour {iq 0} N'y comptez pas trop. | Don't hold your breath.
 = josette
 Oui, je le sais, on l'a entendue rire sur le canal quatre. Tout le monde s'est arrêté de travailler pour écouter. Et puis quelqu'un s'est levé pour aller vérifier le micro, parce que personne ici n'avait jamais entendu ce bruit-là dans cette maison. | I know, we heard her laugh on channel four. The whole ward went quiet. Then somebody went to check the microphone.
 ? {x(global_var($PROG) == 12 or global_var($PROG) == 16 or global_var($PROG) == 18)} Elle est guérie ? Depuis que les micros sont coupés, je ne savais plus rien d'elle, et je continuais à compter sa toux dans ma tête, le soir, pour m'endormir. ... Quatre cents par jour. Et maintenant, zéro. Laissez-moi l'écrire quelque part. Je n'ai jamais eu l'occasion d'écrire ce chiffre-là. | She's cured? Since the microphones went dead I hadn't heard a thing about her, and at night I kept counting her coughs in my head, to fall asleep. ... Four hundred a day. And now, zero. Let me write that down somewhere. I've never had the chance to write that number.
-- . {x(not (global_var($PROG) == 12 or global_var($PROG) == 16 or global_var($PROG) == 18))} Surtout, ne réparez rien. | Don't fix anything.
-- . {x(global_var($PROG) == 12 or global_var($PROG) == 16 or global_var($PROG) == 18)} Vous allez pouvoir dormir, alors. | Then you'll be able to sleep.
-- . {} Prenez soin de vous, Solène. | Take care of yourself, Solene.
+- retour {iq 0; x(not (global_var($PROG) == 12 or global_var($PROG) == 16 or global_var($PROG) == 18))} Surtout, ne réparez rien. | Don't fix anything.
+- retour {iq 0; x(global_var($PROG) == 12 or global_var($PROG) == 16 or global_var($PROG) == 18)} Vous allez pouvoir dormir, alors. | Then you'll be able to sleep.
+- retour {iq 0} Prenez soin de vous, Solène. | Take care of yourself, Solene.
 = visite
 Ah oui, le certificat d'entrée. Je dois jurer que vous êtes en bonne santé, seulement je n'ai aucun moyen de le vérifier, parce que nos appareils sont réglés pour des gens qui n'ont jamais vu le soleil. On peut s'arranger pour soixante dollars, vous pouvez me prouver que vous vous y connaissez, ou alors je vous vaccine. | The entry certificate. You're from outside: dust, sun, people. I have to declare you healthy, and I have no way of knowing. Our instruments are set for residents who've never seen the sky. There are three ways to do this.
 - sante {c>=60; caps -60} Voilà soixante dollars. Vous voyez, je suis en pleine santé. | Sixty dollars says I'm in perfect health.
@@ -67,14 +67,14 @@ Ah oui, le certificat d'entrée. Je dois jurer que vous êtes en bonne santé, s
 - . {} Je vais y réfléchir. | I'll think about it.
 = sante {&SANTE=0?1}
 Alors je vous déclare sain<^e>, puisque rien ne prouve le contraire. Elle signe le certificat sans te regarder. "Vous pouvez l'apporter à Brandt. Et si vous devez tomber malade, essayez d'attendre d'être au niveau 2, je dois déjà rendre des comptes pour celui-ci." | Healthy, by presumption. She signs. "If you get sick, do it on level 2. I have statistics to keep up here."
-- . {} Merci, Solène. | Thanks.
+- retour {iq 0} Merci, Solène. | Thanks.
 = sante_refus
 Vous avez trouvé un pouls à cent vingt ? Alors soit vous comptez mal, soit vous êtes en train de mourir. Dans les deux cas, je ne peux pas signer. | A pulse of a hundred and twenty? Either you're lying or you're dying. Either way I'm not signing.
 - visite {} Reprenons depuis le début. | Let's start over.
 - . {} Je repasserai plus tard. | I'll come back.
 = sante_pique {&SANTE=0?2}
 Elle te pique sans prévenir. "C'est le lot 44. Le docteur Corbin va être ravi, il n'a jamais pu l'essayer sur quelqu'un de l'extérieur." Elle signe ton certificat. "Dans les prochains jours, vous entendrez un petit déclic en avalant, c'est tout à fait normal. Si vous ne l'entendez pas, par contre, revenez me voir très vite." | She jabs. "Batch 44. Doctor Corbin will be thrilled: he's never had a subject who walked in." She signs. "If you hear a little click when you swallow, that's normal. If you hear nothing, tell me fast."
-- . {} Un déclic ? Comment ça, un déclic ? | ... A click?
+- retour {iq 0} J'espère que je vais l'entendre, ce déclic. | I do hope I'll hear that click.
 = plasma {&BAUME:=1; xp 200}
 Du plasma ? Et il tient encore debout ? ... Non, ne me dites pas dans quel camp il est, ça m'est égal. Prenez cette boîte jaune. Il faut une couche fine matin et soir, et surtout, il faut qu'il dorme. Si on vous arrête avec ça, dites que je ne vous ai jamais vu<^e>. ... Non. Dites que c'est moi qui vous l'ai donnée. J'en ai assez de compter les malades. | Plasma, and he's still on his feet? ... Don't tell me whose side he's on, I don't care, I... Here. The yellow tin. A thin layer, morning and night, and make him SLEEP. If anyone stops you with that, I never saw you. No, I did see you. Tell them it was me. I'm tired of counting.
-- . {} Merci, Solène. | Thank you, Solène.
+- retour {iq 0} Merci, Solène. | Thank you, Solène.

@@ -33,7 +33,7 @@ Vous n'avez toujours pas choisi de numéro ? Vous devriez vous méfier. Les gens
 - . {} Je crois que je vais rester au milieu. | I'll stay in the middle.
 = bete
 Encore un<^e> qui n'arrive pas à se décider. Il en passe de plus en plus, sur cette route. | An undecided. They're everywhere.
-- . {} Gah. | Guh.
+- retour {iq 0} Gah. | Guh.
 = cage
 Les vendre ? Nous ? Pas du tout, on les raccompagne très loin, et si quelqu'un veut nous rembourser le voyage, ça ne vous regarde pas. Ce qui est scandaleux, c'est qu'il demande trois cent un dollars pour l'Impair, et trois cents tout rond pour celle qu'il nous a prise ! | Sell them? Us? We see them home. A long way from home. If somebody pays for the trip, that's none of our business. ... What's scandalous is the price: he wants three hundred and one dollars for the Odd, and a flat three hundred for the one he took from us!
 - . {} C'est donc le prix qui vous choque. | So that's the part that shocks you.
@@ -53,6 +53,7 @@ Tenez, lisez : "Un ami vous prévient : les Impairs comptent vos poules." Et le 
 - retour {} C'est troublant, en effet. | Disturbing.
 = enquete
 Un ami, puisque c'est marqué dessus. Si jamais vous découvrez son nom, remerciez-le de ma part. | A friend. It says so. If you find him, thank him for me.
+- retour {iq 0} J'ai encore une question. | I have one more question.
 - . {} Je vais me renseigner. | I'll ask around.
 = sait
 Elle jette un coup d'oeil par-dessus son épaule, puis elle baisse la voix. "Vous croyez que je ne reconnais pas son écriture ? Seulement, les semaines où il n'y a pas de lettre, les gens viennent me demander pourquoi leur toit fuit." | She glances over her shoulder. "You think I don't recognize his handwriting? But on weeks without a letter, people come and ask me why the roof leaks."
@@ -66,13 +67,13 @@ Ecoutez-moi bien. Sans les Impairs, je ne suis qu'une dame qui crie au bord d'un
 - . {} Laissez-moi y réfléchir. | I'll think about it.
 = ennemi {$VIS:=1; xp 150}
 Providence... C'est vrai qu'ils sont beaucoup plus détestables que les Impairs. Et comme ils habitent loin, personne n'aurait besoin d'aller les voir. Seulement, Achille n'acceptera jamais une idée qui vient de moi. Il faudrait qu'il croie l'avoir eue tout seul. | Providence... It's true they're far more hateful than the Odds. And they're a long way off: nobody will have to go there. But Achille will want it to be his idea.
-- . {} Il croira que l'idée est de lui, je m'en charge. | It'll be his idea.
+- retour {iq 0} Il croira que l'idée est de lui, je m'en charge. | It'll be his idea.
 = tais
 C'est cher, pour quelqu'un qui n'a rien à faire. Enfin, voilà vos deux cents dollars. Et que ce soit un silence complet, à ce prix-là. | That's expensive, for silence. Still, it's quality silence.
-- . {} De quoi parlions-nous, déjà ? | I never said a word.
+- retour {iq 0} Je ne me souviens déjà plus de rien. | I've already forgotten everything.
 = expose
 Allez-y, dites-le-leur. Ils l'ont déjà appris une fois, il y a six ans. Ils ont été très choqués, pendant tout un après-midi, et puis quelqu'un a demandé si la lettre du mardi risquait d'avoir du retard. | Go ahead. They already found out, six years ago. They were very shocked, for a whole afternoon. Then they asked if Tuesday's letter was going to be late.
-- . {} C'est sans espoir. | It's hopeless.
+- retour {iq 0} C'est sans espoir. | It's hopeless.
 = raid
 Justement, oui. J'ai mis de côté quatre cents dollars pour l'avenir des enfants. Portez-les au Péage, à la capitaine des Imprévus, et dites-lui que mardi soir, du côté impair, personne ne gardera les poules. Elle comprendra ce qu'on lui demande. | I've put aside four hundred dollars for the children's future. Take it to the Tollhouse, and tell the captain that on Tuesday, on the Odd side, nobody will be guarding the chickens.
 - raid_ok {$CONH:=1; caps 400; area $A_PE} Je m'en charge. | I'll handle it.
@@ -84,7 +85,7 @@ Mais c'est exactement pour ça que je le fais. Dans l'avenir que nous leur prép
 - . {} Je crois que je préfère le présent. | I prefer the present.
 = raid_ok
 Voilà les quatre cents dollars. Et n'oubliez pas de demander un reçu, au nom de l'école. | And get a receipt. Made out to the school.
-- . {} Naturellement. | Naturally.
+- retour {iq 0} Naturellement. | Naturally.
 = union
 Vous saviez qu'à Providence, ils numérotent leurs maisons en chiffres romains ? Quand nous l'avons appris, Achille et moi, nous avons craché par terre, tous les deux, et au même endroit. Ca ne nous était jamais arrivé. | Did you know that in Providence they number their houses with Roman numerals? ROMAN numerals! Achille and I both spat on the ground. On the same spot.
 - . {} Espérons que Providence tiendra bon. | Let's hope Providence holds out.
@@ -93,11 +94,11 @@ Les Impairs ? Ce sont des gens charmants. Ils ont emporté mes poules, l'autre j
 - . {} Reprenez donc un peu de café. | Have some more coffee.
 = couple {$SEPA=3?4; $SEPA=1?2; caps 150; xp 150}
 Encore ? Enfin, je veux dire : la pauvre petite ! Tenez, voilà cent cinquante dollars pour l'aider à rentrer. Nous les gardions pour l'école, mais une Paire qui revient chez elle, c'est encore plus instructif. Dites-moi, est-ce qu'il y a eu des casseroles ? | Again? At last! Poor little thing. Here's a hundred and fifty dollars. We were keeping it for the school, but an Even coming home is more educational. Were there saucepans?
-- . {} Oui, deux. | Two.
-- . {} C'étaient surtout des assiettes. | Plates, mostly.
+- retour {iq 0} Oui, deux. | Two.
+- retour {iq 0} C'étaient surtout des assiettes. | Plates, mostly.
 = rancon
 Odette ? On m'a dit qu'elle était chez sa soeur... Mais elle n'a pas de soeur. Elle s'assoit, puis elle se relève aussitôt. "Cette chaise, c'est son beau-frère qui me l'a offerte, la semaine dernière. C'était la sienne." Elle va chercher une boîte sous le lit. "Voilà trois cents dollars, c'est le prix que Malor en demande. Ramenez-la. Et rendez-lui sa chaise." | Odette? They told me she'd gone to her sister's. ... She doesn't have a sister. Hortense sits down, then gets up again, to keep it even. "Her brother-in-law gave me a chair last week. I've been sitting on it for a week." She fetches a box from under the bed. "Three hundred. Bring her back. And take the chair."
-- . {&RANCPA:=1; caps 300; xp 200} Je lui rapporterai les deux. | I'll give her both.
+- retour {iq 0; &RANCPA:=1; caps 300; xp 200} Je lui rapporterai les deux. | I'll give her both.
 - . {} Gardez cet argent, je repasserai le chercher. | Later.
 = table {&SUTABL=0?1}
 C'était un dimanche, et tout le village mangeait à la même table. De notre côté, nous étions douze, je les avais comptés moi-même, et Achille a dit : "Non, treize." Il comptait le CHIEN ! Il lui avait mis une serviette autour du cou. J'ai retiré ma chaise, il a retiré la sienne, et plus personne n'a voulu manger. On a donné tout le ragoût au chien. | A Sunday. A meal, the whole village, one table. There were twelve of us on this side, I counted them myself, and Achille said: no, thirteen. I said: show me. He pointed at the dog. A DOG, at table! He did have a napkin, I'll grant you. I took my chair away. He took his. Nobody ate. It was brahmin stew, we had to give it to the dog.

@@ -15,13 +15,13 @@ Je suis toujours là, comme vous voyez. J'ai un peu amélioré l'écriteau, pour
 ? {x((global_var($MANNE) >= 3 and ((game_time / 864000) - global_var($MANNEJ)) >= 2) or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)} Je ne suis plus tout seul, maintenant : ils en ont chassé neuf autres. Seulement, eux n'ont pas d'écriteau, et ils regardent le mien toute la journée. Je leur ai expliqué que ça venait avec l'ancienneté. | Still here. There are ten of us now. The other nine don't have a sign. They keep looking at mine. I told them it goes by seniority.
 % Vous pouvez me poser d'autres questions. Je ne crois pas que ce soit interdit. | You can go on asking. I don't believe that's forbidden.
 + accueil,retour
-- refuge {&REFUGE=1; &REFUGE:=2; $LAZ:=3; xp 600; karma 25} Le Zéro vous garde une place. On y tousse quand on veut. | They're keeping you a place at the Zero. You can cough when you like.
-- quoi {} Qu'est-ce que vous avez fait pour mériter ça ? | What did you do?
-- soin {i%REMEDE>=1; take %REMEDE 1; $LAZ:=3; xp 400; karma 25} Buvez ça, c'est un remède contre la toux. | Drink this. It's medicine.
+- refuge {$LAZ!=3; $LAZ!=5; &REFUGE=1; &REFUGE:=2; $LAZ:=3; xp 600; karma 25} Le Zéro vous garde une place. On y tousse quand on veut. | They're keeping you a place at the Zero. You can cough when you like.
+- quoi {$LAZ<3} Qu'est-ce que vous avez fait pour mériter ça ? | What did you do?
+- soin {$LAZ<3; i%REMEDE>=1; take %REMEDE 1; $LAZ:=3; xp 400; karma 25} Buvez ça, c'est un remède contre la toux. | Drink this. It's medicine.
 - ausculte {s7>=50; $LAZ=1} [L'ausculter.] Toussez. Encore une fois. | Cough. Again. [Examine him.]
 - trou {&MAIRE=1; &TROU=0} Le costume du maire, il est vraiment tombé d'une caisse ? | Did the mayor's suit really fall out of a crate?
 - nom {&MERITE=1; &TEMOIN=0} On cherche un nom pour le Mérite du mois. J'ai pensé à vous. | They need a Merit of the month. I thought of you.
-- remede {$LAZ!=6; x(global_var($JOS) >= 1 or global_var($LAZ) >= 2 or &TOUX >= 1)} Il existe un remède contre cette toux, vous savez. | There's a cure, you know.
+- remede {$LAZ<3; $LAZ!=6; x(global_var($JOS) >= 1 or global_var($LAZ) >= 2 or &TOUX >= 1)} Il existe un remède contre cette toux, vous savez. | There's a cure, you know.
 - . {} Bon courage à vous. | Good luck.
 = ausculte
 Ce n'est pas la poussière qui le fait tousser, et ce n'est pas un péché non plus : il a respiré quelque chose dans la salle de l'office. Tu lui demandes si les autres toussent aussi. "Pendant l'office ? Tout le monde", dit-il, étonné que tu poses la question. "C'est pour ça qu'on chante." | It isn't the dust, and it isn't a sin: it's in the air of the hall. "Everybody coughs during the service," he says, surprised that it's a question. "That's what the singing is for."
@@ -53,15 +53,15 @@ Dame Félicité a guéri d'une maladie qu'elle n'avait pas. On dit que c'est un 
 - . {} Je suis désolé<^e>. | I'm sorry.
 = ecriteau
 Quel écriteau ? ... Ah oui, celui-là. Je l'ai gardé, il est presque neuf. Il servira pour la dame qui a éternué. | What sign? ... Oh, that one. I kept it. It'll do for the lady who sneezed, it's nearly new.
-- . {} Rien ne se perd, à Providence. | Nothing goes to waste in Providence.
+- retour {iq 0} Rien ne se perd, à Providence. | Nothing goes to waste in Providence.
 = trou
 D'une caisse, oui. C'était une caisse longue, avec deux poignées, et on l'a refermée après. Il y avait un trou dans la veste, sous la poche, et un monsieur dans la veste. C'est moi qui tenais la lanterne. J'ai dit qu'il ne méritait sûrement pas, puisqu'il ne connaissait personne ici... Ca m'a aidé, de le dire. A l'époque. | Out of a crate, yes. A long crate, with two handles, that we shut again afterwards. There was a hole under the pocket and a gentleman around it. I held the lantern. I said he didn't deserve, he didn't know anybody here. ... Saying it did me good. At the time.
-- . {&TROU:=1; xp 200} Merci de me l'avoir raconté, Lazare. | Thank you, Lazare.
-- . {} Je préfère oublier ce que vous venez de dire. | I'd rather not know.
+- retour {iq 0; &TROU:=1; xp 200} Merci de me l'avoir raconté, Lazare. | Thank you, Lazare.
+- retour {iq 0} Je préfère oublier ce que vous venez de dire. | I'd rather not know.
 = nom
 Moi ? Avec mon écriteau ? Il regarde ses mains. "Et il faut que je signe ? Vous savez, c'est moi qui ai écrit 'N'A PAS MERITE'. Ils m'ont demandé de le faire moi-même, parce que j'avais la plus belle écriture du village." Il signe, et c'est vrai qu'elle est belle. | Me? With my sign? He looks at his hands. "Do I have to sign? I wrote 'DID NOT DESERVE' myself, you know. They said I had the best handwriting." He signs. It really is lovely.
-- . {&TEMOIN:=1; xp 100} Je porte votre signature à Honorine. | I'll take it to Honorine.
-- . {} Tout compte fait, gardez votre papier. | Keep your paper.
+- retour {iq 0; &TEMOIN:=1; xp 100} Je porte votre signature à Honorine. | I'll take it to Honorine.
+- retour {iq 0} Tout compte fait, gardez votre papier. | Keep your paper.
 = refuge
 Une place ? Mais je ne l'ai pas méritée. Tu lui répètes que ce n'est pas la peine. "Alors, s'ils me prennent quand même..." Il regarde son écriteau, et tu le vois refaire le calcul de toute sa vie. "Alors on a le droit." Il tousse un bon coup, sans mettre la main devant la bouche. Puis il sort un couteau, et il commence à gratter les mots "N'A PAS". | Without deserving it? He doesn't understand. You say it again. "But if they'd take me without my deserving, then..." He looks at the sign, and you watch him redo the sum of his whole life. "Then you can." He has a good cough, without putting his hand over his mouth. Then he takes out a knife and starts scraping off the words "DID NOT".
 - . {} Bon voyage, Lazare. | Safe travels, Lazare.

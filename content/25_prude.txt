@@ -31,7 +31,7 @@ Je vous écoute, mais faites vite. J'ai un inventaire à finir. | I'm listening.
 - rendre {$PRUD=3; c>=900} Voilà les neuf cents dollars qu'on vous devait. | Here's the nine hundred dollars you were owed.
 - garder {$PRUD=3; $PRUD:=5; xp 200; karma -10} L'abri refuse de payer. [Garder l'argent.] | The Vault refuses to pay. [Keep the money.]
 - garder {$PRUD=2; x(global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19); $PRUD:=5; xp 200} Vous ne serez jamais payés. L'abri a fermé pour de bon. | You'll never be paid. The Vault's closed for good.
-- commande {x(global_var($CONH) == 1 or global_var($CONA) == 1)} J'ai une commande de Vis-à-Vis. | I've got an order from Loggerheads.
+- commande {$RAID=0; x(global_var($CONH) == 1 or global_var($CONA) == 1)} J'ai une commande de Vis-à-Vis. | I've got an order from Loggerheads.
 - poteau {$TROI=1} Je voulais vous parler de l'homme du poteau. | That man, tied to the post...
 - bos {$BOS=1} Vous avez vu les paladins, sur la route ? | Have you seen the paladins?
 - . {} Je ne fais que passer. | Just passing through.
@@ -63,7 +63,7 @@ La page du planning est toujours blanche. Alors, où est-ce qu'on frappe ? | Whe
 - . {} Je vais y penser. | I'll think about it.
 = garde {$RAID:=5; mark 2; xp 900; karma 30}
 Des gardes ? Attendez que je comprenne bien. Nous ferions la même chose, au même endroit, avec les mêmes fusils, mais les gens nous diraient merci ? ... Et on pourrait garder les fusils ? Alors c'est d'accord ! | Guards? We'd do the same thing, in the same place, with the same guns, but people would thank us? ... And we keep the guns? Sold!
-- . {} Bienvenue du bon côté. | Welcome to the right side.
+- retour {iq 0} Bienvenue du bon côté. | Welcome to the right side.
 = garde_non
 Et garder quoi, je vous prie ? Les gens de la région n'ont plus rien. Je suis bien placée pour le savoir, c'est nous qui sommes passés. | Guard what? People have nothing left. I should know.
 - cible {} Bon, c'était une idée. | It was just an idea.
@@ -75,19 +75,19 @@ Et c'est pour quel côté ? Je vous demande, parce que toutes les semaines nous 
 - retour {} Finalement, laissez tomber. [Garder l'argent.] | Actually, never mind. [Keep the money.]
 = r_deux
 C'est ce que nous appelons de bonnes relations de voisinage. Pendant que nous pillerons un côté, l'autre viendra regarder, et ensuite on change. A la fin, chacun aura vu l'autre perdre ses poules, et tout le monde sera content. | We call that being good neighbors. While we raid one side, the other comes to watch, and then we swap. By the end each of them has seen the other lose its chickens, and everybody's happy.
-- . {} C'est du grand art. | It's an art.
+- retour {iq 0} C'est du grand art. | It's an art.
 = r_db
 C'est noté. Leur maire, Basile, ferme toujours sa porte à clé. Nous n'avons jamais eu le coeur de lui dire que ça fait trois ans que nous avons la clé. | Perfect. Basile always locks the door, but we've had the key for three years.
-- . {} Essayez de ne rien casser. | Don't break anything.
+- retour {iq 0} Essayez de ne rien casser. | Don't break anything.
 = r_im
 Les Impairs, très bien, c'est noté. Nous leur laisserons un nombre pair de poules, et ça leur fera beaucoup plus de peine que le vol. | The Odds, very good. We'll leave them an even number of chickens. It'll hurt them more than the theft.
-- . {} Quelle finesse. | How subtle.
+- retour {iq 0} Quelle finesse. | How subtle.
 = r_pa
 Les Pairs, c'est noté. Et pour le râteau rouge, on le prend ou on le laisse ? C'est une clause qui revient souvent, de ce côté-là. | The Evens. With or without the red rake? That clause comes up a lot.
-- . {} Laissez-le. | Without.
+- retour {iq 0} Laissez-le. | Without.
 = r_pr
 Providence ? Personne n'a jamais osé. Ils ont mis des statues partout, et pas un seul homme armé qui sache se servir de son arme. Je crois qu'ils pensaient que ça ne se faisait pas. | Providence? Nobody's ever dared. They've put up statues everywhere, and not one guard. They thought that would do.
-- . {} J'aimerais bien voir leur tête. | I'd love to see their faces.
+- retour {iq 0} J'aimerais bien voir leur tête. | I'd love to see their faces.
 = idiot
 Ah, vous ne savez pas lire non plus ? Alors asseyez-vous. Je crois que nous allons nous entendre. | You can't read either? Sit down. We'll get along.
 - retour {iq 0} Gah. | Guh.
@@ -102,11 +102,11 @@ Lui ? Il a reçu trois rappels et il n'a pas versé un dollar. Demain matin, c'e
 = poteau_paie
 Le compte y est, vous pouvez le détacher ! ... Non, attendez, il lui faut un reçu. Colin, range ce fusil. Tu passeras ton examen sur un épouvantail, comme tous les autres. | It's all there. Untie him! ... No, wait, he needs a receipt. Colin, put that away. You'll take the exam on a scarecrow, like everybody else.
 ? {$APPR=3} Le compte y est, vous pouvez le détacher ! ... Non, attendez, il lui faut un reçu. Et que quelqu'un prévienne le père de Colin. Il avait mis sa chemise propre pour demain. | It's all there. Untie him! ... No, wait, he needs a receipt. And tell Colin's father he can change. He'd put on his clean shirt.
-- . {} Il sera soulagé. | He'll be relieved.
+- retour {iq 0} Il sera soulagé. | He'll be relieved.
 = poteau_nom {$TROI:=3; xp 500; karma -10}
 Vous savez LIRE ? Attendez, montrez-moi du doigt... Bon. Je vois ce qui s'est passé : le vrai Morel habite tout en haut d'une côte, et mes hommes se sont arrêtés à la maison d'avant. Vous pouvez détacher celui-là. Colin ! Tu montes chercher l'autre ! | You can READ? ... Show me with your finger. ... Fine. My men took the nearest house. Morel does live at the top of a hill. Untie him, and go up and fetch the other one. Colin! We've found the right one!
 ? {$APPR=3} Vous savez LIRE ? Attendez, montrez-moi du doigt... Bon. Je vois ce qui s'est passé : le vrai Morel habite tout en haut d'une côte, et mes hommes se sont arrêtés à la maison d'avant. Vous pouvez détacher celui-là. Et dites au père de Colin de ne pas ranger son fusil. | You can READ? ... Fine. My men took the nearest house. Morel does live at the top of a hill. Untie him, and go up and fetch the other one. And tell the old man not to put his gun away.
-- . {} Eh bien, justice est faite. | Justice is served.
+- retour {iq 0} Eh bien, justice est faite. | Justice is served.
 = poteau_non
 Ils disent tous que ce n'est pas eux, une fois au poteau. Si je les écoutais, je n'aurais jamais attaché que des innocents. | They all say it isn't them, once they're at the post. If I listened to them, I'd never have tied up anybody but innocent men.
 - poteau {} Alors parlons d'argent. | Let's talk money.
@@ -114,7 +114,7 @@ Ils disent tous que ce n'est pas eux, une fois au poteau. Si je les écoutais, j
 = poteau_rate
 Le petit tremble tellement qu'il manque son coup trois fois. A chaque fois il demande pardon, et l'homme du poteau lui répond : "Ce n'est rien." Le quatrième coup est le bon. Prudence donne un coup de tampon sur le formulaire. "Reçu", dit-elle à Colin. | The kid shakes so badly that he misses three times. He says sorry each time, and the other one says: "Never mind." The fourth does it. Prudence brings down the stamp. "Passed," she says.
 ? {$APPR=3} Le père de Colin ne tremble pas. Il ne tire qu'une fois, puis il cherche des yeux quelqu'un à qui expliquer comment on s'y prend. Il n'y a que toi. Prudence donne un coup de tampon sur le formulaire. "Reçu", dit-elle. | Colin's father doesn't shake. He fires once, then looks around for somebody to explain it to. There's only you. Prudence brings down the stamp. "Passed," she says.
-- . {} J'étais mal assis<^e>. | It wasn't a good seat.
+- retour {iq 0} J'étais mal assis<^e>. | It wasn't a good seat.
 = bouteilles
 Mes hommes ont bu leur salaire. Vous savez ce qu'ils ont fait, hier ? Ils ont rendu une poule. ILS L'ONT RENDUE ! Et il y en a un qui repeint la barrière en jaune, parce que c'est plus gai. Mais qu'est-ce que vous avez mis dans ces bouteilles ? | My men drank their wages. Yesterday they gave back a chicken. THEY GAVE IT BACK. One of them is repainting the barrier. Yellow. What have you done to them?
 - poteau {$TROI=1} Et l'homme du poteau, qu'est-ce que vous en faites ? | What about the man at the post?
@@ -140,16 +140,16 @@ La catastrophe a été livrée à l'heure et à la bonne adresse, et j'ai tampon
 - cible {$PRUD>=4; fresh 2; $RAID!=5} Et la prochaine catastrophe, ce sera où ? | What about the next disaster?
 = poteau_embauche
 Un EMPLOYE ? Elle feuillette son règlement à l'envers, une fois, puis deux. "On ne peut pas exécuter un salarié pendant ses heures de travail. Et s'il commence à l'aube..." Elle range son fusil. "Mais détachez-le donc, il va être en retard !" Fulbert pleure. Il demande si l'usine est loin, on lui répond que oui, et il part en courant. | An EMPLOYEE? She leafs through the rules, once, twice. "You can't execute a salaried man during working hours. And if he starts at dawn..." She puts her rifle away. "Untie him, he'll be late!" Fulbert's crying. He asks if it's far. They tell him yes. He leaves at a run.
-- . {} Il pointera en arrivant. | He can clock in when he gets there.
+- retour {iq 0} Il pointera en arrivant. | He can clock in when he gets there.
 + retour
-- khans {} Comment est-ce qu'on devient pillarde ? | How does a person become a raider?
+- khans {$RAID!=5} Comment est-ce qu'on devient pillarde ? | How does a person become a raider?
 = khans
 C'est de famille. Mon oncle était chez les Khans, dans le sud. Un soir, quelqu'un est entré dans leur camp, en combinaison bleue, avec l'air de chercher son chemin. Au matin, il n'y avait plus de Khans, sauf mon oncle, qui était parti chercher du bois. Il me le racontait tous les dimanches. Alors je me suis promis d'être toujours celle qui est partie chercher du bois. C'est pour ça que j'ai un planning. | It runs in the family. My uncle was with the Khans, down south. The real ones, the old ones. One night somebody walked into their camp in a blue jumpsuit, looking like they were lost. By morning there were no more Khans. Except my uncle: he'd gone to get firewood. He told me about it every Sunday. So all my life I've told myself: be the one who went to get firewood. That's where the schedule comes from.
 - khans2 {x(critter_inven_obj(dude_obj, 0) == 0)} [Lisser ta combinaison bleue.] | [Smooth down your blue jumpsuit.]
 - retour {} C'est un bon conseil. | That's good advice.
 = khans2
 Elle regarde le numéro 13 sur ta combinaison. Elle le regarde très longtemps. Puis elle prend une hache, et elle dit d'une voix parfaitement normale : "Colin, tu tiens la caisse. Moi, je vais chercher du bois." | She looks at the 13. She looks at it for a very long time. Then she picks up an axe and says, in a perfectly ordinary voice: "Colin, mind the till. I'm going to get some firewood."
-- . {} C'est de l'histoire ancienne. | It's ancient history.
+- retour {iq 0} C'est de l'histoire ancienne. | It's ancient history.
 = q1
 Elles ont droit à un double, le rose. Nous leur conseillons toujours de bien le garder. | They get a copy. The pink one. We advise them to hang on to it.
 = q2

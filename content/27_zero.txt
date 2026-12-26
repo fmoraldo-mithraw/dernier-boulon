@@ -22,7 +22,7 @@ Chut ! Parlez-moi, mais surveillez la route. Si quelqu'un arrive, je jette une a
 % Quoi d'autre ? Et tenez-moi donc cette assiette, tant que vous êtes là. | What else? Hold this plate for me, while you're here.
 + accueil,retour
 - lazare {x(global_var($LAZ) == 1 or global_var($LAZ) == 2 or global_var($LAZ) == 4 or global_var($LAZ) == 6); &REFUGE=0} Lazare, un chassé de Providence, tousse au bord de la route. | There's a man called Lazare, thrown out of Providence, coughing by the road.
-- vivre {} Et vous vivez de quoi, tous les deux ? | What do you two live on?
+- vivre {$SEPA<5; $VIS<3} Et vous vivez de quoi, tous les deux ? | What do you two live on?
 - paye {$SEPA=4; c>=200; $SEPA:=5; caps -200; xp 500; karma 10} Voilà la récolte : deux cents pour vous, cent pour moi. | Here's the take: two hundred for you, a hundred for me.
 - garde {$SEPA=4; $SEPA:=6; xp 200; karma -15} Hortense et Achille n'ont rien voulu donner. [Tout garder.] | They wouldn't give a cent. [Keep it all.]
 - . {} Tous mes voeux de bonheur. | I wish you well.
@@ -36,10 +36,10 @@ De moins en moins. Remarquez, ils n'ont jamais un dollar pour réparer le puits,
 - retour {} Je vous admire. | I'm impressed.
 = collecte
 Vous feriez ça ? Alors dites-leur que c'est fini entre nous, que c'est très laid, et que cette fois, il y a eu des casseroles. Ils vous donneront cent cinquante dollars chacun. Rapportez-les ici, et vous en garderez un tiers. | Tell them it's over, it's ugly, and this time there were saucepans involved. They'll give you a hundred and fifty each. Bring it here, and a third of it's yours.
-- . {} Ne vous inquiétez pas, je sais mentir. | I know how to lie.
+- retour {iq 0} Ne vous inquiétez pas, je sais mentir. | I know how to lie.
 = paye
 Le compte y est ! Avec ça, on tiendra tout l'hiver. On se remettra ensemble en mars, pas avant : il faut leur laisser le temps d'espérer un peu, sinon ils ne paieront plus l'an prochain. | It's all there! That'll get us through to winter. We'll get back together in March: you have to give them time to hope.
-- . {} C'est beau, l'amour. | Love is a beautiful thing.
+- retour {iq 0} C'est beau, l'amour. | Love is a beautiful thing.
 = garde
 Rien du tout ? Ni l'un, ni l'autre ? ... Alors ils sont devenus tolérants. On est finis. Zéphyrin ! Prépare-toi, on va devoir travailler ! | Nothing? ... Then they've grown tolerant. We're finished. Zéphyrin! We're going to have to work!
 - . {} L'usine de Dernier Boulon embauche. | The factory's hiring.
@@ -55,11 +55,11 @@ Vous savez qu'ils ont fait la paix ? Plus personne ne nous paie pour nous sépar
 - . {} Il vous reste les assiettes. | You've still got the plates.
 = paix
 Deux cents dollars ! On va pouvoir racheter des assiettes. Les dernières, on les avait cassées pour rien. | Two hundred dollars! Enough for new plates. We broke the last set for nothing.
-- . {} Visez bien. | Aim well.
+- retour {iq 0} Visez bien. | Aim well.
 = lazare
 Est-ce qu'il vote ? Est-ce qu'il prend parti ? Est-ce qu'il jette des assiettes ? Non ? Alors il sera très bien chez nous. Zéphyrin va lui faire une place près du poêle. Dites-lui qu'ici, on tousse quand on veut, et que personne ne compte. Enfin si, Gédéon, mais lui, il ne compte que les gens. | Does he vote? Does he take sides? Does he throw plates? No? Then he'll do fine here. Zéphyrin will make him room by the stove. Tell him that here you cough when you like, and nobody counts. Well, Gédéon does, but he only counts people.
 - . {&REFUGE:=1; xp 150} Je vais le lui dire. | I'll tell him.
-- . {} Je ne sais pas s'il voudra. Il est fier. | He's proud.
+- retour {iq 0} Je ne sais pas s'il voudra. Il est fier. | He's proud.
 @ BOZEPH | Zéphyrin, un Impair | Zéphyrin, an Odd | Zoé ! Là, ce n'est pas dans le scénario ! | Zoé! This isn't in the script! | town | Zéphyrin | Zéphyrin
 ! Un Impair. Il a une bosse sur le front, en forme d'assiette. | An Odd. He has a lump in the shape of a plate.
 * union {$VIS>=3}
@@ -73,16 +73,17 @@ Est-ce qu'il vote ? Est-ce qu'il prend parti ? Est-ce qu'il jette des assiettes 
 Elle vise bien, hein ? Moi, c'est Zéphyrin. Au début, elle faisait exprès de me rater, parce que c'était pour rire. Et puis un jour, Achille a dit que notre dispute manquait de sincérité, et depuis, elle me touche. | Good arm on her, huh? I'm Zéphyrin. In the beginning she'd miss on purpose. Then one day Achille said it lacked sincerity.
 = retour
 Encore debout, comme vous voyez. J'ai appris à me baisser, mais Zoé a appris à viser plus bas. Elle progresse plus vite que moi. | Still standing, as you can see. I've learned to duck, but Zoé's learned to aim lower. She's a faster learner than me.
+% Autre chose ? Parlez assez fort, que les deux côtés de la route entendent qu'on se dispute. | Anything else? Speak up, so both sides of the road can hear us arguing.
 + accueil,retour
 - numero {} Pourquoi est-ce que vous restez entre les deux camps ? | Why stay between the two sides?
 - malor {$CAGE<2} Et votre voisin, celui qui a une cage ? | And your neighbor, with the cage?
 - . {} Vous devriez mettre une casserole sur la tête. | Try wearing a saucepan.
 = numero
 On a bien essayé de partir. A la Fosse, un homme nous a demandé pourquoi on se cachait, et on lui a tout expliqué : les Pairs, les Impairs, les numéros. Il a ri pendant dix minutes, et ensuite, il a volé nos sacs. Ici, au moins, les gens nous détestent pour une raison. | We tried leaving. In the Den, a man asked us why we were hiding. We explained. He laughed for ten minutes, then he stole our bags. Here, at least, they hate us for a reason.
-- . {} Tout le monde a besoin d'un chez-soi. | Everybody needs a home.
+- retour {iq 0} Tout le monde a besoin d'un chez-soi. | Everybody needs a home.
 = malor
 Malor ? Il est très poli. Il nous a demandé combien on valait, tous les deux, mais séparément. Il n'achète jamais une Paire avec un Impair. Il dit que ça ferait croire qu'il a pris parti. | Malor? Very polite. He asked what the two of us were worth. Separately, of course: he won't buy in pairs, it looks like taking sides.
-- . {} C'est un homme de principes. | A man of principle.
+- retour {iq 0} C'est un homme de principes. | A man of principle.
 = union
 Avant, elle me jetait des assiettes à la tête, et on nous payait pour ça. Maintenant, elle le fait gratuitement. | She used to throw plates at me for money. Now she does it for free.
 - . {} C'est ça, le mariage. | That's marriage for you.
@@ -131,7 +132,7 @@ Un jeune de Dernier Boulon ? Oui, je l'ai vu l'autre jour. Il avait ses dix doig
 - . {} ... | ...
 = idiot
 Combien tu pèses, toi ? ... Non, laisse tomber. Ceux dans ton genre, les clients nous les rapportent au bout d'une semaine. | How much do you weigh? ... No, forget it. Your kind get returned.
-- . {iq 0} Gah. | Guh.
+- retour {iq 0} Gah. | Guh.
 = honte
 Moi, ces gens-là, je les nourris, je les compte et je connais leur nom. Leurs voisins, la seule chose qu'ils m'ont demandée, c'est si je leur rendais le sac. Alors ta honte, tu peux aller la distribuer en face. Et prends-en pour les deux côtés de la route. | I feed them, I count them and I know their names. Their neighbors only asked if they'd get the sack back. So if you're handing out shame, try across the road. They could use some, both sides.
 - retour {} Vu comme ça, évidemment. | When you put it that way.
@@ -169,9 +170,11 @@ Il ferme aussitôt la bouche, et il parle derrière sa main. "Ils confisquent le
 = peur_non
 Les boîtes de conserve ? Elles m'ont déjà fouillé, et tout ce qu'elles m'ont pris, c'est mon ouvre-boîte. Trouve autre chose pour me faire peur. Et ne dors pas trop près d'ici : il reste une place dans la cage, et mon associé déteste le gâchis. | The tin cans? They've searched me already. They took my can opener. Try something else. And sleep a long way from here: there's room for one more in that cage, and my partner hates waste.
 - retour {} Je dors très peu. | I'm a light sleeper.
-= combat {m5:=1}
-Il soupire, comme un homme obligé de baisser un prix. "C'est dommage. Vivant<^e>, tu valais quatre cents dollars." | He sighs, like a man about to mark something down. "Alive, you were worth four hundred."
-- . {fight} [Te battre.] | [Fight.]
+= combat
+Il soupire, comme un homme obligé de baisser un prix, et son associé décroise les bras. "C'est dommage. Vivant<^e>, tu valais quatre cents dollars. Tu es sûr<^e> de toi ? Parce que moi, je préfère toujours vendre." | He sighs, like a man who has to mark something down, and his partner uncrosses his arms. "Pity. Alive, you were worth four hundred dollars. Are you sure about this? Because me, I'd always rather sell."
+- . {m5:=1; fight} Sûr<^e> et certain<^e>. [Te battre.] | Dead sure. [Fight.]
+- prix {iq 0} Attends. Reparlons du prix. | Wait. Let's talk about the price again.
+- . {iq 0} Une autre fois, peut-être. [Partir.] | Some other time, maybe. [Leave.]
 = charniere {$CAGE:=3; xp 700; karma 20; vanish1}
 Il n'y avait que quatre vis. La porte de la cage tient encore debout toute seule, par politesse. Malor vient vérifier le cadenas, l'air content, il tire un peu dessus, et toute la porte lui tombe dans les bras. Il reste un moment comme ça, à tenir une porte. Puis il la pose par terre, et il rentre à la Fosse. | Four screws. The gate still stands, out of politeness. Malor comes to check the padlock, pleased with it. He gives it a tug. The whole gate comes into his arms. He stands there a while, holding a gate. Then he puts it down and goes home to the Den.
 - . {} [Garder les vis.] | [Keep the screws.]
@@ -219,10 +222,10 @@ Trois cent un dollars. C'est ce que je vaux, et elle, elle n'en vaut que trois c
 - . {} Toutes mes félicitations. | Congratulations.
 = qui
 Les Pairs, évidemment ! Enfin... C'est mon cousin qui tenait le sac, et mon cousin est un Impair, comme moi. Mais le sac avait été cousu par une Paire ! | The Evens! Well... it was my cousin holding the sack. But it was an Even who sewed it!
-- . {} Tout s'explique, alors. | That explains it.
+- retour {iq 0} Tout s'explique, alors. | That explains it.
 = trois
 On était trois, au début. Le dernier refusait de dire s'il était pair ou impair. Malor a dit que ce qui n'a pas d'étiquette ne se vend pas. Il l'a emmené derrière la colline. Il est revenu avec la corde. | There were three of us. The last one wouldn't say if he was even or odd. Malor said goods without a label don't sell. He took him behind the hill. He came back with the rope.
-- . {} Et vous, vous êtes impair. J'ai compris. | And you're an Odd. Duly noted.
+- retour {iq 0} Et vous, vous êtes impair. J'ai compris. | And you're an Odd. Duly noted.
 = libre
 Libre ? Dans ma tête, je l'ai toujours été. Je sortirai quand elle sera sortie, et pas une seconde avant. Je ne vais tout de même pas laisser une Paire dire qu'un Impair est parti le premier. | Free? I already was, inside. I'll come out when she's out. And not a second before. I can't have an Even saying that an Odd left first.
 ? {&RANCIM=1} Il paraît que c'est Achille qui a payé pour moi, trois cent un dollars, et qu'il n'a même pas marchandé. Je devrais rentrer le remercier. J'attends seulement qu'Odette se lève. Sa chaise est lourde, je lui ai dit que je la porterais jusqu'au milieu de la route. | They tell me it was Achille who paid for me, three hundred and one dollars, and he didn't even haggle. I ought to go home and thank him. I'm only waiting for Odette to get up. That chair's heavy, and I told her I'd carry it as far as the middle of the road.
@@ -230,6 +233,7 @@ Libre ? Dans ma tête, je l'ai toujours été. Je sortirai quand elle sera sorti
 = retour {&VUDENI=0?1}
 Elle a parlé dans son sommeil, cette nuit. Elle a dit un prénom, et ce n'était pas le mien. J'ai quand même été content qu'elle dorme. | She talked in her sleep. She said a name. Not mine. I was glad she was sleeping, all the same.
 ? {&COMPTE=3} Il y a un vieux monsieur, maintenant, entre nous deux. Il s'appelle Anatole, et il tousse. Odette lui a donné sa couverture. Je lui ai donné la mienne aussi, mais j'ai attendu qu'elle ne regarde plus. | There's an old man between us now. Anatole. He coughs. Odette gave him her blanket. I gave him mine too, but later.
+% Vous voulez savoir autre chose ? Allez-y, ce n'est pas comme si j'avais un rendez-vous. | Anything else you want to know? Go on, it's not as if I had an appointment.
 - . {} Tenez bon. | Hang on.
 + retour
 - qui {} Et qui est-ce qui vous a vendu ? | Who sold you?

@@ -25,7 +25,7 @@ Vault-Tec devait nous livrer des pièces de rechange pour cent ans. A la place, 
 - retour {} C'est bien triste. | How sad.
 = caisse {give %CAISSE 1; once 4 100}
 Avec plaisir, ça m'en fera une de moins à enjamber ! Attendez, si c'est pour impressionner quelqu'un, je vous mets un coup de tampon "CLASSE", et puis un mot savant sur l'étiquette. "Matériel coniforme", ça sonne bien, non ? Voilà. On jurerait que c'est une bombe. | One less crate to step over! I'll add a "CLASSIFIED" stamp and a clever word... "Coniform". There. You'd swear it was a bomb.
-- . {} C'est pour une bonne cause. | It's for a good cause.
+- retour {iq 0} C'est pour une bonne cause. | It's for a good cause.
 = appat
 Quelque chose qui brille ? Ici, à part le réacteur, je ne vois pas... Ah si ! J'ai des caisses de Vault-Tec encore scellées. De l'extérieur, on dirait du matériel militaire. A l'intérieur, ce sont des chapeaux de fête, quatre mille par caisse, on nous les a livrés à la place des pièces de rechange. Il suffit que vos chevaliers ne les ouvrent pas trop tôt. | Something shiny? Apart from the reactor, I don't see what... Oh, wait! I've got Vault-Tec crates that are still sealed. From the outside they look like military hardware. On the inside they're party hats, four thousand to a crate, we got them instead of our spare parts. Just make sure your knights don't open them too soon.
 - caisse {} C'est parfait. Donnez-m'en une. | That's perfect. Give me one.
@@ -38,7 +38,7 @@ Un J.E.K. ? Oui, on a eu le numéro 47, et il y avait dedans de quoi faire rever
 - . {} La terre promise, et vous en avez fait des frites. | The promised land, in french fries.
 = jek2
 Oui, mais elle est vide. Il ne restait que la notice dedans. A la première page, il y a écrit : "Félicitations, vous êtes l'avenir de l'humanité." Quelqu'un s'est servi du dos pour faire sa liste de courses. | Empty. The manual was still in it. Page one: "Congratulations, you are the future of mankind." Somebody wrote a grocery list on the back.
-- . {} Tant pis, j'en trouverai un autre. | I'll find another one.
+- retour {iq 0} Tant pis, j'en trouverai un autre. | I'll find another one.
 = generatrice
 Oui, c'était moi. Une surtension, un mardi, on m'avait donné l'ordre par écrit. D'après les calculs, les gens devaient commencer à se voler au bout de quatre jours, et ils en ont tenu onze. J'étais assez fier d'eux, alors je l'ai mis dans le rapport. On m'a demandé de l'enlever. | A power surge, on a Tuesday. They lasted eleven days without stealing. We'd predicted four. I was rather proud of them. I put it in the report, they made me take it out.
 - retour {} Vous auriez pu le leur dire. | You could have told them.
@@ -53,13 +53,13 @@ Bien sûr que je le connais. Et je vais vous dire, j'aimerais bien que tout ça 
 - . {} Quel courage, dites donc. | Aren't you the brave one.
 = mdp_ok
 C'est parfait, merci. Alors, au début, le mot de passe, c'était "motdepasse". Mais après l'incident de 2080, ils ont renforcé la sécurité, et maintenant, c'est "motdepasse2". Vous le taperez sur la console : c'est l'armoire noire, chez la dirigeante, contre le mur de droite, à côté de la machine rouge. | Perfect. The password used to be "password". After the incident of 2080 they tightened security. Now it's "password2". The console is the black cabinet in the Overseer's room, against the right-hand wall.
-- . {} C'est diabolique. | Diabolical.
+- retour {iq 0} C'est diabolique. | Diabolical.
 = mdp_x
 Vous avez une belle écriture, chef. Le mot de passe, c'est "motdepasse2". Avant, c'était "motdepasse", mais quelqu'un avait fini par le deviner. Vous le taperez sur la console : c'est l'armoire noire, chez la dirigeante, contre le mur de droite, à côté de la machine rouge. | Lovely handwriting. The password is "password2". It used to be "password", but someone figured it out. The console is the black cabinet in the Overseer's room, against the right-hand wall.
-- . {} Je me demande bien comment il avait fait. | One wonders how.
+- retour {iq 0} Je me demande bien comment il avait fait. | One wonders how.
 = rappel
 C'est "motdepasse2". N'oubliez pas le deux à la fin, c'est lui qui fait toute la sécurité. Et la console, c'est l'armoire noire, chez la dirigeante, contre le mur de droite, à côté de la machine rouge. Vous la reconnaîtrez facilement, tout le monde y pend son manteau. | "password2". With a two at the end. It's the two that does it. And the console is the black cabinet in the Overseer's room, against the right-hand wall. Everybody hangs their coat on it.
-- . {} Merci, Bruno. | Thanks.
+- retour {iq 0} Merci, Bruno. | Thanks.
 = fin
 Si c'est à propos de l'arrêt du programme, je dormais. Je n'ai rien vu et rien entendu. Vous pouvez demander à n'importe qui, je l'ai dit à tout le monde. | I was asleep. Ask anyone.
 ? {$PROG=13} Le programme continue, mais avec des gens qui ont dit oui. Moi, ça ne change rien à mon réacteur, il faut toujours le surveiller. J'ai quand même signé pour être volontaire, moi aussi. On m'a répondu que je l'étais déjà depuis onze ans. | The Program goes on, but with people who said yes. It makes no difference to my reactor, it still needs watching. I signed up as a volunteer too, all the same. They told me I'd been one for eleven years.
@@ -77,7 +77,7 @@ Vous voulez que je mette le réacteur en veille, pour couper le programme ? Il c
 - . {} Plus tard. | Later.
 = tech {&TECH=0?1; xp 200}
 Voilà, le circuit est purgé. Il tourne une clé que personne n'a touchée depuis 2077, et elle grince comme si elle protestait. "Le réacteur est en veille, la console a ma validation technique. Maintenant, on sort. Si je cours, vous courez." Tu le suis des yeux. Il marche. | Purged. He turns a key nobody has turned since 2077; it creaks like a complaint. "Technical validation. If I run, you run." He walks.
-- . {} Merci, Bruno. | Thanks, Bruno.
+- retour {iq 0} Merci, Bruno. | Thanks, Bruno.
 = tech_non
 La vanne te crache un jet de vapeur en pleine figure, et tu lâches tout. Bruno examine l'endroit où étaient tes sourcils. "Ne vous inquiétez pas, ils repoussent. Un peu plus haut, ou un peu plus bas, on ne choisit pas." | The valve spits in your face. Bruno looks at your eyebrows. "They'll grow back. Not in the same place."
 - veille {} J'ai peut-être une autre idée. | Another idea.
@@ -88,4 +88,4 @@ Les réclamations ? Du papier qui sèche depuis cent soixante-quatre ans ? Il re
 - retour {} Oubliez ça, c'était juste une idée. | Just a thought.
 = tech_joint
 Il le prend du bout des doigts, comme un oeuf. "On attend ce joint depuis cent soixante-quatre ans." Il le met en place. Le réacteur ronronne, baisse, puis s'endort, et pour la première fois, Bruno ne regarde pas la porte. "La console a ma validation. Et moi, je crois que je n'aurai plus jamais à courir." Il te demande où tu l'as trouvé. Tu penses à la pompe qui l'attendait. | He takes it with two fingers, like an egg. "A hundred and sixty-four years we've been waiting for this." He fits it. For the first time since you've known him, Bruno looks neither at the door nor at his eyebrows. The reactor purrs, sinks, falls asleep. "I could walk all the time now." He asks where you got it. You think of a pump.
-- . {} Quelqu'un en avait un de trop. | Somebody had too many.
+- retour {iq 0} Quelqu'un en avait un de trop. | Somebody had too many.

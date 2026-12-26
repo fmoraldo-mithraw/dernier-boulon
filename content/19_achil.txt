@@ -27,12 +27,12 @@ Vous revoilà. Je veux bien vous écouter, mais d'une seule oreille. Avec les de
 ? {x(global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 17 or global_var($PROG) == 19)} Il paraît qu'un abri nous montait contre les Pairs. C'était l'Abri 47. Quarante-sept, vous vous rendez compte ? Un nombre impair ! J'ai toujours dit que nous étions du bon côté. | I hear a Vault was setting us against the Evens. Vault 47. Forty-seven! Odd. I always said we had right on our side.
 % Posez-moi vos questions, mais une seule à la fois. | One question at a time. One.
 + accueil,retour
-- pourquoi {} Qu'est-ce que vous reprochez aux Pairs, au juste ? | What have you got against the Evens?
-- hortense {&DITPUI=1} Hortense dit que c'est vous qui empoisonnez le puits. | Hortense says you poison the well.
-- couple {x(global_var($SEPA) == 1 or global_var($SEPA) == 2)} Zéphyrin quitte sa Paire, et il a besoin d'argent. | Zéphyrin's leaving his Even. He needs help.
-- raid {$CONA=0; $RAID!=5; $PRUD!=6} Est-ce que je peux vous rendre un service ? | Can I do anything for you?
+- pourquoi {$VIS<3} Qu'est-ce que vous reprochez aux Pairs, au juste ? | What have you got against the Evens?
+- hortense {$VIS<3; &DITPUI=1} Hortense dit que c'est vous qui empoisonnez le puits. | Hortense says you poison the well.
+- couple {$VIS<3; x(global_var($SEPA) == 1 or global_var($SEPA) == 2)} Zéphyrin quitte sa Paire, et il a besoin d'argent. | Zéphyrin's leaving his Even. He needs help.
+- raid {$VIS<3; $CONA=0; $RAID!=5; $PRUD!=6} Est-ce que je peux vous rendre un service ? | Can I do anything for you?
 - idee {$VIS=1} On m'a parlé de votre idée. Elle est brillante. | I heard about your idea. It's brilliant.
-- cage {$CAGE=1} Des Impairs vendent des Pairs à un esclavagiste. | Odds are selling Evens to a slaver.
+- cage {$VIS<3; $CAGE=1} Des Impairs vendent des Pairs à un esclavagiste. | Odds are selling Evens to a slaver.
 - bouton {&SUBOUT=1; &MAIRE=1; &BOUTON=0} Il paraît que votre manteau a six boutons. | I hear your coat has six buttons.
 ~ bouton_vol/bouton_pris 10 0 {&SUBOUT=1; &MAIRE=1; &BOUTON=0} [Couper un bouton de son manteau, sans rien dire.] | [Snip a button off his coat, without a word.]
 - . {} Je vais y aller. | I'm leaving.
@@ -64,13 +64,13 @@ J'ai trois cents dollars pour le Péage. Demandez à la capitaine Prudence de re
 - . {} Débrouillez-vous sans moi. | Do it without me.
 = raid_ok
 Et dites-leur de laisser le râteau rouge où il est, il m'appartient. Je l'ai prêté à un Pair avant la guerre. Je parle de la nôtre, pas de l'autre. | Ask them to leave the red rake. It's mine, I lent it out before the war. Ours, not the other one.
-- . {} Le râteau rouge. Je leur dirai. | The red rake. Right.
+- retour {iq 0} Le râteau rouge. Je leur dirai. | The red rake. Right.
 = idee
 Mon idée ? Oui, bien sûr, j'en ai beaucoup... De laquelle est-ce que nous parlons, au juste ? | My idea? Yes. Of course. ... Which one are we talking about?
 - idee2 {} Celle de détester Providence, tous ensemble. | Hating Providence, all together.
 = idee2 {$VIS:=3; $LETTRES:=3; xp 1200; karma 10}
 Tous ensemble... Une haine beaucoup plus grande que nous ! Oui, c'est bien de moi, ça. On arrête les raids entre voisins, et on rouvre l'école. Les enfants y apprendront les chiffres romains, pour pouvoir insulter Providence comme il faut. Et il va nous falloir des lettres, beaucoup de lettres. Célestin ! | All together... A hatred bigger than ourselves! I can already see the banner. We stop raiding each other, we reopen the school, we teach Roman numerals in it, so we can insult them. We'll need letters. Célestin!
-- . {} Eh bien voilà, vous avez la paix. | There you go. Peace.
+- retour {iq 0} Eh bien voilà, vous avez la paix. | There you go. Peace.
 = union
 Nous avons gardé la barrière entre les deux côtés, au cas où. Mais nous y avons mis des fleurs, autant chez les Pairs que chez les Impairs. Enfin, presque autant. Il y en a une de plus chez nous. | We kept the fence, just in case. But we put flowers on it, on the Even side and on the Odd side. An equal number. Well, almost.
 - . {} C'est très touchant. | That's touching.
@@ -79,14 +79,14 @@ J'avais un numéro sur ma porte, je crois. Quelqu'un m'a dit qu'il manquait de b
 - . {} Je finirai bien par la trouver. | I'll find her.
 = couple {$SEPA=2?4; $SEPA=1?3; caps 150; xp 150}
 Je l'avais dit ! Un et un, ça fait deux, et c'est comme ça qu'un honnête Impair devient un Pair ! Tenez, voilà cent cinquante dollars pour l'aider à rentrer. Et même cent cinquante et un, pour le principe... Non, tout compte fait, rendez-moi le dernier, j'en ai besoin. | I said so! One and one makes two: that's how a man turns Even! Here, a hundred and fifty dollars. Make it a hundred and fifty-one, on principle. ... No, give me back the one, I need it.
-- . {} Il vous remercie. | He says thank you.
+- retour {iq 0} Il vous remercie. | He says thank you.
 = bouton
 Il ferme la porte, puis le volet. "Qui vous l'a dit ? Oui, il y en a six. SIX ! Voilà dix-neuf ans que je porte ce manteau, et que je dors en gilet pour que personne ne les compte. Une fois, Hortense a failli, et j'ai dû faire semblant de m'évanouir." Il sort des ciseaux. "Prenez-en un, vite. Et deux dollars pour votre silence. Non, trois !" | He shuts the door. He shuts the shutter. "Who told you? Six. SIX. Nineteen years I've worn this. I sleep in my vest. Hortense nearly counted them once, I had to faint." He takes out scissors. "Take one. Quick. And two dollars for your silence. No: three."
 - bouton_ok {&BOUTON:=1; caps 3; xp 200} Marché conclu. Il vous en reste cinq. | That leaves you five.
 - retour {} Gardez vos boutons. | Keep your buttons.
 = bouton_ok
 Cinq... Il les touche du doigt, l'un après l'autre. Au cinquième, il s'arrête, et il n'y en a plus. Il respire comme un homme qu'on vient de sortir de l'eau. "Le numéro 1 était gravé dessus. Où que ce bouton aille, il sera toujours des nôtres." | Five... He touches them one by one. At the fifth he stops, and there aren't any more. He breathes like a man coming up for air. "It had the number 1 on it. Wherever it goes, it'll be one of ours."
-- . {} Il ira loin, croyez-moi. | It'll go far.
+- retour {iq 0} Il ira loin, croyez-moi. | It'll go far.
 = bouton_vol {&BOUTON:=1; xp 300; karma -3}
 Tu donnes un coup de lame pendant qu'il surveille le côté pair. Il se retourne, il voit le fil qui pend, il pâlit et il compte ses boutons. Puis il les recompte, et un immense sourire lui vient. Il ne parlera jamais de ça à personne, et toi non plus, c'est entendu. | One flick of the blade while he's watching the Even side. He turns, goes pale, counts. Counts again. An enormous smile. He'll never say a word to anybody.
 - . {} [Partir en sifflotant.] | [Leave, whistling.]
@@ -95,7 +95,7 @@ Tu donnes un coup de lame pendant qu'il surveille le côté pair. Il se retourne
 - . {} Joli manteau, en tout cas. | Nice cut.
 = rancon
 Denis... Il redresse le numéro 1 de sa porte, qui était déjà droit. "C'est mon neveu qui tenait le sac. Et moi, j'ai signé. On m'a dit que c'était pour le bien de notre côté, et il faut toujours que quelqu'un paie pour ce bien-là." Il compte les billets, et sa voix s'arrête à deux cent quatre-vingts. "Finissez, s'il vous plaît. Je n'y vois plus très clair." | "Denis. ... It was my nephew who held the sack." He straightens the number 1, which was straight. "I signed. They told me: for the good of the side. There's always a side, you know, and somebody has to pay for its good." He counts out three hundred and one dollars, and his voice stops at two hundred and eighty. "You finish. I can't see."
-- . {&RANCIM:=1; caps 301; xp 200} Trois cent un. Le compte y est. | It's all there.
+- retour {iq 0; &RANCIM:=1; caps 301; xp 200} Trois cent un. Le compte y est. | It's all there.
 - . {} Gardez-les encore un peu, je reviendrai. | Hold on to them a while.
 = table
 Il s'appelait Caporal. L'hiver d'avant, il avait ramené la petite de la mine, en la tirant par la manche, sur deux kilomètres. J'avais dit que tant que je vivrais, ce chien aurait une assiette. Alors oui, je l'ai compté. Hortense ne vous a pas parlé de la petite ? ... Non, elle n'en parle jamais. C'était sa fille. | His name was Corporal. The winter before, he'd brought the little girl back from the mine, pulling her by the sleeve, more than a mile. I'd said: as long as I live, he gets a plate. So yes, I counted him. She didn't tell you about the girl? ... No. She never does. It was her daughter.

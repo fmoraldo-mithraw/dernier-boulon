@@ -51,13 +51,13 @@ Il est accroupi derrière une caisse, et il ne crie pas le moindre compliment. "
 - . {} Je vais voir ce que je peux faire. | I'll see what I can do.
 = ravit_ok {&RAVIT:=2; xp 300; karma 10}
 Il ne crie rien du tout. Il compte les billets, et il les plie en quatre. "Lundi, quand la brahmine descendra, on sourira pour de vrai. Enfin, pas trop. Il ne faudrait pas qu'ils voient la différence, ils seraient capables de réclamer le même tous les mois." | Monday we'll smile for real. Well, nearly: we wouldn't want them getting used to it.
-- . {} J'espère que ça se passera bien. | Good tribute.
+- retour {iq 0} J'espère que ça se passera bien. | Good tribute.
 = peaux {&RAVIT:=2; xp 500; karma 10}
 "COMME ILS SONT GRAS !" Il a compté les peaux deux fois, à l'ombre, le dos tourné aux tourelles. Puis, plus bas : "On va les bourrer avec du navet et les recoudre. Personne ne verra rien. Le Conseil prend ses repas dans le noir, pour économiser les ampoules." | He counts them twice, in the shade, his back to the turrets. "NICE AND FAT!" Lower: "We'll stuff them with turnip. They serve the Council its meat in the dark, to save on light bulbs."
-- . {} Alors bon appétit au Conseil. | My compliments to the Council.
+- retour {iq 0} Alors bon appétit au Conseil. | My compliments to the Council.
 = piege {&RAVIT:=2; xp 400; karma 5}
 Tu passes une nuit entière à plat ventre, derrière une butte. A l'aube, tu rentres au village avec dix geckos au bout d'une corde. Onésime sourit, puis il se touche la joue, l'air surpris. "C'est curieux", dit-il. "Quand c'est pour de vrai, ça ne tire pas du tout aux mêmes endroits." | A whole night, flat on your belly, behind a rise. At dawn you walk back with ten geckos on a rope. Onésime smiles for real. He touches his cheek, surprised: different muscles.
-- . {} Alors reposez un peu les autres. | Rest your face.
+- retour {iq 0} Alors reposez un peu les autres. | Rest your face.
 = chasse_non
 Tu reviens avec deux geckos et une morsure à la jambe. Onésime les compte, par politesse. "Il en faudrait dix, et il en manque huit. Et vous, il vous manque un morceau de mollet. Asseyez-vous donc, je vais chercher de l'eau." | You come back with two geckos and a bite. Onésime counts: "Two. Eight short, and you're short a bit of calf."
 - ravit2 {} Et si on essayait autre chose ? | What if we tried something else?
@@ -65,7 +65,7 @@ Tu reviens avec deux geckos et une morsure à la jambe. Onésime les compte, par
 = pillards {&DEMREL=0?1; &RELAIS=0?1; area $A_RL}
 Les caravanes qui viennent des Collines Perdues n'arrivent plus. Ce sont des pillards qui les arrêtent, les Coupe-Route, installés au Relais, très loin au sud-est. Et quand la Confrérie a faim, elle double le tribut. Elle n'ira pas se battre elle-même, son règlement l'interdit pour si peu. Alors c'est nous qui payons. Si vous pouviez faire quelque chose, on se cotiserait. | The caravans from Lost Hills have stopped coming. Raiders, the Roadcutters, at the Relay: far to the southeast, several days' walk. When the Brotherhood goes hungry, it doubles the tribute. It won't go itself: regulations forbid going out over so little. So we pay. If you could do something about it, we'd all chip in.
 - . {} J'irai voir ce qui se passe à ce Relais. | I'll go have a look at this Relay.
-- . {} C'est bien loin, tout ça. | That's a long way.
+- retour {iq 0} C'est bien loin, tout ça. | That's a long way.
 = fait
 "QUELLE TRISTESSE, CES PAUVRES PILLARDS !" Puis, plus bas : "Il est mort ? C'est vrai ? Et les autres, ses hommes, qu'est-ce que vous en avez fait ?" Il regarde par-dessus ton épaule, et son sourire tombe d'un seul coup. "Ah. Ils vous ont suivi<^e>. Ne vous retournez pas trop vite." | "HOW VERY SAD!" Lower: "Dead? Really? What about the others?" He looks over your shoulder, and the whole smile falls off. "The others followed you. Don't turn around too fast."
 - . {} [Te retourner très vite.] | [Turn around fast.]
@@ -74,12 +74,12 @@ Les caravanes qui viennent des Collines Perdues n'arrivent plus. Ce sont des pil
 ? {&TOUR=1; &MORTS=0} Il ne crie pas. Il montre les tourelles du menton, et ses mains tremblent. "Elles ont tiré, vous avez vu ? Pour nous ! Ca fait trente ans que je mens à ces machines, et le jour où j'ai eu peur pour de bon, elles ont tiré." Il te donne trois cents dollars. "Excusez-moi, je n'arrive pas à sourire. Je crois que c'est parce que je suis content." | He doesn't shout. He nods at the turrets, and his hands are shaking. "They fired. For us. Thirty years I've been lying to those machines, and the day I'm truly scared, they fire." He gives you three hundred dollars. "I can't smile just now. Forgive me. I'll have to learn the other kind."
 ? {&TOUR=1; &MORTS>=1} Il te compte trois cents dollars, ceux du village, puis il garde la main dessus. "Les tourelles ont tiré, et sans elles, on y passait tous. Seulement, elles ont tiré un peu tard." Il regarde du côté des croix. "Il m'en faudrait cent pour acheter des planches. On a des gens à enterrer. Je ne sais pas à qui je dois dire merci, ni à qui je dois en vouloir." | He counts out three hundred dollars, the village's own, then keeps his hand on them. "The turrets fired, and without them we'd all be dead. Only they fired a little late." He looks over at the crosses. "I'd need a hundred for planks. We've got people to bury. I don't know who I'm supposed to thank, or who I'm supposed to blame."
 ? {&MORTS>=1} Il te compte trois cents dollars, ceux du village, puis il garde la main dessus. "Il m'en faudrait cent pour acheter des planches. On a des gens à enterrer." Au-dessus de lui, les tourelles suivent un oiseau. "Ces pillards ne cherchaient que vous. Je vous ai dit de ne pas vous retourner trop vite. J'aurais dû vous dire d'aller vous battre plus loin." | He counts out three hundred dollars, the village's own, then keeps his hand on them. "I'd need a hundred for planks. We've got people to bury." The turrets are tracking a bird. "You were the only one they wanted. I told you not to turn around too fast. I should have told you to go and fight somewhere else."
-- . {&MORTS>=1; caps -100} Prenez les cent dollars, pour les planches. | Take the hundred dollars.
-- . {&MORTS=0} Merci. Remerciez tout le village. | Thank you.
-- . {&MORTS>=1; karma -10} Je suis désolé<^e>, mais je garde les trois cents. | I'm sorry, but I'm keeping the three hundred.
+- retour {iq 0; &MORTS>=1; caps -100} Prenez les cent dollars, pour les planches. | Take the hundred dollars.
+- retour {iq 0; &MORTS=0} Merci. Remerciez tout le village. | Thank you.
+- retour {iq 0; &MORTS>=1; karma -10} Je suis désolé<^e>, mais je garde les trois cents. | I'm sorry, but I'm keeping the three hundred.
 = fait3 {&RELAIS:=9; caps 150; xp 500}
 "Ailleurs", répète-t-il tout bas, et on dirait qu'il parle de la mer. "C'est le plus bel endroit du monde, ailleurs. Tenez, voilà cent cinquante dollars. S'ils étaient morts, on vous aurait donné le double. Mais vous comprenez, les gens se sont cotisés, et ils auraient bien aimé voir quelque chose." | Somewhere else. Loveliest place in the world, somewhere else. A hundred and fifty dollars: less than for a dead man, but you understand, there's no head to show.
-- . {} Je comprends. | I understand.
+- retour {iq 0} Je comprends. | I understand.
 = poison
 "QUELLE BELLE BETE !" La brahmine que tu amènes a l'oeil jaune, elle bave, et ses deux têtes regardent chacune de son côté. Il la regarde mieux, et il arrête de sourire. C'est la première fois que tu le vois faire. "Elle est malade. Et vous voulez que je la fasse descendre lundi, pour qu'ils la mangent tous." | "WHAT A FINE ANIMAL!" Her eye is yellow, and the two heads don't agree on the time. He stops smiling. It's the first time. "You want me to serve that downstairs."
 = poison2
@@ -103,7 +103,7 @@ Il ne crie plus, mais il a gardé l'habitude de surveiller les tourelles. "Ce so
 = geckos
 "QUELLE EXCELLENTE IDEE !" Puis, plus bas : "Il nous reste les vieux, ceux que la Confrérie refuse. La viande est dure, mais c'est du vrai gecko. On pourrait vous en livrer vingt par mois, et en échange, il nous faudrait des clous et une chaise. La Confrérie a pris les nôtres. Elle a dit qu'on souriait mieux debout." | "WHAT A SPLENDID IDEA!" Lower: "The old ones, the ones the Brotherhood turns down. They're tough, but they're real. Twenty a month, for nails and a chair. All the chairs we have left are for smiling."
 - . {&GECKOS:=1; xp 200} Marché conclu. Je vais le dire à Bertille. | It's a deal.
-- . {} Je vais d'abord lui en parler. | I'll mention it.
+- retour {iq 0} Je vais d'abord lui en parler. | I'll mention it.
 @ BOLEONA | Léonard, à la pompe | Léonard, at the pump | Pas la pompe ! Elle est déjà cassée ! | Not the pump! It's already broken! | town | Léonard | Léonard
 ! Un homme à genoux devant une pompe. Il lui parle doucement, et elle ne lui répond pas. | A man on his knees in front of a pump. He talks to it gently. It doesn't answer.
 * mort {x(global_var(694) == 5)}
@@ -115,6 +115,7 @@ La pompe est morte. C'est le joint qui a lâché. La Confrérie en a quatre cent
 = retour
 C'est toujours ce joint. Hier, j'ai essayé d'en faire un avec du pain. Ca a tenu une heure, et puis il a fallu tout démonter pour enlever les miettes. | Still the gasket. I tried bread. It held for an hour.
 ? {&JOINT=3} Colas m'a fait dire qu'il avait trouvé un joint, et qu'il vous l'avait donné pour moi. Je ne l'ai pas reçu. Il a dû se perdre en route. Ces petites choses-là, ça se perd facilement. | Colas sent word he'd found a gasket. That he'd given it to you. ... It never got here. It must have got lost. Little things like that get lost.
+% Tu voulais savoir autre chose ? Assieds-toi, si tu veux. | Was there something else you wanted to know? Sit down, if you like.
 + accueil,retour
 ~ repare/repare_non 13 0 {&PUITS=1} [Tailler un joint dans la semelle de ta botte.] | [Cut a gasket out of a boot sole.]
 - fils {&FILS=0} Vous regardez souvent du côté du bunker, on dirait. | You seem to look at the bunker a lot.
@@ -124,14 +125,14 @@ C'est toujours ce joint. Hier, j'ai essayé d'en faire un avec du pain. Ca a ten
 - . {} Je vous souhaite bon courage. | Good luck.
 = repare {&PUITS:=2; xp 300; karma 10}
 Ca tient. L'eau qui monte est brune, puis un peu moins brune, puis presque claire. Léonard boit dans ses mains, les yeux fermés. "Elle a un goût de cuir. Ca ne fait rien, elle est fraîche. Je vais aller chercher les petits." | It holds. The water comes up brown, then less brown. Léonard drinks, eyes closed. "Tastes of foot. That's the taste of freedom, I suppose."
-- . {} A votre santé. | Your health.
+- retour {iq 0} A votre santé. | Your health.
 = repare_non
 La semelle se déchire en deux. Il te reste une botte et demie, et Léonard te regarde avec l'air de quelqu'un qui a déjà essayé. | The sole tears. You've got a boot and a half left.
 - retour {} [Remettre ce qui reste de ta botte.] | [Put your boot back on.]
 - . {} On réessaiera plus tard. | Later.
 = joint {&PUITS:=3; xp 400}
 Ysolde te donne un vrai joint, tout neuf, avec son étiquette : "Pièce 0077. Ne pas utiliser." Léonard lit l'étiquette, puis il pose le joint. L'eau monte, tout de suite claire. "Dites-lui merci", dit-il. "Dites-lui aussi que j'ai fait le contraire de ce qui était écrit. Je pense que ça ne la fâchera pas." | Ysolde gives you a real gasket, brand new, with its label: "Item 0077. Do not use." Léonard reads the label, then fits the gasket. The water comes up, clear right away. "Tell her thank you," he says. "Tell her I did the opposite of what it said, too. I don't think she'll mind."
-- . {} Je crois même que ça lui fera plaisir. | I think she'll be glad, actually.
+- retour {iq 0} Je crois même que ça lui fera plaisir. | I think she'll be glad, actually.
 = fini
 Elle marche. Je n'ai plus de raison de venir, mais je viens quand même tous les matins. J'ai pris l'habitude de m'asseoir ici. On voit bien la porte du bunker. | It works. I still come in the mornings. I've got used to sitting here. You can see the door.
 ? {&PUITS=3; &JOINT=2} Elle marche. J'ai gardé l'étiquette que Colas avait mise sur le joint. Il a écrit : "Bien serrer." C'est ce que je lui disais, quand il était petit et qu'il m'aidait. | It works. I kept the label Colas had put on the gasket. He'd written: "Tighten well." That's what I used to tell him, when he was little and he helped me.
@@ -141,10 +142,10 @@ Elle marche. Je n'ai plus de raison de venir, mais je viens quand même tous les
 - . {} Je vous laisse. Profitez bien de l'eau. | Enjoy the water.
 = fils {&FILS:=1; xp 100}
 Il y a neuf ans, il manquait une brahmine, alors l'intendante a pris un homme à la place. C'était mon garçon, Colas. Il avait seize ans. Il est au niveau 1, et on ne l'a jamais revu. Si vous descendez, dites-lui que la pompe... Non. Dites-lui juste que je suis toujours là, le matin. | There was a brahmin missing, nine years ago. The quartermaster took a man. It was my boy. Colas. He was sixteen. We don't see him, he's on level 1. If you go down there, tell him the pump... no. Just tell him I'm still here, in the mornings.
-- . {} Je le lui dirai. | I'll tell him.
+- retour {iq 0} Je le lui dirai. | I'll tell him.
 = fils2 {&FILS:=3; xp 400; karma 10}
 "Et qu'est-ce qu'il a répondu ?" Tu le lui répètes. Il reste longtemps les mains posées sur la pompe. "Il mange chaud, alors. Bon. C'est bien." Il ne pleure pas. Il va chercher un deuxième tabouret, et il le met à côté du sien, tourné vers la porte du bunker. | What did he say? ... You tell him. He stands a long time with his hands on the pump. It's cold, it helps. "He's eating hot food, then. Well. That's good." He doesn't cry. He goes and gets a second stool, and sets it next to his own, facing the door.
-- . {} A demain matin, Léonard. | Good morning, Léonard.
+- retour {iq 0} A demain matin, Léonard. | Good morning, Léonard.
 = mort
 On dit qu'ils ont tous mangé de la même bête, en bas. Mon fils y était. Il s'appelait Colas, et il avait vingt-cinq ans. Je ne sais pas qui l'a amenée, cette bête. Si vous le savez, ne me le dites pas. | They say everybody ate from the same animal. My son was down there. His name was Colas. ... I don't know who brought that animal. If you know, don't tell me.
 ? {&FILS=3} Vous m'aviez dit qu'il mangeait chaud. Ca m'avait fait plaisir de le savoir. Maintenant, je pense à ce qu'il y avait dans l'assiette... J'ai laissé le deuxième tabouret à sa place. Je n'arrive pas à le ranger. | He was eating hot food. You told me so. I was glad. ... I've left the second stool out.
@@ -177,9 +178,11 @@ Je vous ai noté<^e> au crayon, dans mon carnet. Ca veut dire que je peux encore
 - . {} Personne. Je ne faisais que passer. | Nobody. Just passing.
 + retour
 - . {} Rien, finalement. Gardez votre gomme. | Nothing, after all. Keep your eraser.
-= combat {hostile}
-C'est dommage. Vous avez de très bonnes bottes, et elles sont exactement à ma taille. Je m'étais pourtant promis de vous laisser repartir avec. | Pity. Those are very good boots, and exactly my size. And I'd promised myself I'd let you leave in them.
-- . {} [Se battre.] | [Fight.]
+= combat
+"C'est dommage. Vous avez de très bonnes bottes, et elles sont exactement à ma taille. Je m'étais pourtant promis de vous laisser repartir avec." Autour de vous, les conversations se sont arrêtées. "Je vous ai seulement écrit<^e> au crayon, vous savez. Il est encore temps de gommer." | "Pity. Those are very good boots, and exactly my size. And I'd promised myself I'd let you leave in them." Around you, the talking has stopped. "I only have you down in pencil, you know. There's still time to rub it out."
+- . {hostile; fight} Ecrivez-le à l'encre. [Se battre contre tout le camp.] | Write it in ink. [Fight the whole camp.]
+- retour {iq 0} Gommez. Je voulais voir si vous aviez peur. | Rub it out. I wanted to see if you'd be scared.
+- . {iq 0} [Partir sans lui tourner le dos.] | [Leave without turning your back on him.]
 = peage {&RELAIS:=3; xp 500}
 "Des reçus ? Vous voulez dire qu'il y a des pillards, là-bas, qui tiennent une caisse, avec de la monnaie dedans, au même endroit tous les jours ?" Il referme son carnet, et c'est la première fois qu'il sourit. "Les gars ! On lève le camp. On va leur apprendre le métier, ou alors le leur prendre." | Receipts? Raiders who keep a till, with the change in it, same spot every day? He shuts his notebook. "Boys! We're breaking camp. We'll teach them the trade. Or take it off them."
 - . {} Bonne route. | Safe travels.
@@ -212,10 +215,10 @@ Je ne prends jamais rien sans savoir qui paie. Alors dites-moi : pour qui est-ce
 - . {} Je vous le dirai plus tard. | I'll let you know.
 = pacte_abri
 Encore des gens qui vivent sous la terre ? Mais cette vallée est un vrai gruyère ! Enfin, du moment qu'ils paient. Emmenez la brahmine au doyen du Tribut, le vieux qui sourit. C'est lui qui la donnera à la Confrérie, avec son tribut de lundi. De ma part, ils n'en voudraient pas. | A Vault. More people underground: this valley's a honeycomb. Fine. Walk the animal to the elder of Tribute. He's the one who gives it: from me, they wouldn't take it.
-- . {} A lundi, alors. | Monday.
+- retour {iq 0} A lundi, alors. | Monday.
 = pacte_moi
 La moitié, d'accord. Mais c'est moi qui compte, et je me sers en premier. Emmenez la brahmine au doyen du Tribut, le vieux qui sourit. C'est lui qui la donnera à la Confrérie, avec son tribut de lundi. De ma part, ils n'en voudraient pas. | Half. I do the counting, and I count first. Walk the animal to the elder of Tribute. He's the one who gives it: from me, they wouldn't take it.
-- . {} A lundi, alors. | Monday.
+- retour {iq 0} A lundi, alors. | Monday.
 = pacte
 Le doyen du Tribut n'a toujours pas reçu ma brahmine. Conduisez-la-lui avant lundi, et ne traînez pas. Avec ce que je lui ai donné, elle ne vivra pas jusqu'à mercredi. | Monday. The elder. Don't dawdle: she won't last till Wednesday.
 ? {&RELAIS=7} Ils l'ont mangée. Le mardi, on est entrés en marchant, sans tirer un seul coup de feu. Il y avait un très vieil homme qui dormait encore, entre deux fauteuils. On l'a laissé finir. J'ai mis votre moitié de côté. Comme prévu, j'ai compté en premier. | They ate her. Tuesday we walked in, as planned. An elder was still asleep: we let him finish. Here's your half. I counted first.
@@ -234,8 +237,8 @@ Mes gars sont déjà installés devant votre péage. Ils m'écrivent que la dame
 - . {} Bonne continuation. | Carry on.
 = dette
 "C'est l'abri qui leur doit cet argent ?" Il trace une colonne neuve, à la règle. "Bon. Je vous donne les neuf cents dollars tout de suite, et maintenant, c'est à moi que l'abri les doit, avec des intérêts par nuit de retard. Les Imprévus seront contents, et vous aussi. Et quelque part sous une colline, des gens viennent de se faire un ennemi très patient." | A Vault debt? He rules a new column, with a straightedge. "Nine hundred, paid right now. In exchange it's me the Vault owes, and I charge interest by the night. Your friends are happy, you're happy, and somebody under a hill has just made a patient enemy."
-- . {$PRUD:=3; caps 900; xp 500; karma -5} Marché conclu. | Sold.
-- . {} Finalement, gardez vos colonnes. | Keep your columns.
+- retour {iq 0; $PRUD:=3; caps 900; xp 500; karma -5} Marché conclu. | Sold.
+- retour {iq 0} Finalement, gardez vos colonnes. | Keep your columns.
 = ecritures
 A la Cité de l'Abri. J'étais né du mauvais côté du mur, mais j'avais une belle écriture, alors on m'a mis aux registres du Centre de répartition des domestiques. Un jour, j'y ai trouvé une erreur : quelqu'un était sorti deux fois. C'était mon frère. La première fois, il s'était enfui. Je suis parti le soir même, avec le registre. C'est celui-ci, j'ai seulement gratté la couverture. | Vault City. I was born on the wrong side of the wall, but I wrote a straight line. They put me on the ledgers at the Servant Allocation Center. In, out, output. One day I found a mistake: one name entered twice, under "out". It was my brother. The first time, he'd run away. I left with the book. This is the one. I scraped the cover.
 - retour {} Et depuis, vous continuez à compter. | And you're still counting.

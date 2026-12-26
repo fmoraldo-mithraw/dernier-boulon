@@ -26,16 +26,16 @@ Elle est de 2077. L'étiquette dit "Edition limitée", et personne n'a jamais su
 - retour {} Une autre fois. | Some other time.
 = pari_ok {&VERRE:=1; xp 400; give 125 1}
 Tes dés à toi ne sont pas pipés, et Gaston n'avait jamais vu ça. Il décroche la bouteille, il l'ouvre, il la renifle et il goûte. "C'est de l'eau", dit-il. Il goûte encore. "Elle est bonne, remarque." Il te sert une bière pour cacher son visage, puis il remplit la bouteille au robinet et la raccroche à son clou. "Tu le diras à personne, hein ? Il y en a qui viennent ici rien que pour elle." | Your dice roll honestly. Gaston has never seen that before. He takes down the bottle, opens it, sniffs, tastes. "It's water." A silence. "It's good." He pours you a beer to hide his face, and refills the bottle from the tap. Nobody will know.
-- . {} Promis. C'est une édition limitée. | Limited edition.
+- retour {iq 0} Promis. C'est une édition limitée. | Limited edition.
 = pari_non {caps -100}
 Il gagne, et il prend un air désolé qu'il a eu quarante ans pour mettre au point. "C'est pas moi, c'est la bouteille. Je crois qu'elle veut pas partir." Tes cent dollars tombent dans un tiroir, qui a l'air très plein. | He wins. He looks sorry about it; he's had years to practice. "It's the bottle. It wants to stay." A hundred dollars drop into a drawer that sounds very full.
-- . {} Elle a du caractère, cette bouteille. | It's got character.
+- retour {iq 0} Elle a du caractère, cette bouteille. | It's got character.
 = pari_vol {&VERRE:=2; xp 300; karma -5; give 125 1}
 Personne n'a rien vu, et elle est à toi. Une fois dehors, tu l'ouvres, et tu goûtes : c'est de l'eau. Elle est bonne, d'ailleurs. Le lendemain, une autre bouteille est accrochée au même clou, avec la même poussière dessus. Il doit en avoir toute une caisse. | It's yours. Outside, you open it: water. You drink. It's good. Next day another bottle hangs from the same nail, with the same dust. He's got a crate of them.
 - . {} [Se consoler avec la bière prise au passage.] | [Keep the beer, at least.]
 = pari_vu
 Son torchon claque sur ta main, et il n'a même pas tourné la tête. "Ca fait quarante ans que j'essuie ce verre. Tu crois vraiment que c'est le verre que je regarde ?" | His rag snaps across your hand; he never turned his head. "Forty years I've been wiping the same glass. You think I'm watching the glass?"
-- . {} Tu as de bons réflexes. | Good reflexes.
+- retour {iq 0} Tu as de bons réflexes. | Good reflexes.
 = bruits
 Rien du tout. C'est calme, en ce moment. Quand c'est calme, je rince. Et quand il y a du grabuge, je rince aussi, mais accroupi. | Nothing. It's quiet. When it's quiet, I rinse.
 ? {x(global_var(694) == 5)} Le bunker de la Confrérie est tombé, à ce qu'il paraît, et c'est à cause d'une vache. Quand on a appris ça, tout le monde a levé son verre. Comme on savait pas si c'était pour les plaindre ou pour les autres, on l'a levé deux fois. | Bunker's fallen, they say. A cow did it. We raised our glasses. Didn't know who to, so we raised them twice.
@@ -79,7 +79,7 @@ Le 22 octobre ? On était complet, et on a dansé jusqu'à deux heures du matin.
 - . {} Bonne soirée, madame. | Good evening.
 = ardoise {&PRADEL:=2; xp 400; karma 10}
 Elle pose l'argent sur le comptoir, elle décroche l'ardoise, elle crache dessus et elle frotte. Plus d'un siècle et demi s'en va d'un seul coup de manche. Au fond de la salle, un vieux monsieur se lève. "La même chose que moi pour <monsieur^mademoiselle>", dit-il, et sa voix se casse un peu. "Et vous le mettrez sur mon ardoise." | She lays the money on the counter. She takes down the slate, spits on it, rubs. A century and a half goes in one swipe of the sleeve. At the back of the room an old gentleman gets to his feet. "The same for the <gentleman^young lady>," he says, and his voice cracks. "Put it on my tab."
-- . {} Sans les intérêts, cette fois. | No interest.
+- retour {iq 0} Sans les intérêts, cette fois. | No interest.
 = q1
 Cent soixante-cinq dollars, un par année. Monsieur Pradel me répond toujours qu'il n'a que des tickets de rationnement. Il les a tous gardés, bien rangés dans son portefeuille. Ils sont périmés depuis très longtemps. Mais ici, on évite de dire ça de quelqu'un. | A hundred and sixty-five dollars, one per year. Mister Pradel says all he's got is ration stamps. He kept them. They've expired. So has he, technically.
 - ardoise {c>=165; caps -165} Je la paie. Voilà 165 $. | I'll pay it. Here's $165.

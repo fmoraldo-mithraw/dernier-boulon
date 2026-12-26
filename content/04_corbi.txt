@@ -16,7 +16,7 @@ Dites-moi vite ce que vous voulez. Je suis sur le point de découvrir quelque ch
 % Oui, oui, et ensuite ? Parlez, ça ne me dérange pas, je prends des notes. | Yes, yes. And then? Talk while I write.
 + accueil,retour
 - grosse {$RATS>=1} Le rat géant de la cave, la Grosse, c'était à vous ? | Was Big Mama one of yours?
-- serenite {} Sur quoi travaillez-vous, en ce moment ? | What are you working on?
+- serenite {$DOSE!=5} Sur quoi travaillez-vous, en ce moment ? | What are you working on?
 - dose {$DOSE=0; $PROG<11} Vous n'auriez pas du travail pour moi ? | Got any work for me?
 - fait {$DOSE=2} C'est fait, j'ai versé la fiole dans le puits. | The vial's in the well.
 ~ menti/capteur 14 -20 {$DOSE=1; take %FIOLE 1} C'est fait, j'ai versé la fiole dans le puits. [Mentir.] | The vial's in the well. [Lie.]
@@ -27,12 +27,12 @@ Dites-moi vite ce que vous voulez. Je suis sur le point de découvrir quelque ch
 - . {} Je vous laisse à vos recherches. | I'll let you get on with it.
 = gouter
 Ah non, ne buvez pas ça, c'est un échantillon ! ... <Il^Elle> l'a bu. <Il^Elle> a même tout bu. ... <Il^Elle> a l'air content<^e>. L'ennui, c'est qu'<il^elle> avait déjà cet air-là en entrant, alors je ne peux rien en conclure. | No, we don't drink that. ... <He^She> drank it. All of it. ... <He^She> looks happy. How would we tell?
-- . {} Glou. | Glug.
+- retour {iq 0} Glou. | Glug.
 = delmas {give %FICHE 1; $FICHE:=2; xp 200}
 Delmas ? C'est ma meilleure source ! Les autres opérateurs écrivent : "Le sujet semble attaché à son fils." Elle, elle en fait neuf pages, elle explique pourquoi, et grâce à elle, on sait exactement quoi leur prendre. Tenez, voilà sa fiche, tout est noté dedans. Elle ne m'a jamais demandé à quoi servait son travail. | Delmas! My best source! The others write: "Subject appears attached to his son." She writes nine pages, and we know exactly what to take. Here, her form. She's never asked to see it. The good ones are always so modest.
 ? {$DOSE=5} Delmas... Elle écrivait neuf pages sur ces gens parce qu'elle les aimait bien, et moi, je m'en servais pour souligner ce qu'il fallait leur prendre. Tenez, voilà sa fiche. Dites-lui que c'était pour la science. ... Non, tout compte fait, ne lui dites pas ça. | Delmas... She wrote nine pages, and I underlined what to take from them. Here, her form. Tell her it was science. No. Don't tell her that.
-- . {} Elle croit que ses rapports les protègent. | She thinks she's protecting them.
-- . {} [Prendre la fiche sans rien dire.] | ...
+- retour {iq 0} Elle croit que ses rapports les protègent. | She thinks she's protecting them.
+- retour {iq 0} [Prendre la fiche sans rien dire.] | ...
 = grosse
 R-1 ? Bien sûr qu'elle était à moi, il m'a fallu vingt ans d'élevage pour l'obtenir ! Je voulais mesurer le courage d'un village face à un animal un peu trop gros. Le résultat, c'est qu'ils ont fermé la porte de la cave à clé. J'en ai tiré un article d'une demi-page, c'est mon plus court. | R-1! Twenty years of breeding! She was meant to measure a village's courage against a slightly oversized animal. Result: they locked the door. It's my shortest paper.
 - retour {} C'est passionnant. | Fascinating.
@@ -54,23 +54,24 @@ Je préfère dire que nous les accompagnons. Avant, ces gens-là se seraient bat
 - . {} Non, trouvez quelqu'un d'autre. | I'll pass.
 = dose_ok
 La voilà. Vous la videz dans le puits, au milieu du village, et surtout pas dans votre gourde. Votre prédécesseur en a bu une gorgée en route, et après ça, il a trouvé que tout allait bien. Même quand il est arrivé au bord du ravin. | Into the well, in the middle of the village. Not into your flask. The last fellow decided everything was fine. Even the ravine.
+- retour {iq 0} J'ai encore une question. | I have one more question.
 - . {} J'y vais. | On my way.
 = fait {$DOSE:=4; caps 300; xp 300; karma -30}
 C'est merveilleux ! Voilà vos trois cents dollars, vous les avez bien gagnés. Et si jamais vous avez des remords, dites-le-moi : il me reste un fond de fiole. | Wonderful! Here are your three hundred dollars. If you feel any remorse, I have a few drops left.
-- . {} Ca ira, merci. | I'll manage.
+- retour {iq 0} Ca ira, merci. | I'll manage.
 = menti {$DOSE:=4; caps 300; xp 350; karma 10}
 C'est merveilleux ! Mes capteurs n'indiquent aucun effet pour le moment. Remarquez, ils n'ont jamais rien indiqué du tout, alors je ne vais pas m'inquiéter pour ça. Voilà vos trois cents dollars. | Wonderful! The sensors show no effect, but then they never have, so... Here are three hundred dollars.
-- . {} C'est beau, la science. | Science is beautiful.
+- retour {iq 0} C'est beau, la science. | Science is beautiful.
 = capteur {give %FIOLE 1}
 C'est curieux, parce que le capteur du puits me dit que non. Et puis, votre poche tinte quand vous marchez, exactement comme une fiole pleine. Alors reprenez-la, retournez là-haut, et cette fois, versez-la. | The sensors say otherwise. And your pocket is clinking. Take it back and try again.
-- . {} Zut. | Damn.
+- retour {iq 0} Zut. | Damn.
 = science
 Un problème ? Dans mes courbes à moi ? Eh bien, montrez-moi ça. Mais je vous préviens, le dernier statisticien qui m'a fait une remarque est reparti en pleurant. | A problem? In MY charts? Show me. I warn you, I once made a statistician cry.
 - science2 {} Vos deux groupes, le traité et le témoin, boivent au même puits. | Your control group drinks from the same well as your test group.
 - retour {} Non, rien. J'ai dû mal lire. | Nothing. Forget it.
 = science2 {$DOSE:=5; xp 750; karma 20}
 Il regarde la courbe, puis le plan du village, puis encore la courbe. "Le même puits... Alors mes quarante-deux articles ne valent rien. Quarante-deux !" Il s'assoit par terre, au milieu des fioles. "J'arrête tout. Je veux bien empoisonner des gens pour la science, mais pas pour des résultats impubliables. Il y a des limites." | He looks at the chart. Then at the well. Then at the chart. "... Forty-two papers. Forty-two!" He sits on the floor. "I'm stopping everything. I won't poison people for unpublishable results. There are limits."
-- . {} C'est la première que je vous vois. | That's your first one.
+- retour {iq 0} C'est la première que je vous vois. | That's your first one.
 = fini
 Ne me dérangez pas, s'il vous plaît. J'écris mon quarante-troisième article, pour expliquer que les quarante-deux premiers étaient faux. J'ai déjà le titre : "Oups". | Don't talk to me. I'm writing a forty-third paper. It's called "Oops".
 - delmas {&LECTEU=1; $FICHE=1} Avant que je parte, que faisiez-vous des rapports d'Iris Delmas ? | One last thing. Iris Delmas's reports?

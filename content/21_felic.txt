@@ -40,6 +40,7 @@ Parce qu'il tousse. Ici, quand une personne se met à tousser, c'est qu'elle a c
 - retour {} A vos souhaits. | Bless you.
 = tousse {$LAZ:=2; xp 100}
 Parlez plus bas ! ... Si les autres l'apprennent, je dormirai ce soir à côté de Lazare. L'ab... je veux dire, le Ciel a sûrement un remède contre cette toux. Trouvez-m'en un flacon, et je vous en donne six cents dollars. Un seul suffira. Pour Lazare, ce serait du gaspillage. | Keep your voice down! ... If the others find out, I'll be sleeping next to him. The Vault... Heaven must have a cure. Six hundred dollars for one bottle. Just the one: for Lazare it would be a waste.
+- retour {iq 0} Je voulais aussi parler d'autre chose. | There's something else I wanted to talk about.
 - . {} Je vais voir ce que je peux trouver. | I'll see what I can find.
 = remede
 Vous l'avez ? Alors donnez-le-moi, vite, avant que l'office commence. | Give it to me. Quickly, before the service.
@@ -52,10 +53,10 @@ Vous n'oseriez pas faire une chose pareille. Vous êtes beaucoup trop bien élev
 - remede {} Et ce flacon, vous le voulez, oui ou non ? | So do you want this vial or not?
 = vendu
 Elle boit le flacon d'un trait, et elle respire enfin. "Vous voyez ? La foi guérit. Il faudra le dire à Lazare, cela lui fera du bien." Elle va cacher le flacon vide sous l'autel, à côté de plusieurs autres. | She drinks, and breathes. "You see? Faith heals. Somebody should tell Lazare." She hides the empty bottle under the altar, with the others.
-- . {} Ce n'était donc pas le premier. | So there were others.
+- retour {iq 0} Ce n'était donc pas le premier. | So there were others.
 = rentre {take %REMEDE 1; $LAZ:=5; xp 700; karma 25}
 Très bien. Nous dirons qu'il a fini par mériter : c'est toujours possible, quand on y met un peu de pression. Mais nous partagerons le flacon, Lazare et moi. Il en restera bien assez pour lui au fond. | Very well. We'll say he finally deserved it. It's always possible, with a little pressure. Split the bottle in two, there's more than enough left for him.
-- . {} Vous êtes trop bonne. | You're too kind.
+- retour {iq 0} Vous êtes trop bonne. | You're too kind.
 = origine
 Vraiment ? ... Eh bien, c'est que Dernier Boulon le méritait moins que nous. Vous voyez, quand on y réfléchit, tout finit par s'expliquer. | Really? ... Then Last Bolt deserved it less than we did. You see: everything makes sense.
 - retour {} Rien ne vous arrête, vous. | Nothing stops you, does it?
@@ -68,12 +69,12 @@ Nous avons eu un dimanche sans caisses. Un seul ! Aussitôt, les plus pieux ont 
 - . {} Vous pourriez aussi vous mettre à travailler. | You could work.
 = chasses
 Par les plus maigres. Ils avaient l'air d'avoir quelque chose à se reprocher. | The thinnest. They looked like they had something on their conscience.
-- . {} C'était la faim, madame. | That's hunger.
-- . {} Et les gros sont toujours innocents, bien sûr. | The fat ones are always innocent.
+- retour {iq 0} C'était la faim, madame. | That's hunger.
+- retour {iq 0} Et les gros sont toujours innocents, bien sûr. | The fat ones are always innocent.
 = vote
 Sans lui ? Elle ne rit pas, elle fait ses comptes. "Il ne parlerait plus à table. Il ne demanderait plus à lire ce qu'il signe. Il ne tousserait pas non plus..." Elle s'arrête. "C'est une très bonne idée. Il faudrait seulement qu'elle vienne de quelqu'un qui n'est rien du tout, et je ne vois que vous. Allez donc le lui annoncer." | Without him? She isn't smiling: she's calculating. "He'd stop talking at dinner. He'd stop asking to read what he signs. He wouldn't cough..." She stops. "The idea would have to come from somebody who's nobody. You're the obvious choice. Go and tell him."
 - . {&COSTUM:=1; xp 150} J'y vais. | I'm on my way.
-- . {} Trouvez <un autre messager^une autre messagère>. | I'd rather not be the messenger.
+- retour {iq 0} Trouvez <un autre messager^une autre messagère>. | I'd rather not be the messenger.
 + accueil
 - ton_moque {} Et vos bottes à vous, elles ont déjà touché le sol ? | And your boots, have they ever touched the ground?
 - ton_humble {} C'est très beau, chez vous, madame. | It's very beautiful here, ma'am.

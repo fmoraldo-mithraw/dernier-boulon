@@ -12,6 +12,7 @@ Vous avez bonne mine, aujourd'hui. C'est dommage. Enfin, je veux dire que c'est 
 ? {&TOMBE=3} Un gars est passé me proposer des combinaisons bleues, avec un numéro dans le dos. Je lui ai demandé d'où elles venaient, et il m'a dit : d'un village très calme. Vous savez, un fossoyeur reconnaît ses clients. Même quand il n'y a plus personne dedans. | A fellow came by selling blue jumpsuits. Numbered. I asked where he got them. He said: a quiet village. A gravedigger knows his customers, you know. Even empty ones.
 ? {&SEAU=4} L'eau est passée à deux dollars le seau, et cette semaine, j'ai creusé trois trous de plus que d'habitude. Je ne dis pas que l'un vient de l'autre. Moi, je creuse, c'est tout ce qu'on me demande. | Water's at two dollars. I've dug three more holes than usual. I don't draw conclusions: I dig.
 ? {$RAID=1; x((game_time / 864000) - global_var($RAIDJ) >= 1)} Les Imprévus sont passés chez nous. C'était du travail très propre, daté et signé. J'ai enterré deux personnes qui tenaient encore leur reçu à la main, et je le leur ai laissé. | The Contingencies came through. Clean work, dated and signed. I buried two receipts with their owners.
+% Autre chose ? Prenez votre temps. Mes clients ne sont jamais pressés. | Anything else? Take your time. My customers are never in a hurry.
 + accueil,retour
 - debout {&TROIS=1; &FOSSO=0} Aux Pas-Encore, il y a un mort debout, dans une file. | In the Not-Yets there's a dead man standing in a line.
 - botte {&CINQBO=1; $BOTTE>=1; $BOTTE<3; &BOTIN=0} Il ne vous resterait pas une botte ? Une seule ? | Would you have a boot left over? Just one?
@@ -40,7 +41,7 @@ Tu suis la trace de la roue jusqu'à la porte de derrière de Bertille. La broue
 - . {} N'allez pas manger là-bas aujourd'hui. | Skip it today.
 = trouve {$IGUA:=3; caps 150; xp 500; karma 10}
 Il s'assied au bord d'un trou. "Mais j'y mange tous les midis... Quand Raymond était encore en vie, il me disait toujours : Anselme, un jour, tu finiras par me digérer." Il compte tes cent cinquante dollars, puis il les recompte, pour gagner du temps. "C'est vrai que je l'avais trouvé un peu sec." | He sits down on the edge of a hole. "I eat there every day. Raymond told me, before he went: Anselme, some day you'll have me for lunch." He counts out the money, then counts it again. "He was a bit dry, come to think of it."
-- . {} Toutes mes condoléances. | My condolences.
+- retour {iq 0} Toutes mes condoléances. | My condolences.
 = fini
 Tout le monde est au courant, maintenant. Les gens se sont fâchés, ils ont crié, et puis quelqu'un a demandé si Bertille comptait baisser ses prix. Elle les a baissés. Depuis, elle et moi, on partage les morts : j'enterre le haut, et elle garde le bas. | Everybody knows. People got angry, there was shouting, and then somebody asked if she was going to lower her prices. She did. Now we split the dead: I bury the top half, and she keeps the bottom.
 - . {} Le bon sens finit toujours par l'emporter. | Common sense always wins.
@@ -52,10 +53,10 @@ Ils restent, maintenant ! Ca fait neuf jours que le vieux Tobias n'a pas bougé 
 - . {} C'est un bon locataire. | He's a good tenant.
 = botte {&BOTIN:=1; xp 100}
 Une seule ? Il ouvre une caisse. Il y en a une vingtaine, toutes cirées, et rangées par taille. "Celle-ci était au vieux Tobias. Elle est comme neuve, il ne marchait jamais beaucoup. L'autre, c'est un chien qui l'a prise." Il l'enveloppe dans du papier. "D'habitude, je les garde, je ne sais pas trop pourquoi. Au cas où ils reviendraient les chercher, je suppose." | Just one? He opens a crate. There are about twenty, polished, sorted by size. "This one's Tobias. He died with both, but then there was the dog. It's a very good boot, he never walked much." He wraps it in paper. "I usually keep them. I don't know why. In case they come back."
-- . {} Celle-ci va remarcher. | It'll walk again.
+- retour {iq 0} Celle-ci va remarcher. | It'll walk again.
 = debout {&FOSSO:=1; xp 150}
 Debout ? Et depuis combien de jours ? Le pauvre homme, il doit être fatigué. Il met sa veste du dimanche. "Je prends la pelle courte, et j'y vais. Ne leur dites pas que je suis fossoyeur, ça fait fuir les gens. Dites-leur que quelqu'un de la famille vient le chercher. Avec moi, à la fin, c'est toujours un peu vrai." | On his feet? For how many days? Poor man, he must be tired. He puts on his jacket, the Sunday one. "I'll take the short shovel. Don't tell them I'm a gravedigger, it scares people off. Say I'm family. In the end it's always a little bit true."
-- . {} Il vous attend. | He's waiting for you.
+- retour {iq 0} Il vous attend. | He's waiting for you.
 + fini,tait,rats
 - debout {&TROIS=1; &FOSSO=0} Aux Pas-Encore, il y a un mort debout, dans une file. | In the Not-Yets there's a dead man standing in a line.
 - botte {&CINQBO=1; $BOTTE>=1; $BOTTE<3; &BOTIN=0} Il ne vous resterait pas une botte ? Une seule ? | Would you have a boot left over? Just one?
@@ -92,13 +93,13 @@ Tu te rends compte ? Du rat, dans MES brochettes ! Et le pire, c'est que les gen
 - . {} Je n'ai plus faim. | I've lost my appetite.
 = affame {mark 0; give 81 1}
 Toi, au moins, tu poses pas de questions. J'aime bien ça. Tiens, prends un bâton, c'est pour moi. Et si ça crie, c'est que c'est frais. | You don't ask questions. I like that. Here, have a stick. If it screams, it's fresh.
-- . {iq 0} Miam ! | Yum!
+- retour {iq 0} Miam ! | Yum!
 = achat
 Et voilà, bon appétit. Si tu tombes sur un bouton, tu me le rapportes, je les recouds. | There you go. If you bite on a button, bring it back: I sew them on again.
-- . {} Euh... D'accord. | Right.
+- retour {iq 0} Euh... D'accord. | Right.
 = vault
 Pour l'abri ? Des gens qui ont jamais vu un iguane de leur vie ? Mais c'est la clientèle idéale ! Tiens, en voilà trois, et bien cuites. | Three for the Vault? People who've never seen an iguana? Why, that's the perfect customer!
-- . {} Ils vont adorer. | They'll love it.
+- retour {iq 0} Ils vont adorer. | They'll love it.
 = iguane
 C'est parce que c'est une bête très discrète. | They're very shy animals.
 - accuse {$IGUA=1; $IGUA:=2; xp 150} Tes iguanes viennent du cimetière. Il manque des morts à Anselme. | These ones come from the graveyard. Anselme counts his dead, and he's short.
@@ -114,20 +115,20 @@ Elle retourne une brochette. "Et alors ? Quand ils étaient vivants, ils se plai
 - . {} Anselme va être content de l'apprendre. | Anselme will be glad to know.
 = part
 Ah, voilà quelqu'un de pratique ! Tiens, le compte y est. Et si jamais il t'arrive malheur un jour, t'inquiète pas : tu seras pas gâché<^e>. | Now there's a practical mind. Here. And if anything should ever happen to you, don't you worry: you won't go to waste.
-- . {} Ca me touche beaucoup. | I'm touched.
+- retour {iq 0} Ca me touche beaucoup. | I'm touched.
 = rat_ok {$IGUA:=5; xp 600; karma 20}
 Tu veux que je serve du rat, et que j'écrive "iguane" ? Mais c'est malhonnête ! ... Remarque, je garde mes vingt dollars, et la viande arrive toute seule en trottant. Bon, d'accord. Mais les gens ont droit à la vérité : je leur dirai que c'est du chien. | Rat, and I call it "iguana"? But that's dishonest! ... Twenty dollars a stick, and the meat walks in by itself. All right. But people have a right to the truth: I'll tell them it's dog.
 ? {$RATS>=2} Tu veux que je serve du rat, et que j'écrive "iguane" ? Mais c'est malhonnête ! ... Remarque, je garde mes vingt dollars, et personne viendra me réclamer la viande. Bon, d'accord. Mais les gens ont droit à la vérité : je leur dirai que c'est du chien. | Rat, and I call it "iguana"? But that's dishonest! ... Twenty dollars a stick, and nobody's coming to claim the meat. All right. But people have a right to the truth: I'll tell them it's dog.
-- . {} Ton honnêteté te perdra. | That honesty will be the end of you.
+- retour {iq 0} Ton honnêteté te perdra. | That honesty will be the end of you.
 = rat_non
 Du rat ? Mais j'ai une réputation, moi ! Les gens me font confiance. Il y en a même qui mangent ici depuis des années, et le jour où ils sont plus là, leur famille continue à venir. | Rat? I've got a reputation! People trust me. Some even come as a family, and leave separately.
-- . {} Je n'en doute pas. | I don't doubt it.
+- retour {iq 0} Je n'en doute pas. | I don't doubt it.
 = gecko
 Du gecko ? Du VRAI gecko ? Elle lâche sa brochette. "Ma mère en faisait, avec de l'ail. Je lui avais juré que je ferais jamais autre chose. Et puis il y a eu cet hiver, on avait plus rien, et Raymond est mort devant ma porte." Elle s'essuie les yeux avec son torchon plein de graisse. "C'est l'oignon. Quoi, j'ai pas d'oignon ? C'est quand même l'oignon." | Gecko? REAL gecko? She drops her skewer. "My mother made it. With garlic. I swore to her I'd never make anything else, and then there was that winter, and Raymond died on my doorstep." She wipes her eyes with the grease rag. "It's the onion. There's no onion? It's still the onion."
-- . {} Refais-le avec de l'ail, alors. | With garlic, then.
+- retour {iq 0} Refais-le avec de l'ail, alors. | With garlic, then.
 = traiteur {&LIVRAI:=1; xp 150}
 Sous l'usine ? Mais il y a rien, sous l'usine... Quarante-trois ? Elle compte ses bâtons. "Je te demande pas pour qui c'est. Moi, je demande jamais qui, ni pour ceux qui mangent, ni pour les autres. Dis à ton cuisinier que je laisserai le panier sur la trappe, et que je veux qu'il me rende les bâtons." | Under the factory? There's nothing under the factory. ... Forty-three? She counts her sticks. "I'm not asking who. I never ask who, in either direction. Tell your cook I'll leave the basket on the hatch, and I want my sticks back."
-- . {} Il les lavera. | He'll wash them.
+- retour {iq 0} Il les lavera. | He'll wash them.
 + retour,fini,complice,rats
 - recette {$IGUA>=3} Elle te vient d'où, ta recette ? | Where'd you get the recipe?
 = recette
@@ -149,18 +150,19 @@ Il brille toujours, au bout de la rue, et toute la nuit ! On ne ferme plus l'oei
 % Parlez plus bas, il pourrait nous entendre. Vous disiez ? | Keep your voice down. You were saying?
 + accueil,retour
 - plainte {$GOUL=0; $GOUL:=1} Et vous voulez qu'il s'en aille, c'est ça ? | And you want him gone?
-- loyer {$GOUL>=1} Est-ce qu'il vous a déjà fait du mal ? | Has he done you any harm?
+- loyer {$GOUL<3; $GOUL>=1} Est-ce qu'il vous a déjà fait du mal ? | Has he done you any harm?
 - eclaire {$GOUL=2} A la Fosse, les gens paieraient pour avoir une rue éclairée. | In the Den, people would pay to have a street with lighting.
 - . {} Essayez de dormir quand même. | Good night anyway.
 = plainte
 Moi ? Mais pas du tout ! C'est la rue qui le veut, la rue a voté. Nous avons réuni cent dollars, pour la personne qui accepterait d'aller lui parler. Gentiment, bien sûr. Avec une arme, mais gentiment. | Me? Not at all! It's the street. The street took a vote. There's a hundred dollars for whoever has a word with him. Nicely. With a gun, but nicely.
+- retour {iq 0} Avant de partir, encore une chose. | Before I go, one more thing.
 - . {} J'irai lui parler. | I'll go talk to him.
 = loyer
 Du mal ? Il paie son loyer trois fois le prix, il répare nos toits sans qu'on le lui demande, et il ne mange presque rien. Vous trouvez ça normal, vous ? C'est bien la preuve qu'il a quelque chose à se reprocher. | Harm? He pays triple for that house, he fixes our roofs and he hardly eats. If that's not a guilty conscience, I don't know what is.
 - retour {} C'est imparable. | Airtight.
 = eclaire {$GOUL:=4; caps 100; xp 500; karma 20}
 Eclairée... Mais c'est vrai, ça ! Si on le met au carrefour, on n'a plus de voleurs, et plus de geckos non plus. Et on pourrait faire payer ceux d'en face ! Bon, qu'il reste, le pauvre homme. On n'est pas des sauvages. On va juste lui augmenter un peu son loyer. Et voilà vos cent dollars, puisque vous lui avez parlé. | Lighting... For free? ... Hold on. Stand him in the middle of the street, and no more thieves, no more geckos. And we charge the folks across the way! Let the poor man stay. We've got hearts. We'll just put his rent up. And here's your hundred dollars, seeing as you talked to him.
-- . {} C'est très humain de votre part. | How very human.
+- retour {iq 0} C'est très humain de votre part. | How very human.
 = parti
 Il est parti ! Enfin ! Seulement, maintenant, il fait noir, et la nuit, les gens se servent. On m'a déjà pris mon seau, mes bottes et ma porte. Dites, vous ne sauriez pas où on peut trouver une autre goule ? | Gone! At last! Only now it's dark. They took my bucket, my boots and my door. You wouldn't know where a person can get a ghoul?
 - . {} A Gecko, il paraît qu'il y en a beaucoup. | In Gecko, I hear.
@@ -211,8 +213,8 @@ Il veut rajuster sa cravate, et elle lui reste dans la main. "Et ils sont combie
 - retour {} Ils ont surtout des frites. | Mostly they have french fries.
 = ouvert {once 6 300}
 A n'importe qui ? Même sans RECU ? Il s'assoit, sa serviette sur les genoux. "Mais alors, qu'est-ce que j'ai vendu, moi, pendant deux ans ?" | Open? To everybody? Without a RECEIPT? ... Then what was it I sold?
-- . {} Une très belle porte. | A very fine door.
-- . {} La plante verte est en plastique, vous savez. | The potted plant is plastic.
+- retour {iq 0} Une très belle porte. | A very fine door.
+- retour {iq 0} La plante verte est en plastique, vous savez. | The potted plant is plastic.
 = treize
 L'Abri 13 ! C'était un de mes collègues qui vendait celui-là. Il avait mille lits, et il a vendu mille places. Vous vous rendez compte ? Pas une de plus ! C'était un amateur. | Vault 13! A colleague of mine sold those. A thousand spots, and a thousand beds. An amateur.
 - retour {} Il n'a sûrement pas eu de plaque. | He never got the plaque.
@@ -238,7 +240,7 @@ Je suis utile ! Ils m'ont installé au carrefour, et le soir, les gens viennent 
 - . {} Continuez de briller. | Shine on.
 = registre {$BILL:=2; &CARNET:=1; xp 300}
 Mais c'est madame Vasseur ! Un contrat familial, payé d'avance. Il sort un carnet et il tourne les pages avec un ongle qui ne tient plus très bien. "Elle m'a écrit le 24 octobre, le lendemain des bombes. Elle voulait le nom du monsieur qui l'avait laissée passer devant lui, pour le remercier. Seulement, je n'avais pas son adresse. Ce jour-là, il ne restait plus beaucoup d'adresses." | Why, that's Mrs. Vasseur! A family contract, paid in advance. He takes out a notebook and turns the pages with a fingernail that isn't holding on very well. "She wrote to me on October 24, the day after the bombs. She wanted the name of the gentleman who let her go ahead of him, so she could thank him. But I didn't have his address. There weren't many addresses left, that day."
-- . {} Moi, je sais où il habite. | I know where he lives.
+- retour {iq 0} Moi, je sais où il habite. | I know where he lives.
 = samedi
 Il y en a une. C'était une famille très bien, avec un jardin et quatre enfants. Le père avait déjà le stylo à la main, et la mère a dit qu'il fallait y réfléchir, que c'était une somme. J'aurais dû insister, on nous apprenait à insister. Mais ils venaient de m'offrir un café. Alors j'ai répondu : "Prenez votre temps, l'offre court jusqu'à samedi." C'était ce samedi-là, vous savez. Celui des bombes. | Just one. Lovely family, with a yard. Four children. The father had the pen in his hand, and the mother said: we ought to think it over, it's a lot of money. I should have pushed, they taught us to push. But they'd just given me a cup of coffee. So I said: take your time, the offer's good till Saturday. ... It was the right Saturday, you know. That one.
 - retour {} Vous ne pouviez pas savoir. | You couldn't have known.

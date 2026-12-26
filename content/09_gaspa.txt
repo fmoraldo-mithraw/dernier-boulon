@@ -27,7 +27,7 @@ Ca peut s'arranger, je connais quelqu'un au tableau électrique. Pour trois cent
 - retour {} C'est cher payé, pour du noir. | Darkness is expensive.
 = panne_ok
 C'est entendu. J'ai même misé sur "dans cinq minutes", à quarante contre un, donc la panne aura lieu, je vous le garantis. Vous n'aurez pas à vous soucier de Bruno : il dormait déjà avec la lumière. | I just bet on "five minutes from now", at forty to one. Bruno was asleep. He still is, but in the dark it's less of an issue.
-- . {} C'est un plaisir de travailler avec des professionnels. | I love working with professionals.
+- retour {iq 0} C'est un plaisir de travailler avec des professionnels. | I love working with professionals.
 = mort
 Mais non, voyons, pas sur votre mort ! Seulement sur la date. On n'est pas des monstres. | On the date. We're not monsters.
 - retour {} Me voilà rassuré<^e>. | What a relief.
@@ -47,10 +47,10 @@ Votre part ? Mais on n'a jamais payé un cheval ! C'est même tout l'intérêt d
 - retour {} Je disais ça pour rire. | Just joking.
 = part_ok {caps 200; xp 150; m3:=1}
 Bon, bon, ne nous fâchons pas. Voilà deux cents dollars, pour votre part des gains. Payer un cheval ! Si mes confrères apprenaient ça, je serais fini dans le métier. | Here's two hundred dollars. A unionized horse. Now I've seen everything.
-- . {} Hue. | Giddy up.
+- retour {iq 0} Hue. | Giddy up.
 = part_non {m3:=1}
 Vous, perdre exprès ? Laissez-moi rire. J'ai étudié votre dossier de près : vous n'êtes même pas capable de laisser gagner un rat. Je ne crois pas à votre menace, alors je ne paie pas. | You? Lose on purpose? You couldn't let a rat win.
-- . {} Les rats, au moins, ne vendent pas de paris. | Rats don't place bets.
+- retour {iq 0} Les rats, au moins, ne vendent pas de paris. | Rats don't place bets.
 = des
 J'en ai, et ils viennent du laboratoire. Ils ont été testés, ils font six exactement une fois sur six. D'habitude, je n'y joue pas avec les clients, parce que des dés honnêtes, c'est très mauvais pour les affaires. ... Vous miseriez cinquante dollars ? Alors asseyez-vous. | Laboratory dice. They roll a six one time in six, it's been proven. That's why I never use them with customers. ... Fifty dollars? Have a seat.
 ~ des_gagne/des_perd 16 -15 {caps -50} [Lancer les dés.] | [Roll the dice.]
@@ -74,7 +74,7 @@ J'ai un pari à dix contre un, si ça vous tente : "Le programme s'arrête ou ch
 - . {} Non, merci. | No, thanks.
 = pari_ok
 Cent dollars sur la fin du programme, c'est noté. Vous venez d'en haut, vous ne pouviez pas savoir, et j'ai presque l'impression de vous voler. J'adore cette impression. | A hundred dollars from the outsider. It's almost theft. I love this part.
-- . {} Moi aussi, je l'aime beaucoup. | So do I.
+- retour {iq 0} Moi aussi, je l'aime beaucoup. | So do I.
 = gagne {m2:=2; caps 1000; xp 200}
 Vous avez gagné votre pari, je suppose que je n'ai pas besoin de vous le dire. Voilà vos mille dollars. Il y avait là-dedans mes économies, celles de ma femme et la caisse du personnel. Mais vous le saviez déjà, hein, quand vous avez misé ? C'est vous qui avez tout arrangé ! Ca s'appelle tricher ! | A thousand dollars. There. That was my savings, my wife's and the staff fund. You knew, didn't you? That's insider trading!
 ? {x(global_var($PROG) == 13 or global_var($PROG) == 18)} Votre programme, il n'est ni arrêté ni vendu, je sais encore lire un ticket ! Alors j'ai contesté. Seulement, c'est la dirigeante qui arbitre les paris. Elle a regardé votre ticket, puis elle m'a regardé, et elle m'a dit : "Payez." Voilà vos mille dollars. Vous aviez tout prévu, hein ? | It hasn't stopped and it hasn't been sold, your Program: I can read a betting slip. I appealed. The Overseer referees the bets. She looked at the slip, then at me, and she said: "Pay." A thousand dollars. You knew, didn't you?

@@ -13,7 +13,7 @@ Ah, c'est encore vous. Ne vous occupez pas de moi, je suis en train de surveille
 % Il y a autre chose ? Faites vite, je suis de service. | Anything else? I'm on duty.
 + accueil,retour
 - donne_faux {$DOSSIER=1; &FAUXDO=1; &FAUXDO:=2; $DOSSIER:=3; caps 400; xp 450} Voilà le dossier de Vasseur que vous vouliez. [Lui donner le faux.] | Here's Vasseur's file. [The fake.]
-- dossier {$DOSSIER=0} Vous m'avez l'air d'un homme ambitieux, Brandt. | You look like an ambitious man.
+- dossier {$PROG<11; $DOSSIER=0} Vous m'avez l'air d'un homme ambitieux, Brandt. | You look like an ambitious man.
 - rappel {$DOSSIER=1; i%DOSSIER=0} Vous pouvez me rappeler où se trouve ce dossier ? | Remind me about that file?
 - donne {$DOSSIER=1; i%DOSSIER>=1; $DOSSIER<3; take %DOSSIER 1; $DOSSIER:=3; caps 400; xp 300} Voilà le dossier de Vasseur que vous vouliez. | Here's Vasseur's file.
 - trop_tard {$DOSSIER=4; $BOS!=3; $BOS!=8; &DOSDEM=1; &DOSDEM:=2} Pour le dossier, c'est trop tard : Vasseur l'a récupéré. | Vasseur got her file back.
@@ -41,7 +41,7 @@ Je vous en donne quatre cents dollars. Le dossier est dans l'armoire fermée à 
 - . {} D'accord, je m'en occupe. | I'm on it.
 = rappel
 Dans l'armoire fermée à clé de la salle d'archives, au niveau de la cafétéria. Il vous faudra la clé d'Auguste. Et soyez prudent<^e> : si on vous surprend, je serai obligé de vous arrêter moi-même, et je le ferai de bon coeur, parce que ce serait excellent pour ma carrière. | The locked cabinet in the archives, cafeteria level. Auguste has the key. And if you get caught, I'll arrest you myself. It'll do wonders for my career.
-- . {} C'est gentil de me prévenir. | Charming.
+- retour {iq 0} C'est gentil de me prévenir. | Charming.
 = donne
 Il lit la première page en remuant les lèvres, puis il la relit. "Le siège ne répond plus ? Depuis le début ? Mais alors, ça fait cent soixante ans qu'on envoie des rapports à personne !" Un grand sourire lui vient lentement. "Vous vous rendez compte ? Si personne ne nous surveille, on peut tout vendre." | He reads the first page, moving his lips. "Headquarters is dead? Since day one? So all this is for nothing? ... But that's wonderful. We can sell everything."
 - coup {} Tout vendre ? Qu'est-ce que vous voulez dire ? | Meaning?
@@ -53,16 +53,16 @@ Dès demain, la dirigeante prend sa retraite. Elle la prendra dans sa chambre, a
 - . {} Laissez-moi le temps d'y réfléchir. | I need to think.
 = coup_ok
 Voilà huit cents dollars, et je vous offre en prime le fusil du chef de la sécurité. C'était le mien, mais un dirigeant n'a plus besoin de fusil. Bienvenue chez Brandt et Associés ! Ne cherchez pas les associés, je n'ai pas encore eu le temps d'en trouver. | Eight hundred dollars, and the old chief's shotgun. He won't need it anymore, the old chief was me. Welcome to Brandt and Partners. I'm also the partner.
-- . {} Longue vie à l'entreprise, alors. | Long live the company.
+- retour {iq 0} Longue vie à l'entreprise, alors. | Long live the company.
 = coup_non
 Pire ? Elle, elle affame des villages au nom de l'humanité, et personne ne peut l'arrêter parce qu'elle est sincère. Moi, je le fais pour l'argent. Avec moi, au moins, vous pourrez toujours négocier. | Worse? She does it for humanity. I do it for money. At least you can bargain with me.
-- . {} C'est justement ce qui me fait peur. | That's what scares me.
+- retour {iq 0} C'est justement ce qui me fait peur. | That's what scares me.
 = trop_tard
 Elle l'a récupéré ? Autrement dit, elle vous a payé plus cher que moi. Combien vous a-t-elle... Non, ne me répondez pas. Je dois encore travailler ici, et j'aime autant ne pas savoir ce que je vaux. | She paid you more? ... How much? No, don't tell me. I still have to work here.
-- . {} Je suis désolé<^e>. | Sorry.
+- retour {iq 0} Je suis désolé<^e>. | Sorry.
 = iris {$IRIS:=2; xp 150}
 Delmas, Delmas... Ah, la voilà. Je la raye, et j'écris à côté : chute dans l'escalier. C'est ce que je mets toujours, dans ces cas-là, et on ne m'a jamais posé de question. | Delmas... Delmas... Struck off. Fell down the stairs. That's what I always put.
-- . {} Mais il n'y a pas d'escalier, dans cet abri. | There are no stairs here.
+- retour {iq 0} Mais il n'y a pas d'escalier, dans cet abri. | There are no stairs here.
 = iris_non
 D'après le registre, personne ne sort jamais. Vous me direz que Ferdinand va et vient comme il veut, mais lui n'est pas inscrit dans le registre. Pour une exception, il faut voir la dirigeante. A moins, bien sûr, que vous ne me rendiez d'abord un petit service. | The register says nobody leaves. Ferdinand leaves, but he's not in the register. See the Overseer. Or do me a favor first.
 ? {$DOSSIER=1} D'après le registre, personne ne sort jamais. Pour une exception, il faut voir la dirigeante. A moins, bien sûr, que vous ne m'apportiez d'abord le dossier dont nous avons parlé : avec ça entre les mains, je pourrais rayer qui je veux. | The register says nobody ever leaves. For an exception, see the Overseer. Unless, of course, you bring me that file we talked about first: with that in my hands, I could strike off anyone I like.
@@ -70,7 +70,7 @@ D'après le registre, personne ne sort jamais. Vous me direz que Ferdinand va et
 - . {} Il a bon dos, votre registre. | That register gets blamed for a lot.
 = bos
 En super-armure ? Et ils sont combien ? ... Quatre ? Ecoutez, mes hommes ont des pistolets et un sifflet. Si ces gens-là trouvent la porte, je la leur tiendrai ouverte moi-même. C'est ce que le manuel appelle un repli stratégique. | In power armor? How many? ... Four? My men have pistols and a whistle. If they find the door, I'll hold it open for them. That's what's called a strategic withdrawal.
-- . {} Quel courage. | Such courage.
+- retour {iq 0} Quel courage. | Such courage.
 = chef
 Dites plutôt "Dirigeant Brandt", s'il vous plaît, j'ai attendu assez longtemps pour ça. Les affaires marchent très bien : le village nous achète son eau, New Reno nous achète la recette, et j'ai dû engager deux personnes pour compter l'argent. Quant à Vasseur, elle lit dans sa chambre. Elle a tout son temps, maintenant. | Overseer Brandt, if you please. The village pays for the water, New Reno pays for the recipe, and I pay people to count. Vasseur? She reads. She has the time.
 - iris {$IRIS=1} Je voudrais que vous rayiez Iris Delmas du registre. | Strike Iris Delmas off the register.
@@ -85,10 +85,10 @@ Comment ça, leur salaire ? On paie des pillards, et c'est maintenant qu'on me l
 - . {} Je leur dirai que vous y réfléchissez. | I'll tell them you're thinking about it.
 = impayes_eau
 Parfait, je les fais livrer ce soir même. Et je garderai un double des reçus : le jour où l'effet se dissipera, je veux pouvoir leur prouver par écrit qu'ils étaient contents. | I'll have them delivered tonight. I'm keeping the receipts, mind you: the day they wake up, I want proof they were happy.
-- . {} Vous pensez vraiment à tout. | You think of everything.
+- retour {iq 0} Vous pensez vraiment à tout. | You think of everything.
 = impayes_ok
 Comme vous voudrez, voilà leur argent. Mais demandez-leur une faveur de ma part : quand ils pillent un village, qu'ils laissent nos bouteilles sur place. Les gens boivent beaucoup plus quand on leur a tout pris. | There. And tell them to leave the bottles when they raid. People drink more afterwards.
-- . {} Je leur transmettrai. | I'll pass it on.
+- retour {iq 0} Je leur transmettrai. | I'll pass it on.
 = chomage
 Il n'y a plus rien à surveiller, ici, depuis que tout est fini. Je continue quand même à faire ma ronde, matin et soir. C'est une question de dignité, et aussi de retraite : il me manque encore deux ans. | There's nothing left to guard. I guard it anyway. It's a matter of dignity, and pension.
 ? {$PROG=16} La dirigeante est morte, et j'étais assis dans son fauteuil moins d'une heure après. Il n'y a plus de programme, plus de rapports, plus rien à diriger. C'est exactement le poste dont j'avais toujours rêvé. | The Overseer is dead. I had her chair within the hour. There's nothing left to run: it's the job I always wanted.
@@ -101,7 +101,7 @@ Il n'y a plus rien à surveiller, ici, depuis que tout est fini. Je continue qua
 - . {} Continuez bien vos rondes. | Guard the pension, mostly.
 = tard
 C'est maintenant que vous me l'apportez ? C'est un peu comme tendre un parapluie à un noyé. Enfin, voilà quand même cinquante dollars pour la peine. Je le lirai à la retraite : j'aime bien les histoires quand j'en connais déjà la fin. | Now? ... That's bringing me an umbrella after the flood. Here's fifty dollars. I'll read it when I retire: I like novels when I know how they end.
-- . {} Alors bonne lecture. | Enjoy the read.
+- retour {iq 0} Alors bonne lecture. | Enjoy the read.
 = fiche {&CERTIF=0?1}
 Un badge, oui, c'est possible, mais il me faut trois choses. D'abord un certificat de l'infirmerie, parce qu'on ne sait jamais ce que les gens de l'extérieur transportent. Ensuite, une raison d'être ici. Et enfin quelqu'un qui réponde de vous. En général, c'est moi, mais je ne réponds de personne gratuitement. | A badge. Entry form, three boxes. One: a certificate from the infirmary, because you come from outside and outside is catching. Two: a reason. Three: somebody to vouch for you. Box three is me, and I vouch for nobody free of charge.
 ? {&SANTE>=1} Pour le badge ? Vous avez votre certificat, très bien, ça fait déjà une case de remplie. Il me manque encore une raison de vous laisser descendre, et quelqu'un qui réponde de vous. En général, c'est moi, mais je ne réponds de personne gratuitement. | About the badge? You've got your certificate, good, that's one box filled in. I still need a reason to let you go down, and somebody to vouch for you. That's usually me, but I vouch for nobody free of charge.
@@ -114,18 +114,19 @@ Un badge, oui, c'est possible, mais il me faut trois choses. D'abord un certific
 - . {} Je repasserai plus tard. | I'll come back.
 = fiche_non
 Alors commencez par l'infirmerie, elle est au fond du couloir. Demandez Solène. Elle vous regardera les dents et elle vous signera le papier du moment que vous respirez encore. Il faudra payer, bien sûr : on a appris le commerce en vous écoutant, vous autres, là-haut. | Infirmary, end of the corridor. Solène will look at your teeth. She'll sign anything still breathing, but she charges for it. Like everybody here: we learned business listening to you people up top.
+- retour {iq 0} Je voulais aussi parler d'autre chose. | There's something else I wanted to talk about.
 - . {} J'y vais tout de suite. | On my way.
 = badge {&ACCES=0?1; &ALERTE=1?2; xp 150; msg Tu as un badge visiteur : niveaux 1 et 2.^You have a visitor badge: levels 1 and 2.}
 Voilà votre badge de visiteur, il est valable pour les niveaux 1 et 2. Le niveau 3, c'est celui de la dirigeante, et pour y descendre il vous faudra une audience. C'est Auguste, l'archiviste, qui les accorde, au niveau 2. Je vous souhaite bonne chance : j'ai demandé la mienne il y a onze ans, et j'attends toujours la réponse. | Visitor badge. Levels 1 and 2. Level 3 is the Overseer: you need an audience, and you ask Auguste for that, the archivist, on level 2. Form 7-B. Good luck. I've been waiting for mine eleven years.
 ? {iq -3} Il te regarde, puis il regarde sa fiche, et il finit par écrire "mascotte" dans la case du motif. "Voilà ton badge, pour les niveaux 1 et 2", dit-il en articulant bien. "On ne le mange pas. D'accord ?" | He looks at you. He looks at his form. He writes "mascot" in the reason box and hands you a badge. "Levels 1 and 2. Don't eat the badge."
-- . {} Merci, chef. | Thanks, chief.
+- retour {iq 0} Merci, chef. | Thanks, chief.
 = badge_refus
 Le cuivre nous arrive dans un seau, par la trappe, et il n'a jamais eu besoin de badge pour ça. Je vous avoue d'ailleurs que je l'apprécie de plus en plus : lui, au moins, il ne discute pas. | The copper comes down the hatch in a bucket. It never needed a badge. It doesn't talk either, and I'm starting to appreciate that.
 - fiche {} Attendez, j'ai peut-être une autre idée. | Something else, then.
 - . {} Je repasserai plus tard. | I'll come back.
 = relais {&RELAIS:=10; caps 600; xp 600}
 La Confrérie est tombée ? A cause d'une vache malade ? Il ouvre un tiroir et te compte six cents dollars sans te quitter des yeux. "L'abri vous remercie. Je note tout de même dans votre fiche que vous savez faire tomber un bunker avec une vache. A partir de ce soir, je dors avec la porte fermée." | The Brotherhood? Fallen? To a cow? He opens a drawer, counts out six hundred dollars. "I'm noting that you can bring down a bunker with a cow. Mostly I'm noting where you sleep."
-- . {} Dormez bien quand même. | You sleep well too.
+- retour {iq 0} Dormez bien quand même. | You sleep well too.
 = arrivant {&PASSE=0?1}
 C'est écrit dans mes attributions, oui, mais vous êtes <le premier^la première> que je vois arriver. Voilà ce que dit le règlement : à ce niveau, vous pouvez circuler et parler à tout le monde, du moment que vous ne touchez à rien. Pour descendre plus bas, l'ascenseur demande un badge de visiteur, et c'est moi qui les donne. | It's in my job description, yes, but you're the first one I've ever seen arrive. Here's what the rules say: on this level you may walk around and talk to anyone, as long as you don't touch anything. To go further down, the elevator wants a visitor badge, and I'm the one who hands those out.
 - fiche {} Et comment est-ce qu'on obtient ce badge ? | And how does one get this badge?
@@ -133,7 +134,7 @@ C'est écrit dans mes attributions, oui, mais vous êtes <le premier^la premièr
 - . {} Merci, je vais commencer par ce niveau. | Thanks, I'll start with this level.
 = pass_chef {&ACCES:=2; msg Ton badge ouvre maintenant tous les niveaux.^Your badge now opens every level.}
 Mon associé<^e>, sans badge ? Mais c'est très mauvais pour l'image de la maison ! Il sort une carte de sa poche, il raye "Vasseur" et il écrit "Associé" par-dessus. "Voilà, c'est le badge de la direction, il ouvre tous les niveaux. Si l'ascenseur vous appelle madame, ne le reprenez pas, il vient d'avoir beaucoup de changements." | My partner, without a badge? That's terrible for the company's image! He takes a card from his pocket, crosses out "Vasseur" and writes "Partner" over it. "There, that's the management badge, it opens every level. If the elevator calls you ma'am, don't correct it, it's been through a lot of changes lately."
-- . {} J'essaierai d'être à la hauteur. | I'll try to live up to it.
+- retour {iq 0} J'essaierai d'être à la hauteur. | I'll try to live up to it.
 = donne_faux
 Il parcourt les pages, puis il ralentit. "Un chat ? Elle avait un chat, quand elle était petite ?" Il referme la chemise d'un air contrarié. "Je vous demandais une arme contre elle, et vous me rapportez quelqu'un d'attachant." Il compte tout de même quatre cents dollars. "Je m'en servirai quand j'aurai réussi à oublier le chat." | He reads fast, then slowly. "A cat? She had a cat?" He closes the folder. He looks annoyed. "I wanted a weapon, and you've given me a person." He counts out four hundred dollars. "I'll use it anyway. I'll just wait till I've forgotten the cat."
 - coup {} Et maintenant que vous avez le dossier, que va-t-il se passer ? | So what now, chief?

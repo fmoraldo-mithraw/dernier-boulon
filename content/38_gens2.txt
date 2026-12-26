@@ -7,6 +7,7 @@
 Bonjour. Je suis Honorine, et je tiens le registre du Mérite. Tous les mois, il faudrait graver un nom sur cette statue, et ça fait vingt ans que ma page reste blanche, parce que personne ici n'a jamais rien fait. C'est d'ailleurs pour ça que nous sommes venus vivre à Providence. Seulement, Dame Félicité s'impatiente. Vous qui venez de dehors, où les gens font des choses, vous n'auriez pas un nom à me donner ? | The Merit of the Month. Twenty years I've kept the ledger, twenty years the page has been blank: nobody here has ever done anything. That's the whole idea. But the statue wants a name, and Sister Felicity is getting impatient. You're from outside, where people do things: who?
 = retour
 Alors, vous avez un nom pour le Mérite du mois ? N'importe lequel fera l'affaire. Enfin non, justement, pas n'importe lequel. C'est tout le problème. | Well? A name. Any name. Well, no: not any name. That's the trouble.
+% Vous avez autre chose à me dire ? Je peux tout noter, il me reste beaucoup de pages. | Do you have anything else to tell me? I can write it all down, I have plenty of pages left.
 + accueil,retour
 - lazare {&MERITE=1; &TEMOIN=1; &MERITE:=2; xp 400; karma 5} Mettez Lazare. Voilà sa signature. | Lazare. Here's his signature.
 - signe {$LAZ>=1; $LAZ!=3; $LAZ!=5; &MERITE=1; &TEMOIN=0} Et Lazare ? Il est à l'entrée, et il dit encore qu'il l'a mérité. | Lazare. He's out there, still saying he deserved it.
@@ -15,16 +16,17 @@ Alors, vous avez un nom pour le Mérite du mois ? N'importe lequel fera l'affair
 - . {} Je vais y réfléchir. | I'll think it over.
 = signe
 Lazare ? Je n'écris le nom de personne sans sa signature. C'est la règle, depuis le mois où nous avons failli donner le Mérite à un chapeau que quelqu'un avait oublié sur une chaise. Demandez-lui de signer. Vous le trouverez à l'entrée du village, à côté de son écriteau. | Lazare? I don't write anyone's name down without a signature. That's the rule: we once gave the Merit to a hat. Have him sign. He's by the entrance, next to the sign.
+- retour {iq 0} J'ai encore une question. | I have one more question.
 - . {} Je vais lui apporter de quoi signer. | I'll bring him the pen.
 = lazare
 "Lazare ? Celui que nous avons chassé ?" Elle regarde longtemps la signature, puis elle écrit, lentement : "Mérite du mois : a su partir." Elle se relit. "C'est la première chose que quelqu'un fait ici depuis vingt ans. Dame Félicité va être furieuse. Alors je mets aussi votre nom, en dessous, comme témoin." | Lazare? The one we drove out? ... She writes, slowly. "Merit of the Month: knew when to leave." She reads it over. "It's the first thing anybody's done here in twenty years. Sister Felicity will be furious. I'm putting your name underneath, as witness."
-- . {} Il l'a bien mérité. | Well deserved.
+- retour {iq 0} Il l'a bien mérité. | Well deserved.
 = statue
 "La statue !" Elle écrit : "Mérite du mois : le Mérite." Elle a l'air très soulagée. "Comme ça, personne ne sera jaloux. Enfin si, tout le monde le sera. Mais on ne peut pas chasser une statue du village, alors ça n'ira pas plus loin." | The statue! She writes: "Merit of the Month: Merit." She looks relieved. "Nobody will be jealous. Well, yes. Everybody. But of a statue: nothing gets broken."
-- . {} Félicitez-la de ma part. | Give it my regards.
+- retour {iq 0} Félicitez-la de ma part. | Give it my regards.
 = moi
 "Vous êtes <venu^venue> à PIED ?" Elle écrit, la main tremblante : "Mérite du mois : <un étranger^une étrangère>. Motif : a marché." Puis elle sort cent dollars d'une caisse. "C'est la récompense. En vingt ans, personne ne l'avait jamais gagnée. Partez vite avant qu'ils recomptent la caisse. Ils ne font rien de leurs journées, mais ils savent compter jusqu'à cent." | You? You WALKED? She writes, her hand shaking. "Merit of the Month: a stranger. Reason: came." She takes a hundred dollars out of a crate. "That's the prize. Nobody ever won it before. Leave quickly: they can count to a hundred."
-- . {} Merci, je me dépêche. | Thanks.
+- retour {iq 0} Merci, je me dépêche. | Thanks.
 = fini
 Il y a enfin un nom dans le registre, et je ne sais plus quoi faire de mes journées. Avant, au moins, j'attendais. | The ledger has a name in it. I don't know what to do with my days anymore. I used to wait.
 ? {&MERITE=2; &REFUGE!=2; x(global_var($LAZ) == 3 or global_var($LAZ) == 5)} Le nom de Lazare est gravé sur la statue. Depuis qu'il a retrouvé sa place au conseil, il passe devant tous les matins, et il ne le regarde jamais. Il dit que ce doit être un autre Lazare. | Lazare's name is on the statue. Since he got his seat back on the council, he walks past it every morning, and he never looks at it. He says it must be some other Lazare.
@@ -74,17 +76,17 @@ Il tient toujours debout. On le recale tous les matins, avec un bâton dans le d
 - . {} Je n'ai rien vu. | I saw nothing.
 = dire
 "Vous n'allez pas faire ça..." Il te regarde, et il soupire. "Bon. Le petit est gentil, au moins. Il dit bonjour. Je vais juste l'entendre dire bonjour pendant soixante ans." Il se tourne vers le numéro 3 et lui remet son chapeau bien droit. "Désolé, mon vieux. On aura tenu quatre jours." | You're not going to... He sighs. "Fine. The kid's nice. Says good morning. Sixty years of good morning." He turns to number 3 and sets his hat straight. "Sorry, old man. We made it four days."
-- . {} C'est la règle. | Rules are rules.
+- retour {iq 0} C'est la règle. | Rules are rules.
 = nuit {&TROIS:=3; xp 400}
 La nuit venue, tu le portes derrière la Réserve. Il ne pèse presque rien. Le matin, la file a avancé d'un pas, et personne ne demande pourquoi. Agathe est numéro 3, maintenant. Elle pleure de joie, mais sans faire de bruit, parce qu'elle a peur qu'on lui dise de sortir du rang. | After dark you carry him behind the storehouse. He weighs nothing: he never got anything. In the morning the line has moved up one step. Nobody asks why. Agathe is number 3. She cries for joy, quietly, so as not to lose her place.
 ? {$FILA=5} La nuit venue, tu le portes derrière la Réserve. Il ne pèse presque rien. Le matin, il ne reste plus personne dans la file, pour la première fois depuis onze ans. A l'endroit où il se tenait, quelqu'un a posé son chapeau, pour que la place reste sèche. | After dark you carry him behind the storehouse. He weighs next to nothing. In the morning there's nobody left in the line, for the first time in eleven years. On the spot where he stood somebody has put down a hat, to keep it dry.
 - . {} [Ne rien dire.] | [Say nothing.]
 = nuit_non
 Tu le prends sous les bras, et son chapeau tombe. Toute la file se retourne. Puis, d'un seul coup, tout le monde se met à regarder ailleurs, avec beaucoup d'application. Tu le remets debout, et tu lui rends son chapeau. | You take him under the arms. His hat falls off. The whole line turns around, then looks elsewhere, very hard. You stand him back up.
-- . {} [Reculer comme si de rien n'était.] | [Step back.]
+- retour {iq 0} [Reculer comme si de rien n'était.] | [Step back.]
 = laisse
 Ca, c'est vrai. Il ne se plaint pas, il ne tousse pas, et il ne demande jamais l'heure. Hier, Dame Charité l'a même cité en exemple. Alors d'accord, on continue. Si jamais il se met à pleuvoir, je lui prêterai mon parapluie. | True. He doesn't complain, doesn't cough, doesn't ask the time. Sister Charity held him up as an example yesterday.
-- . {} C'est un modèle pour tout le monde. | A role model.
+- retour {iq 0} C'est un modèle pour tout le monde. | A role model.
 = fini
 La file a avancé d'un pas. Un pas ! Je n'avais pas bougé depuis l'hiver, et j'en ai eu le vertige. Il a fallu qu'on me tienne. | We moved up one step. A step! I hadn't moved since winter. I got dizzy.
 ? {$FILA=5} On est entrés. Dame Charité m'a donné une couverture, et elle m'a demandé mon prénom. J'ai dit : "Placide, numéro 2." Elle m'a répondu que le prénom suffisait. Depuis, le matin, je ne sais plus très bien où me mettre. | We got in. Sister Charity gave me a blanket and asked me my name. I said: "Placide, number 2." She said the name was enough. Now, in the mornings, I don't quite know where to stand.

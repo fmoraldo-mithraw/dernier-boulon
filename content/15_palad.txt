@@ -16,7 +16,7 @@ Le sol tremble un peu à chacun de ses pas. "Paladin Durance, de la Confrérie d
 - . {} Je n'ai rien vu du tout. Au revoir. | I haven't seen anything.
 = bizarre
 Non, civil. Je suis un homme. A l'intérieur. Mais c'est une erreur que l'on fait souvent, et je préfère être pris pour un robot que pour un marchand. | Close, civilian. Close.
-- . {} Beau robot. | Nice robot.
+- retour {iq 0} Beau robot. | Nice robot.
 = armure
 C'est une super-armure, civil. Son poids nous rappelle notre devoir envers les faibles, et son casque nous évite de les entendre quand ils se plaignent. Nos fondateurs avaient pensé à tout. | Power armor. It reminds us of our duty to the weak. It also keeps us from hearing them.
 - quelle {} Et cette technologie, qu'est-ce que c'est ? | What technology are you talking about?
@@ -97,7 +97,7 @@ Dans une console, au niveau scientifique de l'abri. D'après mes appareils, il b
 - offre2 {} C'est trop risqué pour moi. | Too risky.
 = vol_ok
 Qu'une chose soit bien claire, civil : si vous êtes pris<^e>, la Confrérie ne vous a jamais vu<^e>. Et si vous réussissez, le rapport dira que c'est elle qui a trouvé le Coeur. | If you get caught, we don't know you. If you succeed, we're the ones who found it.
-- . {} Au moins, l'honneur est sauf. | Honor is safe.
+- retour {iq 0} Au moins, l'honneur est sauf. | Honor is safe.
 = coeur
 Il le prend dans ses gants d'acier, comme un nouveau-né. Le scribe propose de l'allumer, pour comprendre comment il marche. "Comprendre", répond Durance, "c'est toujours comme ça que les ennuis commencent." On range le Coeur dans une boîte, et la boîte dans une boîte plus grande. | He holds it like a newborn. The scribe suggests turning it on, to understand it. "Understanding," says Durance, "is always how it starts." The Core goes into a box, and the box goes into another.
 - . {} Il vous écoute encore, vous savez. | It's still listening, you know.
@@ -156,11 +156,19 @@ Il ne se retourne pas. "Le bunker ne répond plus depuis trois jours, civil. J'a
 - offre {l0=1} Et pour l'abri que vous cherchez, votre offre tient toujours ? | And about that Vault you're looking for, does your offer still stand?
 - quelle {l0=0} Et vous, qu'est-ce que vous cherchez, par ici ? | And you, what are you looking for around here?
 - . {} Je vous laisse, paladin. | I'll leave you alone, Paladin.
-= tombe_vrai {m7:=1}
-Il enlève son casque et te regarde sans rien dire, puis il le remet. "Merci de me l'avoir dit, civil. La plupart des gens mentent. Il faut enquêter pendant des semaines, et à la fin, on doit quand même les tuer." | He takes off his helmet. He puts it back on. "Thank you for saying so. Most people lie, and then there has to be an inquiry. I hate inquiries."
-- . {fight} [Se battre.] | [Fight.]
+= tombe_vrai
+Il enlève son casque et te regarde sans rien dire, puis il le remet. "Merci de me l'avoir dit, civil. La plupart des gens mentent. Il faut enquêter pendant des semaines, et à la fin, on doit quand même les tuer. Le Manuel est très clair sur ce qui vient maintenant. Avez-vous quelque chose à ajouter ?" | He takes off his helmet and looks at you without a word, then puts it back on. "Thank you for telling me, civilian. Most people lie. There has to be an inquiry, for weeks, and in the end they still have to be killed. The Codex is very clear about what comes next. Have you anything to add?"
+- . {m7:=1; fight} Non. Finissons-en. [Se battre.] | No. Let's get it over with. [Fight.]
+~ tombe_paix/tombe_guerre 14 -20 {} Le Tribut vous donnait une bête par mois, ou un enfant. Est-ce que le Manuel en parle ? | Tribute gave you an animal every month, or else a child. Does the Codex mention that?
+= tombe_paix {xp 600}
+La main posée sur son arme ne bouge plus. "Un enfant", répète-t-il. "On nous disait : une recrue." Il regarde longtemps vers le sud. "Le seul exemplaire du Manuel était au bunker. Je ne peux donc pas vérifier la procédure. Partez, civil, avant que je m'en souvienne." | The hand resting on his weapon goes still. "A child," he repeats. "They told us: a recruit." He looks south for a long time. "The only copy of the Codex was in the bunker. So I can't check the procedure. Go, civilian, before I remember it."
+- . {} [Partir sans rien ajouter.] | [Leave without another word.]
+= tombe_guerre
+"Le Manuel dit que les plaintes se déposent par écrit, civil." Il abaisse sa visière. "Et le bureau est fermé." | "The Codex says complaints must be filed in writing, civilian." He lowers his visor. "And the office is closed."
+- . {m7:=1; fight} [Se battre.] | [Fight.]
 = tombe_faux
 "Bien", dit-il, et il le note. "Nous étions quatorze au bunker, et nous sommes quatre ici. Cela suffit pour continuer la mission." Il recompte sur ses doigts d'acier. Il trouve encore quatre, et ça n'a pas l'air de l'aider. | "Good." He writes it down. "There were fourteen of us in the bunker and four here. So there's a majority in favor of carrying on." He seems to be working it out again. The numbers are right, and it doesn't help.
+- retour {iq 0} Je voulais aussi parler d'autre chose. | There's something else I wanted to talk about.
 - . {} Bon courage, paladin. | Good luck, Paladin.
 = accre {&ACCRE=0?1}
 Il lève la main. "Pas un mot de plus, civil ! Venant d'un inconnu, un renseignement n'est qu'une rumeur, et la Confrérie ne prend pas un abri sur une rumeur. Faites-vous d'abord accréditer par le Conseil. Voyez l'Ancien Hautmont, il vous faudra quatre voix. Et méfiez-vous d'Aldric : il a déjà demandé qu'on vous raccompagne dehors. Les pieds devant." | He raises a hand, which moves some air. "Not another word, civilian. I'm not able to hear it. Information from a stranger is a rumor, and the Brotherhood does not liberate rumors. Get yourself accredited. You need Elder Hautmont, and four votes. I warn you: Aldric has already asked to have you escorted out. Feet first."
@@ -168,6 +176,7 @@ Il lève la main. "Pas un mot de plus, civil ! Venant d'un inconnu, un renseigne
 - . {} Quatre voix. D'accord, je vais les trouver. | Four votes.
 = accre2
 "Un paladin en campagne ne vote pas, civil. Il obéit au résultat." Il compte sur ses doigts. "Allez voir Berthe, qui tient les vivres, Guibert, qui forme les recrues, Mélisande, qui garde les archives, et Ysolde, qui s'occupe des saisies. Aucun des quatre ne supporte les trois autres. C'est ce qui maintient l'équilibre." | "I'm on campaign. I don't vote, I obey the result." A silence. "Berthe holds the supplies, Guibert the recruits, Mélisande the archives, Ysolde the seizures. None of them can stand the other three. That's what holds the bunker up."
+- retour {iq 0} Je voulais aussi parler d'autre chose. | There's something else I wanted to talk about.
 - . {} Je vais aller les voir un par un. | I'll see them one at a time.
 = accre_dit
 Quatre voix du Conseil, civil, et c'est l'Ancien Hautmont qui les compte, au bunker. Berthe, Guibert, Mélisande et Ysolde peuvent voter pour vous. Aldric aussi, en théorie, mais la dernière fois qu'il a voté pour quelqu'un, c'était pour lui-même. | Four votes from the Council, civilian, and it's Elder Hautmont who counts them, in the bunker. Berthe, Guibert, Mélisande and Ysolde can vote for you. So can Aldric, in theory, but the last time he voted for somebody, it was himself.
@@ -183,10 +192,10 @@ Il écoute l'ordre au garde-à-vous, puis il s'assoit, et le banc s'affaisse. "A
 - . {area $A_RL} Le Relais, donc. Je m'en occupe. | The Relay.
 = caution_ok {&DURAN:=1; xp 300}
 Il écrit quelques mots sur une plaquette. L'écriture est minuscule, au bout d'un gant pareil. "Vote pour <lui^elle>. Durance." Il hésite, il ajoute : "S'il te plaît", puis il le raye, et il te tend la plaquette. | He writes a few words on a tag. The handwriting is tiny, at the end of a glove like that. "Vote for them. Durance." He hesitates, and adds: "Please." Then he crosses it out.
-- . {} Ca se lit encore, vous savez. | You can still read it.
+- retour {iq 0} Ca se lit encore, vous savez. | You can still read it.
 = caution_non
 "Il se trompe depuis le premier jour, civil, et je le sais mieux que vous. C'est même pour cela que je marche toujours devant lui. Mais il me suit depuis vingt-six ans, et cela, je ne vais pas l'oublier parce que vous parlez bien." | "He's been wrong since day one. That's why I walk in front."
-- . {} Je comprends. | I see.
+- retour {iq 0} Je comprends. | I see.
 + accueil
 - ton_seul {t1>=7} Vous avez déjà récité ça combien de fois, aujourd'hui ? | How many times have you said that today?
 = ton_seul

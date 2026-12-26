@@ -15,9 +15,9 @@ C'est encore moi. La bourse ou la vie ! ... Non, plutôt la bourse. Pour la vie,
 ? {$TROI=5} Mon examen a été annulé, parce que quelqu'un a tué le monsieur du poteau avant moi. La capitaine est très fâchée : elle dit que les gens ne respectent plus l'ordre de la file. | My exam was canceled, because somebody killed the gentleman at the post before I could. The captain's very cross: she says people have no respect for the order of the line.
 % Vous... vous vouliez me demander autre chose ? D'habitude, à ce moment-là, les gens s'en vont. | You... you have another question? Usually people leave.
 + accueil,retour
-- quoi {} C'est ta première attaque ? | Is this your first time?
-- donne {c>=10; caps -10; $APPR:=2; xp 250; karma 5} [Lever les mains et lui donner 10 $.] | [Put your hands up. Give him $10.]
-~ vole/vole_non 10 10 {} [Lui voler son pistolet pendant qu'il parle.] | [Steal his pistol while he's talking.]
+- quoi {$APPR<2} C'est ta première attaque ? | Is this your first time?
+- donne {$APPR<2; c>=10; caps -10; $APPR:=2; xp 250; karma 5} [Lever les mains et lui donner 10 $.] | [Put your hands up. Give him $10.]
+~ vole/vole_non 10 10 {$APPR<2} [Lui voler son pistolet pendant qu'il parle.] | [Steal his pistol while he's talking.]
 - acier {$RECR=1} Tu sais que la Confrérie recrute ? Elle fournit l'armure. | You know the Brotherhood's recruiting? They supply the armor.
 - . {} Travaille ta voix, on ne te croit pas. | Work on your voice.
 = quoi
@@ -29,10 +29,10 @@ Ils sont pillards tous les deux. Papa était à l'attaque de la caravane de Redd
 - retour {} La famille, ce n'est jamais simple. | Family's a burden.
 = donne
 Il regarde les dix dollars, puis sa main, puis encore les dix dollars. "J'ai VOLE quelqu'un ! ... Merci ! Enfin non, je ne dois pas dire merci. Tremblez !" Il court les montrer aux autres, et il revient tout essoufflé. "Est-ce que vous voulez un reçu ?" | He looks at the ten dollars, and his hand, and the ten dollars. "I ROBBED somebody! ... Thank you! I mean, no, not thank you. Tremble!" He runs off to show the others. He comes back. "Would you like a receipt?"
-- . {} [Trembler encore un peu, pour lui faire plaisir.] | [Tremble.]
+- retour {iq 0} [Trembler encore un peu, pour lui faire plaisir.] | [Tremble.]
 = vole {$APPR:=2; give 8 1; xp 300; karma -5}
 Mais vous m'avez... C'est MON pistolet ! Comment vous avez fait ? ... Attendez, il faut que je le note. Donc, on parle au monsieur pour l'occuper et, pendant ce temps-là, on se sert de l'autre main. Merci, c'est la meilleure leçon qu'on m'ait jamais donnée. | You just... That's MY pistol! How did you do that? ... Wait, let me write this down. So you talk, and meanwhile, the other hand. That's the best lesson I ever had.
-- . {} De rien. Entraîne-toi. | Don't mention it.
+- retour {iq 0} De rien. Entraîne-toi. | Don't mention it.
 = vole_non
 Vous cherchez quelque chose dans ma poche ? Il n'y a qu'un biscuit, mais si vous avez faim, vous pouvez en prendre la moitié. | Are you looking for something in my pocket? There's a cookie. You can have half.
 - retour {} Euh... Merci, c'est gentil. | ... Thanks.

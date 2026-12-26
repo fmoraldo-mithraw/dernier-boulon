@@ -21,7 +21,7 @@ Moi, c'est Casimir, des Impairs. L'ardoise dit que vous êtes six. C'est un nomb
 ~ lutte/lutte_non 3 -10 {} [Attraper l'autre bout de la corde, et tirer.] | [Take the other end, and pull.]
 + accueil,retour,six
 - livre {} Et vous me donneriez combien, si je regardais ailleurs ? | How much, to look the other way?
-- combat {m4:=1; &CORDES:=3; xp 200} Vous n'attacherez personne. | Nobody's tying up anybody.
+- combat {} Vous n'attacherez personne. | Nobody's tying up anybody.
 - . {} Un instant, je reviens. | One moment.
 = noue {&CORDES:=2; &DOSADO:=1; xp 700; karma 15; fade}
 "Elle est à moi", dit Casimir. "Non, à moi", dit le Pair. Ils se mettent à tirer dessus, puis à tourner, puis à faire des noeuds pour prouver qu'ils ont raison. Le soir, ils sont attachés dos à dos, très serrés, et chacun est sûr de ramener l'autre. On les tourne dans la bonne direction, et on les pousse un peu. | "Mine," says Casimir. "Mine," says the other. They pull. There's a question of length, then a question of middle. By evening they're tied back to back, very tight, each one sure he's caught the other. Somebody points them down the road.
@@ -51,8 +51,9 @@ Trois cents dollars. On en prend seulement deux, un chacun, et on vous laisse tr
 Tu regardes les pierres. Tu les regardes très attentivement, l'une après l'autre, tant qu'il y a du bruit derrière toi. Quand tu relèves la tête, il y a trois cents dollars dans ta main, et deux chaises vides près du feu. | You look at the stones. Very interesting, stones. When you raise your head there's three hundred dollars in your hand and two empty chairs by the fire.
 - . {} [Compter les dollars.] | [Count the dollars.]
 = combat
-"Personne ? C'est un nombre, ça ?" Il fait glisser la corde de son épaule et il la déroule avec soin. "Zéro, alors. Pas de doute, vous êtes bien d'ici." | "Nobody? Is that a number?" He uncoils the rope, carefully. "Zero. You're from here, all right."
-- . {} [Se battre.] | [Fight.]
+"Personne ? C'est un nombre, ça ?" Il fait glisser la corde de son épaule et il la déroule avec soin. "Zéro, alors. Pas de doute, vous êtes bien d'ici. Vous êtes tout<^e> seul<^e>, et nous, on est plusieurs. Vous voulez recompter avant de commencer ?" | "Nobody? Is that a number?" He slides the rope off his shoulder and uncoils it, carefully. "Zero, then. You're from here, all right. There's one of you and several of us. Want to count again before we start?"
+- . {m4:=1; &CORDES:=3; xp 200} C'est tout compté. [Se battre.] | I've done the math. [Fight.]
+- retour {iq 0} Vous avez raison, parlons encore un peu. | You're right, let's talk some more.
 = chien
 "Je suis Casimir, des Impairs, et on vient à cause de l'électeur. Le chien. S'il vote, c'est qu'il compte. S'il compte, vous êtes huit. Et si vous êtes huit, vous êtes aux Pairs, et le monsieur derrière moi va tous vous ramener, en commençant par lui." Il tend la corde au chien. Le chien regarde la corde, puis il regarde la main. | "I'm Casimir, of the Odds, and we're here about the voter. The dog. If he votes, he counts. If he counts, you're eight. And if you're eight, you belong to the Evens, and the gentleman behind me will take you all home, starting with him." He holds the rope out to the dog. The dog looks at the rope.
 - mord {} Demandez-lui donc ce qu'il en pense. | Ask him what he thinks.
@@ -69,7 +70,7 @@ Casimir tire, et tu tires aussi. Ses hommes viennent l'aider. Alors quelqu'un du
 - . {} [Lâcher la corde.] | [Let go of the rope.]
 = lutte_non
 Tu te retrouves les paumes à vif et le nez dans le sable. Il t'aide à te relever, très poliment, et il te rend ton bout de corde. "C'est une question d'habitude, vous savez. Moi, j'en ramène trois par semaine." | Your palms are raw and your nose is in the sand. He helps you up, politely, and hands you back your end. "It's practice. I bring home three a week."
-- . {} [Souffler sur tes mains.] | [Blow on your hands.]
+- retour {iq 0} [Souffler sur tes mains.] | [Blow on your hands.]
 + retour
 - mord {&COMPTE=4} Demandez au chien ce qu'il en pense. | Ask the dog what he thinks.
 + accueil,retour,six,chien

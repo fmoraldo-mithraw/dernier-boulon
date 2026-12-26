@@ -27,19 +27,19 @@ C'est plus grand à l'intérieur qu'à l'extérieur. C'est ce que disent nos tex
 - . {} Je vous laisse attendre. | I'll leave you to your waiting.
 = medecin {&DOCTEU:=2; xp 300}
 Tu lui montres ta trousse. Il la regarde, puis il te regarde, puis il se tourne vers la Cabine. "Un docteur, mais dehors... Alors, il y en aurait deux ? Ou bien, vous êtes sorti<^e> par-derrière sans que nous vous voyions." Dans le doute, il s'agenouille. Tous les autres l'imitent aussitôt. | You show him your kit. He looks at it, then at you, then at the Box. "A doctor. Outside. So... there are two? Or else you came out the back." He kneels, to be safe. The others follow, out of habit.
-- . {} Relevez-vous. Enfin, c'est comme vous voulez. | Get up. Or don't.
+- retour {iq 0} Relevez-vous. Enfin, c'est comme vous voulez. | Get up. Or don't.
 = medecin_non
 Vous tenez ce pansement à l'envers. Je ne crois pas que le Docteur ferait une chose pareille. Enfin, je n'en sais rien : pour être tout à fait honnête, il n'a jamais soigné personne. | "You're holding the bandage upside down. The Doctor wouldn't do that. Well, we don't know: he never treated anyone."
-- . {} Je vais m'entraîner. | I had a doubt.
+- retour {iq 0} Je vais m'entraîner. | I had a doubt.
 = menteur {&DOCTEU:=2; xp 300; karma -5}
 "Mais vous n'avez pas la même tête..." Il cherche dans ses souvenirs, puis il ouvre un vieux cahier. "C'est pourtant écrit ici : 'Le Docteur change de visage.' C'est le seul passage que nous n'avions jamais compris !" Tout le village s'agenouille. Quelqu'un se met à imiter le bruit de la Cabine. | "You've changed your face." He searches his memory, then everyone else's. "The texts say he changes his face. It's the one passage we never understood." Everybody kneels. Somebody does the noise.
 - . {} Relevez-vous, voyons. Je reviens. | I'll be right back.
 = menteur_non
 Le Docteur a dit : "Je reviens." Et vous, vous me dites : "Je suis revenu<^e>." Ce n'est pas du tout la même chose. S'il était revenu, nous n'aurions plus à l'attendre, et ce n'est écrit nulle part. | "The Doctor said: I'll be right back. You say: I'm back. Not the same person, grammatically."
-- . {} C'est un détail. | A detail.
+- retour {iq 0} C'est un détail. | A detail.
 = tibere {&TIBERE:=2; xp 200}
 "Tibère mange les repas du Docteur ?" Il réfléchit longtemps, et son visage s'éclaire. "Mais alors, si Tibère les mange, c'est que le Docteur mange à travers lui. Tibère est donc la Bouche du Docteur ! J'ai toujours su que cet homme avait une vocation, ça se voit quand il est de profil. Il aura droit à double ration." | "Tibère eats the Doctor's meals?" He thinks for a long time. "Then the Doctor eats. Through Tibère. Tibère is his Mouth. I knew it: the man has a calling, you can see it in profile. Double rations."
-- . {} Ce n'est pas du tout ce que je voulais dire. | That's not what I meant.
+- retour {iq 0} Ce n'est pas du tout ce que je voulais dire. | That's not what I meant.
 = docteur
 Docteur, pardonnez-moi, mais ça fait un moment que vous êtes dehors. Les textes disent que vous sortez, que vous dites "je reviens" et que vous rentrez. Certains commencent à murmurer que vous êtes peut-être seulement quelqu'un. Est-ce que vous ne pourriez pas retourner un peu dans la Cabine, pour leur faire plaisir ? | Doctor. You've been outside more than five minutes. Some are starting to say you may be just somebody. Could you step back into the Box, for form's sake?
 ? {&SEPT=3} Docteur, pendant que vous étiez parti<^e>, la Cabine nous a parlé ! Elle a dit "bonjour", avec une voix de dame. Nous avons donc un Docteur dehors et un Docteur dedans. Les plus âgés sont un peu perdus. Lequel de vous deux faut-il attendre ? | Doctor, while you were away the Box spoke to us! It said "hello", in a lady's voice. So we have one Doctor outside and one inside. The older folks are a little lost. Which of you two should we be waiting for?
@@ -53,7 +53,7 @@ Docteur, pardonnez-moi, mais ça fait un moment que vous êtes dehors. Les texte
 - . {} Plus tard. Je reviens. | Later. I'll be right back.
 = dime
 Il te tend la corbeille à deux mains. "Voilà cent cinquante dollars, Docteur. C'est ce qui reste de cent soixante-quatre ans de quêtes. Tout le reste est passé en peinture bleue." Derrière lui, quelqu'un pleure de joie, parce que tu viens de dire "je reviens", exactement comme dans les textes. | He holds the basket out in both hands. "A hundred and sixty-four years of collections. We spent the rest on blue paint." Behind him somebody weeps for joy: you said "I'll be right back".
-- . {} Gardez la foi. | Keep the faith.
+- retour {iq 0} Gardez la foi. | Keep the faith.
 = savant
 Un certain docteur Octave viendra nous voir samedi. Il paraît qu'il ne soigne pas les gens, qu'il prend seulement des notes sur eux. Mais un docteur qui annonce sa venue, c'est dans nos textes, alors nous avons tout nettoyé. Il nous a écrit pour savoir si nous étions "représentatifs". Nous avons répondu oui. Ca nous a semblé plus poli. | Doctor Octave sent word he'd come Saturday. He cures nothing, he takes notes. A doctor who announces his coming: it's in the texts. We've cleaned everything. He asked if we were "representative". We said yes; it seemed polite.
 ~ pose/pose_non 13 -10 {&SEPT=1} [Glisser le haut-parleur dans la Cabine.] | [Slip the speaker into the Box.]
@@ -62,10 +62,10 @@ Un certain docteur Octave viendra nous voir samedi. Il paraît qu'il ne soigne p
 
 = pose {&SEPT:=2; xp 200}
 Tu demandes si tu peux poser la main sur la Cabine. Derrière ton dos, tu branches deux fils, tu fixes une grille, et on entend un petit clic. Horace ferme les yeux. "J'ai entendu un bruit", murmure-t-il en tremblant. "Un tout petit bruit, à l'intérieur. Il est là. Il a bougé." | You ask to touch the Box, as a formality. Behind your back: two wires, a grille, a click. Horace shuts his eyes. "I heard a sound." He's trembling. "A little sound. He's home."
-- . {} [Retourner voir Vasseur.] | [Go back to Vasseur.]
+- retour {iq 0} [Retourner voir Vasseur.] | [Go back to Vasseur.]
 = pose_non
 Le haut-parleur te glisse des mains et roule jusqu'aux pieds de frère Horace. Il le ramasse, il l'époussette avec sa manche et il te le rend. "Je crois que vous avez perdu votre montre." | The speaker slips out of your hands and rolls to his feet. Horace picks it up, dusts it off, hands it back. "I think you dropped your watch."
-- . {} Oui, merci. Elle retarde. | Thank you.
+- retour {iq 0} Oui, merci. Elle retarde. | Thank you.
 @ BOCLEME | Soeur Clémence, qui a mesuré | Sister Clémence, who measured | Ma ficelle ! | My string! | town | Soeur Clémence | Sister Clémence
 ! Une femme assise à l'écart, une ficelle à noeuds sur les genoux. Elle mesure tout ce qui passe à sa portée, et toi aussi. | A woman sitting apart, a knotted string on her knees. She measures whatever comes within reach, you included.
 * fini {&CABINE>=2}
@@ -94,13 +94,14 @@ Elle le dit à tout le village, et il se fait un grand silence. Puis frère Hora
 - . {} Bonne route à vous tous. | Safe travels.
 = grand {&CABINE:=3; xp 500; karma -5; caps 100}
 Clémence te regarde longtemps. "Immense, hein ?" Elle range sa ficelle dans sa poche. "D'accord. Mais c'est moi qui raconte, et je veux qu'il y ait un escalier." Le lendemain matin, elle prêche devant tout le village. Il y a un escalier, une bibliothèque et une piscine. On est si heureux qu'on te donne la quête, cent dollars. | Clémence looks at you a long while. "Huge." She puts her string away. "All right. But I tell it, and there's a staircase." By morning she's preaching. There's a staircase, a library and a swimming pool. They hand you the week's collection.
-- . {} Une piscine, carrément. | A swimming pool.
+- retour {iq 0} Une piscine, carrément. | A swimming pool.
 = ouvre_non
 Le crochet casse dans la serrure avec un bruit affreux. Sous les tentes, quelqu'un se réveille, et se met à imiter le bruit. Un autre l'imite aussi, puis tous. Clémence soupire. "Bravo. Maintenant, ils ont un deuxième miracle à fêter." | The pick snaps in the lock. A noise. In the tents, somebody does the noise. Clémence sighs. "That'll make them a second miracle."
 - retour {} Je voulais te parler d'autre chose. | Something else.
 - . {} On réessaiera plus tard. | Later.
 = refus {&CABINE:=4; xp 200}
 "Heureux, oui. C'est exactement ce que je leur reproche." Elle reprend sa ficelle, et elle te mesure le tour de la tête. Elle regarde le résultat, puis elle te regarde, mais elle ne fait aucun commentaire. | "Happy. Yes. That's just what I hold against them." She picks up her string and measures round your head, no comment.
+- retour {iq 0} Avant de partir, encore une chose. | Before I go, one more thing.
 - . {} Au revoir, Clémence. | Goodbye.
 = fini
 Nous partons demain. Nous sommes onze, et nous avons onze ficelles. Nous allons mesurer toutes les villes de la région, en commençant par Dernier Boulon. Je suis sûre que c'est moins grand que ce qu'ils racontent. | We leave tomorrow. Eleven of us, eleven strings. We'll measure towns. Last Bolt is smaller than they say, I can feel it.
@@ -130,13 +131,14 @@ Elle inverse les deux fils et appelle frère Horace. Il s'approche de la boîte 
 Je lui apporte ses trois repas par jour, et il mange bien, le Docteur, je suis content. Moi aussi, je mange bien. C'est par solidarité. | Three meals a day. He eats well. So do I, in solidarity.
 ? {&CABINE=2} Maintenant qu'ils ont vu dedans, plus personne ne me demande à qui j'apportais la soupe. Ils ont tous compris, je crois. Ils continuent à me donner l'écuelle, trois fois par jour. Moi, je continue à faire le trajet. | Now they've seen inside, nobody asks me who I was taking the soup to. They all understood, I think. They still hand me the bowl, three times a day. And I still make the walk.
 ? {&CLEF=1} Tu ne leur diras rien, hein, pour la clé ? J'ai mis un coussin dans la Cabine. C'est pour lui. Si jamais il revient, après tout ce temps, il aura sûrement mal au dos. | You won't tell, will you? I put a cushion in there. If he ever comes back, he'll have a sore back.
+% Quoi d'autre ? Fais vite, j'ai un repas à servir. | What else? Be quick, I've got a meal to serve.
 + accueil,retour
 - part {&TIBERE=1; &CABINE!=2; &TIBERE:=3; caps 60} Donne-moi la moitié des offrandes, et je n'ai rien vu. | Half the offerings, and I saw nothing.
 ~ suivre/suivre_non 8 0 {&CLEF=0; &CABINE<2} [Le suivre discrètement, à l'heure du repas.] | [Follow him at mealtime.]
 - . {} Souhaite bon appétit au Docteur. | Tell him to enjoy it.
 = part
 "La moitié ? Mais le Docteur va maigrir !" Il voit que tu ne plaisantes pas, et il te tend soixante dollars et un demi-pain. "C'est un sacrilège, tu sais. Enfin, comme on est deux, ça nous en fait un demi chacun." | "Half. The Doctor will lose weight." He hands you a purse and half a loaf. "It's a sacrilege. Well, two half-sacrileges."
-- . {} Alors bon appétit. | Enjoy.
+- retour {iq 0} Alors bon appétit. | Enjoy.
 = bouche
 Tu m'as dénoncé à frère Horace. Il a longuement réfléchi, et il a décidé que si je mangeais pour le Docteur, c'est que j'étais sa Bouche. Maintenant, j'ai droit à double ration, et on m'appelle "Votre Appétit". Je voulais allumer un cierge pour te remercier. Mais il était en graisse de brahmine, alors je l'ai mangé. | You turned me in. Brother Horace thought it over: if I eat for the Doctor, I'm his Mouth. Double rations, and they call me "Your Appetite". I owe you a candle. I ate it.
 - . {} De rien, Votre Appétit. | Don't mention it.
@@ -149,4 +151,4 @@ Il ne glisse rien sous la porte. Il sort une clé, il ouvre, il s'assoit dans la
 - . {} [Prendre la clé.] | [Take the key.]
 = suivre_non
 Il se retourne d'un coup. Tu te mets à regarder le ciel, comme si tu y avais vu quelque chose. Alors il lève la tête lui aussi, plein d'espoir, et il reste là un bon quart d'heure, l'écuelle à la main, pendant que la soupe refroidit. | He turns around. You look at the sky. He looks at the sky too, hopefully, and stands there a quarter of an hour, bowl in hand. It's getting cold.
-- . {} C'était une fausse alerte. | False alarm.
+- retour {iq 0} C'était une fausse alerte. | False alarm.

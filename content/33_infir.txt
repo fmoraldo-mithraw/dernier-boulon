@@ -11,7 +11,7 @@ Le frère Josse dort, alors parlez doucement. Il dort debout, à cause de son do
 % Vous vouliez autre chose ? Vous n'auriez pas mal quelque part, par hasard ? Ca me changerait. | Anything else? You wouldn't happen to hurt somewhere, would you?
 + accueil,retour
 - baume {$SOLE=1; &BAUME=1; $SOLE:=3; xp 700; karma 15} Une infirmière de l'abri vous envoie ça. Une couche fine, matin et soir. | A nurse from the Vault sends you this. A thin layer, morning and night.
-- soleil {} Un coup de soleil, sous terre ? Comment est-ce qu'on attrape ça ? | How do you catch a sunburn underground?
+- soleil {$SOLE<2} Un coup de soleil, sous terre ? Comment est-ce qu'on attrape ça ? | How do you catch a sunburn underground?
 - soigne {$SOLE=1; s7>=60} C'est une brûlure au plasma. Donnez-moi une lame propre et de l'eau. [Le soigner.] | That's plasma. Give me a clean blade and some water. [Treat him.]
 - stim {$SOLE=1; i144>=1; take 144 1} [Donner un super stimpak pour le frère Josse.] | [Give a super stimpak.]
 - . {} Mettez-lui un chapeau, à tout hasard. | Put a hat on him.
@@ -25,10 +25,10 @@ Elle sent très bon, c'est tout ce qu'elle sait faire. J'ai demandé de vrais re
 - retour {} Alors il va mourir d'un coup de soleil. | He's going to die of sunburn.
 = soigne {$SOLE:=3; xp 700; karma 15}
 Tu coupes, tu laves, tu recouds. Il ne crie qu'une seule fois, et il s'en excuse. Lambert, à côté, prend des notes à toute vitesse. "C'est passionnant ! Et la crème, alors, je la mets avant ou après ?" | You cut, you clean, you stitch. He only screams once, politely. Lambert is taking notes as fast as he can. "And the cream, do I put that on before, or after?"
-- . {} Mettez-la plutôt sur vos tartines. | On toast.
+- retour {iq 0} Mettez-la plutôt sur vos tartines. | On toast.
 = stim {$SOLE:=3; xp 500; karma 15}
 Il lit l'étiquette trois fois. "Mais c'est une relique ! Je devrais la porter à Mélisande, aux archives..." Il regarde la porte, puis le dos du malade, puis encore la porte. C'est le malade qui gagne, mais de peu. Une heure plus tard, Josse respire mieux. | He reads the label three times. "This is a relic!" He hesitates between the inventory and the patient. The patient wins, narrowly.
-- . {} Gardez le tube vide pour l'inventaire. | Keep the tube for the museum.
+- retour {iq 0} Gardez le tube vide pour l'inventaire. | Keep the tube for the museum.
 = gueri
 Le frère Josse est guéri ! D'après le rapport officiel, c'est la preuve que la crème solaire est efficace contre le plasma. Le Conseil en a fait commander deux cents pots. | He's on his feet! The report says sunscreen works against plasma. We've ordered two hundred jars.
 ? {$SOLE=2} Le frère Josse est guéri ! Depuis que l'Ancien Taillefer a parlé, le Conseil m'ouvre l'armoire à remèdes, mais seulement le mardi. Il faut donc penser à tomber malade le lundi soir. Les frères commencent à s'organiser. | Brother Josse is cured! Ever since Elder Taillefer spoke, the Council lets me open the medicine cabinet, but only on Tuesdays. So you have to remember to fall ill on Monday night. The brothers are getting organized.
@@ -39,10 +39,10 @@ Le Conseil a appris que vous aviez raconté l'histoire du frère Josse à des ge
 - . {} C'est un lit très bien fait. | It's a well-made bed.
 = toux {&TOUX:=1; give %REMEDE 1; $JOS=1?2; xp 300}
 "Une toux ? Une vraie, avec un malade autour ?" Il ouvre l'armoire à deux mains. "Ca fait onze ans que je tiens cette infirmerie, et je n'ai eu que trois entorses et un coup de soleil. Prenez ce remède. Et si ça marche, faites-moi savoir son nom. J'aimerais bien avoir guéri quelqu'un, une fois, avec un nom à écrire dans le registre." | A cough? A real one? With a patient attached? He opens the cabinet with both hands. "Eleven years in the infirmary, three sprains. Take it. Have somebody tell me if it works. Have them tell me the name, above all. I've never treated anybody who had a name."
-- . {} Je vous le ferai savoir, c'est promis. | I'll tell you.
+- retour {iq 0} Je vous le ferai savoir, c'est promis. | I'll tell you.
 = baume
 "Une infirmière de l'abri ? De l'abri que Durance veut vider ?" Il regarde la boîte jaune, puis le dos de Josse, et il ouvre la boîte. Au bout d'une heure, Josse dort enfin couché, sur le ventre, la bouche ouverte. Lambert n'ose plus faire un pas, de peur de le réveiller. "Comment est-ce qu'elle s'appelle ?" chuchote-t-il. | "A Vault nurse? The people Durance wants to..." He looks at the yellow tin, then at Josse's back. He opens the tin. Within an hour Josse is asleep, lying down, on his stomach, mouth open. Lambert doesn't dare walk. "What's her name?" he whispers.
-- . {} Elle s'appelle Solène. | Her name is Solène.
+- retour {iq 0} Elle s'appelle Solène. | Her name is Solène.
 @ BOBRULE | Frère Josse, coup de soleil | Brother Josse, sunburned | Pas le dos ! | Not the back! | fort | Frère Josse | Brother Josse
 ! Un frère de la Confrérie, debout à côté d'un lit où il ne peut plus se coucher. Son dos sent la noix de coco et le brûlé. | A Brotherhood brother, standing next to a bed. He can't lie down in it anymore. His back smells of coconut and burning.
 * gueri {x(global_var($SOLE) == 2 or global_var($SOLE) == 3)}

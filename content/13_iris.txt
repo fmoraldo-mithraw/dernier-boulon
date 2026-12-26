@@ -30,12 +30,12 @@ Vous revoilà. J'ai encore du mal à m'y faire : quand je ne faisais que vous é
 - viens {$IRIS=0; $FICHE=0} Quittez cet abri et venez avec moi. | Come with me.
 - viens2 {$IRIS=0; $FICHE=1} Vous ne voulez toujours pas partir d'ici ? | Still don't want to leave?
 - fiche {$IRIS=0; $FICHE=2} J'ai vu à quoi servent vos rapports. | I've seen what they do with your reports.
-- attend {$IRIS=1} Comment faire pour qu'on vous laisse sortir d'ici ? | About getting you out...
+- attend {$PROG<11; $IRIS=1} Comment faire pour qu'on vous laisse sortir d'ici ? | About getting you out...
 - pote {iq -3} Gah ? | Guh?
 - . {} Je vous laisse à votre casque. | I'll let you listen.
 = pote
 Oh, ce "gah"-là, je l'ai déjà sur bande ! Je l'ai même réécouté plusieurs fois. Mais c'est encore mieux en vrai. | Oh, I've got that one on tape. It's even better live.
-- . {} Gah. | Guh.
+- retour {iq 0} Gah. | Guh.
 = ecoute
 Vous, depuis votre arrivée, et eux depuis six ans. Je sais que Basile parle à son puits, que Gus a peur du noir, et que Firmin recompte sa caisse deux fois et son fils trois fois. Eux ne savent même pas que j'existe. C'est la plus belle amitié de ma vie, et elle ne va que dans un sens. | Six years I've been listening to Last Bolt. Basile talks to his well. Gus is afraid of the dark. Firmin counts his till twice and his son three times. They don't know I exist. It's the best friendship of my life.
 - gene {} Et ça ne vous gêne pas, de les espionner ? | Doesn't it bother you?
@@ -57,6 +57,7 @@ Tant que j'écris, là-haut, ils sont à l'abri. Enfin, l'abri, c'est moi qui y 
 - . {} Je comprends. | I understand.
 = doute {&LECTEU=0?1}
 C'est le docteur Corbin. Il me les rend toujours avec des passages soulignés, parfois deux fois. J'imagine que ce sont ceux qui l'ont touché. C'est bon signe, vous ne croyez pas ? | Doctor Corbin. He gives them back with passages underlined. That's a good sign, isn't it?
+- retour {iq 0} Avant de partir, encore une chose. | Before I go, one more thing.
 - . {} Je vais aller le lui demander. | I'll ask him.
 = fiche
 Vous faites une drôle de tête. Et vous respirez comme Basile, les matins où le puits est à sec et où il faut l'annoncer aux autres. Qu'est-ce que vous avez trouvé ? | You've got a funny look. Like Basile when the well's run dry. What did you find?
@@ -79,6 +80,7 @@ J'aimerais beaucoup. Vous savez, tous les soirs, avant de couper, je leur dis bo
 - . {} Je vais arranger ça. | I'll sort it out.
 = attend
 Il faut qu'on me raye du registre. C'est Brandt qui le tient, à la sécurité, et c'est la dirigeante Vasseur qui le signe. Elle, elle ne m'aime pas, et je reconnais qu'elle a ses raisons. Lui, il rend volontiers service à ceux qui lui ont d'abord rendu service. | Brandt keeps it, Vasseur signs it. She dislikes me, for good reasons. He does favors for people who do him favors.
+- retour {iq 0} J'ai encore une question. | I have one more question.
 - . {} Je m'en occupe. | I'll handle it.
 = libre
 Avec tout ce qui s'est passé, plus personne n'ouvre le registre. Je suis allée voir : on n'y a pas écrit une ligne depuis des jours. Officiellement, je crois que je n'existe plus, et je trouve ça très reposant. On y va ? | With all this going on, nobody opens the register anymore. I don't think I exist. It's quite a load off. Shall we go?

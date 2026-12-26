@@ -13,14 +13,14 @@ Je suis toujours quatrième. C'est bon signe, vous savez : quand rien ne bouge p
 ? {&TROIS=2} On a retiré le numéro 3 de la file, et son petit est passé devant moi. Il a huit ans, et il hérite de la place. Je ne peux rien dire, moi, j'ai hérité de ma mère. C'est vous qui en avez parlé à Dame Charité ? Je ne vous dis pas merci. Ici, ça ne se fait pas. | The kid went ahead of me. Eight years old. He inherited the spot. I inherited from my mother: number 4. Was it you who talked? I'm not saying thank you. It isn't done here.
 % Demandez toujours, nous avons le temps. La file ne bouge pas. | Ask away. We've got time, the line isn't moving.
 + accueil,retour
-- quoi {} Et qu'est-ce que vous attendez, tous ? | What are you waiting for?
+- quoi {$FILA<3} Et qu'est-ce que vous attendez, tous ? | What are you waiting for?
 - trois {&TROIS=1} Le numéro 3 est mort. Vous le saviez ? | Number 3 is dead. Did you know?
 - cinq {iq -3} Gah ! | Guh!
 - ouvre {$FILA=2} [Rouvrir la porte de la Réserve devant elle.] | [Open the storehouse door again in front of her.]
 - . {} Je vous souhaite une bonne attente. | Enjoy the wait.
 = cinq
 Un nouveau numéro 5 ! <Il^Elle> a une bonne tête, la tête de quelqu'un qui n'essaiera jamais de tourner la poignée. Mettez-vous là, derrière moi. Ne touchez à rien, et n'espérez pas trop fort, ça dérange les autres. | Number 5! <He^She> looks like somebody who won't try the handle. Stand there. Don't touch anything, and don't hope too loudly.
-- . {iq 0} Gah... | Guh...
+- retour {iq 0} Gah... | Guh...
 = quoi
 Nous attendons que la Réserve ouvre. A Providence, on nous a dit : "Pas encore." On ne nous a pas dit non, vous comprenez ? On nous a dit : pas encore ! Il faut d'abord mériter, et attendre, c'est déjà mériter un peu. Ca fait onze ans. | For the storehouse to open. In Providence they told us: "Not yet." Not no! Not yet! You have to be deserving, and waiting is already a bit deserving. It's been eleven years.
 - poignee {$FILA<2} Et personne n'a jamais essayé la poignée ? | Has anybody tried the handle?
@@ -46,7 +46,7 @@ Il y a un grand cri, puis un grand bruit, et quand la poussière retombe, il n'y
 - . {} Maintenant, vous êtes libres. | You're free.
 = silence
 Elle vide ses poches. Il y a soixante dollars, qu'elle gardait pour le jour où la Réserve ouvrirait. "Et je vous donne aussi la place du numéro 5." Puis elle referme la porte, tout doucement, et elle retourne attendre. Elle a l'air soulagée. | She empties her pockets: sixty dollars, saved for the day it opened. "And you can have number 5's place." Then she closes the door, very gently, and goes back to waiting. She looks relieved.
-- . {} A l'année prochaine, alors. | See you next year.
+- retour {iq 0} A l'année prochaine, alors. | See you next year.
 = tous
 Il n'y a plus rien dans la Réserve, mais nous avons refait une file. Nous ne savons pas encore pour quoi, seulement cette fois, je suis troisième. | We've started a new line. We don't know what for yet, but this time I'm third.
 - . {} Vous progressez. | You're moving up.
@@ -87,7 +87,7 @@ Mais enfin, il s'est lavé avec MON savon ! On ne peut plus rien donner à un ho
 - q1 {} Vous vous entendez parler ? | Can you hear yourself?
 = accepte
 N'en faites pas trop, n'est-ce pas ? Il faut que ça se voie de loin, mais que ça ne sente pas de près. Je lui laisse l'argent, il vous le remettra quand il aura compris. | Not too much, mind. It should show from a distance, but not smell up close. I'll leave the money with him: he'll hand it over once he's understood.
-- . {} Je connais le genre. | I know the style.
+- retour {iq 0} Je connais le genre. | I know the style.
 = file
 La Réserve ? Mais voyons, réfléchissez un peu : si nous leur donnons tout maintenant, qu'est-ce qu'il nous restera à leur donner dimanche ? | The storehouse? But my dear, if we give them everything, what will we have left to give them?
 - retour {} C'est un vrai problème, en effet. | That is a real problem.
@@ -99,8 +99,8 @@ Barnabé est parti travailler. Travailler, vous vous rendez compte ? Après tout
 - . {} Vous avez un don. | You have a gift.
 = ouvrir
 Pas fermée ? Elle retire un gant, et elle n'en retire jamais. "Mais j'ai la clé ! Je la porte sur moi depuis onze ans. Je me disais qu'un jour, j'ouvrirais." Elle regarde cette clé, qui n'a jamais rien ouvert. "Et si je le faisais dimanche ? Moi-même. Je les ferais entrer un par un, dans l'ordre, et sans qu'ils aient besoin de pleurer." | Not... locked? She takes off a glove. She never does that. "I have the key. I've been carrying it for eleven years. I told myself: one day I'll open it." She looks at the key, which has never opened anything. "What if I opened it on Sunday? Me. One at a time, in order. Without anybody crying."
-- . {$FILA:=5; xp 700; karma 25} Faites-le. Et enlevez aussi l'autre gant. | Sunday. And take off the other glove.
-- . {} Laissez-les attendre. | Let them wait.
+- retour {iq 0; $FILA:=5; xp 700; karma 25} Faites-le. Et enlevez aussi l'autre gant. | Sunday. And take off the other glove.
+- retour {iq 0} Laissez-les attendre. | Let them wait.
 = faim
 Oui, avant Providence. J'avais six ans, et nous montions de Klamath à pied. Un trappeur nous a croisés. Il a coupé son gecko en deux, il en a donné la moitié à ma mère, et il ne s'est même pas arrêté de marcher. Il n'a pas attendu qu'on lui dise merci. Il n'avait même pas l'air triste ! Je pense à lui tous les dimanches. J'aimerais tant le retrouver, pour lui offrir un savon. | Before Providence. I was six, we were coming up from Klamath on foot. A trapper went by, cut his gecko in two, and gave my mother half without breaking his stride. He didn't wait for a thank you. He didn't even look sad! I think of him every Sunday. I'd so love to find him, and give him a bar of soap.
 - retour {} Je crois qu'il préférerait que vous fassiez comme lui. | He might rather you did the same.
@@ -135,13 +135,13 @@ Pour que ces dames puissent pleurer ? Et moi, qu'est-ce que j'y gagne ? Encore d
 - . {} Oubliez ce que je viens de dire. | Forget I said anything.
 = loue
 Il réfléchit, et tu vois naître quelque chose dans ses yeux. Ce n'est pas de la reconnaissance. "Dix dollars la visite. Quinze, si je tousse. Et la semaine de la fête, j'emprunte l'enfant du voisin et je le prends sur mes genoux." Il te tend cent cinquante dollars. "Dame Charité avait laissé ça pour vous. Prenez-les, j'en gagnerai d'autres." | He thinks it over. Something is born in his eyes, and it isn't gratitude. "Ten dollars. Fifteen with the cough. And on holiday week I'll sit the neighbor's kid on my knee." He holds out a hundred and fifty dollars. "Sister Charity left this for you. Take it, I'll be earning more."
-- . {} Un artiste est né. | An artist is born.
+- retour {iq 0} Un artiste est né. | An artist is born.
 = boue
 Il prend la boue et il se l'étale avec soin, en commençant par le front. "Comme ça ? Ou il faudrait un peu plus de désespoir du côté gauche ?" Puis il s'essuie deux doigts pour te tendre cent cinquante dollars. "Dame Charité avait laissé ça pour vous." | He takes the mud and spreads it carefully, starting with the forehead. "Like this? A bit more despair on the left?" Then he wipes two fingers clean to hand you a hundred and fifty dollars. "Sister Charity left this for you."
-- . {} C'est parfait. | Perfect.
+- retour {iq 0} C'est parfait. | Perfect.
 = travail
 Travailler ? Parce qu'on a le droit ? ... Personne ne m'en avait jamais parlé. Quand je leur demandais quelque chose, ces dames me répondaient toujours : "Pas encore." | Work? Are we allowed? ... Nobody ever mentioned it. They always said "not yet".
-- . {} Oui, vous avez le droit. | You're allowed.
+- retour {iq 0} Oui, vous avez le droit. | You're allowed.
 = affaire
 La prochaine séance est à midi. Mais ne restez pas au premier rang, s'il vous plaît, sauf si vous avez payé le premier rang. | Next show's at noon. Don't stand in the front row unless you've paid for the front row.
 - . {} Bravo, maître. | Bravo, maestro.

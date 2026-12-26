@@ -61,7 +61,7 @@ public static class Content {
    d.R(n,"Tu crois qu'il reste encore beaucoup de rats ?","rats_reste",P(C.At(Q.Rats,1),C.Or(C.MVar(M.RatsCellar,CondOp.AtLeast,1)),C.MVar(M.RatsGallery,CondOp.AtLeast,1)));
    d.R(n,"D'où vient ce nom, Dernier Boulon ?","nom"); d.R(n,"De quoi est-ce que vous vivez, ici ?","ville"); d.R(n,"Je viens d'Arroyo, au nord d'ici.","arroyo");
    d.R(n,"Gah ?","bete",null,-3); d.R(n,"Au revoir.",null,null,0); }
-  d.R("nom,ville,arroyo,rats_reste","J'ai encore une question.","suite"); d.R("nom,ville,arroyo,rats_reste,rats_fini,bete,rats_ok","Au revoir.",null,null,0);
+  d.R("nom,ville,arroyo,rats_reste,rats_ok,rats_fini","J'ai encore une question.","suite"); d.R("nom,ville,arroyo,rats_reste,rats_fini,bete,rats_ok","Au revoir.",null,null,0);
   d.R("rats","D'accord, je m'occupe de vos rats.","rats_ok",P(A.Quest(Q.Rats,1))); d.R("rats","Qu'est-ce qu'il faut savoir avant de descendre ?","rats_info"); d.R("rats","Pas maintenant.",null,null,0);
   d.R("rats_info","Très bien, j'y vais.",null,P(A.Quest(Q.Rats,1))); d.R("rats_info","Non merci, les rats, très peu pour moi.",null,null,0);
   return d.Done(); }
@@ -86,7 +86,7 @@ public static class Content {
    d.R(n,"Tu peux me redire où je dois chercher Léo ?","leo_attend",P(C.At(Q.Leo,1)));
    d.R(n,"Qu'est-ce qui se passe, dans la région ?","nouvelles"); d.R(n,"Gah ?","bete",null,-3); d.R(n,"Au revoir.",null,null,0); }
   d.R("leo,leo_peur","Je vais aller te le chercher.","leo_ok",P(A.Quest(Q.Leo,1))); d.R("leo","Pourquoi est-ce que tu n'y vas pas toi-même ?","leo_peur"); d.R("leo,leo_peur","Je n'ai vraiment pas le temps.",null,null,0);
-  d.R("nouvelles,leo_attend,bete","Je voulais te demander autre chose.","suite"); d.R("nouvelles,leo_ok,leo_attend,leo_fini,bete","A plus tard.",null,null,0); d.R("mort","[Partir]",null,null,0);
+  d.R("nouvelles,leo_attend,leo_ok,leo_fini,bete","Je voulais te demander autre chose.","suite"); d.R("nouvelles,leo_ok,leo_attend,leo_fini,bete","A plus tard.",null,null,0); d.R("mort","[Partir]",null,null,0);
   var g=d.G.Shop; void S(int pid,int min,int max,int chance=100)=>g.Goods.Add(new ShopGood{Pid=pid,Min=min,Max=max,Chance=chance});
   S(STIM,1,3); S(POWDER,2,5); S(4,1,2); S(7,1,1); S(45,2,4); S(79,2,4); S(127,1,1); S(126,1,3); S(284,2,5); S(124,2,6); S(106,1,4); S(29,1,2); S(49,1,2,60); S(84,1,1,50); S(75,1,1,50); S(299,1,1,40); S(101,1,1,60); S(289,1,1,60); S(47,1,1,30); S(86,1,1,30);
   g.CapsMin=180; g.CapsMax=320; g.Days=3;
@@ -118,7 +118,7 @@ public static class Content {
    d.R(n,"Est-ce qu'il y a autre chose qui ne va pas, à l'usine ?","vol",P(C.At(Q.Vol,0),C.At(Q.Gen,3)));
    d.R(n,"Je cherche encore qui t'a volé ces pièces.","vol_attend",P(C.At(Q.Vol,1)));
    d.R(n,"Qu'est-ce que vous fabriquez, dans cette usine ?","usine"); d.R(n,"Gah ?","bete",null,-3); d.R(n,"Je te laisse travailler.",null,null,0); }
-  d.R("usine,gen_attend,vol_attend,gen_fini","J'ai encore une question.","suite"); d.R("usine,gen_ok,gen_attend,gen_fini,vol_ok,vol_attend,vol_nino,vol_dur,vol_pardon,vol_rats,bete","Au revoir.",null,null,0);
+  d.R("usine,gen_attend,vol_attend,gen_fini,gen_ok,vol_ok,vol_nino,vol_dur,vol_pardon,vol_rats","J'ai encore une question.","suite"); d.R("usine,gen_ok,gen_attend,gen_fini,vol_ok,vol_attend,vol_nino,vol_dur,vol_pardon,vol_rats,bete","Au revoir.",null,null,0);
   d.R("gen","D'accord, je descends chercher cette pièce.","gen_ok",P(A.Quest(Q.Gen,1))); d.R("gen","Je pense pouvoir la réparer sans pièce de rechange.","gen_ok",P(C.Skill(REPAIR,40),A.Quest(Q.Gen,1))); d.R("gen","Ce travail ne m'intéresse pas.",null,null,0);
   d.R("vol","D'accord, je vais ouvrir l'oeil.","vol_ok",P(A.Quest(Q.Vol,1))); d.R("vol","Je ne suis pas de la police.",null,null,0);
   d.R("vol_qui","C'est Nino. Il revend tes pièces à un caravanier.","vol_nino");
@@ -129,6 +129,7 @@ public static class Content {
  public static D Nino(){ var d=new D("BONINO","Nino","Ne m'approche pas !");
   d.N("accueil","Hein ? C'est pas moi ! ... Ah, pardon, salut. Moi, c'est Nino. Je travaille aux presses, à l'usine. Enfin, je travaille quand elles marchent, et là, elles marchent pas.",A.Met()); d.Line("accueil","Hein ? C'est pas moi ! ... Ah, pardon, salut. Moi, c'est Nino. Je travaille aux presses, à l'usine. Elles se sont remises à tourner, tu les entends ? Mais ça non plus, j'y suis pour rien.",C.Is(M.Gen,1));
   d.N("retour","Salut. Tu voulais me demander quelque chose ?");
+  d.N("suite","Tu voulais savoir autre chose ? Fais vite, parce que si Odile me voit bavarder, elle va croire que je cache quelque chose.");
   d.N("travail","C'est pas compliqué : tu poses la plaque, tu retires tes doigts, et tu baisses le levier. Il faut juste bien faire les choses dans cet ordre-là. Les anciens qui se sont trompés, tu les reconnais facilement, ils te saluent avec trois doigts.");
   d.N("non","Des pièces ? Quelles pièces ? J'ai rien vu et je suis au courant de rien. Demande plutôt aux autres.");
   d.N("aveu","Chut, pas si fort ! ... D'accord, c'est moi. Ma grand-mère est malade des poumons, et il y a un caravanier qui me donne des remèdes en échange du cuivre. J'aurais pu demander de l'aide à Odile, c'est vrai. Mais elle aurait dit non, j'aurais volé quand même, et en plus elle aurait su que c'était moi.",A.Quest(Q.Vol,2),Dsl.Knows("TOUXJO"));
@@ -140,7 +141,7 @@ public static class Content {
   d.N("vire","Odile m'a donné jusqu'à ce soir pour faire mon sac. Je vais aller à la Fosse. On m'a dit que là-bas, il y a des gens qui embauchent tout le monde, qu'on est nourri et logé, et qu'on a même pas besoin de discuter la paye. Ca a l'air bien, non ?");
   d.N("bete","Euh... oui, bonjour. A toi aussi.");
   d.Start("vire",C.At(Q.Vol,3)); d.Start("sauve",C.At(Q.Vol,4)); d.Start("promis",C.At(Q.Vol,2),C.Is(M.Nino,1)); d.Start("attend",C.At(Q.Vol,2)); d.Start("retour",C.Met(true)); d.Start("accueil");
-  foreach(var n in new[]{"accueil","retour"}){
+  foreach(var n in new[]{"accueil","retour","suite"}){
    d.R(n,"J'ai trouvé la caisse chez toi. Il y a le poinçon de l'usine dessus.","aveu",P(C.At(Q.Vol,1),C.Is(M.Stash,1)));
    d.R(n,"Tu sais quelque chose sur les pièces qui disparaissent ?","non",P(C.At(Q.Vol,1)));
    d.R(n,"C'est dur, le travail aux presses ?","travail"); d.R(n,"Gah ?","bete",null,-3); d.R(n,"A plus tard.",null,null,0); }
@@ -149,7 +150,7 @@ public static class Content {
    d.R(n,"Prends ces poudres médicinales pour elle, et rends les pièces.","merci",P(C.Item(POWDER,2),A.Take(POWDER,2)));
    d.R(n,"Prends ce stimpak pour elle, et rends les pièces.","merci",P(C.Item(STIM,1),A.Take(STIM,1)));
    d.R(n,"Je suis obligé d'en parler à Odile.","dire"); d.R(n,"Il faut que j'y réfléchisse.",null,null,0); }
-  d.R("travail,bete","Bon courage, alors.",null,null,0); d.R("dire,merci,promis,sauve,vire","Au revoir.",null,null,0);
+  d.R("travail,sauve,promis","J'ai encore une question.","suite"); d.R("travail,bete","Bon courage, alors.",null,null,0); d.R("dire,merci,promis,sauve,vire","Au revoir.",null,null,0);
   return d.Done(); }
  public static D Josette(){ var d=new D("BOJOSET","Josette","Au secours !");
   d.N("accueil","Approche un peu, mes yeux ne valent plus grand-chose. Oh, mais toi, tu viens d'Arroyo ! Ne dis pas le contraire, je le sens d'ici : tu sens la sauge et la fumée, comme les chasseurs que je voyais passer quand j'étais petite. Moi, je m'appelle Josette.",A.Met(),Dsl.Knows("TOUXJO"));

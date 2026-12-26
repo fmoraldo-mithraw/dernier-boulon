@@ -15,6 +15,7 @@ Encore vous, civil ? Nous interrogeons toujours ce réveil, et il n'a rien avou�
 ? {&DOCTR=1} Le Conseil a choisi les Fenêtres, et il paraît que je dois maintenant sourire aux habitants. J'ai essayé ce matin, avec le casque. Un enfant m'a demandé si j'étais en panne. | The Council chose the Windows, and I'm told I now have to smile at the locals. I tried it this morning, with the helmet on. A child asked me if I was broken.
 ? {&DOCTR=2} Le Conseil a choisi les Portes, et on m'a confié la clé du nouveau verrou. C'est grâce à vous, civil. Cela ne veut pas dire que je vous laisserai entrer : c'est même plutôt le contraire. | The Council chose the Doors, and I've been given the key to the new lock. That's thanks to you, civilian. It doesn't mean I'll let you in. Rather the opposite.
 ? {&REVEIL=1} Le réveil s'est évadé pendant ma garde. Depuis, j'ai fait doubler la surveillance autour de l'aimant. Vous ne l'auriez pas vu passer, par hasard ? Il est petit, rond, et il fait un bruit régulier. | The alarm clock has escaped. I've doubled the guard on the magnet. You haven't seen it go by? It makes a regular noise.
+% Autre chose à signaler, civil ? | Anything else to report, civilian?
 + accueil,retour
 - voix {&ACCRE=1; &VALDRI=0; x(global_var(694) != 5)} Il paraît que vous ne voulez pas voter pour moi, au bunker. | I hear you won't vote for me, at the bunker.
 - qui {$BOS<3} Et si quelqu'un savait où se trouve cette technologie ? | What if somebody knew something?
@@ -36,13 +37,13 @@ Ce quelqu'un devrait aller le dire au paladin Durance, qui commande notre expéd
 - . {} C'était une simple question. Oubliez ça. | I didn't say anything.
 = carte
 Il dessine une croix, puis une flèche qui montre la croix, puis il écrit "SECRET" à côté et il le souligne. "Si on vous demande le chemin, vous ne le connaissez pas. Et si vous êtes perdu<^e>, demandez à un paysan : ils le connaissent tous." | He draws an X, then an arrow, then "SECRET", underlined. "If anyone asks you the way, you don't know. If you get lost, ask a farmer: they all know."
-- . {} Vous pouvez compter sur ma discrétion. | My lips are sealed.
+- retour {iq 0} Vous pouvez compter sur ma discrétion. | My lips are sealed.
 = reveil {&REVEIL:=1; xp 200; karma 5}
 Comme il monte la garde face à la route, il tourne le dos au réveil, et tu n'as qu'à te baisser. A la première maison du village, une vieille dame reconnaît son bien et le serre contre elle. "Il retarde de dix minutes tous les jours", dit-elle. "C'est pour ça que je l'aime." | He's standing guard facing the road. The alarm clock is behind him. You give it back at the first door. An old lady hugs it: "It runs slow. That's why I love it."
 - . {} [La laisser remonter son réveil.] | [Let her wind it.]
 = reveil_non
 Au moment où tu le soulèves, le réveil se met à sonner. Le paladin se fige au garde-à-vous, par réflexe, puis son regard descend jusqu'à ta main. "Il parle enfin ! Reposez-le tout de suite, civil. Je dois prendre sa déposition." | The alarm goes off. The paladin snaps to attention, out of habit, then looks at your hand. "It's talking at last. Put it down, civilian. I'm taking its statement."
-- . {} [Reposer le réveil.] | [Put it down.]
+- retour {iq 0} [Reposer le réveil.] | [Put it down.]
 = voix {&ALDNON=0?1}
 C'est exact, je suis contre. J'étais contre le précédent, et je serai contre le suivant. On laisse entrer un civil, il en fait venir un autre, on commence à leur prêter des pinces, et un beau matin quelqu'un s'en sert contre nous. J'ai demandé qu'on vous reconduise dehors. On m'a répondu d'attendre le vote, alors j'attends. | Against you, against the last one, against the next one. The Brotherhood isn't an inn. You let one civilian in, he calls another, you start lending them pliers, and one morning somebody uses them on us. I asked to have you walked out. They told me to wait. I'm waiting.
 - voix_josse {&JOSSE=1} J'ai vu Josse. Il vous fait dire qu'il n'a pas mal quand il est debout. | I saw Josse. He says it doesn't hurt when he's standing up.
@@ -51,10 +52,10 @@ C'est exact, je suis contre. J'étais contre le précédent, et je serai contre 
 - . {} Alors attendez encore un peu, paladin. | Wait a little longer.
 = voix_josse {&VALDRI:=1; &VOIX+1; xp 700; karma 10}
 Il ne bouge pas. Dans le casque, la respiration s'arrête, puis elle reprend, trop fort. "J'ai dit : confisquez-moi ça. C'est ce que je dis toujours, et d'habitude, il ne se passe rien. C'est lui qui est passé devant." Il se tait un moment. "Dites à l'Ancien que je vote pour vous. Et dites-moi de quel côté de l'infirmerie est son lit. Je rentrerai ce soir." | He doesn't move. Inside the helmet the breathing stops, then starts again, too loud. "I said: confiscate that. It's what I always say, and usually nothing happens. He's the one who went in front." He's silent a moment. "Tell the Elder I vote for you. And tell me which side of the infirmary his bed is on. I'll be home tonight."
-- . {} Son lit est à gauche en entrant. | His bed's on the left as you go in.
+- retour {iq 0} Son lit est à gauche en entrant. | His bed's on the left as you go in.
 = voix_ok {&VALDRI:=1; &VOIX+1; xp 400}
 Il lit la plaquette de près, puis il sort un carnet. "Je note que je suis contre", dit-il, et il écrit : pour. "Vous avez ma voix, civil. Mais le jour où ça tournera mal, je serai là, juste derrière vous. Ce n'est pas une menace. Enfin, si, c'en est une." | "Let the record show I'm against it," he says, writing "in favor". "The day it goes wrong I'll be there, right behind you. That isn't a threat. Well, yes, it is."
-- . {} Je me retournerai souvent, alors. | I'll look back often.
+- retour {iq 0} Je me retournerai souvent, alors. | I'll look back often.
 = voix_non
 "Peur ?" Il pose la main sur son arme, tout doucement, comme on touche du bois. "Un paladin n'a jamais peur, civil. Il applique une procédure, et la procédure dit que je reste contre. Circulez." | "Afraid." He rests a hand on his weapon, gently, the way you'd touch wood. "A paladin isn't afraid. He has procedures. Move along."
 - . {} Très bien, je circule. | I'm moving.
@@ -91,10 +92,10 @@ Avant, quand un étranger voulait entrer chez nous, on l'envoyait chercher un di
 - . {} Garde ta clé, je me débrouillerai autrement. | Keep your key.
 = tourelle_ok {&TOUR:=1; xp 400; karma 5}
 Les canons se redressent l'un après l'autre, avec un bruit de vieux genoux. L'initié s'est mis les deux mains sur la bouche. "Elles sont armées, et elles regardent DEHORS, vers la route. Oh, mon Dieu. Si quelqu'un demande, on dira que c'est à la page douze du règlement. Il n'y a pas de page douze, mais personne n'est jamais allé jusque-là." | Four barrels straighten up, with a sound like old knees. The initiate has both hands over his mouth. "They're armed. For OUTSIDE. Oh, God. If anybody asks, it's on page twelve. There is no page twelve."
-- . {} Page douze, c'est entendu. | Page twelve.
+- retour {iq 0} Page douze, c'est entendu. | Page twelve.
 = tourelle_non
 "Il faut deux signatures", répète-t-il, et il recule d'un pas en serrant sa poche. "J'aimerais vous aider, je vous jure que j'aimerais. Mais si je le fais une fois, j'ai peur que ça me plaise." | "Two signatures," he says, and takes a step back, hand on his pocket. "I'd like to. I swear I'd like to. I'm afraid I might like it."
-- . {} Alors réfléchis vite. | Think fast.
+- retour {iq 0} Alors réfléchis vite. | Think fast.
 = vocation
 Je me suis trompé de file. A Redding, il y avait deux tables, une pour s'engager à la mine et une pour s'engager chez eux, et la file de la mine était plus longue. On m'a fait signer en me disant que c'était pour la vie, et j'ai cru que c'était une façon de parler. Ma mère est persuadée que je travaille au fond d'un puits. Elle raconte aux voisins que c'est très dangereux. | I got in the wrong line. In Redding there were two tables, one for the mine, one for them. The mine line was longer. I signed. They told me: it's for life. I thought it was a figure of speech. ... My mother thinks I'm down a mine shaft. She tells the neighbors it's dangerous.
 - retour {} Sur ce point, elle n'a pas tort. | She's not wrong.
@@ -135,14 +136,14 @@ Ah, vous revoilà. Le Conseil a longuement débattu de votre cas. L'Ancien Taill
 - . {} Messieurs, je vous laisse délibérer. | Gentlemen.
 = idiot
 "Gah." Il répète le mot avec soin et l'écrit dans son registre. "Le Conseil vous a entendu<^e>. L'Ancien Taillefer se déclare tout à fait d'accord avec vous. C'est la première fois depuis sa mort qu'il prend parti." | "Guh." The Council has heard you. Elder Taillefer agrees. It's the first time he's taken a side.
-- . {iq 0} Gah ? | Guh?
+- retour {iq 0} Gah ? | Guh?
 = soleil
 Le frère Josse a un coup de soleil. Le Conseil a examiné son cas, de loin. Des hommes en armure noire, sortis du ciel, cela n'existe pas : nous l'avons voté. L'Ancien Rouvre dit d'ailleurs qu'il a vu pire. L'Ancien Taillefer, lui, est dans un état bien pire, et il ne se plaint pas. Nous avons donc recommandé un chapeau. | Sunburn. The Council examined it, from a distance. Elder Rouvre says he has seen worse. Elder Taillefer IS worse, and he doesn't complain. We recommended a hat.
 ~ voix/voix_non 8 0 {} [Te glisser derrière le fauteuil de Taillefer et parler à sa place.] | [Slip behind Taillefer's chair, and speak for him.]
 - retour {} A trente mètres sous terre, le soleil tape fort. | The sun hits hard, thirty meters underground.
 = voix {$SOLE:=2; xp 800; karma 15; give 144 1}
 "Soigne ce garçon, imbécile !" gronde le fauteuil. Hautmont se redresse, tout blême. "Taillefer ? Six ans que tu ne disais plus rien !" On revote aussitôt. Désormais, les hommes en noir existent un peu, le mardi, et l'infirmerie a le droit de recevoir de vrais remèdes. Dans la confusion, il t'en reste un dans la main. | "Treat the man, you fool," says the chair. Hautmont sits up, white as a sheet. "Taillefer? You haven't said a word in six years!" They vote again. From now on the men in black exist, a little, on Tuesdays. The infirmary gets real medicine. There's one left over for you.
-- . {} Vive la démocratie. | Long live democracy.
+- retour {iq 0} Vive la démocratie. | Long live democracy.
 = voix_non
 "L'Ancien Taillefer n'avait pas cette voix-là", dit Hautmont sans se retourner. "La sienne était plus grave, et elle avait moins peur de se faire prendre." | "Elder Taillefer didn't have that voice," says Hautmont without turning around. "It was deeper, and less worried."
 - retour {} C'est qu'il est enrhumé. | He's got a cold.
@@ -160,6 +161,7 @@ C'est que nous n'avons plus beaucoup de naissances, dans la Confrérie. Les armu
 - . {} D'accord, je garderai l'oeil ouvert. | I'll keep an eye out.
 = jeunes2
 Un jeune homme sans avenir, qui aime prendre les affaires des autres. Il paraît qu'il y en a beaucoup au Péage, chez les pillards qui barrent la route. Seulement, ceux-là ont déjà un uniforme, il faudra en trouver un qui n'y tient pas trop. Si vous en connaissez un autre, sans toit et prêt à tout pour un lit, il fera aussi l'affaire. | A young man with no future who likes taking other people's things. We're told there are plenty at the Tollhouse, among the raiders who block the road. But those already have a uniform: you'd need one who isn't too attached to it. If you know another, with no roof and ready for anything in exchange for a bed, he'll do as well.
+- retour {iq 0} Avant de partir, encore une chose. | Before I go, one more thing.
 - . {} Je vais vous trouver quelqu'un. | I'm looking.
 = merci {$RECR:=3; caps 300; give 38 2; xp 600}
 Le jeune Colin est arrivé. En passant la porte, il a braqué l'initié Gontran, qui lui a donné son fusil et l'a remercié. Le Conseil en est tout ému, car c'est notre première recrue en vingt-deux ans. Acceptez ces trois cents dollars, et quelques munitions, pour vous être donné cette peine. | Young Colin has arrived. He held up Initiate Gontran, who gave him his rifle and thanked him. The Council is deeply moved: it's our first vocation in twenty-two years.
@@ -194,10 +196,10 @@ A gauche, une main très maigre se lève. Hautmont la compte sans montrer la moi
 - vote {} C'est noté. Où en est le compte, maintenant ? | Noted. So where does the count stand?
 = taille_non
 "Laissez-le dormir", dit Hautmont sans se retourner. Sa voix est très douce. "Je sais bien qu'il est mort. Je ne vote jamais à sa place, vous savez. Je lui pose la question, et j'attends un peu, c'est tout." | "Let him sleep," says Hautmont, without turning around. His voice is very gentle. "I know he's dead. I don't vote for him. I just ask him, that's all."
-- . {} Je vous demande pardon, Ancien. | I'm sorry.
+- retour {iq 0} Je vous demande pardon, Ancien. | I'm sorry.
 = faux {&LETTRE:=2; &ACCRE:=2; xp 500; karma -10}
 Il lit deux fois les deux mots "sans objection", écrits en bleu au bas de la page. "Les Collines Perdues ne nous avaient pas répondu depuis vingt-deux ans." Il plie la lettre et la serre contre lui. "Je ne vérifierai pas. Vous êtes accrédité<^e>, le vote n'a plus d'importance, et Durance a le droit de traiter avec vous. Si c'est un faux, ne me le dites jamais. Et si on vous parle de Portes ou de Fenêtres, revenez me voir." | He reads the two words "no objection" twice, in blue at the bottom of the page. "Lost Hills hadn't answered us in twenty-two years." He folds the letter and holds it to him. "I won't check. You're accredited, the vote no longer matters, and Durance may deal with you. If it's a fake, never tell me. And if anybody mentions Doors or Windows, come back and see me."
-- . {} Ils pensent encore à vous, là-bas. | They think of you.
+- retour {iq 0} Ils pensent encore à vous, là-bas. | They think of you.
 = elu {&ACCRE:=2; xp 900}
 Il se lève, pour la première fois. "Le Conseil vous accrédite à l'unanimité, sauf ceux qui vous détestent. Allez voir Durance : il a maintenant le droit de vous écouter et de traiter avec vous." Puis il ajoute, plus bas : "Méfiez-vous tout de même. Le bunker est coupé en deux camps, les Portes et les Fenêtres, et chacun attend quelque chose de vous. Je vous expliquerai, si vous le voulez." | He gets up, for the first time. "The Council accredits you, unanimously, except for those who hate you. Go and see Durance: he may now listen to you and deal with you." Then, lower: "Be careful all the same. The bunker is split into two camps, the Doors and the Windows, and each expects something of you. I'll explain, if you like."
 - schisme {&DOCTR=0} Expliquez-moi. Quels sont ces deux camps ? | Explain it to me. What are these two camps?
@@ -210,14 +212,15 @@ Il se lève, pour la première fois. "Le Conseil vous accrédite à l'unanimité
 - . {} Je veux d'abord y réfléchir. | I want to think about it first.
 = camps
 C'est plus que n'en fait le Conseil. Berthe vous parlera des Portes, à l'armurerie, et Mélisande vous parlera des Fenêtres, aux archives. Quand l'une des deux vous aura chargé<^e> de parler en son nom, revenez me voir. Je ne trancherai pas pour un camp dont personne ne m'aura rien dit. | That's more than the Council does. Berthe will tell you about the Doors, in the armory, and Mélisande about the Windows, in the archives. When one of them has asked you to speak on her behalf, come back to me. I won't rule for a camp nobody has told me anything about.
+- retour {iq 0} J'ai encore une question. | I have one more question.
 - . {} Je vais les écouter. | I'll go hear them out.
 = fenetres
 "Rouvre aurait dit non", murmure-t-il, la main posée sur l'accoudoir de droite. "Taillefer aurait ri. Moi, je dis oui : que l'on ouvre." Dans l'heure qui suit, l'ascenseur remonte onze fois, et c'est Ysolde qui porte les caisses de pièces pour le village. Aldric regarde ses mains, et personne ne lui donne d'ordre. | "Rouvre would have said no," he murmurs, his hand on the right armrest. "Taillefer would have laughed. I say yes: let it be opened." Within the hour the elevator goes up eleven times, and it's Ysolde carrying the crates of parts for the village. Aldric looks at his hands, and nobody gives him an order.
 ? {$BOS<3} "Rouvre aurait dit non", murmure-t-il, la main posée sur l'accoudoir de droite. "Taillefer aurait ri. Moi, je dis oui : que l'on ouvre. Et allez dire à Durance que le Conseil lui interdit d'enfoncer la porte des autres." Dans l'heure qui suit, l'ascenseur remonte onze fois, et c'est Ysolde qui porte les caisses de pièces pour le village. | "Rouvre would have said no," he murmurs, his hand on the right armrest. "Taillefer would have laughed. I say yes: let it be opened. And go tell Durance that the Council forbids him to break down other people's doors." Within the hour the elevator goes up eleven times, and it's Ysolde carrying the crates of parts for the village.
-- . {} Ils vont être bien étonnés, là-haut. | They'll be very surprised, up there.
+- retour {iq 0} Ils vont être bien étonnés, là-haut. | They'll be very surprised, up there.
 = portes
 "Encore debout", répète-t-il. "Oui, c'est toujours ça. Que l'on ferme." Le soir même, Aldric fait souder la trappe de secours, et Berthe ajoute une ligne au tribut du village. Ysolde rend sa clé sans rien dire, et on retrouve son étagère vide et balayée. Une enveloppe t'attend, avec six cents dollars et un mot : "Pour la clarté de vos vues." | "Still standing," he repeats. "Yes, there's always that. Let it be closed." That very evening Aldric has the emergency hatch welded shut, and Berthe adds a line to the village's tribute. Ysolde hands in her key without a word, and her shelf is found empty and swept. An envelope is waiting for you, with six hundred dollars and a note: "For the clarity of your views."
-- . {} [Prendre l'enveloppe.] | [Take the envelope.]
+- retour {iq 0} [Prendre l'enveloppe.] | [Take the envelope.]
 = habitant
 Mon grand-père gardait la porte, aux Collines Perdues, le jour où il est arrivé, tout en bleu. Il voulait entrer. Pour rire, on l'a envoyé chercher un disque au fond du Rayon, d'où personne ne revient. Mon grand-père avait parié contre lui sa ration du mois. Il l'a perdue, il a eu faim jusqu'à la fin de novembre, et il disait pourtant que c'était son meilleur souvenir. Je crois que je commence à comprendre pourquoi. | My grandfather had the door, at Lost Hills. A civilian turned up, in blue, and asked to be let in. They sent them to fetch a disk from the bottom of the Glow, for a laugh. Nobody comes back from there. My grandfather had bet his ration for the month. He went hungry till the end of November, and he used to say it was the best meal of his life. ... He never told us why. I think I'm beginning to see.
 - habitant2 {} Cet homme-là, c'était mon ancêtre. | That was my ancestor.
@@ -262,10 +265,10 @@ Ma grand-mère a tiré avec ce fusil-ci en 2162, contre des mutants, et elle en 
 - retour {} Je suis sûr<^e> qu'il n'a pas oublié. | It hasn't forgotten.
 = rabais {&RAVIT:=3; xp 300}
 "Il en manquera une ?" Elle ouvre le registre. "D'habitude, pour une brahmine qui manque, on prend un homme du village en corvée. C'est le tarif." Tu marchandes si longtemps que ses yeux se ferment. Elle finit par écrire : "Brahmine, une, théorique." Elle referme le livre. "Personne ne descendra vérifier. Au Conseil, ils ont peur de l'ascenseur." | Short? She opens the ledger. "One brahmin missing is one man for chores. That's the rate." You haggle. She sighs, and writes: "Brahmin: one, theoretical." "The Council never comes down to check. It's afraid of the stairs."
-- . {} Merci pour eux, intendante. | Thank you, Quartermaster.
+- retour {iq 0} Merci pour eux, intendante. | Thank you, Quartermaster.
 = rabais_non
 Le tribut ne se négocie pas. Il arrive, je le compte, et s'il manque quelque chose, je note ce qui manque et on prend un homme à la place. C'est tout ce que je fais, vous savez. Je compte. | The tribute is not negotiated. It is observed. Monday, I will observe.
-- . {} Alors à lundi. | Until Monday.
+- retour {iq 0} Alors à lundi. | Until Monday.
 
 = voix
 Non... Ce n'est pas contre vous. Mais une personne de plus, c'est un lit, deux rations par jour et trois lignes dans le registre. Et ce mois-ci, le village nous doit encore une brahmine, alors je ne sais déjà pas comment nourrir tout le monde. Quand il manque une brahmine, je dors très mal. | No... It's not about you. But one more person is a bed, two rations a day and three lines in the register. And this month the village still owes us a brahmin, so I already don't know how to feed everybody. When there's a brahmin missing, I sleep very badly.
@@ -277,18 +280,20 @@ Non... Ce n'est pas contre vous. Mais une personne de plus, c'est un lit, deux r
 - . {} Je comprends. On en reparlera. | I understand. We'll talk about it again.
 = brahmine
 Alors le compte tomberait juste, et je n'aurais plus de raison de voter contre vous. Allez voir Onésime, le doyen, là-haut. C'est lui qui prépare le tribut... Il crie beaucoup, mais il est très poli. | Then it would add up, and I'd have no reason left to vote against you. Go see Onésime, the elder, up top. He's the one who gets the tribute ready... He shouts a lot, but he's very polite.
+- retour {iq 0} Avant de partir, encore une chose. | Before I go, one more thing.
 - . {} Je vais lui parler. | I'll go talk to him.
 = voix_ok {&VBERTH:=1; &VOIX+1; xp 300}
 Elle refait le calcul sur ses doigts, et cette fois il tombe juste. Tout son visage se détend, et elle a l'air plus jeune. "D'accord, j'écris que je suis pour. Vous pouvez le dire à Hautmont. Mais n'en parlez pas à Ysolde, celle des saisies. Elle voudrait prêter nos affaires à tout le monde, alors que c'est moi qui les ai graissées." | She counts again. It comes out right. Her whole face relaxes; she looks like somebody else, younger. "All right. I'm writing: in favor. But don't tell Ysolde. She lends things, that one. Things I've oiled."
-- . {} Ca restera entre nous. | Between us.
+- retour {iq 0} Ca restera entre nous. | Between us.
 = voix_non
 "Trois rations", répète-t-elle, les yeux fermés. "Vous mangerez dehors au début, et puis il pleuvra, et ça me fera trois rations de plus." Tu crois qu'elle s'est endormie, mais non. Elle a refait le calcul, et elle a sans doute raison. | "Three rations," she repeats, her eyes closed. "You're counting three rations." She isn't asleep. It's worse: she's right.
+- retour {iq 0} J'ai encore une question. | I have one more question.
 - . {} Je reviendrai avec de meilleurs chiffres. | I'll count again.
 = camp
 Parce qu'une porte fermée, ça se compte. On sait ce qu'il y a derrière, et le lendemain, c'est toujours là... Si on se met à prêter, je ne saurai plus jamais combien il reste de choses, ni qui les a. Dites à l'Ancien de fermer. Je n'ose pas y aller moi-même, il me demanderait des nouvelles des deux autres. | Because with a closed door, you can count. You know what's behind it, and the next day it's still there... If we start lending, I'll never again know how many things are left, or who's got them. Tell the Elder to close. I don't dare go myself, he'd want me to say hello to the other two.
 ? {&RAVIT=3} Parce qu'une porte fermée, ça se compte. On sait ce qu'il y a derrière, et le lendemain, c'est toujours là... Sauf la brahmine, mais celle-là, c'est vous qui l'avez voulu. Si on se met à prêter, je ne saurai plus jamais combien il reste de choses, ni qui les a. Dites à l'Ancien de fermer. | Because with a closed door, you can count. You know what's behind it, and the next day it's still there... Except the brahmin, but that one was your idea. If we start lending, I'll never again know how many things are left, or who's got them. Tell the Elder to close.
-- . {&VBERTH:=1} D'accord, je lui parlerai pour vous. | All right, I'll speak to him for you.
-- . {} Je n'ai rien décidé. | I haven't decided anything.
+- retour {iq 0; &VBERTH:=1} D'accord, je lui parlerai pour vous. | All right, I'll speak to him for you.
+- retour {iq 0} Je n'ai rien décidé. | I haven't decided anything.
 @ BOMELIS | Scribe Mélisande, archiviste | Scribe Mélisande, archivist | Pas les livres ! Prenez les gens ! | Not the books! Take the people! | fort | Scribe Mélisande | Scribe Mélisande
 ! Une scribe, cachée derrière une pile d'inventaires. Elle est en train d'en faire l'inventaire. | A scribe behind a pile of inventories. She is taking an inventory of the inventories.
 * rendu {$GPAI=3}
@@ -321,13 +326,13 @@ Des grille-pain ! Il devrait y en avoir deux cent treize, et la relique 213 a di
 - . {} Quelle horreur. Bon courage. | The horror.
 = cherche
 Je vous donnerai deux cent cinquante dollars si vous me le rapportez. Cherchez d'abord ici, au bunker, parce qu'on n'a forcé aucune porte. Et si vous le trouvez encore chaud, je préfère ne pas le savoir. | I'll give you two hundred and fifty dollars if you bring it back. Look here in the bunker first, because no door was forced. And if you find it still warm, I'd rather not know.
-- . {} C'est promis. | You have my word.
+- retour {iq 0} C'est promis. | You have my word.
 = lire
 C'est déjà arrivé, en 2190. Un scribe a lu quarante pages en cachette, et il est ressorti d'ici avec une idée. Il a fallu trois hommes pour la lui confisquer. | Somebody did. In 2190. He came out with an idea. We had to confiscate it.
 - retour {} Il était moins une. | Just in time.
 = rend
 Elle le prend avec des pinces. Une miette s'en échappe et tombe sur la table. Elle la regarde longtemps. "C'est une miette d'avant la guerre", décide-t-elle enfin, et elle lui donne un numéro. Puis elle te compte deux cent cinquante dollars, en évitant de croiser ton regard. | She takes it with tongs. A crumb falls out. She looks at it for a long time. "That is a pre-war crumb," she decides, and gives it a number.
-- . {} C'est plus sage, en effet. | Wiser that way.
+- retour {iq 0} C'est plus sage, en effet. | Wiser that way.
 = rendu
 Deux cent treize grille-pain, et une miette. Le compte est bon, et je dors de nouveau la nuit. C'est à vous que je le dois. | Two hundred and thirteen. And one crumb. I can sleep.
 - voix {&ACCRE=1; &VMELIS=0} Le Conseil vote sur mon cas. Est-ce que j'ai votre voix ? | The Council is voting on whether to accept me. Do I have your vote?
@@ -346,14 +351,14 @@ Tout le monde vient me demander ma voix, et personne ne me demande jamais ce que
 - . {} Alors rangez-les bien, scribe. | File them carefully.
 = voix_ok {&VMELIS:=1; &VOIX+1; xp 300}
 Elle regarde le plan, puis toi, puis la porte. "Il y a trente ans, j'ai voulu montrer un de ces plans à ma mère, qui était meunière. On m'a répondu que ce serait de la dispersion." Elle signe un papier, très vite. "Dites à Hautmont que je vote pour vous. Et si, un jour, vous croisez un meunier..." Elle n'ose pas finir sa phrase. | She looks at the plan, then at you, then at the door. "Thirty years ago I wanted to show one to my mother. She was a miller. They told me that would be dispersal." She signs, very fast. "In favor. And if you should run into a miller..." She doesn't finish.
-- . {} Je lui dirai de passer vous voir. | I'll tell him to drop by.
+- retour {iq 0} Je lui dirai de passer vous voir. | I'll tell him to drop by.
 = voix_non
 "Non, elle est à l'endroit. C'est vous qui êtes du mauvais côté de la table." Elle retourne la feuille et la plaque contre elle. "Et maintenant, vous l'avez lue ! Je suis obligée de noter votre nom dans le registre des lecteurs. Il n'y en avait pas eu depuis 2190." | "No, it's the right way up. You're on the wrong side of the table." She turns the sheet over and presses it to her. "And now you've read it! I have to put your name in the readers' register. There hadn't been one since 2190."
-- . {} Une seule ligne, s'il vous plaît. | One line, no more.
+- retour {iq 0} Une seule ligne, s'il vous plaît. | One line, no more.
 = camp
 Moins fort ! ... J'ai soixante mille pages, et chacune explique comment fabriquer quelque chose dont quelqu'un a besoin. Je les range, je les date, et je les empêche de servir. Au bout de trente ans, on finit par se demander qui on protège. Ysolde dit qu'il suffirait d'ouvrir. Si vous le répétez à Hautmont, dites que c'est elle qui l'a dit. | Keep it down! ... I have sixty thousand pages, and every one explains how to make something somebody needs. I file them, I date them, and I keep them from being any use. After thirty years you start wondering who you're protecting. Ysolde says all it would take is to open up. If you repeat that to Hautmont, say it was her who said it.
-- . {&VMELIS:=1} Je lui dirai que vous êtes deux à le penser. | I'll tell him there are two of you who think so.
-- . {} Je n'ai rien décidé. | I haven't decided anything.
+- retour {iq 0; &VMELIS:=1} Je lui dirai que vous êtes deux à le penser. | I'll tell him there are two of you who think so.
+- retour {iq 0} Je n'ai rien décidé. | I haven't decided anything.
 @ BOCOLAS | Initié Colas | Initiate Colas | Ce n'est pas ce que vous croyez ! | It's not what you think! | fort | Initié Colas | Initiate Colas
 ! Un initié de la Confrérie. Il a des miettes plein la robe et de la peur plein les yeux. | An initiate. He has crumbs on his robe and fear in his eyes.
 * fini {$GPAI=3}
@@ -364,6 +369,7 @@ Moins fort ! ... J'ai soixante mille pages, et chacune explique comment fabrique
 Je ne mange rien du tout ! ... Pardon, je voulais dire : bonjour. Je suis l'initié Colas, et je ne mange rien. | I'm not eating anything! ... I mean: hello.
 = retour
 C'est encore vous. Vous n'avez rien senti, n'est-ce pas ? Aucune odeur particulière ? | You didn't smell anything, did you?
+% Oui ? Vous vouliez autre chose ? Parlez bas, s'il vous plaît, on nous entend du couloir. | Yes? Was there something else? Keep your voice down, please, they can hear us from the corridor.
 + accueil,retour
 - pain {x(global_var($GPAI) == 1 or global_var($GPAI) == 2); &COLPAI=0; $GPAI=1?2; xp 150} C'est curieux, ça sent le pain grillé, par ici. | It smells of toast.
 - decide {$GPAI=2; &COLPAI=1} A propos de ce grille-pain que vous cachez... | About that toaster...
@@ -378,10 +384,10 @@ Ca dépend de vous. Si vous le dites à Mélisande, ils m'enverront compter les 
 - . {} Je n'ai pas encore décidé. | I haven't decided yet.
 = prend
 Il le pose dans tes mains, et tu sens qu'il est encore tiède. "Dites à la scribe que c'est la fente de gauche qui grille le mieux. Non, ne lui dites rien. Mais vous, au moins, vous le saurez." | He lays it in your hands. It's still warm. "Tell her the left slot browned best."
-- . {} C'est une information précieuse. | She'll appreciate it.
+- retour {iq 0} C'est une information précieuse. | She'll appreciate it.
 = garde
 Ouvrir une fenêtre ? On est à trente mètres sous terre... Ah, vous plaisantez. Merci. Merci, vraiment ! Tenez, goûtez cette tartine. C'est la plus grande découverte de la Confrérie depuis quarante ans, et il ne faut surtout en parler à personne. | A window? We're a hundred feet underground. ... Here, have a slice. It's the Brotherhood's greatest discovery in forty years, and nobody must ever know.
-- . {} Il ne manque que du beurre. | It could use some butter.
+- retour {iq 0} Il ne manque que du beurre. | It could use some butter.
 = fini
 La scribe Mélisande a retrouvé sa relique. Moi, je mange froid, je dors bien et je ne me pose plus de questions. Mes supérieurs disent que je suis presque prêt pour l'armure. | I eat my meals cold, I sleep fine and I've stopped asking questions. They say I'm nearly ready for the armor.
 ? {&GRPAIN=1; &COLPAI=1} La scribe Mélisande a retrouvé son numéro 213, à ce qu'on dit. C'est curieux, parce que le vrai est toujours sous mon lit... Je ne sais pas ce que vous lui avez donné, et je ne vous le demande pas. Mais ce matin, j'ai mangé chaud. | Scribe Mélisande got her number 213 back, they say. That's odd, because the real one is still under my bed... I don't know what you gave her, and I'm not asking. But this morning I ate hot food.
@@ -400,7 +406,7 @@ Il ne dit rien. Il s'assoit par terre, au milieu des miettes. "On m'avait dit qu
 - . {} Je le lui dirai. | I'll tell him.
 = joint {&JOINT:=1; xp 200}
 Il va jusqu'à l'étagère, il s'arrête, il repart, et il finit par revenir. C'est la première fois qu'il désobéit, et ça prend du temps. "Je ne peux en prendre qu'un, sinon Berthe le verra. C'est un joint de réacteur, il tiendrait n'importe quoi." Il te le met dans la main et referme tes doigts dessus. "C'est pour la pompe de mon père. Hein ? Seulement pour la pompe." | He gets up, goes to the shelf, comes back. It takes as long as it takes to disobey for the first time. "Just the one. If I take two, Berthe will notice. It's reactor grade, it'll hold anything." He puts it in your hand and closes your fingers over it. "For the pump. All right? For the pump."
-- . {} Seulement pour la pompe. | For the pump.
+- retour {iq 0} Seulement pour la pompe. | For the pump.
 @ BOLIFT2 | Ascenseur du bunker | Bunker elevator | ... | ... | none | Ascenseur du bunker | Bunker elevator
 ! Une plate-forme ronde, entourée d'une rambarde. Quelqu'un a déposé une bougie devant. | A round platform with a railing. Somebody has left a candle in front of it.
 * accueil
