@@ -182,9 +182,9 @@ Il pose son balai. "Léo ? C'étaient eux ?" Il regarde longtemps vers le fond d
 - abri {$DIT>=1} Tu es au courant, pour l'abri qu'il y a sous l'usine ? | Have you heard about the Vault?
 = autour {area $A_VV; area $A_PR; area $A_PE}
 D'abord, il y a le Péage, sur la route du sud : si tu paies, demande un reçu. Plus bas, à l'ouest, c'est Vis-à-Vis, un village coupé en deux, avec un prix de chaque côté. Et tout au sud, Providence, mais n'y achète rien, ils revendent mes propres casseroles trois fois plus cher. Il y a aussi Neuf-Cents, derrière la montagne, mais on n'en parle pas. | The Tollhouse, on the road south: get a receipt. Loggerheads, further down, to the west: two halves, two prices. Providence, all the way south: don't buy anything there, it's my own saucepans at triple the price. And behind the mountain there's Nine Hundred, but we don't talk about that.
+- goules {$PETI=0} Et pourquoi vous ne parlez pas de Neuf-Cents ? | Why don't you talk about it?
 - retour {} Je voulais te demander autre chose. | Something else.
 - . {} A plus tard, Firmin. | See you later.
-- goules {$PETI=0} Et pourquoi vous ne parlez pas de Neuf-Cents ? | Why don't you talk about it?
 = goules {area $A_NC}
 Parce que c'est plein de goules. Remarque, j'en connais une qui paie toujours comptant. Je prends les pièces avec une pince, mais je les prends. Vas-y si tu veux, seulement, ne viens pas me serrer la main en revenant. | Ghouls. I know one who pays cash. I pick up the coins with tongs. But if you go there, don't say hello to me on your way back.
 - retour {} Je voulais te demander autre chose. | Something else.
@@ -210,8 +210,8 @@ Qu'elle revienne. Mais qu'elle apporte les neuf pages. Je veux savoir ce qu'une 
 - aveu {$AVEU=1; x(party_member_obj(%IRISPID) != 0)} Il y a là quelqu'un qui voudrait te parler. | Somebody would like to talk to you.
 - aveu2 {$AVEU=2} Et Iris ? Tu veux bien la revoir ? | What about Iris?
 - pages {$AVEU=5; x(party_member_obj(%IRISPID) != 0)} Iris est là. Elle a apporté les neuf pages. | Iris has brought the nine pages.
-- balai {$IRIS=7; $AVEU=7} Iris ne viendra plus. Elle est morte. | Iris won't be coming anymore.
-= balai
+- balai {$IRIS=7; $AVEU=7; &BALAI=0} Iris ne viendra plus. Elle est morte. | Iris won't be coming anymore.
+= balai {&BALAI=0?1}
 Alors elle ne viendra pas balayer. ... Je lui avais acheté un balai, tu sais. Laisse-le dehors, contre la porte. Le vent souffle de gauche à droite, à cette saison. Il s'en chargera. | She's not coming to sweep? ... Leave the broom outside. Left to right, the wind will see to it.
 - . {} [Laisser le balai dehors.] | [Leave the broom.]
 = pages {$AVEU:=6; xp 1000; karma 10}
@@ -238,13 +238,16 @@ Alors ils ont grillé mon régulateur exprès, juste pour voir ce qu'on ferait ?
 - clous {} Tous ces clous, vous les vendez à qui ? | Who buys all these nails?
 - abri {$DIT>=1} Tu as appris ce qu'il y a sous l'usine ? L'abri ? | Did you hear about the Vault?
 - pillage {$RAID=1} Il paraît que les pillards sont passés à l'usine. | I hear the raiders came through.
+- seau {x(global_var(515) == 4 or global_var(515) == 6)} Qu'est-ce que tu penses du puits de Rosalie ? | What do you make of Rosalie's well?
 = pillage
 Ils m'ont pris trois ouvriers. A eux trois, ça faisait vingt-huit doigts : ils ont choisi ceux à qui il en restait le plus, c'étaient des connaisseurs. Si tu les croises sur le marché aux esclaves de la Fosse, dis-leur que leurs jours d'absence sont retenus sur la paye. | Three workers. Twenty-eight fingers between them: they took the most complete ones. Connoisseurs. If you run into them in the Den, tell them it's coming out of their pay.
 - retour {} Je voulais te parler d'autre chose. | Something else.
 - . {} Au revoir, Odile. | Goodbye.
-+ retour
-? {x(global_var(515) == 6)} Rosalie me verse la moitié de chaque seau d'eau qu'elle vend. Elle compte lentement, et je la laisse faire : pendant qu'elle compte, elle ne va pas dévisser la pompe de la rue. Bon, qu'est-ce que tu veux ? | Rosalie owes me half of every bucket. She counts slow. I don't mind: the more she counts, the less she unscrews.
-? {x(global_var(515) == 4)} Il paraît que t'es associé<^e> avec Rosalie. A deux dollars le seau, mes gars boivent plus que le matin et le soir, et l'après-midi, ils tiennent moins bien la plaque. Hier, y en a un qui a laissé un pouce dans la presse. Je te l'aurais bien facturé, mais je sais pas ce que ça vaut, un pouce. | You're partners with Rosalie. My boys only drink mornings and evenings now. They don't hold the plate so steady. Yesterday, a thumb. I'd have billed you, but I don't know what a thumb is worth.
+= seau
+Il paraît que t'es associé<^e> avec elle. A deux dollars le seau, mes gars boivent plus que le matin et le soir, et l'après-midi, ils tiennent moins bien la plaque. Hier, y en a un qui a laissé un pouce dans la presse. Je te l'aurais bien facturé, mais je sais pas ce que ça vaut, un pouce. | I hear you're partners with her. My boys only drink mornings and evenings now. They don't hold the plate so steady. Yesterday, a thumb. I'd have billed you, but I don't know what a thumb is worth.
+? {x(global_var(515) == 6)} Rosalie me verse la moitié de chaque seau d'eau qu'elle vend. Elle compte lentement, et je la laisse faire : pendant qu'elle compte, elle ne va pas dévisser la pompe de la rue. | Rosalie owes me half of every bucket. She counts slow, and I let her: while she's counting, she isn't out unscrewing the street pump.
+- retour {} Je voulais te parler d'autre chose. | Something else.
+- . {} Je te laisse travailler. | I'll let you work.
 = clous
 A la RNC, surtout. Ils construisent sans arrêt, on dirait qu'ils ont peur de ce qui arrivera le jour où ils s'arrêteront. L'an dernier, un type est venu avec un drapeau plié sous le bras, pour nous proposer de les rejoindre. Il m'a promis des routes, une école et des impôts. J'ai répondu qu'on avait déjà des pillards. Il a ri, et il a noté le nom du village. J'aime pas quand ils notent. | The NCR, mostly. They're building. They never stop, it's like they're scared of what happens if they do. Last year some fellow came with a flag folded under his arm. He said: how about you join us? I asked what was in it for us. He said: roads, a school, taxes. I said we already had raiders. He laughed. He wrote down the name of the village. I don't like it when they write things down.
 - retour {} Il reviendra, tu sais. | He'll be back.
@@ -255,7 +258,7 @@ C'est Ferdinand. Il est toujours près de l'enclos, avec son sac. Le jour où ma
 - . {} Je crois que je vais lui poser la question. | I'll go ask him.
 = abri
 Ils ont rendu ma grand-mère malade, juste pour voir si je me mettrais à voler ? ... Et moi, j'ai volé. J'ai fait exactement ce qu'ils attendaient. Il y a sûrement quelqu'un, là-dessous, qui a coché une case et qui était content. | They made my grandmother sick to see if I'd steal? ... And I did. They must have been pleased. They must have checked a box.
-- . {} Ils avaient même parié sur toi. Il y en a qui ont gagné. | They'd bet on you. You made some people very happy.
+- . {&PARIS=1} Ils avaient même parié sur toi. Il y en a qui ont gagné. | They'd bet on you. You made some people very happy.
 - . {} C'est à peu près ça, oui. | That's about it.
 + aveu,attend,promis,sauve
 - caravanier {$FERDI=0} C'est qui, ce caravanier qui te donne des remèdes ? | This trader of yours, who is he?
@@ -264,7 +267,7 @@ Ils ont rendu ma grand-mère malade, juste pour voir si je me mettrais à voler 
 ? {x(global_var(514) == 4)} Ma grand-mère va mieux. ... Au Zéro, on a emmené deux personnes avec une corde, et il y en a qui disent que t'as été payé<^e> pour ça. Moi, j'ai volé un peu de cuivre pour soigner ma grand-mère, et j'en dormais plus. Je croyais que c'était grave. | My grandmother's better. ... At the Zero they took two people, with a rope. They say you got paid. Me, I stole copper for her. I thought that was bad.
 ? {x(global_var(515) == 2)} Ma grand-mère boit l'eau de la pompe des Rivets, maintenant qu'elle est gratuite. Elle se plaint qu'elle a un goût de boulon, mais elle le dit en souriant. Je crois que c'est le meilleur mois de ma vie. | My grandmother drinks the water from the Rivets, now it's free. She says it tastes of bolts. She smiles when she says it. I think this is the best month of my life.
 + retour
-? {x(global_var(515) == 4)} Salut. Tu sais que l'eau est à deux dollars le seau, maintenant ? Moi, j'en gagne trois par jour. Ma grand-mère tousse, et ça donne soif, de tousser. Alors quand ça me prend aussi, je me retiens, pour qu'il lui en reste un peu plus. | Hey. Water's two dollars. I make three a day. I try to cough quieter than my grandmother, so I don't make her thirsty.
+? {x(global_var(515) == 4 and global_var($JOS) != 3)} Salut. Tu sais que l'eau est à deux dollars le seau, maintenant ? Moi, j'en gagne trois par jour. Ma grand-mère tousse, et ça donne soif, de tousser. Alors quand ça me prend aussi, je me retiens, pour qu'il lui en reste un peu plus. | Hey. Did you know water's two dollars a bucket now? I make three a day. My grandmother coughs, and coughing makes you thirsty. So when it gets me too, I hold it in, so there's a bit more left for her.
 +Josette
 %
 = remede {take %REMEDE 1; $JOS:=3; xp 350; karma 25}

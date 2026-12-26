@@ -31,8 +31,9 @@ C'est entendu. J'ai même misé sur "dans cinq minutes", à quarante contre un, 
 = mort
 Mais non, voyons, pas sur votre mort ! Seulement sur la date. On n'est pas des monstres. | On the date. We're not monsters.
 - retour {} Me voilà rassuré<^e>. | What a relief.
-= quoi
+= quoi {&PARIS=0?1}
 Sur les gens du village. On écoute leurs vies toute la journée, alors autant que ça rapporte : on parie sur qui va pleurer, qui va voler, qui va tomber dans le puits. Le petit Nino m'a fait gagner gros. Sa grand-mère est à trois contre un pour l'hiver, mais on évite d'en parler à table. | On the village. Who'll cry, who'll steal, who'll fall in the well. Young Nino paid out big. His grandmother's at three to one, but nobody dares say it out loud.
+? {$JOS=3} Sur les gens du village. On écoute leurs vies toute la journée, alors autant que ça rapporte : on parie sur qui va pleurer, qui va voler, qui va tomber dans le puits. Le petit Nino m'a fait gagner gros. Sa grand-mère était à trois contre un pour l'hiver, et puis quelqu'un l'a guérie, et j'ai dû rembourser tout le monde. | On the villagers. We listen to their lives all day, so it might as well pay: we bet on who'll cry, who'll steal, who'll fall in the well. Young Nino paid out big. His grandmother was at three to one for the winter, and then somebody cured her, and I had to give everyone their money back.
 - retour {} Vous êtes répugnant. | You're disgusting.
 - q1 {} Et ça rapporte beaucoup ? | Does it pay?
 = circuit
@@ -55,12 +56,17 @@ J'en ai, et ils viennent du laboratoire. Ils ont été testés, ils font six exa
 - retour {} Non, je préfère garder mes cinquante dollars. | I'd rather lose them on the way home.
 = des_gagne {caps 100; once 8 150}
 Un double six, vous avez gagné ! Voilà vos cent dollars. C'est très ennuyeux, parce que ce n'était pas prévu, et je vais devoir refaire toute l'étude. | Double sixes. ... Here's a hundred dollars. I'll have to redo the entire study.
-- des {c>=50} On recommence. | Again.
+- des_encore {c>=50} On recommence. | Again.
 - . {} Publiez vite vos résultats. | Publish quickly.
 = des_perd
 Un et deux, vous avez perdu. C'est exactement le résultat que donnaient mes calculs. Je devrais vous dire que je suis désolé, mais mes calculs disent aussi que vous ne me croiriez pas. | A one and a two. Exactly as predicted, and it pains me to tell you. No. It doesn't pain me at all.
-- des {c>=50} On recommence. | Again.
+- des_encore {c>=50} On recommence. | Again.
 - . {} La science progresse, à ce que je vois. | Science marches on.
+= des_encore
+Restez assis, je ramasse les dés. C'est toujours cinquante dollars la partie, et chaque lancer est indépendant du précédent. Je le dis à tous les clients, et aucun ne m'a jamais cru. | Stay where you are, I'll pick up the dice. It's still fifty dollars a game, and every throw is independent of the last one. I tell all my customers that, and not one of them has ever believed me.
+~ des_gagne/des_perd 16 -15 {caps -50} [Lancer les dés.] | [Roll the dice.]
+- retour {} Je m'arrête là. Parlons d'autre chose. | I'll stop there. Let's talk about something else.
+- . {} Je m'arrête là. | I'll stop there.
 = pari
 J'ai un pari à dix contre un, si ça vous tente : "Le programme s'arrête ou change de mains avant la fin de l'année." Je préfère être honnête avec vous, ce serait jeter votre argent. Il tient depuis cent soixante ans. | The long shot of the day: "The Program stops or changes hands before the year is out." Ten to one. It's lasted a hundred and sixty years.
 - pari_ok {m2:=1; caps -100} Je mise cent dollars là-dessus. | A hundred dollars on that.

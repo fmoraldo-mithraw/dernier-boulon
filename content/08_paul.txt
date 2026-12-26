@@ -8,7 +8,6 @@
 Attendez, ne regardez pas encore l'assiette ! ... Voilà. C'est du gris, comme tous les jours, mais aujourd'hui je l'ai servi en rond. Moi, c'est Paulin, le cuisinier. J'ai un vrai livre de recettes, vous savez. Seulement, en 2160, une mauvaise année, ils en ont mangé la moitié. Il me reste les desserts et l'index. Alors le soir, je lis l'index, et je m'imagine le goût. | Wait, don't look yet. ... There. It's gray, but I made it round. Paulin. I own a cookbook, you know. Half of it's missing, they ate it in 2160, a bad year. What's left is the desserts and the index. At night I read the index. "Stew, see Beef." I go and see Beef. It's gone.
 = retour
 Vous venez pour le gris ? Il en reste, servez-vous. De toute façon, il en reste toujours. | Here for the gray? There's some left. There's always some left.
-? {$CUISINE=2} J'ai ajouté une ligne dans l'index de mon livre de recettes : "Iguane, voir Dehors." C'est la première fois que quelqu'un écrit dans ce livre depuis la guerre. Et je me suis aperçu que j'avais une très belle écriture, quand j'ai mangé. | I've added a line to the index. "Iguana, see Outside." It's the first page anybody's written in that book since the War. I have lovely handwriting when I've eaten.
 % Hein ? Attendez, il faut que je remue, sinon ça durcit. ... Voilà, allez-y, je vous écoute. | Hm? Hang on, I'm stirring. ... Go ahead.
 + accueil,retour
 - contrat {$CUISINE=1; &LIVRAI=1; $CUISINE:=2; caps 250; xp 450} J'ai mieux que trois brochettes : quelqu'un qui en cuisine. | I've got better than three skewers: somebody who makes them.
@@ -17,7 +16,7 @@ Vous venez pour le gris ? Il en reste, servez-vous. De toute façon, il en reste
 - livre {$CUISINE=1; $IGUA!=2; $IGUA!=3; $IGUA!=4; i81>=3; take 81 3} Voilà trois iguanes en brochette. Ils sont encore tièdes. | Three iguanas on a stick. Almost warm.
 - raymond {$CUISINE=1; x(global_var($IGUA) >= 2 and global_var($IGUA) <= 4); i81>=3; take 81 3} Voilà trois brochettes. [Taire que l'iguane s'appelait Raymond.] | Three skewers. [Don't mention that the iguana's name was Raymond.]
 ~ rat/rat_non 14 10 {$CUISINE=1; $RATS>=2} J'ai de l'iguane des profondeurs. [Lui vendre des rats de la cave.] | I have something better: deep-cave iguana. [Sell him the rats from the cellar.]
-- frites {$PROG<11; $PROG<11} Vous faites du gris tous les jours de l'année ? | Do you always make gray?
+- frites {$PROG<11} Vous faites du gris tous les jours de l'année ? | Do you always make gray?
 - gris {} Il y a quoi, dans le gris ? | What's the gray made of?
 - pause {&VALID=1; &SALLE=0; $PROG<12} Il faudrait que la salle d'écoute se vide dix minutes. | I need the listening room empty for ten minutes.
 - . {} Je crois que je n'ai plus faim. | I've lost my appetite.
@@ -48,6 +47,8 @@ Il renifle les brochettes, puis il en goûte un morceau en fermant les yeux. "Ca
 = bouton
 Il s'est passé quelque chose de curieux : un client a trouvé un bouton de chemise dans sa cuisse d'iguane. Je lui ai répondu que ça servait à connaître l'âge de l'animal. Il m'a cru, et il l'a gardé en souvenir. | A customer found a button in his drumstick. I told him that's how you tell the animal's age. He wanted to keep it.
 ? {x(global_var($PROG) == 12 or global_var($PROG) == 16)} Maintenant que l'abri est ouvert, j'ai rencontré une dame, dehors, qui vend exactement la même viande que moi. Elle a le même goût et le même gras. Je lui ai demandé sa recette. Elle a regardé mes bras, et elle a voulu savoir si j'avais de la famille. | There's a lady outside who makes exactly what I made. Same taste, same fat. I asked for the recipe. She asked if I had any family.
++ bouton
+- pause {&VALID=1; &SALLE=0; $PROG<12} Il faudrait que la salle d'écoute se vide dix minutes. | I need the listening room empty for ten minutes.
 - bouton2 {xp 50; $CUISINE:=2} Chef... les iguanes n'ont pas de boutons. | Chef... iguanas don't have buttons.
 - . {} Un bouton à quatre trous ? C'est un animal de race. | Four holes. A pedigree animal.
 = bouton2
@@ -61,10 +62,16 @@ Il se penche sur la bête et la sent longuement. "Ecoutez, <monsieur^madame>, je
 - . {} Ca valait la peine d'essayer. | It was worth a try.
 = apres
 Depuis que j'ai servi de la vraie viande, on m'appelle Chef, avec une majuscule. Il y a même deux familles qui ne se parlent plus à cause d'une cuisse. Avec le gris, ça n'était jamais arrivé : personne ne s'est jamais fâché pour en avoir. | They call me Chef now. Capital C. Two families stopped speaking over a drumstick. That's what fine dining is all about.
-- gris {} Et le gris, vous en faites encore ? | And the gray?
+? {&LIVRAI=1} J'ai ajouté une ligne dans l'index de mon livre de recettes : "Iguane, voir Dehors." C'est la première fois que quelqu'un écrit dans ce livre depuis la guerre. Et je me suis aperçu que j'avais une très belle écriture, quand j'ai mangé. | I've added a line to the index. "Iguana, see Outside." It's the first page anybody's written in that book since the War. I have lovely handwriting when I've eaten.
+- pause {&VALID=1; &SALLE=0; $PROG<12} Il faudrait que la salle d'écoute se vide dix minutes. | I need the listening room empty for ten minutes.
+- gris2 {} Et le gris, vous en faites encore ? | And the gray, do you still make it?
 - . {} Bravo, Chef. | Bravo, Chef.
+= gris2
+Tous les jours, oui, parce qu'il faut bien manger entre deux cuisses d'iguane. Seulement, maintenant, les gens laissent le gris au bord de l'assiette et ils me regardent d'un air de reproche. Alors sur la carte, je l'ai rebaptisé "garniture". | Every day, yes, because people have to eat something between two iguana legs. Only now they leave the gray on the side of the plate and give me reproachful looks. So on the menu I've renamed it "garnish".
+- . {} C'est déjà plus appétissant, Chef. | Sounds tastier already, Chef.
 = pause
 Ils sont vingt là-dedans, et ils ont le casque sur les oreilles depuis l'enfance. Ils ne se lèvent que lorsque je sonne le repas. L'ennui, c'est qu'ils ne se dérangent même plus, parce qu'ils savent que c'est du gris. Pour les faire tous sortir, il faudrait que j'annonce un plat d'une autre couleur. | Twenty people with headsets on since birth. They only get up when I ring. And they've stopped coming: it's gray. I'd need a color.
+? {$CUISINE>=2} Ils sont vingt là-dedans, avec le casque sur les oreilles depuis l'enfance. Depuis que je sers de la viande, ils se lèvent quand je sonne, mais jamais tous à la fois : ils y vont par petits groupes, pour que les autres leur racontent ce qu'ils ont manqué. Pour les faire tous sortir, il faudrait que j'annonce un plat d'une couleur qu'ils n'ont jamais vue. | There are twenty of them in there, with headsets on since childhood. Since I started serving meat they get up when I ring, but never all at once: they go in small groups, so the others can tell them what they missed. To get them all out, I'd have to announce a dish in a color they've never seen.
 ~ salle/salle_non 14 0 {} Annoncez du rouge. Rien ne vous oblige à en servir. | Announce red. Nobody said you had to serve any.
 - salle {c>=100; caps -100} Voilà cent dollars. Achetez de la couleur à Ferdinand. | A hundred dollars. Ferdinand sells color, up top.
 - . {} Je vais y réfléchir. | I'll think about it.

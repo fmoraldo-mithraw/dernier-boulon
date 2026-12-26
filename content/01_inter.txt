@@ -4,6 +4,9 @@
 * accueil
 = accueil
 Le haut-parleur grésille, puis une voix méfiante en sort. "Une livraison ? Personne ne m'a prévenu qu'on attendait une livraison. Quel est le mot de passe ?" | A crackle. "Delivery? Nobody mentioned a delivery. Password?"
+= encore
+La voix soupire dans le haut-parleur. "Ecoutez, moi, je suis seulement là pour demander le mot de passe. Vous l'avez, oui ou non ?" | The voice sighs in the speaker. "Look, I'm only here to ask for the password. Have you got it, yes or no?"
++ accueil,encore
 - entre {x((global_var($ONCE) bwand 536870912) != 0); $PORTE:=2; msg Le verrou de la trappe claque.^The lock on the hatch snaps open.} "Le mot de passe, c'est : cuivre rouge." | "Red copper."
 - entre_r {i%TAG>=1; $PORTE:=2; msg Le verrou de la trappe claque.^The lock on the hatch snaps open.} "Ici R-1. La Grosse est morte, je vous rapporte son étiquette." | "R-1 reporting. Big Mama is dead. I'm returning the ear tag."
 ~ entre/non 14 -10 {x(&CUIVRE >= 1 or global_var($FERDI) >= 1)} "Je viens pour le cuivre. Le caravanier est malade, alors il m'envoie." | "It's about the copper. The trader's sick, he sent me."
@@ -23,11 +26,11 @@ Le haut-parleur grésille, puis une voix méfiante en sort. "Une livraison ? Per
 - . {} [Partir.] | [Leave.]
 = mefiant
 "C'est un mur méfiant, voilà tout." La voix se tait un long moment, puis elle n'y tient plus. "Vous êtes encore là ?" | "It's a suspicious wall." A pause. "Are you still there?"
-- accueil {} "Oui, je suis toujours là." | "Still here."
+- encore {} "Oui, je suis toujours là." | "Still here."
 - . {} [Partir.] | [Leave.]
 = non
 "Non, je ne vous ouvre pas. Et ce n'est pas la peine de toucher à l'appareil ni de respirer si près du micro, je ne changerai pas d'avis." | "No. Really, no. Also, you're breathing too close to the microphone."
-- accueil {} [Insister.] | [Keep trying.]
+- encore {} [Insister.] | [Keep trying.]
 - . {} [Partir.] | [Leave.]
 = entre {$PORTE:=2}
 "Ah, tout de même ! La trappe est ouverte. Descendez par l'échelle, prenez le wagonnet jusqu'à l'abri, et surtout essuyez-vous les pieds en arrivant : on sort tout juste d'une inspection." | "Finally. Climb down, take the cart, and wipe your feet. We just had an inspection."
@@ -42,5 +45,7 @@ Le haut-parleur grésille, puis une voix méfiante en sort. "Une livraison ? Per
 - . {down} Squik ! | Squeak!
 = ouvert
 "La trappe est ouverte. Quand vous aurez fini, merci de la laisser dans l'état où vous auriez aimé la trouver." | "The hatch is open. Please leave it as you would have liked to find it."
+? {$PROG=14} Le haut-parleur grésille, et personne ne parle. La trappe est restée ouverte. En tendant l'oreille, tu entends une petite musique d'ascenseur. | The speaker crackles, and nobody speaks. The hatch has been left open. If you listen hard, you can hear a little elevator music.
+? {x(global_var($PROG) == 15 or global_var($PROG) == 19)} "Ici la Confrérie de l'Acier. Cette trappe, cet interphone et le mur qui les entoure sont désormais classés. La trappe reste ouverte pour l'inventaire." | "This is the Brotherhood of Steel. This hatch, this intercom and the wall around them are now classified. The hatch stays open for the inventory."
 - . {down} [Descendre par la trappe.] | [Climb down the hatch.]
 - . {} [Partir.] | [Leave.]

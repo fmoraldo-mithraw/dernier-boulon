@@ -10,7 +10,7 @@ Bonjour, et bienvenue à l'Abri 47 ! Excusez l'armure, c'est la tenue réglement
 - visites {} Vous recevez beaucoup de visites ? | Do you get many visitors?
 - . {iq 0} Merci, je vais aller le voir. | Thanks, I'll go and see him.
 - . {iq -3} Gah ? | Gah?
-= retour
+= retour {&PASSE=0?1}
 Ah, voilà quelqu'un de la maison ! Alors, vous vous y retrouvez un peu, dans nos couloirs ? | Ah, here's one of our own! So, are you finding your way around our corridors?
 ? {&ACCES=0; $PROG<10} Ah, voilà quelqu'un de la maison ! Vous avez pu voir Brandt ? Il lui faut quelques papiers pour vous donner un badge, mais avec un Pip-Boy au poignet, ça devrait aller tout seul. | Ah, here's one of our own! Did you get to see Brandt? He needs a few papers before he can give you a badge, but with a Pip-Boy on your wrist it should be a breeze.
 % Je peux vous renseigner sur autre chose ? C'est la première fois qu'on me pose des questions, je suis très content. | Can I help you with anything else? It's the first time anyone has asked me questions, I'm delighted.
@@ -28,10 +28,12 @@ La première, c'était "Qui êtes-vous ?". Pour la seconde, j'avais prévu de de
 - retour {} C'était très bien comme ça. | It was very good as it was.
 = brandt
 C'est quelqu'un de très à cheval sur la sécurité, et il aime qu'on s'en aperçoive. Dites-lui que l'accueil vous a impressionné<^e>, ça lui fera plaisir. Ah, et ne vous asseyez pas dans son fauteuil. Il n'en a pas encore de vrai, mais il montre à tout le monde l'endroit où il le mettra. | He's very strict about security, and he likes people to notice. Tell him the reception impressed you, he'll be pleased. Oh, and don't sit in his armchair. He doesn't have a real one yet, but he shows everyone where he's going to put it.
+? {$PROG=11} C'est le nouveau dirigeant, et je peux dire que je l'ai connu quand il n'était que chef de la sécurité. Il a enfin un vrai fauteuil, mais il le laisse en bas, parce qu'il a peur qu'on s'asseye dedans pendant qu'il fait sa ronde. | He's the new Overseer, and I can say I knew him when he was only head of security. He finally has a real armchair, but he leaves it downstairs, because he's afraid someone will sit in it while he's on his rounds.
 - retour {} C'est noté, merci. | Noted, thank you.
 - . {} J'y vais de ce pas. | I'm on my way.
 = visites
 Vous êtes la première personne à entrer par ici depuis que je suis de garde, et ça fait dix-neuf ans. Avant moi, c'était mon père. Lui n'a jamais vu personne. Il m'a dit, le jour de sa retraite : "Tu verras, c'est calme." | You're the first person to come in this way since I started guarding it, and that was nineteen years ago. Before me it was my father. He never saw anyone. The day he retired he told me: "You'll see, it's quiet."
+? {$PROG=17} Pendant dix-neuf ans, personne. Et depuis que vous avez parlé dans les micros, il en vient tous les jours du village ! Je leur dis bonjour, je leur montre la porte, et j'ai déjà posé mes deux questions à tout le monde. Il faut que j'en trouve d'autres. | Nobody for nineteen years. And ever since you spoke into the microphones, they've been coming down from the village every day! I say hello, I show them the door, and I've already asked everyone my two questions. I need to find some new ones.
 - retour {} Votre père serait fier de vous. | Your father would be proud of you.
 - . {} Bon courage pour la suite. | Good luck with the rest.
 = ou

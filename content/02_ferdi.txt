@@ -1,6 +1,7 @@
 @ BOFERDI | Ferdinand, le caravanier | Ferdinand, the trader | Pas la figure ! C'est mon outil de travail ! | Not the face! I need it for work! | town | Ferdinand | Ferdinand
 ! Un marchand ambulant. Son sac est énorme et son sourire est tout petit, comme s'il économisait dessus. | A traveling salesman with a very big bag and a very small smile.
 * apres {$FERDI>=3}
+* apres {$FERDI=2; x(global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)}
 * complice {$FERDI=2}
 * retour {met}
 * accueil
@@ -13,11 +14,11 @@ Tiens, te revoilà ! Fais vite, le temps, c'est de l'argent. Remarque, vu commen
 + accueil,retour
 - route {} Quelles nouvelles rapportes-tu de la route ? | What's new on the road?
 + accueil
-- cuivre {} Qu'est-ce que tu fais de tout ce cuivre que tu achètes ? | What do you do with all that copper?
+- cuivre {$FERDI<2} Qu'est-ce que tu fais de tout ce cuivre que tu achètes ? | What do you do with all that copper?
 + retour
-- cuivre {} Tu achètes toujours du cuivre ? Qu'est-ce que tu en fais ? | You mentioned copper. What do you do with it?
+- cuivre {$FERDI<2} Tu achètes toujours du cuivre ? Qu'est-ce que tu en fais ? | You mentioned copper. What do you do with it?
 + accueil,retour
-- remede {} D'où viennent les remèdes que tu vends ? | Where do your remedies come from?
+- remede {$FERDI<2} D'où viennent les remèdes que tu vends ? | Where do your remedies come from?
 - metier {} C'est un bon métier, caravanier ? | Is trading a good living?
 - bete {iq -3} Gah ? | Guh?
 - . {} Au revoir, Ferdinand. | Goodbye.
@@ -60,6 +61,7 @@ Tu as raconté à personne ce que je t'ai dit sur l'abri ? Bon, ça me rassure. 
 - gratuit {$JOS!=3} Josette aura ses remèdes pour rien, maintenant. | The old lady gets her remedies for free now.
 - moitie {$JOS!=3} On partage moitié-moitié, et je n'ai rien entendu. | Fifty-fifty, and I heard nothing.
 - aveu3 {} Rappelle-moi comment on entre dans l'abri. | Remind me how to get into the Vault.
+- route {} Avant ça, quelles nouvelles rapportes-tu de la route ? | First, what's new on the road?
 - . {} Pas maintenant. | Not now.
 = gueri {$FERDI:=3; xp 250; karma 10}
 Comment ça, guérie ? Complètement ? Mais enfin, une cliente, ça se guérit pas, ça s'entretient ! C'était dix ans de revenus, cette toux ! ... Bon, tant pis. Il me reste toujours son chien. | Cured? Completely? You don't cure a customer, you maintain her! ... Fine. There's still the dog.
@@ -88,6 +90,8 @@ Les affaires vont mal, mais c'est gentil de demander. T'es bien <le seul^la seul
 ? {$PROG=13} Maintenant, l'abri paie directement les gens du village, sans passer par un intermédiaire. C'est très bien pour tout le monde, sauf que l'intermédiaire, c'était moi. | The Vault pays people directly now. No middleman. I was the middleman.
 ? {$PROG>=12} L'abri a arrêté son programme, alors ils m'achètent plus rien et ils me donnent plus rien. Un fournisseur qui tenait depuis cent soixante ans ! Si même ceux-là ferment boutique, à qui veux-tu qu'on se fie ? | The Vault went out of business. A supplier a hundred and sixty years old! Nothing's safe anymore.
 - motdepasse {fresh 29} Au fait, comment on entre, dans cet abri ? | By the way, how do I get into that Vault?
+- gueri {$FERDI=2; $JOS=3} Josette est guérie. Tu peux remballer tes poudres. | Josette's cured. Pack up your powders.
+- route {} Quelles nouvelles rapportes-tu de la route ? | What's new on the road?
 - . {} Bon courage, Ferdinand. | I'm still not buying anything.
 = motdepasse {mark 29}
 Je te l'avais pas dit ? Tu passes par les galeries, sous l'usine, et au bout il y a une trappe avec un interphone. Le mot de passe, c'est "cuivre rouge". Profites-en, c'est le dernier renseignement que je donne gratuitement. | Didn't I tell you? Through the tunnels under the factory, there's a hatch. The password is "red copper". That's the last free tip of my career.
@@ -96,6 +100,11 @@ Je te l'avais pas dit ? Tu passes par les galeries, sous l'usine, et au bout il 
 - . {} Au revoir, Ferdinand. | Goodbye.
 = route
 Oh, toujours la même chose. A Klamath, ils se battent contre les geckos, et à la Fosse, ils se battent contre tout le monde. A Modoc, ils sont très gentils, ils ont besoin de rien, et du coup j'y vends jamais rien. | Same old. In Klamath they're fighting the geckos. In the Den they're fighting everybody. In Modoc they're nice, so I don't sell a thing.
+? {x(global_var(370) >= 4); x((game_time / 864000) % 5 == 0)} A Redding, il y a des mineurs qui prennent plus de Jet. Quelqu'un leur a donné un remède, et ça marche. Je les ai vus devant la mine, ils regardaient leurs mains comme si elles étaient neuves. Il y en a un qui m'a demandé en quelle année on était. Je lui ai dit, et il a fallu qu'il s'assoie. | There's fellows in Redding who've woken up. The Jet doesn't do anything for them, somebody gave them a potion. I saw them at the mine. They were looking at their hands. One of them asked me what year it was, and when I told him, he sat down.
+? {x(global_var(82) >= 8); x((game_time / 864000) % 5 == 1)} Tu sais pas la meilleure ? La Cité de l'Abri et les goules de Gecko se parlent. Enfin, ils s'écrivent. La centrale fuit plus, l'eau est redevenue propre, et tout le monde est furieux : avant, ils avaient chacun un ennemi, et maintenant ils ont un voisin à qui dire bonjour. | You know what? Vault City and the Gecko ghouls are on speaking terms. Well, writing terms. The plant's stopped leaking, the water's clean, everybody's furious. They each had an enemy, and now they've got a neighbor.
+? {x(global_var(470) != 0); x((game_time / 864000) % 5 == 2)} La Fosse, c'est plus pareil depuis que Metzger est mort. Le lendemain, il y avait encore la queue devant son enclos vide, des gens venus vendre un cousin aux esclavagistes. Il a fallu leur expliquer que c'était fini. J'en ai vu un repartir avec son cousin. Ils avaient toute la route à faire ensemble, et ils se parlaient pas. | The Den's not the same. Metzger's dead. Next morning there was a line outside the empty pen: people who'd come to sell their cousin. Somebody had to explain. I saw one of them walk home with his cousin. They weren't talking.
+? {x(global_var(631) >= 6); x((game_time / 864000) % 5 == 3)} A Modoc, il y a des gens tout pâles qui sortent la nuit pour labourer. C'est ceux de la ferme aux fantômes. Des paysans, tu te rends compte ! Ils vivaient sous terre, et maintenant les autres leur prêtent des lampes. Un gosse du village est allé habiter chez eux. Il est revenu en disant que c'était comme chez lui, mais avec moins de bruit. | In Modoc there's folk white as sheets who come out at night to plow. The ones from the Ghost Farm, can you believe it, they were farmers! The others lend them lamps. There was a kid who went to live with them, he came back, he said it's just the same, only quiet.
+? {x(global_var(390) >= 2); x((game_time / 864000) % 5 == 4)} Il paraît que quelqu'un a tué le dieu des rats, à Klamath. Moi, je savais même pas qu'il y en avait un ! Ca fait trente ans que je passe là-bas, et personne m'en avait jamais parlé. Tu imagines tous les cierges que j'aurais pu leur vendre ? | They say somebody killed the rat god, in Klamath. There was a rat GOD! Thirty years I've been going through there, and nobody told me. I could have sold candles.
 ? {x(global_var(370) >= 4)} A Redding, il y a des mineurs qui prennent plus de Jet. Quelqu'un leur a donné un remède, et ça marche. Je les ai vus devant la mine, ils regardaient leurs mains comme si elles étaient neuves. Il y en a un qui m'a demandé en quelle année on était. Je lui ai dit, et il a fallu qu'il s'assoie. | There's fellows in Redding who've woken up. The Jet doesn't do anything for them, somebody gave them a potion. I saw them at the mine. They were looking at their hands. One of them asked me what year it was, and when I told him, he sat down.
 ? {x(global_var(82) >= 8)} Tu sais pas la meilleure ? La Cité de l'Abri et les goules de Gecko se parlent. Enfin, ils s'écrivent. La centrale fuit plus, l'eau est redevenue propre, et tout le monde est furieux : avant, ils avaient chacun un ennemi, et maintenant ils ont un voisin à qui dire bonjour. | You know what? Vault City and the Gecko ghouls are on speaking terms. Well, writing terms. The plant's stopped leaking, the water's clean, everybody's furious. They each had an enemy, and now they've got a neighbor.
 ? {x(global_var(470) != 0)} La Fosse, c'est plus pareil depuis que Metzger est mort. Le lendemain, il y avait encore la queue devant son enclos vide, des gens venus vendre un cousin aux esclavagistes. Il a fallu leur expliquer que c'était fini. J'en ai vu un repartir avec son cousin. Ils avaient toute la route à faire ensemble, et ils se parlaient pas. | The Den's not the same. Metzger's dead. Next morning there was a line outside the empty pen: people who'd come to sell their cousin. Somebody had to explain. I saw one of them walk home with his cousin. They weren't talking.

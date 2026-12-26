@@ -1,6 +1,6 @@
 @ BOMOISE | Moïse, de Bonne-Entente | Moses, of Harmony | Enfin ! Quelqu'un qui se décide ! | Finally! Somebody made up their mind! | camp | Moïse | Moses
 ! Un vieil homme soigneusement coiffé, avec de la terre sous les ongles. | An old man with neatly combed hair and earth under his fingernails.
-* apres {$HLOG>=1}
+* apres {$HLOG>=1; met}
 * retour {met}
 * accueil
 = accueil {&CHAMOI=0?1; met}
@@ -14,7 +14,7 @@ Oui, je suis toujours là. Où veux-tu que j'aille ? Tous les gens que je connai
 ? {$BOS=4} Il y a des messieurs en armure qui creusent dans le cimetière. Je leur ai demandé de remettre tout le monde dans le même ordre, parce que ma liste suit les tombes. Le plus grand m'a répondu que l'ordre était justement sa spécialité. | Some gentlemen made of iron are digging. I asked them to put everybody back in the right order: my list follows the graves. The big one said order happened to be his specialty.
 % Reste un peu, si tu veux. Tu peux me poser des questions, j'ai tout mon temps, et le café est encore chaud. | Stay a while. Ask, if you've got questions. I have time, and the coffee's hot.
 + accueil,retour
-- lits {$LITS=1; &CHAMBR=0} Je connais soixante goules qui cherchent des lits. | Sixty people are looking for forty-three beds.
+- lits {$LITS=1; &CHAMBR=0} Je connais soixante goules qui cherchent des lits. | I know sixty ghouls who are looking for beds.
 - quoi {} Qu'est-ce qui s'est passé, ici ? | What happened here?
 + accueil
 - chambre {} De quelle chambre parles-tu ? | What room?
@@ -24,6 +24,10 @@ Oui, je suis toujours là. Où veux-tu que j'aille ? Tous les gens que je connai
 - femme {&TOMBE=1; &PELLE=1; &PELLE:=2; karma -5} Parle-moi de ta femme. [L'occuper pendant que Narcisse creuse.] | Tell me about your wife.
 - alerte {&TOMBE=1; &PELLE<2} L'homme à la pelle veut déterrer tes morts. | The man with the shovel is after your dead.
 - journal {$LOG=1} Il paraît qu'un observateur tenait un journal, ici. | I hear there was an observer. With a log.
++ retour
+- clef {x((global_var($ONCE) bwand 512) != 0); fresh 21} La dirigeante m'a donné la clé de ta chambre. | The Overseer gave me your key.
+- croise {x(party_member_obj(%IRISPID) != 0); fresh 22} Iris écrivait des rapports, elle aussi. [La présenter.] | Iris used to write reports too.
++ accueil,retour
 - . {} Je vais jeter un oeil dans le village. | I'll have a look around.
 = quoi {&CAFE=0?1}
 Je n'ai rien vu, et c'est ça qui est terrible. Un soir, ils sont tous allés se coucher. Le lendemain matin, aucun ne s'est réveillé, et il n'y avait plus que moi pour faire le café. J'en ai fait pour soixante-deux, par habitude. Je les ai enterrés dans la semaine. | Nothing. That's the terrible part. One night they went to bed. In the morning there was only me to make coffee. I made enough for sixty-two. Force of habit.
@@ -34,20 +38,24 @@ Cette nuit-là, on m'avait dit de dormir dehors. Je n'ai pas demandé pourquoi. 
 - chambre {} Qui t'avait dit de dormir dehors ? | Who's "they"?
 - retour {} [Ne rien répondre.] | ...
 = chambre {&CHAMOI=0?1}
-Ce sont les gens de l'abri. J'étais leur observateur. Ils ne nous faisaient rien, je devais seulement noter ce que je voyais. En échange, ils me gardaient une chambre, avec l'eau chaude. Un jour, les autres ont trouvé les micros. Je l'ai signalé, puisque c'était mon travail. Quelques jours après, ils étaient morts. Ca fait vingt-quatre ans que j'attends la clé. | The Vault people. They did nothing to us, I just had to take notes. In exchange, they were keeping me a room with hot water. When the others found the microphones, I reported it. It was my job. I've been waiting twenty-four years for the key.
+Tout ça vient des gens de l'abri. J'étais leur observateur. Ils ne nous faisaient rien, je devais seulement noter ce que je voyais. En échange, ils me gardaient une chambre, avec l'eau chaude. Un jour, les autres ont trouvé les micros. Je l'ai signalé, puisque c'était mon travail. Quelques jours après, ils étaient morts. Ca fait vingt-quatre ans que j'attends la clé. | It all comes from the Vault people. I was their observer. They did nothing to us, I just had to take notes. In exchange, they were keeping me a room with hot water. When the others found the microphones, I reported it. It was my job. I've been waiting twenty-four years for the key.
 - journal {$LOG=1} Alors l'observateur, c'était toi. Et ton journal ? | You were the observer.
 - retour {} Ils ne viendront pas, Moïse. | They're not coming.
 = journal
 Oui, je l'ai encore, mon journal. C'est la seule preuve que j'ai fait mon travail. Si je le donne, on dira que je n'ai rien fait, et je n'aurai jamais ma chambre. Je veux bien te l'échanger contre la clé. Ou alors contre trois cents dollars. A mon âge, je suis devenu raisonnable. | The log? It's my proof. Without it, they'll say I never did the work. I'll trade it for my room. Or three hundred dollars, I've become reasonable.
 - donne {c>=300; caps -300} Voilà trois cents dollars. | Here's three hundred dollars.
 - promis {karma -10} La dirigeante m'a dit que ta chambre était prête. [Mentir.] | The Overseer told me: "His room is ready." [Lie.]
-~ verite/refus 14 10 {} Ils t'ont utilisé, puis oublié. Laisse au moins quelqu'un lire leurs noms. | They used you, then forgot you. At least let somebody read their names.
+~ verite/refus_noms 14 10 {} Ils t'ont utilisé, puis oublié. Laisse au moins quelqu'un lire leurs noms. | They used you, then forgot you. At least let somebody read their names.
 - refus {} Tu as tué soixante et une personnes pour avoir l'eau chaude. | You killed sixty-one people for a shower.
 - . {} Je reviendrai. | I'll be back.
 = refus
 Je n'ai tué personne. J'ai rempli un formulaire et je l'ai envoyé. C'est tout ce que j'ai fait. Celui qui l'a lu a dû dire la même chose, et celui qui a signé aussi. Je ne veux plus en parler. | I filled out a form. That's all. That's all anybody ever does.
 - journal {} Parlons plutôt du journal. | About that log...
 - . {} Alors reste ici avec eux. | Stay here, then.
+= refus_noms
+Leurs noms, je les lis tous les soirs, à voix haute, avant d'aller me coucher. Si tu emportes le journal, qu'est-ce que je ferai, moi, quand la nuit tombera ? ... Non. Tu as peut-être raison, mais laisse-moi y réfléchir. | I read their names every evening, out loud, before I go to bed. If you take the log away, what am I supposed to do when night falls? ... No. You may be right, but let me think about it.
+- journal {} Alors cherchons un autre arrangement. | Then let's find some other arrangement.
+- . {} Prends ton temps, Moïse. | Take your time, Moses.
 = donne {$HLOG:=1; $LOG:=2; give %LOG 1; xp 200; m3:=1}
 Trois cents dollars pour vingt-quatre ans. Bon. Tiens, le voilà. Tout est écrit dedans, même ce que je n'ai pas compris. Mais fais attention en partant, j'entends des bottes sur la route. Dès que quelqu'un s'intéresse à ce journal, ils envoient des hommes. | Three hundred. The price of twenty-four years. Here. It's all in there, even what I didn't understand. Careful, I hear boots. They always come when that log comes out.
 = promis {$HLOG:=1; $LOG:=2; give %LOG 1; xp 250; m3:=1}
@@ -58,15 +66,22 @@ Leurs noms, oui... Je les ai tous écrits, à la fin. Le soir, je leur lis la li
 - . {} Des bottes ? Quelles bottes ? | Boots?
 = apres {&CHAMOI=0?1}
 L'abri a envoyé des hommes armés, le jour où je t'ai donné le journal, mais aucun d'eux n'avait ma clé. Ce n'est pas grave. Ils me l'apporteront peut-être demain. | They sent men with guns, but no key. Oh well. Tomorrow, maybe.
+? {$LITS=7} Nous sommes de nouveau soixante et un au village. Ce matin, j'ai fait du café, et pour la première fois, il n'en est pas resté. La mairesse ronfle, et il y a un vieux monsieur qui tient la porte à tout le monde, alors ça fait une file devant la cuisine. J'ai pleuré un peu. J'ai dit que c'était à cause de la fumée. | Population: sixty-one. I made coffee, and there was none left. The mayor snores. The old gentleman holds the door for everyone, in the mornings there's a line. I cried in the kitchen a little. I blamed the smoke.
+? {&TOMBE=3} Il manque des gens au cimetière. Le 14 et le 22 n'ont plus leurs vêtements. Je les connais par coeur, je fais l'appel tous les matins, et quelqu'un a creusé là. C'est arrivé le jour où tu me parlais. Tu me posais beaucoup de questions, ce jour-là. Je ne te ferai plus de café. | People are missing. Number 14. Number 22. I know them by heart, I call the roll every morning. They're there, but they're not dressed anymore. You were talking to me that day. You talked a lot. I'm not making you coffee anymore.
+? {&TOMBE=4} Nous sommes deux, maintenant. Narcisse est resté. Il boit trois tasses de café, et la nuit, il ronfle comme le faisait le numéro 9. J'ai retrouvé sa pelle dans le potager, il y a planté des choses. Il m'a dit que c'était toi qui lui avais parlé du café. Assieds-toi, j'en ai fait pour soixante-deux. | Population: two. Narcisse drinks three cups and snores like number 9. I found the shovel in the vegetable patch, planted. He says you're the one who told him about the coffee. Sit down: I made enough for sixty-two.
 ? {$PROG=17} L'autre soir, une voix est sortie des poutres, et elle a tout raconté. Il paraît que nous étions le groupe témoin, ceux à qui on ne devait rien faire. Je l'ai répété aux autres au cimetière, après avoir lu la liste. Je pense qu'ils avaient le droit de le savoir. | The other night, the beams started talking. The whole findings. It seems we were the control group: the ones nothing gets done to. I told the others, after the list. They took it well.
 ? {$BOS=4} Il y a des messieurs en armure qui creusent dans le cimetière. Ils sont polis, ils remettent les croix quand ils ont fini, mais pas toujours sur les bonnes tombes. Alors le soir, je lis la liste deux fois, pour ceux qui ont changé de place. | Some gentlemen made of iron are digging. They're polite: they put the crosses back. Not always on the right people. In the evening I read the list twice, for the ones who got moved.
-? {x((global_var($ONCE) bwand 2097152) != 0)} J'ai la clé de ma chambre, maintenant. C'est le petit Paul qui me la garde, sur sa tombe. Je peux y aller quand je veux, et je crois que c'est pour ça que je n'y vais pas. Avant, j'étais obligé d'attendre. Aujourd'hui, je reste parce que j'en ai envie. | I've got the key. I've got it. I can go whenever I like. That's why I'm staying.
-- lits {$LITS=1; &CHAMBR=0} Je connais soixante goules qui cherchent des lits. | Sixty people are looking for forty-three beds.
+? {x((global_var($ONCE) bwand 2097152) != 0)} J'ai la clé de ma chambre, maintenant. C'est le petit Paul qui me la garde, sur sa tombe. Je peux y aller quand je veux, et je crois que c'est pour ça que je n'y vais pas. Avant, j'étais obligé d'attendre. Aujourd'hui, je reste parce que j'en ai envie. | I've got the key to my room now. Little Paul's keeping it for me, on his grave. I can go whenever I like, and I think that's why I don't. Before, I had to wait. These days I stay because I want to.
+? {&ARDOIS=1} L'abri a envoyé des hommes armés, l'autre jour, et je n'ai pas compris ce qu'ils cherchaient. Mon journal n'a pourtant pas bougé : tous les soirs, je passe la main sous la planche, et il est toujours là. Je l'ai seulement trouvé un peu plus lourd. En tout cas, aucun de ces hommes n'avait ma clé. Ils me l'apporteront peut-être demain. | The Vault sent men with guns the other day, and I couldn't make out what they were after. My log hasn't moved, though: every evening I slip my hand under the floorboard, and it's still there. It only felt a little heavier. Anyway, none of those men had my key. Maybe they'll bring it tomorrow.
+? {&TOMBE=2} L'homme à la pelle est parti. Je n'aimais pas sa façon de regarder les tombes, on aurait dit qu'il faisait son marché. Je te remercie. Je vais mettre ton nom sur ma liste, tout en bas. Il y a encore de la place. | The man with the shovel is gone. He was looking at my people like a market stall. Thank you. I'm putting you on my list: at the very bottom, there's room.
+- lits {$LITS=1; &CHAMBR=0} Je connais soixante goules qui cherchent des lits. | I know sixty ghouls who are looking for beds.
+- femme {&TOMBE=1; &PELLE=1; &PELLE:=2; karma -5} Parle-moi de ta femme. [L'occuper pendant que Narcisse creuse.] | Tell me about your wife.
+- alerte {&TOMBE=1; &PELLE<2} L'homme à la pelle veut déterrer tes morts. | The man with the shovel is after your dead.
 - clef {x((global_var($ONCE) bwand 512) != 0); fresh 21} La dirigeante m'a donné la clé de ta chambre. | The Overseer gave me your key.
 - croise {x(party_member_obj(%IRISPID) != 0); fresh 22} Iris écrivait des rapports, elle aussi. [La présenter.] | Iris used to write reports too.
-- creuse {$BOS=4} Je me demande bien qui a envoyé ces hommes. [Mentir.] | I can't think who sent them. [Lie.]
-- . {} Demain, peut-être. | Tomorrow, maybe.
-- viens {fresh 1} Viens vivre à Dernier Boulon. Il y a du monde, là-bas. | Come to Last Bolt. There are people there.
+- creuse {$BOS=4; &CREUSE=0} Je me demande bien qui a envoyé ces hommes. [Mentir.] | I can't think who sent them. [Lie.]
+- viens {fresh 1; $LITS!=7} Viens vivre à Dernier Boulon. Il y a du monde, là-bas. | Come to Last Bolt. There are people there.
+- . {} A bientôt, Moïse. | See you soon, Moses.
 = viens {mark 1; karma 5}
 C'est gentil de me le proposer. Mais qui leur lirait la liste, le soir ? ... Non, je reste. Si tu repasses par ici, apporte-moi du café. J'en fais toujours pour soixante-deux, alors il m'en faut beaucoup. | People? And who would read them the list, in the evening? ... No. But if you come back this way, bring some coffee. I always make too much, and I never have enough.
 - . {} Je repasserai. | I'll come back.
@@ -80,14 +95,14 @@ Ils se regardent comme deux personnes qui portent la même veste. "Vous écrivie
 = croise2
 Le soir tombe, et Moïse commence à lire la liste. Au douzième nom, sa voix fatigue, et Iris continue à sa place, sans regarder la feuille. Elle les connaît tous. Elle avait donc lu leurs noms quelque part dans l'abri, au fond d'un tiroir. | Evening falls. He starts the list. At the twelfth name, she takes over. She pronounces every one of them correctly, which means they were in a drawer somewhere.
 - . {} [Attendre la fin.] | [Wait for the end.]
-= creuse {karma -5}
+= creuse {&CREUSE=0?1; karma -5}
 Moi non plus, je ne sais pas. Mais quand on envoie des gens quelque part, il y a toujours quelqu'un qui a rempli un papier. J'en ai rempli un, moi aussi. Je reconnaîtrais l'écriture d'un homme qui fait ça. | Neither can I. But when you send somebody, you sign something. I'd know the paper.
 - . {} Bonne nuit, Moïse. | Good night, Moses.
 = femme
 C'est le numéro 3. Elle chantait dans la chorale du village, et elle chantait faux. Personne n'osait le lui dire, alors les autres chantaient faux aussi, pour qu'on ne l'entende pas. Il te raconte toutes les chansons, l'une après l'autre, pendant deux heures. Du cimetière vient un bruit de pelle, régulier. Sans s'en rendre compte, il bat la mesure avec. | Number 3. She sang in the choir. Off key. Nobody dared say so, so everybody sang off key with her, so it wouldn't show. He tells you the songs. All of them. Two hours. From the graveyard comes the sound of a shovel, steady. He taps along to it.
 - . {} [Avoir un peu honte.] Merci, Moïse. | ... Thank you, Moses.
-= alerte
-Je le sais, je l'ai entendu compter les tombes. Il en a compté soixante et une, et il n'a pas vu qu'il y en avait une toute petite : c'est le petit Paul. Je ne vais pas me battre avec lui. Je suis le dernier, et si je meurs, plus personne ne pourra m'enterrer. Propose-lui plutôt de venir boire un café. Je crois que les gens volent moins quand ils ont le ventre chaud. | I know. I heard him counting. He counts badly: he got sixty-one, he's forgotten little Paul. ... I won't fight, I'm the last one. If I drop, who buries me? Him? Offer him a coffee. People steal less with something warm in them.
+= alerte {&CAFE=0?1}
+Je le sais, je l'ai entendu compter les tombes. Il en a compté soixante et une, et il n'a pas vu qu'il y en avait une toute petite : c'est le petit Paul. Je ne vais pas me battre avec lui. Je suis le dernier, et si je meurs, plus personne ne pourra m'enterrer. Propose-lui plutôt de venir boire un café. Je crois que les gens volent moins quand ils ont le ventre chaud. | I know. I heard him counting the graves. He got sixty-one, and he didn't see that there's a very small one: that's little Paul. I'm not going to fight him. I'm the last one, and if I die, there'll be nobody left to bury me. Offer him a coffee instead. I think people steal less when they've got something warm in them.
 - retour {} Je le lui dirai. | I'll tell him.
 = lits
 Il pose sa tasse. "J'ai soixante et un lits. Ils sont faits, je change les draps tous les lundis." Il regarde la rue, les volets, les noms peints sur les portes. "Est-ce qu'ils font du bruit, tes gens ? ... Tant mieux. Dis-leur de venir. Demande-leur seulement de ne pas effacer les noms sur les portes. Ils peuvent ajouter les leurs en dessous." | He sets down his cup. "I've got sixty-one beds. They're made. I change the sheets on Mondays." He looks at the street, the shutters, the names painted on the doors. "Are they noisy, your people? ... Good. Tell them to come. Tell them not to paint over the names. They can add theirs."

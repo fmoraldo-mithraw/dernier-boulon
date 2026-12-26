@@ -70,7 +70,7 @@ Elle lit la fiche, puis elle la relit. "Ils ont souligné la page quatre, celle 
 = douce
 "Je ne pouvais pas savoir." Elle répète la phrase tout bas, comme on essaie un manteau, puis elle secoue la tête. "C'est exactement ce qu'on dit aux visiteurs, ici, quand ils découvrent quelque chose. D'habitude, ça marche très bien." Elle ne te rend pas la fiche. | "I couldn't have known." She repeats it, like someone trying on a coat. "That's what we tell visitors here. It usually works very well." She keeps the form.
 - pret {} Ne restez pas ici. Venez avec moi. | Come with me.
-= mens
+= mens {&IRMENT=0?1}
 Ils ont besoin de moi ? ... C'est la première fois qu'on me le dit. Enfin, il y a bien Corbin, une fois par an, mais il le dit à tout le service, et il distribue des médailles en carton. | They need me? ... Nobody's ever told me that. Well, Corbin does, once a year, with a cardboard medal.
 - pret {} Moi, je le pense vraiment. | I mean it.
 = pret {$IRIS:=1}
@@ -169,12 +169,15 @@ J'avais gardé mon sac prêt. N'y voyez pas de l'espoir, c'était un calcul : d'
 - . {} En route. | Let's go.
 = parle
 Volontiers. De quoi voulez-vous parler ? Je vous préviens, il ne m'est jamais rien arrivé, alors je n'ai pas d'anecdotes à moi. Je connais seulement celles des autres. | About what? I warn you, I have no stories. Only other people's.
+= encore
+D'accord, changeons de sujet. De quoi voulez-vous parler ? | All right, let's change the subject. What would you like to talk about?
++ parle,encore
 - abri {} Parlez-moi de la vie dans l'abri. | The Vault.
 - dehors {} Comment trouvez-vous le monde du dehors ? | The outside.
 - aveu {$AVEU>=2} Où en êtes-vous, avec Firmin ? | Firmin.
 - fin {$PROG>=10} Que pensez-vous de ce que j'ai fait du programme ? | What I did about the Program.
 - bos {$BOS>=1} Que pensez-vous de la Confrérie de l'Acier ? | The Brotherhood of Steel.
-- recent {x(global_var(495) >= 2 or global_var(514) >= 2 or global_var(727) >= 2 or global_var(695) >= 2 or global_var(694) >= 3)} Que pensez-vous de ce qu'on a fait ces temps-ci ? | Of what we've been doing lately.
+- recent {x(global_var(495) >= 2 or global_var(514) >= 2 or global_var(727) >= 2 or global_var(695) >= 2 or global_var(694) >= 3 or &SEPT >= 3 or &FILS == 3)} Que pensez-vous de ce qu'on a fait ces temps-ci ? | Of what we've been doing lately.
 - auguste {&VUAUGU=1} Parlez-moi d'Auguste. | Auguste.
 - moi {} Qu'est-ce qu'il y a, dans ma fiche ? | My file.
 - suit {} On parlera une autre fois. | Another time.
@@ -200,6 +203,7 @@ C'est lui, c'est Firmin ! Regardez, il recompte sa caisse ! Mais il a l'air bien
 - . {} On en reparlera plus tard. | Later.
 = verite5
 Elle lit la fiche debout, au milieu de la rue. "Vous l'aviez déjà quand on s'est parlé dans l'abri. Vous m'avez dit qu'on avait besoin de moi dehors, et je vous ai suivi<^e>." Elle replie la feuille. "Une seule phrase, choisie exactement pour la personne. Vous auriez fait une très belle carrière, chez nous." | She reads the form in the middle of the street. "You've had this since the Vault." A pause. "You got me out with a single well-chosen sentence. You'd have done very well down there."
+? {&IRMENT=0} Elle lit la fiche debout, au milieu de la rue. "Vous l'aviez déjà sur vous quand nous sommes partis, et vous ne m'avez rien dit." Elle replie la feuille. "Me laisser croire que je les protégeais, choisir le bon moment, garder la preuve dans sa poche. Vous auriez fait une très belle carrière, chez nous." | She reads the form in the middle of the street. "You already had this on you when we left, and you didn't tell me." She folds the sheet up again. "Letting me think I was protecting them, picking the right moment, keeping the proof in your pocket. You'd have had a fine career with us."
 - firmin {} Et maintenant, qu'est-ce que vous allez faire ? | What now?
 - . {} Je suis désolé<^e>. | I'm sorry.
 = aveu
@@ -208,20 +212,20 @@ Il m'a mise dehors. J'attendais depuis six ans d'avoir une vraie conversation av
 ? {$AVEU=6} Il me laisse balayer devant sa boutique, et il m'a fait payer le balai douze dollars. Vous vous rendez compte ? C'est la première fois de ma vie qu'on me vend quelque chose. J'ai gardé le reçu. | He made me pay for the broom. Twelve dollars. It's the first time anybody's ever sold me anything. I kept the receipt.
 ? {$AVEU=3} Vous aviez raison. Il balaie, son fils court partout, ils sont heureux, et je suis la seule à mal dormir. Tout est en ordre et personne ne se plaint. C'était exactement pareil en bas. | You were right. He sweeps, his son runs around, and I'm the only one losing sleep. It's tidy. It's exactly like down there.
 ? {$AVEU=4} Chaque fois qu'on parle de l'abri devant Firmin, il me regarde un peu trop longtemps, et il ne dit rien. Vous me cachez quelque chose à son sujet, n'est-ce pas ? ... Non, ne dites rien. Deviner ce que les gens ne disent pas, c'est mon ancien métier. | Whenever the Vault comes up, he looks at me a little too long. Are you hiding something from me? ... No, don't answer. Guessing used to be my job.
-- parle {} Parlons d'autre chose. | Something else.
+- encore {} Parlons d'autre chose. | Something else.
 = abri
 Tous les ans, on votait pour ou contre la poursuite du programme : quarante et une voix pour, et deux abstentions. Sans programme, il n'y avait plus d'eau chaude, alors tout le monde trouvait les arguments excellents. Les deux abstentions, c'étaient mon grand-père et moi. S'abstenir, c'est dire non, mais en restant assis. | We voted on the Program every year. Forty-one for, two abstentions. The Program meant hot water, so everybody found the arguments excellent. The two abstentions were Grandpa and me. Abstaining is saying no, but sitting down.
-- parle {} C'était déjà ça. | At least you had a chair.
+- encore {} C'était déjà ça. | At least you had a chair.
 = dehors
 C'est mal rangé, ça pique, et presque tout ce qui bouge essaie de nous tuer. Pourtant, je n'ai jamais aussi bien dormi que depuis que je suis sortie. | It's untidy, it stings and it wants to kill us. I've never slept better.
-- parle {} Forcément : c'est moi qui montais la garde. | I was the one standing guard.
+- encore {} Forcément : c'est moi qui montais la garde. | I was the one standing guard.
 = bos
 Ils ont peur que les gens se fassent du mal avec des machines, alors ils se promènent dans les machines les plus dangereuses qui restent. Et ils sont sincères ! En bas, je les aurais adorés comme sujets. | They're afraid people will hurt themselves with machines, so they walk around inside the most dangerous machines in the world. I'd have loved them as subjects.
 ? {$BOS=9} Vous les avez enfermés dans l'abri, et maintenant, ce sont eux qu'on étudie. J'ai lu les ordres qu'on glisse sous leur porte. L'un d'eux dit : "Comptez les rivets." Le plus triste, c'est qu'à force de n'avoir rien d'autre à faire, ils se sont mis à chanter juste. | Site 6. I read their orders: "count the rivets". The saddest part is that they've started singing in tune.
-- parle {} Et ils vous auraient confisquée. | They'd have confiscated you.
+- encore {} Et ils vous auraient confisquée. | They'd have confiscated you.
 = auguste
 C'est mon grand-père. Il a coché quatre cents fois la case "sans objection", et le soir, il me lisait des histoires avec le même stylo derrière l'oreille. J'ai beau essayer, je n'arrive pas à faire de ces deux hommes une seule personne. | He checked four hundred boxes. He used to read me stories with that same pen behind his ear. I have trouble making it a single person.
-- parle {} Commencez par le stylo. | Start with the pen.
+- encore {} Commencez par le stylo. | Start with the pen.
 = fin
 Vous avez accepté leur argent, et le programme continue. Je pourrais vous le reprocher, mais j'ai profité de leur eau chaude pendant vingt-neuf ans. Disons qu'on évitera les miroirs, tous les deux. | You took their money. Well. I took their hot water for twenty-nine years. We should both avoid mirrors.
 ? {$PROG=18} Sans le Coeur, plus aucun micro ne marche. Alors Vasseur invente les rapports, et il paraît qu'ils sont bien meilleurs que les miens. Je sais que je devrais me réjouir pour les villages, mais je suis un peu vexée. | No Core, no microphones. Vasseur makes up the reports, and I hear they're better than mine. I'm rather offended.
@@ -231,14 +235,17 @@ Vous avez accepté leur argent, et le programme continue. Je pourrais vous le re
 ? {$PROG=15} La Confrérie a tout mis sous clé. Avant, ces machines servaient à mentir aux gens, et maintenant plus personne ne peut s'en servir pour quoi que ce soit. Je ne sais pas si c'est mieux. En tout cas, c'est plus silencieux. | The Brotherhood locked everything away. We used to lie to people with those machines. Now nobody can use them for anything. I don't know if it's better. It's quieter.
 ? {$PROG=17} Les villages ont tout entendu, et ils savent que nous étions là. J'ai passé six ans à écouter des gens qui parlaient sans se douter de rien, et ce jour-là, c'est à cause de nous qu'ils se sont tus. J'espère qu'ils reparleront. Même sans moi. | They all heard us. I spent my life listening to people who didn't know I was there. That day, they were the ones who went quiet.
 ? {$PROG=16} Vous avez tué Vasseur. Elle répétait toujours que les gens de dehors finissent par tirer, et vous lui avez donné raison. Je crois qu'elle en aurait été très contente. Elle en aurait fait un graphique. | You killed Vasseur. She always said that outsiders end up shooting. You proved her right. She'd have loved the chart.
-- parle {} Parlons d'autre chose. | Something else.
+- encore {} Parlons d'autre chose. | Something else.
 - . {} [Ne rien répondre.] | ...
 = moi
 Votre fiche ? Elle fait onze pages, on n'arrive plus à fermer le tiroir. Je la connais presque par coeur. Laquelle voulez-vous entendre ? | Your file? Eleven pages. It doesn't fit in the drawer. Which one would you like?
+= pages
+Je m'en doutais, c'est toujours comme ça avec sa propre fiche, on veut connaître la suite. Laquelle voulez-vous entendre, cette fois ? | I thought so. It's always like that with your own file, you want to know what happens next. Which one would you like this time?
++ moi,pages
 - moi1 {} La première page. | The first.
 - moi2 {} Une page du milieu. | One from the middle.
 - moi3 {} La dernière page. | The last.
-- parle {} Aucune, finalement. Parlons d'autre chose. | None of them.
+- encore {} Aucune, finalement. Parlons d'autre chose. | None of them.
 = moi1
 La page un dit : "Arrive à pied. Parle à des rats." C'était le jour où vous êtes <descendu^descendue> dans la cave de l'usine. J'ai trouvé que c'était une bonne première phrase, et je n'y ai jamais touché. | Page one: "Arrives on foot. Talks to rats." It's a good opening line. I didn't change a thing.
 ? {$LEO=3} La page un dit : "A rendu l'enfant à son père, et n'a pas demandé combien." C'est ma phrase préférée de toute la fiche. Corbin l'a barrée. Il a noté dans la marge que ce n'était pas représentatif. | Page one: "Gave the child back. Didn't ask how much." It's my favorite line. Corbin crossed it out: not representative.
@@ -255,8 +262,8 @@ La dernière page dit seulement : "Sujet inclassable." On a ouvert un nouveau ti
 ? {x(global_var(0) <= -250)} La dernière page est blanche. A partir d'un certain jour, j'ai arrêté de noter ce que vous faisiez. J'avais peur que vous tombiez dessus et que vous vous reconnaissiez. | The last page is blank. I stopped taking notes. I was afraid you'd read it.
 ? {x(global_var(0) >= 500)} La dernière page dit : "Aide les gens. Motif inconnu." Vasseur a trouvé ça tellement inquiétant qu'elle a fait doubler la surveillance. | "Helps people. Motive unknown." Vasseur had the surveillance doubled.
 + moi1,moi2,moi3
-- moi {} Lisez-moi une autre page. | Another page.
-- parle {} J'en ai assez entendu. | I've read enough.
+- pages {} Lisez-moi une autre page. | Another page.
+- encore {} J'en ai assez entendu. | I've read enough.
 = avis
 Elles ne disent rien du tout. La page est blanche. Vous savez, quand on n'avait rien à écrire sur un endroit, c'est qu'on ne lui avait rien fait. C'est presque un compliment. | Nothing. A blank page. Coming from us, that's almost a compliment.
 ? {x(cur_map_index == $M_AB); $PROG=15} C'est l'abri. Il y a un homme en armure assis à mon poste. Il a mis mon casque, qui est débranché, et il écoute avec beaucoup d'attention. Je n'ai pas eu le coeur de le lui dire. | The Vault. A man in armor is sitting at my station. He's listening to the unplugged headset. He seems perfectly happy with it.
@@ -270,6 +277,7 @@ Elles ne disent rien du tout. La page est blanche. Vous savez, quand on n'avait 
 ? {area 67} On avait réussi à poser un micro dans leur bunker. Ils l'ont trouvé, ils l'ont catalogué, et ils l'ont enfermé dans une boîte sans penser à l'éteindre. Depuis, on a un excellent enregistrement de l'intérieur de la boîte. | The bunker. We'd planted a microphone here. They found it, catalogued it and locked it up. Since then we've had an excellent recording of the box.
 ? {area 68} La fiche de Neuf-Cents dit : "Clients mécontents. Ne pas ouvrir." Ce sont ceux qui avaient payé leur place dans l'abri et qu'on a laissés dehors. Elle date de 2077, et personne ne l'a mise à jour. | Nine Hundred. The file says: "Dissatisfied customers. Do not open." It's dated 2077.
 ? {area 71} Church-City n'a pas de fiche. Un village entier parle à une boîte vide en attendant qu'on lui réponde, et personne ne nous l'avait jamais signalé. Pendant ce temps-là, nous étions vingt, avec un casque sur la tête, à ne répondre à personne. Je n'ai pas envie d'en rire. | Church-City. We have no file. A whole village talks to an empty box, and nobody ever reported it. Meanwhile twenty of us were talking to headsets. I don't feel like laughing about it.
+? {area 69; x(global_var(694) == 3)} La fiche du Relais dit : "Pertes de matériel, cause inconnue." La cause s'appelait Carmin, et ses comptes étaient mieux tenus que les nôtres. Il faudrait mettre la fiche à jour. Je ne sais pas à qui je l'enverrais. | The Relay's file says: "Equipment losses, cause unknown." The cause was called Carmin, and his books were better kept than ours. The file ought to be updated. I don't know who I'd send it to.
 ? {area 69} La fiche du Relais dit : "Pertes de matériel, cause inconnue." Eh bien, la cause est assise là-bas, avec un carnet sur les genoux. Et si vous voulez mon avis, Carmin tient ses comptes mieux que nous. | The Relay. "Equipment losses, cause unknown." The cause is sitting right over there, with a notebook. He keeps better books than we do.
 ? {area 70} C'est un poste avancé de la Confrérie. Je les écoutais sur le canal six. Il y avait trois voix, et la nuit, l'une d'elles récitait des recettes de cuisine pour ne pas s'endormir. Je n'ai jamais su lequel des trois c'était, et maintenant que je les vois, je n'ose pas demander. | A forward post. Three voices, on channel six. One of them used to recite recipes at night to stay awake. I never knew which. Now I don't dare ask.
 ? {area 22} Rien, et j'ai beau tendre l'oreille, je n'entends rien non plus. ... C'est idiot, mais ça me ferait presque regretter les formulaires. Au moins, quelqu'un avait prévu une case. | I'm listening. Nothing. ... At least we had a form.
@@ -303,5 +311,5 @@ On arrive quelque part, on change quelque chose dans la vie des gens, et on s'en
 ? {x(global_var(727) == 3)} A Providence, ils ont élu une veste comme maire. Je ne me moquerai pas, j'ai grandi dans un endroit où tout le monde obéissait à un fauteuil. La veste, au moins, on peut la laver. | They elected a jacket. I know a place where we obeyed an armchair. At least you could wash the jacket.
 ? {x(global_var(695) == 3)} Vous avez fait croire à tout Church-City qu'il y avait une piscine dans la Cabine, et ils sont heureux. Dans nos formulaires, il existait autrefois une case "mensonge utile". On a fini par la supprimer, parce que tout le monde la cochait. | You told them there's a swimming pool. They're happy. I'm looking for the box marked "useful lie". We got rid of it: it was always full.
 ? {x(global_var(694) == 3)} Carmin est mort, et j'ai ouvert son carnet. C'est écrit petit, sans une rature. Il y notait les gens qu'il avait volés par leur nom. Pas par un numéro, comme chez nous. J'aurais préféré ne pas l'ouvrir. | Carmin kept a notebook. I opened it. Small writing, not one correction, and he wrote down people's names. Not their numbers. I'd have preferred not to open it.
-- parle {} Parlons d'autre chose. | Something else.
+- encore {} Parlons d'autre chose. | Something else.
 - . {} On a encore de la route à faire. | We've still got a way to go.

@@ -9,13 +9,13 @@ Ah, quelqu'un d'impartial ! Je suis le docteur Edmée. Ca fait onze ans que j'é
 Alors, vous lui avez parlé ? Il a encore dit que l'alphabet était "une convention" ? | Well? Did you talk to him? Did he say "convention" again?
 % Vous aviez une autre question ? Une question courte, si possible ? | Yes? You have another question? A short question?
 + accueil,retour
-- merci {} En onze ans d'étude, personne n'a jamais dit merci ? | In eleven years, nobody ever said thank you?
+- merci {&EDMMER=0} En onze ans d'étude, personne n'a jamais dit merci ? | In eleven years, nobody ever said thank you?
 - quoi {} De quoi parle-t-il, cet article ? | What's the paper about?
-- lui {} Et le docteur Octave, qu'est-ce qu'il vous reproche ? | And what does Doctor Octave say?
-- pour_e {$LABO=1; $LABO:=2; xp 200} Signez en premier, docteur. Dans l'alphabet, E vient avant O. | You sign first. E comes before O.
+- lui {} Et Octave, qu'est-ce qu'il vous reproche ? | And what does Doctor Octave say?
+- pour_e {$LABO=1; $LABO:=2; xp 200} Signez en premier : E vient avant O. | You sign first. E comes before O.
 ~ meme/lire_non 12 0 {$LABO=1} [Lire les deux brouillons.] | [Read both drafts.]
 - personne {$LABO=1; $LABO:=5; xp 200} Signez comme vous voulez. Qui va lire cet article ? | Sign in whatever order you like. Who's going to read it?
-- experience {$LABO=1; x(global_var($MANNE) >= 3); $LABO:=6; xp 500} J'ai coupé les caisses. Providence ne dit toujours pas merci. | The crates are cut off. Still no thank you.
+- experience {$LABO=1; x(global_var($MANNE) >= 3); $LABO:=6; xp 500} J'ai coupé les caisses, et toujours pas de merci. | The crates are cut off. Still no thank you.
 - . {} Je vous laisse travailler. | I'll let you get back to work.
 = quoi
 La question est : "La gratitude diminue-t-elle quand les dons augmentent ?" Depuis vingt ans, on envoie à Providence tout ce qu'ils demandent, et ils n'ont jamais dit merci. J'en ai conclu que oui. Octave a eu exactement la même idée. Mais il l'a eue un mardi, et moi, la veille. | "Does gratitude decrease with gifts?" Providence gets everything and never says thank you. That's my conclusion. Octave reached the same one, but he reached it on a Tuesday, and I on a Monday.
@@ -27,6 +27,8 @@ Enfin quelqu'un de raisonnable ! Je vais l'annoncer tout de suite au comité. Et
 - . {} Félicitations, docteur. | Congratulations, Doctor.
 = lire_non
 Vous tenez la page à l'envers. Non, ne vous excusez pas : le docteur Octave la lit comme ça depuis des années, et ça ne l'empêche pas d'avoir un avis. | You're holding the page upside down. It's all right: Doctor Octave has been reading it that way for years.
++ quoi,lui
+- double {&LECTEU=1; $FICHE=1} Et les rapports d'Iris Delmas, le docteur Corbin en fait quoi ? | And Iris Delmas's reports, what does Doctor Corbin do with them?
 + quoi,lui,lire_non
 - retour {} Je voulais vous parler d'autre chose. | Something else.
 - . {} Au revoir, docteur. | Goodbye, Doctor.
@@ -46,11 +48,12 @@ Le comité a bien reçu notre article. Auguste a coché la case "lu". Il ne l'a 
 ? {$LABO=4} Octave et moi, nous avons écrit ensemble au docteur Corbin pour nous plaindre. Il nous a répondu par un nouvel article : "L'ingratitude chez les subordonnés." Il paraît que ça fait onze ans qu'il nous observe. | We wrote to Doctor Corbin. Together. He answered with a paper: "Ingratitude in Subordinates". Eleven years of data, he says.
 ? {$LABO=5} On a signé : "Edmée, Octave, et al." Le comité a exigé de savoir qui étaient les autres, alors on a déclaré la brahmine du niveau deux. Comme elle a deux têtes, ça nous fait quatre auteurs. | "Edmée, Octave, et al." The "et al." is the brahmin on level two. She has two heads: that makes four authors.
 ? {$LABO=6} Le comité a refusé l'article, avec pour motif : "résultat obtenu". On nous a expliqué que lorsqu'une étude trouve un résultat, elle est finie, et qu'une étude finie n'a plus droit à un budget. | The Committee rejected the paper. Reason: "result obtained". Apparently a result ends a study, and a finished study has no budget.
+- double {&LECTEU=1; $FICHE=1} Que fait le docteur Corbin des rapports d'Iris Delmas ? | What does Doctor Corbin do with Iris Delmas's reports?
 - . {} Au revoir, docteur. | Goodbye, Doctor.
 = double {give %FICHE 1; $FICHE:=2; xp 200}
 "Les rapports de Delmas ?" Elle baisse la voix. "Corbin y cherche ce que les gens aiment le plus, pour le leur prendre. La page quatre, il l'a lue à table. Tout le monde a applaudi, et moi aussi, j'ai applaudi. J'ai gardé un double de la fiche. Comme ça, je ne pourrai jamais dire que je ne savais pas." Elle te le met dans la main. | Delmas? She lowers her voice, and for once she doesn't end on a question. "Page four, underlined twice. He read it out at dinner. Everybody clapped. I clapped. I kept a copy, I don't know why. So I couldn't say I hadn't known."
 - . {} Je vais le lui donner. | I'll give it to her.
-= merci
+= merci {&EDMMER=0?1}
 Si, une fois. A Dernier Boulon, il y a une vieille dame qui tousse, et le micro est caché dans sa lampe. Un soir, elle a dit à sa lampe : "Merci d'être là." Nous étions quatre, avec nos casques, et personne n'a bougé. Octave a noté : "Merci, 21 h 40, sans destinataire." Moi, j'ai barré "sans destinataire". C'est de là que vient la dispute. | Yes. Once. In Last Bolt, subject 12, an old lady with a cough. She used to talk to her lamp in the evenings, and the microphone's in the lamp. She said: thank you for being there. There were four of us, headsets on. Nobody moved. Octave wrote down the time. He put: "thank you, 9:40 p.m., no addressee." I crossed out "no addressee". There, you wanted to know where the quarrel comes from.
 - retour {} C'est vous qui devriez signer en premier. | You ought to sign first.
 - . {} Bonsoir, docteur. | Good evening, Doctor.
@@ -90,4 +93,5 @@ Le comité a bien reçu notre article. | The Committee has received the paper.
 ? {$LABO=4} C'était Corbin, et depuis 2219 ! En onze ans, le docteur Edmée et moi, nous n'avions jamais été d'accord sur rien. Il a fallu qu'on nous vole la même chose, à tous les deux. Depuis, nous déjeunons ensemble. | Corbin! Since 2219! She and I had never agreed on anything. It took somebody stealing the same thing from both of us.
 ? {$LABO=5} On a signé : "Edmée, Octave, et al." J'ai demandé au docteur Edmée qui étaient ces autres. Elle m'a dit que c'étaient nos lecteurs. Alors on les attend. | "Et al." I asked who "al." was. She said: "The reader." We're waiting for him.
 ? {$LABO=6} Je l'avais bien dit, qu'il fallait arrêter de donner pour voir ce qui se passerait ! Eh bien, on a vu. On nous a refusé l'article, mais au moins, on a vu. | I said so! Stop giving, to see. We saw. We got rejected. But we saw.
+- eglise {&DOCTEU=1; &DOCTEU:=3; xp 200} A Church-City, un village attend "le Docteur" depuis 164 ans. | In Church-City a whole village has been waiting for "the Doctor" for 164 years. You're a doctor.
 - . {} Au revoir, docteur. | Goodbye, Doctor.

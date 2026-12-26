@@ -10,9 +10,10 @@ Vous voyez, je marche, donc tout va bien. Si un jour vous me voyez courir, ne po
 ? {&RECLAM=3} On a brûlé cent soixante-quatre ans de réclamations dans la chaudière, et ça chauffe bien mieux que les chapeaux. J'ai quand même lu la dernière avant de la jeter au feu. C'était la mienne, celle où je demandais qu'on rapproche la porte. | A hundred and sixty-four years of complaints in the boiler. Burns better than the hats. I read the last one before I threw it in: it was mine. I'm walking.
 % Oui ? Allez-y, je vous écoute d'une oreille. L'autre, je la garde pour le réacteur. | Yes? I'm listening with one ear. The other one's on the reactor.
 + accueil,retour
-- console {m9=0} Est-ce qu'il y a un bouton pour arrêter le programme ? | Is there a button that shuts it all down?
-- rappel {m9=1} C'était quoi, déjà, le mot de passe de la console ? | What was the password again?
+- console {m9=0; $PROG<12} Est-ce qu'il y a un bouton pour arrêter le programme ? | Is there a button that shuts it all down?
+- rappel {m9=1; $PROG<12} C'était quoi, déjà, le mot de passe de la console ? | What was the password again?
 - chapeaux {} Qu'est-ce qu'il y a dans toutes ces caisses ? | What about those crates?
+- appat {$BOS=1; i%CAISSE=0} Il me faudrait quelque chose qui brille, pour occuper la Confrérie de l'Acier. | I need something shiny to keep the Brotherhood of Steel busy.
 - jek {} Vault-Tec vous a laissé un Jardin d'Eden en Kit ? | Did Vault-Tec leave you a Garden of Eden Creation Kit?
 - generatrice {x(global_var(682) >= 1)} La génératrice du village, c'est vous qui l'avez grillée ? | Was the village generator your work?
 - feu {&SUTAMP=1; &RECLAM=1; &FEU=0} Ghislaine a sept boîtes de vieux papiers à brûler. | Ghislaine has seven boxes of very dry paper.
@@ -25,6 +26,10 @@ Vault-Tec devait nous livrer des pièces de rechange pour cent ans. A la place, 
 = caisse {give %CAISSE 1; once 4 100}
 Avec plaisir, ça m'en fera une de moins à enjamber ! Attendez, si c'est pour impressionner quelqu'un, je vous mets un coup de tampon "CLASSE", et puis un mot savant sur l'étiquette. "Matériel coniforme", ça sonne bien, non ? Voilà. On jurerait que c'est une bombe. | One less crate to step over! I'll add a "CLASSIFIED" stamp and a clever word... "Coniform". There. You'd swear it was a bomb.
 - . {} C'est pour une bonne cause. | It's for a good cause.
+= appat
+Quelque chose qui brille ? Ici, à part le réacteur, je ne vois pas... Ah si ! J'ai des caisses de Vault-Tec encore scellées. De l'extérieur, on dirait du matériel militaire. A l'intérieur, ce sont des chapeaux de fête, quatre mille par caisse, on nous les a livrés à la place des pièces de rechange. Il suffit que vos chevaliers ne les ouvrent pas trop tôt. | Something shiny? Apart from the reactor, I don't see what... Oh, wait! I've got Vault-Tec crates that are still sealed. From the outside they look like military hardware. On the inside they're party hats, four thousand to a crate, we got them instead of our spare parts. Just make sure your knights don't open them too soon.
+- caisse {} C'est parfait. Donnez-m'en une. | That's perfect. Give me one.
+- retour {} Je vais essayer de trouver mieux. | I'll try to find something better.
 = jek
 Un J.E.K. ? Oui, on a eu le numéro 47, et il y avait dedans de quoi faire reverdir un désert. On a voté pour savoir quoi en faire, et ils ont choisi un champ de patates. Il est derrière les chapeaux. Il nous donne une récolte par an, juste de quoi faire des frites le jour du vote sur le programme. | A GECK? Number 47. Enough to turn a desert green. We took a vote: a potato patch, behind the hats. One harvest a year. That's why we vote on french fry day.
 ? {x(global_var($PROG) == 12 or global_var($PROG) == 16)} Un J.E.K. ? On en avait eu un, et on en a fait un champ de patates, derrière les chapeaux. Il est mort la semaine où le programme s'est arrêté. Les frites, c'était pour le jour du vote, et comme il n'y a plus rien à voter, personne n'a pensé à arroser. | A GECK? We made a potato patch out of it. It died the week the Program stopped: nobody had a reason to water it anymore.
@@ -57,6 +62,9 @@ C'est "motdepasse2". N'oubliez pas le deux à la fin, c'est lui qui fait toute l
 - . {} Merci, Bruno. | Thanks.
 = fin
 Si c'est à propos de l'arrêt du programme, je dormais. Je n'ai rien vu et rien entendu. Vous pouvez demander à n'importe qui, je l'ai dit à tout le monde. | I was asleep. Ask anyone.
+? {$PROG=13} Le programme continue, mais avec des gens qui ont dit oui. Moi, ça ne change rien à mon réacteur, il faut toujours le surveiller. J'ai quand même signé pour être volontaire, moi aussi. On m'a répondu que je l'étais déjà depuis onze ans. | The Program goes on, but with people who said yes. It makes no difference to my reactor, it still needs watching. I signed up as a volunteer too, all the same. They told me I'd been one for eleven years.
+? {$PROG=17} Si c'est à propos de votre lecture dans les micros, je dormais. Enfin, je dormais jusqu'à la moitié, et après, je n'ai plus pu. Il y a eu un passage sur une génératrice, un mardi. Je l'ai reconnu, c'était moi. | If it's about that reading of yours over the microphones, I was asleep. Well, I was asleep until halfway through, and after that I couldn't manage it. There was a bit about a generator, on a Tuesday. I recognized it, that was me.
+? {$PROG=18} Si c'est à propos du Coeur d'écoute qui a disparu, je dormais. Je n'ai rien vu et rien entendu. D'ailleurs, plus personne n'entend rien, maintenant, dans cet abri, alors on ne peut pas me le reprocher. | If it's about the Listening Core going missing, I was asleep. I saw nothing and heard nothing. Come to think of it, nobody in this Vault hears anything anymore, so they can hardly hold it against me.
 - jek {} Vault-Tec vous avait laissé un Jardin d'Eden en Kit ? | You wouldn't have a Garden of Eden Creation Kit?
 - chapeaux {} Et ces caisses, elles contiennent quoi ? | And the hats?
 - . {} Alors dormez bien, Bruno. | Sleep well.
@@ -64,7 +72,7 @@ Si c'est à propos de l'arrêt du programme, je dormais. Je n'ai rien vu et rien
 Vous voulez que je mette le réacteur en veille, pour couper le programme ? Il consomme à lui seul les trois quarts de mon courant. Sans lui, je n'aurai plus qu'une bouilloire à surveiller. ... Bon, d'accord. Mais il faut purger le circuit d'écoute à la main, et à deux. Je vous préviens, celui qui tient la vanne du bas y laisse souvent ses sourcils. | The reactor on standby, so somebody can cut the Program? The Program is three quarters of my load. Without it I'm watching a kettle. ... All right. The listening circuit has to be purged by hand, two men. The one on the bottom valve seldom keeps his eyebrows.
 ~ tech/tech_non 13 0 {} [Tenir la vanne du bas.] | [Take the bottom valve.]
 - tech {&RECLAM=3} Je vous ai fourni trois jours de chauffage. Vous me devez bien ça. | I got you three days' worth of heat.
-- tech_joint {&JOINT=1; &TECH=0; &JOINT:=3; &TECH:=1; xp 500} [Donner le joint de Colas.] Voilà un vrai joint, pas un chapeau. | [Give him Colas's gasket.] A real gasket. Not a hat.
+- tech_joint {&JOINT=1; &TECH=0; &JOINT:=3; &TECH:=1; xp 500} [Lui montrer le joint de Colas.] Et avec un joint tout neuf, il faudrait encore purger ? | [Show him Colas's gasket.] And with a brand new gasket, would you still have to purge it?
 - tech {c>=150; caps -150} Cent cinquante dollars de prime, et c'est vous qui la tenez. | A hundred and fifty dollars hazard pay. For your own eyebrows.
 - . {} Plus tard. | Later.
 = tech {&TECH=0?1; xp 200}
