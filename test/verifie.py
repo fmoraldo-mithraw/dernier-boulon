@@ -144,7 +144,7 @@ def cond(st,w,who):
     if w.startswith('area '): return st['area']==int(w.split()[1])
     if w.startswith('x('): return evalx(st,w)
     v,o,x=COND.match(w).groups(); k=v+(who if v[0]=='l' else ''); return OPS[o](st.get(k,{'s':st['skill'],'t':st['stat']}.get(v[0],0)),int(x))
-gain=collections.defaultdict(collections.Counter); states=collections.defaultdict(set)
+WIDE={}; gain=collections.defaultdict(collections.Counter); states=collections.defaultdict(set)
 def effect(st,w,who,key,got):
     a=w.split(' ')
     if w=='met': st['l0'+who]=1
@@ -202,6 +202,7 @@ def play(seed,steps=400):
                 iq=next((int(w.split()[1]) for w in r['b'] if w.startswith('iq ')),4 if r['to']!='.' else 0)
                 if (iq<0)==smart and iq!=0: continue
                 if all(cond(st,w,p.name) for w in r['b'] if is_cond(w)): opts.append(r)
+            n=sum(max(1,-(-len(r['t'][0])//62)) for r in opts); w=WIDE.setdefault((p.name,cur),[0,0,0]); w[0]+=1; w[1]+=n>8; w[2]=max(w[2],n)   # une fenetre montre huit lignes de reponses
             if not opts:
                 if smart and nd['rep']: warn(nd['file'],nd['line'],'plus aucune reponse dans '+cur)
                 break
@@ -216,6 +217,8 @@ for s in range(N):
     for k,c in play(s).items():
         if c>1 and (k[1],k[3]) not in FREE and c>worst.get(k,0): worst[k]=c
 for k,c in sorted(worst.items(),key=lambda z:-z[1]): err(k[1],k[2],f'{k[0]} donne {c} fois dans une partie ({k[3]})')
+for (w,n),(tot,big,top) in sorted(WIDE.items()):
+    if big*50>tot: warn(npcs[w].file,npcs[w].nodes[n]['line'],f'menu trop long {100*big//tot} fois sur cent, {top} lignes : {w}.{n}')
 words_=sum(len((nd['text'][0]+' '.join(l[1][0] for l in nd['lines'])+' '.join(r['t'][0] for r in nd['rep'])).split()) for p in npcs.values() for nd in p.nodes.values())
 for w in sorted(set(warns)): print('  ',w)
 for e in errors: print('!!!',e)

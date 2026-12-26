@@ -119,6 +119,12 @@ Du gecko ? Du VRAI gecko ? Elle lâche sa brochette. "Ma mère en faisait. Avec 
 = traiteur {&LIVRAI:=1; xp 150}
 Sous l'usine ? Y a rien, sous l'usine. ... Quarante-trois ? Elle compte ses bâtons. "Je demande pas qui. Je demande jamais qui, dans les deux sens. Dis à ton cuisinier que je laisserai le panier sur la trappe, et qu'il me rende les bâtons." | Under the factory? There's nothing under the factory. ... Forty-three? She counts her sticks. "I'm not asking who. I never ask who, in either direction. Tell your cook I'll leave the basket on the hatch, and I want my sticks back."
 - . {} Il les lavera. | He'll wash them.
++ retour
+- recette {$IGUA>=2} D'où tu tiens la recette ? | Where'd you get the recipe?
+= recette
+De la famille à mon mari. Son arrière-grand-père, c'était Bob. Iguana Bob ! Tout le sud le connaissait. Il avait une carriole, des bâtons, et un docteur, à Dépôtville, qui lui faisait des prix. Il disait toujours : la viande, ça se trouve, mais un bon docteur, ça se garde. Quelqu'un a fini par descendre dans la cave du docteur. Moi, j'ai pris un fossoyeur. Faut vivre avec son temps. | My husband's people. His great-grandpa was Bob. Iguana Bob, of the Hub! He had a cart, and sticks, and a doctor over in Junktown who gave him a good price. He always said: meat you can find, but a good doctor you hang on to. In the end somebody went down into the doctor's cellar. Me, I went with a gravedigger. You got to move with the times.
+- retour {} Un métier de tradition. | A traditional craft.
+- . {} J'ai déjà mangé. | I already ate.
 @ BOSIMON | Simone, la voisine | Simone, the neighbor | Au secours ! Et cette fois, c'est vrai ! | Help! And I mean it this time! | town | Simone | Simone
 ! Une voisine. Elle est à sa fenêtre, même quand elle est dehors. | A neighbor. She's at her window, even when she's outside.
 * parti {$GOUL=3}
@@ -127,7 +133,7 @@ Sous l'usine ? Y a rien, sous l'usine. ... Quarante-trois ? Elle compte ses bât
 * retour {met}
 * accueil
 = accueil {met}
-Vous avez vu ce qui habite au bout de la rue ? Une GOULE. Je n'ai rien contre ces gens-là. Mais il luit. | Have you seen what lives at the end of the street? A GHOUL. I've got nothing against those people. But he glows.
+Venez par là, qu'il ne nous voie pas. Au bout de la rue. Une GOULE. Moi, je n'ai rien contre ces gens-là, j'avais une tante qui en connaissait une, très propre. Mais il luit ! Mon mari dit que ça l'empêche de dormir. Il l'a dit en ronflant. C'est vous dire à quel point ça le travaille. | Come over here, so he won't see us. End of the street. A GHOUL. Me, I've got nothing against those people, I had an aunt who knew one, very clean. But he glows! My husband says it keeps him awake. He said it while he was snoring. That's how much it's bothering him.
 ? {x(party_member_obj(16777323) != 0)} Une DEUXIEME ? Et vous la promenez ? ... Il est docteur ? Je n'ai rien contre ces gens-là, notez. Il consulte la nuit ? Par derrière ? | A SECOND one? And you're walking it around? ... He's a doctor? I've got nothing against those people, mind you. Does he see patients at night? Around back?
 = retour
 Il luit encore. Toute la nuit. On ne ferme plus l'oeil, et surtout, on ne peut plus rien prendre chez les autres sans se faire voir. | He's still glowing. All night long. Nobody gets a wink of sleep, and worse, you can't borrow a thing from the neighbors without being seen.
@@ -151,6 +157,11 @@ Parti ! Enfin ! Seulement, il fait noir. On m'a pris mon seau, mes bottes et ma 
 = lampe
 On l'a mis au carrefour. Le jour, on pose un drap dessus. On s'y est attachés, vous savez : hier, quelqu'un lui a dit bonjour. | We put him at the crossroads. During the day we throw a sheet over him. We've grown fond of him, you know: somebody said hello to him yesterday.
 - . {} C'est comme ça que ça commence. | That's how it starts.
++ accueil
+- ton_tante {} Et votre tante, elle lui parlait ? | Did your aunt ever talk to hers?
+= ton_tante
+Tous les jours ! Trente ans ! Ils jouaient aux cartes. Quand elle est morte, c'est lui qui a tenu la porte, il pleuvait, il a pas bougé, il en perdait des bouts. ... C'est vrai que c'est bien, ce qu'il a fait. Mais enfin il était pas au bout de MA rue. | Every day! Thirty years! They played cards. When she died it was him who held the door, it was raining, he never moved, there were bits coming off him. ... It was good of him, I'll give you that. But he wasn't at the end of MY street.
+- retour {} Je vois la nuance. | I see the distinction.
 @ BOBLAIS | Blaise, une goule | Blaise, a ghoul | Pas le nez ! C'est le dernier ! | Not the nose! It's my last one! | goes | Blaise | Blaise
 ! Une goule rayonnante, en costume. Il porte une cravate d'avant la guerre et une serviette en cuir. Il luit doucement, comme un regret. | A glowing one, in a suit. He wears a pre-war tie and carries a leather briefcase. He shines softly, like a regret.
 * lampe {$GOUL=4}
@@ -163,6 +174,7 @@ Toujours là. Vous aussi ! Félicitations. Sur ma liste, vous êtes déjà dans 
 ? {$LITS=2} On m'a dit que la porte était ouverte. L'Abri 47. Après cent soixante-quatre ans, mon produit est livré. Je vais envoyer un petit mot aux clients. Certains l'attendent depuis longtemps. | They tell me the door is open. Vault 47. After a hundred and sixty-four years, my product's been delivered. I'll send the customers a note. Some have been waiting quite a while.
 ? {$PROG=14} L'abri est vide. On me l'a dit doucement. Je leur avais promis qu'on y serait en sécurité. C'était écrit sur la brochure. C'est moi qui l'avais relue. | The Vault's empty. They told me gently. I'd promised them they'd be safe in there. It said so in the brochure. I was the one who proofread it.
 + accueil,retour
+- samedi {} Il y a une vente que vous regrettez ? | Is there a sale you regret?
 - registre {$BILL=1} Le ticket 43. Une dame, avec un chapeau vert. | Ticket 43. A lady in a green hat.
 - clients {$GOUL=2; $PETI>=1} Vos clients vivent encore. A Neuf-Cents. | Your customers are still alive. In Nine Hundred.
 - vendait {} Vous vendiez des abris ? | You sold Vaults?
@@ -215,3 +227,7 @@ Je suis utile ! On m'a installé au carrefour. Les gens viennent lire à côté 
 = registre {$BILL:=2; xp 300}
 Madame Vasseur ! Contrat familial, payé d'avance. Il sort un carnet, il tourne les pages avec un ongle qui ne lui appartient plus tout à fait. "Elle m'a écrit. Le 24 octobre. Je l'ai reçu, le facteur a été très bien. Elle demandait le nom du monsieur qui l'avait laissée passer. Pour le remercier. Je n'avais pas l'adresse. Je n'avais plus d'adresses." | Mrs. Vasseur! Family contract, paid in advance. He takes out a notebook and turns the pages with a fingernail that isn't entirely his anymore. "She wrote to me. October 24. I got it, the mailman was splendid. She was asking for the name of the gentleman who let her go ahead. To thank him. I didn't have the address. I didn't have any addresses."
 - . {} Moi, je l'ai. | I have it.
+= samedi
+Une seule. Une famille très bien, avec un jardin. Quatre enfants. Le père avait le stylo en main, et la mère a dit : on devrait y réfléchir, c'est une somme. J'aurais dû insister, on nous apprenait à insister. Mais ils venaient de m'offrir un café. Alors j'ai dit : prenez votre temps, l'offre court jusqu'à samedi. ... C'était le bon samedi, vous savez. Celui-là. | Just one. Lovely family, with a yard. Four children. The father had the pen in his hand, and the mother said: we ought to think it over, it's a lot of money. I should have pushed, they taught us to push. But they'd just given me a cup of coffee. So I said: take your time, the offer's good till Saturday. ... It was the right Saturday, you know. That one.
+- retour {} Vous ne pouviez pas savoir. | You couldn't have known.
+- . {} Bonne continuation, Blaise. | Take care, Blaise.

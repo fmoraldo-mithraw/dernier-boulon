@@ -119,7 +119,6 @@ Assieds-toi. Tu veux la version courte, ou tu as une soirée devant toi ? | Have
 - retour {} Une autre fois. | Another time.
 + accueil,retour
 - neuf {x(global_var($EAU) == 1 or global_var($DOSE) == 6 or global_var($MANNE) >= 1 or global_var($RAID) >= 1 or global_var($VIS) >= 1 or global_var($PRUD) >= 1 or global_var($BOS) == 1 or global_var($PROG) >= 10 or global_var($PORTE) >= 1 or global_var($PETI) >= 1)} Quoi de neuf ? | What's new?
-- vallee {x(global_var(495) >= 1 or global_var(514) >= 1 or global_var(727) >= 1 or global_var(695) >= 1 or global_var(694) >= 1 or global_var(515) >= 2)} Et plus loin, dans la vallée ? | And further out, in the valley?
 - trappe {$RATS=3; $PORTE=0} Tout va bien, sans les rats ? | Everything all right without the rats?
 - trappe_ok {$PORTE=1} Où est la trappe, déjà ? | Where's that hatch again?
 - vu {$PORTE=2; x((global_var($PROG) >= 1 and global_var($PROG) < 12) or global_var($PROG) == 18)} J'ai vu ce qu'il y a sous la trappe. | I've seen what's under the hatch.
@@ -165,6 +164,8 @@ Quatre sur vingt ? "Peut mieux faire" ? ... Attends. Je connais cette écriture.
 = partis {$PETI:=4; xp 200}
 Parties ! Enfin ! On va fêter ça ! ... Dis, tu ne sais pas qui répare les pompes, maintenant ? Et la génératrice ? Et mes dents ? | Gone! At last! This calls for a party! ... Say, you wouldn't know who fixes pumps now, would you? And the generator? And my teeth?
 - . {} Aucune idée. | No idea.
++ ville
+- vallee {x(global_var(495) >= 1 or global_var(514) >= 1 or global_var(727) >= 1 or global_var(695) >= 1 or global_var(694) >= 1 or global_var(515) >= 2)} Et plus loin, dans la vallée ? | And further out, in the valley?
 +Firmin
 = abri
 Des gens enfermés depuis cent soixante ans, qui n'ont jamais rien acheté ? Quarante-trois clients neufs ? Dis-moi... ils font quelle pointure ? | People locked up for a hundred and sixty years who've never bought anything? Forty-three brand new customers? Tell me... what shoe size are they?
@@ -176,8 +177,6 @@ Il pose son balai. "Léo ?" Il le reprend. "Alors ce sera le double. Le triple p
 - retour {} Autre chose. | Something else.
 - . {} A plus tard. | See you later.
 + accueil,retour
-- avance {$TROI=1; &AVANCE=0} Un homme va être exécuté au Péage pour cent cinquante dollars. | A man's going to be executed at the Tollhouse over a hundred and fifty dollars.
-- encre {$LETTRES=1; &ENCRE=0} Qui t'achète de l'encre, à Vis-à-Vis ? | Who buys ink from you, in Loggerheads?
 - abri {$DIT>=1} Tu es au courant, pour l'abri ? | Have you heard about the Vault?
 = autour {area $A_VV; area $A_PR; area $A_PE}
 Le Péage, sur la route du sud : demande un reçu. Vis-à-Vis, plus bas, à l'ouest : deux moitiés, deux prix. Providence, tout au sud : n'achète rien là-bas, c'est mes propres casseroles, trois fois plus cher. Et derrière la montagne, il y a Neuf-Cents, mais on n'en parle pas. | The Tollhouse, on the road south: get a receipt. Loggerheads, further down, to the west: two halves, two prices. Providence, all the way south: don't buy anything there, it's my own saucepans at triple the price. And behind the mountain there's Nine Hundred, but we don't talk about that.
@@ -195,6 +194,8 @@ Un cousin de Ferdinand. Un artiste ! Huit verres par jour, je bois. Je n'ai jama
 Il recrache. Il court. On entend des cris, puis la pompe qui s'arrête. Trois heures passent. On entend de nouveau la pompe. "On a voté", dit Firmin en revenant. "La pompe est innocente. Et puis, ce n'est peut-être pas une VRAIE goule. Il est peut-être juste vieux." Il se ressert un verre. | He spits it out. He runs off. There's shouting, then the pump stops. Three hours go by. The pump starts again. "We took a vote," says Firmin when he comes back. "The pump is innocent. And maybe he's not a REAL ghoul. Maybe he's just old." He pours himself another glass.
 - . {} A la tienne. | Cheers.
 + nouvelles
+- encre {$LETTRES=1; &ENCRE=0} Qui t'achète de l'encre, à Vis-à-Vis ? | Who buys ink from you, in Loggerheads?
+- avance {$TROI=1; &AVANCE=0} Un homme va être exécuté au Péage pour cent cinquante dollars. | A man's going to be executed at the Tollhouse over a hundred and fifty dollars.
 - autour {} Et les villages du coin ? | What about the villages nearby?
 - pompe {$POMP=1} Tu sais qui a réparé la pompe du village ? | Do you know who fixed the village pump?
 = aveu {$AVEU:=2; xp 800; karma 20}
@@ -231,6 +232,7 @@ Ils ont grillé mon régulateur exprès ? Pour voir ? ... Je vais leur envoyer l
 - retour {} Autre chose. | Something else.
 - . {} Au revoir. | Goodbye.
 + accueil,retour
+- clous {} Vous vendez à qui, tous ces clous ? | Who buys all these nails?
 - abri {$DIT>=1} Tu as su, pour l'abri ? | Did you hear about the Vault?
 - pillage {$RAID=1} Il paraît que les pillards sont passés. | I hear the raiders came through.
 = pillage
@@ -240,6 +242,10 @@ Trois ouvriers. Vingt-huit doigts à eux trois : ils ont pris les plus complets.
 + retour
 ? {x(global_var(515) == 6)} Rosalie me doit la moitié de chaque seau. Elle compte lentement. J'ai rien contre : plus elle compte, moins elle dévisse. | Rosalie owes me half of every bucket. She counts slow. I don't mind: the more she counts, the less she unscrews.
 ? {x(global_var(515) == 4)} T'es associé<^e> avec Rosalie. Mes gars boivent plus que le matin et le soir. Ils tiennent moins bien la plaque. Hier, un pouce. Je te l'aurais bien facturé, mais je sais pas ce que ça vaut, un pouce. | You're partners with Rosalie. My boys only drink mornings and evenings now. They don't hold the plate so steady. Yesterday, a thumb. I'd have billed you, but I don't know what a thumb is worth.
+= clous
+La RNC, surtout. Ils construisent. Ils arrêtent pas, on dirait qu'ils ont peur que ça s'arrête. L'an dernier, un type est venu avec un drapeau plié sous le bras. Il a dit : et si vous nous rejoigniez ? J'ai demandé ce qu'on y gagnait. Il a dit : des routes, une école, des impôts. J'ai dit qu'on avait déjà des pillards. Il a ri. Il a noté le nom du village. J'aime pas quand ils notent. | The NCR, mostly. They're building. They never stop, it's like they're scared of what happens if they do. Last year some fellow came with a flag folded under his arm. He said: how about you join us? I asked what was in it for us. He said: roads, a school, taxes. I said we already had raiders. He laughed. He wrote down the name of the village. I don't like it when they write things down.
+- retour {} Il reviendra. | He'll be back.
+- . {} Je te laisse travailler. | I'll let you work.
 +Nino
 = caravanier {$FERDI=0?1}
 Ferdinand. Il est toujours près de l'enclos, avec son sac. Il avait le remède dans la poche le jour même où elle a commencé à tousser. J'ai trouvé ça... C'était un coup de chance, non ? | Ferdinand. He's always by the corral, with his bag. He had the cure in his pocket the very day she started coughing. I thought that was... It was a stroke of luck, right?

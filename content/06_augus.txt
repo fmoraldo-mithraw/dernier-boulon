@@ -15,21 +15,19 @@ J'ai voté contre. Il y avait trop de bruit pour compter les voix. | I voted aga
 Je n'ai pas bougé. A mon âge, c'est un choix. | I haven't moved. At my age, it's a choice.
 ? {&RECLAM=2} Mon tampon. Onze mille quatre cents fois. Il est usé jusqu'au bois, et je n'ai coché aucune case. Je vous ai ouvert une réclamation. On me dit que le guichet est fermé. | My stamp. Eleven thousand four hundred times. It's worn down to the wood, and I never checked a single box. I filed a complaint about you. I'm told the window is closed.
 + accueil,retour
-- mission {$IRIS=1} Votre petite-fille veut sortir. Vous avez un tampon. | Your granddaughter wants to leave. You have a stamp.
-- lettre {&ACCRE=1; &LETTRE=0} Vous sauriez tamponner une lettre des Collines Perdues ? | Could you stamp a letter from Lost Hills?
+- tampons {} Vous avez toujours votre tampon ? | Do you still have your stamp?
 - comite {} L'abri a un comité d'éthique ? | This Vault has an Ethics Committee?
 - demande {$LOG=0} Quelque chose vous tracasse ? | Something on your mind?
 - donne {i%LOG>=1; $LOG<3} J'ai le journal de Bonne-Entente. | I have the log from Harmony.
 - rappel {$LOG=1} Où est Bonne-Entente ? | Where is Harmony?
-- tampon {&RECLAM=1; &TAMPON=0} Vous me prêteriez votre tampon ? | Would you lend me your stamp?
 - cle {i%CLE=0} Il paraît que vous avez la clé des archives. | I hear you have the key to the archives.
-- divorce {$DIVORCE=1} Deux goules de Neuf-Cents veulent divorcer. Il leur faut un tampon. | Two ghouls in Nine Hundred want a divorce. They need a stamp.
 - iris {$IRIS>=1; $IRIS!=7} Vous êtes parent avec Iris ? | Are you related to Iris?
 - iris_morte {$IRIS=7; fresh 23} Iris est morte. | Iris is dead.
 - audience {&ACCES=1; x(not (global_var($PLAN) == 2 or global_var($BOS) == 3 or global_var($BOS) == 8 or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19 or map_var(4) >= 1))} Il me faut une audience avec la dirigeante. | I need an audience with the Overseer.
 - . {} Portez-vous bien. | Take care.
 = comite
 C'est dans le règlement. "Toute expérience doit être approuvée par le comité." Il y a une case "sans objection". Je l'ai cochée quatre cents fois. J'avais un très joli stylo. | It's in the rules. "All experiments must be approved by the Committee." There's a box marked "no objection". I checked it four hundred times. I had a very nice pen.
+- avant {} Vous étiez comment, à mon âge ? | What were you like, at my age?
 - retour {} Et l'autre case ? | And the other box?
 - . {} Au moins, le stylo a servi. | At least the pen got some use.
 = demande
@@ -146,3 +144,15 @@ Il prend le registre, il cherche la ligne. Il ne tremble pas. "Chute dans l'esca
 Une lettre de la Confrérie ? Je n'ai jamais vu leur papier. Personne ici non plus, donc c'est du papier. Il écrit : "Sans objection", d'une belle ronde bleue, et il ajoute un sceau, avec un bouton de manchette. "Ces gens-là veulent-ils qu'on leur mente, ou seulement qu'on leur écrive ?" | A letter from the Brotherhood? I've never seen their paper. Neither has anyone here, so it's paper. He writes: "No objection", in a fine blue round hand, and adds a seal, with a cufflink. "Those people, do they want to be lied to, or only to be written to?"
 - . {&LETTRE:=1; xp 200} Les deux, je crois. | Both, I think.
 - . {} Gardez-la. | Keep it.
+= avant
+Amoureux. D'une fille de la salle d'écoute. Elle avait le canal de Dernier Boulon, et elle me chantait les chansons qu'ils chantaient là-haut, un peu en retard, parce qu'elle les entendait en même temps. On a dansé sur des gens qui ne savaient pas. J'y pense souvent. Un soir, elle n'a pas chanté. Elle m'a dit : ils ont arrêté, il y a quelqu'un qui pleure. Et j'ai dit, moi, j'ai dit : change de canal. | In love. With a girl from the listening room. She had the Last Bolt channel, and she used to sing me the songs they sang up there, a little late, because she was hearing them at the same time. We danced to people who didn't know. I think about it often. One night she didn't sing. She said: they've stopped, somebody's crying. And I said, me, I said: change the channel.
+- retour {} Et elle l'a fait ? | Did she?
+- . {} Merci, Auguste. | Thank you, Auguste.
+= tampons
+Toujours. Il est là, dans son étui. Je le sors le dimanche, pour l'encre, elle sèche si on ne s'en sert pas. Vous n'auriez pas quelque chose à tamponner ? N'importe quoi. Même juste. | Always. It's right here, in its case. I take it out on Sundays, for the ink, it dries up if it isn't used. You wouldn't have something to stamp, would you? Anything at all. Even something right.
+- mission {$IRIS=1} Votre petite-fille veut sortir. Vous avez un tampon. | Your granddaughter wants to leave. You have a stamp.
+- lettre {&ACCRE=1; &LETTRE=0} Vous sauriez tamponner une lettre des Collines Perdues ? | Could you stamp a letter from Lost Hills?
+- tampon {&RECLAM=1; &TAMPON=0} Vous me prêteriez votre tampon ? | Would you lend me your stamp?
+- divorce {$DIVORCE=1} Deux goules de Neuf-Cents veulent divorcer. Il leur faut un tampon. | Two ghouls in Nine Hundred want a divorce. They need a stamp.
+- retour {} Pas aujourd'hui. | Not today.
+- . {} Portez-vous bien. | Take care.

@@ -13,6 +13,7 @@ On nous a invités à dîner. Des deux côtés, à la même table. J'ai lancé u
 Ne le dites à personne : je suis du 2, il est du 3, et on s'aime depuis neuf ans. Aucun des deux côtés ne veut de nous. Alors on habite au zéro. | Don't tell anyone: I'm from number 2, he's from number 3, and we've been in love for nine years. Neither side will have us. So we live at number zero.
 = retour
 Chut. Si quelqu'un arrive, je lui jette une assiette. C'est convenu. | Shh. If anyone comes, I throw a plate at him. We've agreed on it.
+? {x(global_var(631) >= 6)} Vous étiez à Modoc ? On raconte que des gens de dessous et des gens de dessus y vivent ensemble, maintenant. J'ai demandé qui lançait les assiettes. On m'a dit : personne. Je ne vois pas de quoi ils vivent. | Were you in Modoc? They say people from below and people from above live together there now. I asked who threw the plates. They said: nobody. I don't see how they make a living.
 ? {&CORDES=4} Ils ont pris les deux du fond. Zéphyrin dit que vous étiez là. Il dit que vous regardiez les pierres. J'ai une assiette dans la main, là. Ne restez pas devant moi. | They took the two at the back. Zéphyrin says you were there. He says you were looking at the stones. I've got a plate in my hand right now. Don't stand in front of me.
 ? {&CORDES=2} On a dîné ensemble, tous. Zéphyrin m'a passé le sel sans que je le lui jette. C'est à cause de vous. Ne le répétez pas, on perdrait nos clients. | We all had dinner together. Zéphyrin passed me the salt without my throwing anything. That's your doing. Don't spread it around, we'd lose our customers.
 ? {&CORDES=3} Il y a trois hommes couchés sur le chemin. J'en connaissais un. Il me jetait des pierres quand on était petits. Il visait à côté exprès. | There are three men lying on the path. I knew one. He used to throw stones at me when we were kids. He missed on purpose.
@@ -107,6 +108,7 @@ Alors, on achète ? Je pars demain. Ca fait trois semaines que je pars demain : 
 ? {$VIS=3} Ils ont fait la paix : plus une livraison. Hier, les deux côtés sont venus ensemble me demander ce que je donnais pour quelqu'un de Providence. J'ai dit : moitié prix. Ils ont dit merci. Je reste. | They've made peace: not one delivery since. Yesterday both sides came to me together and asked what I'd pay for somebody from Providence. I said: half price. They said thank you. I'm staying.
 ? {$VIS=4} Ils montent dans la cage tout seuls. Il y en a un qui m'a tenu la porte. Je n'ai pas baissé les prix. Mais j'y ai pensé, et ça m'a fait peur. | They climb into the cage by themselves. One of them held the gate for me. I haven't cut my prices. But I thought about it, and it scared me.
 + accueil,retour
+- clients {} Et ces gens, tu les vends à qui ? | And who do you sell these people to?
 - honte {} Vendre des gens... | Selling people...
 - nino {x(global_var(683) == 3)} Vous n'auriez pas croisé un certain Nino ? | You haven't come across a kid called Nino?
 - idiot {iq -3} Gah ? | Guh?
@@ -125,12 +127,12 @@ Moi, je les nourris, je les compte et je sais leur nom. Leurs voisins, eux, ont 
 - . {} Vous me dégoûtez. | You make me sick.
 = prix
 Trois cents la dame, trois cent un le monsieur. Il a insisté pour le un. | Three hundred for the lady, three hundred and one for the gentleman. He insisted on the one.
-- rachat {&RANCPA=1; &RANCIM=1; c>=601; caps -601; $CAGE:=2; xp 900; karma 35; vanish1} Vos fournisseurs reprennent leur marchandise. Avec leurs excuses. [601 $] | Your suppliers are taking back their goods. With apologies. [$601]
+- rachat {&RANCPA=1; &RANCIM=1; c>=601; caps -601; $CAGE:=2; xp 900; karma 35; vanish1} Vos fournisseurs s'excusent et rachètent. [601 $] | Your suppliers apologize and buy them back. [$601]
 - achat {c>=601; caps -601; $CAGE:=2; xp 700; karma 30; vanish1} Les deux. Ouvrez la cage. [601 $] | Both. Open the cage. [$601]
-~ peur/peur_non 14 -30 {} La Confrérie de l'Acier patrouille par ici. Elle confisque ce qui brille. | The Brotherhood of Steel patrols around here. They confiscate anything shiny.
+~ peur/peur_non 14 -30 {} La Confrérie patrouille. Elle confisque ce qui brille. | The Brotherhood of Steel patrols around here. They confiscate anything shiny.
 - achat_c {x(global_var(11) == 1); c>=400; caps -400; $CAGE:=2; xp 700; karma 20; vanish1} Et pour un collègue ? [400 $] | And for a colleague? [$400]
 ~ cle/cle_non 10 -20 {} [Prendre la clé pendant qu'il compte ses dents.] | [Take the key while he's counting his teeth.]
-~ charniere/charniere_non 11 -15 {} [Dévisser la charnière de la cage, à l'arrière.] | [Unscrew the hinge at the back of the cage.]
+~ charniere/charniere_non 11 -15 {} [Dévisser la charnière de la cage.] | [Unscrew the hinge at the back of the cage.]
 - associe {} Et lui, derrière vous, il vaut combien ? | And him, behind you, what's he worth?
 - combat {} Gardez vos chiffres. Je prends la clé. | Keep your numbers. I'll take the key.
 - retour {} C'est cher. | That's a lot.
@@ -167,6 +169,11 @@ La dernière vis grince. Malor ne se retourne pas. "Celle-là, tout le monde l'e
 = rachat
 Des EXCUSES ? Il cherche dans sa tête un prix pour ça. "En trente ans, personne n'est jamais revenu chercher ce qu'il m'avait vendu. Pas une fois." Il ouvre la cage lui-même. Odette et Denis sortent en même temps, épaule contre épaule, en se coinçant un peu dans la porte. Malor regarde longtemps l'argent. "Je n'aime pas ça. Ca va donner des idées aux autres." | APOLOGIES? He searches his head for a price on that. "In thirty years nobody's ever come back for what they sold me. Not once." He opens the cage himself. Odette and Denis come out at the same moment, shoulder to shoulder, getting a little stuck in the gate. Malor looks at the money for a long time. "I don't like this. It'll give the others ideas."
 - . {} C'est le but. | That's the point.
+= clients
+A la RNC, c'est interdit. Alors j'y vais de nuit. A New Reno, on ne me demande pas mes papiers, on me demande si elles savent tourner. Et puis il y a la Cité de l'Abri, ils sont très bien, très propres. Eux n'ont pas d'esclaves, attention : ils ont des domestiques. La première fois, j'ai dit l'autre mot. On m'a donné un verre d'eau et un formulaire. Maintenant je livre des domestiques. C'est les mêmes, mais coiffés. | In the NCR it's illegal. So I go at night. In New Reno they don't ask for my papers, they ask if they can act. And then there's Vault City, very nice people, very clean. They don't have slaves, mind you: they have servants. First time, I said the other word. They gave me a glass of water and a form. Now I deliver servants. They're the same ones, only with their hair combed.
+? {x(global_var(502) >= 2)} A la RNC, c'est interdit. Et maintenant il y a quelqu'un qui ouvre les enclos, là-bas, pour les Rangers. Je ne sais pas qui. On m'a fait une description. ... Tiens, tu te tiens un peu comme ça. | In the NCR it's illegal. And now there's somebody down there opening the pens, for the Rangers. I don't know who. I was given a description. ... Funny, you stand a bit like that.
+- retour {} Je vois. | I see.
+- . {} J'en ai assez entendu. | I've heard enough.
 @ BOODETT | Odette, une Paire en cage | Odette, an Even in a cage | Pas moi ! Lui ! | Not me! Him! | town | Odette | Odette
 ! Une Paire, assise du côté pair de la cage. | An Even, sitting on the even side of the cage.
 * libre {$CAGE>=2}

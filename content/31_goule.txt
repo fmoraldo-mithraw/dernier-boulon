@@ -9,12 +9,14 @@ Essuyez vos pieds, c'est du gazon ! ... Enfin, c'était. Dolorès. Bienvenue à 
 ? {x(global_var(11) == 1)} Essuyez vos pieds, c'est du gazon ! ... Vous avez quelque chose sur le front, <mon petit^ma petite>. Elle mouille un coin de son tablier, et elle frotte. "Non. Ca ne part pas." ... Dolorès. Prenez une part de tarte, et tournez-vous un peu. | Wipe your feet, that's a lawn! ... You've got something on your forehead, dear. She wets a corner of her apron, and she rubs. "No. It doesn't come off." ... Dolores. Have a slice of pie, and turn a little that way.
 = retour
 Ne restez pas au soleil, vous allez finir comme nous. ... Je plaisante. Il faut une bombe. | Don't stand in the sun, you'll end up like us. ... I'm joking. It takes a bomb.
+? {x(global_var(82) >= 8)} On a eu une lettre de Gecko. Leur centrale est réparée, et la Cité de l'Abri a dit merci. Par écrit. Harold a encadré la feuille. Il dit que ça fait très bien, à côté de l'arbre. Il lui en pousse un sur la tête, un vrai. On se plaint, nous, mais on n'a pas ça. | We had a letter from Gecko. Their plant's been fixed, and Vault City said thank you. In writing. Harold framed it. He says it looks fine next to the tree. He's got one growing out of his head, a real one. We complain, but we haven't got that.
 ? {$LITS=7} La moitié de la ville est à Bonne-Entente. On a gardé celle-ci pour les souvenirs, et l'autre pour dormir. Moïse nous compte tous les matins. Il tombe juste. Vous ne savez pas ce que c'est, être compté. | Half the town's in Harmony. We've kept this one for memories, and that one for sleeping. Moses counts us every morning. It comes out right. You don't know what it is, to be counted.
 ? {&PRADEL=2} Vous avez payé pour Monsieur Pradel. Depuis, tout le monde retrouve des dettes. Hubert me doit un parapluie de 2076. On n'avait pas été aussi vivants depuis longtemps. | You paid for Mister Pradel. Now everybody's remembering debts. Hubert owes me an umbrella from 2076. We haven't been this alive in ages.
 ? {$DIVORCE=5} C'est vous qui avez dit à Hector qu'il était mort ? Depuis, ils veulent tous leur certificat. J'en ai signé quarante. Je n'ai aucun droit de le faire. Ils sont ravis. | Was it you who told Hector he was dead? Now they all want their certificate. I've signed forty. I have no authority to. They're delighted.
 ? {$DIVORCE=3} Hector et Hermine ont divorcé avec un tampon de l'Abri 47. L'abri qui nous a laissés dehors. Il divorce les gens, mais il ne les loge pas. Chacun son métier. | Hector and Hermine got divorced with a stamp from Vault 47. The Vault that left us outside. It'll divorce people, but it won't house them. To each his trade.
 ? {$LITS=6} Des messieurs en armure dorment dans nos lits. On est retournés faire la file devant la porte, avec les chaises. Ils ont confisqué les chaises. On a attendu debout, puis on est rentrés. On a l'habitude. | Gentlemen in armor are sleeping in our beds. We went back and lined up at the door, with the chairs. They confiscated the chairs. We waited standing up, then we came home. We're used to it.
 + accueil,retour
+- portes {} Il y a eu d'autres gens comme vous, ailleurs ? | Were there others like you, elsewhere?
 - chambres {$LITS=1; &CHAMBR=1} J'ai soixante et un lits, avec les draps. A Bonne-Entente. | I have sixty-one beds, with sheets. In Harmony.
 - nom {} Neuf-Cents ? | Nine Hundred?
 - voisins {} Et les autres villages ? | What about the other villages?
@@ -94,6 +96,19 @@ En règle ? Avec le tampon ? ... Elle montre une valise, derrière la porte. Ell
 = chambres {$LITS:=7; xp 1100; karma 35}
 Des lits où des gens sont... Elle ne finit pas. Elle s'assoit. "On sait ce que c'est, d'arriver après. On ne touchera à rien. Hubert regardera les robinets." Elle prend un carnet, elle écrit soixante noms, dans l'ordre de la file. "Monsieur Quarante-Quatre voudra passer le dernier. Cette fois, il y aura de la place quand même." | Beds where people... She doesn't finish. She sits down. "We know what it is to come after. We won't touch a thing. Hubert will look at the taps." She takes a notebook and writes sixty names, in the order of the line. "Mister Forty-Four will want to go last. This time there'll still be room."
 - . {} Il y aura même un lit de trop. | There'll even be a bed to spare.
+= portes
+Vers Bakersfield. L'Abri 12. Ceux-là, on les avait laissés entrer, et c'est la porte qui n'a pas fermé. La nôtre n'a pas ouvert. On s'est écrit pendant des années, par les caravanes. Chacun se plaignait de sa porte. A la fin, on ne savait plus très bien qui avait eu de la chance. ... Puis ils ont cessé de répondre. J'ai gardé une lettre. Elle finit par "à bientôt". | Down Bakersfield way. Vault 12. That lot got let in, and it was the door that didn't close. Ours didn't open. We wrote to each other for years, by the caravans. Each of us complaining about our door. By the end nobody was very sure who'd been lucky. ... Then they stopped answering. I kept one letter. It ends with "see you soon".
+- retour {} Et vous lui avez répondu ? | Did you write back?
+- . {} Bonne journée, madame. | Good day, ma'am.
++ accueil
+- ton_tarte {} [Regarder la tarte. La manger quand même.] | [Look at the pie. Eat it anyway.]
+= ton_tarte {xp 75}
+Elle est froide, un peu grise, et il y a quelque chose dedans qui croque. Tu avales. Toute la place te regarde. "Alors ?" demande Dolorès. Elle a les deux mains dans son tablier. Le dernier Peaudouce qui a repris une bouchée, c'était en 2119, et elle se rappelle son nom. | It's cold, a little gray, and there's something in it that crunches. You swallow. The whole square is watching you. "Well?" asks Dolores. She has both hands in her apron. The last smoothskin to take a second bite was in 2119, and she remembers his name.
+- ton_tarte2 {} [En reprendre.] | [Have some more.]
+- retour {} C'est... consistant. | It's... substantial.
+= ton_tarte2 {karma 5}
+Quelqu'un se met à applaudir, au fond, et un doigt tombe. On rit. On te garde une chaise. Il paraît que dans les autres villages, on se demande encore comment les goules ont su, avant tout le monde, qu'on pouvait compter sur toi. | Somebody starts clapping at the back, and a finger comes off. People laugh. They save you a chair. They say that in the other villages they still wonder how the ghouls knew, before anyone else, that you could be counted on.
+- retour {} Qu'est-ce qui croque ? | What's the crunchy part?
 @ BOHUBER | Hubert, réparateur | Hubert, repairman | Attention, je suis fragile ! | Careful, I come apart! | town | Hubert | Hubert
 ! Une goule en bleu de travail. Il a plus d'outils que de doigts. | A ghoul in overalls. He has more tools than fingers.
 * fini {$POMP=3}

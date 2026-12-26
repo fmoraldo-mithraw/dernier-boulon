@@ -14,6 +14,6 @@ voir('Mélisande'); pick('Votre voix'); pick('Lire le premier'); fin(); voir('Ys
 voir('Hautmont'); pick('accrédité'); pick("J'ai mes voix"); gv(375,2); pick('Messieurs'); fin()
 print('=== les Fenetres'); voir('Hautmont'); pick('On murmure'); pick('ont soif'); gv(375,3); fin(); voir('Durance'); pick('votre offre') or pick('combien'); pick('on ouvre les portes'); gv(672,10); fin()
 print('=== les voies annexes'); cmd('setg 640 1'); go(175,88,108,0); meet('Moïse',0); pick('quarante-trois lits'); pick('très vieux'); fin(); go(183,74,105,0); meet('Dolor',0); pick('soixante et un lits'); gv(640,7); fin()
-cmd('setg 641 1'); go(179,100,60,0); meet('Blaise',0); pick('Ticket 43'); gv(641,2); fin(); meet('Rosalie',0); fin(); go(183,74,105,0); meet('Hubert',0); pick('pompe des Rivets'); gv(515,2); fin()
-cmd('setg 639 1'); go(173,93,100,0); meet('Firmin',0); pick('exécuté'); pick('type bien'); fin(); go(178,80,103,0); meet('Prudence',0); pick('cinquante dollars'); pick('Très pro'); pick('Cet homme'); pick('un patron'); gv(639,2); fin()
+cmd('setg 641 1'); go(179,100,60,0); meet('Blaise',0); pick('ticket 43'); gv(641,2); fin(); meet('Rosalie',0); fin(); go(183,74,105,0); meet('Hubert',0); pick('pompe des Rivets'); gv(515,2); fin()
+cmd('setg 639 1'); go(173,93,100,0); meet('Firmin',0); pick('nouvelles'); pick('exécuté'); pick('type bien'); fin(); go(178,80,103,0); meet('Prudence',0); pick('cinquante dollars'); pick('Très pro'); pick('Cet homme'); pick('un patron'); gv(639,2); fin()
 print("ECHECS",FAIL)

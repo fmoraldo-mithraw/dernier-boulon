@@ -5,11 +5,12 @@
 * retour {met}
 * accueil
 = accueil {met}
-Ferdinand, négoce et bonnes affaires. J'achète du cuivre, je vends de l'espoir. L'espoir est en poudre, trois prises par jour. | Ferdinand, fine trading. I buy copper, I sell hope. Hope comes as a powder, three doses a day.
+Approche, approche, marche pas sur la toile, il y a un pot dessous. Ferdinand. J'ai fait Klamath, la Fosse et Redding avec la même brahmine. Enfin, les têtes sont d'origine. Tu as du cuivre à vendre ? Une vieille tante qui tousse ? Je suis l'homme qu'il te faut pour l'un, et pour l'autre aussi. | Come on over, don't step on the tarp, there's a pot under it. Ferdinand. I've done Klamath, the Den and Redding with the same brahmin. Well, the heads are original. Got any copper to sell? An old aunt with a cough? I'm the man you want for the one, and for the other too.
 = retour
 Encore toi ? Le temps, c'est de l'argent, et le mien est en solde. | You again? Time is money, and mine's on sale.
 ? {&TOMBE=3} Il y a de la toile bleue à la Fosse. Des combinaisons, avec un numéro dans le dos et de la terre dans les coutures. J'ai pas posé de question. J'ai posé un prix. | There's blue cloth in the Den. Jumpsuits, with a number on the back and dirt in the seams. I asked no questions. I named a price.
 + accueil,retour
+- route {} Quoi de neuf, sur la route ? | What's new on the road?
 - cuivre {} Que fais-tu de tout ce cuivre ? | What do you do with all that copper?
 - remede {} D'où viennent tes remèdes ? | Where do your remedies come from?
 - metier {} C'est un bon métier, caravanier ? | Is trading a good living?
@@ -24,10 +25,10 @@ Excellent. Tu achètes à des gens qui ne savent pas ce que ça vaut, et tu vend
 Je le revends à des gens qui paient pour qu'on ne pose pas la question. D'ailleurs, le silence est compris dans le prix. Le tien aussi, j'espère. | I sell it to people who pay not to be asked. Silence is included in the price. Yours too, I hope.
 = remede
 D'un laboratoire. Très propre. Très loin. Tiens, regarde, quel beau temps. | From a laboratory. Very clean. Very far away. Oh look, what lovely weather.
-- aveu {t1>=7; xp 75} L'étiquette dit "Abri 47, lot 12". Et la colle est encore fraîche. | The label says "Vault 47, batch 12". And the glue's still wet.
-- aveu {&BONFER=1; xp 200} [Lui montrer le bon de livraison de Providence.] | [Show him the delivery slip from Providence.]
-~ aveu/niet 14 -10 {} Josette tousse, et toi tu as le remède avant même qu'elle soit malade. | Josette coughs, and you had the cure before she was even sick.
-~ aveu/niet 7 0 {} [Sentir le flacon.] Ce remède soigne une chose qu'on ne trouve pas dehors. | [Sniff the bottle.] This cures something you can't catch outdoors.
+- aveu {t1>=7; xp 75} L'étiquette dit "Abri 47". La colle est fraîche. | The label says "Vault 47". The glue's still wet.
+- aveu {&BONFER=1; xp 200} [Montrer le bon de livraison.] | [Show him the delivery slip.]
+~ aveu/niet 14 -10 {} Tu avais le remède avant qu'elle soit malade. | You had the cure before she was sick.
+~ aveu/niet 7 0 {} [Sentir le flacon.] On n'attrape pas ça dehors. | [Sniff the bottle.] You can't catch this outdoors.
 - aveu {t0>=8} [Le soulever par le col.] Où, exactement ? | [Lift him by the collar.] Where, exactly?
 + metier,cuivre,remede
 - retour {} Autre chose... | Something else...
@@ -88,3 +89,12 @@ Je ne te l'ai pas dit ? Par les galeries sous l'usine, il y a une trappe. Le mot
 - . {} Mets-le sur ma note. | Put it on my tab.
 + cede,cede_pas,moitie
 - . {} Au revoir. | Goodbye.
+= route
+La routine. A Klamath, ils se battent avec les geckos. A la Fosse, ils se battent avec tout le monde. A Modoc, ils sont gentils, alors je vends rien. | Same old. In Klamath they're fighting the geckos. In the Den they're fighting everybody. In Modoc they're nice, so I don't sell a thing.
+? {x(global_var(370) >= 4)} Il y a des types, à Redding, qui se sont réveillés. Le Jet leur fait plus rien, on leur a donné une potion. Je les ai vus à la mine. Ils regardaient leurs mains. Il y en a un qui m'a demandé en quelle année on était, et quand je lui ai dit, il s'est assis. | There's fellows in Redding who've woken up. The Jet doesn't do anything for them, somebody gave them a potion. I saw them at the mine. They were looking at their hands. One of them asked me what year it was, and when I told him, he sat down.
+? {x(global_var(82) >= 8)} Tu sais quoi ? La Cité de l'Abri et les goules de Gecko se parlent. Enfin, ils s'écrivent. La centrale fuit plus, l'eau est propre, tout le monde est furieux. Ils avaient chacun un ennemi, et maintenant ils ont un voisin. | You know what? Vault City and the Gecko ghouls are on speaking terms. Well, writing terms. The plant's stopped leaking, the water's clean, everybody's furious. They each had an enemy, and now they've got a neighbor.
+? {x(global_var(470) != 0)} La Fosse, c'est plus pareil. Metzger est mort. Le lendemain, il y avait une queue devant l'enclos vide : des gens venus vendre leur cousin. Il a fallu leur expliquer. J'en ai vu un repartir avec son cousin. Ils se parlaient pas. | The Den's not the same. Metzger's dead. Next morning there was a line outside the empty pen: people who'd come to sell their cousin. Somebody had to explain. I saw one of them walk home with his cousin. They weren't talking.
+? {x(global_var(631) >= 6)} A Modoc, il y a des gens tout blancs qui sortent la nuit pour labourer. Ceux de la ferme aux fantômes, tu te rends compte, c'était des paysans ! Les autres leur prêtent des lampes. Il y a un gosse qui est allé vivre chez eux, il est revenu, il a dit que c'était pareil, mais en silence. | In Modoc there's folk white as sheets who come out at night to plow. The ones from the Ghost Farm, can you believe it, they were farmers! The others lend them lamps. There was a kid who went to live with them, he came back, he said it's just the same, only quiet.
+? {x(global_var(390) >= 2)} Il paraît que quelqu'un a tué le dieu des rats, à Klamath. Il y avait un DIEU des rats ! Trente ans que je passe par là, personne me l'avait dit. J'aurais pu vendre des cierges. | They say somebody killed the rat god, in Klamath. There was a rat GOD! Thirty years I've been going through there, and nobody told me. I could have sold candles.
+- retour {} Et tu en penses quoi ? | And what do you make of it?
+- . {} Bonne route. | Safe travels.
