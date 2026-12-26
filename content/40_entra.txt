@@ -1,67 +1,68 @@
 @ BOINSTR | Chevalier Guibert, instructeur | Knight Guibert, drill instructor | Recrues ! Ceci n'est PAS un exercice ! Enfin ! | Recruits! This is NOT a drill! At last! | fort | Chevalier Guibert | Knight Guibert
-! Un chevalier en armure de combat, les mains dans le dos. Il compte les coups des recrues à voix basse, et il se trompe exprès pour qu'elles recommencent. | A knight in combat armor, hands behind his back. He counts the recruits' blows under his breath, and miscounts on purpose so they start over.
+! Un chevalier en armure de combat, les mains dans le dos. Il compte à voix basse les coups que donnent ses recrues, et il se trompe exprès pour qu'elles recommencent. | A knight in combat armor, hands behind his back. He counts the recruits' blows under his breath, and miscounts on purpose so they start over.
 * fini {&ENTRA>=2}
 * retour {met}
 * accueil
 = accueil {met; &ENTRA=0?1}
-Trente ans que je forme des recrues. Aucune n'a jamais vu l'ennemi. Moi non plus. On s'entraîne contre un mannequin : il a gagné deux fois. Vous venez de dehors. Dehors, on se bat pour de vrai, il paraît. Montrez-leur. | Thirty years I've trained recruits. Not one has ever seen the enemy. Neither have I. We train against a dummy: it's won twice. You're from outside. Outside, people fight for real, I'm told. Show them.
+Je suis le chevalier Guibert, et ça fait trente ans que je forme des recrues. Pas une seule n'a jamais vu l'ennemi, et moi non plus. On s'entraîne contre un mannequin, et il a déjà gagné deux fois. Vous, vous venez de dehors. Il paraît que là-haut, on se bat pour de vrai. Alors montrez-leur ce que c'est. | Thirty years I've trained recruits. Not one has ever seen the enemy. Neither have I. We train against a dummy: it's won twice. You're from outside. Outside, people fight for real, I'm told. Show them.
 = retour
-Une, deux. Une, deux. Une, une. Recommencez. | One, two. One, two. One, one. Start over.
-% Autre chose ? Tenez-vous droit<^e> pour le demander. | Anything else? Stand up straight when you ask.
+Une, deux. Une, deux. Une, une. Non, on s'est trompé, recommencez tout ! ... Oui, civil ? | One, two. One, two. One, one. Start over.
+% Vous voulez autre chose ? Tenez-vous droit<^e> pour le demander. | Anything else? Stand up straight when you ask.
 + accueil,retour
-- voix {&ACCRE=1; &VGUIBE=0} Votre voix, pour mon accréditation ? | Your vote, for my accreditation?
-- qui {} Contre qui vous entraînez-vous ? | Who are you training to fight?
+- voix {&ACCRE=1; &VGUIBE=0} Le Conseil vote sur mon cas. Est-ce que j'ai votre voix ? | The Council is voting on whether to accept me. Do I have your vote?
+- qui {} Contre qui est-ce que vous les entraînez ? | Who are you training to fight?
 ~ gagne/perd 3 0 {&ENTRA=1} [Affronter sa meilleure recrue, à mains nues.] | [Take on his best recruit, bare-handed.]
-~ gagne/perd 4 -10 {&ENTRA=1} [L'affronter au bâton.] | [Take her on with a staff.]
-- sable {&ENTRA=1} Je leur montre le coup du sable dans les yeux. | I'll show them the sand-in-the-eyes move.
-- . {} Continuez. | Carry on.
+~ gagne/perd 4 -10 {&ENTRA=1} [Affronter sa meilleure recrue, au bâton.] | [Take her on with a staff.]
+- sable {&ENTRA=1} Je vais leur montrer le coup du sable dans les yeux. | I'll show them the sand-in-the-eyes move.
+- . {} Continuez, chevalier. | Carry on.
 = qui
-Le règlement dit : "l'adversaire". Le Conseil a voté trois fois sur son nom. La dernière fois, il a voté que la question était hostile. Alors on tape sur le mannequin, et on ne lui demande pas son nom. | The regulations say: "the adversary". The Council has voted three times on its name. Last time it voted the question was hostile. So we hit the dummy, and we don't ask its name.
-- retour {} Autre chose. | Something else.
-- . {} Continuez. | Carry on.
+Le règlement dit seulement "l'adversaire". Le Conseil a voté trois fois pour lui trouver un nom, et la dernière fois, il a décidé que c'était la question elle-même qui était hostile. Alors on tape sur le mannequin, et on ne lui demande pas comment il s'appelle. | The regulations say: "the adversary". The Council has voted three times on its name. Last time it voted the question was hostile. So we hit the dummy, and we don't ask its name.
+- retour {} Je voulais vous demander autre chose. | Something else.
+- . {} Continuez, chevalier. | Carry on.
 = gagne {&ENTRA:=2; xp 400}
-La recrue tombe au deuxième échange. Elle regarde le plafond, très surprise : personne ne l'avait jamais touchée. Guibert hoche la tête. "Voilà. C'est ça, l'ennemi. Il rend les coups. Notez-le." Ils le notent. | The recruit goes down on the second exchange. She looks at the ceiling, very surprised: nobody had ever hit her before. Guibert nods. "There. That's the enemy. It hits back. Write that down." They write it down.
-- . {} De rien. | You're welcome.
+La recrue tombe au deuxième échange. Elle regarde le plafond, très étonnée, parce que personne ne l'avait jamais touchée. Guibert hoche la tête. "Voilà. Vous avez vu ? L'ennemi, c'est quelqu'un qui rend les coups. Notez-le bien." Et toute la salle le note. | The recruit goes down on the second exchange. She looks at the ceiling, very surprised: nobody had ever hit her before. Guibert nods. "There. That's the enemy. It hits back. Write that down." They write it down.
+- . {} De rien. Relevez-la. | You're welcome.
 = perd
-La recrue te cueille au menton. Tu vois le plafond. Les autres applaudissent : c'est leur première victoire depuis 2211. Guibert note : "Le civil est conforme au mannequin." | The recruit catches you on the chin. You see the ceiling. The others applaud: it's their first victory since 2211. Guibert writes: "The civilian is consistent with the dummy."
-- accueil {} [Te relever.] | [Get up.]
-- . {} [Rester un peu par terre.] | [Stay down a while.]
+La recrue te cueille au menton, et tu te retrouves à regarder le plafond. Les autres applaudissent : c'est leur première victoire depuis 2211. Guibert ouvre son carnet et il note : "Le civil se comporte comme le mannequin." | The recruit catches you on the chin. You see the ceiling. The others applaud: it's their first victory since 2211. Guibert writes: "The civilian is consistent with the dummy."
+- retour {} [Te relever.] | [Get up.]
+- . {} [Rester encore un peu par terre.] | [Stay down a while.]
 = sable {&ENTRA:=3; xp 200; karma -5}
-Tu ramasses une poignée de poussière, tu la lances, tu frappes. Silence. "Ce n'est pas dans le manuel", dit Guibert. Une recrue lève la main : "Chevalier, il n'y a pas de sable dans le bunker." Guibert réfléchit. "Alors on en fera venir." | You pick up a handful of dust, throw it, strike. Silence. "That's not in the manual," says Guibert. A recruit raises a hand: "Knight, there's no sand in the bunker." Guibert thinks it over. "Then we'll have some brought in."
-- . {} C'est comme ça, dehors. | That's how it is outside.
+Tu ramasses une poignée de poussière, tu la lui jettes dans les yeux et tu frappes. Il y a un silence. "Ce n'est pas dans le manuel", dit Guibert. Une recrue lève la main : "Chevalier, il n'y a pas de sable, dans le bunker." Guibert réfléchit un moment. "Alors nous en ferons venir." | You pick up a handful of dust, throw it, strike. Silence. "That's not in the manual," says Guibert. A recruit raises a hand: "Knight, there's no sand in the bunker." Guibert thinks it over. "Then we'll have some brought in."
+- . {} Dehors, c'est comme ça qu'on se bat. | That's how it is outside.
 = fini
-Ils savent maintenant que l'ennemi rend les coups. Deux ont demandé leur mutation aux archives. Les autres tapent plus fort. C'est un bon ratio. | They know now that the enemy hits back. Two have asked for a transfer to the archives. The rest hit harder. That's a good ratio.
-? {&VESTE=1} Une, deux. ... Vous n'avez rien dit aux recrues. Je l'ai vu : elles comptent toujours aussi mal. Merci. | One, two. ... You didn't tell the recruits. I can see it: they still count just as badly. Thank you.
-? {&ENTRA=3} Nous avons reçu trois seaux de sable. Le Conseil l'a classé "munition". Les recrues s'entraînent à le lancer ; l'initié Gontran s'en est mis dans l'oeil tout seul. Nous progressons. | We've taken delivery of three buckets of sand. The Council filed it under "ammunition". The recruits practice throwing it; Initiate Gontran got some in his own eye. We are making progress.
-- voix {&ACCRE=1; &VGUIBE=0} Votre voix, pour mon accréditation ? | Your vote, for my accreditation?
-- veste {&VESTE=0} Vous vous êtes déjà battu, vous ? | Have you ever fought, yourself?
-- . {} Bon entraînement. | Good training.
+Grâce à vous, elles savent maintenant que l'ennemi rend les coups. Deux de mes recrues ont demandé leur mutation aux archives, et toutes les autres frappent plus fort. Pour un premier contact avec la réalité, je trouve que c'est une bonne proportion. | Thanks to you, they know now that the enemy hits back. Two of my recruits have asked for a transfer to the archives, and all the others hit harder. For a first contact with reality, I call that a good ratio.
+? {&VESTE=1} Une, deux. Une, deux. ... Vous n'avez rien répété aux recrues de ce que je vous ai dit. Je l'ai vu tout de suite, elles comptent toujours aussi mal. Merci. | One, two. ... You didn't tell the recruits. I can see it: they still count just as badly. Thank you.
+? {&ENTRA=3} Nous avons reçu trois seaux de sable, et le Conseil les a classés comme munitions. Les recrues s'entraînent à le lancer dans les yeux de l'ennemi. Pour l'instant, seul l'initié Gontran s'en est mis dans l'oeil, et il s'en est mis tout seul. Mais nous progressons. | We've taken delivery of three buckets of sand. The Council filed it under "ammunition". The recruits practice throwing it; Initiate Gontran got some in his own eye. We are making progress.
+- voix {&ACCRE=1; &VGUIBE=0} Le Conseil vote sur mon cas. Est-ce que j'ai votre voix ? | The Council is voting on whether to accept me. Do I have your vote?
+- veste {&VESTE=0} Et vous, vous vous êtes déjà battu pour de vrai ? | Have you ever fought, yourself?
+- . {} Bon entraînement, chevalier. | Good training.
 = veste {&VESTE:=1; xp 300}
-Il attend que les recrues soient au bout de la salle. "En 2211, on m'a envoyé dehors. Un homme a couru vers moi. J'ai pensé : le manuel dit de compter. J'ai compté. A trois, il était mort, et ce n'était pas moi qui avais tiré. C'était mon frère, derrière. Ils ont dû être deux à tirer." Il redresse la veste du mannequin. Il y a un nom cousu au col. "Alors je leur apprends à compter plus vite." | He waits until the recruits are at the far end of the room. "In 2211 they sent me outside. A man ran at me. I thought: the manual says to count. I counted. At three he was dead, and I wasn't the one who'd fired. It was my brother, behind me. Two people must have fired." He straightens the dummy's jacket. There's a name sewn in the collar. "So I teach them to count faster."
-- . {} Une, deux. | One, two.
+Il attend que les recrues soient au bout de la salle. "Une fois, en 2211. Un homme a couru vers moi. Le manuel dit de compter avant de tirer, alors j'ai compté. A trois, il était mort, mais c'est mon frère qui avait tiré, juste derrière moi. L'homme aussi avait tiré, et il l'a touché." Il redresse la veste du mannequin. Il y a un nom cousu au col. "Alors, à elles, j'apprends à compter plus vite." | He waits until the recruits are at the far end of the room. "Once, in 2211. A man ran at me. The manual says to count before you fire, so I counted. At three he was dead, but it was my brother who'd fired, right behind me. The man had fired too, and he hit him." He straightens the dummy's jacket. There's a name sewn in the collar. "So I teach these ones to count faster."
+- . {} Une, deux. Je ne le répéterai pas. | One, two. I won't repeat it.
 = voix
-Ma voix se gagne debout. Je me moque de ce que vous savez, de ce que vous avez lu, de qui vous a recommandé<^e>. Si ça tourne mal, est-ce que vous restez ? C'est tout. | My vote is earned standing up. I don't care what you know, what you've read, or who recommended you. If things go wrong, do you stay? That's all.
-- voix_ok {&ENTRA=2} J'ai battu votre meilleure recrue. | I beat your best recruit.
-- voix_ok {&EMBUS>=4} Quatre Coupe-Route sont venus au Tribut. Je suis resté<^e>. | Four Roadcutters came to Tribute. I stayed.
-- voix_ok {&VESTE=1} Vous m'avez parlé de votre frère. Je n'ai rien répété. | You told me about your brother. I never repeated it.
-- voix_sable {&ENTRA=3} Le sable, ça compte ? | Does the sand count?
-- . {} Laissez-moi vous le montrer. | Let me show you.
+Ma voix se gagne debout, civil. Je me moque de ce que vous avez lu, et je me moque de savoir qui vous a recommandé<^e>. Il n'y a qu'une chose que je veux savoir : si ça tourne mal, est-ce que vous restez avec les autres, ou est-ce que vous partez en courant ? | My vote is earned standing up. I don't care what you know, what you've read, or who recommended you. If things go wrong, do you stay? That's all.
+- voix_ok {&ENTRA=2} J'ai affronté votre meilleure recrue, et je n'ai pas reculé. | I took on your best recruit, and I didn't back down.
+- voix_ok {&EMBUS>=4} Des Coupe-Route ont attaqué le Tribut. Je suis resté<^e>. | Roadcutters attacked Tribute. I stayed.
+- voix_ok {&VESTE=1} Vous m'avez parlé de votre frère, et je n'en ai rien répété. | You told me about your brother. I never repeated it.
+- veste {&ENTRA>=2; &VESTE=0} Et vous, vous êtes resté, quand ça a mal tourné ? | And you, did you stay, when things went wrong?
+- voix_sable {&ENTRA=3} Et le coup du sable, ça compte ? | Does the sand count?
+- . {} Je reviendrai quand je pourrai vous le prouver. | I'll come back when I can prove it to you.
 = voix_ok {&VGUIBE:=1; &VOIX+1; xp 300}
-Il te regarde les pieds. Il regarde toujours les pieds, tu comprends maintenant : c'est là qu'on voit si quelqu'un va partir. "Pour." Il le crie, et toute la salle le note. | He looks at your feet. He always looks at the feet; you understand now: that's where you see if somebody's about to leave. "In favor." He shouts it, and the whole room writes it down.
-- . {} Une, deux. | One, two.
+Il te regarde les pieds. Il regarde toujours les pieds des gens, et tu comprends maintenant pourquoi : c'est là qu'on voit s'ils vont s'enfuir. "Je vote POUR !" crie-t-il, si fort que toute la salle le note. Puis, plus bas : "Dites-le à Hautmont. Il n'entend plus très bien." | He looks at your feet. He always looks at people's feet, and now you understand why: that's where you see if they're about to run. "I vote IN FAVOR!" he shouts, so loud that the whole room writes it down. Then, lower: "Tell Hautmont. His hearing isn't what it was."
+- . {} Une, deux. Merci, chevalier. | One, two.
 = voix_sable
-"Le sable, c'est ce que fait quelqu'un qui veut rentrer chez lui." Il réfléchit. "Mon frère voulait rentrer. J'aurais dû lui apprendre le sable. ... Battez-la proprement, ou montrez-moi autre chose." | "Sand is what somebody does who wants to go home." He thinks. "My brother wanted to go home. I should have taught him the sand. ... Beat her fair, or show me something else."
-- . {} Je reviendrai. | I'll be back.
+"Le sable, c'est ce que lance quelqu'un qui veut rentrer chez lui. Ca ne prouve pas qu'il reste." Il réfléchit. "Remarquez, mon frère aussi voulait rentrer chez lui. J'aurais dû lui apprendre le sable. ... Mais pour ma voix, il me faut autre chose. Tenez bon quelque part, et revenez me le raconter." | "Sand is what somebody throws who wants to go home. It doesn't prove he'll stay." He thinks. "Mind you, my brother wanted to go home too. I should have taught him the sand. ... But for my vote I need something else. Hold your ground somewhere, and come back and tell me about it."
+- . {} D'accord, je reviendrai. | I'll be back.
 + accueil
 - ton_salut {} [Saluer le mannequin.] | [Salute the dummy.]
 = ton_salut
-Il a un mouvement, tout petit, comme pour arranger la veste du mannequin. Il ne finit pas le geste. "Repos", dit-il. Tu ne sais pas très bien à qui. | He makes a movement, a very small one, as if to straighten the dummy's jacket. He doesn't finish it. "At ease," he says. You're not entirely sure to whom.
-- retour {} Il a l'air solide. | He looks sturdy.
+Sa main fait un tout petit mouvement, comme pour arranger la veste du mannequin, mais il ne finit pas son geste. "Repos", dit-il. Tu ne sais pas très bien à qui il parle. | He makes a movement, a very small one, as if to straighten the dummy's jacket. He doesn't finish it. "At ease," he says. You're not entirely sure to whom.
+- retour {} Il a l'air solide, votre mannequin. | He looks sturdy.
 @ BORECRU | Recrue à l'entraînement | Recruit in training | Chevalier ! Il rend les coups ! | Knight! It's hitting back! | fort | Recrue | Recruit
-! Une recrue en armure de combat. Elle frappe le vide avec application, et le vide encaisse bien. | A recruit in combat armor, punching thin air with great care. The air takes it well.
+! Une recrue en armure de combat. Elle frappe le vide avec beaucoup d'application, et le vide encaisse bien. | A recruit in combat armor, punching thin air with great care. The air takes it well.
 * accueil
 = accueil
-Une, deux. Pardon. Je ne peux pas parler, je compte. Si je perds le compte, on recommence tous. | One, two. Sorry. Can't talk, I'm counting. If I lose count we all start over.
-? {&ENTRA=2} Vous avez mis Clotilde par terre. Elle en parle à tout le monde. Elle dit que ça fait moins mal que le règlement. | You put Clotilde on the floor. She tells everybody. Says it hurts less than the regulations.
-? {&ENTRA=3} Le sable ! On a le droit ? Le chevalier dit que oui, tant que c'est du sable réglementaire. | The sand! Are we allowed? The knight says yes, as long as it's regulation sand.
+Une, deux. Pardon, je ne peux pas vous parler, je suis en train de compter. Si je perds le compte, le chevalier nous fait tous recommencer. | One, two. Sorry. Can't talk, I'm counting. If I lose count we all start over.
+? {&ENTRA=2} C'est vous qui avez mis Clotilde par terre ? Elle en parle à tout le monde. Elle dit que ça fait moins mal que ce que prévoit le règlement. | You put Clotilde on the floor. She tells everybody. Says it hurts less than the regulations.
+? {&ENTRA=3} Le sable dans les yeux, on a vraiment le droit ? Le chevalier dit que oui, à condition que ce soit du sable réglementaire. | The sand! Are we allowed? The knight says yes, as long as it's regulation sand.
 - . {} Je vous laisse compter. | I'll let you count.

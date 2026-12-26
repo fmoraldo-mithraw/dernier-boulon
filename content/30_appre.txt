@@ -1,56 +1,60 @@
 @ BOCOLIN | Colin, apprenti pillard | Colin, apprentice raider | Oh non oh non oh non ! | Oh no oh no oh no! | goes | Colin | Colin
-! Un tout jeune pillard. Il a une armure trop grande, et un pistolet qu'il tient par le mauvais bout. | A very young raider. His armor is too big, and he's holding his pistol by the wrong end.
+! Un tout jeune pillard, dans une armure trop grande pour lui. Il tient son pistolet par le mauvais bout. | A very young raider. His armor is too big, and he's holding his pistol by the wrong end.
 * fini {$APPR=2}
 * retour {met}
 * accueil
 = accueil {met; $APPR=0?1}
-Haut les mains ! ... S'il vous plaît. ... Vous pouvez les baisser, si ça tire dans les épaules. | Hands up! ... Please. ... You can put them down if it hurts your shoulders.
+Haut les mains ! ... S'il vous plaît. ... Enfin, vous pouvez les baisser un peu, si ça vous tire dans les épaules. Mais pas trop, sinon ça ne compte pas. | Hands up! ... Please. ... You can put them down if it hurts your shoulders.
 = retour
-C'est encore moi. La bourse ou... la bourse. Je n'ai pas de balles. | It's me again. Your money or... your money. I don't have any bullets.
-? {$TROI=1} J'ai mon examen, demain. Le monsieur du poteau. La capitaine dit de viser le formulaire : il est épinglé au bon endroit. | I've got my exam tomorrow. The gentleman at the post. The captain says to aim for the form: it's pinned in the right place.
-? {$TROI=3} J'ai mon examen, demain. Sur un autre monsieur : le premier était une erreur. Le nouveau dit que c'est une erreur aussi. La capitaine dit qu'on ne peut pas se tromper deux fois. | I've got my exam tomorrow. On a different gentleman: the first one was a mistake. The new one says it's a mistake too. The captain says you can't be wrong twice.
-? {$TROI=6} Mon examen est reporté : le monsieur du poteau est parti. La capitaine cherche un remplaçant dans la file. J'espère que ce sera quelqu'un de gentil. | My exam's been postponed: the gentleman at the post left. The captain's picking a replacement from the line. I hope it's somebody nice.
-? {$TROI=4} J'ai eu mon examen. J'ai vomi sur le reçu. La capitaine dit que ça compte comme un tampon. | I passed my exam. I threw up on the receipt. The captain says it counts as a stamp.
-% Vous... vous avez une autre question ? D'habitude, les gens partent. | You... you have another question? Usually people leave.
+C'est encore moi. La bourse ou la vie ! ... Non, plutôt la bourse. Pour la vie, il faudrait des balles, et la capitaine ne veut pas m'en donner. | It's me again. Your money or your life! ... No, your money, rather. For your life I'd need bullets, and the captain won't give me any.
+? {$TROI=1} C'est demain que je passe mon examen. Je dois tirer sur le monsieur qui est attaché au poteau. La capitaine dit que je n'ai qu'à viser le formulaire, parce qu'on le lui a épinglé juste au bon endroit. Vous croyez qu'il m'en voudra ? | I've got my exam tomorrow. The gentleman at the post. The captain says to aim for the form: it's pinned in the right place.
+? {$TROI=3} C'est demain que je passe mon examen, et on a changé le monsieur du poteau, parce que le premier était là par erreur. Seulement, le nouveau dit que lui aussi, c'est une erreur. La capitaine m'a expliqué qu'on ne pouvait pas se tromper deux fois de suite. | I've got my exam tomorrow. On a different gentleman: the first one was a mistake. The new one says it's a mistake too. The captain says you can't be wrong twice.
+? {$TROI=6} Mon examen est reporté, parce que le monsieur du poteau s'est sauvé pendant la nuit. La capitaine va choisir quelqu'un dans la file pour le remplacer. J'espère que ce sera quelqu'un de gentil. Enfin non, justement, j'espère que non. | My exam's been postponed: the gentleman at the post left. The captain's picking a replacement from the line. I hope it's somebody nice.
+? {$TROI=4} J'ai passé mon examen. Le monsieur du poteau est mort, et moi, j'ai vomi sur son reçu. La capitaine a dit que ça comptait comme un tampon. | I passed my exam. I threw up on the receipt. The captain says it counts as a stamp.
+? {$TROI=2} Mon examen, je l'ai passé sur un épouvantail, parce que quelqu'un a payé la dette du monsieur du poteau. J'ai visé la tête et j'ai touché une brahmine, derrière. La capitaine m'a mis la moyenne quand même. | I took my exam on a scarecrow, because somebody paid what the gentleman at the post owed. I aimed for the head and hit a brahmin, behind it. The captain passed me anyway.
+? {$TROI=5} Mon examen a été annulé, parce que quelqu'un a tué le monsieur du poteau avant moi. La capitaine est très fâchée : elle dit que les gens ne respectent plus l'ordre de la file. | My exam was canceled, because somebody killed the gentleman at the post before I could. The captain's very cross: she says people have no respect for the order of the line.
+% Vous... vous vouliez me demander autre chose ? D'habitude, à ce moment-là, les gens s'en vont. | You... you have another question? Usually people leave.
 + accueil,retour
-- quoi {} C'est ta première fois ? | Is this your first time?
-- donne {c>=10; caps -10; $APPR:=2; xp 250; karma 5} [Lever les mains. Lui donner 10 $.] | [Put your hands up. Give him $10.]
+- quoi {} C'est ta première attaque ? | Is this your first time?
+- donne {c>=10; caps -10; $APPR:=2; xp 250; karma 5} [Lever les mains et lui donner 10 $.] | [Put your hands up. Give him $10.]
 ~ vole/vole_non 10 10 {} [Lui voler son pistolet pendant qu'il parle.] | [Steal his pistol while he's talking.]
 - acier {$RECR=1} Tu sais que la Confrérie recrute ? Elle fournit l'armure. | You know the Brotherhood's recruiting? They supply the armor.
-- . {} Travaille ta voix. | Work on your voice.
+- . {} Travaille ta voix, on ne te croit pas. | Work on your voice.
 = quoi
-La onzième. Le premier m'a donné une claque. La deuxième m'a donné une soupe. Si je ne rapporte rien, la capitaine dit que c'est moi qu'on vendra à la Fosse. Elle dit ça gentiment. | The eleventh. The first one slapped me. The second one gave me soup. If I don't bring anything back, the captain says I'm the one they'll sell in the Den. She says it kindly.
-- maman {} Et tes parents ? | What about your parents?
-- retour {} Dur métier. | Tough trade.
+C'est la onzième. Le premier que j'ai attaqué m'a donné une claque, et la deuxième m'a donné une assiette de soupe. Si je continue à rentrer les mains vides, la capitaine dit que c'est moi qu'on ira vendre aux esclavagistes de la Fosse. Elle le dit gentiment, remarquez. | The eleventh. The first one slapped me. The second one gave me soup. If I don't bring anything back, the captain says I'm the one they'll sell in the Den. She says it kindly.
+- maman {} Et tes parents, ils en pensent quoi ? | What about your parents?
+- retour {} C'est un métier difficile. | Tough trade.
 = maman
-Pillards tous les deux. Papa a fait l'attaque de la caravane de Redding. Il en parle à chaque repas. Moi, je voulais élever des brahmines. | Both raiders. Dad was in on the Redding caravan job. He brings it up at every meal. I wanted to raise brahmin.
-- retour {} La famille, c'est lourd. | Family's a burden.
+Ils sont pillards tous les deux. Papa était à l'attaque de la caravane de Redding, et il nous la raconte à tous les repas. Ils ont toujours voulu que je fasse comme eux. Moi, j'aurais préféré élever des brahmines, mais je n'ai jamais trouvé le bon moment pour leur annoncer. | Both raiders. Dad was in on the Redding caravan job. He brings it up at every meal. I wanted to raise brahmin.
+- retour {} La famille, ce n'est jamais simple. | Family's a burden.
 = donne
-Il regarde les dix dollars, et sa main, et les dix dollars. "J'ai VOLE quelqu'un ! ... Merci ! Enfin, non, pas merci. Tremblez !" Il court le montrer aux autres. Il revient. "Vous voulez un reçu ?" | He looks at the ten dollars, and his hand, and the ten dollars. "I ROBBED somebody! ... Thank you! I mean, no, not thank you. Tremble!" He runs off to show the others. He comes back. "Would you like a receipt?"
-- . {} [Trembler.] | [Tremble.]
+Il regarde les dix dollars, puis sa main, puis encore les dix dollars. "J'ai VOLE quelqu'un ! ... Merci ! Enfin non, je ne dois pas dire merci. Tremblez !" Il court les montrer aux autres, et il revient tout essoufflé. "Est-ce que vous voulez un reçu ?" | He looks at the ten dollars, and his hand, and the ten dollars. "I ROBBED somebody! ... Thank you! I mean, no, not thank you. Tremble!" He runs off to show the others. He comes back. "Would you like a receipt?"
+- . {} [Trembler encore un peu, pour lui faire plaisir.] | [Tremble.]
 = vole {$APPR:=2; give 8 1; xp 300; karma -5}
-Vous m'avez... C'est MON pistolet ! Comment vous avez fait ? ... Attendez, je prends des notes. Donc, on parle, et pendant ce temps, l'autre main. C'est la meilleure leçon que j'aie jamais eue. | You just... That's MY pistol! How did you do that? ... Wait, let me write this down. So you talk, and meanwhile, the other hand. That's the best lesson I ever had.
-- . {} De rien. | Don't mention it.
+Mais vous m'avez... C'est MON pistolet ! Comment vous avez fait ? ... Attendez, il faut que je le note. Donc, on parle au monsieur pour l'occuper et, pendant ce temps-là, on se sert de l'autre main. Merci, c'est la meilleure leçon qu'on m'ait jamais donnée. | You just... That's MY pistol! How did you do that? ... Wait, let me write this down. So you talk, and meanwhile, the other hand. That's the best lesson I ever had.
+- . {} De rien. Entraîne-toi. | Don't mention it.
 = vole_non
-Vous cherchez quelque chose dans ma poche ? Il y a un biscuit. Vous pouvez en prendre la moitié. | Are you looking for something in my pocket? There's a cookie. You can have half.
-- retour {} ... Merci. | ... Thanks.
+Vous cherchez quelque chose dans ma poche ? Il n'y a qu'un biscuit, mais si vous avez faim, vous pouvez en prendre la moitié. | Are you looking for something in my pocket? There's a cookie. You can have half.
+- retour {} Euh... Merci, c'est gentil. | ... Thanks.
 = acier {$APPR:=3; $RECR:=2; xp 400; vanish1}
-Une armure à MA taille ? Et on a le droit de prendre les affaires des gens, et ils disent que c'est pour les protéger ? Mais c'est exactement comme ici ! Avec un toit ! J'y vais ! Ne dites rien à papa. | Armor in MY size? And you get to take people's things, and say it's to protect them? But that's exactly like here! With a roof! I'm going! Don't tell Dad.
-- . {} Ils vont t'adorer. | They'll love you.
+Une armure à MA taille ? Et on a le droit de prendre les affaires des gens, à condition de dire que c'est pour les protéger ? Mais c'est exactement comme ici, avec un toit en plus ! J'y vais tout de suite. Surtout, ne dites rien à papa, il croirait que je tourne mal. | Armor in MY size? And you get to take people's things, and say it's to protect them? But that's exactly like here! With a roof! I'm going! Don't tell Dad.
+- . {} Ils vont t'adorer, là-bas. | They'll love you.
 = fini
-J'ai attaqué quelqu'un d'autre, tout seul ! Une dame de Neuf-Cents ! Elle m'a tout donné, et puis elle m'a demandé si je mangeais assez. La capitaine ne parle plus de me vendre. Elle dit : "pas cette semaine". | I robbed somebody else, all by myself! A lady from Nine Hundred! She gave me everything she had, and then she asked if I was eating enough. The captain's stopped talking about selling me. She says: "not this week".
-? {$TROI=1} J'ai mon examen, demain. Le monsieur du poteau. La capitaine dit de viser le formulaire : il est épinglé au bon endroit. | I've got my exam tomorrow. The gentleman at the post. The captain says to aim for the form: it's pinned in the right place.
-? {$TROI=3} J'ai mon examen, demain. Sur un autre monsieur : le premier était une erreur. Le nouveau dit que c'est une erreur aussi. La capitaine dit qu'on ne peut pas se tromper deux fois. | I've got my exam tomorrow. On a different gentleman: the first one was a mistake. The new one says it's a mistake too. The captain says you can't be wrong twice.
-? {$TROI=6} Mon examen est reporté : le monsieur du poteau est parti. La capitaine cherche un remplaçant dans la file. J'espère que ce sera quelqu'un de gentil. | My exam's been postponed: the gentleman at the post left. The captain's picking a replacement from the line. I hope it's somebody nice.
-? {$TROI=4} J'ai eu mon examen. J'ai vomi sur le reçu. La capitaine dit que ça compte comme un tampon. Papa m'a serré la main. | I passed my exam. I threw up on the receipt. The captain says it counts as a stamp. Dad shook my hand.
-- acier {$RECR=1} Tu sais que la Confrérie recrute ? | You know the Brotherhood's recruiting?
-- . {} Tu es un monstre. | You're a monster.
+J'ai attaqué quelqu'un d'autre, et j'étais tout seul ! C'était une dame de Neuf-Cents. Elle m'a donné tout ce qu'elle avait, et ensuite elle m'a demandé si je mangeais assez. Du coup, la capitaine ne parle plus de me vendre. Enfin, elle a dit : "Pas cette semaine." | I robbed somebody else, all by myself! A lady from Nine Hundred! She gave me everything she had, and then she asked if I was eating enough. The captain's stopped talking about selling me. She says: "not this week".
+? {$TROI=1} C'est demain que je passe mon examen. Je dois tirer sur le monsieur qui est attaché au poteau. La capitaine dit que je n'ai qu'à viser le formulaire, parce qu'on le lui a épinglé juste au bon endroit. Attaquer les gens, je m'y étais habitué, mais ça... | I've got my exam tomorrow. The gentleman at the post. The captain says to aim for the form: it's pinned in the right place.
+? {$TROI=3} C'est demain que je passe mon examen, et on a changé le monsieur du poteau, parce que le premier était là par erreur. Seulement, le nouveau dit que lui aussi, c'est une erreur. La capitaine m'a expliqué qu'on ne pouvait pas se tromper deux fois de suite. | I've got my exam tomorrow. On a different gentleman: the first one was a mistake. The new one says it's a mistake too. The captain says you can't be wrong twice.
+? {$TROI=6} Mon examen est reporté, parce que le monsieur du poteau s'est sauvé pendant la nuit. La capitaine va choisir quelqu'un dans la file pour le remplacer. J'espère que ce sera quelqu'un de gentil. Enfin non, justement, j'espère que non. | My exam's been postponed: the gentleman at the post left. The captain's picking a replacement from the line. I hope it's somebody nice.
+? {$TROI=4} J'ai passé mon examen. Le monsieur du poteau est mort, et moi, j'ai vomi sur son reçu. La capitaine a dit que ça comptait comme un tampon. Après, papa m'a serré la main. C'était la première fois. | I passed my exam. I threw up on the receipt. The captain says it counts as a stamp. Dad shook my hand.
+? {$TROI=2} Mon examen, je l'ai passé sur un épouvantail, parce que quelqu'un a payé la dette du monsieur du poteau. J'ai visé la tête et j'ai touché une brahmine, derrière. La capitaine m'a mis la moyenne quand même. | I took my exam on a scarecrow, because somebody paid what the gentleman at the post owed. I aimed for the head and hit a brahmin, behind it. The captain passed me anyway.
+? {$TROI=5} Mon examen a été annulé, parce que quelqu'un a tué le monsieur du poteau avant moi. La capitaine est très fâchée : elle dit que les gens ne respectent plus l'ordre de la file. | My exam was canceled, because somebody killed the gentleman at the post before I could. The captain's very cross: she says people have no respect for the order of the line.
+- acier {$RECR=1} Tu sais que la Confrérie recrute ? Elle fournit l'armure. | You know the Brotherhood's recruiting? They supply the armor.
+- . {} Continue comme ça, tu es terrifiant. | Keep it up. You're terrifying.
 + accueil
-- ton_mains {} [Garder les mains en l'air. Trembler un peu.] | [Keep your hands up. Shake a little.]
-- ton_rire {} Il est à l'envers, ton pistolet. | You've got the gun upside down.
+- ton_mains {} [Garder les mains en l'air et trembler un peu.] | [Keep your hands up. Shake a little.]
+- ton_rire {} Tu tiens ton pistolet à l'envers. | You've got the gun upside down.
 = ton_mains
-Vous... vous le faites ? Pour de vrai ? Il jette un oeil derrière lui, pour voir si quelqu'un regarde. Personne ne regarde. Son visage tombe. "Vous pourriez recommencer dans dix minutes ? La capitaine fait sa sieste. S'il vous plaît, ça tomberait vraiment bien." | You're... you're doing it? For real? He glances over his shoulder to see if anybody's watching. Nobody's watching. His face falls. "Could you do it again in ten minutes? The captain's having her nap. Please, it'd really help me out."
-- retour {} Va la réveiller. | Go wake her up.
+"Vous... vous le faites ? Pour de vrai ?" Il jette un coup d'oeil derrière lui pour voir si quelqu'un le regarde. Il n'y a personne, et son visage s'allonge. "Est-ce que vous pourriez recommencer dans dix minutes ? La capitaine fait sa sieste. S'il vous plaît, si elle voyait ça, ça m'aiderait beaucoup." | You're... you're doing it? For real? He glances over his shoulder to see if anybody's watching. Nobody's watching. His face falls. "Could you do it again in ten minutes? The captain's having her nap. Please, it'd really help me out."
+- retour {} Tu n'as qu'à aller la réveiller. | Go wake her up.
 = ton_rire
-Je sais. C'est exprès. La dernière fois, il est parti tout seul, et le pied de Papa allait beaucoup mieux avant. | I know. It's on purpose. Last time it went off by itself, and Dad's foot was a lot better before.
-- retour {} C'est plus prudent. | Safer that way.
+Je sais, c'est exprès. La dernière fois que je l'ai tenu à l'endroit, le coup est parti tout seul, et le pied de papa allait beaucoup mieux avant. Depuis, on ne me donne plus de balles, mais je préfère ne pas prendre de risques. | I know, it's on purpose. Last time I held it the right way up it went off by itself, and Dad's foot was a lot better before. They don't give me bullets anymore, but I'd rather not take chances.
+- retour {} C'est plus prudent, en effet. | Safer that way.

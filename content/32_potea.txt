@@ -1,45 +1,46 @@
 @ BOPOTEA | Fulbert, trois rappels | Fulbert, three reminders | Et voilà ! Le quatrième rappel ! | There we go! The fourth reminder! | goes | Fulbert | Fulbert
-! Un homme attaché à un poteau, un formulaire épinglé sur la chemise. Le formulaire dit "Morel". | A man tied to a post, with a form pinned to his shirt. The form says "Morel".
+! Un homme attaché à un poteau, avec un formulaire épinglé sur la chemise. En haut du formulaire, il y a écrit "Morel". | A man tied to a post, with a form pinned to his shirt. The form says "Morel".
 * libre {x(global_var($TROI) == 2 or global_var($TROI) == 3 or global_var($TROI) == 6)}
 * retour {met}
 * accueil
 = accueil {met; $TROI=0?1}
-Ne me parlez pas. On ne sait jamais, ça compte peut-être comme un rappel. | Don't talk to me. You never know, it might count as a reminder.
+Ne me parlez pas, je vous en prie. J'ai déjà eu trois rappels, et avec ces gens-là, on ne sait jamais ce qui compte comme un quatrième. | Don't talk to me. You never know, it might count as a reminder.
 = retour
-Il est quelle heure ? ... Non. Ne me le dites pas. | What time is it? ... No. Don't tell me.
-% Oui ? Je n'ai nulle part où aller. | Yes? I have nowhere to go.
+Quelle heure est-il ? ... Non, ne me le dites pas, finalement. J'aime mieux croire qu'il est encore tôt. | What time is it? ... No. Don't tell me.
+% Oui ? Allez-y, demandez. Je n'ai nulle part où aller. | Yes? I have nowhere to go.
 + accueil,retour
-- qui {} Qu'est-ce que vous avez fait ? | What did you do?
-- demain {} Et maintenant ? | What happens now?
+- qui {} Qu'est-ce que vous avez fait pour finir là ? | What did you do?
+- demain {} Et qu'est-ce qu'ils vont faire de vous ? | And what are they going to do with you?
 ~ corde/corde_non 8 0 {m6=0} [Couper la corde pendant qu'ils comptent la file.] | [Cut the rope while they're counting the line.]
-- corde {m6=1} [Couper la corde. Plus personne ne compte la file.] | [Cut the rope. Nobody's counting the line anymore.]
-- . {} Tenez-vous droit. | Stand up straight.
+- corde {m6=1} [Couper la corde. Plus personne ne surveille la file.] | [Cut the rope. Nobody's counting the line anymore.]
+- . {} Bon courage. Tenez-vous droit. | Stand up straight.
 = qui
-Rien. C'est une erreur. Le formulaire dit Morel, et moi, c'est Fulbert. Morel, c'est mon voisin. Je leur ai montré sa maison. Je leur ai même dit où était la clé. Ils ont répondu que moi, j'étais plus près. | Nothing. It's a mistake. The form says Morel, and I'm Fulbert. Morel's my neighbor. I showed them his house. I even told them where he keeps the key. They said I was closer.
-- retour {} Vous avez dénoncé votre voisin. | You turned in your neighbor.
-- lire {} Personne ne lit les formulaires, ici ? | Doesn't anybody read the forms here?
+Mais rien du tout, c'est une erreur ! Ils cherchent un certain Morel, qui leur doit cent cinquante dollars, et moi, je m'appelle Fulbert. Morel, c'est mon voisin. Je leur ai montré sa maison, je leur ai même dit où il cachait la clé. Ils m'ont répondu que j'étais plus près. | Nothing at all, it's a mistake! They're after a man named Morel, who owes them a hundred and fifty dollars, and I'm Fulbert. Morel's my neighbor. I showed them his house, I even told them where he hides the key. They said I was closer.
+- retour {} Vous avez dénoncé votre voisin, quoi. | You turned in your neighbor.
+- lire {} Mais personne ne lit les formulaires, ici ? | Doesn't anybody read the forms here?
 = lire
-La capitaine ? Elle les tient à l'envers. Je n'ai pas osé le lui dire. Elle avait l'air si contente du tampon. | The captain? She holds them upside down. I didn't dare tell her. She looked so pleased with the stamp.
-- retour {} Quelqu'un pourrait les lui lire. | Somebody could read them to her.
-- . {} Bon courage, Morel. | Good luck, Morel.
+La capitaine Prudence les regarde longtemps, avec un air sérieux, mais elle les tient à l'envers. Je crois qu'elle ne sait pas lire. Je n'ai pas osé le lui faire remarquer, elle avait l'air tellement contente de son coup de tampon. | Captain Prudence looks at them for a long time, very serious, but she holds them upside down. I don't think she can read. I didn't dare point it out, she looked so pleased with her stamp.
+- retour {} Alors quelqu'un pourrait lui lire le vôtre. | Then somebody could read yours to her.
+- . {} Bon courage, monsieur Morel. | Good luck, Morel.
 = demain
-C'est pour demain matin. Le petit est venu me voir. Il était très gêné. Il m'a demandé si je préférais de face ou de dos. J'ai dit : jeudi. | It's tomorrow morning. The kid came to see me. He was very embarrassed. He asked me if I'd rather have it from the front or the back. I said: Thursday.
-? {$APPR=3} C'est pour demain matin. Le petit devait le faire. Il est parti, alors c'est son père. Le petit m'avait demandé si je préférais de face ou de dos. Le père n'a rien demandé. Il a pris mes mesures. | It's tomorrow morning. The kid was supposed to do it. He left, so it's his father. The kid had asked me if I'd rather have it from the front or the back. The father didn't ask anything. He took my measurements.
-- q1 {} On est quel jour ? | What day is it?
-- . {$APPR!=3} Il tire très mal, vous savez. | He's a terrible shot, you know.
-- . {$APPR=3} Il doit avoir du métier. | Sounds like he knows his trade.
+On me fusille demain matin. C'est un petit jeune, Colin, qui doit s'en occuper, c'est son examen. Il est venu me voir, il était très gêné, et il m'a demandé si je préférais être de face ou de dos. Je lui ai répondu que je préférais jeudi. | It's tomorrow morning. The kid came to see me. He was very embarrassed. He asked me if I'd rather have it from the front or the back. I said: Thursday.
+? {$APPR=3} On me fusille demain matin. C'est le petit Colin qui devait s'en charger, mais il est parti, alors ce sera son père. Le petit était venu me demander si je préférais être de face ou de dos. Le père, lui, ne m'a rien demandé. Il a seulement pris mes mesures. | It's tomorrow morning. The kid was supposed to do it. He left, so it's his father. The kid had asked me if I'd rather have it from the front or the back. The father didn't ask anything. He took my measurements.
+- q1 {} Et on est quel jour ? | What day is it?
+- . {$APPR!=3} Si ça peut vous rassurer, il paraît qu'il tire très mal. | He's a terrible shot, you know.
+- . {$APPR=3} Au moins, il a l'air de connaître son métier. | Sounds like he knows his trade.
 = corde {$TROI:=6; xp 600; karma 15; vanish1}
-"Merci ! Merci !" Il se frotte les poignets, il fait trois pas, il revient. "Si vous passez chez Morel, ne lui dites rien, pour la clé. Je vais me cacher chez lui." | "Thank you! Thank you!" He rubs his wrists, takes three steps, and comes back. "If you see Morel, don't tell him about the key. I'm going to go hide at his place."
-- . {} Il appréciera. | He'll appreciate it.
+"Merci ! Oh, merci !" Il se frotte les poignets, il fait trois pas en courant, puis il revient. "Si vous passez chez Morel, ne lui dites pas que j'ai parlé de la clé. C'est chez lui que je vais me cacher." | "Thank you! Thank you!" He rubs his wrists, takes three steps, and comes back. "If you see Morel, don't tell him about the key. I'm going to go hide at his place."
+- . {} Il sera ravi de vous voir. | He'll appreciate it.
 = corde_non
-Le premier de la file se retourne. "Hé ! Il n'a pas de ticket, celui-là !" Un Imprévu lève la tête. Tu fais semblant de lire le formulaire. | The first man in line turns around. "Hey! That one doesn't have a number!" A Contingency looks up. You pretend to be reading the form.
-- retour {} Bravo, la solidarité. | So much for solidarity.
-- . {} Très bien écrit. | Beautifully written.
+Le premier de la file se retourne. "Hé, là-bas ! Il n'a pas de ticket, celui-là, et il passe devant tout le monde !" Un Imprévu lève la tête. Tu as juste le temps de faire semblant de lire le formulaire. | The first man in line turns around. "Hey! That one doesn't have a number!" A Contingency looks up. You pretend to be reading the form.
+- retour {} Bravo pour la solidarité. | So much for solidarity.
+- . {} Il est très bien écrit, ce formulaire. | Beautifully written.
 = libre
-On m'a détaché. Je reste un peu. La file est longue, et j'ai déjà un ticket : ce serait dommage. | They untied me. I'm staying a while. It's a long line, and I've already got a number: it'd be a shame.
-? {$TROI=3} On m'a détaché. Ils sont montés chercher Morel. Je leur ai redit, pour la clé : sous le pot. Je reste un peu. Je voudrais voir sa tête quand il lira le formulaire. | They untied me. They've gone up to fetch Morel. I reminded them about the key: under the flowerpot. I'm staying a while. I'd like to see his face when he reads the form.
+Ils m'ont détaché, et ils m'ont même donné un reçu. Mais je reste encore un peu. La file avance bien, aujourd'hui, et comme j'ai gagné une bonne place en étant attaché devant, ce serait dommage de la perdre. | They untied me, and they even gave me a receipt. But I'm staying a while longer. The line's moving well today, and since I got a good spot from being tied up at the front, it'd be a shame to lose it.
+? {$TROI=3} Ils m'ont détaché, et ils sont montés chercher Morel à ma place. Je leur ai redit que la clé était sous le pot de fleurs. Je reste encore un peu, parce que je voudrais voir sa tête quand il lira le formulaire. | They untied me. They've gone up to fetch Morel. I reminded them about the key: under the flowerpot. I'm staying a while. I'd like to see his face when he reads the form.
+? {$TROI=2; &AVANCE=1} Ils m'ont détaché ! Et il paraît que j'ai un patron, maintenant : un certain Firmin, qui tient une boutique à Dernier Boulon. Je dois commencer à l'aube. C'est à la même heure que l'exécution, alors, de toute façon, j'étais libre. | They untied me! And it seems I have an employer now: a man named Firmin, who runs a shop in Last Bolt. I'm to start at dawn. That's the same time as the execution, so I had nothing else on anyway.
 - . {} Vous l'avez bien mérité. | You've earned it.
 = q1
-Je n'ai pas demandé. Si c'est mercredi, j'aime mieux l'apprendre vendredi. | I haven't asked. If it's Wednesday, I'd rather find out on Friday.
-- retour {} Autre chose. | Something else.
-- . {} Je m'en vais. | I'm off.
+Je n'ai pas demandé. Si on est déjà mercredi, je préfère ne l'apprendre que vendredi. | I haven't asked. If it's Wednesday, I'd rather find out on Friday.
+- retour {} Je voulais vous demander autre chose. | Something else.
+- . {} Il faut que je m'en aille. | I'm off.
