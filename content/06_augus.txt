@@ -15,6 +15,8 @@ J'ai voté contre. Il y avait trop de bruit pour compter les voix. | I voted aga
 Je n'ai pas bougé. A mon âge, c'est un choix. | I haven't moved. At my age, it's a choice.
 ? {&RECLAM=2} Mon tampon. Onze mille quatre cents fois. Il est usé jusqu'au bois, et je n'ai coché aucune case. Je vous ai ouvert une réclamation. On me dit que le guichet est fermé. | My stamp. Eleven thousand four hundred times. It's worn down to the wood, and I never checked a single box. I filed a complaint about you. I'm told the window is closed.
 + accueil,retour
+- mission {$IRIS=1} Votre petite-fille veut sortir. Vous avez un tampon. | Your granddaughter wants to leave. You have a stamp.
+- lettre {&ACCRE=1; &LETTRE=0} Vous sauriez tamponner une lettre des Collines Perdues ? | Could you stamp a letter from Lost Hills?
 - comite {} L'abri a un comité d'éthique ? | This Vault has an Ethics Committee?
 - demande {$LOG=0} Quelque chose vous tracasse ? | Something on your mind?
 - donne {i%LOG>=1; $LOG<3} J'ai le journal de Bonne-Entente. | I have the log from Harmony.
@@ -137,3 +139,10 @@ Il n'y a pas de case "urgent". Il y a "non urgent" et "sans objet". Je peux coch
 Mon tampon ? Pour les réclamations ? Il le sort d'un étui, comme un violon. "Il dit 'sans objection'. C'est la seule chose qu'il sache dire. Grattez un peu, il dira 'traité'. On peut lui faire dire n'importe quoi. Il m'a bien fait tout dire, à moi." | My stamp? For the complaints? He takes it from a case, like a violin. "It says 'no objection'. It's the only thing it knows how to say. Scrape it a little and it'll say 'handled'. You can make it say anything. It got me to say everything."
 - . {&TAMPON:=1; xp 100} Je vous le rendrai. | I'll bring it back.
 - retour {} Gardez-le, finalement. | Keep it, after all.
+= mission {$IRIS:=2; xp 400; karma 10}
+Il prend le registre, il cherche la ligne. Il ne tremble pas. "Chute dans l'escalier. C'est ce que Brandt met toujours, je connais sa main." Il souffle sur l'encre. "Quatre cents fois, j'ai coché pour qu'on fasse du mal à quelqu'un. Laissez-moi celle-là." Il range le stylo. "Dites-lui de ne pas passer me dire au revoir. Ou alors, qu'elle passe vite." | He takes the register and finds the line. His hand is steady. "Fell down the stairs. That's what Brandt always puts, I know his writing." He blows on the ink. "Four hundred times I checked a box so somebody would be hurt. Let me have this one." He puts the pen away. "Tell her not to come and say goodbye. Or if she does, make it quick."
+- . {} Elle passera. | She'll come.
+= lettre
+Une lettre de la Confrérie ? Je n'ai jamais vu leur papier. Personne ici non plus, donc c'est du papier. Il écrit : "Sans objection", d'une belle ronde bleue, et il ajoute un sceau, avec un bouton de manchette. "Ces gens-là veulent-ils qu'on leur mente, ou seulement qu'on leur écrive ?" | A letter from the Brotherhood? I've never seen their paper. Neither has anyone here, so it's paper. He writes: "No objection", in a fine blue round hand, and adds a seal, with a cufflink. "Those people, do they want to be lied to, or only to be written to?"
+- . {&LETTRE:=1; xp 200} Les deux, je crois. | Both, I think.
+- . {} Gardez-la. | Keep it.

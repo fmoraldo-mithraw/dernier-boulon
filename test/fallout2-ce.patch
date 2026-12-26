@@ -336,7 +336,7 @@ new file mode 100644
 index 0000000..c1d5f62
 --- /dev/null
 +++ b/src/testhook.cc
-@@ -0,0 +1,72 @@
+@@ -0,0 +1,74 @@
 +#include <stdio.h>
 +#include <string.h>
 +#include <unistd.h>
@@ -356,6 +356,7 @@ index 0000000..c1d5f62
 +#include "proto_instance.h"
 +#include "proto.h"
 +#include "scripts.h"
++#include "sfall_global_vars.h"
 +#include "tile.h"
 +#include "stat.h"
 +#include "worldmap.h"
@@ -403,6 +404,7 @@ index 0000000..c1d5f62
 +        else if (!strcmp(c, "party")) { for (int k = 1; k < 9000; k++) { Object* o = partyMemberFindByPid(0x1000000 | k); if (o) fprintf(stderr, "[T] party %s pid %d tile %d,%d e%d hp %d/%d sg %d dead %d\n", critterGetName(o), k, 199 - o->tile % 200, o->tile / 200, o->elevation, critterGetHitPoints(o), critterGetStat(o, STAT_MAXIMUM_HIT_POINTS), skillGetValue(o, 0), critterIsDead(o)); } }
 +        else if (!strcmp(c, "world")) { scriptsRequestWorldMap(); }
 +        else if (!strcmp(c, "slides")) { fprintf(stderr, "[T] slides\n"); endgamePlaySlideshow(); fprintf(stderr, "[T] slides end\n"); }
++        else if (!strcmp(c, "sets")) { char k[16] = ""; int v = 0; sscanf(lines[i], "%*s %15s %d", k, &v); fprintf(stderr, "[T] sets %s = %d %d\n", k, v, sfall_gl_vars_store(k, v)); }
 +        else if (!strcmp(c, "days")) { gameTimeAddTicks(a * 864000); fprintf(stderr, "[T] days +%d\n", a); }
 +        else if (!strcmp(c, "where")) { fprintf(stderr, "[T] map %d elev %d tile %d light %d\n", gMapHeader.index, gElevation, gDude->tile, 0); }
 +        else fprintf(stderr, "[T] ? %s\n", c);

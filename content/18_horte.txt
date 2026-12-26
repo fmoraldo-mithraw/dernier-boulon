@@ -21,6 +21,7 @@ Toujours pas de numéro ? Méfiez-vous. Les gens sans opinion finissent toujours
 ? {x(global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)} Il paraît qu'un abri nous montait contre les Impairs, et qu'il a fermé. Dix ans qu'on se débrouille sans lui. Pas même une médaille. | They say a Vault was setting us against the Odds, and it's closed. Ten years we've managed without it. Not so much as a medal.
 ? {$PROG=17} Tout le monde a entendu, dans les poutres : un abri nous montait contre les Impairs. On est venu me demander si c'était vrai. J'ai dit oui, et que les Impairs le savaient depuis le début. Tout est rentré dans l'ordre. | Everybody heard it, in the beams: a Vault was setting us against the Odds. People came and asked me if it was true. I said yes, and that the Odds had known all along. Everything's back to normal.
 + accueil,retour
+- rancon {$CAGE=1; &RANCPA=0} Odette est en cage. C'est vous qui l'avez laissé vendre. | Odette's in a cage. You let her be sold.
 - pourquoi {} Pourquoi cette haine ? | Why all the hatred?
 - lettres {$LETTRES=0} C'est quoi, ce papier que vous serrez ? | What's that paper you're clutching?
 - sait {$LETTRES=2} Les lettres, c'est Célestin qui les écrit. | It's Célestin who writes the letters.
@@ -92,3 +93,7 @@ Les Impairs ? Des gens charmants. Ils ont pris mes poules. Elles avaient l'air c
 Encore ? Enfin ! La pauvre petite. Voilà cent cinquante dollars. On les gardait pour l'école, mais une Paire qui revient, c'est plus instructif. Il y a eu des casseroles ? | Again? At last! Poor little thing. Here's a hundred and fifty dollars. We were keeping it for the school, but an Even coming home is more educational. Were there saucepans?
 - . {} Deux. | Two.
 - . {} Des assiettes, surtout. | Plates, mostly.
+= rancon
+Odette ? On m'a dit qu'elle était partie chez sa soeur. ... Elle n'a pas de soeur. Hortense s'assoit, puis se relève, pour le pair. "Son beau-frère m'a offert une chaise, la semaine dernière. Je suis assise dessus depuis une semaine." Elle va chercher une boîte sous le lit. "Trois cents. Ramenez-la. Et prenez la chaise." | Odette? They told me she'd gone to her sister's. ... She doesn't have a sister. Hortense sits down, then gets up again, to keep it even. "Her brother-in-law gave me a chair last week. I've been sitting on it for a week." She fetches a box from under the bed. "Three hundred. Bring her back. And take the chair."
+- . {&RANCPA:=1; caps 300; xp 200} Je lui rendrai les deux. | I'll give her both.
+- . {} Plus tard. | Later.

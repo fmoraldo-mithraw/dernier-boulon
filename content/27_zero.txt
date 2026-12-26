@@ -19,6 +19,7 @@ Chut. Si quelqu'un arrive, je lui jette une assiette. C'est convenu. | Shh. If a
 ? {&COMPTE=2} Gédéon vous a inscrit<^e>. Huit. Vous êtes d'ici, maintenant : si quelqu'un arrive, je vous jette une assiette aussi. C'est un honneur. | Gédéon put your name down. Eight. You're one of us now: if anybody comes, I'll throw a plate at you too. It's an honor.
 ? {&COMPTE=3} Anatole n'est plus là. Gédéon dit qu'il est "parti". Malor dit qu'il "pesait peu". Et vous, vous dites quoi ? Non. Ne dites rien. C'est ce que vous faites le mieux. | Anatole's gone. Gédéon says he "left". Malor says he "didn't weigh much". And what do you say? No. Say nothing. It's what you do best.
 + accueil,retour
+- lazare {x(global_var($LAZ) == 1 or global_var($LAZ) == 2); &REFUGE=0} Un homme chassé de Providence tousse au bord de la route. | There's a man they threw out of Providence, coughing by the road.
 - vivre {} Et vous vivez de quoi ? | What do you two live on?
 - paye {$SEPA=4; c>=200; $SEPA:=5; caps -200; xp 500; karma 10} Voilà la récolte des deux côtés. Trois cents dollars. [En garder cent.] | Here's the take from both sides. Three hundred dollars. [Keep a hundred.]
 - garde {$SEPA=4; $SEPA:=6; xp 200; karma -15} Ils n'ont rien voulu donner. [Tout garder.] | They wouldn't give a cent. [Keep it all.]
@@ -52,11 +53,16 @@ Ils ont fait la paix, vous savez ? Plus personne ne nous paie pour nous séparer
 = paix
 Deux cents dollars ! De quoi racheter des assiettes. Les dernières, on les a cassées pour rien. | Two hundred dollars! Enough for new plates. We broke the last set for nothing.
 - . {} Visez bien. | Aim well.
+= lazare
+Il jette, il vise, il vote ? Non ? Alors il a tout ce qu'il faut. Zéphyrin lui fera une place près du poêle. Dites-lui qu'ici on tousse quand on veut. On ne le compte pas. | Does he throw, does he aim, does he vote? No? Then he's got everything he needs. Zéphyrin will make him room by the stove. Tell him that here you cough when you like. We don't count it.
+- . {&REFUGE:=1; xp 150} Je lui dirai. | I'll tell him.
+- . {} Il est fier. | He's proud.
 @ BOZEPH | Zéphyrin, un Impair | Zéphyrin, an Odd | Zoé ! Là, ce n'est pas dans le scénario ! | Zoé! This isn't in the script! | town | Zéphyrin | Zéphyrin
 ! Un Impair. Il a une bosse en forme d'assiette. | An Odd. He has a lump in the shape of a plate.
 * union {$VIS>=3}
 * vendus {&CORDES=4}
 * sauve {&CORDES=2; met}
+* parrain {&COMPTE>=2; &CORDES=0; met; &FILLEU=0}
 * accueil
 = accueil {met}
 Elle vise bien, hein ? Au début, elle me ratait exprès. Puis un jour, Achille a dit que ça manquait de sincérité. | Good arm on her, huh? In the beginning she'd miss on purpose. Then one day Achille said it lacked sincerity.
@@ -78,6 +84,10 @@ Ils dormaient au fond, derrière nous. Elle ronflait. Depuis, je ne dors plus : 
 = sauve
 Casimir, c'était mon parrain. Il m'a appris à faire les noeuds. Je suis content qu'il soit rentré. Et content qu'il soit rentré sans moi. | Casimir was my godfather. He taught me to tie knots. I'm glad he got home. And glad he got home without me.
 - . {} Vous faites de bons noeuds ? | Do you tie good knots?
+= parrain
+Des hommes avec une corde ? Il y en a un grand, avec l'air de porter un bébé ? ... Casimir. C'est mon parrain. Il m'a appris à faire les noeuds. Il m'a appris à les défaire, aussi. Il ne m'a pas parlé depuis que je suis parti avec elle. | Men with a rope? Is there a tall one who carries it like a baby? ... Casimir. He's my godfather. He taught me to tie knots. He taught me to undo them, too. He hasn't spoken to me since I left with her.
+- . {&FILLEU:=1; xp 150} Je l'invite à dîner de ta part ? | Shall I ask him to dinner for you?
+- . {} Reste à l'intérieur jeudi. | Stay inside on Thursday.
 @ BOMALOR | Malor, esclavagiste | Malor, slaver | Tu abîmes la marchandise ! | You're damaging the merchandise! | slaver | Malor | Malor
 ! Un esclavagiste de la Fosse. Il a le tatouage de la Guilde sur le front, et des dents en or. Elles n'ont pas toutes la même taille. | A slaver from the Den. He has the Guild tattoo on his forehead, and gold teeth. They're not all the same size.
 * retour {met}
@@ -115,6 +125,7 @@ Moi, je les nourris, je les compte et je sais leur nom. Leurs voisins, eux, ont 
 - . {} Vous me dégoûtez. | You make me sick.
 = prix
 Trois cents la dame, trois cent un le monsieur. Il a insisté pour le un. | Three hundred for the lady, three hundred and one for the gentleman. He insisted on the one.
+- rachat {&RANCPA=1; &RANCIM=1; c>=601; caps -601; $CAGE:=2; xp 900; karma 35; vanish1} Vos fournisseurs reprennent leur marchandise. Avec leurs excuses. [601 $] | Your suppliers are taking back their goods. With apologies. [$601]
 - achat {c>=601; caps -601; $CAGE:=2; xp 700; karma 30; vanish1} Les deux. Ouvrez la cage. [601 $] | Both. Open the cage. [$601]
 ~ peur/peur_non 14 -30 {} La Confrérie de l'Acier patrouille par ici. Elle confisque ce qui brille. | The Brotherhood of Steel patrols around here. They confiscate anything shiny.
 - achat_c {x(global_var(11) == 1); c>=400; caps -400; $CAGE:=2; xp 700; karma 20; vanish1} Et pour un collègue ? [400 $] | And for a colleague? [$400]
@@ -153,6 +164,9 @@ Quatre vis. La porte tient encore, debout, par politesse. Malor vient vérifier 
 = charniere_non
 La dernière vis grince. Malor ne se retourne pas. "Celle-là, tout le monde l'essaie. Je ne la graisse jamais." | The last screw squeals. Malor doesn't turn around. "Everybody tries that one. I never oil it."
 - retour {} [Remettre la vis.] | [Put the screw back.]
+= rachat
+Des EXCUSES ? Il cherche dans sa tête un prix pour ça. "En trente ans, personne n'est jamais revenu chercher ce qu'il m'avait vendu. Pas une fois." Il ouvre la cage lui-même. Odette et Denis sortent en même temps, épaule contre épaule, en se coinçant un peu dans la porte. Malor regarde longtemps l'argent. "Je n'aime pas ça. Ca va donner des idées aux autres." | APOLOGIES? He searches his head for a price on that. "In thirty years nobody's ever come back for what they sold me. Not once." He opens the cage himself. Odette and Denis come out at the same moment, shoulder to shoulder, getting a little stuck in the gate. Malor looks at the money for a long time. "I don't like this. It'll give the others ideas."
+- . {} C'est le but. | That's the point.
 @ BOODETT | Odette, une Paire en cage | Odette, an Even in a cage | Pas moi ! Lui ! | Not me! Him! | town | Odette | Odette
 ! Une Paire, assise du côté pair de la cage. | An Even, sitting on the even side of the cage.
 * libre {$CAGE>=2}

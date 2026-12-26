@@ -9,11 +9,13 @@ Essuyez vos pieds, c'est du gazon ! ... Enfin, c'était. Dolorès. Bienvenue à 
 ? {x(global_var(11) == 1)} Essuyez vos pieds, c'est du gazon ! ... Vous avez quelque chose sur le front, <mon petit^ma petite>. Elle mouille un coin de son tablier, et elle frotte. "Non. Ca ne part pas." ... Dolorès. Prenez une part de tarte, et tournez-vous un peu. | Wipe your feet, that's a lawn! ... You've got something on your forehead, dear. She wets a corner of her apron, and she rubs. "No. It doesn't come off." ... Dolores. Have a slice of pie, and turn a little that way.
 = retour
 Ne restez pas au soleil, vous allez finir comme nous. ... Je plaisante. Il faut une bombe. | Don't stand in the sun, you'll end up like us. ... I'm joking. It takes a bomb.
+? {$LITS=7} La moitié de la ville est à Bonne-Entente. On a gardé celle-ci pour les souvenirs, et l'autre pour dormir. Moïse nous compte tous les matins. Il tombe juste. Vous ne savez pas ce que c'est, être compté. | Half the town's in Harmony. We've kept this one for memories, and that one for sleeping. Moses counts us every morning. It comes out right. You don't know what it is, to be counted.
 ? {&PRADEL=2} Vous avez payé pour Monsieur Pradel. Depuis, tout le monde retrouve des dettes. Hubert me doit un parapluie de 2076. On n'avait pas été aussi vivants depuis longtemps. | You paid for Mister Pradel. Now everybody's remembering debts. Hubert owes me an umbrella from 2076. We haven't been this alive in ages.
 ? {$DIVORCE=5} C'est vous qui avez dit à Hector qu'il était mort ? Depuis, ils veulent tous leur certificat. J'en ai signé quarante. Je n'ai aucun droit de le faire. Ils sont ravis. | Was it you who told Hector he was dead? Now they all want their certificate. I've signed forty. I have no authority to. They're delighted.
 ? {$DIVORCE=3} Hector et Hermine ont divorcé avec un tampon de l'Abri 47. L'abri qui nous a laissés dehors. Il divorce les gens, mais il ne les loge pas. Chacun son métier. | Hector and Hermine got divorced with a stamp from Vault 47. The Vault that left us outside. It'll divorce people, but it won't house them. To each his trade.
 ? {$LITS=6} Des messieurs en armure dorment dans nos lits. On est retournés faire la file devant la porte, avec les chaises. Ils ont confisqué les chaises. On a attendu debout, puis on est rentrés. On a l'habitude. | Gentlemen in armor are sleeping in our beds. We went back and lined up at the door, with the chairs. They confiscated the chairs. We waited standing up, then we came home. We're used to it.
 + accueil,retour
+- chambres {$LITS=1; &CHAMBR=1} J'ai soixante et un lits, avec les draps. A Bonne-Entente. | I have sixty-one beds, with sheets. In Harmony.
 - nom {} Neuf-Cents ? | Nine Hundred?
 - voisins {} Et les autres villages ? | What about the other villages?
 - petition {$PETI=1} J'ai une lettre pour vous. De toute la vallée. | I have a letter for you. From the whole valley.
@@ -89,6 +91,9 @@ En règle ? Avec le tampon ? ... Elle montre une valise, derrière la porte. Ell
 - . {} Ils ont l'eau chaude. | They've got hot water.
 + accueil,retour,fini
 - regle {$LITS=5} L'Abri 47 a retrouvé votre dossier. Il est en règle. | Vault 47 has found your file. It's in order.
+= chambres {$LITS:=7; xp 1100; karma 35}
+Des lits où des gens sont... Elle ne finit pas. Elle s'assoit. "On sait ce que c'est, d'arriver après. On ne touchera à rien. Hubert regardera les robinets." Elle prend un carnet, elle écrit soixante noms, dans l'ordre de la file. "Monsieur Quarante-Quatre voudra passer le dernier. Cette fois, il y aura de la place quand même." | Beds where people... She doesn't finish. She sits down. "We know what it is to come after. We won't touch a thing. Hubert will look at the taps." She takes a notebook and writes sixty names, in the order of the line. "Mister Forty-Four will want to go last. This time there'll still be room."
+- . {} Il y aura même un lit de trop. | There'll even be a bed to spare.
 @ BOHUBER | Hubert, réparateur | Hubert, repairman | Attention, je suis fragile ! | Careful, I come apart! | town | Hubert | Hubert
 ! Une goule en bleu de travail. Il a plus d'outils que de doigts. | A ghoul in overalls. He has more tools than fingers.
 * fini {$POMP=3}
@@ -101,6 +106,10 @@ Si ça tombe en panne, c'est que je ne l'ai pas encore réparé. Si ça tombe en
 ? {&SEAU=2} C'est vous, la pompe des Rivets ? Bien serré. Un peu trop. Je suis repassé la nuit, j'ai desserré d'un quart de tour. Ne le prenez pas mal : je fais ça depuis avant les bombes. | Was that you, the pump in the Rivets? Nice and tight. Bit too tight. I went by at night and backed it off a quarter turn. Don't take it badly: I've been at this since before the bombs.
 ? {&PUITS=2} Une semelle ! Au Tribut ! Je suis descendu voir. J'ai pleuré, ou j'ai fui, à mon âge c'est pareil. Gardez la main. On cherche quelqu'un, pour après nous. | A boot sole! In Tribute! I went down to look. I wept, or leaked, at my age it's the same thing. Keep your hand in. We're looking for somebody, for after us.
 + accueil,retour
+- depanne {&SEAU=1; &DEPANA=0} La pompe des Rivets est en panne. | The pump in the Rivets is broken.
+- depanne2 {&PUITS=1; &DEPANB=0} Au Tribut, un homme s'use les mains sur une pompe. | In Tribute there's a man wearing his hands out on a pump.
+- grille {x(global_var($GPAI) == 1 or global_var($GPAI) == 2); &GRPAIN=0} Vous auriez un grille-pain ? Chromé, deux fentes. | Would you have a toaster? Chrome, two slots.
+- greve {x(global_var($PETI) >= 1 and global_var($PETI) <= 3); &GREVE=0} Toute la vallée signe pour vous chasser. | The whole valley's signing to have you thrown out.
 - comment {} Comment ça, personne ne le dit ? | What do you mean, nobody says it?
 - mars {} Toujours en panne au mois de mars ? | It always breaks down in March?
 - pompe {$POMP=2} Firmin sait, pour la pompe. | Firmin knows about the pump.
@@ -122,6 +131,20 @@ Ils l'ont débranchée ? Trois heures ! Puis ils ont eu soif ! Et maintenant, il
 = fini
 Basile m'a dit bonjour, hier. De loin, en regardant ses pieds, et il a fait semblant de tousser. Mais c'était bonjour. | Basile said hello to me yesterday. From a distance, staring at his feet, and he pretended it was a cough. But it was hello.
 - . {} Dans cent ans, il vous serrera la main. | Give him a hundred years and he'll shake your hand.
+= depanne {&DEPANA:=1; &SEAU:=2; xp 400; karma 10}
+Les Rivets ? C'est moi qui l'ai posée, celle-là, en 2193. Il y va la nuit, avec un chapeau et un cousin. Au matin la pompe coule, et il y a un écrou neuf, serré à l'envers pour qu'on ne le dévisse pas. "Dites que c'est vous. Si, si. Ils boiront mieux." | The Rivets? I'm the one who put that in, in 2193. He goes at night, with a hat and a cousin. In the morning the pump's running, with a brand new nut on it, threaded backwards so nobody can undo it. "Say it was you. No, do. They'll enjoy it more."
+- . {karma 5} Je dirai que c'est vous. | I'll say it was you.
+- . {} Bon, c'est moi. | Fine, it was me.
+= depanne2 {&DEPANB:=1; &PUITS:=2; xp 400; karma 10}
+Des mains usées, je connais, j'en suis à ma troisième paire. ... Il revient au bout de deux jours, tout droit. "Il m'a regardé en face. Il a vu ce que je suis. Il a dit : vous boirez bien quelque chose. Ca faisait soixante et onze ans." | Worn-out hands, I know about that, I'm on my third pair. ... He's back in two days, walking tall. "He looked me in the face. He saw what I am. He said: you'll have something to drink. It's been seventy-one years."
+- . {} Et c'était bon ? | Was it any good?
+= grille {&GRPAIN:=1; give %PAIN 1; $GPAI=1?2; xp 200}
+Lequel ? J'en ai onze. Le chromé, c'est un cadeau de mariage, mais pas du mien. Prenez-le. Si votre scribe compte les fentes, qu'elle compte aussi la rayure : c'est ma femme, avec une fourchette, en 2071. | Which one? I've got eleven. The chrome one was a wedding present, though not for my wedding. Take it. If your scribe counts the slots, have her count the scratch too: that was my wife, with a fork, in 2071.
+- . {} Il sera bien gardé. | It'll be well looked after.
+= greve
+Signé ? Par ceux de qui, les signatures ? ... Il lit la feuille au-dessus de sa loupe. "Celui-là, je lui ai réparé son poêle. Elle, sa lampe. Lui, son père." Il plie la feuille. "On pourrait s'arrêter une semaine. Toutes les pompes. On ne dirait rien. On attendrait qu'ils viennent." | Signed? By which ones? ... He reads the sheet over his magnifying glass. "Him, I fixed his stove. Her, her lamp. Him, his father." He folds the sheet. "We could stop for a week. Every pump. We wouldn't say anything. We'd just wait for them to come."
+- . {&GREVE:=1; xp 300} Arrêtez tout. | Shut it all down.
+- . {} Non. Pas les pompes. | No. Not the pumps.
 @ BOTICKE | Monsieur Quarante-Quatre | Mister Forty-Four | Après vous, je vous en prie ! | After you, I insist! | town | Monsieur 44 | Mister 44
 ! Une goule très droite, avec un chapeau et un ticket encadré : "N° 44". | A ghoul with very good posture, a hat, and a framed ticket: "No. 44".
 * lit {$LITS=2}
@@ -133,6 +156,7 @@ Basile m'a dit bonjour, hier. De loin, en regardant ses pieds, et il a fait semb
 Bonjour. Ne me dites pas votre nom, je m'attache. Moi, on m'appelle Quarante-Quatre. C'est mon ticket. | Good day. Don't tell me your name, I get attached. They call me Forty-Four. It's my ticket.
 = retour
 Après vous. ... Non, vraiment, après vous. J'ai l'habitude. | After you. ... No, really, after you. I'm used to it.
+? {$LITS=7} J'ai un lit. J'ai laissé passer tout le monde, et il en restait un. Je me suis couché tout habillé. J'ai peur que ce soit une erreur, et de devoir me relever vite. | I have a bed. I let everybody else go first, and there was one left. I lay down fully dressed. I'm afraid it's a mistake, and that I'll have to get up in a hurry.
 + accueil,retour
 - ticket {} Il y avait quarante-trois lits. | There were forty-three beds.
 - dit {$BILL=2} J'ai parlé à la descendante de la dame. | I spoke to the lady's descendant.

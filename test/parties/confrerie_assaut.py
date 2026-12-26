@@ -3,7 +3,7 @@ from drv import *
 S=('sk 14 280','sk 15 250','sk 0 200','stat 4 9','stat 3 9','stat 0 9','give 41 5000','setg 680 3','setg 684 2','setg 672 1','setg 685 1','setg 688 2')
 def vis(e,*names): print('  vis',e,[(p[0],p[1:3],'mort' if p[3] else 'cache' if p[4] else 'la') for p in folk(e) if any(n in p[0] for n in names)])
 A=('Pala','Garde','Résid','Vasseur','Brandt','Corbin','Auguste','Iris','Scribe')
-new(); cmd(*S); go(174,64,100,2); meet('Iris',2); pick('êtes morte'); pick('Une chute'); pick('suspecte'); pick('commence bien'); [vis(e,'Résid') for e in (0,1,2)]
+new(); cmd(*S); cmd('sets boaccre_ 2'); go(174,64,100,2); meet('Iris',2); pick('êtes morte'); pick('Une chute'); pick('suspecte'); pick('commence bien'); [vis(e,'Résid') for e in (0,1,2)]
 for i,(x,y,e) in enumerate(((104,72,0),(90,90,1),(95,118,1),(72,98,2),(100,105,2),(128,122,2))): cmd(f'tele {h(x,y)} {e}'); shot(f'r{i}')
 go(182,101,107,2); meet("Durance",2); pick('Laquelle'); pick("l'adresse"); pick("Sous l'usine"); pick('quarante-trois'); pick('assaut'); pick("Donner l'assaut"); time.sleep(8)
 show(); pick('Bonne-Entente'); pick('...'); time.sleep(2); vis(0,*A); shot('k1'); gv(688,6); cmd('party')

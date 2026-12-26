@@ -38,6 +38,7 @@ public static class Dsl {
    else if(w=="near") p.Do.Add(new DialogueAction{Kind=ActionKind.FollowDistance,Value=DialogueGraph.Near}); else if(w=="far") p.Do.Add(new DialogueAction{Kind=ActionKind.FollowDistance,Value=DialogueGraph.Far});
    else if((m=Regex.Match(w,@"^&([A-Z]+)(=|!=|<)(-?\d+)\?(-?\d+)$")).Success) p.Do.Add(Run("if ("+Sg(m.Groups[1].Value)+" "+(m.Groups[2].Value=="="?"==":m.Groups[2].Value)+" "+m.Groups[3].Value+") then set_sfall_global(\""+Key(m.Groups[1].Value)+"\", "+m.Groups[4].Value+");\n"+Follow(m.Groups[1].Value)));
    else if((m=Regex.Match(w,@"^&([A-Z]+):=(-?\d+)$")).Success){ p.Do.Add(new DialogueAction{Kind=ActionKind.SharedValue,Text=Key(m.Groups[1].Value),Value=int.Parse(m.Groups[2].Value)}); if(m.Groups[0].Value.Contains(":=")&&Follow(m.Groups[1].Value) is string f&&f.Length>0) p.Do.Add(Run(f.Trim())); }
+   else if((m=Regex.Match(w,@"^&([A-Z]+)\+(\d+)$")).Success) p.Do.Add(Run("set_sfall_global(\""+Key(m.Groups[1].Value)+"\", "+Sg(m.Groups[1].Value)+" + "+m.Groups[2].Value+");"));
    else if((m=Regex.Match(w,@"^x&([A-Z]+):=today$")).Success) p.Do.Add(Run("set_sfall_global(\""+Key(m.Groups[1].Value)+"\", game_time / 864000);"));
    else if((m=Regex.Match(w,@"^&([A-Z]+)(>=|<=|!=|=|<|>)(-?\d+)$")).Success) p.If.Add(new DialogueCondition{Kind=CondKind.SharedValue,Text=Key(m.Groups[1].Value),Op=m.Groups[2].Value switch{">="=>CondOp.AtLeast,"<="=>CondOp.AtMost,"!="=>CondOp.NotEqual,"="=>CondOp.Equal,"<"=>CondOp.LessThan,_=>CondOp.MoreThan},Value=int.Parse(m.Groups[3].Value)});
    else if((m=Regex.Match(w,@"^\$([A-Z]+)(=|!=|<)(-?\d+)\?(\d+)$")).Success){ var q=A.Quest(G[m.Groups[1].Value],int.Parse(m.Groups[4].Value)); q.When.Add(C.Quest(G[m.Groups[1].Value],Op(m.Groups[2].Value),int.Parse(m.Groups[3].Value))); p.Do.Add(q); }
@@ -50,16 +51,18 @@ public static class Dsl {
  static readonly HashSet<string> Freely=new HashSet<string>{"BOGASPA.des_perd","BOGASPA.part_non","BOCLEME.verite"};
  static string Lock(string who,string node){ uint h=2166136261; foreach(char c in who+"."+node) h=(h^c)*16777619; return "br"+(h&0xffffff).ToString("x6"); }
  /// Some stories live in sfall's globals, which neither the Pip-Boy nor the endings can read: each has a global variable of the game, free in the Restoration Project, that follows it. Set in the talk, and again on entering any map (older saves).
- public static readonly string[] Followed={"RAVIT","RELAIS","CABINE","DOCTEU","MAIRE","COMPTE","CORDES","SEAU","TROIS","SEPT"};
+ public static readonly string[] Followed={"RAVIT","RELAIS","CABINE","DOCTEU","MAIRE","COMPTE","CORDES","SEAU","TROIS","SEPT","ACCRE","DOCTR"};
  public static string Follow(string name){ string S(string n)=>Sg(n); string If(string when,int gvar,string to)=>"   if ("+when+") then set_global_var("+gvar+", "+to+");\n"; string r=S("RELAIS"); switch(name){
    case "RAVIT": return If(S("RAVIT")+" > 0",495,S("RAVIT")); case "MAIRE": return If(S("MAIRE")+" > 0",727,S("MAIRE")); case "SEAU": return If(S("SEAU")+" > 0",515,S("SEAU")); case "TROIS": return If(S("TROIS")+" > 0",297,S("TROIS"));
+   // 1 told to be voted in, 2 accredited, 3 the Windows won, 4 the Doors won; a fallen bunker has no more politics
+   case "ACCRE": case "DOCTR": return If("("+S("ACCRE")+" == 1) or ("+S("ACCRE")+" == 2)",375,S("ACCRE"))+If("("+S("DOCTR")+" >= 1) and (global_var(694) != 5)",375,S("DOCTR")+" + 2");
    case "SEPT": return If(S("SEPT")+" > 0",374,S("SEPT"));
    case "CABINE": case "DOCTEU": return If("("+S("CABINE")+" == 1) or ("+S("DOCTEU")+" >= 1)",695,"1")+If(S("CABINE")+" >= 2",695,S("CABINE"));
    case "COMPTE": case "CORDES": return If(S("COMPTE")+" >= 1",514,"1")+If(S("CORDES")+" >= 2",514,S("CORDES"));
    // 1 heard of, 2 in league with Carmin, 3 Carmin dead, 4 gone to the Tollhouse, 5 the bunker has fallen (and the toaster with it)
    case "RELAIS": return If(r+" == 1",694,"1")+If("("+r+" == 4) or ("+r+" == 5)",694,"2")+If("("+r+" == 2) or ("+r+" == 8)",694,"3")+If("("+r+" == 3) or ("+r+" == 9)",694,"4")+If("("+r+" == 6) or ("+r+" == 7) or ("+r+" >= 10)",694,"5")+If("(global_var(694) == 5) and (global_var(645) == 4)",645,"5");
    default: return ""; } }
- public static string FollowAll()=>string.Concat(Followed.Where(n=>n!="DOCTEU"&&n!="CORDES").Select(Follow));
+ public static string FollowAll()=>string.Concat(Followed.Where(n=>n!="DOCTEU"&&n!="CORDES"&&n!="DOCTR").Select(Follow));
  static string To(string t)=>t=="."?null:t;
  public static List<Talker> Load(IDictionary<string,D> old){
   var all=new List<Talker>(); foreach(string file in Directory.GetFiles("content","??_*.txt").OrderBy(f=>f)){ D d=null; Talker who=null; string node=null,attach=null; bool wants=false; HashSet<(D d,string id)> failed=new HashSet<(D d,string id)>(), plain=new HashSet<(D d,string id)>(); var grown=new Dictionary<(D d,string id),int>(); var added=new HashSet<DialogueNode>(); int line=0;

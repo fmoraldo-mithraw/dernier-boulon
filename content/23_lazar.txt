@@ -1,5 +1,6 @@
 @ BOLAZAR | Lazare, chassé de Providence | Lazare, driven out of Providence | Je l'ai sûrement mérité ! | I must have deserved it! | town | Lazare | Lazare
 ! Un homme assis à côté d'un écriteau : "N'A PAS MERITE". L'écriture est très soignée. | A man sitting beside a sign: "UNDESERVING". The lettering is very neat.
+* poele {&REFUGE=2}
 * conseil {$LAZ=3}
 * conseil {$LAZ=5}
 * seul {$LAZ=4}
@@ -13,6 +14,7 @@ Toujours là. J'ai amélioré l'écriteau. | Still here. I've improved the sign.
 ? {$LAZ=6} Toujours là. Il paraît que le remède est mort avec ceux qui le gardaient. J'ai ajouté une ligne à l'écriteau : "ET C'EST DEFINITIF". | Still here. I hear the remedy died with the people who were keeping it. I've added a line to the sign: "AND THAT'S FINAL".
 ? {x((global_var($MANNE) >= 3 and ((game_time / 864000) - global_var($MANNEJ)) >= 2) or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)} Toujours là. On est dix, maintenant. Les neuf autres n'ont pas d'écriteau. Ils regardent le mien. J'ai dit que c'était à l'ancienneté. | Still here. There are ten of us now. The other nine don't have a sign. They keep looking at mine. I told them it goes by seniority.
 + accueil,retour
+- refuge {&REFUGE=1; &REFUGE:=2; $LAZ:=3; xp 600; karma 25} Il y a une place près d'un poêle, au Zéro. On y tousse quand on veut. | There's a place by a stove, at the Zero. You can cough when you like.
 - quoi {} Qu'avez-vous fait ? | What did you do?
 - soin {i%REMEDE>=1; take %REMEDE 1; $LAZ:=3; xp 400; karma 25} Buvez ça. C'est un remède. | Drink this. It's medicine.
 - ausculte {s7>=50; $LAZ=1} Toussez. Encore. [L'ausculter.] | Cough. Again. [Examine him.]
@@ -58,3 +60,9 @@ D'une caisse, oui. Une caisse longue, avec deux poignées, qu'on a refermée apr
 Moi ? Avec mon écriteau ? Il regarde ses mains. "Il faut que je signe ? J'ai écrit 'N'A PAS MERITE' moi-même, vous savez. Ils trouvaient que j'avais la plus belle écriture." Il signe. C'est vrai qu'elle est belle. | Me? With my sign? He looks at his hands. "Do I have to sign? I wrote 'DID NOT DESERVE' myself, you know. They said I had the best handwriting." He signs. It really is lovely.
 - . {&TEMOIN:=1; xp 100} Je le porte à Honorine. | I'll take it to Honorine.
 - . {} Gardez votre papier. | Keep your paper.
+= refuge
+Sans mériter ? Il ne comprend pas. Tu le répètes. "Mais s'ils me prennent sans que je mérite, alors..." Il regarde l'écriteau, et tu le vois refaire le calcul de toute sa vie. "Alors on peut." Il tousse. L'air est meilleur, sur la route : au bout de deux jours, il ne tousse presque plus. Il a gardé l'écriteau. Il a gratté "N'A PAS". | Without deserving it? He doesn't understand. You say it again. "But if they'd take me without my deserving, then..." He looks at the sign, and you watch him redo the sum of his whole life. "Then you can." He coughs. The air's better on the road: after two days he hardly coughs at all. He kept the sign. He's scraped off "DID NOT".
+- . {} Bon voyage, Lazare. | Safe travels, Lazare.
+= poele
+Je pars demain. Je dis ça depuis deux jours. J'attends que quelqu'un me retienne, je crois. Personne ne me retient. ... C'est bien. J'avais besoin d'être sûr. | I'm leaving tomorrow. I've been saying that for two days. I think I'm waiting for somebody to stop me. Nobody's stopping me. ... It's all right. I needed to be sure.
+- . {} Ils ont mis une assiette. | They've set a plate.

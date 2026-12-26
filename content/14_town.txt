@@ -86,6 +86,9 @@ Des goules. SOUS le village. On ne les voit pas, on ne les sent pas, et la nuit 
 J'ai dit ça, moi ? "Et en plus" ? C'était important ? ... Alors, j'avais sûrement raison. | Did I say that? "And what's more"? Was it important? ... Then I must have been right.
 - retour {} Quelqu'un attend la suite. | Somebody's waiting for the rest.
 - . {} Je transmettrai. | I'll pass it on.
+= greve
+Quatre jours. Il a la bouche sèche. "Je me suis couché dessus, la nuit. J'ai ronflé exprès. Rien." Il sort la pétition, il la regarde, il voit son propre nom en haut. "C'est eux, hein. Ca a toujours été eux." Il part à pied pour Neuf-Cents. Il a pris un chapeau, pour pouvoir l'enlever. | Four days. His mouth is dry. "I slept on it at night. I snored on purpose. Nothing." He takes out the petition, looks at it, sees his own name at the top. "It's them, isn't it. It was always them." He sets out for Nine Hundred on foot. He's taken a hat, so he can take it off.
+- . {} Prends aussi un seau. | Take a bucket, too.
 = vallee
 Les gens parlent. Moi, j'écoute, et je réponds que c'est pareil chez nous. | People talk. I listen, and I tell them it's the same here.
 ? {x(global_var(514) == 4)} Il paraît qu'on a vendu des gens, au Zéro. Devant tout le monde. On m'a dit par qui. J'ai répondu que ce n'était pas possible, que je te connaissais. Dis-moi que je te connais. | I hear people got sold, at the Zero. In front of everybody. They told me who did it. I said that couldn't be, that I knew you. Tell me I know you.
@@ -110,6 +113,7 @@ Assieds-toi. Tu veux la version courte, ou tu as une soirée devant toi ? | Have
 - bos {$PORTE>=1; x(global_var($BOS) < 3 or global_var($BOS) == 6)} Et ces types en armure ? | What about those fellows in armor?
 - apres {$PROG>=10} Comment va le village ? | How's the village?
 - petition {$PETI=0} C'est quoi, cette feuille avec des croix ? | What's that sheet with all the X's on it?
+- greve {&GREVE=1; x(global_var($PETI) >= 1 and global_var($PETI) <= 3); $PETI:=5; xp 900; karma 20} Il ne coule plus, ton puits ? | Your well's stopped running, hasn't it?
 - copie {$PETI=2} J'ai la réponse de Neuf-Cents. | I've got Nine Hundred's answer.
 - partis {$PETI=3} Les goules sont parties. [Mentir.] | The ghouls have left. [Lie.]
 - retour {} Une autre fois. | Another time.
@@ -172,6 +176,8 @@ Il pose son balai. "Léo ?" Il le reprend. "Alors ce sera le double. Le triple p
 - retour {} Autre chose. | Something else.
 - . {} A plus tard. | See you later.
 + accueil,retour
+- avance {$TROI=1; &AVANCE=0} Un homme va être exécuté au Péage pour cent cinquante dollars. | A man's going to be executed at the Tollhouse over a hundred and fifty dollars.
+- encre {$LETTRES=1; &ENCRE=0} Qui t'achète de l'encre, à Vis-à-Vis ? | Who buys ink from you, in Loggerheads?
 - abri {$DIT>=1} Tu es au courant, pour l'abri ? | Have you heard about the Vault?
 = autour {area $A_VV; area $A_PR; area $A_PE}
 Le Péage, sur la route du sud : demande un reçu. Vis-à-Vis, plus bas, à l'ouest : deux moitiés, deux prix. Providence, tout au sud : n'achète rien là-bas, c'est mes propres casseroles, trois fois plus cher. Et derrière la montagne, il y a Neuf-Cents, mais on n'en parle pas. | The Tollhouse, on the road south: get a receipt. Loggerheads, further down, to the west: two halves, two prices. Providence, all the way south: don't buy anything there, it's my own saucepans at triple the price. And behind the mountain there's Nine Hundred, but we don't talk about that.
@@ -211,6 +217,13 @@ Iris lit. Firmin écoute, le balai à l'envers. A la page quatre, il l'arrête. 
 = pages2
 Alors, c'est bien écrit. Ca ne change rien. Elle balaiera devant la boutique quand vous passerez par ici, et elle paiera le balai. Comme tout le monde. | Well, it's nicely written. It doesn't change a thing. She'll sweep out front whenever you come through, and she'll pay for the broom. Like everybody else.
 - . {} C'est un début. | It's a start.
+= encre {&ENCRE:=1; xp 150}
+De l'encre ? Le facteur. Deux bouteilles par mois. Je lui ai dit : pour un village où personne n'écrit à personne ! Il a rougi. Il a pris aussi du papier de deux couleurs. Pair et impair, je suppose. | Ink? The postman. Two bottles a month. I said to him: for a village where nobody writes to anybody! He blushed. He bought two colors of paper, too. Even and odd, I guess.
+- . {} Je garde ça pour lui. | I'll save that for him.
+= avance
+Cent cinquante ? Il ouvre la caisse, il la referme. "Je ne le connais pas." Il l'ouvre. "Il sait compter ? Balayer ?" Il regarde Léo, qui empile des boîtes. "Bon. Dis-leur que je l'embauche, et que c'est son avance. Et dis-lui qu'il commence à l'aube. Ca lui fera une raison de la voir." | A hundred and fifty? He opens the till, and shuts it. "I don't know him." He opens it. "Can he count? Sweep?" He looks at Léo, who's stacking boxes. "All right. Tell them I'm hiring him, and that's his advance. And tell him he starts at dawn. It'll give him a reason to see it."
+- . {&AVANCE:=1; caps 150; xp 200} T'es un type bien, Firmin. | You're a good man, Firmin.
+- . {} Laisse, je vais trouver autre chose. | Never mind, I'll think of something.
 +Odile
 = abri
 Ils ont grillé mon régulateur exprès ? Pour voir ? ... Je vais leur envoyer la facture. Et mes ouvriers. Et combien ils le paient, le cuivre ? | They blew my regulator on purpose? Just to see? ... I'll send them the bill. And my workers. And how much do they pay for copper?

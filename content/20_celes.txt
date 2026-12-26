@@ -11,6 +11,8 @@ Courrier ! Rien pour vous. Ah, vous n'êtes pas d'ici ? Alors, rien pour vous, a
 Toujours rien pour vous. Je peux vous écrire une lettre, si ça vous manque. ... Je plaisante. | Still nothing for you. I can write you a letter, if you're feeling left out. ... Just kidding.
 ? {$PROG=17; $LETTRES>=2} Ils savent, maintenant, que les premières lettres venaient d'un abri. Ils sont venus me demander lesquelles. J'ai montré les plus mauvaises. On m'a félicité pour les autres. | They know now that the first letters came from a Vault. They came and asked me which ones. I showed them the worst. They congratulated me on the rest.
 + accueil,retour
+- copie {$DOSSIER=1; $LETTRES>=2; &FAUXDO=0; c>=100; caps -100} Il me faudrait un dossier. Un faux, très ennuyeux. [100 $] | I need a file. A fake one, very dull. [$100]
+- copie {$DOSSIER=1; $LETTRES<2; &FAUXDO=0; c>=200; caps -200} On dit que vous avez une belle plume. Un faux dossier, discret. [200 $] | They say you write a fine hand. A fake file, discreetly. [$200]
 - metier {} Un facteur, pour un si petit village ? | A postman, for such a small village?
 - lettres {$LETTRES<2} Qui écrit les lettres anonymes ? | Who writes the anonymous letters?
 - paix {$LETTRES=2} Et si vous écriviez une lettre gentille ? | What if you wrote a nice letter?
@@ -22,6 +24,7 @@ Un village, deux tournées. J'ai trouvé la sacoche dans une ruine, et le métie
 - . {} N'agitez pas trop le drapeau. | Don't wave that flag too hard.
 = lettres {$LETTRES=0?1}
 Secret professionnel. Et puis, elles sont anonymes. Ce n'est écrit nulle part. | That's confidential. Besides, they're anonymous. It says so right where the name isn't.
+- aveu {&ENCRE=1} Deux bouteilles d'encre par mois. Firmin vous salue. | Two bottles of ink a month. Firmin says hello.
 - aveu {t1>=7} Il y en a une dans votre sacoche. Elle n'est pas finie. | There's one in your satchel. It isn't finished.
 ~ aveu/niet 14 0 {} Vous avez de l'encre jusqu'aux coudes. | You've got ink up to your elbows.
 ~ aveu/niet 12 0 {} [Comparer l'encre des lettres et celle de ses doigts.] | [Compare the ink on the letters with the ink on his fingers.]
@@ -64,3 +67,6 @@ On m'a renvoyé, bien sûr. Puis on a ouvert un concours pour me remplacer. Je l
 J'ai écrit : "Vos voisins vous méprisent." On m'a répondu : "Tant mieux pour eux." J'ai mis des menaces. On m'a renvoyé un gâteau. Dix ans de style, et plus un seul lecteur. | I wrote: "Your neighbors despise you." They wrote back: "Good for them." I tried threats. They sent me a cake. Ten years of style, and not one reader left.
 - rapport {i%RAPV=0; $BILAN<2} Il me faudrait votre rapport d'observateur. | I need your observer's report.
 - . {} Goûtez le café. | Try the coffee.
+= copie {&FAUXDO:=1; xp 200}
+Une Vasseur ? Jamais rencontrée. C'est plus facile. Il écrit toute la nuit, il change d'encre à chaque année. A l'aube, elle a eu une enfance, une faute et un chat. "J'espère qu'elle existe un peu", dit-il. "Je m'y suis attaché." | A Vasseur? Never met her. That makes it easier. He writes all night, changing ink for every year. By dawn she's had a childhood, a misdeed and a cat. "I hope she's a little bit real," he says. "I've grown fond of her."
+- . {} [Prendre le dossier.] | [Take the file.]

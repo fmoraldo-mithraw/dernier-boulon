@@ -8,6 +8,7 @@ Trente ans que je forme des recrues. Aucune n'a jamais vu l'ennemi. Moi non plus
 = retour
 Une, deux. Une, deux. Une, une. Recommencez. | One, two. One, two. One, one. Start over.
 + accueil,retour
+- voix {&ACCRE=1; &VGUIBE=0} Votre voix, pour mon accréditation ? | Your vote, for my accreditation?
 - qui {} Contre qui vous entraînez-vous ? | Who are you training to fight?
 ~ gagne/perd 3 0 {&ENTRA=1} [Affronter sa meilleure recrue, à mains nues.] | [Take on his best recruit, bare-handed.]
 ~ gagne/perd 4 -10 {&ENTRA=1} [L'affronter au bâton.] | [Take her on with a staff.]
@@ -31,11 +32,25 @@ Tu ramasses une poignée de poussière, tu la lances, tu frappes. Silence. "Ce n
 Ils savent maintenant que l'ennemi rend les coups. Deux ont demandé leur mutation aux archives. Les autres tapent plus fort. C'est un bon ratio. | They know now that the enemy hits back. Two have asked for a transfer to the archives. The rest hit harder. That's a good ratio.
 ? {&VESTE=1} Une, deux. ... Vous n'avez rien dit aux recrues. Je l'ai vu : elles comptent toujours aussi mal. Merci. | One, two. ... You didn't tell the recruits. I can see it: they still count just as badly. Thank you.
 ? {&ENTRA=3} Nous avons reçu trois seaux de sable. Le Conseil l'a classé "munition". Les recrues s'entraînent à le lancer ; l'initié Gontran s'en est mis dans l'oeil tout seul. Nous progressons. | We've taken delivery of three buckets of sand. The Council filed it under "ammunition". The recruits practice throwing it; Initiate Gontran got some in his own eye. We are making progress.
+- voix {&ACCRE=1; &VGUIBE=0} Votre voix, pour mon accréditation ? | Your vote, for my accreditation?
 - veste {&VESTE=0} Vous vous êtes déjà battu, vous ? | Have you ever fought, yourself?
 - . {} Bon entraînement. | Good training.
 = veste {&VESTE:=1; xp 300}
 Il attend que les recrues soient au bout de la salle. "En 2211, on m'a envoyé dehors. Un homme a couru vers moi. J'ai pensé : le manuel dit de compter. J'ai compté. A trois, il était mort, et ce n'était pas moi qui avais tiré. C'était mon frère, derrière. Ils ont dû être deux à tirer." Il redresse la veste du mannequin. Il y a un nom cousu au col. "Alors je leur apprends à compter plus vite." | He waits until the recruits are at the far end of the room. "In 2211 they sent me outside. A man ran at me. I thought: the manual says to count. I counted. At three he was dead, and I wasn't the one who'd fired. It was my brother, behind me. Two people must have fired." He straightens the dummy's jacket. There's a name sewn in the collar. "So I teach them to count faster."
 - . {} Une, deux. | One, two.
+= voix
+Ma voix se gagne debout. Je me moque de ce que vous savez, de ce que vous avez lu, de qui vous a recommandé<^e>. Si ça tourne mal, est-ce que vous restez ? C'est tout. | My vote is earned standing up. I don't care what you know, what you've read, or who recommended you. If things go wrong, do you stay? That's all.
+- voix_ok {&ENTRA=2} J'ai battu votre meilleure recrue. | I beat your best recruit.
+- voix_ok {&EMBUS>=4} Quatre Coupe-Route sont venus au Tribut. Je suis resté<^e>. | Four Roadcutters came to Tribute. I stayed.
+- voix_ok {&VESTE=1} Vous m'avez parlé de votre frère. Je n'ai rien répété. | You told me about your brother. I never repeated it.
+- voix_sable {&ENTRA=3} Le sable, ça compte ? | Does the sand count?
+- . {} Laissez-moi vous le montrer. | Let me show you.
+= voix_ok {&VGUIBE:=1; &VOIX+1; xp 300}
+Il te regarde les pieds. Il regarde toujours les pieds, tu comprends maintenant : c'est là qu'on voit si quelqu'un va partir. "Pour." Il le crie, et toute la salle le note. | He looks at your feet. He always looks at the feet; you understand now: that's where you see if somebody's about to leave. "In favor." He shouts it, and the whole room writes it down.
+- . {} Une, deux. | One, two.
+= voix_sable
+"Le sable, c'est ce que fait quelqu'un qui veut rentrer chez lui." Il réfléchit. "Mon frère voulait rentrer. J'aurais dû lui apprendre le sable. ... Battez-la proprement, ou montrez-moi autre chose." | "Sand is what somebody does who wants to go home." He thinks. "My brother wanted to go home. I should have taught him the sand. ... Beat her fair, or show me something else."
+- . {} Je reviendrai. | I'll be back.
 @ BORECRU | Recrue à l'entraînement | Recruit in training | Chevalier ! Il rend les coups ! | Knight! It's hitting back! | fort | Recrue | Recruit
 ! Une recrue en armure de combat. Elle frappe le vide avec application, et le vide encaisse bien. | A recruit in combat armor, punching thin air with great care. The air takes it well.
 * accueil

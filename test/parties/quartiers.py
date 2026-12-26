@@ -1,7 +1,7 @@
 import sys,os; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 from drv import *
 S=('sk 14 280','sk 15 250','sk 12 200','sk 13 200','sk 10 200','stat 4 9','stat 3 9','stat 0 9','give 41 5000','setg 680 3','setg 684 2')
-new(); cmd(*S)
+new(); cmd(*S); cmd('sets boaccre_ 2')
 print('=== Dernier Boulon : la patrouille'); go(173,97,75,0); shot('q0'); meet('Aldric',0); pick('Pourquoi ici'); pick('savait quelque'); pick('Lui tendre'); pick('Discr'); gv(646,2); print([p[:3] for p in folk(0) if 'aladin' in p[0]])
 print('=== Les Rivets'); go(179,100,60,0); shot('q1'); meet('Anselme',0); pick('Les affaires'); pick('vole vos'); pick("m'en occupe"); pick('voir Bertille'); gv(654,1); meet('Bertille',0); pick('Une brochette'); meet('Bertille',0); pick("pas d'iguanes"); pick('cimeti'); pick("L'usine est pleine"); 
 gv(654,5); meet('Anselme',0); leave(); meet('Bertille',0); leave(); cmd('setg 654 2'); meet('Anselme',0); pick("J'ai retrouv"); gv(654,3); pick('Mes condo')

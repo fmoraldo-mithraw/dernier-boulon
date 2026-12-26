@@ -39,13 +39,16 @@ Bien sûr. Et demain, ils auraient besoin d'une deuxième pompe. C'est comme ça
 Mille dollars, une armure de combat et la reconnaissance éternelle de la Confrérie. Les deux premières choses sont à l'armurerie. | One thousand dollars, a suit of combat armor and the eternal gratitude of the Brotherhood. The first two are in the armory.
 - coeur {i%COEUR>=1; take %COEUR 1; $BOS:=7; $PROG<11?18; $PLAN:=6; caps 1200; xp 1200; karma -10; vanish} Voici votre Coeur d'écoute. | Here's your Listening Core.
 - piege {$PLAN=3; $PROG!=11; $PROG<14; $BOS:=9; caps 1000; give 17 1; xp 1200; karma -20; vanish} Sous l'usine. Après vous, paladin. [Trahir.] | Under the factory. After you, paladin. [Betray them.]
-- traite {$PORTE>=2; x((global_var($ONCE) bwand 536870912) != 0); x(global_var($PLAN) != 3 or global_var($PROG) == 11 or global_var($PROG) >= 14)} Sous l'usine. Mot de passe : "cuivre rouge". | Under the factory. The password is "red copper".
-- traite {$PORTE>=2; x((global_var($ONCE) bwand 536870912) == 0); x(global_var($PLAN) != 3 or global_var($PROG) == 11 or global_var($PROG) >= 14)} Sous l'usine. Une trappe, au fond des galeries. | Under the factory. There's a hatch at the far end of the tunnels.
-- vol {$PORTE>=2; $PLAN=0; $PROG<14} Et si je vous rapportais tout ça sans bruit ? | What if I quietly brought it to you?
+- offre {&ACCRE<2; &SILENC=1; &ACCRE:=9} Il n'y a plus de Conseil pour voter. | There's no Council left to vote.
+- accre {&ACCRE<2; &SILENC=0; $PORTE>=2} Je connais l'adresse. | I know the address.
+- traite {&ACCRE>=2; $PORTE>=2; x((global_var($ONCE) bwand 536870912) != 0); x(global_var($PLAN) != 3 or global_var($PROG) == 11 or global_var($PROG) >= 14)} Sous l'usine. Mot de passe : "cuivre rouge". | Under the factory. The password is "red copper".
+- traite {&ACCRE>=2; $PORTE>=2; x((global_var($ONCE) bwand 536870912) == 0); x(global_var($PLAN) != 3 or global_var($PROG) == 11 or global_var($PROG) >= 14)} Sous l'usine. Une trappe, au fond des galeries. | Under the factory. There's a hatch at the far end of the tunnels.
+- vol {&ACCRE>=2; $PORTE>=2; $PLAN=0; $PROG<14} Et si je vous rapportais tout ça sans bruit ? | What if I quietly brought it to you?
 ~ leurre/leurre_non 14 -25 {$LOG>=1} A Bonne-Entente. Creusez profond. [Mentir.] | At Harmony. Dig deep. [Lie.]
 ~ leurre/leurre_non 13 -15 {$LOG>=1} [Dérégler leur détecteur.] Il pointe sur Bonne-Entente. | [Tamper with their detector.] It's pointing at Harmony.
 - caisse {i%CAISSE>=1; take %CAISSE 1} J'ai mieux : une caisse Vault-Tec, sous scellés. | I have something better: a sealed Vault-Tec crate.
 - goules {$PETI>=1} Soixante goules connaissent l'adresse. Vous leur avez demandé ? | Sixty ghouls know the address. Did you ask them?
+- rappel {&DOCTR=1; $BOS<3; $BOS:=10; xp 1200; karma 25; vanish} Le Conseil a voté : on ouvre les portes, on ne prend plus celles des autres. | The Council has voted: we open our doors, we don't take other people's.
 - . {} Je vais y réfléchir. | I'll think about it.
 = goules
 Interroger une goule ? Le Manuel les classe avec les courroies. On n'interroge pas une courroie, civil. On la remplace. | Question a ghoul? The Manual files them with the fan belts. One does not question a fan belt, civilian. One replaces it.
@@ -120,16 +123,18 @@ Il ouvre la caisse et reste longtemps immobile. "Quatre mille exemplaires. Coniq
 - . {} N'en portez jamais deux à la fois. | Never wear two at once.
 = retour
 Civil. Avez-vous retrouvé la mémoire ? | Civilian. Has your memory come back?
+- caution {&ACCRE=1; &VALDRI=0; &DURAN=0} Aldric refuse de voter. Un ordre de vous suffirait. | Aldric won't vote. One order from you would do it.
 - offre {} Rappelez-moi votre offre. | Remind me of your offer.
 - quelle {} Que cherchez-vous, déjà ? | What are you looking for again?
 - . {} Pas encore. | Not yet.
 = fini
 La Confrérie n'oublie jamais ses amis. Elle les classe. | The Brotherhood never forgets its friends. It files them.
+? {$BOS=10} J'ai frappé à une porte, ce matin. Une vieille dame a ouvert. Elle m'a demandé si je venais pour l'évier. J'ai dit oui. Je ne sais pas réparer un évier. J'y retourne demain. | I knocked on a door this morning. An old lady opened. She asked if I'd come about the sink. I said yes. I don't know how to fix a sink. I'm going back tomorrow.
 ? {$BOS=4; area 63} Quatre mètres de profondeur, et toujours rien. C'est excellent : cela prouve qu'ils se cachent très bien. | Thirteen feet down and still nothing. That's excellent: it proves they're hiding extremely well.
 ? {$BOS=8; area 62} L'abri est à nous. Le scribe compte les occupants. Il s'est arrêté à vingt, il dit qu'il a mal à la main. | The Vault is ours. The scribe is counting the occupants. He stopped at twenty. He says his hand hurts.
 ? {$BOS=3; area 62} Tout est en caisses. Dans cent ans, si l'humanité s'est montrée sage, nous envisagerons de lui dire qu'il y avait des caisses. | Everything is in crates. In a hundred years, if mankind has behaved, we will consider telling it there were crates.
 - . {} Rangez-moi à la lettre A, comme "ami<^e>". | File me under F, for "friend".
-= tombe {&SILENC:=1}
+= tombe {&SILENC:=1; &ACCRE:=9}
 Il ne se retourne pas. "Le bunker ne répond plus. Trois jours. J'ai appelé à chaque relève. J'ai chanté ma partie, et personne n'a pris la suivante." Un temps. "On m'a parlé d'une brahmine. Vous venez du Tribut, civil ?" | He doesn't turn around. "The bunker isn't answering. Three days. I've called at every watch. I sang my part, and nobody picked up the next one." A pause. "Somebody mentioned a brahmin. Do you come from Tribute, civilian?"
 - tombe_vrai {} Oui. C'est moi qui l'ai fait livrer. | Yes. I had it delivered.
 - tombe_faux {karma -5} Jamais mis les pieds. [Mentir.] | Never set foot there. [Lie.]
@@ -140,3 +145,24 @@ Il pose son casque. Il le remet. "Merci de l'avoir dit. La plupart mentent, et e
 = tombe_faux
 "Bien." Il note. "Nous étions quatorze au bunker et quatre ici. Il y a donc une majorité pour continuer." Il a l'air de recompter. Le compte est bon, et ça ne l'aide pas. | "Good." He writes it down. "There were fourteen of us in the bunker and four here. So there's a majority in favor of carrying on." He seems to be working it out again. The numbers are right, and it doesn't help.
 - . {} Bon courage, paladin. | Good luck, Paladin.
+= accre {&ACCRE=0?1}
+Il lève la main, ce qui déplace de l'air. "Pas un mot de plus, civil. Je ne peux pas l'entendre. Un renseignement fourni par un inconnu est une rumeur, et la Confrérie ne libère pas des rumeurs. Faites-vous accréditer. Il faut l'Ancien Hautmont, et quatre voix. Je vous préviens : Aldric a déjà demandé qu'on vous reconduise. Avec les pieds devant." | He raises a hand, which moves some air. "Not another word, civilian. I'm not able to hear it. Information from a stranger is a rumor, and the Brotherhood does not liberate rumors. Get yourself accredited. You need Elder Hautmont, and four votes. I warn you: Aldric has already asked to have you escorted out. Feet first."
+- accre2 {} Et vous, vous votez quoi ? | And how do you vote?
+- . {} Quatre voix. | Four votes.
+= accre2
+"Je suis en campagne. Je ne vote pas, j'obéis au résultat." Un silence. "Berthe tient les vivres, Guibert les recrues, Mélisande les archives, Ysolde les saisies. Aucun ne supporte les trois autres. C'est ce qui fait tenir le bunker." | "I'm on campaign. I don't vote, I obey the result." A silence. "Berthe holds the supplies, Guibert the recruits, Mélisande the archives, Ysolde the seizures. None of them can stand the other three. That's what holds the bunker up."
+- . {} Je vais les voir un par un. | I'll see them one at a time.
+= rappel
+Il reçoit l'ordre debout, puis il s'assoit. Le banc aussi. "On rentre. Sans rien. ... Vingt-six ans que je cherche une porte à enfoncer." Il retire son casque. Il a les cheveux gris, et la marque du casque tout autour. "Comment on fait, pour frapper ?" | He takes the order standing, then sits down. So does the bench. "We're going home. With nothing. ... Twenty-six years I've been looking for a door to break down." He takes off his helmet. His hair is gray, with the mark of the helmet all the way around. "How does one knock?"
+- . {} Doucement. Et on attend. | Gently. And then you wait.
+= caution
+"Un ordre se mérite, civil. Aldric et moi avons fait nos classes ensemble. Je ne vais pas le plier pour quelqu'un que je connais depuis un quart d'heure." Il baisse d'un ton, le sol aussi. "Il y a un camp de pillards, au Relais. Il affame mon bunker. Réglez ça, comme vous voudrez, et il aura son ordre." | "An order has to be earned, civilian. Aldric and I trained together. I'm not going to bend him for somebody I've known a quarter of an hour." He lowers his voice, and the floor with it. "There's a raider camp at the Relay. It's starving my bunker. Settle that, any way you please, and he'll have his order."
+- caution_ok {x(global_var(694) == 3 or global_var(694) == 4)} C'est déjà réglé. | It's already settled.
+~ caution_ok/caution_non 14 -30 {} Et si c'était lui qui se trompait, depuis le début de vos classes ? | What if he's been wrong ever since you trained together?
+- . {area $A_RL} Le Relais. | The Relay.
+= caution_ok {&DURAN:=1; xp 300}
+Il écrit trois mots sur une plaquette. L'écriture est minuscule, au bout d'un gant pareil. "Votez pour lui. Durance." Il hésite, et il ajoute : "S'il te plaît." Puis il raye. | He writes a few words on a tag. The handwriting is tiny, at the end of a glove like that. "Vote for them. Durance." He hesitates, and adds: "Please." Then he crosses it out.
+- . {} Ca se lit encore. | You can still read it.
+= caution_non
+"Il se trompe depuis le premier jour. C'est pour ça que je marche devant." | "He's been wrong since day one. That's why I walk in front."
+- . {} Je comprends. | I see.

@@ -12,6 +12,7 @@ Fulgence, maire. Enchanté, c'est mon métier. Je coupe les rubans, je félicite
 = retour
 Toujours pas de bouton. Je salue de profil, pour l'instant. Les gens me trouvent distant. | Still no button. I've been waving in profile, for now. People find me distant.
 + accueil,retour
+- divorce {$DIVORCE=1; &RUBAN=0} Un maire marie les gens. Il peut aussi faire l'inverse ? | A mayor marries people. Can he do the reverse?
 - costume {} C'est le costume, le maire ? | So the suit is the mayor?
 - rivaux {} Qui se présente contre vous ? | Who's running against you?
 ~ bouton/bouton_non 14 -20 {&MAIRE=1} Dites que vous l'avez donné. | Say you gave it away.
@@ -50,16 +51,22 @@ Lazare. J'ai voté son départ des deux mains. ... Bon. Le costume n'est pas tom
 - . {} De l'usure, à neuf millimètres. | Nine-millimeter wear.
 = mode
 Réélu ! Cent pour cent, et trois boutons par habitant dans le fossé. Vous n'imaginez pas ce que coûte la générosité, au mètre. Tout le monde tient son pantalon à deux mains : on ne m'a jamais aussi peu applaudi, mais c'est de bon coeur. | Reelected! A hundred percent, and three buttons per head in the ditch. You can't imagine what generosity costs by the yard. Everybody's holding their trousers up with both hands: I've never had so little applause, but it's heartfelt.
+- divorce {$DIVORCE=1; &RUBAN=0} Un maire marie les gens. Il peut aussi faire l'inverse ? | A mayor marries people. Can he do the reverse?
 - . {} Tenez bon. | Hold on tight.
 = statue
 Le maire est là-bas, sur le socle. Moi, je suis l'ancien. On me demande encore de tenir la porte. Il paraît qu'il écoute mieux que moi, et qu'il n'a promis à personne. | The mayor's over there, on the pedestal. I'm the former one. They still ask me to hold the door. I hear he listens better than I did, and he hasn't promised anybody anything.
 - . {} Monsieur l'ancien maire. | Mister former mayor.
 = complice
 Ah, mon ami<^e> ! Il te serre la main un peu trop fort. J'ai fait repriser. On ne voit plus rien, à moins de chercher. Et personne ne cherche, n'est-ce pas ? | Ah, my friend! He shakes your hand a little too hard. I had it darned. You can't see a thing, unless you go looking. And nobody's going looking, are they?
+- divorce {$DIVORCE=1; &RUBAN=0} Un maire marie les gens. Il peut aussi faire l'inverse ? | A mayor marries people. Can he do the reverse?
 - . {} Personne. | Nobody.
 = impair
 Réélu ! On m'a demandé ce que voulait dire le 1, sur le bouton. J'ai dit : premier. C'était vrai, d'un certain point de vue. Depuis, un monsieur très maigre me salue de loin, sur la route. Il a l'air ému. | Reelected! They asked me what the 1 on the button meant. I said: first. True, from a certain point of view. Since then a very thin gentleman waves at me from down the road. He looks moved.
+- divorce {$DIVORCE=1; &RUBAN=0} Un maire marie les gens. Il peut aussi faire l'inverse ? | A mayor marries people. Can he do the reverse?
 - . {} Il a ses raisons. | He has his reasons.
 = coupe
 Je ne suis plus maire. Un maire sans caisses, c'est un monsieur en costume. Ce matin on m'a demandé de porter de l'eau. J'ai inauguré le seau. Ca ne les a pas fait rire. | I'm not mayor anymore. A mayor without crates is just a man in a suit. This morning they asked me to carry water. I inaugurated the bucket. They didn't laugh.
 - . {} Bon courage. | Good luck.
+= divorce {&RUBAN:=1; xp 200}
+L'inverse ? Je n'ai jamais que commencé des choses. J'ai inauguré un pont qui n'a pas été construit. Il cherche ses ciseaux dans sa poche, il en caresse le fil. "Tenez, un ruban. Qu'ils prennent chacun un bout. Vous coupez au milieu, vous dites : 'Je déclare fermé.' C'est très beau, une chose qu'on ferme bien. On n'y pense jamais." | The reverse? All I've ever done is start things. I inaugurated a bridge that was never built. He feels for the scissors in his pocket, and strokes the edge. "Here, a ribbon. Have them each take an end. You cut in the middle, and you say: 'I declare this closed.' It's a beautiful thing, closing something properly. Nobody ever thinks of it."
+- . {} Merci, monsieur le maire. | Thank you, Mister Mayor.

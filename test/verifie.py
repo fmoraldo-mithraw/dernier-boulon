@@ -35,7 +35,7 @@ def words(f,n,body,tests):
     out=[w.strip() for w in body.split(';') if w.strip()]
     for w in out:
         known(f,n,w); a=w.split(' ')
-        ok=is_cond(w) or SETQ.match(w) or SET.match(w) or re.match(r'^x\$[A-Z]+:=today$',w) or w in WORDS or a[0] in('msg','iq') or (a[0] in('xp','caps','karma','mark','go','barter') and len(a)==2) or (a[0] in('give','take','once') and len(a)==3) or (a[0]=='area' and a[1][0]=='$')
+        ok=is_cond(w) or SETQ.match(w) or SET.match(w) or re.match(r'^x\$[A-Z]+:=today$',w) or re.match(r'^\$SF[A-Z]+\+\d+$',w) or w in WORDS or a[0] in('msg','iq') or (a[0] in('xp','caps','karma','mark','go','barter') and len(a)==2) or (a[0] in('give','take','once') and len(a)==3) or (a[0]=='area' and a[1][0]=='$')
         if not ok: err(f,n,'incompris : '+w)
         if tests and not is_cond(w) and a[0]!='iq': err(f,n,'effet dans une condition : '+w)
     return out
@@ -51,7 +51,7 @@ def load():
     for path in sorted(glob.glob('content/??_*.txt')):
         f=os.path.basename(path); who=None; attach=[]; cur=None; wants=False
         for n,raw in enumerate(open(path,encoding='utf-8'),1):
-            raw=re.sub(r'&([A-Z]+)(?=[=:!<>])',lambda m:(G.setdefault('SF'+m.group(1),9000+len(G)),'$SF'+m.group(1))[1],raw)   # &NOM : variable de sfall
+            raw=re.sub(r'&([A-Z]+)(?=[=:!<>+])',lambda m:(G.setdefault('SF'+m.group(1),9000+len(G)),'$SF'+m.group(1))[1],raw)   # &NOM : variable de sfall
             s=raw.rstrip('\n').rstrip()
             if not s: continue
             if wants: who.nodes[cur]['text']=two(f,n,s); wants=False; continue
@@ -165,6 +165,7 @@ def effect(st,w,who,key,got):
     elif w=='join': st['party']=1
     elif w=='leavef': st['party']=0
     elif re.match(r'^x\$',w): st['$'+re.match(r'^x\$([A-Z]+)',w).group(1)]=st['day']
+    elif re.match(r'^\$SF[A-Z]+\+\d+$',w): v,y=w.split('+'); st[v]=st.get(v,0)+int(y)
     elif SETQ.match(w):
         v,o,x,y=SETQ.match(w).groups()
         if OPS[o](st.get('$'+v,0),int(x)): st['$'+v]=int(y); states[v].add(int(y))

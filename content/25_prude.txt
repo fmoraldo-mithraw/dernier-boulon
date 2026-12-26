@@ -89,6 +89,7 @@ Vous ne savez pas lire non plus ? Asseyez-vous. On va s'entendre. | You can't re
 = poteau
 Lui ? Trois rappels, zéro dollar. Demain matin, Colin s'en occupe. C'est son examen. Vous pouvez regarder : dix dollars la place assise. | Him? Three reminders, zero dollars. Tomorrow morning Colin takes care of it. It's his exam. You can watch: ten dollars for a seat.
 ? {$APPR=3} Lui ? Trois rappels, zéro dollar. Il devait servir d'examen à Colin. Demain matin, c'est le père qui s'en charge : il a besoin de sortir. Dix dollars la place assise. | Him? Three reminders, zero dollars. He was meant to be Colin's exam. Tomorrow morning it's the father who takes care of it: he needs to get out more. Ten dollars for a seat.
+- poteau_embauche {&AVANCE=1; c>=150; caps -150; $TROI:=2; xp 600; karma 25} Il a un patron, maintenant. Voilà son avance. [150 $] | He has an employer now. Here's his advance. [$150]
 - poteau_paie {c>=150; caps -150; $TROI:=2; xp 400; karma 20} Cent cinquante dollars. Ses trois rappels. | A hundred and fifty dollars. All three reminders.
 ~ poteau_nom/poteau_non 14 -10 {} Le formulaire dit "Morel". Celui-là s'appelle Fulbert. | The form says "Morel". This one's called Fulbert.
 - poteau_rate {c>=10; caps -10; $TROI:=4; xp 150; karma -30; fade} Une place assise. [Rester jusqu'au matin.] | One seat, please. [Stay until morning.]
@@ -132,3 +133,6 @@ Catastrophe livrée, à l'heure et à la bonne adresse. Signez là. L'abri y tie
 - commande {$RAID!=5; x(global_var($CONH) == 1 or global_var($CONA) == 1)} J'ai une autre commande de Vis-à-Vis. | I've got another order from Loggerheads.
 - poteau {$TROI=1} Cet homme, au poteau... | That man, tied to the post...
 - cible {$PRUD>=4; fresh 2; $RAID!=5} Et la prochaine catastrophe ? | What about the next disaster?
+= poteau_embauche
+Un EMPLOYE ? Elle feuillette le règlement, une fois, deux fois. "On ne peut pas exécuter un salarié pendant les heures de travail. Et s'il commence à l'aube..." Elle range son fusil. "Détachez-le, il va être en retard !" Fulbert pleure. Il demande si c'est loin. On lui dit que oui. Il part en courant. | An EMPLOYEE? She leafs through the rules, once, twice. "You can't execute a salaried man during working hours. And if he starts at dawn..." She puts her rifle away. "Untie him, he'll be late!" Fulbert's crying. He asks if it's far. They tell him yes. He leaves at a run.
+- . {} Il y a une pointeuse ? | Is there a time clock?

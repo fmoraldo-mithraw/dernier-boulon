@@ -26,6 +26,7 @@ Achille, numéro 1. Je vous écoute, mais d'une seule oreille. Deux, ça ferait 
 ? {$CONA=2} Un raid très propre. J'ai envoyé mes condoléances à Hortense, en cinq lignes. Un nombre impair. Elle m'a répondu en six. | A very clean raid. I sent Hortense my condolences, in five lines. An odd number. She wrote back in six.
 ? {x(global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 17 or global_var($PROG) == 19)} Il paraît qu'un abri nous montait contre les Pairs. L'Abri 47. Quarante-sept ! Impair. J'ai toujours dit que nous avions le droit pour nous. | I hear a Vault was setting us against the Evens. Vault 47. Forty-seven! Odd. I always said we had right on our side.
 + accueil,retour
+- rancon {$CAGE=1; &RANCIM=0} Denis vaut trois cent un dollars. Il en est très fier. | Denis is worth three hundred and one dollars. He's very proud of it.
 - pourquoi {} Qu'est-ce que vous reprochez aux Pairs ? | What have you got against the Evens?
 - hortense {} Hortense dit que vous empoisonnez le puits. | Hortense says you poison the well.
 - couple {x(global_var($SEPA) == 1 or global_var($SEPA) == 2)} Zéphyrin quitte sa Paire. Il a besoin d'aide. | Zéphyrin's leaving his Even. He needs help.
@@ -90,3 +91,7 @@ Un coup de lame, pendant qu'il regarde du côté pair. Il se retourne, il pâlit
 = bouton_pris
 "Vous touchez mon manteau ? Vous... vous les avez COMPTES ?" Il te met dehors, puis il se met dehors aussi, puis il rentre. | "Are you touching my coat? Did you... did you COUNT them?" He throws you out, then throws himself out, then goes back in.
 - . {} Belle coupe. | Nice cut.
+= rancon
+"Denis. ... C'est mon neveu qui tenait le sac." Il redresse le numéro 1, qui était droit. "J'ai signé. On m'a dit : pour le bien du côté. On a toujours un côté, vous savez, et il faut bien quelqu'un pour en payer le bien." Il compte trois cent un dollars, et sa voix s'arrête à deux cent quatre-vingts. "Finissez. Je n'y vois plus." | "Denis. ... It was my nephew who held the sack." He straightens the number 1, which was straight. "I signed. They told me: for the good of the side. There's always a side, you know, and somebody has to pay for its good." He counts out three hundred and one dollars, and his voice stops at two hundred and eighty. "You finish. I can't see."
+- . {&RANCIM:=1; caps 301; xp 200} Le compte y est. | It's all there.
+- . {} Gardez-les encore un peu. | Hold on to them a while.

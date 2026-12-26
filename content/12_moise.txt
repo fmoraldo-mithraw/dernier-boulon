@@ -7,11 +7,13 @@
 Bienvenue à Bonne-Entente. Population : moi. On était soixante-deux. Tu es de l'abri ? Tu viens pour ma chambre ? | Welcome to Harmony. Population: me. There used to be sixty-two of us. Are you from the Vault? Is it about my room?
 = retour
 Toujours là. Où veux-tu que j'aille ? Tout le monde est ici. | Still here. Where would I go? Everybody's here.
+? {$LITS=7} Population : soixante et un. J'ai fait du café, et il n'en est pas resté. La mairesse ronfle. Le vieux monsieur tient la porte à tout le monde, le matin ça fait une file. J'ai pleuré dans la cuisine, un peu. J'ai mis ça sur le compte de la fumée. | Population: sixty-one. I made coffee, and there was none left. The mayor snores. The old gentleman holds the door for everyone, in the mornings there's a line. I cried in the kitchen a little. I blamed the smoke.
 ? {&TOMBE=3} Il manque des gens. Le 14. Le 22. Je les connais par coeur, je fais l'appel tous les matins. Ils sont là, mais ils ne sont plus habillés. Tu parlais avec moi, ce jour-là. Tu parlais beaucoup. Je ne te fais plus de café. | People are missing. Number 14. Number 22. I know them by heart, I call the roll every morning. They're there, but they're not dressed anymore. You were talking to me that day. You talked a lot. I'm not making you coffee anymore.
 ? {&TOMBE=4} Population : deux. Narcisse boit trois tasses et il ronfle comme le 9. J'ai retrouvé la pelle dans le potager, plantée. Il dit que c'est toi qui lui as parlé du café. Assieds-toi : j'en ai fait pour soixante-deux. | Population: two. Narcisse drinks three cups and snores like number 9. I found the shovel in the vegetable patch, planted. He says you're the one who told him about the coffee. Sit down: I made enough for sixty-two.
 ? {&TOMBE=2} L'homme à la pelle est parti. Il regardait mes gens comme un étal. Merci. Je te mets sur ma liste : tout en bas, il reste de la place. | The man with the shovel is gone. He was looking at my people like a market stall. Thank you. I'm putting you on my list: at the very bottom, there's room.
 ? {$BOS=4} Des messieurs en fer creusent. Je leur ai demandé de remettre tout le monde dans l'ordre : ma liste suit les tombes. Le grand a répondu que l'ordre, c'était justement sa spécialité. | Some gentlemen made of iron are digging. I asked them to put everybody back in the right order: my list follows the graves. The big one said order happened to be his specialty.
 + accueil,retour
+- lits {$LITS=1; &CHAMBR=0} Soixante personnes cherchent quarante-trois lits. | Sixty people are looking for forty-three beds.
 - quoi {} Que s'est-il passé, ici ? | What happened here?
 - chambre {} Quelle chambre ? | What room?
 - femme {&TOMBE=1; &PELLE=1; &PELLE:=2; karma -5} Parle-moi de ta femme. | Tell me about your wife.
@@ -54,6 +56,7 @@ Ils ont envoyé des hommes en armes, mais pas de clé. Bah. Demain, peut-être. 
 ? {$PROG=17} L'autre soir, les poutres ont parlé. Tout le bilan. Il paraît qu'on était le groupe témoin : ceux à qui on ne fait rien. Je l'ai répété aux autres, après la liste. Ils l'ont bien pris. | The other night, the beams started talking. The whole findings. It seems we were the control group: the ones nothing gets done to. I told the others, after the list. They took it well.
 ? {$BOS=4} Des messieurs en fer creusent. Ils sont polis : ils remettent les croix. Pas toujours sur les bons. Le soir, je lis la liste deux fois, pour ceux qui ont changé de place. | Some gentlemen made of iron are digging. They're polite: they put the crosses back. Not always on the right people. In the evening I read the list twice, for the ones who got moved.
 ? {x((global_var($ONCE) bwand 2097152) != 0)} J'ai la clé. Je l'ai. Je peux y aller quand je veux. C'est pour ça que je reste. | I've got the key. I've got it. I can go whenever I like. That's why I'm staying.
+- lits {$LITS=1; &CHAMBR=0} Soixante personnes cherchent quarante-trois lits. | Sixty people are looking for forty-three beds.
 - clef {x((global_var($ONCE) bwand 512) != 0); fresh 21} La dirigeante m'a donné ta clé. | The Overseer gave me your key.
 - croise {x(party_member_obj(%IRISPID) != 0); fresh 22} Iris aussi écrivait des rapports. | Iris used to write reports too.
 - creuse {$BOS=4} Je ne vois pas qui les a envoyés. [Mentir.] | I can't think who sent them. [Lie.]
@@ -81,3 +84,7 @@ Le 3. Elle chantait dans la chorale. Faux. Personne n'osait le dire, alors tout 
 = alerte
 Je sais. Je l'ai entendu compter. Il compte mal : il en a mis soixante et une, il oublie le petit Paul. ... Je ne vais pas me battre, je suis le dernier. Si je tombe, qui m'enterre ? Lui ? Offre-lui un café. Les gens volent moins, le ventre chaud. | I know. I heard him counting. He counts badly: he got sixty-one, he's forgotten little Paul. ... I won't fight, I'm the last one. If I drop, who buries me? Him? Offer him a coffee. People steal less with something warm in them.
 - retour {} Je lui dirai. | I'll tell him.
+= lits
+Il pose sa tasse. "J'ai soixante et un lits. Ils sont faits. Je change les draps le lundi." Il regarde la rue, les volets, les noms peints sur les portes. "Ils font du bruit, vos gens ? ... Bien. Dites-leur de venir. Dites-leur de ne pas repeindre les noms. Ils peuvent en ajouter." | He sets down his cup. "I've got sixty-one beds. They're made. I change the sheets on Mondays." He looks at the street, the shutters, the names painted on the doors. "Are they noisy, your people? ... Good. Tell them to come. Tell them not to paint over the names. They can add theirs."
+- . {&CHAMBR:=1; xp 300} Ils sont très vieux, et très polis. | They're very old, and very polite.
+- . {} C'est trop tôt, Moïse. | It's too soon, Moses.

@@ -9,6 +9,8 @@
 "QUELLE CHANCE NOUS AVONS !" Il a crié ça vers les tourelles. Puis, sans bouger les lèvres : "Le Tribut. On avait un autre nom. Ils nous défendent. En trente ans, ils ont tiré une fois, sur notre âne. On leur doit une brahmine par mois, dix geckos, et le sourire. Le sourire, on finit par avoir des crampes." | "HOW LUCKY WE ARE!" He shouted that at the turrets. Then, without moving his lips: "Tribute. We had another name. They defend us. In thirty years they've fired once, at our donkey. We owe them a brahmin a month, ten geckos, and the smile. The smile gives you cramps."
 = retour
 "MERCI, LA CONFRERIE !" Plus bas : "Ils ont des micros. Ou pas. On crie depuis trente ans, on n'a jamais osé demander." | "THANK YOU, BROTHERHOOD!" Lower: "They've got microphones. Or not. We've been shouting for thirty years, nobody ever dared to ask."
+? {&DOCTR=1} Il ne crie pas. Il parle tout bas, par habitude, puis normalement, et ça le surprend. "Ils sont montés. Sans armure. La scribe avait une pompe dans les bras. Ils ont demandé où la mettre. On n'a pas su quoi répondre : on a souri. Celui-là est venu tout seul." | He isn't shouting. He speaks very low, out of habit, then normally, and it surprises him. "They came up. No armor. The scribe had a pump in her arms. They asked where to put it. We didn't know what to say: we smiled. That one came by itself."
+? {&DOCTR=2} "DEUX BRAHMINES ! QUEL HONNEUR !" Plus bas : "Deux par mois, maintenant. Et les tourelles regardent vers nous. Aldric dit que c'est pour mieux nous protéger. Trois familles sont parties cette nuit. Je n'ai pas crié. J'ai porté les sacs." | "TWO BRAHMIN! WHAT AN HONOR!" Lower: "Two a month, now. And the turrets are facing us. Aldric says it's to protect us better. Three families left last night. I didn't shout. I carried the bags."
 ? {&MORTS>=1} Il ne crie pas de compliments, aujourd'hui. "On a planté les croix du côté du bunker. Pour qu'ils voient." Il redresse une planche. "Ils ont demandé si on pouvait les mettre un peu plus à gauche. Ca gênait le tir." | He isn't shouting compliments today. "We put the crosses on the bunker side. So they'd see." He straightens a plank. "They asked if we could move them a little to the left. They were in the line of fire."
 ? {x(global_var($PROG) == 12)} "QUEL BONHEUR, CES NOUVEAUX !" Plus bas : "Douze personnes de l'abri sont venues demander du travail. On leur a appris le sourire en une matinée. Ils l'avaient déjà. Ils savaient aussi pour les micros : ils disent qu'il n'y en a pas ici. Trente ans, qu'on crie." | "SUCH A JOY, THESE NEW FOLKS!" Lower: "Twelve people from the Vault came asking for work. We taught them the smile in one morning. They already had it. They knew about the microphones, too: they say there aren't any here. Thirty years we've been shouting."
 ? {&RELAIS=8} "VIVE LE CONSEIL !" Plus bas : "Les caravanes repassent. Le Conseil a voté des remerciements. A lui-même. On a applaudi : c'était obligatoire, il y avait une feuille." | "LONG LIVE THE COUNCIL!" Lower: "The caravans are back. The Council voted its thanks. To itself. We clapped: it was mandatory, there was a sheet."
@@ -16,6 +18,7 @@
 ? {&RAVIT=2} "LE COMPTE EST BON !" Plus bas : "Berthe a vérifié le tribut deux fois. Elle n'a rien trouvé à redire. Elle avait l'air déçue : l'uniforme était déjà repassé." | "ALL PRESENT AND CORRECT!" Lower: "Berthe checked the tribute twice. She couldn't find anything wrong. She looked let down: the uniform was already pressed."
 ? {&RAVIT=3} Berthe a inscrit "une brahmine, théorique". Le Conseil mange très bien la théorie. Nous, on a gardé tous nos hommes. | Berthe wrote down "one brahmin, theoretical". The Council eats theory just fine. And we kept all our men.
 + accueil,retour
+- geckos {x(global_var($IGUA) == 1 or global_var($IGUA) == 2); &GECKOS=0} Il vous reste des geckos ? Une dame des Rivets cherche de la viande. | Any geckos to spare? A lady in the Rivets needs meat.
 - vie {} Vous êtes leurs prisonniers ? | Are you their prisoners?
 - ravit {&RAVIT=0} Il vous manque quelque chose ? | Are you short of something?
 - ravit {&RAVIT=1} Reparlons du tribut. | About the tribute again.
@@ -83,6 +86,10 @@ Non. Ils sont lents, ils sont sourds, ils nous prennent tout. Mais je sais ce qu
 = tombe
 Il ne crie plus. Il a gardé l'habitude de regarder les tourelles. "Les Coupe-Route tiennent le bunker. Même tribut. Ils ne demandent pas le sourire. Le matin, je le fais quand même, un peu, pour ne pas perdre." | He doesn't shout anymore. He still looks at the turrets, from habit. "The Roadcutters hold the bunker. Same tribute. They don't ask for the smile. I still do it in the morning, a little, to keep in shape."
 - . {} Bon courage. | Good luck.
+= geckos
+"QUELLE BONNE IDEE !" Plus bas : "Les vieux, ceux que la Confrérie refuse. Ils sont durs, mais ils sont vrais. Vingt par mois, contre des clous et une chaise. On n'a plus que des chaises à sourire." | "WHAT A SPLENDID IDEA!" Lower: "The old ones, the ones the Brotherhood turns down. They're tough, but they're real. Twenty a month, for nails and a chair. All the chairs we have left are for smiling."
+- . {&GECKOS:=1; xp 200} Marché conclu. | It's a deal.
+- . {} Je lui en parlerai. | I'll mention it.
 @ BOLEONA | Léonard, à la pompe | Léonard, at the pump | Pas la pompe ! Elle est déjà cassée ! | Not the pump! It's already broken! | town | Léonard | Léonard
 ! Un homme à genoux devant une pompe. Il lui parle doucement. Elle ne répond pas. | A man on his knees in front of a pump. He talks to it gently. It doesn't answer.
 * mort {x(global_var(694) == 5)}
@@ -142,6 +149,7 @@ Carmin. Colonne un, ce qui passe : des caisses, pour un bunker qui ne les ouvre 
 = retour
 Je vous ai mis<^e> au crayon. Ca veut dire que je peux encore gommer. Parlez. | I've got you down in pencil. Means I can still rub you out. Talk.
 + accueil,retour
+- dette {$PRUD=2; &RELAIS=1} Les Imprévus ont neuf cents dollars d'impayés. Vous rachetez les dettes ? | The Contingencies are owed nine hundred dollars. Do you buy debts?
 - combat {} Le Tribut. Et ça s'arrête ici. | Tribute. And it stops here.
 ~ peage/peage_non 15 0 {&RELAIS=1} Il y a mieux, au nord. Un péage : des pillards qui donnent des reçus. | There's better up north. A tollhouse: raiders who hand out receipts.
 - bunker {&RELAIS=1; &PREUVE=0} Et si vous preniez le bunker lui-même ? | What if you took the bunker itself?
@@ -200,3 +208,7 @@ Sept cents dollars, et un fusil qui n'a jamais tiré. Il sent encore la graisse.
 = part3
 On part à l'aube. Un péage. Des reçus. J'en ris encore, et je ne ris pas souvent : demandez aux gars. | We leave at dawn. A tollhouse. Receipts. I'm still laughing, and I don't laugh much: ask the boys.
 - . {} Bonne route. | Safe travels.
+= dette
+Une dette de l'abri ? Il ouvre une colonne neuve, avec une règle. "Neuf cents, payés tout de suite. En échange, c'est à moi que l'abri les doit, et je compte les intérêts par nuit. Vos amis sont contents, vous êtes content<^e>, et quelqu'un, sous une colline, vient de se faire un ennemi patient." | A Vault debt? He rules a new column, with a straightedge. "Nine hundred, paid right now. In exchange it's me the Vault owes, and I charge interest by the night. Your friends are happy, you're happy, and somebody under a hill has just made a patient enemy."
+- . {$PRUD:=3; caps 900; xp 500; karma -5} Vendu. | Sold.
+- . {} Gardez vos colonnes. | Keep your columns.

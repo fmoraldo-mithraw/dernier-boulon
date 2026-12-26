@@ -9,6 +9,7 @@ Ne vous asseyez pas là, c'est réservé. Frère Lambert. Je soigne les entorses
 = retour
 Il dort. Debout. Il dit que quand il ferme les yeux, c'est noir et neuf. | He's asleep. Standing up. He says that when he shuts his eyes, it's black and new.
 + accueil,retour
+- baume {$SOLE=1; &BAUME=1; $SOLE:=3; xp 700; karma 15} Une couche fine, matin et soir. De la part d'une infirmière d'abri. | A thin layer, morning and night. From a Vault nurse.
 - soleil {} Des coups de soleil, sous terre ? | Sunburn, underground?
 - soigne {$SOLE=1; s7>=60} C'est du plasma. Donnez-moi une lame propre et de l'eau. [Le soigner.] | That's plasma. Give me a clean blade and some water. [Treat him.]
 - stim {$SOLE=1; i144>=1; take 144 1} [Donner un super stimpak.] | [Give a super stimpak.]
@@ -30,10 +31,17 @@ Il lit l'étiquette trois fois. "C'est une relique !" Il hésite entre l'inventa
 = gueri
 Il est debout ! Le rapport dit que la crème solaire est efficace contre le plasma. On en a commandé deux cents pots. | He's on his feet! The report says sunscreen works against plasma. We've ordered two hundred jars.
 ? {$SOLE=2} L'armoire est ouverte le mardi, maintenant. Il faut tomber malade le lundi soir. On s'organise. | The cabinet's open on Tuesdays now. You have to fall ill on Monday night. We're managing.
+- toux {x(global_var($JOS) == 1 or global_var($LAZ) == 1 or global_var($LAZ) == 2); &TOUX=0} Vous auriez de quoi soigner une toux d'abri ? | Would you have anything for a Vault cough?
 - . {} C'est la science. | That's science.
 = parti
 Le Conseil a appris que vous aviez raconté ça dehors. Alors ils ont revoté : il n'y a jamais eu de coup de soleil, et jamais eu de frère non plus. J'ai refait le lit. | The Council found out you'd told people outside. So they voted again: there never was any sunburn, and there never was any brother either. I've made up the bed.
 - . {} Il est bien fait, ce lit. | It's a well-made bed.
+= toux {&TOUX:=1; give %REMEDE 1; $JOS=1?2; xp 300}
+Une toux ? Une vraie ? Avec un malade autour ? Il ouvre l'armoire à deux mains. "Onze ans d'infirmerie, trois entorses. Prenez. Qu'on me dise si ça marche. Qu'on me dise son nom, surtout. Je n'ai jamais soigné quelqu'un qui ait un nom." | A cough? A real one? With a patient attached? He opens the cabinet with both hands. "Eleven years in the infirmary, three sprains. Take it. Have somebody tell me if it works. Have them tell me the name, above all. I've never treated anybody who had a name."
+- . {} Je vous le dirai. | I'll tell you.
+= baume
+"D'abri ? Les gens que Durance veut..." Il regarde la boîte jaune, puis le dos de Josse. Il ouvre la boîte. Au bout d'une heure, Josse dort, couché, sur le ventre, la bouche ouverte. Lambert n'ose plus marcher. "Elle s'appelle comment ?" chuchote-t-il. | "A Vault nurse? The people Durance wants to..." He looks at the yellow tin, then at Josse's back. He opens the tin. Within an hour Josse is asleep, lying down, on his stomach, mouth open. Lambert doesn't dare walk. "What's her name?" he whispers.
+- . {} Solène. | Solène.
 @ BOBRULE | Frère Josse, coup de soleil | Brother Josse, sunburned | Pas le dos ! | Not the back! | fort | Frère Josse | Brother Josse
 ! Un frère de la Confrérie, debout près d'un lit. Il ne peut plus s'y coucher. Son dos sent la noix de coco et le brûlé. | A Brotherhood brother, standing next to a bed. He can't lie down in it anymore. His back smells of coconut and burning.
 * gueri {x(global_var($SOLE) == 2 or global_var($SOLE) == 3)}
@@ -46,6 +54,7 @@ Vous n'avez rien entendu, dehors ? Un bruit de moteur, en l'air ? | You didn't h
 ? {&ENTRA=2} On m'a amené une recrue. Elle a pris un vrai coup. Elle souriait. Je lui ai raconté le mien, la machine, les hommes en noir. Elle ne souriait plus. Il fallait bien que quelqu'un le lui dise. | They brought me a recruit. She'd taken a real punch. She was smiling. I told her about mine, the machine, the men in black. She stopped smiling. Somebody had to tell her.
 ? {&GRILLE=3} Ca sent le pain grillé. Pendant une minute, j'ai cru que c'était encore moi. | It smells of toast. For a minute I thought it was me again.
 + accueil,retour
+- aldric {&JOSSE=0; $SOLE>=1} Aldric était avec vous, cette nuit-là ? | Was Aldric with you, that night?
 - qui {} Qui vous a fait ça ? | Who did this to you?
 - pourquoi {} Et pourquoi vous ? | And why you?
 - . {} Restez à l'ombre. | Stay in the shade.
@@ -53,10 +62,14 @@ Vous n'avez rien entendu, dehors ? Un bruit de moteur, en l'air ? | You didn't h
 Six hommes, dans des armures noires. Neuves. NEUVES, vous comprenez ? Sans une rayure. Ils sont descendus d'une machine qui tenait en l'air. Aldric a voulu la leur confisquer. | Six men, in black armor. New. NEW, do you understand? Not a scratch on it. They came down out of a machine that was hanging in the air. Aldric tried to confiscate it.
 - pourquoi {} Et qu'est-ce qu'ils voulaient ? | And what did they want?
 - . {} Vous avez eu de la chance. | You were lucky.
+= aldric {&JOSSE:=1; xp 150}
+C'est lui qui a dit d'avancer. Six hommes en armure neuve, et lui : "Confisquez-moi ça." Je suis passé devant. Depuis, il ne vient plus. Il fait des patrouilles. Très loin, très longues. Dites-lui que je n'ai pas mal quand je suis debout. | He was the one who said to advance. Six men in brand new armor, and him: "Confiscate that." I went in front. He hasn't been to see me since. He goes on patrol. Very far, very long. Tell him it doesn't hurt when I'm standing up.
+- retour {} Je lui dirai. | I'll tell him.
 = pourquoi
 Ils cherchaient des gens en bonne santé. Ils ont passé un appareil devant chacun de nous, et l'appareil a fait non. Alors ils nous ont regardés comme on regarde du vieux pain, et ils ont tiré. | They were looking for healthy people. They ran a device over each of us, and the device said no. So they looked at us the way you look at stale bread, and they opened fire.
 - retour {} Et s'il avait fait oui ? | And if it had said yes?
 - . {} Ils avaient l'air pressés ? | Did they seem in a hurry?
 = gueri
 Je peux m'asseoir ! On m'a promis une médaille, si je reste d'accord pour le coup de soleil. La nuit, je dors sous le lit. C'est plus prudent. | I can sit down! They've promised me a medal, as long as I still agree it was sunburn. At night I sleep under the bed. It's safer.
+- aldric {&JOSSE=0} Aldric était avec vous, cette nuit-là ? | Was Aldric with you, that night?
 - . {} Sous un lit, au moins, c'est noir et vieux. | Under a bed, at least, it's black and old.

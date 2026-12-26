@@ -8,6 +8,7 @@ Soixante et une tombes, toutes en combinaison bleue. De la toile d'avant-guerre,
 = retour
 Tu as réfléchi ? Soixante et un fois quarante. Je sais pas combien ça fait, mais ça fait beaucoup. | Thought it over? Sixty-one times forty. I don't know what that makes, but it makes a lot.
 + accueil,retour
+- journal {$LOG=1; c>=60; caps -60; $HLOG:=1; $LOG:=2; give %LOG 1; m3:=1; xp 250} Tu n'aurais pas trouvé un holodisque, en creusant ? [60 $] | You didn't turn up a holodisk, digging? [$60]
 - chasse {&TOMBE=1; &TOMBE:=2; xp 300; karma 10; vanish1} Pose la pelle et prends la route. | Put the shovel down and hit the road.
 - marche {&TOMBE=1; &PELLE=0; &PELLE:=1} Je distrais le vieux, tu creuses. Moitié-moitié. | I distract the old man, you dig. Fifty-fifty.
 - associe {&TOMBE=1; &PELLE=2; &TOMBE:=3; caps 240; karma -20} Il a parlé deux heures. Tu as fini ? | He talked for two hours. You done?
@@ -39,6 +40,9 @@ Trois nuits de suite, tu rebouches. Le quatrième matin, Narcisse trouve la terr
 = rebouche_non
 "T'as de la terre jusqu'aux coudes", dit Narcisse, assis sur une croix. "C'est gentil de vouloir aider. Mais on creuse dans l'autre sens." | "You've got dirt up to your elbows," says Narcisse, sitting on a cross. "Nice of you to want to help. But we're digging the other way."
 - . {} Je m'entraînais. | I was practicing.
+= journal
+Un disque ? Ouais. Sous la planche du vieux, dans la maison du puits. Ca se vend pas, ces trucs, c'est que des noms. Tiens. ... Il t'a pas entendu, hein ? Il croit que personne sait où c'est. Il vérifie tous les soirs. Je vais mettre une ardoise à la place, qu'il sente quelque chose, sous la planche. | A disk? Yeah. Under the old man's floorboard, in the house by the well. You can't sell those, it's just names. Here. ... He didn't hear you, did he? He thinks nobody knows where it is. He checks every night. I'll put a slate there instead, so he can feel something under the board.
+- . {} Mets-la bien à plat. | Lay it nice and flat.
 @ BOGEDEO | Gédéon, qui compte | Gédéon, who counts | Huit ! Non, sept ! A l'aide ! | Eight! No, seven! Help! | town | Gédéon | Gédéon
 ! Un vieil homme avec une ardoise. Il compte les gens du Zéro tous les matins, et tous les matins ça tombe mal. | An old man with a slate. He counts the people of the Zero every morning, and every morning it comes out wrong.
 * noue {&CORDES=2}
@@ -95,6 +99,7 @@ Civil, un. Non inventorié. ... Pardon, l'habitude. Pièce 4012 : ferme, deux fe
 = retour
 La pièce 4012 n'a pas bougé. C'est ce qu'on lui demande. | Item 4012 hasn't moved. That's all we ask of it.
 + accueil,retour
+- voix {&ACCRE=1; &VYSOLD=0} Votre voix, pour mon accréditation ? | Your vote, for my accreditation?
 - classe {&GRILLE=1; &GRILLE:=2; xp 200} C'est dangereux. Laissez-la sous scellés. | It's dangerous. Leave it sealed.
 ~ pain/pain_non 13 0 {&GRILLE=1} C'est un grille-pain. Donnez-moi du pain, je vous montre. | It's a toaster. Give me some bread, I'll show you.
 ~ bombe/bombe_non 11 0 {&GRILLE=1} [Coller l'oreille dessus.] C'est amorcé. Il faut l'enterrer, loin, avec les honneurs. | [Put your ear to it.] It's armed. Bury it, far off, with honors.
@@ -116,9 +121,24 @@ Une bombe avec deux fentes ? Nous avons des bombes. Elles n'ont pas de tiroir à
 - . {} Simple hypothèse. | Just a theory.
 = fini
 Quatre sceaux. La pièce 4012 est en sécurité. Nous aussi, je suppose. | Four seals. Item 4012 is safe. So are we, I suppose.
+? {&DOCTR=1} Etagère, une. Vide. J'ai tout prêté. Avec des fiches : une pompe, au Tribut ; un moulin, on cherche. Civil, un. Ami. C'est une nouvelle colonne. | Shelf, one. Empty. I've lent out everything. With cards: one pump, to Tribute; one windmill, pending. Civilian, one. Friend. It's a new column.
+? {&DOCTR=2} Etagère, une. On me l'a laissée. Il n'y a plus rien dessus. Je l'époussette le matin. Ne restez pas, on note qui me parle. | Shelf, one. They let me keep it. There's nothing on it now. I dust it in the mornings. Don't stay, they write down who talks to me.
 ? {&GRILLE=3} Le Conseil a ouvert une enquête sur l'odeur. En attendant, la pièce 4012 est "en cours d'évaluation", deux fois par jour, au petit déjeuner et au souper. Les initiés se portent volontaires pour l'évaluer. | The Council has opened an inquiry into the smell. Meanwhile item 4012 is "under evaluation", twice a day, at breakfast and supper. The initiates volunteer to evaluate it.
 ? {&GRILLE=4} Elle repose sous le troisième poteau. Il y a une plaque : "Pièce 4012. N'a jamais explosé. Exemple pour tous." | It lies under the third post. There's a plaque: "Item 4012. Never went off. An example to us all."
+- voix {&ACCRE=1; &VYSOLD=0} Votre voix, pour mon accréditation ? | Your vote, for my accreditation?
 - . {} Bonne continuation, scribe. | Carry on, scribe.
+= voix
+Vote, un. A qui sert-il, une fois donné ? ... Avis, un, plutôt : si vous entrez chez nous, vous prendrez quelque chose. Tout le monde prend quelque chose. Je veux savoir ce que vous ferez avec. | Vote, one. Who does it serve, once it's given? ... Opinion, one, rather: if you join us, you'll take something. Everybody takes something. I want to know what you'll do with it.
+- voix_ok {&PUITS>=2} J'ai remis une pompe en marche, juste au-dessus de votre tête. | I got a pump running again, right over your head.
+- voix_ok {&GRILLE=3} Du pain grillé. Vous étiez là. | Toast. You were there.
+~ voix_ok/voix_non 13 -5 {} [Réparer la première chose qui vient sur son étagère.] | [Fix the first thing that comes to hand on her shelf.]
+- . {} Je ne sais pas encore. | I don't know yet.
+= voix_ok {&VYSOLD:=1; &VOIX+1; xp 300}
+Elle barre "saisie" sur une étiquette et elle écrit "en service". Sa main tremble. "Pour. Nous sommes six à penser comme ça. Aldric dit que nous sommes un courant d'air." Elle sourit pour la première fois. "Il ne sait pas à quel point il fait chaud, ici." | She crosses out "seized" on a label and writes "in use". Her hand is shaking. "In favor. There are six of us who think this way. Aldric says we're a draft." She smiles for the first time. "He has no idea how stuffy it is in here."
+- . {} Laissez entrer l'air. | Let some air in.
+= voix_non
+L'objet fait un bruit, puis une odeur. Elle note : "Pièce 3877. Détruite en service." Elle regarde la ligne. "C'est quand même mieux que les autres." | The thing makes a noise, then a smell. She writes: "Item 3877. Destroyed in use." She looks at the line. "It's still better than the others."
+- . {} Désolé<^e>. | Sorry.
 @ BORECLA | Ghislaine, réclamations | Ghislaine, complaints | Sécurité ! Guichet fermé ! | Security! Window closed! | vault | Ghislaine | Ghislaine
 ! Une résidente derrière une boîte en fer, fendue sur le dessus. La boîte est pleine. Les six boîtes derrière elle aussi. | A resident behind an iron box with a slot on top. The box is full. So are the six boxes behind her.
 * fini {&RECLAM>=2}

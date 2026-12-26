@@ -10,6 +10,7 @@ Brandt, sécurité. Personne n'entre dans l'abri sans mon accord. Vous êtes ent
 Oui ? Je surveille. C'est un travail qui se voit peu. | Yes? I'm guarding. It's a job that doesn't show much.
 ? {&ALERTE=1} Quelqu'un a tripoté le lecteur de mon ascenseur. Trois sur dix. Je ne dis pas que c'est vous : je dis que le lecteur, lui, le dit. | Somebody's been fiddling with my elevator's reader. Three out of ten. I'm not saying it was you: I'm saying the reader is.
 + accueil,retour
+- donne_faux {$DOSSIER=1; &FAUXDO=1; &FAUXDO:=2; $DOSSIER:=3; caps 400; xp 450} Voilà le dossier de Vasseur. [Le faux.] | Here's Vasseur's file. [The fake.]
 - dossier {$DOSSIER=0} Vous avez l'air d'un homme ambitieux. | You look like an ambitious man.
 - rappel {$DOSSIER=1; i%DOSSIER=0} Rappelez-moi, pour le dossier ? | Remind me about that file?
 - donne {i%DOSSIER>=1; $DOSSIER<3; take %DOSSIER 1; $DOSSIER:=3; caps 400; xp 300} Voilà le dossier de Vasseur. | Here's Vasseur's file.
@@ -115,3 +116,7 @@ Le cuivre arrive par la trappe, dans un seau. Il n'a jamais eu besoin de badge. 
 = relais {&RELAIS:=10; caps 600; xp 600}
 La Confrérie ? Tombée ? Avec une vache ? Il ouvre un tiroir, compte six cents dollars. "Je note que vous savez faire tomber un bunker avec une vache. Je note surtout où vous dormez." | The Brotherhood? Fallen? To a cow? He opens a drawer, counts out six hundred dollars. "I'm noting that you can bring down a bunker with a cow. Mostly I'm noting where you sleep."
 - . {} Dormez bien aussi. | You sleep well too.
+= donne_faux
+Il lit vite, puis lentement. "Un chat ? Elle avait un chat ?" Il referme la chemise. Il a l'air contrarié. "Je voulais une arme, et vous me donnez quelqu'un." Il compte quatre cents dollars. "Je m'en servirai quand même. J'attendrai juste d'avoir oublié le chat." | He reads fast, then slowly. "A cat? She had a cat?" He closes the folder. He looks annoyed. "I wanted a weapon, and you've given me a person." He counts out four hundred dollars. "I'll use it anyway. I'll just wait till I've forgotten the cat."
+- coup {} Et maintenant, chef ? | So what now, chief?
+- . {} Il s'appelait Protocole. | His name was Protocol.
