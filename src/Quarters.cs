@@ -13,9 +13,9 @@ public static class Quarters {
  /// Furniture against the two walls the player sees: the far one (y0) and the right one (x1).
  static void Fit(Town t,int x0,int y0,int x1,int y1,int kind){
   switch(kind){
-   case 0: t.S(680,x1-3,y0+2); t.S(680,x1-3,y0+4,1); t.S(682,x0+2,y0+2); t.S(4,x0+5,y0+7); t.S(663,x0+4,y0+8); t.S(666,x0+5,y0+5,0,false); t.Put(0,128,x0+6,y0+2); break;       // a couple
-   case 1: t.S(681,x1-3,y0+2); t.S(681,x1-3,y0+4,1); t.S(681,x1-7,y0+2); t.S(681,x1-7,y0+4,1); t.Put(0,188,x0+3,y0+1); t.S(3,x0+4,y0+7); t.S(663,x0+3,y0+8); break;                    // workers
-   case 2: t.S(206,x1-3,y0+3); t.S(206,x0+4,y0+3); t.S(220,x1-2,y0+7); t.S(2061,x0+2,y0+6); t.S(5,x0+7,y0+2); break;                                                                 // poor
+   case 0: t.S(680,x1-3,y0+1); t.S(680,x1-3,y0+3,1); t.S(682,x0+2,y0+1); t.S(4,x0+5,y0+7); t.S(663,x0+4,y0+8); t.S(666,x0+5,y0+5,0,false); t.Put(0,128,x0+6,y0+2); break;       // a couple
+   case 1: t.S(681,x1-3,y0+1); t.S(681,x1-3,y0+3,1); t.S(681,x1-7,y0+1); t.S(681,x1-7,y0+3,1); t.Put(0,188,x0+2,y0+1); t.S(3,x0+4,y0+7); t.S(663,x0+3,y0+8); break;                    // workers
+   case 2: t.S(206,x1-3,y0+1); t.S(206,x0+4,y0+1); t.S(220,x1-2,y0+7); t.S(2061,x0+2,y0+6); t.S(5,x0+7,y0+2); break;                                                                 // poor
    case 3: t.S(683,x0+3,y0+2); t.S(494,x0+7,y0+6); t.S(1299,x1-3,y0+2,0,false); t.S(1302,x1-5,y0+3,0,false); t.S(5,x1-2,y0+6); t.S(5,x1-2,y0+8); t.S(2323,x0+8,y0+1); break; } }   // butcher
  static void Fence(Town t,int x0,int x1,int y,int gap0,int gap1){ for(int x=x0;x<=x1;x++) if(x<gap0||x>gap1) t.Put(3,x%2==0?143:142,x,y); }
  static void Pen(Town t,int x0,int y0,int x1,int y1,int gate){ void F(int id,int x,int y)=>t.Put(3,id,x,y); F(149,x0,y0); F(152,x1,y0); F(141,x0,y1); F(146,x1,y1); for(int x=x0+1;x<x1;x++){ F(x%2==0?151:150,x,y0); if(Math.Abs(x-gate)>1) F(x%2==0?143:142,x,y1); } for(int y=y0+1;y<y1;y++){ F(y%2==0?144:145,x0,y); F(y%2==0?148:147,x1,y); } }
@@ -73,7 +73,7 @@ public static class Quarters {
   foreach(var (box,x,y,loot) in new[]{(188,113,73,new[]{(3,2),(39,60)}),(128,118,86,new[]{(17,2),(23,2),(36,200)}),(188,128,73,new[]{(15,2),(28,1),(39,60)}),(188,129,75,new[]{(12,2),(36,400)}),(128,117,80,new[]{(16,2),(24,2),(38,120)}),(128,122,79,new[]{(13,1),(14,8),(25,8),(26,6)}),(128,124,85,new[]{(40,10),(144,4),(17,1),(3,1)})}){ var o=t.Put(0,box,x,y); foreach(var (pid,n) in loot) t.Item(o,pid,n); Chests.Add(o); }
   Many(t,false,(533,78,80),(534,84,80)); Many(t,true,(542,74,75),(542,79,75),(543,87,80),(540,74,87));
   Many(t,true,(2321,118,74),(2321,124,74),(2323,126,80),(2323,126,86),(604,120,82),(401,114,88),(402,115,86),(178,114,76));
-  foreach(int x in new[]{76,82,88}) { t.S(190,x-1,107); t.S(190,x-1,114); } t.Put(0,188,73,120); t.Put(0,188,76,121); t.S(4,84,120); t.S(663,82,121);
+  foreach(int x in new[]{76,82,88}) t.S(190,x-1,105); t.Put(0,188,73,120); t.Put(0,188,76,121); t.S(4,84,120); t.S(663,82,121);
   foreach(int x in new[]{96,102,108}) { t.S(604,x,113); foreach(int k in new[]{-1,1}){ t.S(666,x+k,111,0,false); t.S(663,x+k,115,0,false); } } Many(t,true,(682,93,107),(2320,98,106),(194,110,107),(5,92,121));
   Many(t,true,(591,118,109),(591,118,115),(15,126,109),(2323,126,117),(11,122,106)); t.Put(0,128,115,106);
   foreach(var (x,y) in new[]{(80,84),(101,84),(121,84),(80,114),(101,114),(121,114),(76,98),(90,98),(104,98),(118,98),(128,98)}) t.S(141,x,y,0,false);
