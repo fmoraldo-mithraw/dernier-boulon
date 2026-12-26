@@ -4,6 +4,9 @@
 set -e; cd "$(dirname "$0")"; GAME="${1:-$FALLOUT2_DIR}"; M="$GAME/mods"; [ -f "$M/mods_order.txt" ] || { echo "Dossier de Fallout 2 ?"; exit 1; }
 # Les meubles deplaces a la main dans SHELTER (cartes du dossier mods) sont d'abord releves dans retouches/ : s'il y en a, refabriquer avant d'installer.
 if [ -d work/installe ] && [ -d "$M/dernier_boulon/maps" ]; then n=$(./bin/Debug/net8.0/town retouches "$M/dernier_boulon/maps" | tee /dev/stderr | grep -o '^[0-9]* retouche' | grep -o '^[0-9]*' || true); [ "${n:-0}" = 0 ] || { echo "Des retouches faites dans SHELTER viennent d'etre relevees : refaire ./build.sh, puis ./install.sh."; exit 2; }; fi
+# Le dossier data du jeu passe devant les mods : SHELTER y ecrit ce que sa communaute ajoute. Ce qui masque un fichier du mod est signale (et rien n'est touche).
+(cd "$GAME/data" && find . -type f ! -path './[Ss][Aa][Vv][Ee]*' ! -path './[Mm][Aa][Pp][Ss]/*' -printf '%P\n' | while read -r f; do g=$(echo "$f" | tr 'A-Z' 'a-z'); [ -f "$OLDPWD/work/game/mods/dernier_boulon/$g" ] && echo "ATTENTION : data/$f passe devant le fichier du mod"; done) || true
+L="$GAME/data/proto/critters/critters.lst"; [ -f "$L" ] && { n=$(grep -c . work/game/mods/dernier_boulon/proto/critters/critters.lst); [ "$(grep -c . "$L")" -ge "$n" ] || { echo "ARRET : $L a moins de $n personnages, le jeu planterait."; exit 3; }; }
 [ -d "$M/dernier_boulon" ] && { mkdir -p "$GAME/_anciens_mods"; mv "$M/dernier_boulon" "$GAME/_anciens_mods/dernier_boulon_$(date +%Y%m%d_%H%M%S)"; }
 cp -r work/game/mods/dernier_boulon "$M/"; grep -q '^dernier_boulon' "$M/mods_order.txt" || printf '\r\ndernier_boulon\r\n' >> "$M/mods_order.txt"
 rm -rf work/installe; mkdir -p work/installe; cp work/game/mods/dernier_boulon/maps/*.[mM][aA][pP] work/installe/; printf '%s' "$GAME" > work/installe/jeu.txt   # la reference pour les prochaines retouches
