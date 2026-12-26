@@ -15,11 +15,11 @@ Il y a trois boutons, un lecteur de badges et une petite musique douce, qui n'a 
 - . {iq -3; x(elevation(self_obj) != 1); go 1} [Appuyer sur le bouton du milieu.] | [Middle button.]
 - . {iq -3; x(elevation(self_obj) != 2); go 2} [Appuyer sur le bouton du bas.] | [Bottom button.]
 - . {} [Rester à cet étage.] | [Stay here.]
-= nobadge {&PASSE=0?1}
+= nobadge {&CHEFSE=0?1; &PASSE=0?1}
 Une voix douce sort du haut-parleur : "Pour ce niveau, un badge de visiteur est nécessaire. Veuillez vous adresser au chef de la sécurité, au niveau 1. Si vous ne le faites pas, c'est lui qui s'adressera à vous." | A gentle voice comes from the speaker: "A visitor badge is required for this level. Please apply to the head of security, on level 1. If you do not, he will apply to you."
 - accueil {} [Revenir aux boutons.] | [Back to the buttons.]
 - . {} [Sortir de l'ascenseur.] | [Step out.]
-= nobadge3 {&PASSE=0?1}
+= nobadge3 {&CHEFSE=0?1; &PASSE=0?1}
 Une voix douce sort du haut-parleur : "Ce niveau est réservé à la direction. Pour obtenir une audience, veuillez vous adresser à l'archiviste, au niveau 2, et demander le formulaire 7-B. L'attente moyenne est d'une génération." | A gentle voice comes from the speaker: "This level is reserved for management. To obtain an audience, please apply to the archivist, on level 2, and ask for form 7-B. The average wait is one generation."
 ? {&ACCES=0} Une voix douce sort du haut-parleur : "Ce niveau est réservé à la direction, et vous n'avez même pas de badge de visiteur. Veuillez d'abord en demander un au chef de la sécurité, au niveau 1. Vous pourrez ensuite solliciter une audience auprès de l'archiviste, au niveau 2. L'attente moyenne est d'une génération." | The gentle voice: "This level is reserved for management, and you don't even have a visitor badge. Please request one from the head of security, level 1. You may then apply to the archivist, level 2, for an audience. Average wait: one generation."
 - accueil {} [Revenir aux boutons.] | [Back to the buttons.]

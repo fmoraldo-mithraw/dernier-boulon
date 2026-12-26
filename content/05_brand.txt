@@ -4,10 +4,10 @@
 * chomage {$PROG>=12}
 * retour {met}
 * accueil
-= accueil {met; $PROG=0?1}
+= accueil {&CHEFSE=0?1; met; $PROG=0?1}
 Halte ! Plus un pas ! ... Bon, je vois que vous êtes déjà à l'intérieur, alors autant se présenter : Brandt, chef de la sécurité. J'ai sous mes ordres six hommes qui se partagent quatre pistolets, et on m'a demandé de vous impressionner. Dites-moi que ça marche, s'il vous plaît, il y a un micro au plafond et on m'écoute. | Halt! Not another step! ... Well, I see you're already inside, so we may as well do introductions: Brandt, head of security. I've got six men sharing four pistols, and I've been told to impress you. Tell me it's working, please, there's a microphone in the ceiling and they're listening.
 ? {&ACCUEI=1} Halte ! Plus un pas ! ... Ah non, c'est vous, la personne au Pip-Boy. Régis m'a prévenu : pour lui, quelqu'un qui porte ça est de la maison. Moi, c'est Brandt, chef de la sécurité. J'ai sous mes ordres six hommes qui se partagent quatre pistolets, et on m'a demandé de vous impressionner. Dites-moi que ça marche, s'il vous plaît, il y a un micro au plafond et on m'écoute. | Halt! Not another step! ... Oh, no, it's you, the one with the Pip-Boy. Regis told me: as far as he's concerned, anyone wearing one is family. I'm Brandt, head of security. I've got six men sharing four pistols, and I've been told to impress you. Tell me it's working, please, there's a microphone in the ceiling and they're listening.
-= retour
+= retour {&CHEFSE=0?1}
 Ah, c'est encore vous. Ne vous occupez pas de moi, je suis en train de surveiller. C'est un travail épuisant, mais comme ça ne se voit pas, personne ne me plaint. | Ah, you again. Don't mind me, I'm busy keeping watch. It's exhausting work, but since it doesn't show, nobody ever feels sorry for me.
 ? {&ALERTE=1} Vous tombez bien. Quelqu'un a essayé de forcer le lecteur de badges de mon ascenseur, et le lecteur a noté la tentative : trois sur dix. Moi, je ne vous accuse de rien. Mais le lecteur, lui, vous accuse, et il est très observateur. | Good timing. Somebody tried to force the badge reader on my elevator, and the reader graded the attempt: three out of ten. Me, I'm not accusing you of anything. The reader is, though, and it's very observant.
 ? {$BOS=6} On me dit que les paladins de là-haut ne bougent plus du tout. J'ai fait inscrire ça dans le bilan de la sécurité, au chapitre des succès. Si on vous pose la question, j'y étais, et j'ai été très calme. | I'm told the paladins up top aren't moving anymore. Not at all. I've had it entered in the security report, under successes. If anybody asks, I was there, and I was very calm.
@@ -27,7 +27,7 @@ Ah, c'est encore vous. Ne vous occupez pas de moi, je suis en train de surveille
 - badge {iq -3; &ACCES=0} Gah ? | Guh?
 - relais {&RELAIS=6} Une vache malade a fait tomber le bunker de la Confrérie. C'est moi qui l'ai fait livrer. | A sick cow brought down the Brotherhood bunker. I'm the one who had it delivered.
 - . {} Je vous laisse surveiller. | I'll let you get back to keeping watch.
-= dossier {&DOSDEM=0?1}
+= dossier {&VASCON=0?1; &DOSDEM=0?1}
 Ambitieux, je n'irais pas jusque-là. Disons que je réfléchis à l'avenir. Vasseur nous dirige depuis vingt-six ans, et elle garde aux archives un dossier sur chacun de nous. Seulement, il en existe aussi un sur elle, et celui-là, j'aimerais beaucoup le lire avant qu'elle ne le brûle. | Ambitious, I wouldn't go that far. Let's say I think about the future. Vasseur has been running us for twenty-six years, and she keeps a file on every one of us in the archives. But there's one on her too, and that one I'd very much like to read before she burns it.
 - dossier2 {} Et qu'est-ce que vous en feriez, de ce dossier ? | And what would you do with it, this file?
 - dossier_ok {$DOSSIER:=1} Ca doit pouvoir s'arranger. Vous paieriez combien ? | That can probably be arranged. What would you pay?
@@ -98,7 +98,7 @@ En super-armure ? Et ils sont combien ? ... Quatre ? Ecoutez, mes hommes ont des
 Il cesse de sourire. "Les enfants passent par le conduit derrière la cafétéria. J'y ai mis des couvertures et de l'eau, et je l'ai fait répéter deux fois en leur disant que c'était un jeu. Ca, ce n'est pas dans le manuel, et je vous serais reconnaissant de ne pas le dire au plafond." | He stops smiling. "The children go through the duct behind the cafeteria. I put blankets and water in there, and I've had them practice twice by telling them it was a game. That isn't in the manual, and I'd be grateful if you didn't mention it to the ceiling."
 - retour {} Votre secret est en sécurité avec moi. | Your secret's safe with me.
 - retour {} Je parie que vous avez vérifié si vous y passiez aussi. | I bet you checked whether you'd fit in there too.
-= chef
+= chef {&CHEFSE=0?1}
 Dites plutôt "Dirigeant Brandt", s'il vous plaît, j'ai attendu assez longtemps pour ça. Les affaires marchent très bien : le village nous achète son eau, New Reno nous achète la recette, et j'ai dû engager deux personnes pour compter l'argent. Quant à Vasseur, elle lit dans sa chambre. Elle a tout son temps, maintenant. | Make that "Overseer Brandt," please, I've waited long enough for it. Business is very good: the village buys its water from us, New Reno buys the recipe, and I've had to hire two people to count the money. As for Vasseur, she's reading in her room. She has all the time in the world now.
 - iris {$IRIS=1} Je voudrais que vous rayiez Iris Delmas du registre. | I'd like you to strike Iris Delmas off the register.
 - pass_chef {&ACCES<2} L'ascenseur me refuse encore, et je suis pourtant votre associé<^e>. | The elevator still turns me away, and I'm supposed to be your partner.
@@ -117,7 +117,7 @@ Parfait, je les fais livrer ce soir même. Et je garderai un double des reçus :
 Comme vous voudrez, voilà leur argent. Mais demandez-leur une faveur de ma part : quand ils pillent un village, qu'ils laissent nos bouteilles sur place. Les gens boivent beaucoup plus quand on leur a tout pris. | As you like, here's their money. But ask them for a favor from me: when they raid a village, they should leave our bottles where they are. People drink a lot more once everything else has been taken from them.
 - retour {iq 0} Je leur transmettrai. | I'll pass that along.
 - . {} Vous demanderez ça vous-même. Moi, je porte l'argent. | You can ask them that yourself. I just carry the money.
-= chomage
+= chomage {&CHEFSE=0?1}
 Il n'y a plus rien à surveiller, ici, depuis que tout est fini. Je continue quand même à faire ma ronde, matin et soir. C'est une question de dignité, et aussi de retraite : il me manque encore deux ans. | There's nothing left to guard here, now that it's all over. I still make my rounds, morning and evening. It's a matter of dignity, and also of pension: I'm two years short.
 ? {$PROG=16} La dirigeante est morte, et j'étais assis dans son fauteuil moins d'une heure après. Il n'y a plus de programme, plus de rapports, plus rien à diriger. C'est exactement le poste dont j'avais toujours rêvé. | The Overseer is dead, and I was sitting in her chair less than an hour later. There's no more Program, no more reports, nothing left to run. It's exactly the job I'd always dreamed of.
 ? {$PROG=13} Vous avez réussi à en faire des volontaires, et maintenant il faut les payer pour entendre ce qu'on écoutait gratuitement. Mes hommes escortent la paie jusqu'au village, toutes les semaines. Vous n'imaginez pas ce que ça me coûte de protéger de l'argent qui s'en va. | You actually turned them into volunteers, and now we have to pay to hear what we used to listen to for free. My men escort the payroll up to the village every week. You can't imagine what it does to me, guarding money that's leaving.

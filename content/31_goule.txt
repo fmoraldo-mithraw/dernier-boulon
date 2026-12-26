@@ -229,14 +229,19 @@ C'est mon ticket pour l'Abri 47. Il n'y avait que quarante-trois lits et, malgr�
 - retour {} C'était très élégant. | That was very gallant.
 = regret
 En cent soixante ans, j'ai perdu mes cheveux, mon nez et mes amis. Mais ce geste-là, personne ne me l'a pris. Je me demande seulement si elle s'en est souvenue, après. Ca me ferait plaisir de le savoir. | In a hundred and sixty years, I've lost my hair, my nose and my friends. But that gesture, nobody ever took it from me. I only wonder whether she remembered it, afterward. I'd be so glad to know.
-- . {$PROG>=1; x(global_var($PROG) < 14 or global_var($PROG) == 17 or global_var($PROG) == 18); $BILL=0?1} Il y a encore une Vasseur, dans l'abri. Je lui poserai la question. | There's still a Vasseur in the Vault. I'll ask her.
-- ment {x(global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19); $BILL=0?1} Il y avait encore une Vasseur dans l'abri, il n'y a pas longtemps. | There was still a Vasseur in the Vault, not long ago.
+- . {x(&VASCON >= 1 or global_var($DOSSIER) >= 1 or global_var($PROG) >= 10); x(global_var($PROG) < 11 or global_var($PROG) == 12 or global_var($PROG) == 13 or global_var($PROG) == 17 or global_var($PROG) == 18); $BILL=0?1} Il y a encore une Vasseur, dans l'abri. Je lui poserai la question. | There's still a Vasseur in the Vault. I'll ask her.
+- ment {x(global_var($PROG) == 11 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19); $BILL=0?1} Il y avait encore une Vasseur dans l'abri, il n'y a pas longtemps. | There was still a Vasseur in the Vault, not long ago.
+- . {x(&VASCON == 0 and global_var($DOSSIER) == 0 and global_var($PROG) < 10); $BILL=0?1} Je chercherai quelqu'un qui l'a connue. | I'll look for somebody who knew her.
 - . {} Je suis sûr<^e> qu'elle ne vous a pas oublié. | I'm sure she never forgot you.
 = dit
 Il enlève son chapeau, et une mèche part avec. "Vraiment ? Et alors, est-ce qu'elle s'en est souvenue ? Est-ce qu'elle en a parlé à quelqu'un ?" | He takes off his hat, and a lock of hair comes with it. "Really? And did she remember? Did she ever tell anybody?"
 - lettre {&CARNET=1; $BILL:=4; xp 400; karma 15} Elle a écrit dès le lendemain pour demander votre nom. Elle voulait vous remercier. | She wrote the very next day to ask your name. She wanted to thank you.
+- garde {&CHAPEA=1; $BILL:=4; xp 400; karma 15} Elle a gardé son chapeau vert jusqu'à sa mort. Personne n'a jamais su pourquoi. | She kept her green hat until she died. Nobody ever knew why.
 - verite {&CARNET=0; $BILL:=3; xp 400} Dans sa famille, on raconte qu'elle vous a bousculé. Ils en sont très fiers. | In her family, they say she shoved you aside. They're very proud of it.
 - douceur {$BILL:=4; xp 400; karma 15} Elle en a parlé toute sa vie. | She talked about it all her life.
+= garde
+"Jusqu'à sa mort ?" Il touche le bord de son propre chapeau, avec deux doigts. "Et elle n'a dit à personne pourquoi elle y tenait ? Moi, je le sais. Elle l'avait sur la tête le jour où quelqu'un l'a laissée passer." Il sourit avec précaution, pour ne rien perdre. "Alors nous sommes deux à y avoir pensé." | "Until she died?" He touches the brim of his own hat with two fingers. "And she never told anybody why she was so attached to it? I know why. She was wearing it the day somebody let her go first." He smiles carefully, so as not to lose anything. "Then there were two of us thinking about it."
+- retour {iq 0} Oui, monsieur. Tous les deux. | Yes, sir. Both of you.
 = lettre
 "Le lendemain ?" Il s'assoit, et c'est sans doute la première fois depuis longtemps. "Alors elle m'a cherché. Moi, j'étais dans la file, à vingt mètres de la porte." Il plie son mouchoir en quatre. "Je m'appelle Edouard. Je sais bien qu'elle ne le lira pas, mais je suis content de l'avoir dit à quelqu'un." | "The next day?" He sits down, probably for the first time in a long while. "So she looked for me. And I was in the line, twenty yards from the door." He folds his handkerchief in four. "My name is Edward. I know she won't read it, but I'm glad I told somebody."
 - retour {iq 0} Enchanté<^e>, Edouard. | Pleased to meet you, Edward.

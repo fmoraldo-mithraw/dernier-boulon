@@ -21,7 +21,7 @@ Non, civil. Je suis un homme. A l'intérieur. Mais c'est une erreur que l'on fai
 C'est une super-armure, civil. Son poids nous rappelle notre devoir envers les faibles, et son casque nous évite de les entendre quand ils se plaignent. Nos fondateurs avaient pensé à tout. | This is power armor, civilian. Its weight reminds us of our duty to the weak, and its helmet spares us from hearing them when they complain. Our founders thought of everything.
 - quelle {} Et cette technologie, qu'est-ce que c'est ? | And this technology, what is it?
 - . {} Je voulais seulement dire que c'est un joli casque. | I only meant to say that it's a nice helmet.
-= quelle
+= quelle {&CHERCH=0?1}
 Nos appareils captent des micros, un réacteur et une pompe, au nord d'ici, sous les collines. C'est donc un abri Vault-Tec, et il est encore en activité. Seulement, nous ne savons pas où se trouve l'entrée. Imaginez les dégâts si un tel savoir tombait entre de mauvaises mains ! | Our instruments are picking up microphones, a reactor and a pump, north of here, under the hills. So it's a Vault-Tec Vault, and it is still operating. Only, we do not know where the entrance is. Imagine the damage if such knowledge fell into the wrong hands!
 - mains {} Et entre vos mains à vous, que deviendrait-il ? | And in your hands, what would become of it?
 - offre {} Et l'adresse de cet abri, vous la paieriez combien ? | What would you pay for this Vault's address?
@@ -35,7 +35,7 @@ Entre nos mains, il ne servira plus jamais à personne, civil. Nous le mettrons 
 Certainement. Donnez-leur une pompe aujourd'hui, et demain ils en voudront une deuxième. Ensuite, leurs voisins en voudront une aussi. C'est exactement de cette façon que la dernière guerre a commencé. | Certainly. Give them one pump today, and tomorrow they'll want a second. Then their neighbors will want one too. That is exactly how the last war started.
 - offre {} Admettons. Et vous paieriez combien pour l'adresse ? | Let's say so. And what would you pay for the address?
 - . {} C'est une façon de voir les choses. | That's one way of looking at it.
-= offre {&OFFRED=0?1}
+= offre {&CHERCH=0?1; &OFFRED=0?1}
 A sa ceinture, un détecteur grésille tout seul. "A qui nous conduira jusqu'à cet abri, la Confrérie offre mille dollars, une armure de combat et sa reconnaissance éternelle. Pour l'argent et l'armure, il faudra signer à l'armurerie. Pour la reconnaissance, ma parole suffit." | On his belt, a detector crackles away by itself. "To whoever leads us to that Vault, the Brotherhood offers one thousand dollars, a suit of combat armor and its eternal gratitude. For the money and the armor, you will have to sign at the armory. For the gratitude, my word is enough."
 = offre2
 "Comme vous voudrez, civil. Notre offre tient toujours : mille dollars, une armure de combat et la reconnaissance éternelle de la Confrérie, à qui nous conduira jusqu'à cet abri." Le détecteur grésille à sa ceinture, et il lui donne une tape distraite. | "As you wish, civilian. Our offer still stands: one thousand dollars, a suit of combat armor and the eternal gratitude of the Brotherhood, to whoever leads us to that Vault." The detector crackles on his belt, and he gives it an absent-minded slap.
@@ -133,7 +133,7 @@ Il pose sa main sur l'appareil, et la tienne se retrouve coincée dessous. "Ce d
 = caisse {$BOS:=5; xp 1000; caps 500; karma 20; vanish}
 Il fait sauter les scellés, ouvre la caisse et reste longtemps immobile. "Il y en a quatre mille. Coniques, en carton, avec un élastique." Il referme le couvercle avec un profond respect. "Le Manuel les classera comme casques légers, de fonction inconnue. La mission est accomplie. Escouade, on rentre !" | He breaks the seals, opens the crate and stands still for a long time. "There are four thousand of them. Conical, made of cardboard, with an elastic band." He closes the lid again with deep respect. "The Manual will list them as light helmets, function unknown. The mission is accomplished. Squad, we're going home!"
 - . {} N'en portez jamais deux à la fois. | Never wear two of them at the same time.
-= retour
+= retour {&CHERCH=0?1}
 Vous revoilà, civil. Nous cherchons toujours cet abri. Quelque chose vous serait-il revenu en mémoire ? | You again, civilian. We are still looking for that Vault. Has something come back to you?
 ? {x(global_var(565) >= 4)} Civil, j'ai reçu un message du frère Matthew, de San Francisco. Il dit que vous lui avez rapporté des plans, et il reconnaît y avoir jeté un oeil. Un membre de la Confrérie, LIRE des plans ! Je ne lui ai pas répondu. Mais j'ai relu son message trois fois. Il a l'air content. | Civilian, I received a message from Brother Matthew, in San Francisco. He says you brought him some plans, and he admits to having taken a look at them. A member of the Brotherhood, READING plans! I did not answer him. But I reread his message three times. He sounds happy.
 % Est-ce que ce sera tout, civil ? | Will that be all, civilian?

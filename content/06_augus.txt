@@ -42,7 +42,7 @@ C'est écrit dans le règlement : "Toute expérience doit être approuvée par l
 Oui, une vieille histoire. Il y a vingt-quatre ans, on m'a fait approuver le Protocole 9 pour un village qui s'appelle Bonne-Entente. Quand j'ai demandé ce que c'était, on m'a répondu que le village déménageait. Je n'ai plus jamais eu de leurs nouvelles, et depuis, je me demande où ils sont allés. | Yes, an old story. Twenty-four years ago, they had me approve Protocol 9 for a village called Harmony. When I asked what that was, I was told the village was moving away. I never heard from those people again, and ever since, I've been wondering where they went.
 - demande_ok {$LOG:=1; area $A_BE; xp 50} Je peux aller voir sur place, si vous voulez. | I can go and have a look, if you like.
 - . {} Il vaut parfois mieux ne pas savoir. | Sometimes it's better not to know.
-= demande_ok
+= demande_ok {&VASCON=0?1}
 Vous feriez ça ? C'est au sud de Dernier Boulon, tenez, je vous le marque sur votre carte. Il y avait là-bas un observateur qui tenait un journal pour nous. Rapportez-le-moi, s'il existe encore. Vasseur m'a donné sa parole que tout s'était bien passé, et elle me l'a donnée sans que je la demande. C'est ce qui m'inquiète. | You'd do that? It's south of Last Bolt. Here, I'll mark it on your map. There was an observer there who kept a log for us. Bring it to me, if it still exists. Vasseur gave me her word that everything had gone well, and she gave it without my asking. That's what worries me.
 - retour {iq 0} Je le trouverai. | I'll find it.
 - dem_peur {} Et si ce journal vous donne tort ? | And what if that log proves you wrong?
@@ -59,7 +59,7 @@ Il lit longtemps, sans sauter une ligne. "On m'avait dit qu'ils déménageaient.
 - retour {iq 0; $PROG<11} Je porterai votre vote à Vasseur. | I'll carry your vote to Vasseur.
 - retour {iq 0; karma 5} Vous ne pouviez pas savoir. | You couldn't have known.
 - retour {iq 0} Vous auriez pu demander. | You could have asked.
-= cle
+= cle {&VASCON=0?1}
 La clé de l'armoire où Vasseur range ses dossiers ? Je l'ai, oui. Brandt est déjà venu me la demander, avec un sachet de bonbons, comme si j'avais six ans. Pourquoi est-ce que je vous la donnerais, à vous ? | The key to the cabinet where Vasseur keeps her files? Yes, I have it. Brandt has already been to ask me for it, with a bag of candy, as if I were six. Why would I give it to you?
 ~ cle_ok/cle_non 14 10 {} Parce qu'un comité d'éthique devrait laisser lire les dossiers, au moins une fois. | Because an ethics committee ought to let somebody read the files, at least once.
 - cle_ok {i125>=1; take 125 1} J'ai mieux que des bonbons. J'ai une bouteille. | I have something better than candy. I have a bottle.

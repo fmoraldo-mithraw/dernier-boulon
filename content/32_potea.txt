@@ -14,7 +14,7 @@ Quelle heure est-il ? ... Non, ne me le dites pas, finalement. J'aime mieux croi
 ~ corde/corde_non 8 0 {m6=0} [Couper la corde pendant qu'ils comptent la file.] | [Cut the rope while they're counting the people in line.]
 - corde {m6=1} [Couper la corde. Plus personne ne surveille la file.] | [Cut the rope. Nobody's watching the line anymore.]
 - . {} Bon courage. Tenez-vous droit. | Good luck. Stand up straight.
-= qui
+= qui {&POTSOU=0?1; &POTNOM=0?1}
 Mais rien du tout, c'est une erreur ! Ils cherchent un certain Morel, qui leur doit cent cinquante dollars, et moi, je m'appelle Fulbert. Morel, c'est mon voisin. Je leur ai montré sa maison, je leur ai même dit où il cachait la clé. Ils m'ont répondu que j'étais plus près. | Nothing at all, it's a mistake! They're after a man named Morel, who owes them a hundred and fifty dollars, and I'm Fulbert. Morel's my neighbor. I showed them his house, I even told them where he hides the key. They said I was closer.
 - retour {} Vous avez dénoncé votre voisin, quoi. | So you turned in your neighbor.
 - qui_porte {} Et vous, vous l'auriez montrée, votre maison ? | And would you have shown them your own house?
@@ -27,7 +27,7 @@ Il baisse les yeux vers la corde. "J'ai montré la sienne sans même réfléchir
 La capitaine Prudence les regarde longtemps, avec un air sérieux, mais elle les tient à l'envers. Je crois qu'elle ne sait pas lire. Je n'ai pas osé le lui faire remarquer, elle avait l'air tellement contente de son coup de tampon. | Captain Prudence looks at them for a long time, very serious, but she holds them upside down. I don't think she can read. I didn't dare point it out, she looked so pleased with her stamp.
 - retour {} Alors quelqu'un pourrait lui lire le vôtre. | Then somebody could read yours to her.
 - . {} Bon courage, monsieur Morel. | Good luck, Mister Morel.
-= demain
+= demain {&POTMOR=0?1}
 On me fusille demain matin. C'est un petit jeune, Colin, qui doit s'en occuper, c'est son examen. Il est venu me voir, il était très gêné, et il m'a demandé si je préférais être de face ou de dos. Je lui ai répondu que je préférais jeudi. | They're shooting me tomorrow morning. A youngster named Colin is supposed to take care of it, it's his exam. He came to see me, he was very embarrassed, and he asked me whether I'd rather face forward or backward. I told him I'd rather it were Thursday.
 ? {$APPR=3} On me fusille demain matin. C'est le petit Colin qui devait s'en charger, mais il est parti, alors ce sera son père. Le petit était venu me demander si je préférais être de face ou de dos. Le père, lui, ne m'a rien demandé. Il a seulement pris mes mesures. | They're shooting me tomorrow morning. Young Colin was supposed to see to it, but he's gone, so it'll be his father. The boy had come to ask me whether I'd rather face forward or backward. The father didn't ask me anything. He only took my measurements.
 - q1 {} Et on est quel jour ? | And what day is it?

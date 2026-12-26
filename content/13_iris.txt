@@ -77,7 +77,7 @@ Vous faites une drôle de tête. Et vous respirez comme Basile, les matins où l
 - douce {i%FICHE>=1; take %FICHE 1; $FICHE:=4; xp 350} [Lui donner la fiche.] On s'est servi de vos rapports. Vous ne pouviez pas savoir. | [Give her the form.] They used your reports. You couldn't have known.
 - mens {$FICHE:=5; xp 200; karma -10} Rien d'important. Mais dehors, les gens ont besoin de vous. [Mentir.] | Nothing important. But out there, people need you. [Lie.]
 - . {} Je ne sais pas encore comment vous le dire. | I don't know how to tell you yet.
-= verite
+= verite {&LEOABR=0?1}
 Elle lit la fiche, puis elle la relit. "Ils ont souligné la page quatre, celle où Firmin compte son fils. C'est la meilleure phrase que j'aie jamais écrite, et c'est elle qui leur a dit quoi lui prendre." Elle plie la feuille en deux, en quatre, puis en huit. "Pendant que le petit appelait son père, moi, je cherchais un adjectif." | She reads the form, then she reads it again. "They underlined page four, the one where Firmin counts his son. It's the best sentence I ever wrote, and it's the one that told them what to take from him." She folds the sheet in two, in four, then in eight. "While that little boy was calling for his father, I was hunting for an adjective."
 - pret {} Ne restez pas ici. Venez avec moi. | Don't stay here. Come with me.
 - ver_soul {} Ce n'est pas vous qui avez souligné. | You're not the one who underlined it.
@@ -95,7 +95,7 @@ Ils ont besoin de moi ? ... C'est la première fois qu'on me le dit. Enfin, il y
 J'aimerais beaucoup. Vous savez, tous les soirs, avant de couper, je leur dis bonne nuit, et le micro ne marche que dans un sens. Je voudrais dire une phrase, une seule, à quelqu'un qui puisse me répondre. Seulement, je suis inscrite au registre de l'abri : si je sors, on viendra me rechercher. | I'd like that very much. You know, every evening before I sign off I tell them good night, and the microphone only works one way. I'd like to say one sentence, just one, to somebody who can answer me. Only, I'm on the Vault's register: if I leave, they'll come and get me.
 - attend {} Et qui le tient, ce registre ? | And who keeps this register?
 - . {} Je vais arranger ça. | I'll take care of that.
-= attend
+= attend {&VASCON=0?1}
 Il faut qu'on me raye du registre. C'est Brandt qui le tient, à la sécurité, et c'est la dirigeante Vasseur qui le signe. Elle, elle ne m'aime pas, et je reconnais qu'elle a ses raisons. Lui, il rend volontiers service à ceux qui lui ont d'abord rendu service. | Somebody has to strike me off the register. Brandt keeps it, in security, and Overseer Vasseur signs it. She doesn't like me, and I admit she has her reasons. He's always glad to do a favor for people who have done him one first.
 - retour {iq 0} Brandt ou Vasseur. Charmant choix. | Brandt or Vasseur. Lovely choice.
 - . {} Je m'en occupe. | I'll handle it.
@@ -222,7 +222,7 @@ C'est lui, c'est Firmin ! Regardez, il recompte sa caisse ! Mais il a l'air bien
 - . {i%FICHE>=1; $AVEU:=4; karma -10} Non, je n'en ai aucune idée. [Mentir.] | No, I have no idea. [Lie.]
 - . {i%FICHE=0} Non, je n'en ai aucune idée. | No, I have no idea.
 - . {} On en reparlera plus tard. | We'll talk about it later.
-= verite5
+= verite5 {&LEOABR=0?1}
 Elle lit la fiche debout, au milieu de la rue. "Vous l'aviez déjà quand on s'est parlé dans l'abri. Vous m'avez dit qu'on avait besoin de moi dehors, et je vous ai suivi<^e>." Elle replie la feuille. "Une seule phrase, choisie exactement pour la personne. Vous auriez fait une très belle carrière, chez nous." | She reads the form standing up, in the middle of the street. "You already had this when we talked in the Vault. You told me I was needed out here, and I followed you." She folds the sheet again. "A single sentence, chosen exactly for the person. You'd have had a fine career with us."
 ? {&IRMENT=0} Elle lit la fiche debout, au milieu de la rue. "Vous l'aviez déjà sur vous quand nous sommes partis, et vous ne m'avez rien dit." Elle replie la feuille. "Me laisser croire que je les protégeais, choisir le bon moment, garder la preuve dans sa poche. Vous auriez fait une très belle carrière, chez nous." | She reads the form in the middle of the street. "You already had this on you when we left, and you didn't tell me." She folds the sheet up again. "Letting me think I was protecting them, picking the right moment, keeping the proof in your pocket. You'd have had a fine career with us."
 - firmin {} Et maintenant, qu'est-ce que vous allez faire ? | And now, what are you going to do?

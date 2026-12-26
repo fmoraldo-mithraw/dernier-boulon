@@ -15,7 +15,7 @@ Vous revoilà. J'avance bien : aujourd'hui, j'ai répertorié trois casseroles, 
 + accueil,retour
 - lire {} Comment est-ce qu'on devient scribe ? | How does a person become a scribe?
 - pourquoi {x(global_var($BOS) >= 1 or global_var($BUNK) >= 1)} Si vous trouvez ce que vous cherchez, qu'est-ce que vous en ferez ? | If you find what you're looking for, what will you do with it?
-- serenite {$DOSE>=1; $DOSE!=5} Dans l'abri que vous cherchez, il y a une molécule qui rend les gens contents. | In the Vault you're looking for, there's a molecule that makes people content.
+- serenite {&CHERCH=1; $DOSE>=1; $DOSE!=5} Dans l'abri que vous cherchez, il y a une molécule qui rend les gens contents. | In the Vault you're looking for, there's a molecule that makes people content.
 - doute {} Et vous, vous y croyez, à la mission de la Confrérie ? | And you, do you believe in the Brotherhood's mission?
 - . {} Je vous laisse à votre inventaire. | I'll leave you to your inventory.
 = pourquoi
@@ -27,9 +27,9 @@ Vous voulez dire une arme qui enlève aux gens l'envie de se battre ? Mais c'est
 - . {} Il aurait moins chaud sans. | He'd be less hot without it.
 = doute
 J'y ai cru, jusqu'au jour où on m'a envoyé creuser à Bonne-Entente. La Confrérie enseigne que c'est la technologie qui tue les hommes. J'ai trouvé soixante et un corps, là-bas, et pas la moindre technologie. Seulement un formulaire, rempli correctement. | I believed in it, until the day I was sent to dig at Harmony. The Brotherhood teaches that technology is what kills people. I found sixty-one bodies there, and not the least bit of technology. Only a form, correctly filled in.
-- conseil {$BOS<3} Et si vos paladins rentraient chez eux avec autre chose que cet abri ? | What if your paladins went home with something other than that Vault?
+- conseil {&CHERCH=1; $BOS<3} Et si vos paladins rentraient chez eux avec autre chose que cet abri ? | What if your paladins went home with something other than that Vault?
 - retour {} Vous devriez noter ça quelque part. | You ought to write that down somewhere.
-= conseil
+= conseil {&APPAT=0?1}
 Ca pourrait marcher. Durance ne lit jamais rien. Si vous lui apportez une caisse sous scellés, avec un logo de Vault-Tec et un mot compliqué écrit dessus, il rentrera au bunker le plus heureux des hommes. Et moi, je pourrai peut-être enfin dormir. | That might work. Durance never reads anything. If you bring him a sealed crate, with a Vault-Tec logo and a complicated word written on it, he'll go home to the bunker the happiest of men. And maybe I'll finally be able to sleep.
 - retour {iq 0} Un logo et un mot compliqué. Ca se trouve. | A logo and a complicated word. That can be found.
 - . {} Je vais voir ce que je peux trouver. | I'll see what I can come up with.

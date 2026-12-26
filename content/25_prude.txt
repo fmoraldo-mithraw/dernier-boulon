@@ -100,12 +100,12 @@ Providence ? Personne n'a jamais osé. Ils ont mis des statues partout, et pas u
 = idiot
 Ah, vous ne savez pas lire non plus ? Alors asseyez-vous. Je crois que nous allons nous entendre. | Ah, you can't read either? Then sit down. I think we're going to get along.
 - retour {iq 0} Gah. | Guh.
-= poteau
-Lui ? Il a reçu trois rappels et il n'a pas versé un dollar. Demain matin, c'est le petit Colin qui s'en occupe, avec son fusil. C'est son examen. Si ça vous intéresse, vous pouvez rester regarder : la place assise est à dix dollars. | Him? He got three reminders and he hasn't paid a dollar. Tomorrow morning young Colin takes care of it, with his rifle. It's his exam. If you're interested, you can stay and watch: a seat is ten dollars.
-? {$APPR=3} Lui ? Il a reçu trois rappels et il n'a pas versé un dollar. Il devait servir d'examen à Colin, mais Colin nous a quittés. Demain matin, c'est donc son père qui s'en charge. Ca lui fera du bien de sortir un peu. La place assise est à dix dollars. | Him? He got three reminders and he hasn't paid a dollar. He was meant to be Colin's exam, but Colin has left us. So tomorrow morning it's his father who'll do it. It'll do him good to get out a little. A seat is ten dollars.
+= poteau {&POTSOU=0?1; &POTMOR=0?1}
+Lui ? Il nous doit cent cinquante dollars, il a reçu trois rappels et il n'a rien versé. Demain matin, c'est le petit Colin qui s'en occupe, avec son fusil. C'est son examen. Si ça vous intéresse, vous pouvez rester regarder : la place assise est à dix dollars. | Him? He owes us a hundred and fifty dollars, he got three reminders and he hasn't paid a thing. Tomorrow morning young Colin takes care of it, with his rifle. It's his exam. If you're interested, you can stay and watch: a seat is ten dollars.
+? {$APPR=3} Lui ? Il nous doit cent cinquante dollars, il a reçu trois rappels et il n'a rien versé. Il devait servir d'examen à Colin, mais Colin nous a quittés. Demain matin, c'est donc son père qui s'en charge. Ca lui fera du bien de sortir un peu. La place assise est à dix dollars. | Him? He owes us a hundred and fifty dollars, he got three reminders and he hasn't paid a thing. He was meant to be Colin's exam, but Colin has left us. So tomorrow morning it's his father who'll do it. It'll do him good to get out a little. A seat is ten dollars.
 - poteau_embauche {&AVANCE=1; c>=150; caps -150; $TROI:=2; xp 600; karma 25} Il a un patron, maintenant. Voilà son avance. [150 $] | He has an employer now. Here's his advance. [$150]
 - poteau_paie {c>=150; caps -150; $TROI:=2; xp 400; karma 20} Voilà cent cinquante dollars, pour payer ses trois rappels. | Here's a hundred and fifty dollars, to pay for his three reminders.
-~ poteau_nom/poteau_non 14 -10 {} J'ai lu son formulaire. Vous êtes sûre d'avoir attaché le bon ? | I read his form. Are you sure you tied up the right man?
+~ poteau_nom/poteau_non 14 -10 {&POTNOM=1} J'ai lu son formulaire. Vous êtes sûre d'avoir attaché le bon ? | I read his form. Are you sure you tied up the right man?
 - poteau_rate {c>=10; caps -10; $TROI:=4; xp 150; karma -30; fade} Une place assise. [Rester jusqu'au matin. 10 $] | One seat, please. [Stay until morning. $10]
 - . {} Je repasserai. | I'll be back.
 = poteau_paie

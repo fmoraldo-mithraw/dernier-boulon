@@ -6,7 +6,7 @@
 * accueil
 = accueil {met}
 Ne vous asseyez pas là, c'est la place d'un malade. Je suis le frère Lambert, l'infirmier. Je soigne les entorses, les engelures et les coups de soleil. En ce moment, je soigne surtout un coup de soleil. | Don't sit there, that's a patient's spot. I'm Brother Lambert, the medic. I treat sprains, frostbite and sunburn. At the moment I'm mostly treating one sunburn.
-= retour
+= retour {&NOIRES=0?1}
 Le frère Josse dort, alors parlez doucement. Il dort debout, à cause de son dos. Il dit aussi que quand il ferme les yeux, il revoit des armures noires, toutes neuves, alors il les ferme le moins possible. | Brother Josse is asleep, so keep your voice down. He sleeps standing up, because of his back. He also says that when he shuts his eyes he sees black armor again, brand new, so he shuts them as little as possible.
 % Vous vouliez autre chose ? Vous n'auriez pas mal quelque part, par hasard ? Ca me changerait. | Did you want something else? You wouldn't happen to have a pain somewhere, would you? It'd make a change for me.
 + accueil,retour
@@ -64,8 +64,8 @@ Vous n'avez rien entendu, dehors, en arrivant ? Un bruit de moteur, dans le ciel
 - qui {} Qui vous a brûlé comme ça ? | Who burned you like that?
 - pourquoi {&QUIJOS=1} Et pourquoi s'en sont-ils pris à vous ? | And why did they go after you?
 - . {} Reposez-vous, et restez à l'ombre. | Get some rest, and stay in the shade.
-= qui {&QUIJOS=0?1; $SOLE=0?1}
-C'étaient six hommes en armure noire. Des armures neuves. NEUVES, vous comprenez ? Il n'y avait pas une seule rayure dessus. Ils sont descendus d'une machine qui tenait toute seule en l'air. Nous étions en patrouille, et Aldric nous a donné l'ordre de la confisquer. | There were six men in black armor. New armor. NEW, do you understand? There wasn't a scratch on it. They came down out of a machine that hung in the air by itself. We were on patrol, and Aldric ordered us to confiscate it.
+= qui {&NOIRES=0?1; &QUIJOS=0?1; $SOLE=0?1}
+C'étaient six hommes en armure noire. Des armures neuves. NEUVES, vous comprenez ? Il n'y avait pas une seule rayure dessus, ni sur leurs fusils à plasma. Ils sont descendus d'une machine qui tenait toute seule en l'air. Nous étions en patrouille, et Aldric nous a donné l'ordre de la confisquer. | There were six men in black armor. New armor. NEW, do you understand? There wasn't a scratch on it, or on their plasma rifles. They came down out of a machine that hung in the air by itself. We were on patrol, and Aldric ordered us to confiscate it.
 - pourquoi {} Et eux, qu'est-ce qu'ils vous voulaient ? | And them, what did they want with you?
 - . {} Vous avez eu de la chance de vous en tirer. | You were lucky to get out of it.
 = aldric {&JOSSE:=1; xp 150}

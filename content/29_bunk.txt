@@ -27,7 +27,7 @@ Encore vous, civil ? Nous interrogeons toujours ce réveil, et il n'a rien avou�
 + accueil,retour
 ~ reveil/reveil_non 10 0 {&REVEIL=0} [Reprendre le réveil pendant qu'il regarde ailleurs.] | [Take back the alarm clock while he's looking the other way.]
 - . {} Je circule, je circule. | I'm moving along, I'm moving along.
-= radio
+= radio {&CHERCH=0?1}
 Parce que nos appareils captent un bourdonnement sous cette colline. C'est peut-être un abri souterrain. C'est peut-être aussi une très grosse abeille. Dans les deux cas, la Confrérie veut être la première à le savoir. | Because our instruments pick up a humming under this hill. It may be an underground Vault. It may also be a very large bee. Either way, the Brotherhood wants to be the first to know.
 - qui {$BOS<3; x(global_var(694) != 5)} Et si quelqu'un savait ce qu'il y a là-dessous ? | And what if somebody knew what was down there?
 - . {} Alors bonne chasse, paladin. | Happy hunting.
@@ -160,7 +160,7 @@ Ah, vous revoilà. Le Conseil a longuement débattu de votre cas. L'Ancien Taill
 = idiot
 "Gah." Il répète le mot avec soin et l'écrit dans son registre. "Le Conseil vous a entendu<^e>. L'Ancien Taillefer se déclare tout à fait d'accord avec vous. C'est la première fois depuis sa mort qu'il prend parti." | "Guh." He repeats the word carefully and writes it in his ledger. "The Council has heard you. Elder Taillefer declares himself in complete agreement with you. It's the first time since his death that he's taken a side."
 - retour {iq 0} Gah. | Guh.
-= soleil
+= soleil {&NOIRES=0?1}
 Le frère Josse a un coup de soleil. Le Conseil a examiné son cas, de loin. Des hommes en armure noire, sortis du ciel, cela n'existe pas : nous l'avons voté. L'Ancien Rouvre dit d'ailleurs qu'il a vu pire. L'Ancien Taillefer, lui, est dans un état bien pire, et il ne se plaint pas. Nous avons donc recommandé un chapeau. | Brother Josse has a sunburn. The Council examined his case, from a distance. Men in black armor, coming down out of the sky, do not exist: we voted on it. Elder Rouvre says he's seen worse, by the way. Elder Taillefer is in a much worse state himself, and he doesn't complain. We therefore recommended a hat.
 ~ voix/voix_non 8 0 {} [Te glisser derrière le fauteuil de Taillefer et parler à sa place.] | [Slip behind Taillefer's chair, and speak for him.]
 - retour {} A trente mètres sous terre, le soleil tape fort. | The sun sure hits hard, a hundred feet underground.

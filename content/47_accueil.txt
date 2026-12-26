@@ -3,14 +3,14 @@
 * fin {$PROG>=12; $PROG!=13; $PROG!=17; $PROG!=18}
 * retour {met}
 * accueil
-= accueil {met; &ACCUEI:=1; $PROG=0?1; xp 50}
+= accueil {&CHEFSE=0?1; met; &ACCUEI:=1; $PROG=0?1; xp 50}
 Bonjour, et bienvenue à l'Abri 47 ! Excusez l'armure, c'est la tenue réglementaire quand on reçoit de la visite. Il s'arrête en apercevant ton poignet. "Mais... c'est un Pip-Boy que vous avez là ! Alors vous êtes de la maison, il fallait le dire ! Allez voir Brandt, le chef de la sécurité : c'est lui qui s'occupe des nouveaux arrivants. Vous le trouverez à ce niveau, près de l'infirmerie." | Hello, and welcome to Vault 47! Pardon the armor, it's what regulations require when we have visitors. He stops when he notices your wrist. "But... that's a Pip-Boy you've got there! Then you're one of us, you should have said so! Go and see Brandt, the head of security: he's the one who takes care of new arrivals. You'll find him on this level, near the infirmary."
 - maison {} Et si je n'avais pas eu de Pip-Boy ? | And what if I hadn't had a Pip-Boy?
 - brandt {} Il est comment, ce Brandt ? | What's he like, this Brandt?
 - visites {} Vous recevez beaucoup de visites ? | Do you get many visitors?
 - . {iq 0} Merci, je vais aller le voir. | Thanks, I'll go and see him.
 - . {iq -3} Gah ? | Guh?
-= retour {&PASSE=0?1}
+= retour {&CHEFSE=0?1; &PASSE=0?1}
 Ah, voilà quelqu'un de la maison ! Alors, vous vous y retrouvez un peu, dans nos couloirs ? | Ah, here's one of our own! So, are you finding your way around our corridors?
 ? {&ACCES=0; $PROG<10} Ah, voilà quelqu'un de la maison ! Vous avez pu voir Brandt ? Il lui faut quelques papiers pour vous donner un badge, mais avec un Pip-Boy au poignet, ça devrait aller tout seul. | Ah, here's one of our own! Did you get to see Brandt? He needs a few papers before he can give you a badge, but with a Pip-Boy on your wrist it should be a breeze.
 % Je peux vous renseigner sur autre chose ? C'est la première fois qu'on me pose des questions, je suis très content. | Can I help you with anything else? It's the first time anyone has asked me questions, I'm delighted.

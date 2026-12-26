@@ -240,7 +240,7 @@ Tout au sud, de l'autre côté des montagnes. C'est tellement secret qu'ils ont 
 = abri
 Basile m'a raconté. Des gens enfermés depuis cent soixante ans, qui n'ont jamais rien pu acheter ! Tu te rends compte ? Quarante-trois clients, tous neufs, à deux pas de ma boutique ! Dis-moi, toi qui les as vus... ils chaussent du combien ? | Basile told me. People who've been locked up for a hundred and sixty years, and never got to buy anything! Can you imagine? Forty-three customers, all brand new, two steps from my store! Tell me, you've seen them... what shoe size do they take?
 ? {x(global_var($PROG) == 14 or global_var($PROG) == 19)} Quarante-trois clients à deux pas de ma boutique, et ils sont morts sans m'avoir rien acheté. Ne me regarde pas comme ça. J'avais commandé des chaussettes, moi. | Forty-three customers two steps from my store, and they died without buying a thing from me. Don't look at me like that. I'd ordered socks.
-- abri2 {$LEO=3; $PROG!=14; $PROG!=19} C'est eux qui ont attiré Léo dans les galeries. | They're the ones who lured Léo into the tunnels.
+- abri2 {$LEO=3; &LEOABR=1; $PROG!=14; $PROG!=19} C'est eux qui ont attiré Léo dans les galeries. | They're the ones who lured Léo into the tunnels.
 - abri_pied {$PROG!=14; $PROG!=19} Je n'ai pas regardé leurs pieds, Firmin. | I didn't look at their feet, Firmin.
 - retour {x(global_var($PROG) == 14 or global_var($PROG) == 19)} Tu les vendras à quelqu'un d'autre, tes chaussettes. | You'll sell your socks to somebody else.
 = abri_pied
@@ -270,7 +270,7 @@ Il recrache tout et il part en courant. On entend des cris, puis la pompe s'arr�
 - retour {iq 0} A la tienne, Firmin. | Here's to you, Firmin.
 + nouvelles
 - encre {$LETTRES=1; &ENCRE=0} Qui est-ce qui t'achète de l'encre, à Vis-à-Vis ? | Who buys ink from you, in Loggerheads?
-- avance {$TROI=1; &AVANCE=0} Au Péage, un homme va mourir pour cent cinquante dollars. | At the Tollhouse, a man is going to die over a hundred and fifty dollars.
+- avance {$TROI=1; &POTSOU=1; &POTMOR=1; &AVANCE=0} Au Péage, un homme va mourir pour cent cinquante dollars. | At the Tollhouse, a man is going to die over a hundred and fifty dollars.
 - autour {} Il y a d'autres villages, dans le coin ? | Are there other villages around here?
 - pompe {$POMP=1} Tu sais qui a réparé la pompe du village ? | Do you know who fixed the village pump?
 = aveu {$AVEU:=2; xp 800; karma 20}

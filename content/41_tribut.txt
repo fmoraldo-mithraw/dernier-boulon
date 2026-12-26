@@ -215,12 +215,12 @@ Je veux deux super-armures, ou que le poste avancé soit vide. C'est ce que j'ai
 - . {} J'y travaille. | I'm working on it.
 = preuve {&PREUVE:=2; xp 600; karma -15}
 Il regarde longtemps, sans rien dire. Puis il ouvre son carnet, il barre une ligne et il en écrit une autre. "Je vous avais mis<^e> dans la colonne des bavards. Vous venez d'en changer." Il repasse ton nom à l'encre. "Il me reste une question. Si je prends ce bunker, pour qui est-ce que je travaille ?" | He looks for a long time, without a word. Then he opens his notebook, crosses out one line and writes another. "I'd put you in the talkers' column. You've just changed columns." He goes over your name in ink. "I have one question left. If I take this bunker, who is it I'm working for?"
-- pacte_abri {$PROG>=1; x(global_var($PROG) < 12 or global_var($PROG) == 13 or global_var($PROG) == 17 or global_var($PROG) == 18); &RELAIS:=4} Pour l'Abri 47. Leur chef de la sécurité vous paiera. | For Vault 47. Its head of security will pay.
+- pacte_abri {$PROG>=1; &CHEFSE=1; x(global_var($PROG) < 12 or global_var($PROG) == 13 or global_var($PROG) == 17 or global_var($PROG) == 18); &RELAIS:=4} Pour l'Abri 47. Leur chef de la sécurité vous paiera. | For Vault 47. Its head of security will pay.
 - pacte_moi {&RELAIS:=5} Pour moi. Je veux la moitié de l'armurerie. | For me. Half the armory.
 - . {} Je vous le dirai plus tard. | I'll tell you later.
 = pour
 Je ne prends jamais rien sans savoir qui paie. Alors dites-moi : pour qui est-ce que je travaille ? | I never take anything without knowing who's paying. So tell me: who is it I'm working for?
-- pacte_abri {$PROG>=1; x(global_var($PROG) < 12 or global_var($PROG) == 13 or global_var($PROG) == 17 or global_var($PROG) == 18); &RELAIS:=4} Pour l'Abri 47. Leur chef de la sécurité vous paiera. | For Vault 47. Its head of security will pay.
+- pacte_abri {$PROG>=1; &CHEFSE=1; x(global_var($PROG) < 12 or global_var($PROG) == 13 or global_var($PROG) == 17 or global_var($PROG) == 18); &RELAIS:=4} Pour l'Abri 47. Leur chef de la sécurité vous paiera. | For Vault 47. Its head of security will pay.
 - pacte_moi {&RELAIS:=5} Pour moi. Je veux la moitié de l'armurerie. | For me. Half the armory.
 - . {} Je vous le dirai plus tard. | I'll tell you later.
 = pacte_abri

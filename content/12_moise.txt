@@ -26,7 +26,7 @@ Oui, je suis toujours là. Où veux-tu que j'aille ? Tous les gens que je connai
 - journal {$LOG=1} Il paraît qu'un observateur tenait un journal, ici. | I hear an observer was keeping a log here.
 + retour
 - clef {x((global_var($ONCE) bwand 512) != 0); fresh 21} La dirigeante m'a donné la clé de ta chambre. | The Overseer gave me the key to your room.
-- croise {x(party_member_obj(%IRISPID) != 0); fresh 22} Iris écrivait des rapports, elle aussi. [La présenter.] | Iris used to write reports too.
+- croise {&MOICHA=1; x(party_member_obj(%IRISPID) != 0); fresh 22} Iris écrivait des rapports, elle aussi. [La présenter.] | Iris used to write reports too.
 + accueil,retour
 - . {} Je vais jeter un oeil dans le village. | I'm going to have a look around the village.
 = quoi {&CAFE=0?1}
@@ -42,7 +42,7 @@ Oui. J'ai commencé par les plus lourds, tant que j'avais des forces. Les enfant
 Cette nuit-là, on m'avait dit de dormir dehors. Je n'ai pas demandé pourquoi. Il faisait doux, et j'ai pensé que c'était gentil de leur part. | That night, I'd been told to sleep outside. I didn't ask why. It was mild out, and I thought it was kind of them.
 - chambre {} Qui t'avait dit de dormir dehors ? | Who told you to sleep outside?
 - retour {} [Ne rien répondre.] | [Say nothing.]
-= chambre {&CHAMOI=0?1}
+= chambre {&MOICHA=0?1; &CHAMOI=0?1}
 Tout ça vient des gens de l'abri. J'étais leur observateur. Ils ne nous faisaient rien, je devais seulement noter ce que je voyais. En échange, ils me gardaient une chambre, avec l'eau chaude. Un jour, les autres ont trouvé les micros. Je l'ai signalé, puisque c'était mon travail. Quelques jours après, ils étaient morts. Ca fait vingt-quatre ans que j'attends la clé. | It all comes from the people in the Vault. I was their observer. They did nothing to us, I only had to write down what I saw. In exchange, they were keeping me a room, with hot water. One day, the others found the microphones. I reported it, since that was my job. A few days later, they were dead. I've been waiting for the key for twenty-four years.
 ? {x((global_var($ONCE) bwand 2097152) != 0)} Tout ça vient des gens de l'abri. J'étais leur observateur. Ils ne nous faisaient rien, je devais seulement noter ce que je voyais. En échange, ils me gardaient la chambre dont tu m'as apporté la clé. Un jour, les autres ont trouvé les micros. Je l'ai signalé, puisque c'était mon travail. Quelques jours après, ils étaient morts. | It all comes from the people in the Vault. I was their observer. They did nothing to us, I only had to write down what I saw. In exchange, they were keeping me the room you brought me the key to. One day, the others found the microphones. I reported it, since that was my job. A few days later, they were dead.
 - journal {$LOG=1} Alors l'observateur, c'était toi. Et ton journal ? | So the observer was you. What about your log?
@@ -56,8 +56,8 @@ Il est sous une planche, chez moi, enveloppé dans une nappe. C'est toujours tro
 + journal,journal2
 - donne {c>=300; caps -300} Voilà trois cents dollars. | Here's three hundred dollars.
 - promis {karma -10; x((global_var($ONCE) bwand 2097152) == 0)} La dirigeante m'a dit que ta chambre était prête. [Mentir.] | The Overseer told me your room was ready. [Lie.]
-~ verite/refus_noms 14 10 {} Ils t'ont utilisé, puis oublié. Laisse au moins quelqu'un lire leurs noms. | They used you, then forgot you. At least let somebody read their names.
-- refus {} Tu as tué soixante et une personnes pour avoir l'eau chaude. | You killed sixty-one people to get hot water.
+~ verite/refus_noms 14 10 {&MOICHA=1} Ils t'ont utilisé, puis oublié. Laisse au moins quelqu'un lire leurs noms. | They used you, then forgot you. At least let somebody read their names.
+- refus {&MOICHA=1} Tu as tué soixante et une personnes pour avoir l'eau chaude. | You killed sixty-one people to get hot water.
 - . {} Je reviendrai. | I'll come back.
 = refus
 Je n'ai tué personne. J'ai rempli un formulaire et je l'ai envoyé. C'est tout ce que j'ai fait. Celui qui l'a lu a dû dire la même chose, et celui qui a signé aussi. Je ne veux plus en parler. | I didn't kill anybody. I filled out a form and I sent it. That's all I did. The one who read it must have said the same thing, and so must the one who signed it. I don't want to talk about it anymore.
