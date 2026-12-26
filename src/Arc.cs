@@ -760,6 +760,24 @@ public static partial class Make {
   R(71,100,98,3,"BOCARMI","hmlthr",8); foreach(var (x,y,a,g) in new[]{(96,104,"nmlthr",7),(106,102,"nmlthr",8),(110,94,"hmmetl",8),(92,96,"hmlthr",7),(104,90,"nmlthr",8),(112,104,"hmlthr",7)}) R(71,x,y,(x+y)%6,"BOCOUPE",a,g);
   foreach(var (x,y) in new[]{(84,112),(88,114),(86,110)}){ var o=Person(c,0,s,10,x,y,(x+y)%6,0,"BOBETE"); } }
  /// The forward post of the Brotherhood on the caravan road: two paladins in power armor and an initiate in combat armor, heavily armed.
+ /// The blue box of Church-City. Fallout 2 keeps the prototype of the first game's police box but not its picture ("unused art"):
+ /// the mod draws one, in the game's own perspective (a steep side and a shallow front), with the game's palette.
+ static void Cabin(){ string real=Path.Combine(Environment.GetEnvironmentVariable("FALLOUT1_ART")??"../f1","art/scenery/tardis.frm");
+  // Fabien owns Fallout 1: its own picture, taken from his copy by tools/undat1.py, is used when it is there (it never goes into git).
+  if(File.Exists(real)){ GameList.Write(Fs,"art/scenery/tardis.frm",File.ReadAllBytes(real),false,true); Say("cabin: the picture of Fallout 1"); return; }
+  uint[] pal=T.Art.PaletteArgb; const int W=41,HH=100; var px=new byte[W*HH];
+  byte Near(int r,int g,int b){ int best=1; long d=long.MaxValue; for(int i=1;i<229;i++){ uint c=pal[i]; int dr=(int)((c>>16)&255)-r,dg=(int)((c>>8)&255)-g,db=(int)(c&255)-b; long e=dr*dr+dg*dg+db*db; if(e<d){d=e;best=i;} } return (byte)best; }
+  void Dot(int x,int y,byte c){ if(x>=0&&x<W&&y>=0&&y<HH) px[y*W+x]=c; }
+  byte front=Near(34,62,150),side=Near(22,40,104),top=Near(52,86,176),edge=Near(14,24,66),glass=Near(196,206,214),dim=Near(120,132,150),black=Near(12,12,16),white=Near(230,230,230),lamp=Near(236,226,150);
+  bool Panel(int u,int v,int c0,int c1,int c2,int c3,out bool rim){ rim=false; foreach(var (a,b) in new[]{(12,24),(28,40),(44,56),(59,67)}) if(v>=a&&v<=b&&((u>=c0&&u<=c1)||(u>=c2&&u<=c3))){ rim=v==a||v==b||u==c0||u==c1||u==c2||u==c3; return true; } return false; }
+  // the top: a parallelogram, a little wider than the walls
+  for(int y=8;y<30;y++) for(int x=0;x<W;x++){ double u=x-1,v=y-21; double s=(u*-10-v*14)/(24*-10-6*14.0), t2=(24*v-6*u)/(24*-10-6*14.0); if(s>=-0.04&&s<=1.04&&t2>=-0.04&&t2<=1.04) Dot(x,y,top); }
+  // the front, along the shallow line, then the side, along the steep one
+  for(int u=0;u<24;u++) for(int v=0;v<70;v++){ int x=1+u,y=21+u/4+v; byte c=front; if(u==0||v==0||v==69) c=edge; else if(v>=3&&v<=8) c=(v>=5&&v<=6&&u>3&&u<21&&u%2==0)?white:black; else if(Panel(u,v,3,10,13,21,out bool rim)) c=rim?edge:(v<26?glass:front); if(u==12&&v>9) c=edge; if(u==14&&v>=40&&v<=42) c=white; Dot(x,y,c); }
+  for(int u=0;u<14;u++) for(int v=0;v<70;v++){ int x=25+u,y=27-u*10/14+v; byte c=side; if(u==0||u==13||v==0||v==69) c=edge; else if(v>=3&&v<=8) c=black; else if(Panel(u,v,2,5,8,11,out bool rim)) c=rim?edge:(v<26?dim:side); Dot(x,y,c); }
+  // the lamp
+  for(int y=6;y<14;y++) for(int x=19;x<23;x++) Dot(x,y,y<8?edge:lamp);
+  GameList.Write(Fs,"art/scenery/tardis.frm",FrmPicture.Pack(px,W,HH,0,6,0,0),false,true); Say("cabin drawn"); }
  /// Church-City: the keeper, the heretic, the sexton, and ten faithful, six of them in the pews.
  public static void ChurchFolk(Town c){ const int VILLAGE=234; int s=c.M.EnteringTile;
   Look(Person(c,0,s,65,105,97,4,VILLAGE,"BOHORAC"),"nmoldd"); Look(Person(c,0,s,65,104,94,1,VILLAGE,"BOTIBER"),"nmbrlp"); Look(Person(c,0,s,66,126,112,4,VILLAGE,"BOCLEME"),"nfpeas");
