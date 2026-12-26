@@ -7,7 +7,7 @@ print('=== Vol'); go(182,101,107,2); meet("Durance",2); pick('De quelle technolo
 go(174,103,98,2); meet('Gaspard',2); pick('panne de courant'); pick('Dans cinq'); pick('professionnels'); usex(142,110,2,(2<<24)|553); shot('h0'); pick("[Profiter du noir pour prendre le Coeur d'écoute.]"); pick('sans courir'); gv(658,4); meet('Vasseur',2); pick('Reposez')
 usex(142,110,2,(2<<24)|553); pick('Partir')
 go(182,101,107,2); meet("Durance",2); pick('Rappelez'); pick("Coeur d'écoute"); pick('Il vous écoute encore'); time.sleep(3); vis(2,"Pala","Scribe"); go(173,72,103,0); gv(672,7); gv(685,18); meet('Basile',0); pick('Quoi de neuf'); pick('Comment va'); leave()
-go(174,134,111,2); meet('Vasseur',2); leave(); f=[p for p in folk(2) if p[0]=='Résident']; [cmd(f'talk {h(f[0][1],f[0][2])} 2',wait=1) for _ in range(3)]
+go(174,134,111,2); meet('Vasseur',2); leave(); f=[p for p in folk(2) if p[0]=="Locataire de l'abri"]; [cmd(f'talk {h(f[0][1],f[0][2])} 2',wait=1) for _ in range(3)]
 print('=== Rancon'); cmd('setg 672 1','setg 685 1','setg 658 4','give 607 1'); cmd('inv'); meet('Vasseur',2); pick("J'ai trouvé votre Coeur par"); leave(); gv(658,5)
 print('=== Trahison'); cmd('setg 658 0'); meet('Vasseur',2); pick('autre chose'); pick("Confrérie de l'Acier"); pick('je vous les amenais'); pick('étudieriez'); pick('chambre'); pick('inviter'); gv(658,3)
 go(182,101,107,2); meet("Durance",2); pick('Rappelez'); pick("Sous l'usine de Dernier Boulon."); pick('Ils ont de belles voix.'); time.sleep(3); vis(2,"Pala","Scribe"); gv(672,9)
