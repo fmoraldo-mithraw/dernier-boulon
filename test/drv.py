@@ -50,7 +50,7 @@ def folk(e):
     import io,contextlib
     with contextlib.redirect_stdout(io.StringIO()): t=cmd(f'who {e}')
     return [(m[0],int(m[1]),int(m[2]),int(m[3]),int(m[4])) for m in re.findall(r'\[T\] (.*?) tile \d+ \((\d+),(\d+)\) dead (\d) hidden (\d)',t)]
-BYE=re.compile(r"au revoir|laisse|plus tard|m'en vais|repasser|bonne |bon courage|\\[partir|\\[rester|bye|leave",re.I)
+BYE=re.compile(r"au revoir|laisse|plus tard|m'en vais|repasser|bonne |bon courage|\[partir|\[rester|bye|leave",re.I)
 def leave():
     """ferme la conversation : la derniere reponse, ou celle qui ressemble a un au revoir si on tourne en rond"""
     if not OPEN[0]: return
