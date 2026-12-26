@@ -35,7 +35,7 @@ public static class Retouch {
  public static void Test(string map,string tmp){ string ea=Path.Combine(tmp,"edite"),ba=Path.Combine(tmp,"base"); Environment.SetEnvironmentVariable("RETOUCHES_DIR",Path.Combine(tmp,"retouches")); if(Directory.Exists(tmp)) Directory.Delete(tmp,true); Directory.CreateDirectory(ea); Directory.CreateDirectory(ba);
   string n=Path.GetFileName(map); byte[] raw=File.ReadAllBytes(map); File.Copy(map,Path.Combine(ba,n)); var m=FalloutMapIO.ReadBytes(raw,T.Db.SubtypeOf);
   m.EnteringTile=BuildingGeometry.Tile(90,100); m.EnteringRotation=4; var g=m.Objects[0].Where(o=>PidUtil.IsExitGrid(o.Pid)).Take(11).ToList(); var last=g[10]; foreach(var o in g.Take(10)) m.RemoveObject(o); last.Tile=BuildingGeometry.Tile(95,101); last.Data[1]=-2;
-  File.WriteAllBytes(Path.Combine(ea,n),FalloutMapIO.WriteBytes(m)); Collect(ea,ba); var r=FalloutMapIO.ReadBytes(raw,T.Db.SubtypeOf); Apply(r,n);
+  File.WriteAllBytes(Path.Combine(ea,n),FalloutMapIO.WriteBytes(m,T.Db.SubtypeOf)); Collect(ea,ba); var r=FalloutMapIO.ReadBytes(raw,T.Db.SubtypeOf); Apply(r,n);
   bool ok=r.EnteringTile==m.EnteringTile&&r.EnteringRotation==4&&r.EnteringElevation==m.EnteringElevation&&Exits(r,0).OrderBy(x=>x).SequenceEqual(Exits(m,0).OrderBy(x=>x))&&r.Objects.Select(l=>l.Count).SequenceEqual(m.Objects.Select(l=>l.Count));
   Console.WriteLine("ESSAI "+(ok?"OK":"RATE")+" grilles "+Exits(r,0).Count()+" / "+Exits(m,0).Count()); }
  static long Dist(int a,int b){ long dx=BuildingGeometry.Hx(a)-BuildingGeometry.Hx(b),dy=BuildingGeometry.Hy(a)-BuildingGeometry.Hy(b); return dx*dx+dy*dy; }
