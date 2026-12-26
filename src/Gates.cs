@@ -10,18 +10,18 @@ public static class Gates {
  // The engine reads the number of the hex the player left by again while it loads the next map: if there is a grid on it there too, it takes
  // it for a new exit and forgets where to put him. So a grid never has the number of a grid of the map it leads to: those of the Zero stand two hexes further in.
  public static readonly Dictionary<string,Place> Of=new Dictionary<string,Place>{
-  {"BOULON2",P(56,103,1,62,107,World(43,104,20),World(145,97,20),Way(72,143,16,"RIVETS",104,51,3))},
-  {"BONENT",P(54,103,1,66,104,World(43,104,20),World(145,97,20))},
-  {"VISAVIS",P(54,103,1,58,109,World(43,104,20),Way(145,97,20,"ZERO",51,106,1))},
-  {"PROVID",P(56,103,1,62,105,World(44,103,16),World(142,102,16),Way(112,45,16,"PASENC",84,140,0))},
-  {"PEAGE",P(56,103,1,59,116,World(43,104,20),World(145,97,20))},
-  {"RIVETS",P(98,147,0,104,140,World(99,157,24),Way(102,41,22,"BOULON2",72,136,0))},
-  {"ZERO",P(51,122,0,55,118,World(46,131,18),Way(43,104,20,"VISAVIS",139,98,4,2))},
-  {"PASENC",P(57,92,1,68,93,World(50,94,18),Way(84,150,18,"PROVID",112,54,3))},
-  {"BUNKER",P(44,117,1,52,120,World(34,118,20))},
-  {"NEUFCENT",P(56,98,1,62,103,World(47,99,20),World(145,96,18))},
+  {"BOULON2",P(56,103,1,62,107,World(43,104,20),World(145,97,20),Way(72,143,16,"RIVETS",104,53,3))},
+  {"BONENT",P(57,103,1,66,104,World(43,104,20),World(145,97,20))},
+  {"VISAVIS",P(57,103,1,60,109,World(43,104,20),Way(145,97,20,"ZERO",56,106,1))},
+  {"PROVID",P(57,103,1,63,105,World(44,103,16),World(142,102,16),Way(112,45,16,"PASENC",88,140,0))},
+  {"PEAGE",P(57,103,1,59,116,World(43,104,20),World(145,97,20))},
+  {"RIVETS",P(98,146,0,104,140,World(99,157,24),Way(102,41,22,"BOULON2",72,132,0))},
+  {"ZERO",P(53,121,0,55,115,World(46,131,18),Way(43,104,20,"VISAVIS",133,99,4,2))},
+  {"PASENC",P(63,92,1,52,107,World(50,94,18),Way(84,150,18,"PROVID",112,57,3))},
+  {"BUNKER",P(48,117,1,56,120,World(34,118,20))},
+  {"NEUFCENT",P(60,98,1,66,104,World(47,99,20),World(145,96,18))},
   {"RELAIS",P(50,122,1,58,126,World(35,124,24),World(130,119,20))},
-  {"AVANT",P(54,107,1,62,110,World(42,107,20),World(140,104,20))},
+  {"AVANT",P(56,107,1,62,110,World(42,107,20),World(140,104,20))},
   {"EGLISE",P(52,113,1,56,118,World(40,110,20))}};
  public static int Car(string map){ var p=Of[map]; return Town.H(p.CX,p.CY); }
  static string Key(string map)=>Path.GetFileNameWithoutExtension(map).ToUpperInvariant();
@@ -45,12 +45,15 @@ public static class Gates {
   foreach(var o in m.Objects[0].Where(o=>o.Tile>=0&&round.Contains(o.Tile))){ if(PidUtil.IsExitGrid(o.Pid)) return "grille "+S(o.Tile); if(o.ObjectType==ObjectType.Critter) return "personnage "+Town.Art(o)+" "+S(o.Tile); if(BuildingTemplate.IsDoor(T.Db,o.Pid)) return "porte "+S(o.Tile); }
   var full=new HashSet<int>(blocked); full.UnionWith(body); var left=CaveCheck.Walk(start,full); if(left.Count<walk.Count-body.Count-2) return "ferme un passage ("+(walk.Count-body.Count-left.Count)+" cases)";
   if(!HexLattice.Ring1(trunk).Concat(body.SelectMany(HexLattice.Ring1)).Any(left.Contains)) return "coffre hors d'atteinte"; return null; }
+ /// Scroll blockers (misc 12) frame the part of DESERT3 the view may be centred on, about nine hexes inside the edge. Somebody who arrives on that frame, or outside it,
+ /// gets a screen that is not drawn again, or a view that cannot come back in.
+ static HashSet<int> View(FalloutMap m)=>CaveCheck.Walk(Town.H(97,97),m.Objects[0].Where(o=>o.Pid==(5<<24|12)).Select(o=>o.Tile).ToHashSet());
  /// Every map once built and retouched: arrival, exits, edge, car. "!!!" on whatever is wrong, with the nearest place where the car would fit.
  public static void Check(FalloutMap m,string map){ if(!Of.TryGetValue(Key(map),out var p)) return; string S(int t)=>BuildingGeometry.Hx(t)+","+BuildingGeometry.Hy(t);
   var b=CaveCheck.Blocked(m,0,T.Db); foreach(var o in m.Objects[0].Where(o=>o.Tile>=0&&BuildingTemplate.IsDoor(T.Db,o.Pid))) b.Remove(o.Tile); int start=m.EnteringTile; var walk=CaveCheck.Walk(start,b);
   if(b.Contains(start)||m.Objects[0].Any(o=>o.Tile==start&&o.ObjectType==ObjectType.Critter)) Console.WriteLine("!!! "+map+" arrivee prise "+S(start));
   var grids=m.Objects[0].Where(o=>PidUtil.IsExitGrid(o.Pid)).ToList(); int lost=grids.Count(o=>!walk.Contains(o.Tile)); if(lost>0) Console.WriteLine("  "+map+" grilles hors d'atteinte "+lost+": "+string.Join(" ",grids.Where(o=>!walk.Contains(o.Tile)).Select(o=>S(o.Tile))));
-  double near=grids.Where(o=>o.Data[1]==-2).Select(o=>Math.Sqrt(Far(o.Tile,start))/32).DefaultIfEmpty(99).Min(); Console.WriteLine($"  {map} arrivee {S(start)} a {near:0.0} cases d'une sortie"); if(near<3||near>14) Console.WriteLine("!!! "+map+" arrivee trop pres ou trop loin de la sortie");
+  double near=grids.Where(o=>o.Data[1]==-2).Select(o=>Math.Sqrt(Far(o.Tile,start))/32).DefaultIfEmpty(99).Min(); Console.WriteLine($"  {map} arrivee {S(start)} a {near:0.0} cases d'une sortie"); if(!View(m).Contains(start)) Console.WriteLine("!!! "+map+" arrivee "+S(start)+" hors du cadre de defilement"); if(near<3||near>16) Console.WriteLine("!!! "+map+" arrivee trop pres ou trop loin de la sortie");
   uint Floor(int t)=>m.Tiles[0][BuildingGeometry.SquareOf(BuildingGeometry.Hx(t),BuildingGeometry.Hy(t))]&0xFFFF; uint black=Floor(Town.H(20,40)); var dark=walk.Where(t=>Floor(t)==black).ToList(); if(dark.Count>0) Console.WriteLine("  "+map+" cases noires accessibles "+dark.Count+": "+string.Join(" ",dark.Take(12).Select(S)));
   // The orange ring of DESERT3 is a rectangle on the screen: whatever stands beyond it cannot be reached, and is hardly seen.
   float X(int t){ MapScenePainter.HexCenter(t,out float ax,out _); return ax; } float Y(int t){ MapScenePainter.HexCenter(t,out _,out float ay); return ay; } float l=X(Town.H(44,103)),r=X(Town.H(145,97)),u=Y(Town.H(101,40)),d=Y(Town.H(64,140)); if(l>r) (l,r)=(r,l); if(u>d) (u,d)=(d,u);
@@ -60,9 +63,9 @@ public static class Gates {
   int car=Town.H(p.CX,p.CY); string why=Bad(m,car,b,walk,start); if(why==null){ Console.WriteLine("  "+map+" voiture "+S(car)+" bien placee"); return; }
   var ok=Enumerable.Range(1,14).SelectMany(r=>HexLattice.Disc(car,r)).Distinct().Where(t=>Bad(m,t,b,walk,start)==null).Take(8).Select(S); Console.WriteLine("!!! "+map+" voiture "+S(car)+": "+why+" ; libre : "+string.Join(" ",ok)); }
  /// ./build.sh acces [maps...] : the same checks on the maps already built, without building them again.
- public static void Again(string[] names){ foreach(string n in names.Length>0?names:Of.Keys.ToArray()) Check(T.Map(n+".MAP"),n); }
+ public static void Again(string[] names){ var all=new Dictionary<string,FalloutMap>(); foreach(string n in names.Length>0?names:Of.Keys.ToArray()){ var m=T.Map(n+".MAP"); m.EnteringTile=Town.H(Of[n].SX,Of[n].SY); all[n]=m; Check(m,n); } if(all.Count==Of.Count){ foreach(var (n,p) in Of) foreach(var w in p.Outs.Where(w=>w.To!=null)) Number[w.To]=all[n].Objects[0].First(o=>PidUtil.IsExitGrid(o.Pid)&&o.Data[1]>0).Data[1]; Arrivals(all); } }
  /// Whether somebody arriving on foot from the next map stands on free ground, beside the way back.
  public static void Arrivals(Dictionary<string,FalloutMap> maps){ foreach(var (from,p) in Of) foreach(var w in p.Outs.Where(w=>w.To!=null)){ var m=maps[w.To]; int at=Town.H(w.AX,w.AY); var b=CaveCheck.Blocked(m,0,T.Db); var walk=CaveCheck.Walk(m.EnteringTile,b); double back=m.Objects[0].Where(o=>PidUtil.IsExitGrid(o.Pid)&&o.Data[1]==Number[from]).Select(o=>Math.Sqrt(Far(o.Tile,at))/32).DefaultIfEmpty(99).Min();
    var there=m.Objects[0].Where(o=>PidUtil.IsExitGrid(o.Pid)).Select(o=>o.Tile).ToHashSet(); int same=maps[from].Objects[0].Count(o=>PidUtil.IsExitGrid(o.Pid)&&o.Data[1]==Number[w.To]&&there.Contains(o.Tile)); if(same>0) Console.WriteLine($"!!! passage {from} -> {w.To}: {same} grilles ont le numero d'une grille de {w.To}");
-   bool who=m.Objects[0].Any(o=>o.Tile==at&&o.ObjectType==ObjectType.Critter); Console.WriteLine($"{(walk.Contains(at)&&!who&&back>=3&&back<=12?"  ":"!!! ")}passage {from} -> {w.To} {w.AX},{w.AY}, retour a {back:0.0} cases{(walk.Contains(at)?"":", case prise")}{(who?", quelqu'un":"")}"); } }
+   bool who=m.Objects[0].Any(o=>o.Tile==at&&o.ObjectType==ObjectType.Critter); Console.WriteLine($"{(walk.Contains(at)&&View(m).Contains(at)&&!who&&back>=3&&back<=16?"  ":"!!! ")}passage {from} -> {w.To} {w.AX},{w.AY}, retour a {back:0.0} cases{(walk.Contains(at)?"":", case prise")}{(who?", quelqu'un":"")}{(View(m).Contains(at)?"":", hors du cadre de defilement")}"); } }
 }

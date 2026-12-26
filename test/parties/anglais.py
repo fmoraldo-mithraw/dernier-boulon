@@ -4,7 +4,7 @@ S=('sk 14 280','sk 15 250','stat 4 9','stat 3 9','stat 0 9','give 41 5000','setg
 # Le banc est en francais : cette partie le passe en anglais, et le remet comme il etait en sortant.
 import atexit; CFG=W+'/fallout2.cfg'; OLD=open(CFG,encoding='latin1').read(); open(CFG,'w',encoding='latin1').write(re.sub(r'(?m)^language=\w+','language=english',OLD)); atexit.register(lambda: open(CFG,'w',encoding='latin1').write(OLD))
 new(); cmd(*S); cmd('sets boaccre_ 2')
-go(182,101,107,2); meet("Durance",2); shot('en0'); pick('Such'); pick('address'); pick('Under the Last Bolt'); pick('Certain'); pick('heavy'); time.sleep(3); gv(672,3); gv(685,15); go(173,72,103,0); meet('Basile',0); pick("What's new"); pick('What are those fellows'); leave(); meet('Firmin',0); leave(); meet('Odile',0); leave(); meet('Josette',0); leave()
+go(182,101,107,2); meet("Durance",2); shot('en0'); pick('Such'); pick('address'); pick('Under the Last Bolt'); pick('Certain'); pick('heavy'); time.sleep(3); gv(672,3); gv(685,15); go(173,72,103,0); meet('Basile',0); pick("What's new"); pick("How's the village doing"); leave(); meet('Firmin',0); leave(); meet('Odile',0); leave(); meet('Josette',0); leave()
 go(174,134,112,2); meet('Durance',2); leave(); meet('Théodule',2); leave(); cmd(f'tele {h(90,109)} 1'); meet('Auguste',1); leave()
 cmd('setg 685 1','setg 672 1'); go(173,72,103,0); go(174,64,100,2); meet('Iris',2); pick('Come with me'); leave(); meet('Corbin',2); leave(); meet('Vasseur',2); shot('en1'); pick('ends today'); pick('Fight'); time.sleep(5); shot('en2')
 for p in folk(2):

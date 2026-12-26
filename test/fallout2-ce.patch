@@ -85,6 +85,20 @@ index ff98814..5ae294c 100644
          if (estimate < _optionRect.bottom) {
              int y = _optionRect.top;
  
+diff --git a/src/game_mouse.cc b/src/game_mouse.cc
+index a80ec3c..39b6445 100644
+--- a/src/game_mouse.cc
++++ b/src/game_mouse.cc
+@@ -2460,7 +2460,8 @@ static void customMouseModeFrmsInit()
+ 
+ void gameMouseRefreshImmediately()
+ {
+-    gameMouseRefresh();
++    static bool busy = false; if (busy) return; busy = true; // CE: reading the picture of the cursor refreshed the cursor again, without end, once the art cache was full
++    gameMouseRefresh(); busy = false;
+     renderPresent();
+ }
+ 
 diff --git a/src/input.cc b/src/input.cc
 index 33acd6e..6ce886c 100644
 --- a/src/input.cc
