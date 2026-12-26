@@ -105,8 +105,8 @@ public static class Quarters {
   var t=Ground("EGLISE.MAP",113,60,113,new[]{(64,62,3),(146,96,3),(136,140,3),(48,144,2)},new[]{("Tent, DESERT7 1",58,92),("Tent, DESRT10 2",92,58),("Tent, DESERT5",116,58),("Tent, DESRT10 3",72,126),("Tent, MOUNTN4",96,130),("Tent, DESERT7 2",118,126),("Shed, DESRT11 1",56,134)});
   const int X0=66,Y0=64,X1=118,Y1=102,DX=8,DY=8; t.Clear(X0+DX-1,Y0+DY-1,X1+DX+1,Y1+DY+1);
   bool Stairs(MapObject o){ string a=Town.Art(o); return a.Contains("stair")||a.Contains("ladd")||a.Contains("ldr")||a.Contains("manh")||a.Contains("trap"); }
-  t.CopyBox("ABBEY.MAP",0,X0,Y0,X1,Y1,X0+DX,Y0+DY,o=>((o.Pid>>24)==3||(o.Pid>>24)==2)&&!Stairs(o)&&o.Pid!=(2<<24|484),true);
-  var abbey=T.Map("ABBEY.MAP"); for(int y=Y0&~1;y<=Y1;y+=2) for(int x=X0&~1;x<=X1;x+=2) t.M.Tiles[0][Sq(x+DX,y+DY)]=abbey.Tiles[0][Sq(x,y)];   // the roof too
+  t.CopyBox("ABBEY.MAP",0,X0,Y0,X1,Y1,X0+DX,Y0+DY,o=>((o.Pid>>24)==3||(o.Pid>>24)==2)&&!Stairs(o)&&o.Pid!=(2<<24|484));
+  var abbey=T.Map("ABBEY.MAP"); for(int y=Y0&~1;y<=Y1;y+=2) for(int x=X0&~1;x<=114;x+=2) t.M.Tiles[0][Sq(x+DX,y+DY)]=abbey.Tiles[0][Sq(x,y)];   // floor and roof, up to the east wall: beyond it the Abbey's ground is in shadow
   t.S(658,114,83); Many(t,true,(383,86,120));
   return t; }
  public static Town Outpost(){ var t=Ground("AVANT.MAP",103,60,110,new[]{(70,64,2),(140,84,3),(128,138,2)},new[]{("Tent, DESERT5",98,88),("Tent, COAST10 1",112,88),("Shed, DESRT11 1",124,96),("Junk, DESERT7",118,112)},(40,106,150,106));
