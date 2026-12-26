@@ -23,6 +23,8 @@ public static class Quarters {
  static void Fence(Town t,int x0,int x1,int y,int gap0,int gap1){ for(int x=x0;x<=x1;x++) if(x<gap0||x>gap1) t.Put(3,x%2==0?143:142,x,y); }
  static void Pen(Town t,int x0,int y0,int x1,int y1,int gate){ void F(int id,int x,int y)=>t.Put(3,id,x,y); F(149,x0,y0); F(152,x1,y0); F(141,x0,y1); F(146,x1,y1); for(int x=x0+1;x<x1;x++){ F(x%2==0?151:150,x,y0); if(Math.Abs(x-gate)>1) F(x%2==0?143:142,x,y1); } for(int y=y0+1;y<y1;y++){ F(y%2==0?144:145,x0,y); F(y%2==0?148:147,x1,y); } }
  /// The pieces of a bar counter (walls bar001 to bar010) and the unseen block behind them: what is taken from the Harp besides its furniture.
+ /// The Harp's pin-up hangs on a partition that is not copied: without its wall it would float in the room.
+ static bool Poster(MapObject o)=>Math.Abs(BuildingGeometry.Hx(o.Tile)-120)<=1&&Math.Abs(BuildingGeometry.Hy(o.Tile)-96)<=1;
  static bool Counter(MapObject o){ int id=o.Pid&0xffffff; return (o.Pid>>24)==3&&((id>=467&&id<=476)||id==622); }
  static void Many(Town t,bool block,params (int id,int x,int y)[] all){ foreach(var (id,x,y) in all) t.S(id,x,y,0,block); }
 
@@ -32,7 +34,7 @@ public static class Quarters {
   House(t,"shack",74,56,88,68,88,62); Fit(t,74,56,88,68,1); House(t,"patched",74,74,88,86,88,80); Fit(t,74,74,88,86,0); House(t,"shack",74,92,88,104,88,98); Fit(t,74,92,88,104,1); House(t,"patched",74,110,88,122,88,116); Fit(t,74,110,88,122,2);
   House(t,"patched",112,56,126,68,112,62); Fit(t,112,56,126,68,3); House(t,"shack",112,76,126,88,112,82); Fit(t,112,76,126,88,0); House(t,"brickworn",112,96,126,108,112,102);
   // The Last Glass, the bar of Last Bolt: in the workers' quarter, last lot of the east row, its door on the street; counter, shelves and tables are those of the Harp of Gecko (GECKSETL.MAP). Main Street has no lot left: its map ends at the last house.
-  House(t,"shack",112,110,124,124,112,117); t.CopyBox("GECKSETL.MAP",0,118,94,126,104,114,112,o=>(o.Pid>>24)==2||Counter(o)); Fit(t,112,96,126,108,2);
+  House(t,"shack",112,110,125,124,112,117); t.CopyBox("GECKSETL.MAP",0,120,94,129,105,114,112,o=>((o.Pid>>24)==2&&!Poster(o))||Counter(o)); Fit(t,112,96,126,108,2);
   // the graveyard, at the end of the street: many holes, and nobody in them
   Pen(t,72,128,90,142,81); foreach(var (x,y) in new[]{(75,131),(79,131),(83,131),(87,131),(77,136),(81,136),(85,136)}){ Holes.Add(t.Put(0,344+(x+y)%4,x,y+1,0,false)); t.S(1013+(x+y)%4,x,y); }
   Many(t,true,(298,94,48),(292,92,52),(292,108,84),(292,92,108),(292,108,118),(1,108,72),(396,91,90),(401,127,72),(402,128,74),(399,110,92),(5,111,71)); Many(t,false,(612,107,72),(105,70,90),(102,72,108),(108,110,130));
@@ -60,7 +62,7 @@ public static class Quarters {
   var t=Ground("NEUFCENT.MAP",91,48,98,new[]{(70,56,2),(140,72,3),(150,146,2),(56,150,2)},new[]{("Garden, DESRT11",140,74),("Garden, COAST8",80,108),("Garden, MOUNTN6",104,108),("2 tents, DESERT5",100,64)},(28,98,158,98),(42,134,126,134),(42,98,42,134),(126,98,126,134)); Kind=null;   // the sidewalk starts at the doors
   int n=0; foreach(var (x,y) in new[]{(64,80),(84,80),(104,80),(124,80),(48,116),(68,116),(88,116),(108,116)}){ bool north=y<100;
    // The Bicentennial takes the fourth lot of the north row: a deeper house, its door on the kerb, furnished like the Harp, the ghouls' own bar in Gecko.
-   if(n==3){ House(t,"brickworn",118,72,138,92,128,92); t.CopyBox("GECKSETL.MAP",0,112,94,128,108,120,76,o=>(o.Pid>>24)==2||Counter(o)); n++; continue; }
+   if(n==3){ House(t,"brickworn",118,72,138,92,128,92); t.CopyBox("GECKSETL.MAP",0,112,94,128,108,120,76,o=>((o.Pid>>24)==2&&!Poster(o))||Counter(o)); n++; continue; }
    House(t,new[]{"brickworn","patched","brickworn","shack","patched","brickworn","shack","brickworn"}[n],x,y,x+12,y+12,x+6,y+12); Fit(t,x,y,x+12,y+12,n%4==3?1:0);
    if(n%3==0){ t.S(309,x+10,y+6); t.S(325,x+9,y+9); }
    n++; }
