@@ -18,13 +18,13 @@ Vous voyez, je n'ai pas bougé depuis la dernière fois. A mon âge, on appelle 
 ? {$LITS=5} Soixante goules m'ont remis leur formulaire d'admission, et je n'y ai pas trouvé une seule faute. Quand je leur ai fait des compliments, on m'a expliqué qu'elles avaient commencé à le remplir en 2077, dans la file d'attente. | Sixty ghouls handed me their admission forms, and I couldn't find a single mistake. When I complimented them, I was told they'd started filling them in back in 2077, while waiting in line.
 % Vous vouliez autre chose ? Prenez tout votre temps. Il ne m'en reste plus beaucoup, mais je n'en fais rien, alors autant vous le prêter. | Did you want something else? Take all the time you like. I don't have much left, but I'm not using it, so I may as well lend it to you.
 + accueil,retour
-- tampons {x((global_var($IRIS) == 1 and &PARENT == 1) or (&ACCRE == 1 and &LETTRE == 0) or (&SUTAMP == 1 and &RECLAM == 1 and &TAMPON == 0) or global_var($DIVORCE) == 1)} Vous avez bien un tampon officiel, ici ? | You do have an official stamp here, don't you?
+- tampons {x((global_var($IRIS) == 1 and &PARENT == 1) or (&ACCRE == 1 and &LETTRE == 0 and &ORDREC >= 1) or (&SUTAMP == 1 and &RECLAM == 1 and &TAMPON == 0) or global_var($DIVORCE) == 1)} Vous avez bien un tampon officiel, ici ? | You do have an official stamp here, don't you?
 + accueil
 - comite {} Il y a un comité d'éthique, dans cet abri ? | There's an ethics committee in this Vault?
 + retour
 - comite {} A quoi sert votre comité d'éthique, au juste ? | What is your ethics committee for, exactly?
 + accueil,retour
-- demande {$LOG=0} On dirait que quelque chose vous tracasse. | Something seems to be bothering you.
+- demande {$LOG=0} En délibérant tout seul, vous n'avez jamais eu un doute sur un dossier ? | Deliberating all alone, have you never had doubts about a case?
 - donne {i%LOG>=1; $LOG<3} J'ai trouvé le journal de l'observateur de Bonne-Entente. | I've found the observer's log from Harmony.
 - rappel {$LOG=1} Où se trouve Bonne-Entente, déjà ? | Where is Harmony, again?
 - cle {$DOSSIER=1; i%CLE=0; i%DOSSIER=0} Il paraît que vous avez la clé de l'armoire des archives. | I hear you have the key to the cabinet in the archives.
@@ -118,7 +118,7 @@ Depuis que j'ai voté contre, j'y ai pris goût. Le comité d'éthique siège ma
 - bilan_ok {$BILAN=1; i%RAPV>=1; i%RAPP>=1; take %RAPV 1; take %RAPP 1} Voilà les deux rapports qui vous manquaient. | Here are the two reports you were missing.
 - bilan_tard {$BILAN=2; i%BILAN>=1; $PROG>=12; take %BILAN 1; $BILAN:=5} Votre bilan n'a servi à rien. Je vous le rends. | Your findings were no use at all. You can have them back.
 - audience {&ACCES=1; $PROG<11; x(not (global_var($PLAN) == 2 or global_var($BOS) == 3 or global_var($BOS) == 8 or map_var(4) >= 1))} Je voudrais une audience avec la dirigeante. | I'd like an audience with the Overseer.
-- tampons {x((global_var($IRIS) == 1 and &PARENT == 1) or (&ACCRE == 1 and &LETTRE == 0) or (&SUTAMP == 1 and &RECLAM == 1 and &TAMPON == 0) or global_var($DIVORCE) == 1)} Vous avez toujours votre tampon officiel ? | Do you still have your official stamp?
+- tampons {x((global_var($IRIS) == 1 and &PARENT == 1) or (&ACCRE == 1 and &LETTRE == 0 and &ORDREC >= 1) or (&SUTAMP == 1 and &RECLAM == 1 and &TAMPON == 0) or global_var($DIVORCE) == 1)} Vous avez toujours votre tampon officiel ? | Do you still have your official stamp?
 - cle {$DOSSIER=1; i%CLE=0; i%DOSSIER=0} J'aurais besoin de la clé de l'armoire des archives. | I need the key to the cabinet in the archives.
 - iris {$IRIS>=1; $IRIS!=4; $IRIS!=7; &PARENT=0} Vous vous appelez Delmas. Vous êtes parent avec Iris ? | Your name's Delmas. Are you related to Iris?
 - nouvelles {$IRIS>=1; $IRIS!=7; &PARENT=1} Vous avez des nouvelles d'Iris ? | Have you had any news of Iris?
@@ -226,7 +226,7 @@ Bien sûr, il est là, dans son étui. Je le sors tous les dimanches, parce que 
 Le tampon est encore humide. Il y a autre chose à tamponner ? | The stamp is still wet. Is there anything else to stamp?
 + tampons,tampons2
 - mission {&PARENT=1; $IRIS=1} Votre petite-fille veut sortir, et il suffirait d'un tampon. | Your granddaughter wants to leave, and one stamp would do it.
-- lettre {&ACCRE=1; &LETTRE=0} Vous sauriez fabriquer une lettre du siège de la Confrérie ? | Would you know how to make up a letter from Brotherhood headquarters?
+- lettre {&ACCRE=1; &LETTRE=0; &ORDREC>=1} Vous sauriez fabriquer une lettre du siège de la Confrérie ? | Would you know how to make up a letter from Brotherhood headquarters?
 - tampon {&SUTAMP=1; &RECLAM=1; &TAMPON=0} Vous me prêteriez votre tampon ? C'est pour Ghislaine. | Would you lend me your stamp? It's for Ghislaine.
 - divorce {$DIVORCE=1} Deux goules de Neuf-Cents veulent divorcer. | Two ghouls from Nine Hundred want a divorce.
 - retour {} Laissez-le dans son étui. Mais tant que je vous tiens... | Leave it in its case. But while I've got you...

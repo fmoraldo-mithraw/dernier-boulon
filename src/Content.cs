@@ -85,7 +85,7 @@ public static class Content {
    d.R(n,"Montre-moi ce que tu as à vendre.","suite",P(C.Quest(Q.Leo,CondOp.NotEqual,3),A.Barter()),0);
    d.R(n,"Montre-moi ce que tu as, au prix d'ami.","suite",P(C.At(Q.Leo,3),A.Barter(-20)),0);
    d.R(n,"Alors, est-ce que Léo est bien rentré ?","leo_fini",P(C.At(Q.Leo,2)));
-   d.R(n,"Tu as l'air d'avoir des soucis.","leo",P(C.At(Q.Leo,0)));
+   d.R(n,"Tu regardes sans arrêt du côté de la porte. Quelque chose ne va pas ?","leo",P(C.At(Q.Leo,0)));
    d.R(n,"Tu peux me redire où je dois chercher Léo ?","leo_attend",P(C.At(Q.Leo,1)));
    d.R(n,"Qu'est-ce qui se passe, dans la région ?","nouvelles"); d.R(n,"Gah ?","bete",null,-3); d.R(n,"Au revoir.",null,null,0); }
   d.R("leo,leo_peur","Je vais aller te le chercher.","leo_ok",P(A.Quest(Q.Leo,1))); d.R("leo","Pourquoi est-ce que tu n'y vas pas toi-même ?","leo_peur"); d.R("leo,leo_peur","Je n'ai vraiment pas le temps.",null,null,0);

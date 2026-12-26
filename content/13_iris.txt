@@ -28,7 +28,7 @@ Vous revoilà. J'ai encore du mal à m'y faire : quand je ne faisais que vous é
 + accueil,retour
 - ecoute {} Vous m'avez écouté<^e>, là-haut, au village ? | You listened to me, up there in the village?
 - leo {$LEO>=1} Vous saviez ce qui arrivait au petit Léo ? | Did you know what was happening to little Léo?
-- viens {$IRIS=0; $FICHE=0} Quittez cet abri et venez avec moi. | Come with me. Leave this Vault.
+- viens {$IRIS=0; $FICHE=0; &IRAMIE=1} Vous n'avez jamais eu envie de partir d'ici, et d'aller les voir en vrai ? | Have you never wanted to leave this place, and go and see them for real?
 - viens2 {$IRIS=0; $FICHE=1} Vous ne voulez toujours pas partir d'ici ? | You still don't want to leave this place?
 - fiche {$IRIS=0; $FICHE=2} J'ai vu à quoi servent vos rapports. | I've seen what your reports are used for.
 - attend {$PROG<11; $IRIS=1} Comment faire pour qu'on vous laisse sortir d'ici ? | What would it take for them to let you out of here?
@@ -37,7 +37,7 @@ Vous revoilà. J'ai encore du mal à m'y faire : quand je ne faisais que vous é
 = pote
 Oh, ce "gah"-là, je l'ai déjà sur bande ! Je l'ai même réécouté plusieurs fois. Mais c'est encore mieux en vrai. | Oh, I already have that "guh" on tape! I've even played it back several times. But it's even better live.
 - retour {iq 0} Gah. | Guh.
-= ecoute
+= ecoute {&IRAMIE=0?1}
 Vous, depuis votre arrivée, et eux depuis six ans. Je sais que Basile parle à son puits, que Gus a peur du noir, et que Firmin recompte sa caisse deux fois et son fils trois fois. Eux ne savent même pas que j'existe. C'est la plus belle amitié de ma vie, et elle ne va que dans un sens. | You, ever since you arrived, and them for six years. I know that Basile talks to his well, that Gus is afraid of the dark, and that Firmin counts his till twice and his son three times. They don't even know I exist. It's the most beautiful friendship of my life, and it only goes one way.
 - gene {} Et ça ne vous gêne pas, de les espionner ? | And it doesn't bother you, spying on them?
 - retour {} C'est... une drôle d'amitié. | That's... an odd sort of friendship.

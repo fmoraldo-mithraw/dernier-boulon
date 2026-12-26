@@ -27,9 +27,9 @@ Il est accroupi derrière une caisse, et il ne crie pas le moindre compliment. "
 + accueil,retour
 - geckos {$IGUA=2; &GECKOS=0} Il vous reste des geckos ? Une dame des Rivets cherche de la viande. | Any geckos to spare? A lady in the Rivets needs meat.
 - vie {&DOCTR!=1} Est-ce que vous êtes leurs prisonniers ? | Are you their prisoners?
-- ravit {&RAVIT=0; &DOCTR!=1} Vous avez l'air soucieux. Il vous manque quelque chose ? | You look worried. Are you short of something?
+- ravit {&RAVIT=0; &DOCTR!=1} Vous avez l'air soucieux. C'est le prochain tribut qui vous inquiète ? | You look worried. Is it the next tribute that's bothering you?
 - ravit2 {&RAVIT=1; &DOCTR!=1} Reparlons de ce tribut qui n'est pas complet. | About that tribute that isn't complete.
-- pillards {&DEMREL=0; &RELAIS<4} Et la Confrérie, elle a des ennuis, en ce moment ? | And the Brotherhood, does it have any troubles these days?
+- pillards {&DEMREL=0; &RELAIS<4} Et la Confrérie, elle n'a pas de quoi se nourrir toute seule ? | And the Brotherhood, can't it feed itself?
 - fait {&DEMREL=1; &RELAIS=2; &EMBUS=0; &EMBUS:=1} Le chef des Coupe-Route est mort. Ils n'arrêteront plus vos caravanes. | The Roadcutters' chief is dead. They won't be stopping your caravans anymore.
 - fait_ok {&RELAIS=2; &EMBUS>=4} C'est fini. Ceux qui m'avaient suivi<^e> ne se relèveront pas. | It's over. The ones who followed me won't be getting up.
 - fait3 {&DEMREL=1; &RELAIS=3} Les Coupe-Route sont partis piller quelqu'un d'autre. | The Roadcutters have gone off to rob somebody else.
@@ -180,7 +180,7 @@ Je vous ai noté<^e> au crayon, dans mon carnet. Ca veut dire que je peux encore
 - combat {&DEMREL=1} C'est le Tribut qui m'envoie. C'était votre dernière caravane. | It's Tribute that sent me. That was your last caravan.
 - combat {&DEMREL=0} Vous avez pillé votre dernière caravane. | You've robbed your last caravan.
 ~ peage/peage_non 15 0 {$PRUD>=1; &RELAIS=1} Au nord, des pillards tiennent un péage, et donnent des reçus. | Up north some raiders run a tollhouse, and they hand out receipts.
-- bunker {&RELAIS=1; &PREUVE=0} Et si vous preniez carrément le bunker ? | And what if you just took the bunker?
+- bunker {&RELAIS=1; &PREUVE=0} Vous guettez les caisses. Et le bunker où elles vont, vous n'y avez jamais pensé ? | You watch for the crates. And the bunker they're going to, you never thought about that?
 - bunker2 {&RELAIS=1; &PREUVE=1} Reparlons de votre idée, pour le bunker. | About that idea of yours, for the bunker.
 - pour {&RELAIS=1; &PREUVE=2} Reparlons du bunker. Vous vouliez savoir pour qui vous travaillez. | About the bunker. You wanted to know who you'd be working for.
 + accueil
@@ -201,20 +201,20 @@ Un péage, avec une barrière et des pillards qui donnent des reçus. Vous me pr
 - retour {} Celle-ci était vraie. Tant pis, passons. | This one was true. Never mind, let's move on.
 - . {} Tant pis pour vous. | Never mind.
 = bunker
-Il y a quatre tourelles et des super-armures. J'ai essayé en 2238, et j'y ai laissé onze hommes. Mais j'en ai rapporté une idée. Les tourelles tirent sur tout ce qui arrive de dehors, sauf sur le tribut du village. Le tribut, lui, descend par l'ascenseur, et ils le mangent. Or j'ai ici une brahmine très malade. J'y ai veillé personnellement. | There are four turrets, and power armor. I tried in 2238, and I left eleven men there. But I brought back an idea. The turrets fire on everything that comes from outside, except the village's tribute. The tribute goes down in the elevator, and they eat it. Now, I happen to have a very sick brahmin here. I saw to it personally.
-- bunker_b {} Alors, qu'est-ce que vous attendez ? | So what are you waiting for?
-- retour {} Gardez votre vache pour vous. | Keep your cow to yourself.
+Il y a quatre tourelles et des super-armures. J'ai essayé en 2238, et j'y ai laissé onze hommes. Mais j'en ai rapporté une idée, et elle ne demande pas un seul coup de feu. Il me faudrait seulement quelqu'un que les tourelles laissent passer. Vous, par exemple. Le reste, je ne le raconte pas au premier venu. | There are four turrets, and power armor. I tried in 2238, and I left eleven men there. But I brought back an idea, and it doesn't take a single shot. All I'd need is somebody the turrets let through. You, for instance. The rest I don't tell to just anybody.
+- bunker_b {} Et qu'est-ce qu'il faut faire, pour ne plus être le premier venu ? | And what does it take to stop being just anybody?
+- retour {} Gardez votre idée pour vous. | Keep your idea to yourself.
 = bunker_b {&PREUVE=0?1; area $A_AV}
-J'attends quelqu'un qui puisse la conduire au village, et je ne m'allie avec personne sur parole. Apportez-moi deux super-armures. Ou alors, nettoyez leur poste avancé, sur la route des caravanes : il y a là deux paladins et un initié, très bien armés. Quelqu'un qui a tué des paladins ne retourne pas leur raconter mes projets. | I'm waiting for somebody who can walk her to the village, and I don't ally with anybody on their word. Bring me two suits of power armor. Or else clean out their forward post, on the caravan road: there are two paladins and an initiate there, very well armed. Somebody who's killed paladins doesn't go back and tell them my plans.
+Je ne m'allie avec personne sur parole. Apportez-moi deux super-armures. Ou alors, nettoyez leur poste avancé, sur la route des caravanes : il y a là deux paladins et un initié, très bien armés. Quelqu'un qui a tué des paladins ne retourne pas leur raconter mes projets. | I don't ally with anybody on their word. Bring me two suits of power armor. Or else clean out their forward post, on the caravan road: there are two paladins and an initiate there, very well armed. Somebody who's killed paladins doesn't go back and tell them my plans.
 - . {} Vous aurez votre preuve. | You'll have your proof.
-- retour {} C'est cher payé, pour une vache. | That's a lot, for a cow.
+- retour {} C'est cher payé, pour une idée. | That's a lot, for an idea.
 = bunker2
 Je veux deux super-armures, ou que le poste avancé soit vide. C'est ce que j'ai écrit l'autre jour, et je n'ai rien changé. Mes hommes, eux, changent d'avis tous les matins. C'est pour ça que c'est moi qui ai le carnet. | I want two suits of power armor, or that forward post empty. That's what I wrote down the other day, and I haven't changed a thing. My men change their minds every morning. That's why I'm the one with the notebook.
 - preuve {i3>=2; take 3 2} Voilà deux super-armures. [Les poser devant lui.] | Here are two suits of power armor.
 - preuve {&AVANT>=3} Le poste avancé est vide. Plus personne n'y répondra. | The forward post is empty. Nobody's going to answer there anymore.
 - . {} J'y travaille. | I'm working on it.
 = preuve {&PREUVE:=2; xp 600; karma -15}
-Il regarde longtemps, sans rien dire. Puis il ouvre son carnet, il barre une ligne et il en écrit une autre. "Je vous avais mis<^e> dans la colonne des bavards. Vous venez d'en changer." Il repasse ton nom à l'encre. "Il me reste une question. Si je prends ce bunker, pour qui est-ce que je travaille ?" | He looks for a long time, without a word. Then he opens his notebook, crosses out one line and writes another. "I'd put you in the talkers' column. You've just changed columns." He goes over your name in ink. "I have one question left. If I take this bunker, who is it I'm working for?"
+Il regarde longtemps, sans rien dire, puis il repasse ton nom à l'encre. "Voilà mon idée. Les tourelles tirent sur tout ce qui arrive de dehors, sauf sur le tribut du village. Le tribut, lui, descend par l'ascenseur, et ils le mangent. Or j'ai ici une brahmine très malade, j'y ai veillé personnellement. Il me reste une question : si je prends ce bunker, pour qui est-ce que je travaille ?" | He looks for a long time, without a word, then he goes over your name in ink. "Here's my idea. The turrets fire on everything that comes from outside, except the village's tribute. The tribute goes down in the elevator, and they eat it. Now, I happen to have a very sick brahmin here, I saw to it personally. I have one question left: if I take this bunker, who is it I'm working for?"
 - pacte_abri {$PROG>=1; &CHEFSE=1; x(global_var($PROG) < 12 or global_var($PROG) == 13 or global_var($PROG) == 17 or global_var($PROG) == 18); &RELAIS:=4} Pour l'Abri 47. Leur chef de la sécurité vous paiera. | For Vault 47. Its head of security will pay.
 - pacte_moi {&RELAIS:=5} Pour moi. Je veux la moitié de l'armurerie. | For me. Half the armory.
 - . {} Je vous le dirai plus tard. | I'll tell you later.

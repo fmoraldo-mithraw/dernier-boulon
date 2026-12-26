@@ -15,7 +15,7 @@ Vous voyez, je marche, donc tout va bien. Si un jour vous me voyez courir, ne po
 - chapeaux {} Qu'est-ce qu'il y a dans toutes ces caisses ? | What's in all these crates?
 - appat {$BOS=1; &APPAT=1; i%CAISSE=0} Il me faudrait quelque chose qui brille, pour des chevaliers. | I need something shiny, for some knights.
 - jek {} Vault-Tec vous a laissé un Jardin d'Eden en Kit ? | Did Vault-Tec leave you a Garden of Eden Creation Kit?
-- generatrice {x(global_var(682) >= 1)} La génératrice du village, c'est vous qui l'avez grillée ? | The village generator, are you the one who fried it?
+- generatrice {x(global_var(682) >= 1 and (global_var($DIT) >= 1 or global_var($MANNE) == 2 or &LUMIER >= 1))} La génératrice du village, c'est d'ici qu'on l'a grillée ? | The village generator, was it fried from down here?
 - feu {&SUTAMP=1; &RECLAM=1; &FEU=0} Ghislaine a sept boîtes de vieux papiers à brûler. | Ghislaine has seven boxes of old paper to burn.
 - veille {&VALID=1; &TECH=0; $PROG<12} La console demande votre validation technique. | The console is asking for your technical validation.
 - . {} Je vous laisse travailler. | I'll let you get back to work.

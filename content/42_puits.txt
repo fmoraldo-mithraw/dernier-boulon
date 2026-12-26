@@ -10,7 +10,7 @@ C'est toujours un dollar. Fais pas cette tête, c'est pas plus cher qu'hier. C'e
 % Tu veux savoir autre chose ? Vas-y, les questions sont gratuites. Pour l'instant. | What else? Questions are free. For now.
 + accueil,retour
 - cle {} D'où est-ce qu'elle vient, cette clé à molette ? | Where did you get that wrench?
-- pourquoi {&SEAU!=2} Il n'y avait pas une pompe, dans la rue ? | Wasn't there a pump in the street?
+- pourquoi {&SEAU!=2} Et avant ton puits, les gens d'ici, ils buvaient quoi ? | And before your well, what did people around here drink?
 ~ pompe/pompe_non 13 0 {&SUPOMP=1; &SEAU=1} [Réparer la pompe de la rue.] | [Fix the pump in the street.]
 - associe {&SEAU=1; c>=100; caps -100} Voilà cent dollars. Je voudrais devenir ton associé<^e>. | Here's a hundred dollars. I'd like to be your partner.
 ~ odile/odile_non 15 0 {&SEAU=1} Et l'usine, elle te laisse vendre l'eau de la rue ? | And the factory, does it let you sell the street's water?
@@ -21,7 +21,7 @@ Y en a un à Church-City, à l'est d'ici. Là-bas, ils ont un puits et une cabin
 - retour {} De l'eau gratuite, en effet, c'est inquiétant. | Free water. You're right, that is worrying.
 - . {} J'irai voir ça de plus près. | I'll go take a closer look.
 = pourquoi {&SUPOMP=0?1}
-Y en avait une, ouais. Elle est tombée en panne le jour où j'ai ouvert mon puits. C'est un pur hasard. D'accord, j'avais une clé à molette à la main, ce jour-là. Mais j'ai toujours une clé à molette à la main. | There was one, yeah. It broke down the day I opened my well. Pure coincidence. All right, I had a wrench in my hand that day. But I always have a wrench in my hand.
+Y avait une pompe, dans la rue. Elle est tombée en panne le jour où j'ai ouvert mon puits. C'est un pur hasard. D'accord, j'avais une clé à molette à la main, ce jour-là. Mais j'ai toujours une clé à molette à la main. | There was a pump, in the street. It broke down the day I opened my well. Pure coincidence. All right, I had a wrench in my hand that day. But I always have a wrench in my hand.
 - retour {} Bien sûr. Un hasard. | Of course. A coincidence.
 - . {} Je n'ai pas soif, merci. | I'm not thirsty.
 = pompe {&SEAU:=2; xp 400; karma 10}

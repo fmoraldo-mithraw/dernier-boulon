@@ -268,7 +268,7 @@ for p in npcs.values():
 # ---- une variable d'histoire lue doit etre posee quelque part (dialogue ou code)
 ALL=''.join(open(f,encoding='utf-8').read() for f in glob.glob('content/[0-9]*.txt'))
 for v in sorted({x for x in re.findall(r'&([A-Z]+)(?= ?[=!<>])',ALL)}):
-    if not re.search(r'&%s(:=|\+|[=!<]+-?\d+\?)'%v,ALL) and not re.search(r'(Key|Knows)\("%s"\)'%v,SRC): err('content',0,'variable lue mais jamais posee : &'+v)
+    if not re.search(r'&%s(:=|\+|[=!<]+-?\d+\?)'%v,ALL) and not re.search(r'(Key|Knows)\("%s"\)|set_sfall_global\(""bo%s""'%(v,v.lower()),SRC): err('content',0,'variable lue mais jamais posee : &'+v)
 WIDE={}; gain=collections.defaultdict(collections.Counter); states=collections.defaultdict(set)
 def effect(st,w,who,key,got):
     a=w.split(' ')
@@ -303,6 +303,7 @@ def world(st):
     if P in(12,14,15,16,19) and 1<=st.get('$MANNE',0)<5: st['$MANNE']=5; st['$MANNEJ']=st['day']
     st['c']=st.get('c',0)+random.choice((0,0,200)); st['day']+=random.choice((0,0,1,3))
     if st.get('$DOSE',0)==1 and random.random()<.1 and st.get('i%FIOLE',0): st['$DOSE']=2; st['$EAU']=1; st['i%FIOLE']-=1
+    if st.get('$DOSE',0)==1 and random.random()<.05: st['$SFCAPTEU']=1              # le capteur bricole au puits
     if st.get('$PORTE',0)==0 and st.get('$RATS',0)==3: st['$PORTE']=1
     def now(p): return random.random()<p
     if st.get('$RATS',0)<3 and now(.15): st['b0']=0; st['b1']=0; st['i%TAG']=1

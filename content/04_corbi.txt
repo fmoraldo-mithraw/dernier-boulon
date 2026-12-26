@@ -15,13 +15,14 @@ Dites-moi vite ce que vous voulez. Je suis sur le point de découvrir quelque ch
 ? {&SANTE=2} Ah, le sujet 44 ! Le premier qui soit arrivé ici à pied ! Alors, ce vaccin ? Est-ce que vous mangez bien ? Est-ce que vous rêvez en couleurs ? Notez-moi tout. Et si jamais vous mourez, notez aussi l'heure exacte, parce que mes assistants ont la mauvaise habitude d'arrondir. | Ah, subject 44! The first one ever to get here on foot! So, how's that vaccine? Are you eating well? Do you dream in color? Write everything down for me. And if you should die, write down the exact time as well, because my assistants have a bad habit of rounding off.
 % Oui, oui, et ensuite ? Parlez, ça ne me dérange pas, je prends des notes. | Yes, yes, and then what? Do talk, it doesn't bother me, I'm taking notes.
 + accueil,retour
-- grosse {x(global_var($RATS) >= 3 or obj_is_carrying_obj_pid(dude_obj, %TAG) > 0)} Le rat géant de la cave, la Grosse, c'était à vous ? | The giant rat in the cellar, Big Mama, was she yours?
+- grosse {i%TAG>=1} Le rat géant de la cave, la Grosse, c'était à vous ? | The giant rat in the cellar, Big Mama, was she yours?
+- grosse {i%TAG=0; x(global_var($RATS) >= 3)} Sous l'usine, il y avait un rat gros comme un chien. Ca vient d'où, une bête pareille ? | Under the factory there was a rat the size of a dog. Where does a beast like that come from?
 - serenite {$DOSE!=5} Sur quoi travaillez-vous, en ce moment ? | What are you working on at the moment?
 - dose {$DOSE=0; $PROG<11} Vous n'auriez pas du travail pour moi ? | You wouldn't have any work for me, would you?
 - fait {$DOSE=2} C'est fait, j'ai versé la fiole dans le puits. | It's done, I poured the vial into the well.
-~ menti/capteur 14 -20 {$DOSE=1; i%FIOLE>=1; take %FIOLE 1} C'est fait, j'ai versé la fiole dans le puits. [Mentir.] | It's done, I poured the vial into the well. [Lie.]
-~ menti/capteur 13 -10 {$DOSE=1; i%FIOLE>=1; take %FIOLE 1} C'est fait. [Avoir d'abord bricolé le capteur du puits.] | It's done. [After first rigging the sensor in the well.]
-- science {s12>=65; $DOSE<4} J'ai regardé vos courbes. Il y a un problème. | I looked at your curves. There's a problem.
+~ menti/capteur 14 -20 {$DOSE=1; &CAPTEU=0; i%FIOLE>=1; take %FIOLE 1} C'est fait, j'ai versé la fiole dans le puits. [Mentir.] | It's done, I poured the vial into the well. [Lie.]
+- menti {$DOSE=1; &CAPTEU=1; i%FIOLE>=1; take %FIOLE 1} C'est fait. Demandez donc à votre capteur. | It's done. Go ahead, ask your sensor.
+- science {s12>=65; $DOSE<4} [Regarder les courbes sur son bureau.] Il y a un problème, dans vos chiffres. | [Look at the charts on his desk.] There's a problem with your numbers.
 - delmas {&LECTEU=1; $FICHE=1} Que faites-vous des rapports d'Iris Delmas ? | What do you do with Iris Delmas's reports?
 - gouter {iq -3} Glou ? | Glug?
 - . {} Je vous laisse à vos recherches. | I'll leave you to your research.
@@ -35,7 +36,7 @@ Delmas ? C'est ma meilleure source ! Les autres opérateurs écrivent : "Le suje
 - retour {iq 0; $DOSE=5} Je trouverai mieux à lui dire. | I'll find something better to tell her.
 - retour {iq 0} [Prendre la fiche sans rien dire.] | [Take the form without a word.]
 = grosse
-R-1 ? Bien sûr qu'elle était à moi, il m'a fallu vingt ans d'élevage pour l'obtenir ! Je voulais mesurer le courage d'un village face à un animal un peu trop gros. Le résultat, c'est qu'ils ont fermé la porte de la cave à clé. J'en ai tiré un article d'une demi-page, c'est mon plus court. | R-1? Of course she was mine, it took me twenty years of breeding to get her! I wanted to measure the courage of a village faced with a slightly oversized animal. The result is that they locked the cellar door. I got a half-page paper out of it, my shortest ever.
+C'est R-1, et bien sûr qu'elle était à moi ! Il m'a fallu vingt ans d'élevage pour l'obtenir ! Je voulais mesurer le courage d'un village face à un animal un peu trop gros. Le résultat, c'est qu'ils ont fermé la porte de la cave à clé. J'en ai tiré un article d'une demi-page, c'est mon plus court. | That's R-1, and of course she was mine! It took me twenty years of breeding to get her! I wanted to measure the courage of a village faced with a slightly oversized animal. The result is that they locked the cellar door. I got a half-page paper out of it, my shortest ever.
 - retour {} C'est passionnant. | How fascinating.
 - grosse_mord {} Elle aurait pu tuer quelqu'un. | She could have killed somebody.
 = grosse_mord
@@ -73,6 +74,7 @@ Forcément, puisque tout le monde boit au puits. Il te regarde de plus près, tr
 - . {} A partir d'aujourd'hui, je bois du Nuka-Cola. | From now on, I'm drinking Nuka-Cola.
 = menti {$DOSE:=4; caps 300; xp 350; karma 10}
 C'est merveilleux ! Mes capteurs n'indiquent aucun effet pour le moment. Remarquez, ils n'ont jamais rien indiqué du tout, alors je ne vais pas m'inquiéter pour ça. Voilà vos trois cents dollars. | That's marvelous! My sensors show no effect for the moment. Mind you, they've never shown anything at all, so I'm not going to worry about it. Here are your three hundred dollars.
+? {&CAPTEU=1} C'est merveilleux ! Le capteur du puits clignote en vert depuis ce matin. Il n'a jamais été vert, je ne savais même pas qu'il en était capable. Vous avez dû verser avec beaucoup de coeur. Voilà vos trois cents dollars. | That's marvelous! The sensor in the well has been blinking green since this morning. It has never been green, I didn't even know it could do that. You must have poured with real feeling. Here are your three hundred dollars.
 - retour {iq 0} C'est beau, la science. | Science is beautiful.
 = capteur {give %FIOLE 1}
 C'est curieux, parce que le capteur du puits me dit que non. Et puis, votre poche tinte quand vous marchez, exactement comme une fiole pleine. Alors reprenez-la, retournez là-haut, et cette fois, versez-la. | That's odd, because the sensor in the well tells me otherwise. Besides, your pocket clinks when you walk, exactly like a full vial. So take it back, go up there again, and this time, pour it.
@@ -83,8 +85,8 @@ Un problème ? Dans mes courbes à moi ? Eh bien, montrez-moi ça. Mais je vous 
 - science2 {} Vos deux groupes, le traité et le témoin, boivent au même puits. | Your two groups, the treated one and the control, drink from the same well.
 - retour {} Non, rien. J'ai dû mal lire. | No, never mind. I must have misread.
 = science2 {$DOSE:=5; xp 750; karma 20}
-Il regarde la courbe, puis le plan du village, puis encore la courbe. "Le même puits... Alors mes quarante-deux articles ne valent rien. Quarante-deux !" Il s'assoit par terre, au milieu des fioles. "J'arrête tout. Je veux bien empoisonner des gens pour la science, mais pas pour des résultats impubliables. Il y a des limites." | He looks at the curve, then at the map of the village, then at the curve again. "The same well... Then my forty-two papers are worthless. Forty-two!" He sits down on the floor, among the vials. "I'm stopping everything. I'm willing to poison people for science, but not for unpublishable results. There are limits."
-- retour {iq 0} C'est la première que je vous vois. | That's the first one I've seen you have.
+"Le même puits... Alors mes quarante-deux articles ne valent rien !" Il s'assoit par terre, au milieu des fioles. "J'arrête tout. Je veux bien empoisonner des gens pour la science, mais pas pour des résultats impubliables. Il y a des limites." | "The same well... Then my forty-two papers are worthless!" He sits down on the floor, among the vials. "I'm stopping everything. I'm willing to poison people for science, but not for unpublishable results. There are limits."
+- retour {iq 0} Empoisonner un village, d'accord, mais mal compter, jamais. C'est noté. | Poisoning a village is fine, but bad math is where you draw the line. Noted.
 - . {iq 0} Remettez-vous, docteur. Le village, lui, va déjà mieux. | Get a hold of yourself, doctor. The village is doing better already.
 = fini
 Ne me dérangez pas, s'il vous plaît. J'écris mon quarante-troisième article, pour expliquer que les quarante-deux premiers étaient faux. J'ai déjà le titre : "Oups". | Don't disturb me, please. I'm writing my forty-third paper, to explain that the first forty-two were wrong. I already have the title: "Oops."

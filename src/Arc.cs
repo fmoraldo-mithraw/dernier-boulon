@@ -474,6 +474,7 @@ end
 procedure start;
 procedure use_p_proc;
 procedure use_obj_on_p_proc;
+procedure use_skill_on_p_proc;
 procedure description_p_proc;
 
 procedure start begin
@@ -503,8 +504,27 @@ end
 procedure description_p_proc begin
    script_overrides;
    display_msg(message_str(NAME, 100));
+   if ((global_var(686) == 1) and (get_sfall_global_int(""bocapteu"") == 0)) then display_msg(message_str(NAME, 104));
 end
-".Replace("{FIOLE}",Dsl.Items["FIOLE"].ToString()),"Le puits de Dernier Boulon. Quelqu'un a gravé \"Bonne eau\" sur la margelle, et quelqu'un d'autre a ajouté \"Bof\".¦Last Bolt's well. Someone has carved \"Good water\" on the rim. Someone else has carved \"Meh\".","L'eau est fraîche. Elle laisse un arrière-goût de métal, et une drôle de bonne humeur.¦The water is cool, with an aftertaste of metal and good cheer.","Tu bois. Tout va bien, et tout ira toujours bien. Tu te demandes pourquoi tu étais en colère, et bientôt tu ne te le demandes même plus.¦You drink. Everything is fine. Everything will always be fine. You wonder why you were angry, then why you were wondering.","Tu vides la fiole dans le puits. L'eau devient bleue pendant une seconde, puis redevient de l'eau. Un oiseau se pose sur la margelle, et il oublie de repartir.¦You empty the vial. The water turns blue for a second, then turns back into water. A bird lands on the rim and forgets to leave.");
+
+// Le capteur de Corbin, au fond du puits : on le bricole ici, et Corbin y croit ensuite.
+procedure use_skill_on_p_proc begin
+   variable today;
+   if ((action_being_used == 13) and (global_var(686) == 1) and (get_sfall_global_int(""bocapteu"") == 0)) then begin
+      script_overrides;
+      today := game_time / 864000;
+      if (get_sfall_global_int(""bocaptjo"") == today + 1) then display_msg(message_str(NAME, 107));
+      else if (is_success(roll_vs_skill(dude_obj, 13, -10))) then begin
+         set_sfall_global(""bocapteu"", 1);
+         display_msg(message_str(NAME, 105));
+      end
+      else begin
+         set_sfall_global(""bocaptjo"", today + 1);
+         display_msg(message_str(NAME, 106));
+      end
+   end
+end
+".Replace("{FIOLE}",Dsl.Items["FIOLE"].ToString()),"Le puits de Dernier Boulon. Quelqu'un a gravé \"Bonne eau\" sur la margelle, et quelqu'un d'autre a ajouté \"Bof\".¦Last Bolt's well. Someone has carved \"Good water\" on the rim. Someone else has carved \"Meh\".","L'eau est fraîche. Elle laisse un arrière-goût de métal, et une drôle de bonne humeur.¦The water is cool, with an aftertaste of metal and good cheer.","Tu bois. Tout va bien, et tout ira toujours bien. Tu te demandes pourquoi tu étais en colère, et bientôt tu ne te le demandes même plus.¦You drink. Everything is fine. Everything will always be fine. You wonder why you were angry, then why you were wondering.","Tu vides la fiole dans le puits. L'eau devient bleue pendant une seconde, puis redevient de l'eau. Un oiseau se pose sur la margelle, et il oublie de repartir.¦You empty the vial. The water turns blue for a second, then turns back into water. A bird lands on the rim and forgets to leave.","Au fond, sous l'eau, une petite lumière rouge clignote. Ce doit être le capteur dont Corbin a parlé. En s'y connaissant un peu en réparation, on pourrait lui faire dire autre chose.¦At the bottom, under the water, a little red light is blinking. That must be the sensor Corbin mentioned. Somebody with a knack for repairs could make it say something else.","Tu remontes le capteur au bout de sa chaîne, tu croises deux fils, et la lumière passe au vert. Corbin croira que la fiole est dans le puits.¦You haul the sensor up on its chain and cross two wires, and the light turns green. Corbin will believe the vial is in the well.","Le capteur te glisse des mains et retombe au fond. La lumière est toujours rouge. L'eau est trop trouble, maintenant : tu réessaieras demain.¦The sensor slips out of your hands and drops back to the bottom. The light is still red. The water's too muddy now: try again tomorrow.","L'eau est encore trouble. Il faut attendre demain.¦The water is still muddy. Wait until tomorrow.");
   Raw("BOARCHI","Armoire des archives",0,null,@"
 procedure start;
 procedure use_p_proc;
