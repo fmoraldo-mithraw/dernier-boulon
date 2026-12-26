@@ -60,10 +60,10 @@ public static class Quarters {
  // ---- the Brotherhood's bunker: a hut on the surface, two levels below, after the one of the Lost Hills
  public static readonly int[] Lift={H(100,93),H(101,89),H(101,89)}; public static List<MapObject> Lifts=new List<MapObject>(); public static MapObject Toaster;
  static void Wall(Town t,int x0,int y0,int x1,int y1){ var w=BuildingTemplates.DrawWall(t.M,t.E,T.Db,t.Styles.First(z=>z.Family=="base"),H(x0,y0),H(x1,y1),t.Styles); t.Log.Add("wall "+w.Done+" "+w.Message); }
- public static Town Bunker(){ var t=Ground("BUNKER.MAP",81,60,120,new[]{(66,70,3),(146,100,3),(120,146,3),(56,96,2)},new[]{("2 tents, DESERT5",128,94),("Tent, DESERT7 1",84,64),("Corral, DESERT6",104,138),("Junk, DESERT7",112,128),("Shed, DESRT11 1",104,68)});
+ public static Town Bunker(){ var t=Ground("BUNKER.MAP",81,60,120,new[]{(66,70,3),(146,100,3),(120,146,3),(56,96,2)},new[]{("2 tents, DESERT5",128,94),("Tent, DESERT7 1",84,64),("Corral, DESERT6",104,138),("Junk, DESERT7",112,128),("Shed, DESRT11 1",104,68),("Garden, DESRT11",140,72),("Garden, COAST8",62,112)});
   House(t,"base",92,82,108,96,100,96); Many(t,false,(141,100,90)); Lifts.Add(t.S(38,101,87)); t.S(286,87,116); Many(t,true,(292,88,100),(292,112,100),(401,111,90),(402,112,92),(396,90,92));
   // Tribute: the village that grew in the shade of the bunker and feeds it. Patched shacks, two small houses of worn brick, a pump, the gecko pen.
-  House(t,"patched",116,104,128,116,122,116); Fit(t,116,104,128,116,2); House(t,"patched",70,78,82,90,76,90); Fit(t,70,78,82,90,2);
+  House(t,"patched",116,104,128,116,122,116); t.S(612,132,102,0,false); Many(t,true,(234,130,103),(234,134,104),(398,136,100)); Fit(t,116,104,128,116,2); House(t,"patched",70,78,82,90,76,90); Fit(t,70,78,82,90,2);
   House(t,"brickworn",120,60,132,72,126,72); Fit(t,120,60,132,72,1); House(t,"brickworn",68,128,80,140,74,128); Fit(t,68,128,80,140,1);
   Pen(t,84,126,96,136,90); t.S(77,90,136); Many(t,true,(383,122,90),(157,95,99),(157,105,99));
   for(int e=1;e<=2;e++){ t.M.EnsureElevation(e); t.E=e; t.House("base",70,72,130,124); Wall(t,70,92,130,92); Wall(t,70,104,130,104); foreach(int x in new[]{90,112}){ Wall(t,x,72,x,92); Wall(t,x,104,x,124); } foreach(int x in new[]{80,101,121}){ t.Door(x,92); t.Door(x,104); } }
@@ -91,7 +91,7 @@ public static class Quarters {
  static void Reach(Town t,params (int e,int from)[] levels){ foreach(var (e,from) in levels){ var b=CaveCheck.Blocked(t.M,e,T.Db); foreach(var o in t.M.Objects[e].Where(o=>BuildingTemplate.IsDoor(T.Db,o.Pid))) b.Remove(o.Tile); var w=new HashSet<int>(CaveCheck.Walk(from,b)); Console.WriteLine(t.M.Name+" e"+e+": "+w.Count+" hexes"); for(int y=50;y<146;y+=2){ var s=new System.Text.StringBuilder(y.ToString().PadLeft(4)+" "); for(int x=56;x<136;x+=1) s.Append(b.Contains(H(x,y))?'#':w.Contains(H(x,y))?'.':'?'); Console.WriteLine(s); } } }
  static void Shots(Town t,int e,string name,int x,int y){ Grid.Shot(t.M,e,"shots/"+name+".png",1900,1200,H(x,y),0.75f,false,10); }
  /// The Relay: an old station on the road from Lost Hills, where the Roadcutters open the Brotherhood's crates. Far from the valley.
- public static Town Relay(){ var t=Ground("RELAIS.MAP",97,60,110,new[]{(70,64,3),(140,80,3),(130,136,3),(60,140,2)},new[]{("Tent, DESRT10 4",98,90),("Tent, DESERT7 4",110,84),("Tent, DESRT10 1",100,76),("Junk, COAST9",124,112),("Junk, DESERT7",92,118),("Shed, DESRT11 1",128,92),("Rocks and bones, DESERT8",72,96)});
+ public static Town Relay(){ Kind=null; var t=Ground("RELAIS.MAP",97,60,110,new[]{(70,64,3),(140,80,3),(130,136,3),(60,140,2)},new[]{("Tent, DESRT10 4",98,90),("Tent, DESERT7 4",110,84),("Tent, DESRT10 1",100,76),("Junk, COAST9",124,112),("Junk, DESERT7",70,114),("Shed, DESRT11 1",136,98),("Rocks and bones, DESERT8",72,96)},(40,124,150,124));   // the old road they cut
   House(t,"patched",112,96,124,108,112,102); Fit(t,112,96,124,108,2); Pen(t,80,106,92,118,86); Many(t,true,(383,100,110));
   return t; }
  /// The forward post: two tents, crates, a fence across the caravan road.
