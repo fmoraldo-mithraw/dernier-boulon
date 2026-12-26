@@ -774,6 +774,6 @@ public static partial class Make {
   P(2,60,92,103,4,"BOPRUDE","hflthr",10,60); foreach(var (x,y,r,g,a) in new[]{(87,98,4,8,"nmlthr"),(87,107,4,94,"hmlthr"),(94,94,3,7,"nmlthr"),(100,96,2,0,"nfmetl"),(104,119,3,94,"nmlthr"),(78,86,2,0,"hmlthr")}) P(2,71,x,y,r,"BOIMPR",a,g,12); P(2,71,76,103,4,"BOCOLIN","nmlthr",8,3); P(2,65,98,109,3,"BOPOTEA","nmbpea",0,2); foreach(var (x,y,r,a) in new[]{(80,105,1,"nmbrlp"),(77,106,1,"nfpeas"),(74,106,1,"nmpeas")}) P(2,a[1]=='f'?66:65,x,y,r,"BOFILE",a,0,50);
   t[1].M.AttachObjectScript(Villages.Bounty,Index["BOMANNE"]); t[2].M.AttachObjectScript(Villages.Board,Index["BOCALEN"]); t[0].M.AttachObjectScript(Villages.Letters1,Index["BOAFFIC"]); t[0].M.AttachObjectScript(Villages.Letters2,Index["BOAFFIC"]);
   void In(int i,int x,int y,params (int pid,int n)[] what){ var c=t[i].M.Objects[0].Where(o=>(o.Pid>>24)==0).OrderBy(o=>Math.Abs(BuildingGeometry.Hx(o.Tile)-x)+Math.Abs(BuildingGeometry.Hy(o.Tile)-y)).First(); foreach(var w in what) t[i].Item(c,w.pid,w.n); }
-  In(0,77,86,(41,22),(436,1)); In(0,77,115,(41,21),(436,1)); In(0,116,85,(284,2)); In(0,116,114,(284,3)); In(1,132,88,(41,64),(106,2)); In(2,110,118,(40,1),(41,35)); In(2,107,113,(236,1),(98,1));
+  In(0,75,85,(41,22),(436,1)); In(0,75,114,(41,21),(436,1)); In(0,116,85,(284,2)); In(0,116,114,(284,3)); In(1,132,88,(41,64),(106,2)); In(2,110,118,(40,1),(41,35)); In(2,107,113,(236,1),(98,1));
  }
 }
