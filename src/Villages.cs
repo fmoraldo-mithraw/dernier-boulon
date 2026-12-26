@@ -21,7 +21,7 @@ public static class Villages {
   t.S(398,86,105); t.S(396,107,101); t.S(298,136,97); t.S(292,86,98); t.S(292,106,109); Letters1=t.S(596,92,99); Letters2=t.S(596,92,108); t.S(383,136,103);
   return t; }
 
- public static Town Providence(){ var t=Ground("PROVID.MAP",33,50,103,new[]{(66,60,3),(150,100,4),(50,120,2),(100,158,3)},new[]{("Garden, DESRT11",76,70),("Garden, COAST9 3",98,118),("Garden, DESERT9",90,142),("Garden, COAST9 1",142,122)},false);   // gardens everywhere: nobody here has ever had to eat them
+ public static Town Providence(){ var t=Ground("PROVID.MAP",33,50,103,new[]{(66,60,3),(150,100,4),(50,120,2),(100,158,3)},new[]{("Garden, DESRT11",76,70),("Garden, COAST9 3",98,118),("Garden, DESERT9",90,142),("Garden, COAST9 1",118,140)},false);   // gardens everywhere: nobody here has ever had to eat them
   // Paved lanes as in Vault City: the avenue, a lane in front of the southern row (an adobe door only fits a front wall), two lanes that join them, and the walk up to the hall.
   t.Paths((28,100,158,105),(64,126,129,131),(64,106,69,125),(124,106,129,125),(102,90,107,99));   // the kerb runs along the front walls: a door opens on the lane
   // the hall of merit
