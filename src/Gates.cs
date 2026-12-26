@@ -40,8 +40,11 @@ public static class Gates {
   int Move(int t,int dx,int dy)=>Town.H(BuildingGeometry.Hx(t)+dx,BuildingGeometry.Hy(t)+dy); var best=(d:float.MaxValue,dx:0,dy:0); int bx=w.X-BuildingGeometry.Hx(first), by=w.Y-BuildingGeometry.Hy(first);
   for(int dx=bx-14;dx<=bx+14;dx++) if((dx&1)==0) for(int dy=by-14;dy<=by+14;dy++){ int t=Move(first,dx,dy); float a=Math.Abs(across(t)-line)*3+Math.Abs(along(t)-(along(at)+along(first)-mid)); if(a<best.d) best=(a,dx,dy); }
   var made=model.Select(o=>(tile:Move(o.Tile,best.dx+w.In,best.dy),like:o)).ToList(); var taken=made.Select(z=>z.tile).ToHashSet();
-  float far=low?made.Min(z=>across(z.tile)):made.Max(z=>across(z.tile)); var outer=made.Where(z=>Math.Abs(across(z.tile)-far)<(flat?30:50)).ToList(); (int,int) Step(int k)=>w.Side=='L'?(-2*k,-k):w.Side=='R'?(2*k,k):w.Side=='T'?(2*(k/3),-k):(-2*(k/3),k);   /* straight out of the map on the screen, row after row */
-  for(int k=1;k<=(flat?10:4);k++) foreach(var z in outer){ var (ox,oy)=Step(k); int t=Move(z.tile,ox,oy); if(taken.Add(t)) made.Add((t,z.like)); } return made; }
+  // Up to the edge. Left and right, the outer column again and again; top and bottom, where that would leave ragged sides, the straight pieces of DESERT3 itself, over the whole width of the patch.
+  float lo=made.Min(z=>along(z.tile)), hi=made.Max(z=>along(z.tile)), far=low?made.Min(z=>across(z.tile)):made.Max(z=>across(z.tile));
+  if(!flat){ var outer=made.Where(z=>Math.Abs(across(z.tile)-far)<50).ToList(); int d=w.Side=='L'?-1:1; for(int k=1;k<=4;k++) foreach(var z in outer){ int t=Move(z.tile,2*d*k,d*k); if(taken.Add(t)) made.Add((t,z.like)); } return made; }
+  int up=w.Side=='T'?1:-1; foreach(var o in T.Map("DESERT3.MAP").Objects[0].Where(o=>o.Pid==(5<<24|(w.Side=='B'?18:19))&&o.Data[1]==-2&&along(o.Tile)>=lo&&along(o.Tile)<=hi)) foreach(int k in new[]{0,1}){ int t=Move(o.Tile,2*up*k,-3*up*k); if(taken.Add(t)) made.Add((t,o)); else made[made.FindIndex(z=>z.tile==t)]=(t,o); }
+  return made; }
  static List<MapObject> Patch(FalloutMap m,Out w){ var avoid=new HashSet<int>(); if(w.To!=null) foreach(var z in Of[w.To].Outs) avoid.UnionWith(Lay(z).Select(q=>q.tile));   // see the note above Of
   uint Floor(int t)=>m.Tiles[0][BuildingGeometry.SquareOf(BuildingGeometry.Hx(t),BuildingGeometry.Hy(t))]&0xFFFF; uint black=Floor(Town.H(20,40)); var made=new List<MapObject>();
   var lay=Lay(w); var used=lay.Select(z=>z.tile).ToHashSet(); foreach(var (t0,o) in lay){ int t=t0; if(avoid.Contains(t)){ t=Enumerable.Range(1,3).SelectMany(r=>HexLattice.Disc(t0,r)).FirstOrDefault(z=>!avoid.Contains(z)&&!used.Contains(z)); used.Add(t); } if(t==0||Floor(t)==black||!T.Db.TryGet(o.Pid,out var p)) continue; var g=MapObjectFactory.CreateFromProto(m,p,t,0,0,false); string art=Town.Art(o); g.Fid=Look((w.To==null?"ext2grd":"exitgrd")+art[art.Length-1]); g.Flags=o.Flags; g.Frame=o.Frame;
@@ -85,6 +88,7 @@ public static class Gates {
   var ok=Enumerable.Range(1,14).SelectMany(r=>HexLattice.Disc(car,r)).Distinct().Where(t=>Bad(m,t,b,walk,start)==null).Take(8).Select(S); Console.WriteLine("!!! "+map+" voiture "+S(car)+": "+why+" ; libre : "+string.Join(" ",ok)); }
  /// ./build.sh acces [maps...] : the same checks on the maps already built, without building them again.
 public static void Again(string[] names){ foreach(string l in File.ReadAllLines("work/acces.txt")){ var z=l.Split(' '); Number[z[0]]=int.Parse(z[1]); } var all=new Dictionary<string,FalloutMap>(); quiet=true;
+  if(names.Length==4&&int.TryParse(names[1],out int cx)){ var one=T.Map(names[0]+".MAP"); Apply(one,names[0]); T.Shot(one,0,names[3],900,560,Town.H(cx,int.Parse(names[2])),0.8f); return; }   // CARTE x y image.png : a close view
   foreach(string n in names.Length>0?names:Of.Keys.ToArray()){ var m=T.Map(n+".MAP"); Apply(m,n); all[n]=m; Check(m,n); if(names.Length>0) T.Whole(m,0,"work/shots/acces_"+n+".png",1600,1000); } if(all.Count==Of.Count) Arrivals(all); }
  static bool quiet;   // checks only: the file for the test games is left as it is
  /// Whether somebody arriving on foot from the next map stands on free ground, beside the way back.
