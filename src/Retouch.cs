@@ -7,21 +7,23 @@ public static class Retouch {
  static string Dir=>Paths.Full(Environment.GetEnvironmentVariable("RETOUCHES_DIR")??"retouches");
  static IEnumerable<(int Pid,int Tile,int Map,int Hex,int Level,int Turn)> Exits(FalloutMap m,int e)=>m.Objects[e].Where(o=>o.Tile>=0&&PidUtil.IsExitGrid(o.Pid)).Select(o=>(o.Pid,o.Tile,o.Data[1],o.Data[2],o.Data[3],o.Data[4]));
  static string FileOf(string map)=>Path.Combine(Dir,Path.GetFileNameWithoutExtension(map).ToUpperInvariant()+".txt");
- public static int Apply(FalloutMap m,string map){ string f=FileOf(map); if(!File.Exists(f)) return 0; int n=0,lost=0;
-  foreach(string raw in File.ReadAllLines(f)){ string l=raw.Split('#')[0].Trim(); if(l.Length==0) continue; string[] p=l.Split(new[]{' ','\t'},StringSplitOptions.RemoveEmptyEntries);
-   if(p[0]=="entree"&&p.Length>=5){ m.EnteringElevation=int.Parse(p[1]); m.EnteringTile=BuildingGeometry.Tile(int.Parse(p[2]),int.Parse(p[3])); m.EnteringRotation=int.Parse(p[4]); n++; continue; }   // where the player arrives
-   if(p.Length>=6&&p[3]=="+"){   // level type id + x y [side]: a blocker the editor laid
-    int le=int.Parse(p[0]),pd=int.Parse(p[1])<<24|int.Parse(p[2]); if(!T.Db.TryGet(pd,out var pr)){ Console.WriteLine("RETOUCHE illisible "+map+": "+raw); continue; }
-    var added=MapObjectFactory.CreateFromProto(m,pr,BuildingGeometry.Tile(int.Parse(p[4]),int.Parse(p[5])),le,p.Length>6?int.Parse(p[6]):0,false);
-    if(p.Length>10&&PidUtil.IsExitGrid(pd)) for(int i=0;i<4;i++) added.Data[1+i]=int.Parse(p[7+i]);   // an exit grid: map, hex, level and side it leads to
-    m.Objects[le].Add(added); n++; continue; }
-   if(p.Length<7||p[5]!="->"){ Console.WriteLine("RETOUCHE illisible "+map+": "+raw); continue; }
-   int e=int.Parse(p[0]),pid=int.Parse(p[1])<<24|int.Parse(p[2]),from=BuildingGeometry.Tile(int.Parse(p[3]),int.Parse(p[4]));
-   var o=m.Objects[e].FirstOrDefault(z=>z.Pid==pid&&z.Tile==from); if(o==null){ lost++; Console.WriteLine("RETOUCHE perdue "+map+": "+raw+"   (plus rien de ce type sur cette case : le code a change)"); continue; }
-   if(p[6]=="-"){ m.RemoveObject(o); n++; continue; }
-   if(p.Length<8){ Console.WriteLine("RETOUCHE illisible "+map+": "+raw); continue; }
-   o.Tile=BuildingGeometry.Tile(int.Parse(p[6]),int.Parse(p[7])); if(p.Length>8) o.Rotation=int.Parse(p[8]); n++; }
-  Console.WriteLine("retouches "+map+": "+n+(lost>0?" appliquees, "+lost+" perdues":" appliquees")); return n; }
+ /// One "== releve" line opens each reading. Inside a reading every object is found first and changed after, so that two that swap places are not mixed up.
+ public static int Apply(FalloutMap m,string map){ string f=FileOf(map); if(!File.Exists(f)) return 0; int n=0,lost=0; var acts=new List<Action>(); var used=new HashSet<MapObject>();
+  void Flush(){ foreach(var z in acts) z(); acts.Clear(); used.Clear(); }
+  foreach(string raw in File.ReadAllLines(f)){ if(raw.StartsWith("==")){ Flush(); continue; } string l=raw.Split('#')[0].Trim(); if(l.Length==0) continue; string[] p=l.Split(new[]{' ','\t'},StringSplitOptions.RemoveEmptyEntries); int I(int i)=>int.Parse(p[i]);
+   try {
+    if(p[0]=="entree"){ m.EnteringElevation=I(1); m.EnteringTile=BuildingGeometry.Tile(I(2),I(3)); m.EnteringRotation=I(4); n++; continue; }   // where the player arrives
+    if(p[0]=="sol"){ m.Tiles[I(1)][I(2)]=Convert.ToUInt32(p[3],16); n++; continue; }   // a square of floor and roof
+    int e=I(0),pid=I(1)<<24|I(2);
+    if(p[3]=="+"){ if(!T.Db.TryGet(pid,out var pr)) throw new Exception("prototype"); var add=MapObjectFactory.CreateFromProto(m,pr,BuildingGeometry.Tile(I(4),I(5)),e,p.Length>6?I(6):0,false);
+     if(PidUtil.IsExitGrid(pid)){ if(p.Length>10) for(int i=0;i<4;i++) add.Data[1+i]=I(7+i); }   // map, hex, level and side it leads to
+     else if(p.Length>10){ add.Fid=Convert.ToInt32(p[7],16); add.Flags=Convert.ToInt32(p[8],16); add.Frame=I(9); }
+     acts.Add(()=>{ m.Objects[e].Add(add); if(!PidUtil.IsExitGrid(pid)&&p.Length>10&&I(10)>=0) m.AttachObjectScript(add,I(10)); }); n++; continue; }
+    if(p[5]!="->") throw new Exception("fleche");
+    int from=BuildingGeometry.Tile(I(3),I(4)); var o=m.Objects[e].FirstOrDefault(z=>z.Pid==pid&&z.Tile==from&&!used.Contains(z)); if(o==null){ lost++; Console.WriteLine("RETOUCHE perdue "+map+": "+raw+"   (plus rien de ce type sur cette case : le code a change)"); continue; } used.Add(o);
+    if(p[6]=="-") acts.Add(()=>m.RemoveObject(o)); else { int to=BuildingGeometry.Tile(I(6),I(7)), side=p.Length>8?I(8):o.Rotation; acts.Add(()=>{ o.Tile=to; o.Rotation=side; }); } n++;
+   } catch(Exception x){ lost++; Console.WriteLine("RETOUCHE illisible "+map+": "+raw+" ("+x.Message+")"); } }
+  Flush(); Console.WriteLine("retouches "+map+": "+n+(lost>0?" appliquees, "+lost+" perdues":" appliquees")); return n; }
  /// Everything that differs between two map files, also what Collect does not keep: floor and roof, shifts in pixels, flags, pictures,
  /// objects added or deleted, inventories. For finding out what a save of the editor really wrote.
  public static void Diff(string fa,string fb){ FalloutMap a=FalloutMapIO.ReadBytes(File.ReadAllBytes(fa),T.Db.SubtypeOf), b=FalloutMapIO.ReadBytes(File.ReadAllBytes(fb),T.Db.SubtypeOf);
@@ -39,7 +41,7 @@ public static class Retouch {
   bool ok=r.EnteringTile==m.EnteringTile&&r.EnteringRotation==4&&r.EnteringElevation==m.EnteringElevation&&Exits(r,0).OrderBy(x=>x).SequenceEqual(Exits(m,0).OrderBy(x=>x))&&r.Objects.Select(l=>l.Count).SequenceEqual(m.Objects.Select(l=>l.Count));
   Console.WriteLine("ESSAI "+(ok?"OK":"RATE")+" grilles "+Exits(r,0).Count()+" / "+Exits(m,0).Count()); }
  static long Dist(int a,int b){ long dx=BuildingGeometry.Hx(a)-BuildingGeometry.Hx(b),dy=BuildingGeometry.Hy(a)-BuildingGeometry.Hy(b); return dx*dx+dy*dy; }
- /// Reads what moved. Moves, turns, the arrival point and exit grids are kept: any other object added or deleted in the editor is reported, not recorded.
+ /// Reads what moved. Moves, turns, objects added or deleted, floor squares, the arrival point and exit grids; only the contents of an added object are not kept.
  public static void Collect(string editedDir,string builtDir){ builtDir=builtDir??Paths.Full("work/installe");
   if(!Directory.Exists(builtDir)){ Console.WriteLine("Pas de reference (work/installe) : install.sh la garde a chaque installation."); Console.WriteLine("0 retouche(s)"); return; }
   if(editedDir==null){ string g=Path.Combine(builtDir,"jeu.txt"); if(File.Exists(g)) editedDir=Path.Combine(File.ReadAllText(g).Trim(),"mods","dernier_boulon","maps"); }
@@ -55,21 +57,21 @@ public static class Retouch {
     var xa=Exits(bu,e).ToList(); var xb=Exits(ed,e).ToList(); foreach(var x in xa.ToList()) if(xb.Remove(x)) xa.Remove(x);
     foreach(var x in xa) lines.Add($"{e} {x.Pid>>24} {x.Pid&0xffffff} {BuildingGeometry.Hx(x.Tile)} {BuildingGeometry.Hy(x.Tile)} -> -");
     foreach(var x in xb) lines.Add($"{e} {x.Pid>>24} {x.Pid&0xffffff} + {BuildingGeometry.Hx(x.Tile)} {BuildingGeometry.Hy(x.Tile)} 0 {x.Map} {x.Hex} {x.Level} {x.Turn}");
-    var A=bu.Objects[e].Where(o=>o.Tile>=0&&!PidUtil.IsExitGrid(o.Pid)).GroupBy(o=>o.Pid).ToDictionary(g=>g.Key,g=>g.Select(o=>(o.Tile,o.Rotation)).ToList());
-    var B=ed.Objects[e].Where(o=>o.Tile>=0&&!PidUtil.IsExitGrid(o.Pid)).GroupBy(o=>o.Pid).ToDictionary(g=>g.Key,g=>g.Select(o=>(o.Tile,o.Rotation)).ToList());
-    foreach(int pid in A.Keys.Union(B.Keys).OrderBy(x=>x)){ string head=$"{e} {pid>>24} {pid&0xffffff} ";
-     string At(int tile)=>BuildingGeometry.Hx(tile)+" "+BuildingGeometry.Hy(tile);
-     var a=A.TryGetValue(pid,out var la)?new List<(int Tile,int Rotation)>(la):new List<(int Tile,int Rotation)>(); var c=B.TryGetValue(pid,out var lb)?new List<(int Tile,int Rotation)>(lb):new List<(int Tile,int Rotation)>();
-     foreach(var t in a.ToList()) if(c.Remove(t)) a.Remove(t);   // same place, same side
-     foreach(var t in a.ToList()){ int j=c.FindIndex(z=>z.Tile==t.Tile); if(j<0) continue; lines.Add(head+At(t.Tile)+" -> "+At(c[j].Tile)+" "+c[j].Rotation); c.RemoveAt(j); a.Remove(t); }   // turned on the spot
+    if(bu.Tiles[e]!=null&&ed.Tiles[e]!=null) for(int s=0;s<bu.Tiles[e].Length;s++) if(bu.Tiles[e][s]!=ed.Tiles[e][s]) lines.Add($"sol {e} {s} {ed.Tiles[e][s]:X}");
+    // Two objects are the same one only with the same prototype, picture, script and contents: two neighbours of one kind must not take each other's place.
+    string Kind(MapObject o)=>o.Pid+"/"+(o.Fid&0x0FFFFFFF)+"/"+o.ScriptIndex+"/"+string.Join(",",o.Inventory.Select(i=>i.Item.Pid+"x"+i.Quantity));
+    var A=bu.Objects[e].Where(o=>o.Tile>=0&&!PidUtil.IsExitGrid(o.Pid)).GroupBy(Kind).ToDictionary(g=>g.Key,g=>g.ToList());
+    var B=ed.Objects[e].Where(o=>o.Tile>=0&&!PidUtil.IsExitGrid(o.Pid)).GroupBy(Kind).ToDictionary(g=>g.Key,g=>g.ToList());
+    foreach(string k in A.Keys.Union(B.Keys).OrderBy(x=>x,StringComparer.Ordinal)){ string Head(MapObject o)=>$"{e} {o.Pid>>24} {o.Pid&0xffffff} "; string At(MapObject o)=>BuildingGeometry.Hx(o.Tile)+" "+BuildingGeometry.Hy(o.Tile);
+     var a=A.TryGetValue(k,out var la)?la.ToList():new List<MapObject>(); var c=B.TryGetValue(k,out var lb)?lb.ToList():new List<MapObject>();
+     foreach(var o in a.ToList()){ int j=c.FindIndex(z=>z.Tile==o.Tile&&z.Rotation==o.Rotation); if(j>=0){ c.RemoveAt(j); a.Remove(o); } }   // same place, same side
+     foreach(var o in a.ToList()){ int j=c.FindIndex(z=>z.Tile==o.Tile); if(j<0) continue; lines.Add(Head(o)+At(o)+" -> "+At(c[j])+" "+c[j].Rotation); c.RemoveAt(j); a.Remove(o); }   // turned on the spot
      while(a.Count>0&&c.Count>0){ int bi=0,bj=0; long best=long.MaxValue; for(int i=0;i<a.Count;i++) for(int j=0;j<c.Count;j++){ long d=Dist(a[i].Tile,c[j].Tile); if(d<best){ best=d; bi=i; bj=j; } }
-      lines.Add(head+At(a[bi].Tile)+" -> "+At(c[bj].Tile)+" "+c[bj].Rotation); a.RemoveAt(bi); c.RemoveAt(bj); }
-     // The editor lays and lifts unseen blockers when a piece of furniture moves or turns: those are kept. Anything else added or deleted is only reported.
-     bool blocker=pid==(2<<24|67)||pid==(3<<24|622);
-     foreach(var t in a){ if(blocker) lines.Add(head+At(t.Tile)+" -> -"); else other++; }
-     foreach(var t in c){ if(blocker) lines.Add(head+"+ "+At(t.Tile)+" "+t.Rotation); else other++; } } }
-   if(lines.Count>0){ File.AppendAllLines(FileOf(name),lines); total+=lines.Count; }
+      lines.Add(Head(a[bi])+At(a[bi])+" -> "+At(c[bj])+" "+c[bj].Rotation); a.RemoveAt(bi); c.RemoveAt(bj); }
+     foreach(var o in a) lines.Add(Head(o)+At(o)+" -> -");
+     foreach(var o in c){ lines.Add(Head(o)+"+ "+At(o)+$" {o.Rotation} {o.Fid:X} {o.Flags:X} {o.Frame} {o.ScriptIndex}"); if(o.Inventory.Count>0) other++; } } }
+   if(lines.Count>0){ File.AppendAllLines(FileOf(name),new[]{"== releve"}.Concat(lines)); total+=lines.Count; }
    File.Copy(f,b,true);   // this state is now known: the same moves are not read twice
-   Console.WriteLine(name+": "+lines.Count+" changement(s)"+(other>0?", "+other+" ajout(s) ou retrait(s) non repris":"")); }
+   Console.WriteLine(name+": "+lines.Count+" changement(s)"+(other>0?", "+other+" objet(s) ajoute(s) dont le contenu n'est pas repris":"")); }
   Console.WriteLine(total+" retouche(s) ajoutee(s) dans "+Dir); }
 }
