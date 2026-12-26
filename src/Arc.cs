@@ -685,7 +685,7 @@ public static partial class Make {
   var w=b.M; int z=w.EnteringTile; Look(Person(b,0,z,63,96,104,3,TEAM,"BOMOISE"),"nmoldd"); Look(Person(b,0,z,65,101,108,5,TEAM,"BONARCI"),"nmlthr"); foreach(var o in Goodwill.Crosses) w.AttachObjectScript(o,Index["BOCROIX"]); foreach(var o in Goodwill.Mounds) w.AttachObjectScript(o,Index["BOTOMBE"]);
   foreach(var (x,y,gun) in new[]{(66,92,94),(63,96,8),(68,99,10)}){ var o=Look(Person(b,0,z,134,x,y,2,ABRI,"BOCLOT"),"hmmetl"); Hold(b,o,gun); Db.TryGet(gun,out var p); if(p.AmmoTypePid>0) b.Item(o,p.AmmoTypePid,1); b.Item(o,40,1); }
   Steel(b,0,z,110,111,3,15,"BOPALAD",189); Monk(b,0,z,106,112); Steel(b,0,z,114,116,2,115,"BOPALA2"); Steel(b,0,z,98,111,4,28,"BOPALA2");
-  foreach(var (x,y,what) in new[]{(76,77,284),(118,90,126),(100,71,325)}){ var c=w.Objects[0].First(o=>(o.Pid>>24)==0&&Math.Abs(BuildingGeometry.Hx(o.Tile)-x)<2&&Math.Abs(BuildingGeometry.Hy(o.Tile)-y)<2); b.Item(c,what,2); }
+  foreach(var (x,y,what) in new[]{(76,77,284),(118,90,126),(105,80,325)}){ var c=w.Objects[0].First(o=>(o.Pid>>24)==0&&Math.Abs(BuildingGeometry.Hx(o.Tile)-x)<2&&Math.Abs(BuildingGeometry.Hy(o.Tile)-y)<2); b.Item(c,what,2); }
  }
  /// The second zones and the bunker.
  static void Folk2(Town[] q,int[] number){ const int TEAM=231,VILLAGE=234,FORT=236,SQUAD=233,SLAVER=237; int[] elev={0,0,0,0};
