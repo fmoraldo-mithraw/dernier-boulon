@@ -62,7 +62,8 @@ public static class Quarters {
   var t=Ground("NEUFCENT.MAP",91,48,98,new[]{(70,56,2),(140,72,3),(150,146,2),(56,150,2)},new[]{("Garden, DESRT11",140,74),("Garden, COAST8",80,108),("Garden, MOUNTN6",104,108),("2 tents, DESERT5",100,64)},(28,98,158,98),(42,134,126,134),(42,98,42,134),(126,98,126,134)); Kind=null;   // the sidewalk starts at the doors
   int n=0; foreach(var (x,y) in new[]{(64,80),(84,80),(104,80),(124,80),(48,116),(68,116),(88,116),(108,116)}){ bool north=y<100;
    // The Bicentennial takes the fourth lot of the north row: a deeper house, its door on the kerb, furnished like the Harp, the ghouls' own bar in Gecko.
-   if(n==3){ House(t,"brickworn",118,72,138,92,128,92); t.CopyBox("GECKSETL.MAP",0,112,94,128,108,120,76,o=>((o.Pid>>24)==2&&!Poster(o))||Counter(o)); n++; continue; }
+   if(n==3){ House(t,"brickworn",118,70,138,92,128,92); Wall(t,118,76,138,76,"brickworn"); t.Door(124,76); t.CopyBox("GECKSETL.MAP",0,112,96,128,108,120,78,o=>((o.Pid>>24)==2&&!Poster(o))||Counter(o));
+    Many(t,true,(1000,132,73),(398,136,73),(401,122,72),(402,124,73),(220,128,72),(401,121,74)); n++; continue; }   // the back room: crates, barrels, and the still the house whiskey comes from
    House(t,new[]{"brickworn","patched","brickworn","shack","patched","brickworn","shack","brickworn"}[n],x,y,x+12,y+12,x+6,y+12); Fit(t,x,y,x+12,y+12,n%4==3?1:0);
    if(n%3==0){ t.S(309,x+10,y+6); t.S(325,x+9,y+9); }
    n++; }
@@ -71,7 +72,7 @@ public static class Quarters {
 
  // ---- the Brotherhood's bunker: a hut on the surface, two levels below, after the one of the Lost Hills
  public static readonly int[] Lift={H(100,93),H(101,89),H(101,89)}; public static List<MapObject> Lifts=new List<MapObject>(); public static MapObject Toaster;
- static void Wall(Town t,int x0,int y0,int x1,int y1){ var w=BuildingTemplates.DrawWall(t.M,t.E,T.Db,t.Styles.First(z=>z.Family=="base"),H(x0,y0),H(x1,y1),t.Styles); t.Log.Add("wall "+w.Done+" "+w.Message); }
+ static void Wall(Town t,int x0,int y0,int x1,int y1,string family="base"){ var w=BuildingTemplates.DrawWall(t.M,t.E,T.Db,t.Styles.First(z=>z.Family==family),H(x0,y0),H(x1,y1),t.Styles); t.Log.Add("wall "+w.Done+" "+w.Message); }
  public static Town Bunker(){ Trail=new[]{(60,118,101,121),(98,97,101,121),(86,97,112,100),(74,91,77,100),(74,97,98,100),(102,118,123,121),(120,117,123,121)}; var t=Ground("BUNKER.MAP",81,60,120,new[]{(66,70,3),(146,100,3),(120,146,3),(56,96,2)},new[]{("2 tents, DESERT5",128,94),("Tent, DESERT7 1",84,64),("Corral, DESERT6",104,138),("Junk, DESERT7",112,128),("Shed, DESRT11 1",104,68),("Garden, DESRT11",140,72),("Garden, COAST8",62,112)});
   House(t,"base",92,82,108,96,100,96); Many(t,false,(141,100,90)); Lifts.Add(t.S(38,101,87)); t.S(286,87,116); Many(t,true,(292,88,100),(292,112,100),(401,111,90),(402,112,92),(396,90,92));
   // Tribute: the village that grew in the shade of the bunker and feeds it. Patched shacks, two small houses of worn brick, a pump, the gecko pen.
