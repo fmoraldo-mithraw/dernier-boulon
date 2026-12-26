@@ -20,7 +20,7 @@ J'avais enlevé mon casque pour ne pas les entendre mourir, et je les ai entendu
 ? {$PROG=14} Elle écoute, mais il n'y a plus rien à écouter. "Quand on a gazé Bonne-Entente, il a fallu que mon grand-père coche la case 'sans objection'. Vous, vous n'avez même pas eu besoin de lui." Elle pose son casque sur une chaise, bien droit, et elle s'en va. | She listens. There's nothing to listen to. "Grandpa checked 'no objection' for Harmony. You didn't even need him." She lays her headset on a chair, very straight.
 - . {leavef} [La laisser partir.] | ...
 = accueil {met; $PROG=0?1}
-S'il vous plaît, ne touchez pas au casque, je suis en pleine... Attendez, je connais cette voix. Vous êtes l'étrang<er^ère> de Dernier Boulon ! Dites encore quelque chose, n'importe quoi. Je ne vous connais que par le micro de Firmin, et il coupe les aigus. | Don't touch the headset. Wait... That voice. You're the outsider! Say something, anything. Firmin's microphone cuts the treble.
+S'il vous plaît, ne touchez pas au casque, je suis en pleine... Attendez, je connais cette voix. Vous êtes l'étrang<er^ère> de Dernier Boulon ! Dites encore quelque chose, n'importe quoi. Je ne vous connais que par le micro de Firmin, et il coupe les aigus. Moi, c'est Iris. Iris Delmas. | Don't touch the headset. Wait... That voice. You're the outsider! Say something, anything. I only know you through Firmin's microphone, and it cuts the treble. I'm Iris. Iris Delmas.
 = retour
 Vous revoilà. J'ai encore du mal à m'y faire : quand je ne faisais que vous écouter, je vous imaginais beaucoup plus grand<^e>. | You're back. You sounded taller.
 % Allez-y, je vous écoute. C'est à peu près la seule chose qu'on m'ait apprise. | I'm listening. It's the only thing I was ever taught.
@@ -222,7 +222,9 @@ C'est mal rangé, ça pique, et presque tout ce qui bouge essaie de nous tuer. P
 = bos
 Ils ont peur que les gens se fassent du mal avec des machines, alors ils se promènent dans les machines les plus dangereuses qui restent. Et ils sont sincères ! En bas, je les aurais adorés comme sujets. | They're afraid people will hurt themselves with machines, so they walk around inside the most dangerous machines in the world. I'd have loved them as subjects.
 ? {$BOS=9} Vous les avez enfermés dans l'abri, et maintenant, ce sont eux qu'on étudie. J'ai lu les ordres qu'on glisse sous leur porte. L'un d'eux dit : "Comptez les rivets." Le plus triste, c'est qu'à force de n'avoir rien d'autre à faire, ils se sont mis à chanter juste. | Site 6. I read their orders: "count the rivets". The saddest part is that they've started singing in tune.
-- encore {} Et ils vous auraient confisquée. | They'd have confiscated you.
+- encore {$BOS!=9} Et ils vous auraient confisquée. | They'd have confiscated you.
+- encore {$BOS=9} Tant qu'ils chantent, ils ne comptent pas les rivets. | As long as they're singing, they're not counting rivets.
+- encore {} Parlons d'autre chose. | Let's talk about something else.
 = auguste
 C'est mon grand-père. Il a coché quatre cents fois la case "sans objection", et le soir, il me lisait des histoires avec le même stylo derrière l'oreille. J'ai beau essayer, je n'arrive pas à faire de ces deux hommes une seule personne. | He checked four hundred boxes. He used to read me stories with that same pen behind his ear. I have trouble making it a single person.
 - encore {} Commencez par le stylo. | Start with the pen.

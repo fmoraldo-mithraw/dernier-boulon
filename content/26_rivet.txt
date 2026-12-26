@@ -102,13 +102,14 @@ Pour l'abri ? Des gens qui ont jamais vu un iguane de leur vie ? Mais c'est la c
 = iguane
 C'est parce que c'est une bête très discrète. | They're very shy animals.
 - accuse {$IGUA=1; $IGUA:=2; xp 150} Tes iguanes viennent du cimetière. Il manque des morts à Anselme. | These ones come from the graveyard. Anselme counts his dead, and he's short.
-- accuse {$IGUA=2} Tes iguanes viennent du cimetière. J'ai suivi la brouette. | These ones come from the graveyard. I followed the wheelbarrow.
+- accuse {$IGUA=2} Tes iguanes viennent du cimetière, et tu le sais très bien. | Your iguanas come from the graveyard, and you know it.
 - retour {} Surtout une fois sur un bâton. | Especially on a stick.
 = accuse
 Elle retourne une brochette. "Et alors ? Quand ils étaient vivants, ils se plaignaient d'avoir faim. Maintenant qu'ils sont morts, ils nourrissent toute la rue. Raymond, il avait jamais rendu service à personne, et là, il a fait douze repas. Et tu voudrais que j'aie honte ? Goûte, avant de répondre." | She turns a stick over. "So what? Alive, they complained they were hungry. Dead, they feed the whole street. Raymond never did a soul a good turn in his life. You think I should be ashamed? Taste it before you answer."
 - gecko {&GECKOS=1; $IGUA:=5; &GECKOB:=1; xp 700; karma 25} Le Tribut peut te livrer vingt geckos par mois, contre des clous et une chaise. | Twenty geckos a month, delivered from Tribute. For nails and a chair.
 - part {$IGUA:=4; caps 300; xp 200; karma -30} Donne-moi trois cents dollars, et je n'ai rien vu. | Three hundred dollars, and I saw nothing.
-~ rat_ok/rat_non 14 -10 {$RATS<2} L'usine est pleine de rats. Ils sont gratuits, et ils n'ont pas de famille. | The factory's full of rats. They're free, and they've got no next of kin.
+~ rat_ok/rat_non 14 -10 {$RATS<1} Et si tu servais du rat ? C'est gratuit, et ça n'a pas de famille. | What about serving rat? It's free, and it's got no next of kin.
+~ rat_ok/rat_non 14 -10 {$RATS=1} L'usine est pleine de rats. Ils sont gratuits, et ils n'ont pas de famille. | The factory's full of rats. They're free, and they've got no next of kin.
 ~ rat_ok/rat_non 14 -10 {$RATS>=2} L'usine est pleine de rats morts. Ils sont gratuits, et ils n'ont plus de famille. | The factory's full of dead rats. They're free, and they've got no next of kin left.
 - . {} Anselme va être content de l'apprendre. | Anselme will be glad to know.
 = part
@@ -128,7 +129,7 @@ Du gecko ? Du VRAI gecko ? Elle lâche sa brochette. "Ma mère en faisait, avec 
 Sous l'usine ? Mais il y a rien, sous l'usine... Quarante-trois ? Elle compte ses bâtons. "Je te demande pas pour qui c'est. Moi, je demande jamais qui, ni pour ceux qui mangent, ni pour les autres. Dis à ton cuisinier que je laisserai le panier sur la trappe, et que je veux qu'il me rende les bâtons." | Under the factory? There's nothing under the factory. ... Forty-three? She counts her sticks. "I'm not asking who. I never ask who, in either direction. Tell your cook I'll leave the basket on the hatch, and I want my sticks back."
 - . {} Il les lavera. | He'll wash them.
 + retour,fini,complice,rats
-- recette {$IGUA>=2} Elle te vient d'où, ta recette ? | Where'd you get the recipe?
+- recette {$IGUA>=3} Elle te vient d'où, ta recette ? | Where'd you get the recipe?
 = recette
 De la famille à mon mari. Son arrière-grand-père, c'était Bob. Iguana Bob ! Il avait une carriole, là-bas dans le sud, et tout le monde le connaissait. C'est un docteur, à Dépôtville, qui lui fournissait la viande, et il lui faisait des prix. Un jour, quelqu'un est descendu dans la cave du docteur, et ça a été la fin du commerce. Moi, je me suis arrangée avec un cimetière. Faut vivre avec son temps. | My husband's people. His great-grandpa was Bob. Iguana Bob, of the Hub! He had a cart, and sticks, and a doctor over in Junktown who gave him a good price. He always said: meat you can find, but a good doctor you hang on to. In the end somebody went down into the doctor's cellar. Me, I went with a gravedigger. You got to move with the times.
 - retour {} C'est un métier de tradition. | A traditional craft.
@@ -186,11 +187,11 @@ Vous êtes toujours en vie ? Félicitations ! Moi aussi, comme vous voyez. Si un
 + accueil,retour
 - samedi {} Il y a une vente que vous regrettez ? | Is there a sale you regret?
 - registre {$BILL=1} Le ticket 43 : une dame en chapeau vert. Vous vous souvenez ? | Ticket 43: a lady in a green hat. Do you remember her?
-- clients {x(global_var($LITS) >= 1 or global_var($BILL) >= 1); $GOUL=2; $PETI>=1} Vos clients sont toujours en vie, à Neuf-Cents. | Your customers are still alive. In Nine Hundred.
+- clients {x(global_var($LITS) >= 1 or global_var($BILL) >= 1); $GOUL=2} Vos clients sont toujours en vie, à Neuf-Cents. | Your customers are still alive. In Nine Hundred.
 - vendait {} Vous vendiez des abris ? | You sold Vaults?
 - voisins {$GOUL=1} Vos voisins aimeraient que vous partiez. | Your neighbors would like you to leave.
 - abri {$PORTE>=2; $PROG!=12; $PROG!=14; $PROG!=15; $PROG!=16; $PROG!=19} L'Abri 47 est sous l'usine, et il est toujours habité. | Vault 47 is under the factory. There are still people in it.
-- ouvert {$PORTE>=2; x(global_var($PROG) == 12 or global_var($PROG) == 16)} L'Abri 47 est ouvert. N'importe qui peut y entrer. | Vault 47 is open. Anybody can walk in.
+- ouvert {$PORTE>=2; $LITS!=2; x(global_var($PROG) == 12 or global_var($PROG) == 16)} L'Abri 47 est ouvert. N'importe qui peut y entrer. | Vault 47 is open. Anybody can walk in.
 - treize {x(critter_inven_obj(dude_obj, 0) == 0)} Mon grand-père avait une place à l'Abri 13. | My grandfather had a spot in Thirteen.
 - . {} Bonne continuation. | Carry on.
 = vendait

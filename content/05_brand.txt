@@ -16,7 +16,7 @@ Ah, c'est encore vous. Ne vous occupez pas de moi, je suis en train de surveille
 - dossier {$DOSSIER=0} Vous m'avez l'air d'un homme ambitieux, Brandt. | You look like an ambitious man.
 - rappel {$DOSSIER=1; i%DOSSIER=0} Vous pouvez me rappeler où se trouve ce dossier ? | Remind me about that file?
 - donne {$DOSSIER=1; i%DOSSIER>=1; $DOSSIER<3; take %DOSSIER 1; $DOSSIER:=3; caps 400; xp 300} Voilà le dossier de Vasseur que vous vouliez. | Here's Vasseur's file.
-- trop_tard {$DOSSIER=4; &DOSDEM=1; &DOSDEM:=2} Pour le dossier, c'est trop tard : Vasseur l'a récupéré. | Vasseur got her file back.
+- trop_tard {$DOSSIER=4; $BOS!=3; $BOS!=8; &DOSDEM=1; &DOSDEM:=2} Pour le dossier, c'est trop tard : Vasseur l'a récupéré. | Vasseur got her file back.
 - coup {$DOSSIER=3; $PROG<=10} Et maintenant que vous avez le dossier, que va-t-il se passer ? | What now, chief?
 - iris {$IRIS=1; $DOSSIER=3} C'est vous qui tenez le registre ? Il faudrait en rayer Iris Delmas. | You keep the register. There's one Iris Delmas too many.
 - iris_non {$IRIS=1; $DOSSIER<3} Est-ce qu'Iris Delmas a le droit de sortir de l'abri ? | Can Iris Delmas go outside?
@@ -24,7 +24,7 @@ Ah, c'est encore vous. Ne vous occupez pas de moi, je suis en train de surveille
 - arrivant {&ACCUEI=1; &PASSE=0; &ACCES=0; x(not (global_var($PLAN) == 2 or global_var($BOS) == 3 or global_var($BOS) == 8 or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19 or map_var(4) >= 1))} Régis dit que c'est vous qui vous occupez des nouveaux arrivants. | Regis says you're the one who takes care of new arrivals.
 - fiche {&PASSE=1; &ACCES=0; x(not (global_var($PLAN) == 2 or global_var($BOS) == 3 or global_var($BOS) == 8 or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19 or map_var(4) >= 1))} J'aurais besoin d'un badge pour prendre l'ascenseur. | I need a badge for the elevator.
 - badge {iq -3; &ACCES=0} Gah ? | Guh?
-- relais {&RELAIS=6} Le bunker de la Confrérie est tombé, et c'est l'abri qui en profite. | The Brotherhood bunker has fallen. On the Vault's account.
+- relais {&RELAIS=6} Une vache malade a fait tomber le bunker de la Confrérie. C'est moi qui l'ai fait livrer. | A sick cow brought down the Brotherhood bunker. I'm the one who had it delivered.
 - . {} Je vous laisse surveiller. | Happy guarding.
 = dossier {&DOSDEM=0?1}
 Ambitieux, je n'irais pas jusque-là. Disons que je réfléchis à l'avenir. Vasseur nous dirige depuis vingt-six ans, et elle garde aux archives un dossier sur chacun de nous. Seulement, il en existe aussi un sur elle, et celui-là, j'aimerais beaucoup le lire avant qu'elle ne le brûle. | Ambitious, no. Clear-sighted. Vasseur's been in charge for twenty-six years and has a file on everyone. There's one on her, in the archives. I want it.
@@ -75,7 +75,7 @@ En super-armure ? Et ils sont combien ? ... Quatre ? Ecoutez, mes hommes ont des
 Dites plutôt "Dirigeant Brandt", s'il vous plaît, j'ai attendu assez longtemps pour ça. Les affaires marchent très bien : le village nous achète son eau, New Reno nous achète la recette, et j'ai dû engager deux personnes pour compter l'argent. Quant à Vasseur, elle lit dans sa chambre. Elle a tout son temps, maintenant. | Overseer Brandt, if you please. The village pays for the water, New Reno pays for the recipe, and I pay people to count. Vasseur? She reads. She has the time.
 - iris {$IRIS=1} Je voudrais que vous rayiez Iris Delmas du registre. | Strike Iris Delmas off the register.
 - pass_chef {&ACCES<2} L'ascenseur me refuse encore, et je suis pourtant votre associé<^e>. | The elevator still turns me away, and I'm supposed to be your partner.
-- relais {&RELAIS=6} Le bunker de la Confrérie est tombé, et c'est l'abri qui en profite. | The Brotherhood bunker has fallen. On the Vault's account.
+- relais {&RELAIS=6} Une vache malade a fait tomber le bunker de la Confrérie. C'est moi qui l'ai fait livrer. | A sick cow brought down the Brotherhood bunker. I'm the one who had it delivered.
 - impayes {$PRUD=2} Les Imprévus réclament leurs trois mois de salaire. | The Contingencies want three months' pay.
 - . {} Je vous laisse à vos affaires. | Good business.
 = impayes
@@ -96,7 +96,7 @@ Il n'y a plus rien à surveiller, ici, depuis que tout est fini. Je continue qua
 ? {$PROG=18} On a volé le Coeur d'écoute pendant que j'étais de garde. J'ai aussitôt ouvert une enquête, et j'ai pu établir que je n'étais pas de garde ce jour-là. L'affaire est donc classée. | The Core was stolen on my watch. I investigated: it was on somebody else's watch. Case closed.
 ? {$PROG=17} Depuis que vous avez tout lu dans les micros, les gens du village descendent voir à quoi on ressemble. J'ai été très ferme : personne n'entre sans mon accord. Rien que ce matin, j'ai donné mon accord soixante fois. | Since your little reading, the villagers come down for a look. Nobody enters without my approval. This morning I approved sixty times.
 - iris {$IRIS=1} Je voudrais que vous rayiez Iris Delmas du registre. | Strike Iris Delmas off the register.
-- relais {&RELAIS=6} Le bunker de la Confrérie est tombé, et c'est l'abri qui en profite. | The Brotherhood bunker has fallen. On the Vault's account.
+- relais {&RELAIS=6} Une vache malade a fait tomber le bunker de la Confrérie. C'est moi qui l'ai fait livrer. | A sick cow brought down the Brotherhood bunker. I'm the one who had it delivered.
 - tard {i%DOSSIER>=1; $DOSSIER=1; take %DOSSIER 1; $DOSSIER:=3; caps 50; xp 200} J'ai fini par trouver votre dossier sur Vasseur. | I've got your file on Vasseur.
 - . {} Continuez bien vos rondes. | Guard the pension, mostly.
 = tard

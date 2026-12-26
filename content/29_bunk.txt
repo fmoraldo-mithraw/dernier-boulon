@@ -124,7 +124,8 @@ Ah, vous revoilà. Le Conseil a longuement débattu de votre cas. L'Ancien Taill
 % Le Conseil vous accorde encore une question. Il vient de le voter à l'unanimité. | The Council grants you one more question. Unanimously.
 + accueil,retour
 - habitant {} Est-ce que la Confrérie a connu l'Habitant de l'Abri ? | Did the Brotherhood know the Vault Dweller?
-- vote {&ACCRE=1} Durance m'envoie. Je voudrais être accrédité<^e>. | Durance sent me. I'd like to be accredited.
+- vote {&ACCRE=1; &VOIX>=1} Où en est le vote sur mon accréditation ? | How does the vote on my accreditation stand?
+- vote {&ACCRE=1; &VOIX=0} Durance m'envoie. Je voudrais être accrédité<^e>. | Durance sent me. I'd like to be accredited.
 - schisme {&ACCRE=2; &DOCTR=0} Les Portes et les Fenêtres, qu'est-ce que c'est, au juste ? | The Doors and the Windows. What are they, exactly?
 - but {} A quoi sert la Confrérie, au juste ? | What exactly is the Brotherhood for?
 - soleil {$SOLE=1} Et ce frère brûlé, à l'infirmerie ? Vous le savez ? | What about that burned brother, in the infirmary? Do you know?
@@ -144,7 +145,7 @@ Le frère Josse a un coup de soleil. Le Conseil a examiné son cas, de loin. Des
 - . {} Vive la démocratie. | Long live democracy.
 = voix_non
 "L'Ancien Taillefer n'avait pas cette voix-là", dit Hautmont sans se retourner. "La sienne était plus grave, et elle avait moins peur de se faire prendre." | "Elder Taillefer didn't have that voice," says Hautmont without turning around. "It was deeper, and less worried."
-- soleil {} C'est qu'il est enrhumé. | He's got a cold.
+- retour {} C'est qu'il est enrhumé. | He's got a cold.
 - . {} Pardon, messieurs. Je vous laisse. | Gentlemen.
 = but
 L'humanité a découvert le feu, et elle s'est brûlée. Alors, nous lui avons repris les allumettes, et nous les gardons ici. Un jour, elle sera assez sage pour qu'on les lui rende. Nous le reconnaîtrons à un signe qui ne trompe pas : elle ne les demandera plus. | Mankind had fire, and got burned. So we keep the matches. One day it will be wise enough to have them back. We'll know by a sign: it will have stopped asking for them.
@@ -165,7 +166,7 @@ Le jeune Colin est arrivé. En passant la porte, il a braqué l'initié Gontran,
 ? {&CLORE=1} Le jeune Clovis est arrivé. Il a dit bonjour à chacun de nous, même à l'Ancien Rouvre, et il a demandé si les lits étaient libres. Quand j'ai répondu oui, il s'est assis sur le premier et il n'a plus dit un mot de la journée. C'est notre première recrue en vingt-deux ans. Voici trois cents dollars, avec la gratitude du Conseil. | Young Clovis has arrived. He said good morning to each of us, Elder Rouvre included. He asked if the beds were free. I said yes. He sat down on one and didn't speak for the rest of the day. It's the first vocation in twenty-two years.
 - . {} Prenez bien soin de lui. | Take good care of him.
 = vote
-"Un étranger, accrédité ?" Il consulte le fauteuil de droite, puis celui de gauche. "Il vous faut quatre voix. Berthe, Guibert, Mélisande et Ysolde en ont une chacun. Aldric en a une aussi, et il fait tant de bruit que je la compte double : avec lui, trois votants suffisent. Allez les convaincre un par un, et revenez me voir." | "A stranger, accredited?" He consults the chair on the right, then the one on the left. "You need four votes. Berthe, Guibert, Mélisande and Ysolde have one each. Aldric has one too, and he makes so much noise that I count it double: with him, three voters are enough. Go and win them over one at a time, then come back to me."
+"Un étranger, accrédité ?" Il consulte le fauteuil de droite, puis celui de gauche. "Il vous faut quatre voix. Berthe, Guibert, Mélisande et Ysolde en ont une chacun. Aldric en a une aussi, et il fait tant de bruit que je la compte double : avec lui, trois votants suffisent. Allez les convaincre un par un, et revenez me voir. Seul un ordre écrit des Collines Perdues passerait avant ce vote, et elles ne nous écrivent plus depuis vingt-deux ans." | "A stranger, accredited?" He consults the chair on the right, then the one on the left. "You need four votes. Berthe, Guibert, Mélisande and Ysolde have one each. Aldric has one too, and he makes so much noise that I count it double: with him, three voters are enough. Go and win them over one at a time, then come back to me. Only a written order from Lost Hills would outrank this vote, and they haven't written to us in twenty-two years."
 ? {&VOIX>=4} "Quatre voix, me dit-on. Et je n'ai entendu crier personne." Il consulte le fauteuil de droite, puis celui de gauche. "Mes confrères et moi, nous vous écoutons. Si vous avez vos voix, dites-le dans les formes, et le Conseil fera le reste." | "Four votes, I'm told. And I didn't hear anybody shouting." He consults the chair on the right, then the one on the left. "My colleagues and I are listening. If you have your votes, say so in due form, and the Council will do the rest."
 ? {&VOIX=3; &VALDRI=1} "Trois voix, et Aldric en fait partie ? J'ai cru que Rouvre me faisait une plaisanterie." Il hoche la tête. "Je l'ai dit, Aldric compte double, donc le compte y est. Dites-le dans les formes, et le Conseil fera le reste." | "Three votes, and Aldric is one of them? I thought Rouvre was joking." He nods. "I said it: Aldric counts double, so you have enough. Say so in due form, and the Council will do the rest."
 ? {&VOIX=3} "Vous avez trois voix. Il vous en faut une quatrième, n'importe laquelle : aucune ne pèse plus que les autres, à part celle d'Aldric, qui compte double parce qu'il crie." | "You have three votes. You need a fourth, any of them: none weighs more than the others, except Aldric's, which counts double because he shouts."
@@ -182,11 +183,11 @@ Le jeune Colin est arrivé. En passant la porte, il a braqué l'initié Gontran,
 Au niveau 1, il y a Berthe, à l'armurerie, qui ne dort plus quand le tribut est incomplet, et Guibert, à l'entraînement, qui respecte seulement les gens qui restent quand ça tourne mal. Ysolde y garde les pièces saisies : montrez-lui qu'une machine peut servir. Mélisande est aux archives, à cet étage, et on lui a volé une relique. Quant à Aldric, il patrouille au village de Dernier Boulon. | On level 1 there's Berthe, in the armory, who can't sleep when the tribute is short, and Guibert, in the training hall, who only respects people who stay when things go wrong. Ysolde keeps the seized items there: show her that a machine can be of use. Mélisande is in the archives, on this level, and a relic was stolen from her. As for Aldric, he's on patrol in the village of Last Bolt.
 ? {$GPAI>=3} Au niveau 1, il y a Berthe, à l'armurerie, qui ne dort plus quand le tribut est incomplet, et Guibert, à l'entraînement, qui respecte seulement les gens qui restent quand ça tourne mal. Ysolde y garde les pièces saisies : montrez-lui qu'une machine peut servir. Mélisande est aux archives, à cet étage, et elle aime ses plans. Quant à Aldric, il patrouille au village de Dernier Boulon. | On level 1 there's Berthe, in the armory, who can't sleep when the tribute is short, and Guibert, in the training hall, who only respects people who stay when things go wrong. Ysolde keeps the seized items there: show her that a machine can be of use. Mélisande is in the archives, on this level, and she loves her blueprints. As for Aldric, he's on patrol in the village of Last Bolt.
 - aldric_vote {&VALDRI=0} Et comment est-ce qu'on fait changer Aldric d'avis ? | And how does one change Aldric's mind?
-- vote {} D'accord. Revenons au vote. | All right. Back to the vote.
+- retour {} D'accord. J'ai une autre question. | All right. I have another question.
 - . {} Je vais aller les voir. | I'll go and see them.
 = aldric_vote
 Avec des mots, presque jamais. Mais il obéit à Durance, qui a fait ses classes avec lui. Et puis il y a le frère Josse, à l'infirmerie. Aldric était avec lui la nuit où il a été brûlé, et depuis, il demande toujours les patrouilles les plus lointaines. Allez donc parler à Josse. Le Conseil, lui, n'a pas le droit de vous le conseiller. | With words, almost never. But he obeys Durance, who trained with him. And then there's Brother Josse, in the infirmary. Aldric was with him the night he was burned, and since then he always asks for the farthest patrols. Go and talk to Josse. The Council itself isn't allowed to suggest it.
-- vote {} D'accord. Revenons au vote. | All right. Back to the vote.
+- retour {} D'accord. J'ai une autre question. | All right. I have another question.
 - . {} J'irai voir Josse, alors. | I'll go see Josse, then.
 = taille {&TAILLE:=1; &VOIX+1; xp 300}
 A gauche, une main très maigre se lève. Hautmont la compte sans montrer la moindre surprise. "L'Ancien Taillefer vote pour vous. Cela vous fait une voix de plus. Il a toujours eu un faible pour les gens qui se donnent du mal." | On the left, a very thin hand goes up. Hautmont counts it without the least surprise. "Elder Taillefer votes for you. That makes one more. He always had a soft spot for people who go to some trouble."
@@ -203,7 +204,7 @@ Il se lève, pour la première fois. "Le Conseil vous accrédite à l'unanimité
 - . {} Je m'en souviendrai. Messieurs. | Gentlemen.
 = schisme {&CAMPS=0?1}
 "Ce sont nos deux camps. Ils croient que je ne les entends pas." Il a soudain l'air tout à fait réveillé. "Les Portes, ce sont Aldric et Berthe : ils veulent nous enfermer et doubler le tribut du village. Les Fenêtres, ce sont Ysolde et Mélisande : elles veulent sortir et prêter nos machines. Ma voix décidera, et je suis fatigué. Vous qui venez du dehors, que dois-je faire ?" | "Our two camps. They think I can't hear them." He suddenly looks wide awake. "The Doors are Aldric and Berthe: they want to shut us in and double the village's tribute. The Windows are Ysolde and Mélisande: they want to go out and lend our machines. My vote will decide it, and I'm tired. You come from outside: what should I do?"
-- fenetres {x(&VYSOLD == 1 or &VMELIS == 1); &DOCTR:=1; xp 1500; karma 30} Ouvrez. Dehors, des gens manquent de tout ce que vous rangez ici. | Open up. Out there, people are short of everything you keep in here.
+- fenetres {x(&VYSOLD == 1 or &VMELIS == 1); &DOCTR:=1; &RAVIT=1?2; xp 1500; karma 30} Ouvrez. Dehors, des gens manquent de tout ce que vous rangez ici. | Open up. Out there, people are short of everything you keep in here.
 - portes {x(&VALDRI == 1 or &VBERTH == 1); &DOCTR:=2; xp 1200; karma -25; caps 600} Fermez. Votre porte est la seule chose de cette vallée qui tienne encore debout. | Close it. Your door is the only thing in this valley still standing.
 - camps {} J'aimerais d'abord entendre quelqu'un de chaque camp. | I'd like to hear somebody from each camp first.
 - . {} Je veux d'abord y réfléchir. | I want to think about it first.
@@ -307,7 +308,8 @@ Deux cent douze. J'ai recompté toute la nuit, et je tombe toujours sur deux cen
 + accueil,suite
 - quoi {$GPAI=0} Vous avez l'air inquiète. On vous a volé quelque chose ? | Has somebody stolen something from you?
 + retour!
-- quoi {$GPAI=0} Deux cent douze quoi ? | Two hundred and twelve what?
+- quoi {$GPAI=0; x(&GRILLE == 4 or &PUITS == 3)} Vous avez l'air inquiète. On vous a volé quelque chose ? | You look worried. Has something been stolen?
+- quoi {$GPAI=0; &GRILLE!=4; &PUITS!=3} Deux cent douze quoi ? | Two hundred and twelve what?
 + accueil,retour
 - quoi {$GPAI=1} Vous pouvez me rappeler ce qu'on vous a volé ? | Can you remind me what was stolen from you?
 - rend {$GPAI=2; i%PAIN>=1; take %PAIN 1; $GPAI:=3; caps 250; xp 500} J'ai retrouvé votre numéro 213. [Rendre le grille-pain.] | Here's number 213.
@@ -393,7 +395,7 @@ Nous sommes six, maintenant, à nous retrouver la nuit autour du grille-pain. Hi
 - joint {&FILS>=2; &JOINT=0; &PUITS=1} Il manque toujours un joint à la pompe de votre père. | Your father's pump still needs a gasket.
 = pere {&FILS:=2; xp 300; karma 5}
 Il ne dit rien. Il s'assoit par terre, au milieu des miettes. "On m'avait dit que mes parents avaient déménagé." Il cherche un mouchoir dans sa robe, et il n'y trouve qu'une tartine. "Dites à mon père que je mange chaud. C'est toujours ça qui l'inquiétait, que je mange froid." | He doesn't say anything. He sits down on the floor, in the crumbs. "They told me my parents had moved away." He looks for a handkerchief in his robe, and only finds a slice of toast. "Tell my father I'm eating hot food. That's what always worried him, me eating cold."
-? {$GPAI=3; &COLPAI=2} Il ne dit rien. Il s'assoit par terre. "On m'avait dit que mes parents avaient déménagé." Il cherche un mouchoir dans sa robe, et il n'y trouve qu'un morceau de pain froid. "Dites à mon père que je mange chaud. C'est toujours ça qui l'inquiétait." Il regarde le pain. "Ca a été vrai pendant quatre jours." | He doesn't say anything. He sits down on the floor. "They told me my parents had moved away." He looks for a handkerchief in his robe, and only finds a piece of cold bread. "Tell my father I'm eating hot food. That's what always worried him." He looks at the bread. "It was true for four days."
+? {&COLPAI=2} Il ne dit rien. Il s'assoit par terre. "On m'avait dit que mes parents avaient déménagé." Il cherche un mouchoir dans sa robe, et il n'y trouve qu'un morceau de pain froid. "Dites à mon père que je mange chaud. C'est toujours ça qui l'inquiétait." Il regarde le pain. "Ca a été vrai pendant quatre jours." | He doesn't say anything. He sits down on the floor. "They told me my parents had moved away." He looks for a handkerchief in his robe, and only finds a piece of cold bread. "Tell my father I'm eating hot food. That's what always worried him." He looks at the bread. "It was true for four days."
 - joint {&JOINT=0; &PUITS<2} Sa pompe est en panne, et il lui manque un joint pour la réparer. | He's fighting with a pump. It needs a gasket.
 - . {} Je le lui dirai. | I'll tell him.
 = joint {&JOINT:=1; xp 200}

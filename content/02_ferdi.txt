@@ -29,6 +29,7 @@ Ca dit oui à tout et ça sait pas compter. C'est <le client idéal^la cliente i
 C'est le meilleur de tous. Tu achètes à des gens qui savent pas ce que leur marchandise vaut, et tu la revends à d'autres qui peuvent pas s'en passer. Et si tu t'y prends bien, les deux te disent merci. C'est comme ça que je sais que je suis honnête. | Excellent. You buy from people who don't know what it's worth and sell to people who have no choice. Honesty is when both of them thank you.
 = cuivre {&CUIVRE=0?1}
 Je le revends à des gens qui paient bien, justement pour que personne leur demande ce qu'ils en font. Moi, j'ai pas demandé. J'espère que tu feras pareil, parce que mon silence est déjà compris dans le prix. | I sell it to people who pay not to be asked. Silence is included in the price. Yours too, I hope.
+? {x(global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)} J'en achète encore, par habitude, mais mes meilleurs clients ont fermé boutique. Ils payaient bien, justement pour que personne leur demande ce qu'ils en faisaient. Moi, j'ai jamais demandé, et maintenant, j'ai trois sacs de cuivre sur les bras. | I still buy it, out of habit, but my best customers have closed up shop. They paid well, precisely so nobody would ask what they did with it. I never asked, and now I'm stuck with three sacks of copper.
 = remede
 D'un laboratoire. Un laboratoire très propre, et très loin d'ici, tu peux pas connaître. Tiens, tu as vu comme il fait beau, aujourd'hui ? | From a laboratory. Very clean. Very far away. Oh look, what lovely weather.
 - aveu {t1>=7; xp 75} Il y a écrit "Abri 47" sur l'étiquette, et la colle est encore fraîche. | The label says "Vault 47". The glue's still wet.
@@ -44,13 +45,17 @@ Tu te fais des idées. J'ai eu le bon remède au bon moment, voilà tout, c'est 
 - retour {} Mouais. Parlons d'autre chose. | Uh-huh.
 = aveu {$FERDI:=2; $JOS=0?1}
 D'accord, d'accord, te fâche pas ! Il y a un abri sous la colline, l'Abri 47. Ils me donnent les remèdes, et en échange je leur apporte du cuivre et des nouvelles de la vieille Josette. C'est eux qui la font tousser, avec un produit. Moi, j'y suis pour rien : je passe derrière et je soigne la clientèle. | All right, all right! There's a Vault under the hill. They give me the remedies, I bring them copper and news of the old woman. They're the ones making her cough, mind you. It's called taking care of your customers.
+? {x(global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)} D'accord, d'accord, te fâche pas ! C'était l'abri, sous la colline, l'Abri 47. Ils me donnaient les remèdes, et en échange je leur apportais du cuivre et des nouvelles de la vieille Josette. C'est eux qui l'ont fait tousser, avec un produit. Moi, j'y étais pour rien : je passais derrière et je soignais la clientèle. | All right, all right, don't get mad! It was the Vault under the hill, Vault 47. They gave me the remedies, and in return I brought them copper and news of old Josette. They're the ones who made her cough, with some product. I had nothing to do with it: I came along behind and looked after the customers.
 - aveu2 {} Ils te donnent les remèdes, et toi, tu les lui fais payer ? | They GIVE them to you? And you SELL them?
-- aveu3 {} Et comment on entre, dans cet abri ? | How do I get into this Vault?
+- aveu3 {$PORTE<2} Et comment on entre, dans cet abri ? | How do I get into this Vault?
+- aveu3 {$PORTE>=2} La trappe de cet abri, je l'ai déjà ouverte. | I've already opened that Vault's hatch.
 = aveu2
 Bien obligé ! Si je lui donnais des remèdes gratuits, elle se demanderait d'où ils viennent. C'est pour la tranquilliser que je les fais payer. | Obviously. If they were free, she'd get suspicious.
-- aveu3 {} Et comment on entre, dans cet abri ? | How do I get into this Vault?
+- aveu3 {$PORTE<2} Et comment on entre, dans cet abri ? | How do I get into this Vault?
+- aveu3 {$PORTE>=2} La trappe de cet abri, je l'ai déjà ouverte. | I've already opened that Vault's hatch.
 = aveu3 {mark 29}
 Tu passes par les galeries, sous l'usine. Au bout, il y a une trappe avec un interphone, et le mot de passe, c'est "cuivre rouge". Seulement, si on te demande, c'est pas moi qui te l'ai dit. | Through the tunnels under the factory, there's a hatch. The password is "red copper". And I never told you. Or if I did, it was very expensive.
+? {$PORTE>=2} Tu l'as ouverte, et ils t'ont laissé<^e> faire ? Alors tu en sais autant que moi, et j'ai plus rien à te vendre là-dessus. Le mot de passe de l'interphone, c'est "cuivre rouge", mais je vois que tu t'en es passé<^e>. Bon. Et maintenant, qu'est-ce que tu veux de moi ? | You opened it, and they let you? Then you know as much as I do, and I've got nothing left to sell you on that. The password for the intercom is "red copper", but I see you managed without it. All right. So what do you want from me now?
 - gueri {$JOS=3} Josette est guérie. Tu peux remballer tes poudres. | Josette's cured. Pack up your powders.
 - gratuit {$JOS!=3} A partir d'aujourd'hui, Josette aura ses remèdes pour rien. | From now on, the old lady gets her remedies for free.
 - moitie {$JOS!=3} On partage moitié-moitié, et je n'ai rien entendu. | Fifty-fifty, and I heard nothing.
@@ -60,7 +65,7 @@ Tu as raconté à personne ce que je t'ai dit sur l'abri ? Bon, ça me rassure. 
 - gueri {$JOS=3} Josette est guérie. Tu peux remballer tes poudres. | Josette's cured. Pack up your powders.
 - gratuit {$JOS!=3} Josette aura ses remèdes pour rien, maintenant. | The old lady gets her remedies for free now.
 - moitie {$JOS!=3} On partage moitié-moitié, et je n'ai rien entendu. | Fifty-fifty, and I heard nothing.
-- aveu3 {} Rappelle-moi comment on entre dans l'abri. | Remind me how to get into the Vault.
+- aveu3 {$PORTE<2} Rappelle-moi comment on entre dans l'abri. | Remind me how to get into the Vault.
 - route {} Avant ça, quelles nouvelles rapportes-tu de la route ? | First, what's new on the road?
 - . {} Pas maintenant. | Not now.
 = gueri {$FERDI:=3; xp 250; karma 10}
@@ -79,7 +84,7 @@ Basile ? Tu me fais pas peur, il a jamais su faire un noeud. Si tu veux me conva
 = moitie {$FERDI:=4; caps 150; xp 150; karma -20}
 Ah, voilà quelqu'un de raisonnable ! Tiens, cent cinquante dollars d'avance sur ta part. Tu verras, c'est comme ça que ça vient : au début, on veut sauver une vieille dame, et au bout d'un mois, on se surprend à espérer qu'elle tousse. | Now there's a reasonable soul! A hundred and fifty dollars up front. See, you set out to save an old lady and you end up hoping she coughs.
 = apres
-Les affaires vont mal, mais c'est gentil de demander. T'es bien <le seul^la seule>. | Business is bad. Thanks for asking.
+Les affaires vont mal, si tu veux tout savoir, et tu y es un peu pour quelque chose. Mais je t'en veux pas : t'es bien <le seul^la seule> à venir me dire bonjour sans rien acheter. | Business is bad, if you want to know, and you had something to do with it. But no hard feelings: you're the only one who comes to say hello without buying anything.
 ? {$FERDI=5; $PROG<12} Tu es allé<^e> tout raconter à la dirigeante, hein ? Elle m'a convoqué. Je m'attendais à être jeté dehors, et elle m'a dit : "Continuez." Tu te rends compte de ce que ça fait, à un escroc, quand on l'approuve ? J'y prends plus aucun plaisir. | You went and told the Overseer everything. She sent for me. She said: "Carry on." Do you know what that does to a crook, being approved of? Takes all the fun out of it.
 ? {$FERDI=4; $JOS=3} Tu l'as entendue, Josette ? Elle respire à pleins poumons, <mon associé^mon associée>. C'est toi qui l'as guérie, et tu nous as ruinés tous les deux d'un seul coup. Le pire, c'est que je sais même pas à qui envoyer la facture. | She's breathing, partner. With both lungs. You've ruined us both, and I don't even know who to bill.
 ? {$FERDI=4; $PROG<12} Ah, <mon associé^mon associée> ! J'ai de bonnes nouvelles : la vieille tousse très bien en ce moment, et le froid arrive. On va faire un hiver superbe. | My partner! The old woman's coughing beautifully. It's going to be a superb winter.
@@ -89,7 +94,7 @@ Les affaires vont mal, mais c'est gentil de demander. T'es bien <le seul^la seul
 ? {$PROG=18} L'abri m'achète toujours du cuivre, mais depuis que leurs écoutes sont en panne, ils savent plus rien de ce qui se passe en haut. Hier, je leur ai dit que les prix avaient doublé partout, et ils m'ont cru ! | The Vault's still buying. But they don't know a thing about us anymore. Yesterday I doubled my prices, and they believed me!
 ? {$PROG=13} Maintenant, l'abri paie directement les gens du village, sans passer par un intermédiaire. C'est très bien pour tout le monde, sauf que l'intermédiaire, c'était moi. | The Vault pays people directly now. No middleman. I was the middleman.
 ? {$PROG>=12} L'abri a arrêté son programme, alors ils m'achètent plus rien et ils me donnent plus rien. Un fournisseur qui tenait depuis cent soixante ans ! Si même ceux-là ferment boutique, à qui veux-tu qu'on se fie ? | The Vault went out of business. A supplier a hundred and sixty years old! Nothing's safe anymore.
-- motdepasse {fresh 29} Au fait, comment on entre, dans cet abri ? | By the way, how do I get into that Vault?
+- motdepasse {fresh 29; $PORTE<2} Au fait, comment on entre, dans cet abri ? | By the way, how do I get into that Vault?
 - gueri {$FERDI=2; $JOS=3} Josette est guérie. Tu peux remballer tes poudres. | Josette's cured. Pack up your powders.
 - route {} Quelles nouvelles rapportes-tu de la route ? | What's new on the road?
 - . {} Bon courage, Ferdinand. | I'm still not buying anything.

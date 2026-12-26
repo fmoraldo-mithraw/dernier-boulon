@@ -70,7 +70,7 @@ Sept... Non, ce n'est pas vous que je compte, ce sont les gens d'ici. Nous somme
 Nous sommes toujours sept. J'ai même recompté en commençant par la fin, au cas où, et je retombe sur sept. | Still seven. I counted again starting from the other end.
 + accueil,retour
 - huit {&COMPTE=1; &COMPTE:=2; x&JEUDI:=today; xp 100} Vous n'avez qu'à m'inscrire sur votre ardoise. Avec moi, ça fait huit. | Put my name down. That's eight.
-- six {&COMPTE=1; &COMPTE:=3; x&JEUDI:=today; xp 100; karma -15} Pour n'être plus que six, il suffirait que l'un de vous disparaisse avant jeudi. | Six is quicker than eight.
+- six {&COMPTE=1; $CAGE<2; &COMPTE:=3; x&JEUDI:=today; xp 100; karma -15} Pour n'être plus que six, il suffirait que l'un de vous disparaisse avant jeudi. | Six is quicker than eight.
 ~ chien/chien_non 14 10 {&COMPTE=1} Est-ce que vous avez pensé à compter le chien ? | Did you count the dog?
 ~ chien/chien_non 17 0 {&COMPTE=1} [Siffler le chien et le faire asseoir à côté des autres.] | [Whistle for the dog and sit him in the line.]
 - . {} Bon courage pour jeudi. | Good luck.
@@ -88,10 +88,10 @@ Le chien ? Mais un chien, c'est un chien. Si je le compte, il faudra que je comp
 - . {} En effet, ça deviendrait compliqué. | Fair enough.
 = fini
 Nous sommes huit, grâce à vous. Nous vous avons même monté une tente. Personne n'y dort jamais, mais c'est exactement comme ça que nous vous imaginions, comme voisin<^e>. | Eight. Your tent's ready. Nobody sleeps in it: just how we pictured you.
-? {&COMPTE=3} Nous sommes six. Anatole est parti un matin, avant que les autres se réveillent. C'est Malor qui l'a pris, et il me l'a payé au poids. Depuis, je n'ai plus besoin de compter que jusqu'à six. C'est plus reposant. | Six. Anatole left one morning, before anybody was up. Malor gave me a price: took him by weight. I only count to six now, it's restful.
-? {&COMPTE=4} Nous sommes huit, avec le chien. Il a participé à son premier vote ce matin, et il a voté contre. Nous ne savons pas très bien contre quoi, mais il a été très clair. | Eight with the dog. He voted this morning. Against. Nobody knows against what, but it was clear.
 ? {&COMPTE=2; x((game_time / 864000) - &JEUDI >= 2)} C'est aujourd'hui qu'ils doivent venir. Si vous voyez un homme avec une corde sur l'épaule, c'est Casimir, et celui des Pairs n'est jamais loin. Je vous en prie, allez lui parler avant nous. Je lui ai dit que nous étions huit, et votre tente est vide. | They're due today. If you see a man with a rope on his shoulder, that's Casimir, and the one from the Evens is never far off. Please, go and talk to him before we have to. I told him there were eight of us, and your tent's empty.
 ? {&COMPTE=4; x((game_time / 864000) - &JEUDI >= 2)} C'est aujourd'hui qu'ils doivent venir. Si vous voyez un homme avec une corde sur l'épaule, c'est Casimir. Allez lui parler, je vous en prie, et laissez le chien venir avec vous. Il a l'air de vouloir donner son avis. | They're due today. If you see a man with a rope on his shoulder, that's Casimir. Go and talk to him, please, and let the dog come along. He seems to want to have his say.
+? {&COMPTE=3} Nous sommes six. Anatole est parti un matin, avant que les autres se réveillent. C'est Malor qui l'a pris, et il me l'a payé au poids. Depuis, je n'ai plus besoin de compter que jusqu'à six. C'est plus reposant. | Six. Anatole left one morning, before anybody was up. Malor gave me a price: took him by weight. I only count to six now, it's restful.
+? {&COMPTE=4} Nous sommes huit, avec le chien. Il a participé à son premier vote ce matin, et il a voté contre. Nous ne savons pas très bien contre quoi, mais il a été très clair. | Eight with the dog. He voted this morning. Against. Nobody knows against what, but it was clear.
 - . {} Continuez à bien compter. | Keep up the good counting.
 = noue
 Ils sont repartis, et ils n'ont emmené personne. Ce soir-là, nous avons tous mangé à la même table, et quand j'ai voulu sortir mon ardoise, Zoé me l'a prise des mains et s'en est servie comme dessous-de-plat. Personne n'a demandé combien nous étions. | They left, and they took nobody. That night we all ate at the same table, and when I reached for my slate, Zoé took it out of my hands and put the pot on it. Nobody asked how many we were.
@@ -148,7 +148,7 @@ La pièce 4012 est toujours sur l'étagère, sous quatre sceaux. Le Conseil dit 
 - . {} Bonne continuation, scribe. | Carry on, scribe.
 = voix
 Mon vote ? Il est disponible. Mais je voudrais d'abord savoir une chose. Tous ceux qui sont entrés chez nous ont pris quelque chose dehors, et ils l'ont mis sur une étagère. Vous aussi, vous rapporterez des choses. Est-ce que vous les rangerez, ou est-ce que vous vous en servirez ? | My vote? It's available. But I'd like to know something first. Everyone who ever joined us took something from outside and put it on a shelf. You'll bring things back too. Will you put them away, or will you use them?
-- voix_ok {&PUITS>=2} J'ai remis en marche la pompe du village, juste au-dessus de votre tête. | I got a pump running again, right over your head.
+- voix_ok {&PUITS>=2} La pompe du village remarche, juste au-dessus de votre tête. C'est grâce à moi. | The village pump is running again, right over your head. That's thanks to me.
 - voix_ok {&GRILLE=3} Je vous ai fait du pain grillé avec la pièce 4012. Vous étiez là. | Toast. You were there.
 ~ voix_ok/voix_non 13 -5 {} [Prendre un objet sur son étagère et le réparer devant elle.] | [Fix the first thing that comes to hand on her shelf.]
 - . {} Je n'en sais encore rien. | I don't know yet.

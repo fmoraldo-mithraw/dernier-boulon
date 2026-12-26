@@ -55,7 +55,10 @@ Le voilà. Si jamais ils le partagent avec quelqu'un, est-ce que vous voudrez bi
 - . {} N'y comptez pas trop. | Don't hold your breath.
 = josette
 Oui, je le sais, on l'a entendue rire sur le canal quatre. Tout le monde s'est arrêté de travailler pour écouter. Et puis quelqu'un s'est levé pour aller vérifier le micro, parce que personne ici n'avait jamais entendu ce bruit-là dans cette maison. | I know, we heard her laugh on channel four. The whole ward went quiet. Then somebody went to check the microphone.
-- . {} Surtout, ne réparez rien. | Don't fix anything.
+? {x(global_var($PROG) == 12 or global_var($PROG) == 16 or global_var($PROG) == 18)} Elle est guérie ? Depuis que les micros sont coupés, je ne savais plus rien d'elle, et je continuais à compter sa toux dans ma tête, le soir, pour m'endormir. ... Quatre cents par jour. Et maintenant, zéro. Laissez-moi l'écrire quelque part. Je n'ai jamais eu l'occasion d'écrire ce chiffre-là. | She's cured? Since the microphones went dead I hadn't heard a thing about her, and at night I kept counting her coughs in my head, to fall asleep. ... Four hundred a day. And now, zero. Let me write that down somewhere. I've never had the chance to write that number.
+- . {x(not (global_var($PROG) == 12 or global_var($PROG) == 16 or global_var($PROG) == 18))} Surtout, ne réparez rien. | Don't fix anything.
+- . {x(global_var($PROG) == 12 or global_var($PROG) == 16 or global_var($PROG) == 18)} Vous allez pouvoir dormir, alors. | Then you'll be able to sleep.
+- . {} Prenez soin de vous, Solène. | Take care of yourself, Solene.
 = visite
 Ah oui, le certificat d'entrée. Je dois jurer que vous êtes en bonne santé, seulement je n'ai aucun moyen de le vérifier, parce que nos appareils sont réglés pour des gens qui n'ont jamais vu le soleil. On peut s'arranger pour soixante dollars, vous pouvez me prouver que vous vous y connaissez, ou alors je vous vaccine. | The entry certificate. You're from outside: dust, sun, people. I have to declare you healthy, and I have no way of knowing. Our instruments are set for residents who've never seen the sky. There are three ways to do this.
 - sante {c>=60; caps -60} Voilà soixante dollars. Vous voyez, je suis en pleine santé. | Sixty dollars says I'm in perfect health.

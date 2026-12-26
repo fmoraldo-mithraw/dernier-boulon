@@ -15,11 +15,11 @@ La Cabine n'a toujours pas bougé, et le Docteur n'est toujours pas sorti. Avez-
 ? {&TIBERE=2} Savez-vous que Tibère mange pour le Docteur ? Ce matin, le Docteur a redemandé de la soupe, par la bouche de Tibère. Il n'avait encore jamais rien demandé à personne. Nous étions très émus. | Tibère eats for the Doctor. This morning the Doctor asked for seconds. Through Tibère.
 % Posez vos questions. Le Docteur aurait voulu qu'on en pose. | Ask. The Doctor would have wanted people to ask.
 + accueil,retour
-- dogme {} Qu'est-ce qu'il y a, dans cette Cabine ? | What's inside?
+- dogme {&CABINE!=2; &CABINE!=3} Qu'est-ce qu'il y a, dans cette Cabine ? | What's inside?
 ~ pose/pose_non 13 -10 {&SEPT=1} [Glisser le haut-parleur dans la Cabine.] | [Slip the speaker into the Box.]
 ~ medecin/medecin_non 7 0 {&DOCTEU=1} Je soigne les gens. Est-ce que ça suffit pour être docteur ? | I patch people up. Does that count?
 ~ menteur/menteur_non 14 -20 {&DOCTEU=1} Le Docteur, c'est moi. Vous voyez bien : je suis revenu<^e>. | It's me. I'm back.
-- tibere {&TIBERE=1} Votre bedeau, Tibère, mange les repas du Docteur. | Your sexton eats the Doctor's meals.
+- tibere {&TIBERE=1; &CABINE!=2} Votre bedeau, Tibère, mange les repas du Docteur. | Your sexton eats the Doctor's meals.
 - . {} Je vais vous chercher un docteur. | I'll look around.
 = dogme
 C'est plus grand à l'intérieur qu'à l'extérieur. C'est ce que disent nos textes. Personne n'est allé vérifier, parce que vérifier, c'est douter. Soeur Clémence, elle, a mesuré l'extérieur, une nuit, avec une ficelle : un mètre vingt. Nous ne l'avons pas punie, bien sûr. Mais maintenant, elle dort sous la tente du fond. | It's bigger inside than outside. That's the dogma. Nobody's checked: checking is doubting, and doubting is outside. Sister Clémence checked the outside. Four feet. She sleeps in the far tent now.
@@ -49,7 +49,7 @@ Docteur, pardonnez-moi, mais ça fait un moment que vous êtes dehors. Les texte
 ? {&DIME=1} Docteur, vous avez emporté la quête, et vous êtes quand même revenu<^e> nous voir. Rien de tel n'était prévu dans les textes. Nous avons dû y ajouter une page, et c'est la première fois que c'est nous qui écrivons. | Doctor. You took the collection and you stayed. That's unexpected. The texts say otherwise. We had to add a page.
 ~ pose/pose_non 13 -10 {&SEPT=1} [Glisser le haut-parleur dans la Cabine.] | [Slip the speaker into the Box.]
 - dime {&DIME=0; &DIME:=1; caps 150} Et la quête ? Donnez-la-moi, voulez-vous. Je reviens. | And the collection? Hand it over, would you. I'll be right back.
-- tibere {&TIBERE=1} Tibère, votre bedeau, mange tous mes repas. | Your sexton eats my meals.
+- tibere {&TIBERE=1; &CABINE!=2} Tibère, votre bedeau, mange tous mes repas. | Your sexton eats my meals.
 - . {} Plus tard. Je reviens. | Later. I'll be right back.
 = dime
 Il te tend la corbeille à deux mains. "Voilà cent cinquante dollars, Docteur. C'est ce qui reste de cent soixante-quatre ans de quêtes. Tout le reste est passé en peinture bleue." Derrière lui, quelqu'un pleure de joie, parce que tu viens de dire "je reviens", exactement comme dans les textes. | He holds the basket out in both hands. "A hundred and sixty-four years of collections. We spent the rest on blue paint." Behind him somebody weeps for joy: you said "I'll be right back".
@@ -57,7 +57,7 @@ Il te tend la corbeille à deux mains. "Voilà cent cinquante dollars, Docteur. 
 = savant
 Un certain docteur Octave viendra nous voir samedi. Il paraît qu'il ne soigne pas les gens, qu'il prend seulement des notes sur eux. Mais un docteur qui annonce sa venue, c'est dans nos textes, alors nous avons tout nettoyé. Il nous a écrit pour savoir si nous étions "représentatifs". Nous avons répondu oui. Ca nous a semblé plus poli. | Doctor Octave sent word he'd come Saturday. He cures nothing, he takes notes. A doctor who announces his coming: it's in the texts. We've cleaned everything. He asked if we were "representative". We said yes; it seemed polite.
 ~ pose/pose_non 13 -10 {&SEPT=1} [Glisser le haut-parleur dans la Cabine.] | [Slip the speaker into the Box.]
-- tibere {&TIBERE=1} Votre bedeau, Tibère, mange les repas du Docteur. | Your sexton eats the Doctor's meals.
+- tibere {&TIBERE=1; &CABINE!=2} Votre bedeau, Tibère, mange les repas du Docteur. | Your sexton eats the Doctor's meals.
 - . {} J'espère qu'il viendra. Bonne attente. | Saturday, then.
 
 = pose {&SEPT:=2; xp 200}
@@ -131,7 +131,7 @@ Je lui apporte ses trois repas par jour, et il mange bien, le Docteur, je suis c
 ? {&CABINE=2} Maintenant qu'ils ont vu dedans, plus personne ne me demande à qui j'apportais la soupe. Ils ont tous compris, je crois. Ils continuent à me donner l'écuelle, trois fois par jour. Moi, je continue à faire le trajet. | Now they've seen inside, nobody asks me who I was taking the soup to. They all understood, I think. They still hand me the bowl, three times a day. And I still make the walk.
 ? {&CLEF=1} Tu ne leur diras rien, hein, pour la clé ? J'ai mis un coussin dans la Cabine. C'est pour lui. Si jamais il revient, après tout ce temps, il aura sûrement mal au dos. | You won't tell, will you? I put a cushion in there. If he ever comes back, he'll have a sore back.
 + accueil,retour
-- part {&TIBERE=1; &TIBERE:=3; caps 60} Donne-moi la moitié des offrandes, et je n'ai rien vu. | Half the offerings, and I saw nothing.
+- part {&TIBERE=1; &CABINE!=2; &TIBERE:=3; caps 60} Donne-moi la moitié des offrandes, et je n'ai rien vu. | Half the offerings, and I saw nothing.
 ~ suivre/suivre_non 8 0 {&CLEF=0; &CABINE<2} [Le suivre discrètement, à l'heure du repas.] | [Follow him at mealtime.]
 - . {} Souhaite bon appétit au Docteur. | Tell him to enjoy it.
 = part

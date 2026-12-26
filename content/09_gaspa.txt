@@ -15,7 +15,7 @@ Les paris sont fermés pour aujourd'hui. Enfin, sauf si vous avez de l'argent, a
 - mort {} Vous aviez vraiment parié que je mourrais ? | Did you really bet on my death?
 + accueil,retour
 - quoi {} Sur quoi est-ce qu'on parie, ici ? | What do people bet on here?
-- circuit {x(global_var($MANNE) >= 1 or global_var($PRUD) >= 1)} Au bout du compte, qui paie pour tout ce programme ? | Who pays for all this, in the end?
+- circuit {$PROG!=12; $PROG!=16; x(global_var($MANNE) >= 1 or global_var($PRUD) >= 1)} Au bout du compte, qui paie pour tout ce programme ? | Who pays for all this, in the end?
 - panne {$PLAN=1; m10=0; c>=300} Combien me coûterait une panne de courant dans l'abri ? | How much for a blackout?
 - part {m3=0} Vous misez sur moi comme sur un cheval. Je veux ma part. | The horse wants its cut.
 - pari {m2=0; $PROG<11; c>=100} Je voudrais parier, moi aussi. | I want to place a bet.
@@ -33,6 +33,7 @@ Mais non, voyons, pas sur votre mort ! Seulement sur la date. On n'est pas des m
 - retour {} Me voilà rassuré<^e>. | What a relief.
 = quoi {&PARIS=0?1}
 Sur les gens du village. On écoute leurs vies toute la journée, alors autant que ça rapporte : on parie sur qui va pleurer, qui va voler, qui va tomber dans le puits. Le petit Nino m'a fait gagner gros. Sa grand-mère est à trois contre un pour l'hiver, mais on évite d'en parler à table. | On the village. Who'll cry, who'll steal, who'll fall in the well. Young Nino paid out big. His grandmother's at three to one, but nobody dares say it out loud.
+? {x(global_var($PROG) == 12 or global_var($PROG) == 16 or global_var($PROG) == 17 or global_var($PROG) == 18)} Avant, on pariait sur les gens du village : qui allait pleurer, qui allait voler, qui allait tomber dans le puits. Le petit Nino m'a fait gagner gros. Mais on n'écoute plus personne, maintenant, alors on parie sur les collègues. Ca rapporte beaucoup moins, parce qu'ils ont le mauvais goût de lire mon carnet. | We used to bet on the villagers: who'd cry, who'd steal, who'd fall in the well. Young Nino paid out big. But we don't listen to anyone now, so we bet on our colleagues. It pays far less, because they have the bad taste to read my notebook.
 ? {$JOS=3} Sur les gens du village. On écoute leurs vies toute la journée, alors autant que ça rapporte : on parie sur qui va pleurer, qui va voler, qui va tomber dans le puits. Le petit Nino m'a fait gagner gros. Sa grand-mère était à trois contre un pour l'hiver, et puis quelqu'un l'a guérie, et j'ai dû rembourser tout le monde. | On the villagers. We listen to their lives all day, so it might as well pay: we bet on who'll cry, who'll steal, who'll fall in the well. Young Nino paid out big. His grandmother was at three to one for the winter, and then somebody cured her, and I had to give everyone their money back.
 - retour {} Vous êtes répugnant. | You're disgusting.
 - q1 {} Et ça rapporte beaucoup ? | Does it pay?

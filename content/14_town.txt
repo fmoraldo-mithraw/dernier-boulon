@@ -1,6 +1,6 @@
 +Basile
 %
-= trappe
+= trappe {&TRAPDI=0?1}
 Presque. En rebouchant les galeries, les ouvriers sont tombés sur une trappe en acier, peinte en bleu et jaune, et elle bourdonne. Il faudrait que quelqu'un aille voir ce que c'est. De préférence quelqu'un qui ne soit pas du village. | Almost. While filling in the tunnels, the workers found a steel hatch, painted blue and yellow. It hums. Somebody should take a look. Somebody who isn't from here, preferably.
 - trappe2 {} Et pourquoi pas quelqu'un du village ? | Why not somebody from here?
 - trappe_ok {$PORTE=0?1} D'accord, j'irai voir. | I'll take a look.
@@ -12,6 +12,10 @@ Parce que si un gars du village ne remonte pas, il faudra que je l'annonce à sa
 = trappe_ok
 Elle est tout au fond des galeries, là où nichait la Grosse, et il y a un interphone juste à côté. L'ouvrier qui l'a trouvée a appuyé et il a dit bonjour. Quelqu'un lui a répondu "non". Depuis, plus personne ne veut y retourner. | At the far end of the tunnels, where Big Mama had her nest. There's an intercom next to it. The worker said hello, and somebody answered "no".
 - . {} J'y vais, et je reviens te raconter. | I'll come back and tell you.
+= trappe_vue {&TRAPDI=0?1}
+Bleue et jaune, et elle bourdonne, c'est bien ça ? Les ouvriers en parlent à voix basse. L'un d'eux a appuyé sur l'interphone et il a dit bonjour. Quelqu'un lui a répondu "non". Depuis, plus personne ne veut s'en approcher. Mais toi, tu y es déjà allé<^e> une fois, alors tu pourrais bien y retourner et me dire ce qu'il y a dessous. | Blue and yellow, and it hums, is that the one? The workers talk about it in whispers. One of them pressed the intercom and said hello. Somebody answered "no". Nobody's wanted to go near it since. But you've already been there once, so you might as well go back and tell me what's underneath.
+- . {} J'y vais, et je reviens te raconter. | I'll go, and I'll come back and tell you.
+- . {} Moi non plus, je ne veux pas m'en approcher. | I don't want to go near it either.
 = vu
 Alors, qu'est-ce qu'il y a sous cette trappe ? Dis-moi que c'est une cave à vin, ça ferait plaisir à tout le monde. | Well? Tell me it's a wine cellar.
 - verite {} C'est un abri. Des gens y vivent, et ils vous étudient depuis des générations. | It's a Vault. They've been studying you for generations.
@@ -119,9 +123,10 @@ Assieds-toi, je vais te raconter. Tu veux seulement les grandes nouvelles, ou bi
 - partis {$PETI=3} Pour ta pétition : les goules sont parties. [Mentir.] | The ghouls have left. [Lie.]
 - retour {} Tu me raconteras une autre fois. | Another time.
 + accueil,retour
-- neuf {x(global_var($EAU) == 1 or global_var($DOSE) == 6 or global_var($MANNE) >= 1 or global_var($RAID) >= 1 or global_var($VIS) >= 1 or global_var($PRUD) >= 1 or global_var($BOS) == 1 or global_var($PROG) >= 10 or global_var($PORTE) >= 1 or global_var($PETI) >= 1)} Quoi de neuf, au village ? | What's new?
+- neuf {x(global_var($EAU) == 1 or global_var($DOSE) == 6 or global_var($MANNE) >= 1 or global_var($RAID) >= 1 or global_var($VIS) >= 1 or global_var($PRUD) >= 1 or global_var($PROG) >= 10 or global_var($PETI) == 2 or global_var($PETI) == 3 or (&GREVE == 1 and global_var($PETI) == 1) or (global_var($PORTE) >= 1 and (global_var($BOS) < 3 or global_var($BOS) == 6 or global_var($PETI) == 0)) or (global_var($BOS) == 1 and global_var($PETI) == 0))} Quoi de neuf, au village ? | What's new?
 - trappe {$RATS=3; $PORTE=0} Tout va bien, maintenant qu'il n'y a plus de rats ? | Everything all right without the rats?
-- trappe_ok {$PORTE=1} Elle est où, déjà, cette trappe ? | Where's that hatch again?
+- trappe_vue {$PORTE=1; &TRAPDI=0} J'ai vu une trappe en acier, au fond de vos galeries. | I saw a steel hatch at the far end of your tunnels.
+- trappe_ok {$PORTE=1; &TRAPDI=1} Elle est où, déjà, cette trappe ? | Where's that hatch again?
 - vu {$PORTE=2; x((global_var($PROG) >= 1 and global_var($PROG) < 12) or global_var($PROG) == 18)} J'ai vu ce qu'il y a sous la trappe. | I've seen what's under the hatch.
 - vu_tard {$PORTE=2; $PROG>=12; $PROG!=18} A propos de ce qu'il y a sous la trappe... | About the hatch...
 - mandat {$DIT=1; $PROG<10} Tu veux que j'aille parler aux gens de l'abri en votre nom ? | Want me to talk to the Vault for you?

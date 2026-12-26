@@ -30,7 +30,7 @@ Ne restez donc pas au soleil, vous allez finir comme nous. ... Je plaisante, <mo
 - lits_pris {$LITS=1; x(global_var($PROG) == 15 or global_var($PROG) == 19)} L'Abri 47, il faut l'oublier. La Confrérie l'a pris. | Vault 47 is closed. The Brotherhood took it.
 - blaise {$GOUL=5} Il paraît que Blaise, le vendeur d'abris, est venu vous voir ? | I hear Blaise, the Vault salesman, came to see you?
 - . {} Bonne journée, madame. | Good day, ma'am.
-= nom
+= nom {&SUNEUF=0?1}
 C'est le nombre de places qui avaient été vendues à l'Abri 47, et on les avait toutes payées. Le 23 octobre 2077, on est arrivés à neuf cents devant la porte, avec les valises, les enfants et le reçu. Seulement, à l'intérieur, il n'y avait que quarante-trois lits, et ils ont refermé. | That was the number of spots. We'd all paid for one in Vault 47. On October 23, 2077, nine hundred of us turned up at the door, with our suitcases, the children and the receipt. There were forty-three beds.
 - apres {} Et qu'est-ce que vous avez fait, ensuite ? | And then?
 - retour {} Je suis désolé<^e>. | I'm sorry.
@@ -92,12 +92,12 @@ Basile m'a envoyé une lettre d'excuses, vous vous rendez compte ? Il y a onze f
 - nom {$LITS=0} Au fait, pourquoi est-ce que ça s'appelle Neuf-Cents ? | By the way, why is it called Nine Hundred?
 - blaise {$GOUL=5} Il paraît que Blaise, le vendeur d'abris, est venu vous voir ? | I hear Blaise, the Vault salesman, came to see you?
 - . {} C'est l'intention qui compte. | It's the thought that counts.
-= regle
+= regle {&DOREGL=0?1}
 "En règle ? Avec le tampon ?" Elle te montre une valise, posée derrière sa porte. Elle est prête depuis le 23 octobre 2077. "Dites-leur que nous arrivons, et qu'ils n'ont pas à s'inquiéter pour le repas : nous avons déjà mangé." | In order? With the stamp? ... She points to a suitcase behind the door. It's been packed since October 23, 2077. "Tell them we're on our way. And that we've already eaten."
 - . {} Vous verrez, ils ont même l'eau chaude. | They've got hot water.
 + accueil,retour,fini
-- regle {$LITS=5} L'Abri 47 a retrouvé votre dossier. Il est en règle. | Vault 47 has found your file. It's in order.
-- portes {} Est-ce que d'autres abris ont eu des ennuis avec leur porte ? | Did other Vaults have trouble with their doors?
+- regle {$LITS=5; &DOREGL=0} L'Abri 47 a retrouvé votre dossier. Il est en règle. | Vault 47 has found your file. It's in order.
+- portes {&SUNEUF=1} Est-ce que d'autres abris ont eu des ennuis avec leur porte ? | Did other Vaults have trouble with their doors?
 - chambres {$LITS=1; &CHAMBR=1} Je vous ai trouvé soixante et un lits, à Bonne-Entente. | I've found you sixty-one beds, in Harmony.
 = chambres {$LITS:=7; xp 1100; karma 35}
 "Des lits où des gens sont..." Elle ne finit pas sa phrase, et elle s'assoit. "Nous savons ce que c'est, d'arriver après. On ne touchera à rien, et Hubert regardera les robinets." Elle ouvre un carnet et elle écrit soixante noms, dans l'ordre de la file. "Monsieur Quarante-Quatre voudra passer le dernier. Mais cette fois, il y aura de la place quand même." | "Beds where people have..." She doesn't finish, and sits down. "We know what it is to come after. We won't touch anything, and Hubert will see to the faucets." She opens a notebook and writes down sixty names, in the order of the line. "Mister Forty-Four will want to go last. But this time there'll be room for him all the same."
@@ -142,7 +142,7 @@ Dans la vallée, il y a deux sortes de pompes. Celles qui sont en panne tout le 
 - comment {$POMP=0} Et les gens ne disent jamais que c'est vous qui réparez ? | And nobody says it's you?
 + accueil,retour
 - dire {$POMP=1} A qui faut-il dire que c'est vous qui réparez la pompe ? | Who was it I should tell that you fix the pump?
-- pompe {$POMP=2} Ca y est, Firmin sait que c'est vous qui réparez la pompe. | Firmin knows about the pump.
+- pompe {$POMP=2} Firmin sait que c'est vous, la pompe. Ils l'ont débranchée pendant trois heures. | Firmin knows the pump is your work. They unplugged it for three hours.
 - . {} Bon courage, Hubert. | Keep at it.
 = mars
 C'est parce que je les règle pour onze mois. Si elles tenaient plus longtemps, les gens finiraient par oublier qu'on existe. Déjà qu'ils font tout pour ! Comme ça, au moins, une fois par an, ils ont soif et ils pensent à nous. | I set it to last eleven months. If it held, they'd forget we exist. They're already very good at forgetting. This way, once a year at least, they get thirsty.

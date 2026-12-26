@@ -10,10 +10,10 @@ C'est toujours un dollar. Fais pas cette tête, c'est pas plus cher qu'hier. C'e
 % Tu veux savoir autre chose ? Vas-y, les questions sont gratuites. Pour l'instant. | What else? Questions are free. For now.
 + accueil,retour
 - cle {} D'où est-ce qu'elle vient, cette clé à molette ? | Where's that wrench from?
-- pourquoi {} Il n'y avait pas une pompe, dans la rue ? | Wasn't there a pump in the street?
+- pourquoi {&SEAU!=2} Il n'y avait pas une pompe, dans la rue ? | Wasn't there a pump in the street?
 ~ pompe/pompe_non 13 0 {&SUPOMP=1; &SEAU=1} [Réparer la pompe de la rue.] | [Fix the pump in the street.]
 - associe {&SEAU=1; c>=100; caps -100} Voilà cent dollars. Je voudrais devenir ton associé<^e>. | A hundred dollars. I'm your partner.
-~ odile/odile_non 15 0 {&SEAU=1} Odile sait que tu vends l'eau de son terrain ? | Does Odile know you're selling water off her land?
+~ odile/odile_non 15 0 {&SEAU=1} L'usine sait que tu vends l'eau de son terrain ? | Does the factory know you're selling water off its land?
 - eglise {} Il y a d'autres puits dans la région ? | Any other wells around here?
 - . {} Je n'ai pas soif, merci. | I'm not thirsty.
 = eglise {area $A_EG}

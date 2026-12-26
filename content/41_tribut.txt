@@ -27,8 +27,8 @@ Il est accroupi derrière une caisse, et il ne crie pas le moindre compliment. "
 + accueil,retour
 - geckos {$IGUA=2; &GECKOS=0} Il vous reste des geckos ? Une dame des Rivets cherche de la viande. | Any geckos to spare? A lady in the Rivets needs meat.
 - vie {&DOCTR!=1} Est-ce que vous êtes leurs prisonniers ? | Are you their prisoners?
-- ravit {&RAVIT=0} Vous avez l'air soucieux. Il vous manque quelque chose ? | Are you short of something?
-- ravit {&RAVIT=1} Reparlons de ce tribut qui n'est pas complet. | About the tribute again.
+- ravit {&RAVIT=0; &DOCTR!=1} Vous avez l'air soucieux. Il vous manque quelque chose ? | Are you short of something?
+- ravit2 {&RAVIT=1; &DOCTR!=1} Reparlons de ce tribut qui n'est pas complet. | About the tribute again.
 - pillards {&DEMREL=0; &RELAIS<4} Et la Confrérie, elle a des ennuis, en ce moment ? | And the Brotherhood, any troubles of its own?
 - fait {&DEMREL=1; &RELAIS=2; &EMBUS=0; &EMBUS:=1} Carmin est mort. Les Coupe-Route n'arrêteront plus vos caravanes. | Carmin's dead. The Roadcutters won't be stopping your caravans anymore.
 - fait_ok {&RELAIS=2; &EMBUS>=4} C'est fini. Ceux qui m'avaient suivi<^e> ne se relèveront pas. | It's over. The ones who followed me are dead.
@@ -42,6 +42,9 @@ Il est accroupi derrière une caisse, et il ne crie pas le moindre compliment. "
 - . {} Je vous laisse. Gardez le sourire. | Keep smiling.
 = ravit {&RAVIT=0?1}
 "RIEN DU TOUT, ON A TOUT CE QU'IL FAUT !" Puis, plus bas : "Notre brahmine est morte de vieillesse. Lundi, Berthe va prendre un homme à la place, et on ne le reverra qu'en uniforme. Avec 150 $, j'en rachète une au Péage. Ou alors, trouvez-moi dix peaux de gecko : une fois bourrées, ça fait dix geckos, et ceux-là, ils ne les comptent jamais. Vous pouvez aussi essayer de convaincre Berthe, à l'armurerie." | "NOTHING AT ALL!" Lower: "A brahmin. Ours died of old age. Berthe takes a man instead, and next time you see him he's in uniform. A hundred and fifty dollars and I buy one at the Tollhouse. Or ten gecko pelts: that proves ten geckos, and they never count the geckos. Or talk to Berthe, downstairs."
+= ravit2
+"LE TRIBUT ? ON NE PENSE QU'A CA !" Puis, plus bas : "Il manque toujours la brahmine, et Berthe prendra un homme lundi. Il me faut 150 $ pour en racheter une au Péage, ou dix peaux de gecko à bourrer, puisqu'ils ne comptent jamais les geckos. Ou alors, il faut convaincre Berthe, à l'armurerie. Je n'ai rien trouvé d'autre." | "THE TRIBUTE? IT'S ALL WE THINK ABOUT!" Lower: "We're still short a brahmin, and Berthe takes a man on Monday. I need a hundred and fifty dollars to buy one at the Tollhouse, or ten gecko pelts to stuff, since they never count the geckos. Or somebody has to talk Berthe around, in the armory. I haven't thought of anything else."
++ ravit,ravit2
 - ravit_ok {c>=150; caps -150} Voilà cent cinquante dollars. Achetez votre brahmine. | Here's a hundred and fifty dollars.
 - peaux {i276>=10; take 276 10} J'ai justement dix peaux de gecko. Les voilà. | Ten gecko pelts.
 ~ piege/chasse_non 17 0 {} [Suivre des traces de geckos, au sud, et en rapporter dix.] | [Follow the gecko tracks, south.]
@@ -57,7 +60,7 @@ Tu passes une nuit entière à plat ventre, derrière une butte. A l'aube, tu re
 - . {} Alors reposez un peu les autres. | Rest your face.
 = chasse_non
 Tu reviens avec deux geckos et une morsure à la jambe. Onésime les compte, par politesse. "Il en faudrait dix, et il en manque huit. Et vous, il vous manque un morceau de mollet. Asseyez-vous donc, je vais chercher de l'eau." | You come back with two geckos and a bite. Onésime counts: "Two. Eight short, and you're short a bit of calf."
-- ravit {} Et si on essayait autre chose ? | Another idea.
+- ravit2 {} Et si on essayait autre chose ? | What if we tried something else?
 - . {} On verra ça plus tard. | Later.
 = pillards {&DEMREL=0?1; &RELAIS=0?1; area $A_RL}
 Les caravanes qui viennent des Collines Perdues n'arrivent plus. Ce sont des pillards qui les arrêtent, les Coupe-Route, installés au Relais, très loin au sud-est. Et quand la Confrérie a faim, elle double le tribut. Elle n'ira pas se battre elle-même, son règlement l'interdit pour si peu. Alors c'est nous qui payons. Si vous pouviez faire quelque chose, on se cotiserait. | The caravans from Lost Hills have stopped coming. Raiders, the Roadcutters, at the Relay: far to the southeast, several days' walk. When the Brotherhood goes hungry, it doubles the tribute. It won't go itself: regulations forbid going out over so little. So we pay. If you could do something about it, we'd all chip in.
@@ -79,6 +82,9 @@ Les caravanes qui viennent des Collines Perdues n'arrivent plus. Ce sont des pil
 - . {} Je comprends. | I understand.
 = poison
 "QUELLE BELLE BETE !" La brahmine que tu amènes a l'oeil jaune, elle bave, et ses deux têtes regardent chacune de son côté. Il la regarde mieux, et il arrête de sourire. C'est la première fois que tu le vois faire. "Elle est malade. Et vous voulez que je la fasse descendre lundi, pour qu'ils la mangent tous." | "WHAT A FINE ANIMAL!" Her eye is yellow, and the two heads don't agree on the time. He stops smiling. It's the first time. "You want me to serve that downstairs."
+= poison2
+Il fait encore une fois le tour de la bête, la main posée sur son flanc, et elle lui bave sur la manche. "C'est tout réfléchi. Elle est malade, et moi, je suis lâche. Il me faudrait une bien bonne raison pour cesser de l'être un lundi." | He walks around the animal one more time, his hand on her flank, and she drools on his sleeve. "I've thought it over. She's sick, and I'm a coward. I'd need a very good reason to stop being one on a Monday."
++ poison,poison2
 ~ poison_ok/poison_non 14 -30 {} Vous souriez depuis trente ans. Lundi, ce sera la dernière fois. | Thirty years of smiling. Monday's the last one.
 ~ poison_ok/poison_non 7 -15 {} [Lui nettoyer l'oeil.] Regardez bien, elle est en pleine forme. | [Clean out its eye.] See, nothing wrong with it.
 - poison_ok {&RAVIT>=2} Je vous ai tiré d'affaire pour le tribut. C'est votre tour de m'aider. | I got you out of trouble over the tribute. Your turn.
@@ -89,7 +95,7 @@ Il finit par prendre la corde. "Je leur dirai que c'est la meilleure bête qu'on
 - . {} [Attendre avec eux.] | [Wait for Tuesday.]
 = poison_non
 Non. Ils sont lents, ils sont sourds et ils nous prennent tout. Mais au moins, depuis trente ans, je sais ce qu'ils nous prennent. Ceux qui vous envoient, je ne sais pas encore ce qu'ils nous prendraient. | No. They're slow, they're deaf, they take everything. But I know what they take. Your friends, I don't know yet.
-- poison {} Réfléchissez encore, Onésime. | Let's talk it over.
+- poison2 {} Réfléchissez encore, Onésime. | Think it over, Onésime.
 - . {} Comme vous voudrez. | As you like.
 = tombe
 Il ne crie plus, mais il a gardé l'habitude de surveiller les tourelles. "Ce sont les Coupe-Route qui tiennent le bunker, maintenant. Ils nous réclament le même tribut, la brahmine et les geckos. Seulement, eux, le sourire, ils s'en moquent. Je le fais quand même un peu, le matin, devant la glace. J'ai peur de le perdre." | He doesn't shout anymore. He still looks at the turrets, from habit. "The Roadcutters hold the bunker. Same tribute. They don't ask for the smile. I still do it in the morning, a little, to keep in shape."
@@ -111,7 +117,7 @@ C'est toujours ce joint. Hier, j'ai essayé d'en faire un avec du pain. Ca a ten
 ? {&JOINT=3} Colas m'a fait dire qu'il avait trouvé un joint, et qu'il vous l'avait donné pour moi. Je ne l'ai pas reçu. Il a dû se perdre en route. Ces petites choses-là, ça se perd facilement. | Colas sent word he'd found a gasket. That he'd given it to you. ... It never got here. It must have got lost. Little things like that get lost.
 + accueil,retour
 ~ repare/repare_non 13 0 {&PUITS=1} [Tailler un joint dans la semelle de ta botte.] | [Cut a gasket out of a boot sole.]
-- fils {&FILS=0} Vous regardez souvent du côté du bunker. | You look at the bunker a lot.
+- fils {&FILS=0} Vous regardez souvent du côté du bunker, on dirait. | You seem to look at the bunker a lot.
 - fils2 {&FILS=2} J'ai vu votre fils, au bunker. Il m'a donné une réponse pour vous. | I saw your son, in the bunker. He gave me an answer for you.
 - joint_colas {&PUITS=1; &JOINT=1; &JOINT:=2; &PUITS:=3; xp 400; karma 10} Voilà un joint pour votre pompe. C'est Colas qui vous l'envoie. | Here's a gasket for your pump. Colas sent it.
 - joint {&PUITS=1; x(&GRILLE == 3 or &DOCTR == 1); &JOINT!=1} Je connais une scribe, Ysolde, qui m'en donnera un. [Aller le chercher.] | I know a scribe, Ysolde, who'll give me one. [Go and get it.]
@@ -128,9 +134,9 @@ Ysolde te donne un vrai joint, tout neuf, avec son étiquette : "Pièce 0077. Ne
 - . {} Je crois même que ça lui fera plaisir. | I think she'll be glad, actually.
 = fini
 Elle marche. Je n'ai plus de raison de venir, mais je viens quand même tous les matins. J'ai pris l'habitude de m'asseoir ici. On voit bien la porte du bunker. | It works. I still come in the mornings. I've got used to sitting here. You can see the door.
-? {&PUITS=3} Elle marche. J'ai gardé l'étiquette du joint, parce qu'elle est écrite à la main. Mon garçon travaille en bas. Je me dis que c'est peut-être son écriture. Je ne sais pas à quoi elle ressemble, maintenant. | It works. I kept the label off the gasket, because it's handwritten. My boy works down there. I tell myself it might be his writing. I don't know what it looks like, these days.
 ? {&PUITS=3; &JOINT=2} Elle marche. J'ai gardé l'étiquette que Colas avait mise sur le joint. Il a écrit : "Bien serrer." C'est ce que je lui disais, quand il était petit et qu'il m'aidait. | It works. I kept the label Colas had put on the gasket. He'd written: "Tighten well." That's what I used to tell him, when he was little and he helped me.
-- fils {&FILS=0} Vous regardez souvent du côté du bunker. | You look at the bunker a lot.
+? {&PUITS=3} Elle marche. J'ai gardé l'étiquette du joint, parce qu'elle est écrite à la main. Mon garçon travaille en bas. Je me dis que c'est peut-être son écriture. Je ne sais pas à quoi elle ressemble, maintenant. | It works. I kept the label off the gasket, because it's handwritten. My boy works down there. I tell myself it might be his writing. I don't know what it looks like, these days.
+- fils {&FILS=0} Vous regardez souvent du côté du bunker, on dirait. | You seem to look at the bunker a lot.
 - fils2 {&FILS=2} J'ai vu votre fils, au bunker. Il m'a donné une réponse pour vous. | I saw your son, in the bunker. He gave me an answer for you.
 - . {} Je vous laisse. Profitez bien de l'eau. | Enjoy the water.
 = fils {&FILS:=1; xp 100}
@@ -196,12 +202,12 @@ Je veux deux super-armures, ou que le poste avancé soit vide. C'est ce que j'ai
 - . {} J'y travaille. | I'm working on it.
 = preuve {&PREUVE:=2; xp 600; karma -15}
 Il regarde longtemps, sans rien dire. Puis il ouvre son carnet, il barre une ligne et il en écrit une autre. "Je vous avais mis<^e> dans la colonne des bavards. Vous venez d'en changer." Il repasse ton nom à l'encre. "Il me reste une question. Si je prends ce bunker, pour qui est-ce que je travaille ?" | He looks, for a long time. He writes something in his notebook, then crosses it out. "I had you in the talkers' column. I'm moving you." One question left: who am I working for?
-- pacte_abri {$PROG>=1; &RELAIS:=4} Pour l'Abri 47. Leur chef de la sécurité vous paiera. | For Vault 47. Its head of security will pay.
+- pacte_abri {$PROG>=1; x(global_var($PROG) < 12 or global_var($PROG) == 13 or global_var($PROG) == 17 or global_var($PROG) == 18); &RELAIS:=4} Pour l'Abri 47. Leur chef de la sécurité vous paiera. | For Vault 47. Its head of security will pay.
 - pacte_moi {&RELAIS:=5} Pour moi. Je veux la moitié de l'armurerie. | For me. Half the armory.
 - . {} Je vous le dirai plus tard. | I'll let you know.
 = pour
 Je ne prends jamais rien sans savoir qui paie. Alors dites-moi : pour qui est-ce que je travaille ? | Who am I working for?
-- pacte_abri {$PROG>=1; &RELAIS:=4} Pour l'Abri 47. Leur chef de la sécurité vous paiera. | For Vault 47. Its head of security will pay.
+- pacte_abri {$PROG>=1; x(global_var($PROG) < 12 or global_var($PROG) == 13 or global_var($PROG) == 17 or global_var($PROG) == 18); &RELAIS:=4} Pour l'Abri 47. Leur chef de la sécurité vous paiera. | For Vault 47. Its head of security will pay.
 - pacte_moi {&RELAIS:=5} Pour moi. Je veux la moitié de l'armurerie. | For me. Half the armory.
 - . {} Je vous le dirai plus tard. | I'll let you know.
 = pacte_abri

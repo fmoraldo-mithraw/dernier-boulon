@@ -9,7 +9,7 @@ Bonjour. Je suis Honorine, et je tiens le registre du Mérite. Tous les mois, il
 Alors, vous avez un nom pour le Mérite du mois ? N'importe lequel fera l'affaire. Enfin non, justement, pas n'importe lequel. C'est tout le problème. | Well? A name. Any name. Well, no: not any name. That's the trouble.
 + accueil,retour
 - lazare {&MERITE=1; &TEMOIN=1; &MERITE:=2; xp 400; karma 5} Mettez Lazare. Voilà sa signature. | Lazare. Here's his signature.
-- signe {$LAZ>=1; &MERITE=1; &TEMOIN=0} Et Lazare ? Il est à l'entrée, et il dit encore qu'il l'a mérité. | Lazare. He's out there, still saying he deserved it.
+- signe {$LAZ>=1; $LAZ!=3; $LAZ!=5; &MERITE=1; &TEMOIN=0} Et Lazare ? Il est à l'entrée, et il dit encore qu'il l'a mérité. | Lazare. He's out there, still saying he deserved it.
 - statue {&MERITE=1; &MERITE:=3; xp 200} Et la statue ? Elle est debout depuis vingt ans sans rien demander. | The statue. It's stood there twenty years and never asked for a thing.
 - moi {&MERITE=1; &MERITE:=4; caps 100} Ecrivez mon nom. Je suis <venu^venue> à pied jusqu'ici. | Write down my name. I came all the way here on foot.
 - . {} Je vais y réfléchir. | I'll think it over.
@@ -27,6 +27,7 @@ Lazare ? Je n'écris le nom de personne sans sa signature. C'est la règle, depu
 - . {} Merci, je me dépêche. | Thanks.
 = fini
 Il y a enfin un nom dans le registre, et je ne sais plus quoi faire de mes journées. Avant, au moins, j'attendais. | The ledger has a name in it. I don't know what to do with my days anymore. I used to wait.
+? {&MERITE=2; &REFUGE!=2; x(global_var($LAZ) == 3 or global_var($LAZ) == 5)} Le nom de Lazare est gravé sur la statue. Depuis qu'il a retrouvé sa place au conseil, il passe devant tous les matins, et il ne le regarde jamais. Il dit que ce doit être un autre Lazare. | Lazare's name is on the statue. Since he got his seat back on the council, he walks past it every morning, and he never looks at it. He says it must be some other Lazare.
 ? {&MERITE=2} Le nom de Lazare est gravé sur la statue, et lui, il est toujours dehors. Nous lui avons porté sa plaque. Il nous a dit merci, il a toussé, et il l'a clouée sur son écriteau. | Lazare's name is on the statue, and he's still outside. We took him the plaque. He nailed it to his sign.
 ? {&MERITE=4} Ils ont recompté la caisse. Il manque cent dollars, et à la page du mois, il y a votre nom. Je vous en prie, ne revenez pas le mois prochain, vous seriez capable de le mériter encore une fois. | They did the count again. A hundred dollars short, and there's your name. Don't come back next month: you might deserve it again.
 - . {} Je vous laisse à votre registre. | Happy waiting.
@@ -65,7 +66,7 @@ Il tient toujours debout. On le recale tous les matins, avec un bâton dans le d
 ? {$FILA=5} La Réserve est ouverte, tout le monde a eu sa couverture, et lui, il est encore là, debout, à garder une place dans une file qui n'existe plus. On ne va quand même pas le laisser comme ça ? | The storehouse is open, everybody got a blanket, and there he is, still on his feet, keeping his place in a line that doesn't exist anymore. We can't just leave him like that, can we?
 % Oui ? Parlez-moi sans me regarder, s'il vous plaît. Ici, on ne quitte jamais la file des yeux. | Yes? Talk sideways. You never take your eyes off the line.
 + accueil,retour
-- soupe {} De quoi est-ce que vous vivez, dans cette file ? | What do you live on, in this line?
+- soupe {$FILA!=5} De quoi est-ce que vous vivez, dans cette file ? | What do you live on, in this line?
 - dire {&TROIS=1; $FILA!=5; &TROIS:=2; xp 200} Un mort, ça se déclare. Je vais prévenir Dame Charité. | I'm going to tell Sister Charity.
 ~ nuit/nuit_non 8 0 {&TROIS=1} [L'emmener cette nuit, sans que personne le voie.] | [Take him away tonight, unseen.]
 - famille {&TROIS=1; &FOSSO=1; &TROIS:=3; xp 600; karma 20} Quelqu'un de la famille est venu chercher le numéro 3. | Somebody from the family has come for him.

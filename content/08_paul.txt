@@ -14,7 +14,7 @@ Vous venez pour le gris ? Il en reste, servez-vous. De toute façon, il en reste
 - demande {$CUISINE=0} Vous n'avez jamais servi de la vraie nourriture ? | What about real food?
 - rappel {$CUISINE=1} Qu'est-ce que vous m'aviez commandé, déjà ? | What was your order again?
 - livre {$CUISINE=1; $IGUA!=2; $IGUA!=3; $IGUA!=4; i81>=3; take 81 3} Voilà trois iguanes en brochette. Ils sont encore tièdes. | Three iguanas on a stick. Almost warm.
-- raymond {$CUISINE=1; x(global_var($IGUA) >= 2 and global_var($IGUA) <= 4); i81>=3; take 81 3} Voilà trois brochettes. [Taire que l'iguane s'appelait Raymond.] | Three skewers. [Don't mention that the iguana's name was Raymond.]
+- raymond {$CUISINE=1; x(global_var($IGUA) >= 2 and global_var($IGUA) <= 4); i81>=3; take 81 3} Voilà trois brochettes. [Ne pas lui dire qui il y a dedans.] | Three skewers, here you are. [Don't tell him who's in them.]
 ~ rat/rat_non 14 10 {$CUISINE=1; $RATS>=2} J'ai de l'iguane des profondeurs. [Lui vendre des rats de la cave.] | I have something better: deep-cave iguana. [Sell him the rats from the cellar.]
 - frites {$PROG<11} Vous faites du gris tous les jours de l'année ? | Do you always make gray?
 - gris {} Il y a quoi, dans le gris ? | What's the gray made of?
