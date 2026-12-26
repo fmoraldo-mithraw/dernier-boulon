@@ -8,8 +8,12 @@ public static class Retouch {
  static IEnumerable<(int Pid,int Tile,int Map,int Hex,int Level,int Turn)> Exits(FalloutMap m,int e)=>m.Objects[e].Where(o=>o.Tile>=0&&PidUtil.IsExitGrid(o.Pid)).Select(o=>(o.Pid,o.Tile,o.Data[1],o.Data[2],o.Data[3],o.Data[4]));
  static string FileOf(string map)=>Path.Combine(Dir,Path.GetFileNameWithoutExtension(map).ToUpperInvariant()+".txt");
  /// One "== releve" line opens each reading. Inside a reading every object is found first and changed after, so that two that swap places are not mixed up.
- public static int Apply(FalloutMap m,string map){ string f=FileOf(map); if(!File.Exists(f)) return 0; int n=0,lost=0; var acts=new List<Action>(); var used=new HashSet<MapObject>();
-  void Flush(){ foreach(var z in acts) z(); acts.Clear(); used.Clear(); }
+ public static int Apply(FalloutMap m,string map){ string f=FileOf(map); if(!File.Exists(f)) return 0; int n=0,lost=0; var acts=new List<Action>(); var used=new HashSet<MapObject>(); var gone=new List<MapObject>(); var fresh=new List<MapObject>();
+  void Flush(){ foreach(var z in acts) z(); acts.Clear(); used.Clear();
+   // A container swapped for another one beside it: what it held goes into the new one.
+   foreach(var g in gone.Where(g=>g.Inventory.Count>0&&g.Pid>>24==0)){ var to=fresh.Where(z=>z.Pid>>24==0&&z.Elevation==g.Elevation&&z.Inventory.Count==0&&T.Db.SubtypeOf(z.Pid)==T.Db.SubtypeOf(g.Pid)&&Dist(z.Tile,g.Tile)<=8).OrderBy(z=>Dist(z.Tile,g.Tile)).FirstOrDefault();
+    if(to==null){ Console.WriteLine("RETOUCHE "+map+": un contenant plein a disparu ("+(g.Pid&0xffffff)+")"); continue; } to.Inventory.AddRange(g.Inventory); to.InventoryCapacity=Math.Max(to.InventoryCapacity,g.InventoryCapacity); Console.WriteLine("RETOUCHE "+map+": contenu passe de "+(g.Pid&0xffffff)+" a "+(to.Pid&0xffffff)+" : "+string.Join(", ",g.Inventory.Select(i=>i.Quantity+" x "+(T.Db.TryGet(i.Item.Pid,out var q)?q.Name:i.Item.Pid.ToString())))); }
+   gone.Clear(); fresh.Clear(); }
   foreach(string raw in File.ReadAllLines(f)){ if(raw.StartsWith("==")){ Flush(); continue; } string l=raw.Split('#')[0].Trim(); if(l.Length==0) continue; string[] p=l.Split(new[]{' ','\t'},StringSplitOptions.RemoveEmptyEntries); int I(int i)=>int.Parse(p[i]);
    try {
     if(p[0]=="entree"){ m.EnteringElevation=I(1); m.EnteringTile=BuildingGeometry.Tile(I(2),I(3)); m.EnteringRotation=I(4); n++; continue; }   // where the player arrives
@@ -18,10 +22,10 @@ public static class Retouch {
     if(p[3]=="+"){ if(!T.Db.TryGet(pid,out var pr)) throw new Exception("prototype"); var add=MapObjectFactory.CreateFromProto(m,pr,BuildingGeometry.Tile(I(4),I(5)),e,p.Length>6?I(6):0,false);
      if(PidUtil.IsExitGrid(pid)){ if(p.Length>10) for(int i=0;i<4;i++) add.Data[1+i]=I(7+i); }   // map, hex, level and side it leads to
      else if(p.Length>10){ add.Fid=Convert.ToInt32(p[7],16); add.Flags=Convert.ToInt32(p[8],16); add.Frame=I(9); }
-     acts.Add(()=>{ m.Objects[e].Add(add); if(!PidUtil.IsExitGrid(pid)&&p.Length>10&&I(10)>=0) m.AttachObjectScript(add,I(10)); }); n++; continue; }
+     fresh.Add(add); acts.Add(()=>{ m.Objects[e].Add(add); if(!PidUtil.IsExitGrid(pid)&&p.Length>10&&I(10)>=0) m.AttachObjectScript(add,I(10)); }); n++; continue; }
     if(p[5]!="->") throw new Exception("fleche");
     int from=BuildingGeometry.Tile(I(3),I(4)); var o=m.Objects[e].FirstOrDefault(z=>z.Pid==pid&&z.Tile==from&&!used.Contains(z)); if(o==null){ lost++; Console.WriteLine("RETOUCHE perdue "+map+": "+raw+"   (plus rien de ce type sur cette case : le code a change)"); continue; } used.Add(o);
-    if(p[6]=="-") acts.Add(()=>m.RemoveObject(o)); else { int to=BuildingGeometry.Tile(I(6),I(7)), side=p.Length>8?I(8):o.Rotation; acts.Add(()=>{ o.Tile=to; o.Rotation=side; }); } n++;
+    if(p[6]=="-"){ gone.Add(o); acts.Add(()=>m.RemoveObject(o)); } else { int to=BuildingGeometry.Tile(I(6),I(7)), side=p.Length>8?I(8):o.Rotation; acts.Add(()=>{ o.Tile=to; o.Rotation=side; }); } n++;
    } catch(Exception x){ lost++; Console.WriteLine("RETOUCHE illisible "+map+": "+raw+" ("+x.Message+")"); } }
   Flush(); Console.WriteLine("retouches "+map+": "+n+(lost>0?" appliquees, "+lost+" perdues":" appliquees")); return n; }
  /// Everything that differs between two map files, also what Collect does not keep: floor and roof, shifts in pixels, flags, pictures,
