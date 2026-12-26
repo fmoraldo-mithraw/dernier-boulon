@@ -17,6 +17,7 @@ Vous avez bonne mine, aujourd'hui. C'est dommage. Enfin, je veux dire que c'est 
 - debout {&TROIS=1; &FOSSO=0} Près de Providence, il y a un mort debout, dans une file. | Near Providence there's a dead man standing up, in a line.
 - botte {&CINQBO=1; $BOTTE>=1; $BOTTE<3; &BOTIN=0} Il ne vous resterait pas une botte ? Une seule ? | Would you have a boot left over? Just one?
 - affaires {$IGUA<3} Les affaires marchent bien ? | How's business?
+- piste {$IGUA=1} Vous m'aviez parlé de traces de brouette. | You told me about wheelbarrow tracks.
 - trouve {$IGUA=2} J'ai retrouvé vos morts : chez Bertille, en brochettes. | I found your dead. At Bertille's. On a stick.
 - . {} A la prochaine. Le plus tard possible. | So long. As long as possible.
 = affaires
@@ -34,11 +35,17 @@ On me les vole tous. Et comme je suis payé au corps, les familles vont me récl
 - . {} Je préfère ne pas savoir qui fait ça. | I'd rather not know who's doing it.
 = piste
 J'ai trouvé des traces de brouette, qui vont du cimetière jusqu'à la rue. Après, je les perds. Il faut dire qu'à cette heure-là, ça sent tellement bon chez Bertille que je n'arrive plus du tout à réfléchir. | I found wheelbarrow tracks, going from the graveyard to the street. After that I lose them. I have to say, at that hour it smells so good at Bertille's that I can't think at all anymore.
-- traces {s17>=50; $IGUA=1; $IGUA:=2; xp 250} [Suivre les traces de la brouette, malgré l'odeur.] | [Follow the wheelbarrow, smell or no smell.]
+- traces {s17>=50} [Examiner les traces de la roue.] | [Take a look at the wheel tracks.]
+- vue {&BROUET=1; $IGUA=1; $IGUA:=2; xp 250} Une brouette ? J'en ai vu une en haut de la rue, avec une botte et un torchon de cuisine dedans. | A wheelbarrow? I saw one up the street, with a boot and a kitchen rag in it.
+- . {} Je vais chercher cette brouette. | I'll go and find that wheelbarrow.
 - . {} ... Je crois que je vais aller voir Bertille. | ... I'll go see Bertille.
 = traces
-Tu suis la trace de la roue jusqu'à la porte de derrière de Bertille. La brouette est là. Dedans, il y a une botte, et rien dans la botte. Anselme, qui t'attend au bord de la rue, renifle l'air. "Vous sentez comme ça sent bon ? C'est l'heure du repas." | You follow the wheel mark to Bertille's back door. The wheelbarrow is there. Inside there's a boot, and nothing in the boot. Anselme, waiting for you at the edge of the street, sniffs the air. "Smell how good that is? It's mealtime."
-- trouve {} Je crois que j'ai retrouvé vos morts. | I've found your dead.
+La roue est voilée : elle laisse une marque plus creuse tous les trois pas, et ça ne se confond avec rien. La trace remonte toute la rue, elle passe devant le feu de Bertille, et là, elle traverse. Elle doit finir sur le trottoir d'en face, un peu plus haut. | The wheel is bent: it leaves a deeper mark every three steps, and you can't mistake it for anything else. The track goes all the way up the street, passes Bertille's fire, and there it crosses over. It must end on the opposite sidewalk, a little farther up.
+- . {} J'y vais. | I'm going.
+- retour {iq 0} J'irai tout à l'heure. | I'll go later.
+= vue
+Un torchon ? Et la botte, elle était cirée ? Il n'attend pas la réponse. "Dans la région, il n'y a que moi qui cire les bottes des morts." Il se tourne vers la rue, et il renifle malgré lui. "Vous sentez comme ça sent bon ? C'est l'heure du repas." | A rag? And the boot, was it polished? He doesn't wait for the answer. "Around here, I'm the only one who polishes dead men's boots." He turns toward the street, and sniffs in spite of himself. "You smell how good that smells? It's time to eat."
+- trouve {} Vos morts sont chez Bertille, en brochettes. | Your dead are at Bertille's. On a stick.
 - . {} N'allez pas manger là-bas aujourd'hui. | Don't go eating there today.
 = trouve {$IGUA:=3; caps 150; xp 500; karma 10}
 Il s'assied au bord d'un trou. "Mais j'y mange tous les midis... Quand Raymond était encore en vie, il me disait toujours : Anselme, un jour, tu finiras par me digérer." Il compte tes cent cinquante dollars, puis il les recompte, pour gagner du temps. "C'est vrai que je l'avais trouvé un peu sec." | He sits down on the edge of a hole. "But I eat there every noon... When Raymond was still alive, he always told me: Anselme, some day you'll end up digesting me." He counts out your hundred and fifty dollars, then counts them again, to buy time. "It's true I'd found him a little dry."
@@ -119,8 +126,7 @@ Pour l'abri ? Des gens qui ont jamais vu un iguane de leur vie ? Mais c'est la c
 - vault2 {} Et s'ils me demandent ce que c'est ? | And if they ask me what it is?
 = iguane
 C'est parce que c'est une bête très discrète. | That's because they're very shy animals.
-- accuse {$IGUA=1; $IGUA:=2; xp 150} Il manque des morts à Anselme, et la brouette du voleur est venue jusque dans ta rue. Tes iguanes, ce ne serait pas eux ? | Anselme is missing some of his dead, and the thief's wheelbarrow came all the way to your street. Your iguanas wouldn't be them, would they?
-- accuse {$IGUA=2} Tes iguanes viennent du cimetière, et tu le sais très bien. | Your iguanas come from the graveyard, and you know it very well.
+- accuse {$IGUA=2} J'ai trouvé la brouette, en haut de la rue, avec une botte et un de tes torchons dedans. Tes iguanes viennent du cimetière. | I found the wheelbarrow up the street, with a boot and one of your rags in it. Your iguanas come from the graveyard.
 - retour {} Surtout une fois sur un bâton. | Especially once they're on a stick.
 = accuse
 Elle retourne une brochette. "Et alors ? Quand ils étaient vivants, ils se plaignaient d'avoir faim. Maintenant qu'ils sont morts, ils nourrissent toute la rue. Raymond, il avait jamais rendu service à personne, et là, il a fait douze repas. Et tu voudrais que j'aie honte ? Goûte, avant de répondre." | She turns a skewer over. "So what? When they were alive, they complained about being hungry. Now they're dead, they feed the whole street. Raymond never did anybody a good turn in his life, and there he goes and makes twelve meals. And you want me to be ashamed? Taste it before you answer."

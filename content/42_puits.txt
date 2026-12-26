@@ -11,7 +11,6 @@ C'est toujours un dollar. Fais pas cette tête, c'est pas plus cher qu'hier. C'e
 + accueil,retour
 - cle {} D'où est-ce qu'elle vient, cette clé à molette ? | Where did you get that wrench?
 - pourquoi {&SEAU!=2} Et avant ton puits, les gens d'ici, ils buvaient quoi ? | And before your well, what did people around here drink?
-~ pompe/pompe_non 13 0 {&SUPOMP=1; &SEAU=1} [Réparer la pompe de la rue.] | [Fix the pump in the street.]
 - associe {&SEAU=1; c>=100; caps -100} Voilà cent dollars. Je voudrais devenir ton associé<^e>. | Here's a hundred dollars. I'd like to be your partner.
 ~ odile/odile_non 15 0 {&SEAU=1} Et l'usine, elle te laisse vendre l'eau de la rue ? | And the factory, does it let you sell the street's water?
 - eglise {} Il y a d'autres puits dans la région ? | Are there any other wells around here?
@@ -21,16 +20,10 @@ Y en a un à Church-City, à l'est d'ici. Là-bas, ils ont un puits et une cabin
 - retour {} De l'eau gratuite, en effet, c'est inquiétant. | Free water. You're right, that is worrying.
 - . {} J'irai voir ça de plus près. | I'll go take a closer look.
 = pourquoi {&SUPOMP=0?1}
-Y avait une pompe, dans la rue. Elle est tombée en panne le jour où j'ai ouvert mon puits. C'est un pur hasard. D'accord, j'avais une clé à molette à la main, ce jour-là. Mais j'ai toujours une clé à molette à la main. | There was a pump, in the street. It broke down the day I opened my well. Pure coincidence. All right, I had a wrench in my hand that day. But I always have a wrench in my hand.
+Y a une pompe, dans la rue, juste à côté. Elle est tombée en panne le jour où j'ai ouvert mon puits. C'est un pur hasard. D'accord, j'avais une clé à molette à la main, ce jour-là. Mais j'ai toujours une clé à molette à la main. | There's a pump, in the street, right nearby. It broke down the day I opened my well. Pure coincidence. All right, I had a wrench in my hand that day. But I always have a wrench in my hand.
+- . {} Je vais aller y jeter un oeil, à cette pompe. | I'll go and take a look at that pump.
 - retour {} Bien sûr. Un hasard. | Of course. A coincidence.
 - . {} Je n'ai pas soif, merci. | I'm not thirsty.
-= pompe {&SEAU:=2; xp 400; karma 10}
-Il manquait un écrou, un seul, et il avait été dévissé très proprement. Tu en mets un autre. La pompe crache, elle tousse, puis elle se met à couler, et toute la rue sort avec des casseroles. Derrière toi, Rosalie regarde son seau comme on regarde un chien mort. | There was a nut missing, just the one, and it had been unscrewed very neatly. You put another one on. The pump spits, it coughs, then it starts to run, and the whole street comes out with saucepans. Behind you Rosalie looks at her bucket the way you look at a dead dog.
-- retour {iq 0} Moi aussi, je l'ai réparée par hasard. | I fixed it by coincidence, too.
-= pompe_non
-Tu serres très fort quelque chose qui n'avait pas besoin de l'être, et la pompe fait un bruit qu'elle ne faisait pas avant. Rosalie a tout regardé, avec un grand sourire. "C'est un dollar le seau", dit-elle. | You tighten very hard something that didn't need tightening, and the pump makes a noise it didn't make before. Rosalie watched the whole thing, with a big smile. "It's a dollar a bucket," she says.
-- retour {} Garde ton sourire, je n'ai pas soif. | Keep your smile, I'm not thirsty.
-- . {} On verra ça plus tard. | We'll see about that later.
 = associe {&SEAU:=3; x&RDVEAU:=today}
 Va pour l'association. Alors, première décision : on passe à deux dollars le seau. Ils auront pas moins soif pour autant, et depuis que la pompe est cassée, ils ont pas le choix. Repasse demain ou après-demain, je te donnerai ta part. | Partners it is. So, first decision: we go up to two dollars a bucket. They won't be any less thirsty for it, and since the pump broke, they've got no choice. Come back tomorrow or the day after, and I'll give you your cut.
 - retour {iq 0} A bientôt, associée. | See you soon, partner.

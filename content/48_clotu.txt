@@ -1,0 +1,37 @@
+@ BOCLOT | Equipe de clôture | Closure team | Protocole 9 ! Je suis désolé, c'est purement administratif. | Protocol 9! Sorry, it's just paperwork. | clot | Equipe de clôture | Closure team
+! Un homme de l'abri, avec un masque à gaz, un fusil et un bloc de formulaires. | A man from the Vault with a mask, a rifle and a pad of forms.
+* parti {m3=3}
+* parti {&CLOTUR>=4}
+* presse {&CLOTUR>=1}
+* accueil
+= accueil {&CLOTUR:=1}
+Bonjour, service de clôture de l'Abri 47. Il reste un micro dans ce village, et il vient de nous apprendre que vous avez le journal de l'observateur. Il nous le faut. Il nous faut aussi la personne qui l'a lu, je suis désolé, c'est la procédure. Vous l'avez ouvert ? | Good day, Vault 47 closure team. There's still a microphone in this village, and it has just told us that you have the observer's log. We need it. We also need whoever has read it, I'm sorry, that's the procedure. Have you opened it?
+= presse
+Alors, ce journal ? Je n'aime pas rester longtemps ici, c'est trop bien rangé. | Well, what about that log? I don't like staying here long. It's too tidy.
+? {&CLOTUR>=2} Votre minute n'est pas finie. Prenez votre temps, moi, je regarde ma montre. | Your minute isn't up. Take your time, I'm just watching the clock.
+= pourquoi
+C'est la seule trace de ce qui s'est passé ici, il y a vingt-quatre ans. Soixante et une personnes, un mardi. J'étais de service, ce jour-là : je tenais le chronomètre. Alors vous comprenez, je préfère que ça ne se lise pas. | It's the only record of what happened here, twenty-four years ago. Sixty-one people, on a Tuesday. I was on duty that day: I held the stopwatch. So you understand, I'd rather nobody read about it.
++ accueil,presse
+- pourquoi {} Qu'est-ce qu'il a de si important, ce journal ? | What's so important about this log?
++ accueil,presse,pourquoi
+~ ordre/ordre_non 14 -20 {} La dirigeante m'a déjà envoyé<^e> le chercher. Vous arrivez en retard. [Mentir.] | The Overseer already sent me to collect it. You're late. [Lie.]
+- achat {c>=300; caps -300} Pour trois cents dollars, est-ce que vous pourriez ne pas m'avoir trouvé<^e> ? | For three hundred dollars, could you have failed to find me?
+- delai {&CLOTUR<2} Laissez-moi une minute pour réfléchir. | Give me a minute to think.
+- . {m3:=1} Je l'ai lu, et je le garde. [Se battre.] | I've read it, and I'm keeping it. [Fight.]
+- . {} [Reculer sans leur tourner le dos.] | [Back away without turning your back on them.]
+= ordre {m3:=3; &CLOTUR:=4; xp 300}
+En retard ? Il regarde ses deux collègues, qui regardent leurs chaussures. "On a passé la matinée à chercher la clé de l'armurerie. S'il vous plaît, ne l'écrivez pas dans votre rapport. On rentre, et on dira que c'était déjà fait quand on est arrivés." | Late? He looks at his two colleagues, who look at their shoes. "We spent the whole morning hunting for the armory key. Please don't put that in your report. We'll go home, and we'll say it was already done when we got here."
+- . {iq 0} Je ne dirai rien. Rentrez bien. | I won't say a word. Have a safe trip home.
+= ordre_non
+La dirigeante ? Pour ça, elle signe un bon jaune. Vous avez le bon jaune ? ... Non. C'est dommage, j'aurais préféré vous croire. | The Overseer? For that she signs a yellow slip. Do you have the yellow slip? ... No. That's a shame, I'd rather have believed you.
+- presse {iq 0} Attendez, on peut sûrement s'arranger. | Wait, surely we can work something out.
+- . {m3:=1} Je n'ai que ça. [Se battre.] | This is all I've got. [Fight.]
+= achat {m3:=3; &CLOTUR:=4; xp 200}
+Il compte les billets, puis il ouvre son bloc. "Journal introuvable. Porteur introuvable." Il détache la feuille et il te tend le double. "Gardez-le bien. Si on vous retrouve un jour, ce papier prouve que vous n'étiez pas là." | He counts the bills, then opens his pad. "Log not found. Bearer not found." He tears off the sheet and hands you the copy. "Keep it safe. If we ever do find you, this paper proves you weren't here."
+- . {iq 0} Je n'ai jamais été aussi absent<^e>. | I've never been so absent.
+= delai {&CLOTUR:=2}
+Une minute, oui, c'est prévu. Le règlement dit même que la personne a le droit de partir en courant. On doit seulement noter dans quelle direction. | A minute, yes, that's allowed for. The rules even say the person has the right to run away. We just have to write down in which direction.
+- . {iq 0} Notez que je réfléchis. | Write down that I'm thinking.
+= parti
+Nous ne vous avons pas trouvé<^e>. Bonne journée. | We didn't find you. Have a nice day.
+- . {iq 0} Bonne journée. | Have a nice day.

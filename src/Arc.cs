@@ -107,8 +107,9 @@ end
  /// What Iris says the first time she walks into each place.
  static readonly (string map,string words)[] Sights={ ("M_DB","Là, regardez, c'est Basile ! Non, ne le regardez pas. Si, regardez-le quand même.¦There! That's Basile! Don't look at him. No, do look at him."),("M_AB","Faites comme si j'étais morte, d'accord ? Officiellement, je le suis.¦Act as if I were dead. They insist on it."),("M_BE","Je n'avais jamais rien entendu sur le canal de ce village. Maintenant, je sais pourquoi.¦I'd never heard anything on this channel. Now I know why."),("M_VV","Les Pairs vivent d'un côté, les Impairs de l'autre, et nous, on respire au milieu de la route.¦Evens on one side, Odds on the other. And us, breathing in the middle."),("M_PR","Surtout, ne dites merci à personne, ici. Ca fausserait vingt ans de résultats.¦Don't say thank you. It skews the results."),("M_PE","Gardez bien le reçu. C'est le seul papier honnête de toute la région.¦Keep the receipt. It's the only honest piece of paper around here."),("M_RI","Ca sent drôlement bon, ici ! ... Pourquoi est-ce que le fossoyeur me fait non de la tête ?¦Something smells good! ... Why is the gravedigger shaking his head at me?"),("M_ZE","\"Zéro\", c'était notre code pour \"sans intérêt\". Il va falloir que je corrige la fiche.¦Zero. That was our code for \"of no interest\". I'll correct that."),("M_PA","On avait caché un micro dans cette file. En onze ans, il n'a jamais entendu quelqu'un avancer.¦We had a microphone in this line. In eleven years it never heard anything move."),("M_NC","On ne les écoutait pas, eux. Vasseur disait qu'ils faussaient la moyenne, parce qu'ils ne meurent jamais.¦We never listened to them. Vasseur said they threw off the average: they never die."),("M_BK","Ces gens ont tout gardé et ils n'écoutent rien. Chez nous, c'était exactement l'inverse.¦They kept everything and listened to nothing. It's the opposite of us."), ("M_RL","Carmin lève la tête, il me regarde, et il se remet à écrire. Je sais enfin ce que ça fait, d'être un sujet.¦Carmin is writing. He looks up, looks at me, writes some more. So that's what it feels like."),("M_AV","Ils ne sont que trois ! A les entendre sur le canal, je croyais qu'ils étaient dix.¦There are three of them. On the channel I thought there were ten."),("M_EG","Une cabine où l'on parle, et personne pour répondre. On dirait mon ancien poste.¦A box, and nobody on the other end. That's my old job.") };
  static string Arrive(){ var sb=new StringBuilder("procedure iris_arrive begin\n   variable line := 0;\n   variable bit := 0;\n   if (party_member_obj(obj_pid(self_obj)) != self_obj) then return;\n   if (combat_is_initialized or (tile_distance_objs(self_obj, dude_obj) > 9)) then return;\n"); for(int i=0;i<Sights.Length;i++) sb.Append("   "+(i>0?"else ":"")+"if (cur_map_index == "+Dsl.Numbers[Sights[i].map]+") then begin\n      line := "+(120+i)+";\n      bit := "+(i<11?1<<(10+i):-(1<<(i-11)))+";\n   end\n"); return sb.Replace("end\n   else if","end else if").Append("   if (line == 0) then return;\n   if (bit < 0) then begin   // the maps that came later: the bits of 655 are all taken\n      if ((get_sfall_global_int(\"boirisvu\") bwand (0 - bit)) != 0) then return;\n      set_sfall_global(\"boirisvu\", get_sfall_global_int(\"boirisvu\") bwor (0 - bit));\n   end else begin\n      if ((global_var(655) bwand bit) != 0) then return;\n      set_global_var(655, global_var(655) bwor bit);\n   end\n   float_msg(self_obj, message_str(NAME, line), 0);\nend\n").ToString(); }
+ static Talker closure;
  static void Voices(Dictionary<string,D> old){
-  foreach(var who in Dsl.Load(old)) if(Newest.Contains(who.D.Name)) last.Add(who); else if(Newest2.Contains(who.D.Name)) last2.Add(who); else if(Newest3.Contains(who.D.Name)) last3.Add(who); else if(Newest4.Contains(who.D.Name)) last4.Add(who); else if(Newest5.Contains(who.D.Name)) last5.Add(who); else if(Newer.Contains(who.D.Name)) later.Add(who); else Voice(who); }
+  foreach(var who in Dsl.Load(old)) if(who.D.Name=="BOCLOT") closure=who; else if(Newest.Contains(who.D.Name)) last.Add(who); else if(Newest2.Contains(who.D.Name)) last2.Add(who); else if(Newest3.Contains(who.D.Name)) last3.Add(who); else if(Newest4.Contains(who.D.Name)) last4.Add(who); else if(Newest5.Contains(who.D.Name)) last5.Add(who); else if(Newer.Contains(who.D.Name)) later.Add(who); else Voice(who); }
  /// Talkers added after the first valley: their scripts come after all the others, so that saved games keep their numbers.
  static readonly string[] Newer={"BOPOTEA","BOINFIR","BOBRULE","BOMARCE"}; static readonly List<Talker> later=new List<Talker>();
  /// Characters written after the crowds of Late(): they are registered last of all, so that no script already in a saved game changes its number.
@@ -119,6 +120,65 @@ end
  static readonly string[] Newest2={"BOONESI","BOLEONA","BOCARMI","BOROSAL","BOPERPE"};
  /// The bunker has fallen to the Roadcutters.
  static string Fall=>"("+Dsl.Sg("RELAIS")+" == 6 or "+Dsl.Sg("RELAIS")+" == 7 or "+Dsl.Sg("RELAIS")+" >= 10)";
+ /// The men of the vault, at Harmony. Map variable 3: 2 they come and one of them speaks, 1 they fire, 3 they have gone home. "bocloti_" is the end of the minute they grant.
+ static string Closure()=>@"
+procedure bo_state begin
+   if ((map_var(3) == 1) or (map_var(3) == 2)) then set_obj_visibility(self_obj, 0);
+   else set_obj_visibility(self_obj, 1);
+end
+procedure map_enter_p_proc begin
+   call bo_state;
+end
+procedure damage_p_proc begin
+   if ((map_var(3) == 2) and (source_obj == dude_obj)) then set_map_var(3, 1);
+end
+procedure critter_p_proc begin
+   if (combat_is_initialized) then return;
+   if ((map_var(3) == 1) or (map_var(3) == 2)) then begin
+      if (local_var(0) == 0) then begin
+         set_local_var(0, 1);
+         call bo_state;
+      end
+   end
+   if (map_var(3) == 1) then begin
+      if (local_var(0) == 1) then begin
+         set_local_var(0, 2);
+         float_msg(self_obj, message_str(NAME, 113 + (tile_num(self_obj) % 3)), 2);
+      end
+      if (obj_can_see_obj(self_obj, dude_obj)) then attack_complex(dude_obj, 0, 1, 0, 0, 30000, 0, 0);
+      else if (anim_busy(self_obj) == 0) then animate_move_obj_to_tile(self_obj, tile_num(dude_obj), 0);
+   end
+   else if (map_var(3) == 2) then begin
+      if ({C} == 2) then begin
+         set_sfall_global(""{K}"", 3);
+         set_sfall_global(""bocloti_"", (game_time / 10) + 60);
+      end
+      else if ({C} == 3) then begin
+         if ((game_time / 10) > get_sfall_global_int(""bocloti_"")) then set_map_var(3, 1);
+      end
+      else if ({C} == 0) then begin
+         if ((tile_distance_objs(self_obj, dude_obj) < 7) and obj_can_see_obj(self_obj, dude_obj)) then begin
+            set_sfall_global(""{K}"", 1);
+            dialogue_system_enter;
+         end
+         else if (anim_busy(self_obj) == 0) then animate_move_obj_to_tile(self_obj, tile_num(dude_obj), 0);
+      end
+   end
+   else if ((map_var(3) == 3) and (local_var(0) != 3)) then begin
+      set_local_var(0, 3);
+      if ({C} != 9) then begin
+         set_sfall_global(""{K}"", 9);
+         gfade_out(400);
+         call bo_state;
+         gfade_in(400);
+      end
+      else call bo_state;
+   end
+end
+".Replace("\r","").Replace("{C}",Dsl.Sg("CLOTUR")).Replace("{K}",Dsl.Key("CLOTUR"));
+ /// People who once stood where their words made no sense: in a game already begun they go to their new place when the map is entered (old x, y; new x, y).
+ static readonly Dictionary<string,(int x,int y,int nx,int ny)> Moved=new Dictionary<string,(int,int,int,int)>{ ["BOMARCE"]=(92,71,117,112), ["BODOLOR"]=(97,99,100,106), ["BOLEONA"]=(106,111,101,116) };
+ static string Moves(string n,string extra){ if(!Moved.TryGetValue(n,out var p)) return extra; const string at="procedure map_enter_p_proc begin\n"; string go="   if ((elevation(self_obj) == 0) and (tile_distance(tile_num(self_obj), "+BuildingGeometry.Tile(p.x,p.y)+") < 4)) then move_to(self_obj, "+BuildingGeometry.Tile(p.nx,p.ny)+", 0);\n"; int i=extra.IndexOf(at); return i<0?extra+"\n"+at+go+"end\n":extra.Insert(i+at.Length,go); }
  static void Voice(Talker who){ { var d=who.D; string n=d.Name,extra="",shown=who.Shown.StartsWith("Console")||who.Shown.StartsWith("Interphone")||who.Shown.StartsWith("Ascenseur")?null:who.Shown; Func<string,string> change=null; string p9=Var(P9);
    switch(who.Kind){
     case "none": extra=Machine+(n=="BOASCEN"?Level(VaultBuild.Lift):n=="BOLIFT2"?Level(Quarters.Lift):n=="BOSAS"?"// Le terminal deverrouille et ouvre la grande porte.\nprocedure timed_event_p_proc begin\n   variable door;\n   if (fixed_param == 54) then begin\n      door := tile_contains_pid_obj("+H(103,97)+", 0, 33554605);\n      if (door != 0) then begin\n         obj_unlock(door);\n         obj_open(door);\n      end\n   end\nend\n":n=="BOINTER"?"// Le verrou ouvert, on descend aussi depuis l'interphone : la trappe peut manquer dans une vieille sauvegarde.\nprocedure timed_event_p_proc begin\n   if (fixed_param == 53) then load_map("+Dsl.Numbers["M_AB"]+", 0);\nend\n":""); break;
@@ -126,14 +186,16 @@ end
     case "slaver": extra=Acts(5,"global_var(651) >= 2",null,"   if (global_var(651) < 2) then set_global_var(651, 3);\n",onlyEnter:true)+Leave; break;
     case "fort": extra=n=="BOBRULE"?Acts(7,"global_var(638) == 4",Fall,onlyEnter:true):n=="BORECRU"?Acts(7,null,Fall,more:"   // A recruit trains: a punch or a kick at the air, now and then, while nobody fights.\n   if ((combat_is_initialized == 0) and (map_var(7) == 0) and (elevation(self_obj) == elevation(dude_obj)) and (anim_busy(self_obj) == 0)) then begin\n      if (random(1, 30) == 1) then begin\n         reg_anim_func(2, self_obj);\n         reg_anim_func(1, 1);\n         reg_anim_animate(self_obj, 16 + random(0, 1), -1);\n         reg_anim_func(3, 0);\n      end\n   end\n"):Acts(7,null,Fall); if(n=="BOARMUR"){ var g=d.G.Shop; foreach(var (pid,lo,hi) in new[]{(40,2,4),(48,1,2),(29,2,5),(30,2,5),(38,1,4),(39,1,3),(31,1,3),(95,1,3),(2,0,1),(9,0,1),(15,0,1),(17,0,1),(74,1,1),(25,1,3),(144,0,1)}) if(hi>0&&(Dry||T.Db.TryGet(pid,out _))) g.Goods.Add(new ShopGood{Pid=pid,Min=lo,Max=hi}); g.CapsMin=800; g.CapsMax=1800; g.Days=6; } break;
     case "town": extra=n=="BOCASIM"?Ropes("   if ("+Dsl.Sg("CORDES")+" < 2) then set_sfall_global(\""+Dsl.Key("CORDES")+"\", 3);\n"+Dsl.Follow("CORDES")):n=="BOCARMI"?Acts(6,null,null,"   if ("+Dsl.Sg("RELAIS")+" <= 1) then set_sfall_global(\""+Dsl.Key("RELAIS")+"\", 2);\n"+Dsl.Follow("RELAIS")):Defend; if(n=="BOSERAP"){ var g=d.G.Shop; foreach(var (pid,lo,hi) in new[]{(40,2,5),(48,1,3),(41,0,0),(101,1,3),(79,3,8),(284,3,6),(106,3,8),(124,1,4),(125,1,4),(53,1,2),(87,1,2),(47,1,1),(75,1,2),(49,1,2),(30,1,3),(29,1,3)}) if(hi>0) g.Goods.Add(new ShopGood{Pid=pid,Min=lo,Max=hi}); g.CapsMin=500; g.CapsMax=1200; g.Days=5; } break;
+    case "clot": extra=Closure(); break;
     case "camp": extra=Defend; break;
     case "vault": extra=n=="BOAUGUS"?Acts(6,null,p9):n=="BOVASSE"?Acts(6,TAKEN+" or (map_var(11) == 1 and not "+DEAD+")",p9,"   if ("+ASSAULT+") then begin\n"+Won+"   end else begin\n      // Vasseur morte, c'est Brandt qu'un assaut devra abattre.\n      set_map_var(11, 1);\n      if ((global_var(685) <= 10) or (global_var(685) == 13) or (global_var(685) == 18)) then set_global_var(685, 16);\n   end\n"):Acts(6,TAKEN,p9,n=="BOBRAND"?"   // Brandt a pris la place de Vasseur : c'est lui qu'il fallait abattre.\n   if ("+ASSAULT+" and map_var(11) == 1) then begin\n"+Won+"   end else begin\n      // Variable 4 : Brandt est mort hors assaut (lue par la carte de l'abri).\n      set_map_var(4, 1);\n      if (global_var(685) == 11) then set_global_var(685, 12);   // plus de chef : le programme s'arrete\n   end\n":""); break;
     case "bos": extra=n=="BOPATRO"?Acts(7,Patrol,null,onlyEnter:true):(n=="BOPALAD"?Find:"")+Acts(7,Camp,null,n=="BOPALAD"?"   if (global_var(672) < 3 and global_var(658) != 2) then set_global_var(672, 6);\n":"",n=="BOPALAD"?Var(Storm):"",fights:n=="BOPALAD",onlyEnter:true)+(n=="BOPALAD"?Var(Orders):""); if(n=="BOPALAD") extra=Jailed(extra,99,87); break;
-    case "iris": { int l=d.G.LocalVarCount(); d.G.Kept.Clear(); extra=Grow().Replace("{L}",l.ToString())+Arrive()+"// Morte pour de bon : ni sa belle fin, ni le balai de Firmin.\nprocedure iris_dead begin\n   set_global_var(688, 7);\n   if (global_var(661) >= 5) then set_global_var(661, 7);\n   else if (global_var(661) > 0) then set_global_var(661, 8);\nend\nprocedure destroy_p_proc begin\n   if (global_var(688) == 3) then call iris_dead;\n   else if ((global_var(688) == 1) or (global_var(688) == 2)) then set_global_var(688, 4);\nend\nprocedure map_enter_p_proc begin\n   call iris_grow;\n   // Elle a rendu son casque : on ne la revoit plus.\n   if ((global_var(688) == 6) and (party_member_obj(obj_pid(self_obj)) != self_obj)) then set_obj_visibility(self_obj, 1);\nend\n"; irisLocal=l; change=s=>{ s=s.Replace("procedure start;","procedure start;\r\nprocedure iris_grow;\r\nprocedure iris_arrive;\r\nprocedure iris_dead;\r\nvariable iris_steps := -1;"); int go=s.IndexOf("fight_after := 0;\r\n   if ("); int second=s.IndexOf("end else if ((local_var(4) < 0))",go); if(go<0||second<0) throw new Exception("iris talk proc"); const string calm="(global_var(685) != 19) and (global_var(685) != 14) and ((global_var(658) != 2) or (global_var(672) >= 3)) and "; s=s.Insert(second+13,calm).Insert(go+25,calm); string at="procedure critter_p_proc begin\r\n"; int i=s.IndexOf(at); if(i<0) throw new Exception("iris critter proc"); return s.Insert(i+at.Length,"   call iris_grow;\r\n   call iris_arrive;\r\n   // Restee dans l'abri, elle ne survit pas au Protocole 9.\r\n   if (("+ASSAULT+" or global_var(685) == 19 or global_var(685) == 14) and (party_member_obj(obj_pid(self_obj)) == self_obj) and (combat_is_initialized == 0) and (cur_map_index == "+Dsl.Numbers["M_AB"]+") and (tile_distance_objs(self_obj, dude_obj) < 12)) then dialogue_system_enter;\r\n   // Partie pour de bon : elle ne prend plus parti, et elle s'en va des qu'on a le dos tourne.\r\n   if ((global_var(688) == 6) and (party_member_obj(obj_pid(self_obj)) != self_obj)) then begin\r\n      if (has_trait(1, self_obj, 6) != 0) then critter_add_trait(self_obj, 1, 6, 0);\r\n      if (tile_distance_objs(self_obj, dude_obj) > 9) then set_obj_visibility(self_obj, 1);\r\n   end\r\n   if ("+p9+" and (global_var(688) != 6) and (party_member_obj(obj_pid(self_obj)) != self_obj) and (not "+DEAD+")) then begin\r\n      // kill_critter n'appelle pas destroy_p_proc.\r\n      if (global_var(688) == 3) then call iris_dead;\r\n      kill_critter(self_obj, 49);\r\n   end\r\n"); }; break; }
+    case "iris": { int l=d.G.LocalVarCount(); d.G.Kept.Clear(); extra=Grow().Replace("{L}",l.ToString())+"// Le moteur ne montre l'icone \"pousser\" que pour un personnage qui a cette procedure ; il fait le deplacement lui-meme.\nprocedure push_p_proc begin\nend\n"+Arrive()+"// Morte pour de bon : ni sa belle fin, ni le balai de Firmin.\nprocedure iris_dead begin\n   set_global_var(688, 7);\n   if (global_var(661) >= 5) then set_global_var(661, 7);\n   else if (global_var(661) > 0) then set_global_var(661, 8);\nend\nprocedure destroy_p_proc begin\n   if (global_var(688) == 3) then call iris_dead;\n   else if ((global_var(688) == 1) or (global_var(688) == 2)) then set_global_var(688, 4);\nend\nprocedure map_enter_p_proc begin\n   call iris_grow;\n   // Elle a rendu son casque : on ne la revoit plus.\n   if ((global_var(688) == 6) and (party_member_obj(obj_pid(self_obj)) != self_obj)) then set_obj_visibility(self_obj, 1);\nend\n"; irisLocal=l; change=s=>{ s=s.Replace("procedure start;","procedure start;\r\nprocedure iris_grow;\r\nprocedure iris_arrive;\r\nprocedure iris_dead;\r\nvariable iris_steps := -1;"); int go=s.IndexOf("fight_after := 0;\r\n   if ("); int second=s.IndexOf("end else if ((local_var(4) < 0))",go); if(go<0||second<0) throw new Exception("iris talk proc"); const string calm="(global_var(685) != 19) and (global_var(685) != 14) and ((global_var(658) != 2) or (global_var(672) >= 3)) and "; s=s.Insert(second+13,calm).Insert(go+25,calm); string at="procedure critter_p_proc begin\r\n"; int i=s.IndexOf(at); if(i<0) throw new Exception("iris critter proc"); return s.Insert(i+at.Length,"   call iris_grow;\r\n   call iris_arrive;\r\n   // Restee dans l'abri, elle ne survit pas au Protocole 9.\r\n   if (("+ASSAULT+" or global_var(685) == 19 or global_var(685) == 14) and (party_member_obj(obj_pid(self_obj)) == self_obj) and (combat_is_initialized == 0) and (cur_map_index == "+Dsl.Numbers["M_AB"]+") and (tile_distance_objs(self_obj, dude_obj) < 12)) then dialogue_system_enter;\r\n   // Partie pour de bon : elle ne prend plus parti, et elle s'en va des qu'on a le dos tourne.\r\n   if ((global_var(688) == 6) and (party_member_obj(obj_pid(self_obj)) != self_obj)) then begin\r\n      if (has_trait(1, self_obj, 6) != 0) then critter_add_trait(self_obj, 1, 6, 0);\r\n      if (tile_distance_objs(self_obj, dude_obj) > 9) then set_obj_visibility(self_obj, 1);\r\n   end\r\n   if ("+p9+" and (global_var(688) != 6) and (party_member_obj(obj_pid(self_obj)) != self_obj) and (not "+DEAD+")) then begin\r\n      // kill_critter n'appelle pas destroy_p_proc.\r\n      if (global_var(688) == 3) then call iris_dead;\r\n      kill_critter(self_obj, 49);\r\n   end\r\n"); }; break; }
     default: throw new Exception(who.Kind); }
    // The guard at the great door speaks first, once, as soon as he sees the player.
    if(n=="BOACCUE"){ const string at="procedure critter_p_proc begin\n"; int i=extra.IndexOf(at); if(i<0) throw new Exception("welcome critter proc"); extra=extra.Insert(i+at.Length,"   if (("+Dsl.Sg("ACCUEI")+" == 0) and (global_var(685) < 12) and (global_var(658) != 2) and (global_var(672) != 3) and (global_var(672) != 8) and (combat_is_initialized == 0) and (elevation(self_obj) == elevation(dude_obj)) and (tile_distance_objs(self_obj, dude_obj) < 8)) then begin\n      if (obj_can_see_obj(self_obj, dude_obj)) then begin\n         set_sfall_global(\""+Dsl.Key("ACCUEI")+"\", 1);\n         dialogue_system_enter;\n      end\n   end\n"); }
-   notes[n]=new Dictionary<int,string>{{110,who.Look}}; if(who.Kind=="iris") for(int i=0;i<Sights.Length;i++) notes[n][120+i]=Sights[i].words; if(who.Kind=="iris") notes[n][111]="Iris prend de l'assurance. D'après elle, c'est ce qu'on appelle la courbe d'apprentissage.¦Iris is gaining confidence. She says it's the learning curve."; if(n=="BOVASSE"||n=="BOBRAND") notes[n][112]="Tous les téléscripteurs s'arrêtent en même temps : l'Abri 47 vient de changer de propriétaire.¦All the teleprinters stop at once. Vault 47 is under new management."; if(who.Look.Length==0) throw new Exception("no look "+n);
+   notes[n]=new Dictionary<int,string>{{110,who.Look}}; if(n=="BOCLOT"){ notes[n][113]=d.G==null?"":"Protocole 9 ! Je suis désolé, c'est purement administratif.¦Protocol 9! Sorry, it's just paperwork."; notes[n][114]="Restez calme, vous ne sentirez rien. C'est écrit dans la notice.¦Stay calm, you won't smell a thing. We have it in writing."; notes[n][115]="Quel est votre nom ? C'est pour la liste.¦Your name? It's for the list."; } if(who.Kind=="iris") for(int i=0;i<Sights.Length;i++) notes[n][120+i]=Sights[i].words; if(who.Kind=="iris") notes[n][111]="Iris prend de l'assurance. D'après elle, c'est ce qu'on appelle la courbe d'apprentissage.¦Iris is gaining confidence. She says it's the learning curve."; if(n=="BOVASSE"||n=="BOBRAND") notes[n][112]="Tous les téléscripteurs s'arrêtent en même temps : l'Abri 47 vient de changer de propriétaire.¦All the teleprinters stop at once. Vault 47 is under new management."; if(who.Look.Length==0) throw new Exception("no look "+n);
+   extra=Moves(n,extra);
    Talk(d,shown,extra+Looks(110),change); } }
  static int irisLocal=-1; static readonly Dictionary<string,Dictionary<int,string>> notes=new Dictionary<string,Dictionary<int,string>>();
  /// Where the Brotherhood is: beside the town until its quest ends, then in the vault or digging at Bonne-Entente.
@@ -231,8 +293,7 @@ const string Flat="(elevation(self_obj) == 1 and tile_num(self_obj) < 18700)";  
    ("global_var(665) == 2",L("On est en grève ! ... Au fait, qu'est-ce qu'on est censés faire, pendant une grève ?¦Strike! Strike! ... What do you do during a strike?","Pas de salaire, pas de pillage. Je m'ennuie tellement que j'ai rangé les munitions par taille.¦No pay, no pillage. I'm bored. I've sorted the ammunition by size.")),
    (Dsl.Sg("URSULE")+" == 4 and random(1, 2) == 1",L("Y a plus de file, ils passent tous à côté de la barrière. On leur fait signe, et ils nous répondent.¦The line's gone. They walk around. We wave, they wave back.")),
    (null,L("On ne pille pas les goules. Elles nous disent merci et elles recousent nos boutons, c'est trop humiliant.¦We don't raid the ghouls. They say thank you and sew our buttons back on. It's humiliating.","J'ai signé pour la violence, moi. Et je passe mes journées à remplir des reçus.¦I signed up for the violence. Mostly I write receipts.","Mon père pillait pour manger. Moi, je pille pour remplir la case.¦My father raided to eat. I raid to check the box.","Gardez bien votre reçu sur vous. Le dernier l'avait oublié chez lui : on y est allés avec lui, et on est revenus sans lui.¦Got your receipt? Keep it on you. The last fellow left his at home: we went there with him, and came back without.","Sur le formulaire, il y a une case pour le nombre de témoins. On écrit zéro, et ensuite on s'en assure.¦There's a box for \"witnesses\" on the form. We always put zero. Then we make sure.")));
-  Crowd("BOCLOT","Equipe de cloture","Equipe de clôture¦Closure team","Un homme de l'abri, avec un masque à gaz, un fusil et un bloc de formulaires.¦A man from the Vault with a mask, a rifle and a pad of forms.","Protocole 9 ! Je suis désolé, c'est purement administratif.¦Protocol 9! Sorry, it's just paperwork.",3,"procedure bo_state begin\n   if (map_var(3) == 0) then set_obj_visibility(self_obj, 1);\n   else set_obj_visibility(self_obj, 0);\nend\nprocedure map_enter_p_proc begin\n   call bo_state;\nend\nprocedure critter_p_proc begin\n   if (map_var(3) == 1) then begin\n      if (local_var(0) == 0) then begin\n         set_local_var(0, 1);\n         call bo_state;\n         float_msg(self_obj, message_str(NAME, 100 + (tile_num(self_obj) % 3)), 2);\n      end\n      if (obj_can_see_obj(self_obj, dude_obj)) then attack_complex(dude_obj, 0, 1, 0, 0, 30000, 0, 0);\n      else if (anim_busy(self_obj) == 0) then animate_move_obj_to_tile(self_obj, tile_num(dude_obj), 0);\n   end\nend\n",
-   (null,L("Restez calme, vous ne sentirez rien. C'est écrit dans la notice.¦Stay calm, you won't smell a thing. We have it in writing.","Quel est votre nom ? C'est pour la liste.¦Your name? It's for the list.")));
+  Voice(closure);   // un script qui parle, a la place de la foule du meme nom : le numero ne change pas
  }
   static void Crowds2(){
   Crowd("BOPATR2","Patrouille de la Confrerie","Paladin¦Paladin","Un paladin en patrouille. Il surveille une poule.¦A paladin on patrol. He is watching a chicken.","Pour la Confrérie ! Et pour le Manuel !¦For the Brotherhood! And for the Manual!",7,Acts(7,Patrol,null,onlyEnter:true),
@@ -421,6 +482,88 @@ const string Flat="(elevation(self_obj) == 1 and tile_num(self_obj) < 18700)";  
    (null,L("On est bien, ici, au fond. Personne ne nous remarque.¦It's fine, back here. Nobody notices us.","On ne prend pas beaucoup de place. On fait bien attention.¦We don't take up room. We've been careful.")));
   // The guard who welcomes the player behind the great door. Registered last.
   foreach(var who in last5) Voice(who); last5.Clear();
+  Raw("BOBROUE","Brouette d'Anselme",0,null,@"
+procedure start;
+procedure use_p_proc;
+procedure description_p_proc;
+
+procedure start begin
+end
+
+// Trouvee avant d'avoir parle a Anselme, elle compte aussi : bobrouet.
+procedure use_p_proc begin
+   script_overrides;
+   if (global_var(654) == 0) then begin
+      set_sfall_global(""bobrouet"", 1);
+      display_msg(message_str(NAME, 101));
+   end
+   else if (global_var(654) == 1) then begin
+      set_sfall_global(""bobrouet"", 1);
+      set_global_var(654, 2);
+      display_msg(message_str(NAME, 101));
+      display_msg(message_str(NAME, 102));
+      give_exp_points(250);
+   end
+   else display_msg(message_str(NAME, 103));
+end
+
+procedure description_p_proc begin
+   script_overrides;
+   display_msg(message_str(NAME, 100));
+end
+","Une brouette à la roue voilée, garée au bout du trottoir. Il y a de la terre de cimetière dessus.¦A wheelbarrow with a bent wheel, parked at the end of the sidewalk. There's graveyard dirt on it.","Au fond, sous un sac, il y a une botte bien cirée, et rien dans la botte. Il y a aussi un torchon de cuisine plein de graisse. Il sent très bon.¦At the bottom, under a sack, there's a nicely polished boot, and nothing in the boot. There's also a kitchen rag full of grease. It smells very good.","Dans cette rue, une seule personne fait la cuisine pour les autres.¦On this street, only one person cooks for everybody else.","La brouette est vide. Quelqu'un l'a lavée.¦The wheelbarrow is empty. Somebody has washed it.");
+  Raw("BOPOMPE","Pompe des Rivets",0,null,@"
+procedure start;
+procedure use_p_proc;
+procedure use_skill_on_p_proc;
+procedure description_p_proc;
+
+procedure start begin
+end
+
+// L'actionner montre la panne ; la reparer se fait avec la competence Reparation, une fois par jour.
+procedure use_p_proc begin
+   script_overrides;
+   if (get_sfall_global_int(""boseau__"") == 2) then display_msg(message_str(NAME, 102));
+   else if (get_sfall_global_int(""boseau__"") > 2) then display_msg(message_str(NAME, 106));
+   else begin
+      if (get_sfall_global_int(""bosupomp"") == 0) then set_sfall_global(""bosupomp"", 1);
+      display_msg(message_str(NAME, 101));
+   end
+end
+
+procedure use_skill_on_p_proc begin
+   variable today;
+   if (action_being_used == 13) then begin
+      script_overrides;
+      today := (game_time / 864000) + 1;
+      if (get_sfall_global_int(""boseau__"") == 2) then display_msg(message_str(NAME, 102));
+      else if (get_sfall_global_int(""boseau__"") > 2) then display_msg(message_str(NAME, 106));
+      else if (get_sfall_global_int(""bopomjou"") == today) then display_msg(message_str(NAME, 105));
+      else if (is_success(roll_vs_skill(dude_obj, 13, 0))) then begin
+         set_sfall_global(""boseau__"", 2);
+         set_sfall_global(""bosupomp"", 1);
+         display_msg(message_str(NAME, 103));
+         give_exp_points(400);
+         set_global_var(0, global_var(0) + 10);
+{FOLLOW}      end
+      else begin
+         set_sfall_global(""bopomjou"", today);
+         set_sfall_global(""bosupomp"", 1);
+         display_msg(message_str(NAME, 104));
+      end
+   end
+end
+
+procedure description_p_proc begin
+   script_overrides;
+   if (get_sfall_global_int(""boseau__"") == 2) then display_msg(message_str(NAME, 102));
+   else display_msg(message_str(NAME, 100));
+end
+".Replace("{FOLLOW}",Dsl.Follow("SEAU")),"La vieille pompe de la rue. Elle est toute sèche, et il manque un écrou sur le côté.¦The street's old pump. It's bone dry, and there's a nut missing on the side.","Tu l'actionnes. Elle tousse, elle siffle, et il n'en sort rien. Il manque un écrou, et il a été dévissé très proprement. Avec un peu de réparation, elle remarcherait.¦You work it. It coughs, it whistles, and nothing comes out. There's a nut missing, and it was unscrewed very neatly. With a little repair work, it would run again.","L'eau coule, et elle est à tout le monde.¦The water's running, and it belongs to everybody.","Tu mets un autre écrou, et tu serres. La pompe crache, elle tousse, puis elle se met à couler, et toute la rue sort avec des casseroles. Un peu plus loin, Rosalie regarde son seau comme on regarde un chien mort.¦You put in another nut and tighten it. The pump spits, it coughs, then it starts running, and the whole street comes out with saucepans. A little way off, Rosalie looks at her bucket the way you look at a dead dog.","Tu serres très fort quelque chose qui n'avait pas besoin de l'être, et la pompe fait un bruit qu'elle ne faisait pas avant. Il vaut mieux la laisser reposer jusqu'à demain.¦You tighten something hard that didn't need tightening, and the pump makes a noise it didn't make before. Better let it rest until tomorrow.","Tu en as assez fait pour aujourd'hui. Reviens demain.¦You've done enough for today. Come back tomorrow.","Quelqu'un a emporté le levier. Depuis que le seau a augmenté, Rosalie ne laisse plus rien au hasard.¦Somebody has taken the lever. Since the price of a bucket went up, Rosalie leaves nothing to chance.");
+  Crowd("BOPRADE","Monsieur Pradel","Monsieur Pradel¦Mister Pradel","Monsieur Pradel, une goule en veston. Il garde une main sur son portefeuille, par politesse.¦Mister Pradel, a ghoul in a sport coat. He keeps one hand on his wallet, out of politeness.","Monsieur ! Pas dans le bar !¦Sir! Not in the bar!",6,Acts(6,null,null),
+   (Dsl.Sg("PRADEL")+" == 2",L("Quelqu'un a payé mon ardoise. Depuis, je commande debout. C'est très haut, finalement, un comptoir.¦Somebody paid my tab. I order standing up now. A counter's very high, when you get down to it.","J'ai offert une tournée à toute la salle, pour fêter ça. Je la réglerai demain.¦I bought the whole room a round, to celebrate. I'll settle up tomorrow.")),
+   (null,L("J'ai de quoi payer, vous savez. Trente-deux tickets de rationnement, tous à mon nom.¦I can pay, you know. Thirty-two ration stamps, all in my name.","Le 22 octobre 2077, j'ai offert une tournée à toute la salle. On m'a applaudi.¦On October 22, 2077, I bought the whole room a round. They clapped.","Je règle demain. Ginette est au courant.¦I'll settle up tomorrow. Ginette knows.")));
   // The storeroom of the vault: lockers and chests that were there already, now locked. Registered last.
   Raw("BOMAGAS","Magasin de l'abri",1,null,Locked(-20,"         if (is_success(do_check(dude_obj, 0, -2))) then begin   // Strength: it opens, and everybody hears it\n            obj_unlock(self_obj);\n            if ("+Dsl.Sg("ACCES")+" == 0) then set_sfall_global(\""+Dsl.Key("ALERTE")+"\", 1);\n            display_msg(message_str(NAME, 103));\n         end else display_msg(message_str(NAME, 104));\n")+"procedure description_p_proc begin\n   script_overrides;\n   if (obj_is_locked(self_obj)) then display_msg(message_str(NAME, 105 + (tile_num(self_obj) % 3)));\n   else display_msg(message_str(NAME, 108));\nend\n",LockTexts.Concat(new[]{
    "Tu fais levier de toutes tes forces, et la porte cède avec un bruit de casserole. Tout l'abri l'a entendu, et chacun a dû penser que c'était prévu.¦You lean on it with all your might, and the door gives with a noise like a dropped saucepan. The whole Vault heard it, and everyone must have assumed it was scheduled.",
@@ -599,14 +742,20 @@ end
 ","La terre est tassée avec soin. Quelqu'un vient y balayer les feuilles.¦The earth has been carefully packed down. Somebody comes here to sweep the leaves.","Tu regardes la tombe. Elle ne te demande aucun service, ce qui est rare, par ici.¦You look at the grave. It asks nothing of you, which is rare.","Tu donnes deux coups de pelle. En dessous, il y a exactement ce à quoi tu pensais. Tu rebouches le trou en sifflotant, pour te donner une contenance.¦You dig for a minute. Underneath is exactly what you thought. You fill the hole back in and whistle a little, to look natural.");
  }
  /// A map script on the headers of the Restoration Project.
+ /// Anselme's wheelbarrow and the broken pump. A new game has them on the map; a street already visited gets them once from the map script, whose script numbers come from gl_boulon.
+ static readonly (int x,int y) BarrowAt=(92,52), PumpAt=(111,128);
+ /// Mister Pradel, whom Ginette points at: one of the nameless ghouls at the back of the bar becomes him in a town already visited.
+ static readonly (int x,int y,int pid) PradelAt=(121,86,159);
+ static string Regular(){ int t=BuildingGeometry.Tile(PradelAt.x,PradelAt.y); string pid=(1<<24|PradelAt.pid).ToString(), at="tile_contains_pid_obj("+t+", 0, "+pid+")"; return "   if (get_sfall_global_int(\"bopradfa\") == 0) then begin\n      if (map_first_run) then set_sfall_global(\"bopradfa\", 1);\n      else if (get_sfall_global_int(\"boprasid\") > 0) then begin\n         set_sfall_global(\"bopradfa\", 1);\n         if ("+at+" != 0) then destroy_object("+at+");\n         if (create_object_sid("+pid+", "+t+", 0, get_sfall_global_int(\"boprasid\")) == 0) then debug_msg(\"no Pradel\");\n         if ("+at+" != 0) then critter_add_trait("+at+", 1, 6, 234);\n      end\n   end\n"; }
+ static string Street(){ int b=BuildingGeometry.Tile(BarrowAt.x,BarrowAt.y), p=BuildingGeometry.Tile(PumpAt.x,PumpAt.y); string pid=(2<<24|368).ToString(); return "   if (get_sfall_global_int(\"borivfai\") == 0) then begin\n      if (map_first_run) then set_sfall_global(\"borivfai\", 1);\n      else if (get_sfall_global_int(\"bobrosid\") > 0) then begin\n         set_sfall_global(\"borivfai\", 1);\n         if (tile_contains_pid_obj("+b+", 0, "+pid+") != 0) then destroy_object(tile_contains_pid_obj("+b+", 0, "+pid+"));\n         if (create_object_sid("+pid+", "+b+", 0, get_sfall_global_int(\"bobrosid\")) == 0) then debug_msg(\"no barrow\");\n         if (create_object_sid("+(2<<24|904)+", "+p+", 0, get_sfall_global_int(\"bopomsid\")) == 0) then debug_msg(\"no pump\");\n      end\n   end\n"; }
  /// Scenery the game only lets you look at: a click never reaches its script unless the prototype carries the "use" flag (0x800). Given at run time, so that a map already visited gets it too.
- public static readonly int[] Hands={38,55,56,171,173,383,553,656};
+ public static readonly int[] Hands={18,38,55,56,171,173,197,368,383,421,553,656,904,1820};
  public static string Usable(string pad)=>string.Concat(Hands.Select(n=>pad+"set_proto_data("+(2<<24|n)+", 24, get_proto_data("+(2<<24|n)+", 24) bwor 2048);\n"));
  /// Every piece of scenery whose script answers to "use" must be one the player can click.
  public static void CheckUsable(FalloutMap m,string name){ foreach(var list in m.Objects) foreach(var o in list.Where(o=>o.Pid>>24==2&&o.ScriptIndex>=0)){
    string f="work/game/scripts_src/"+T.Db.ScriptNames[o.ScriptIndex].Split('.')[0].Trim()+".ssl"; if(!File.Exists(Paths.Full(f))||!File.ReadAllText(Paths.Full(f)).Contains("use_p_proc begin")||!T.Db.TryGet(o.Pid,out var p)) continue;
    byte[] raw=T.Vfs.ReadFile("proto/scenery/"+p.FileName); if((raw[26]&8)==0&&!Hands.Contains(o.Pid&0xffffff)) Say("!!! PAS UTILISABLE "+name+" "+(o.Pid&0xffffff)+" "+f); } }
- static void MapScript(string name,string about,int locals,string body,params string[] texts){ body=body.Replace("\r",""); if(body.Contains("procedure map_enter_p_proc begin\n")) body=body.Replace("procedure map_enter_p_proc begin\n","procedure map_enter_p_proc begin\n"+Dsl.FollowAll()+Usable("   ")); else Say("NO map_enter in "+name); int me=Register(name,about,locals,null); Compile(name,("/* "+name+" - "+about+". Se compile avec les en-tetes du Restoration Project. */\n#define SCRIPT_REALNAME \""+name.ToLowerInvariant()+"\"\n#include \""+RpuHeaders+"/define.h\"\n#include \""+RpuHeaders+"/updatmap.h\"\n#define NAME ("+(me+1)+")   // ligne dans scripts.lst\n#include \""+RpuHeaders+"/command.h\"\n"+body).Replace("\r","").Replace("\n","\r\n")); var md=DialogueDocument.CreateNew(name+".MSG"); md.Entries.Clear(); for(int i=0;i<texts.Length;i++) md.Entries.Add(new DialogueEntry{Id=100+i,Text=texts[i]}); Text(name,md); }
+ static void MapScript(string name,string about,int locals,string body,params string[] texts){ body=body.Replace("\r",""); if(body.Contains("procedure map_enter_p_proc begin\n")) body=body.Replace("procedure map_enter_p_proc begin\n","procedure map_enter_p_proc begin\n"+Dsl.FollowAll()+Usable("   ")+(name=="RIVETS"?Street():name=="NEUFCENT"?Regular():"")); else Say("NO map_enter in "+name); int me=Register(name,about,locals,null); Compile(name,("/* "+name+" - "+about+". Se compile avec les en-tetes du Restoration Project. */\n#define SCRIPT_REALNAME \""+name.ToLowerInvariant()+"\"\n#include \""+RpuHeaders+"/define.h\"\n#include \""+RpuHeaders+"/updatmap.h\"\n#define NAME ("+(me+1)+")   // ligne dans scripts.lst\n#include \""+RpuHeaders+"/command.h\"\n"+body).Replace("\r","").Replace("\n","\r\n")); var md=DialogueDocument.CreateNew(name+".MSG"); md.Entries.Clear(); for(int i=0;i<texts.Length;i++) md.Entries.Add(new DialogueEntry{Id=100+i,Text=texts[i]}); Text(name,md); }
 /// The endings have no voice: without subtitles they are only pictures. Said once, when a story has just ended.
  public const string NoVoice="Les fins de cette histoire n'ont pas de voix. Pour pouvoir les lire à la fin du jeu, active les sous-titres dans les préférences.¦This story's endings have no voices. To read them when the game ends, turn on subtitles in the preferences.";
  public const string Once="   if ((global_var(685) >= 10) and (global_var(647) == 0)) then begin\n      set_global_var(647, 1);\n      if (get_ini_setting(\"fallout2.cfg|preferences|subtitles\") == 0) then display_msg(mstr(101));\n   end\n"+World;
@@ -854,17 +1003,17 @@ public static partial class Make {
  /// The second zones and the bunker.
  static void Folk2(Town[] q,int[] number){ const int TEAM=231,VILLAGE=234,FORT=236,SQUAD=233,SLAVER=237; int[] elev={0,0,0,0};
   void P(int i,int e,int from,int pid,int x,int y,int rot,int team,string script,string art,int gun=0,int caps=0){ var w=q[i]; var o=Person(w,e,from,pid,x,y,rot,team,script); if(art!=null) Look(o,art); if(gun>0){ Hold(w,o,gun); Db.TryGet(gun,out var p); if(p.AmmoTypePid>0) w.Item(o,p.AmmoTypePid,1); } if(caps>0) w.Item(o,41,caps); }
-  int s=q[0].M.EnteringTile; P(0,0,s,63,92,130,3,TEAM,"BOANSEL","nmoldd",0,12); P(0,0,s,66,109,71,4,TEAM,"BOBERTI","nfmaxx",7,45); P(0,0,s,66,106,92,4,TEAM,"BOSIMON","nfpeas"); P(0,0,s,159,119,104,3,TEAM,"BOBLAIS",null,0,40); P(0,0,s,65,92,71,4,TEAM,"BOMARCE","nmoldd",0,3);
+  int s=q[0].M.EnteringTile; P(0,0,s,63,92,130,3,TEAM,"BOANSEL","nmoldd",0,12); P(0,0,s,66,109,71,4,TEAM,"BOBERTI","nfmaxx",7,45); P(0,0,s,66,106,92,4,TEAM,"BOSIMON","nfpeas"); P(0,0,s,159,119,104,3,TEAM,"BOBLAIS",null,0,40); P(0,0,s,65,117,112,1,TEAM,"BOMARCE","nmoldd",0,3);
   foreach(var (x,y,r,a) in new[]{(100,60,2,"nmpeas"),(104,86,5,"nmbrlp"),(80,64,2,"nmpeas"),(96,116,0,"nmbpea"),(119,82,3,"nfpeas"),(80,98,2,"nmbrlp"),(97,78,3,"nfbrlp")}) P(0,0,s,a[1]=='f'?66:65,x,y,r,TEAM,a[1]=='f'?"BORIVF":"BORIVE",a);
   s=q[1].M.EnteringTile; P(1,0,s,66,109,101,4,VILLAGE,"BOZOE","nfpeas"); P(1,0,s,65,109,104,1,VILLAGE,"BOZEPH","nmpeas"); P(1,0,s,217,100,109,3,SLAVER,"BOMALOR","hmlthr",94,180); P(1,0,s,217,104,111,4,SLAVER,"BOMALO2","nmlthr",8,20);
   foreach(var (x,y,r,a,n) in new[]{(102,118,1,"nfbrlp","BOODETT"),(107,120,4,"nmbrlp","BODENIS")}){ q[1].E=0; var o=q[1].Put(1,x==102?66:65,x,y,r,false); o.Data[6]=VILLAGE; q[1].M.AttachObjectScript(o,Index[n]); Look(o,a); }
   foreach(var (x,y,r,a) in new[]{(76,100,2,"nmbpea"),(98,96,3,"nfbrlp"),(86,107,0,"nmbrlp"),(116,110,5,"nmoldd")}) P(1,0,s,65,x,y,r,VILLAGE,x==98||x==116?"BOZERO2":"BOZERO",a);
-  s=q[4].M.EnteringTile; P(4,0,s,159,97,99,3,VILLAGE,"BODOLOR",null,0,60); P(4,0,s,179,113,111,2,VILLAGE,"BOHUBER",null,0,25); P(4,0,s,258,74,99,1,VILLAGE,"BOTICKE",null); P(4,0,s,179,92,111,1,VILLAGE,"BOBLAI2",null); foreach(var (x,y,r,pid) in new[]{(70,109,1,159),(118,98,3,179),(86,99,4,159),(104,109,0,258),(125,110,5,159),(66,99,2,179),(100,118,3,159)}) P(4,0,s,pid,x,y,r,VILLAGE,"BONEUF",null);
+  s=q[4].M.EnteringTile; P(4,0,s,159,100,106,3,VILLAGE,"BODOLOR",null,0,60); P(4,0,s,179,113,111,2,VILLAGE,"BOHUBER",null,0,25); P(4,0,s,258,74,99,1,VILLAGE,"BOTICKE",null); P(4,0,s,179,92,111,1,VILLAGE,"BOBLAI2",null); foreach(var (x,y,r,pid) in new[]{(70,109,1,159),(118,98,3,179),(86,99,4,159),(104,109,0,258),(125,110,5,159),(66,99,2,179),(100,118,3,159)}) P(4,0,s,pid,x,y,r,VILLAGE,"BONEUF",null);
   s=q[2].M.EnteringTile; P(2,0,s,66,102,97,0,VILLAGE,"BOAGATH","nfpeas"); P(2,0,s,65,102,88,0,VILLAGE,"BOPASE","nmbpea"); P(2,0,s,66,102,91,0,VILLAGE,"BOPASE","nfbrlp"); foreach(var (x,y,r,a) in new[]{(102,103,0,"nmbrlp"),(102,106,0,"nmoldd"),(76,84,2,"nfbrlp"),(92,110,3,"nmpeas")}) P(2,0,s,65,x,y,r,VILLAGE,"BOPASE",a);
   P(2,0,s,66,90,118,1,VILLAGE,"BOCHARI","nfbrlp",0,150); P(2,0,s,65,98,116,4,VILLAGE,"BOBARNA","nmpeas");
   // ---- the bunker
   var b=q[3]; s=b.M.EnteringTile; int one=Quarters.Lift[1], two=Quarters.Lift[2]; void Steel(int e,int from,int x,int y,int rot,int gun,string script,int pid=190,int team=FORT){ var o=Person(b,e,from,pid,x,y,rot,team,script); o.Data[5]=22; if(script=="BOPALAD") o.Data[8]=150; if(gun>0){ Hold(b,o,gun); Db.TryGet(gun,out var p); if(p.AmmoTypePid>0) b.Item(o,p.AmmoTypePid,2); } }
-  P(3,0,s,63,96,100,3,FORT,"BOINITI","harobe"); P(3,0,s,63,112,110,2,VILLAGE,"BOONESI","nmoldd"); P(3,0,s,65,106,111,2,VILLAGE,"BOLEONA","nmbrlp"); Steel(0,s,106,101,3,15,"BOPALA2",190,SQUAD); Steel(0,s,90,113,4,28,"BOPALA2",190,SQUAD);
+  P(3,0,s,63,96,100,3,FORT,"BOINITI","harobe"); P(3,0,s,63,112,110,2,VILLAGE,"BOONESI","nmoldd"); P(3,0,s,65,101,116,2,VILLAGE,"BOLEONA","nmbrlp"); Steel(0,s,106,101,3,15,"BOPALA2",190,SQUAD); Steel(0,s,90,113,4,28,"BOPALA2",190,SQUAD);
   Steel(1,one,80,83,2,0,"BOFORTE"); P(3,1,one,66,101,113,2,FORT,"BOYSOLD","harobe"); P(3,1,one,65,78,88,0,FORT,"BOINSTR","hmcmbt"); P(3,1,one,66,76,84,1,FORT,"BORECRU","hfcmbt"); P(3,1,one,65,82,78,2,FORT,"BORECRU","hmcmbt"); P(3,1,one,65,86,84,4,FORT,"BORECRU","hmcmbt"); P(3,1,one,66,97,99,2,FORT,"BOFORTE","hfcmbt"); P(3,2,two,65,111,97,3,FORT,"BOFORTE","hmcmbt"); P(3,2,two,65,97,99,2,FORT,"BOFORTE","hmcmbt"); P(3,1,one,65,84,86,5,FORT,"BOFORTE","hmcmbt"); P(3,1,one,68,106,86,3,FORT,"BOARMUR","hfcmbt"); Steel(1,one,119,95,3,28,"BOFORTE"); Steel(1,one,123,95,3,115,"BOFORTE"); b.M.AttachObjectScript(Quarters.ArmoryDoor,Index["BOARMDR"]); foreach(var chest in Quarters.Chests) b.M.AttachObjectScript(chest,Index["BOCOFFR"]); P(3,1,one,63,104,110,3,FORT,"BOCOLAS","harobe"); P(3,1,one,65,97,117,0,FORT,"BOFORTE","harobe"); P(3,1,one,65,121,112,4,FORT,"BOINFIR","harobe"); P(3,1,one,63,116,112,2,FORT,"BOBRULE","harobe"); Steel(1,one,92,98,2,28,"BOFORTE"); Steel(1,one,117,98,4,0,"BOCOLI2");
   P(3,2,two,63,84,82,3,FORT,"BOMELIS","harobe"); P(3,2,two,63,121,78,3,FORT,"BOANCIE","harobe"); Steel(2,two,115,88,2,115,"BOFORTE"); Steel(2,two,126,88,4,115,"BOFORTE"); P(3,2,two,63,121,113,2,FORT,"BOFORTE","harobe");
   Steel(2,two,101,111,3,15,"BOPALAD",189,SQUAD); P(3,2,two,63,84,113,3,SQUAD,"BOSCRIB","harobe"); Steel(2,two,96,112,2,28,"BOPALA2",190,SQUAD); Steel(2,two,107,112,4,15,"BOPALA2",190,SQUAD); Steel(2,two,96,98,2,115,"BOFORTE");
@@ -904,7 +1053,7 @@ public static partial class Make {
   foreach(var (x,y,pid) in new[]{(100,145,159),(105,143,179),(109,87,179),(111,88,159),(110,86,258),(73,123,179),(75,124,159),(114,124,179),(132,104,159)}) P(q[4],pid,x,y,"BONEUF",null); P(q[4],159,69,87,"BOHECTO",null); P(q[4],258,71,89,"BOHERMI",null);
   // The two bars: the Last Glass in the Rivets (Last Bolt), the Bicentennial at Nine Hundred. Each keeper has a stock, and two regulars.
   { var o=Person(q[0],0,q[0].M.EnteringTile,65,119,113,3,TEAM,"BOGASTO"); Look(o,"nmbrlp"); q[0].Item(o,124,8); q[0].Item(o,125,5); q[0].Item(o,106,4); Man(q[0],"BORIVE",TEAM,(115,114,"nmpeas"),(122,119,"nmbpea"),(116,121,"nmoldd"),(109,118,"nmbrlp")); Woman(q[0],"BORIVF",TEAM,(119,117,"nfpeas"));
-    o=Person(q[4],0,q[4].M.EnteringTile,258,134,79,3,VILLAGE,"BOGINET"); q[4].Item(o,124,6); q[4].Item(o,125,6); q[4].Item(o,106,6); foreach(var (x,y,pid) in new[]{(122,80,159),(125,88,179),(121,86,159),(130,89,258),(135,88,179),(129,95,159)}) P(q[4],pid,x,y,"BONEUF",null); }
+    o=Person(q[4],0,q[4].M.EnteringTile,258,134,79,3,VILLAGE,"BOGINET"); Person(q[4],0,q[4].M.EnteringTile,PradelAt.pid,PradelAt.x,PradelAt.y,3,VILLAGE,"BOPRADE"); q[4].Item(o,124,6); q[4].Item(o,125,6); q[4].Item(o,106,6); foreach(var (x,y,pid) in new[]{(122,80,159),(125,88,179),(130,89,258),(135,88,179),(129,95,159)}) P(q[4],pid,x,y,"BONEUF",null); }
   // forty-three people live in the Vault: three more at the tables and the screens
   int k=0; foreach(var (x,y) in new[]{(108,89)}){ var o=Person(vault,2,VaultBuild.Lift[2],66,x,y,(x+y)%6,ABRI,"BORECLA"); Look(o,"nfvalt"); k++; }
  }
@@ -951,6 +1100,7 @@ public static partial class Make {
   Sign(v[1],202,54,97); Set(v[1],(250,51,98),(250,51,107)); Who(v[1],65,58,99,"BOPROVH","nmfatt",VILLAGE);   // two lamps for a gate
   Sign(v[2],201,58,110); Set(v[2],(228,52,114),(224,66,116),(7,60,113)); { var o=Person(v[2],0,v[2].M.EnteringTile,71,61,110,3,RAIDER,"BOPARK"); Look(o,"hmlthr"); Dress(v[2],o); Hold(v[2],o,7); } Who(v[2],66,82,106,"BOURSUL","nfbrlp",VILLAGE);   // the car park of the Tollhouse
   Sign(q[0],203,94,48); Sign(q[0],203,94,137); Set(q[0],(1,106,50),(7,107,52),(368,92,52));
+  { var cart=q[0].M.Objects[0].First(o=>o.Pid==(2<<24|368)); q[0].M.AttachObjectScript(cart,Index["BOBROUE"]); q[0].E=0; q[0].M.AttachObjectScript(q[0].S(904,PumpAt.x,PumpAt.y),Index["BOPOMPE"]); }
   Sign(q[1],205,52,110); Set(q[1],(101,50,112),(101,55,111),(368,57,113));
   Sign(q[2],205,92,138); Sign(q[2],205,62,89); Who(q[2],65,64,97,"BOPASE","nmoldd",VILLAGE); Set(q[2],(1,84,138)); Who(q[2],65,95,136,"BOPASE","nmpeas",VILLAGE); Who(q[2],66,97,133,"BOPASE","nfbrlp",VILLAGE);   // the end of the line
   Sign(q[3],201,50,113); foreach(var (x,y,r) in new[]{(88,78,5),(112,78,1),(88,100,4),(112,100,2)}){ q[3].E=0; var o=q[3].Put(1,470,x,y,r,false); o.Data[6]=236; q[3].M.AttachObjectScript(o,Index["BOTOUR"]); }   // the turrets of the Brotherhood, on its side in a fight

@@ -81,7 +81,7 @@ public static class Dsl {
   var all=new List<Talker>(); foreach(string file in Directory.GetFiles("content","??_*.txt").OrderBy(f=>f)){ D d=null; Talker who=null; string node=null,attach=null; bool wants=false; HashSet<(D d,string id)> failed=new HashSet<(D d,string id)>(), plain=new HashSet<(D d,string id)>(); var grown=new Dictionary<(D d,string id),int>(); var added=new HashSet<DialogueNode>(); int line=0;
    foreach(var (n0,raw) in Suites(File.ReadAllLines(file))){ line=n0; string s=raw; if(s.Length==0) continue; try {
     if(wants){ d.ids[node].NpcText=Both(s); wants=false; continue; }
-    if(s[0]=='@'){ var f=s.Substring(1).Split('|').Select(z=>z.Trim()).ToArray(); d=new D(f[0],f[1],f[3]+"¦"+f[4]); d.Name2=f[2]; who=new Talker{D=d,Kind=f[5],Shown=f[6]+"¦"+f[7]}; d.HostileVar=f[5]=="none"||f[5]=="iris"||f[0]=="BOPOTEA"?-1:f[5]=="bos"||f[5]=="fort"?7:f[5]=="slaver"?5:M.Hostile; all.Add(who); continue; }
+    if(s[0]=='@'){ var f=s.Substring(1).Split('|').Select(z=>z.Trim()).ToArray(); d=new D(f[0],f[1],f[3]+"¦"+f[4]); d.Name2=f[2]; who=new Talker{D=d,Kind=f[5],Shown=f[6]+"¦"+f[7]}; d.HostileVar=f[5]=="none"||f[5]=="clot"||f[5]=="iris"||f[0]=="BOPOTEA"?-1:f[5]=="bos"||f[5]=="fort"?7:f[5]=="slaver"?5:M.Hostile; all.Add(who); continue; }
     if(s[0]=='!'){ who.Look=Both(s.Substring(1)); continue; }
     if(s[0]=='+'&&char.IsUpper(s[1])){ d=old[s.Substring(1).Trim()]; foreach(var k in d.ids) grown[(d,k.Key)]=k.Value.Replies.Count; continue; }
     string rest=s.Substring(1).Trim(); if(s[0]=='+'){ attach=rest; if(!rest.Contains(',')) node=rest; else if(rest=="retour,suite") node="retour";   // "+ retour" of a file with a "%": the "?" that follow are greetings
