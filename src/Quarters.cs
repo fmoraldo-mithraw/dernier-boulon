@@ -99,10 +99,15 @@ public static class Quarters {
   House(t,"patched",112,96,124,108,112,102); Fit(t,112,96,124,108,2); Pen(t,80,106,92,118,86); Many(t,true,(383,100,110));
   return t; }
  /// The forward post: two tents, crates, a fence across the caravan road.
- /// Church-City: a stone church in the middle, canvas tents around it, a well; the blue police box stands where the altar would.
- public static Town Church(){ Kind=null; Trail=new[]{(60,95,91,98),(60,95,63,111),(86,82,89,110),(86,82,118,85),(115,82,118,110),(86,107,118,110)};
-  var t=Ground("EGLISE.MAP",113,60,110,new[]{(70,62,3),(146,90,3),(130,140,3),(56,140,2)},new[]{("Tent, DESERT7 1",72,84),("Tent, DESRT10 2",128,82),("Tent, DESERT7 2",122,116),("Tent, DESRT10 3",76,120),("Tent, MOUNTN4",102,124),("Tent, DESERT5",102,68),("Shed, DESRT11 1",134,100)});
-  House(t,"temple",92,88,112,104,92,96); t.S(658,108,96); foreach(int x in new[]{96,99,102}){ t.S(262,x,91); t.S(262,x,101); } Many(t,true,(383,82,103));
+ /// Church-City: the church is the Abbey's own building (ABBEY.MAP of the Restoration Project), ground floor only: no stairs, no ladders,
+ /// nobody of the Abbey. Canvas tents around it, a well; the blue police box stands where the altar was.
+ public static Town Church(){ Kind=null; Trail=new[]{(52,112,132,115)};
+  var t=Ground("EGLISE.MAP",113,60,113,new[]{(64,62,3),(146,96,3),(136,140,3),(48,144,2)},new[]{("Tent, DESERT7 1",58,92),("Tent, DESRT10 2",92,58),("Tent, DESERT5",116,58),("Tent, DESRT10 3",72,126),("Tent, MOUNTN4",96,130),("Tent, DESERT7 2",118,126),("Shed, DESRT11 1",56,134)});
+  const int X0=66,Y0=64,X1=118,Y1=102,DX=8,DY=8; t.Clear(X0+DX-1,Y0+DY-1,X1+DX+1,Y1+DY+1);
+  bool Stairs(MapObject o){ string a=Town.Art(o); return a.Contains("stair")||a.Contains("ladd")||a.Contains("ldr")||a.Contains("manh")||a.Contains("trap"); }
+  t.CopyBox("ABBEY.MAP",0,X0,Y0,X1,Y1,X0+DX,Y0+DY,o=>((o.Pid>>24)==3||(o.Pid>>24)==2)&&!Stairs(o)&&o.Pid!=(2<<24|484),true);
+  var abbey=T.Map("ABBEY.MAP"); for(int y=Y0&~1;y<=Y1;y+=2) for(int x=X0&~1;x<=X1;x+=2) t.M.Tiles[0][Sq(x+DX,y+DY)]=abbey.Tiles[0][Sq(x,y)];   // the roof too
+  t.S(658,114,83); Many(t,true,(383,86,120));
   return t; }
  public static Town Outpost(){ var t=Ground("AVANT.MAP",103,60,110,new[]{(70,64,2),(140,84,3),(128,138,2)},new[]{("Tent, DESERT5",98,88),("Tent, COAST10 1",112,88),("Shed, DESRT11 1",124,96),("Junk, DESERT7",118,112)},(40,106,150,106));
   Many(t,true,(401,108,96),(402,110,97),(396,94,96),(612,102,95),(4,98,93),(234,96,94),(234,99,91),(401,109,94),(402,112,95),(403,106,92),(398,92,93),(383,86,95),(157,104,97));
