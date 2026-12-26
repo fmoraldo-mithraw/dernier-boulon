@@ -1,5 +1,5 @@
 @ BOMAIRE | Fulgence, maire de Providence | Fulgence, mayor of Providence | Pas le costume ! | Not the suit! | town | Fulgence | Fulgence
-! Un homme dans un costume d'avant-guerre, si bien repassé qu'on pourrait se couper avec le pli. Il serre la main de tout ce qui passe, et justement, tu passes. | A man in a pre-War suit, pressed to a cutting edge. He shakes the hand of whatever goes by, and you're going by.
+! Un homme dans un costume d'avant-guerre, si bien repassé qu'on pourrait se couper avec le pli. Il serre la main de tout ce qui passe, et justement, tu passes. | A man in a pre-War suit, so well pressed that you could cut yourself on the crease. He shakes the hand of whatever goes by, and as it happens, you're going by.
 * coupe {x(global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)}
 * mode {&MAIRE=2}
 * statue {&MAIRE=3}
@@ -8,76 +8,85 @@
 * retour {met}
 * accueil
 = accueil {met; &MAIRE=0?1}
-Enchanté ! Je suis Fulgence, le maire de Providence. Je coupe les rubans, je félicite et j'inaugure, et Dame Félicité s'occupe de décider. Ce costume est tombé d'une caisse, il y a dix-neuf ans, et comme il m'allait, on m'a élu. Seulement, vous me voyez très inquiet : on revote bientôt, et j'ai perdu un bouton. | Fulgence, mayor. Delighted, that's my job. I cut ribbons, I congratulate, I inaugurate. Sister Felicity decides the rest. The suit fell out of a crate nineteen years ago: it fit me. We voted on the spot. But you find me very worried: there's another vote soon, and I'm missing a button.
+Enchanté ! Je suis Fulgence, le maire de Providence. Je coupe les rubans, je félicite et j'inaugure, et Dame Félicité s'occupe de décider. Ce costume est tombé d'une caisse, il y a dix-neuf ans, et comme il m'allait, on m'a élu. Seulement, vous me voyez très inquiet : on revote bientôt, et j'ai perdu un bouton. | Delighted! I'm Fulgence, the mayor of Providence. I cut the ribbons, I congratulate and I inaugurate, and Sister Felicity takes care of the deciding. This suit fell out of a crate nineteen years ago, and since it fit me, they elected me. Only, you find me very worried: there's another vote soon, and I've lost a button.
 = retour
-Je n'ai toujours pas retrouvé de bouton, et on a repoussé le vote pour me laisser chercher. En attendant, je salue les gens de profil, pour que ça ne se voie pas. Mais maintenant, ils me trouvent distant. | Still no button, and they've put off the vote so I can keep looking. For now I've been waving in profile. People find me distant.
-% Il y a autre chose que je puisse faire pour vous ? Je peux aussi couper un ruban, si ça vous fait plaisir. | Anything else? I could cut a ribbon, if you like.
+Je n'ai toujours pas retrouvé de bouton, et on a repoussé le vote pour me laisser chercher. En attendant, je salue les gens de profil, pour que ça ne se voie pas. Mais maintenant, ils me trouvent distant. | I still haven't found a button, and they've put off the vote to let me look. In the meantime I greet people in profile, so it won't show. But now they find me distant.
+% Il y a autre chose que je puisse faire pour vous ? Je peux aussi couper un ruban, si ça vous fait plaisir. | Is there anything else I can do for you? I can also cut a ribbon, if you'd enjoy that.
 + accueil,retour
-- divorce {$DIVORCE=1; &RUBAN=0} Un maire marie les gens. Est-ce qu'il peut aussi les séparer ? | A mayor marries people. Can he do the reverse?
+- divorce {$DIVORCE=1; &RUBAN=0} Un maire marie les gens. Est-ce qu'il peut aussi les séparer ? | A mayor marries people. Can he separate them too?
 + accueil
-- costume {} Alors, en fait, c'est le costume qui est maire ? | So the suit is the mayor?
+- costume {} Alors, en fait, c'est le costume qui est maire ? | So really, it's the suit that's mayor?
 + retour
-- costume {} C'est pour votre costume qu'on vous a élu ? | Did they elect you for the suit?
+- costume {} C'est pour votre costume qu'on vous a élu ? | Is it because of your suit that they elected you?
 + accueil,retour
-- rivaux {&MAIRE<2} Et qui se présente contre vous ? | Who's running against you?
-~ bouton/bouton_non 14 -20 {&MAIRE=1} Dites donc que ce bouton, vous l'avez donné à un pauvre. | Say you gave that button away, to a poor man.
-- cousu {&MAIRE=1; &BOUTON=1; &BOUTON:=2} Je vous ai trouvé un bouton en cuivre, d'avant-guerre. | Here's a button. Brass, pre-War.
-- piste {&MAIRE=1; &BOUTON=0} Et qui pourrait vous donner un bouton comme celui-là ? | Who'd have a button to spare?
-- habille {&MAIRE=1; &COSTUM=1} Dame Félicité est d'accord pour élire le costume, sans vous. | Sister Felicity agrees: we elect the suit.
-- chantage {&MAIRE=1; &TROU=1} Lazare m'a parlé de la caisse, et du trou sous la poche. | Lazare told me about the crate. And the hole, under the pocket.
-- . {} Bonne chance pour le vote. | Good luck with the campaign.
+- rivaux {&MAIRE<2} Et qui se présente contre vous ? | And who's running against you?
+~ bouton/bouton_non 14 -20 {&MAIRE=1} Dites donc que ce bouton, vous l'avez donné à un pauvre. | Just say you gave that button to a poor man.
+- cousu {&MAIRE=1; &BOUTON=1; &BOUTON:=2} Je vous ai trouvé un bouton en cuivre, d'avant-guerre. | I found you a brass button, from before the War.
+- piste {&MAIRE=1; &BOUTON=0} Et qui pourrait vous donner un bouton comme celui-là ? | And who could give you a button like that?
+- habille {&MAIRE=1; &COSTUM=1} Dame Félicité est d'accord pour élire le costume, sans vous. | Sister Felicity agrees to elect the suit, without you.
+- chantage {&MAIRE=1; &TROU=1} Lazare m'a parlé de la caisse, et du trou sous la poche. | Lazare told me about the crate, and about the hole under the pocket.
+- . {} Bonne chance pour le vote. | Good luck with the vote.
 = piste {&SUBOUT=0?1}
-Je ne connais qu'un homme qui ait les mêmes : Achille, à Vis-à-Vis. Il a un manteau d'officier avec six boutons. Six, lui qui déteste les nombres pairs ! Il ne s'en vante pas beaucoup. Sinon, voyez Dame Félicité, c'est elle qui décide de quoi j'ai l'air. Mais surtout, n'allez pas parler de ce costume à Lazare. Enfin, je n'ai pas dit Lazare. Oubliez Lazare. | The same kind? Only one man I know of: Achille, over in Loggerheads. Number 1. An officer's coat, six buttons. Six! He never mentions it. I wonder why. For the rest, see Sister Felicity: she decides what I look like. And don't talk to Lazare about the suit. I didn't say Lazare.
+Je ne connais qu'un homme qui ait les mêmes : Achille, à Vis-à-Vis. Il a un manteau d'officier avec six boutons. Six, lui qui déteste les nombres pairs ! Il ne s'en vante pas beaucoup. Sinon, voyez Dame Félicité, c'est elle qui décide de quoi j'ai l'air. Mais surtout, n'allez pas parler de ce costume à Lazare. Enfin, je n'ai pas dit Lazare. Oubliez Lazare. | I know only one man who has the same ones: Achille, in Loggerheads. He has an officer's coat with six buttons. Six, when he hates even numbers! He doesn't boast about it much. Otherwise, see Sister Felicity, she's the one who decides what I look like. But above all, don't go talking to Lazare about this suit. Well, I didn't say Lazare. Forget Lazare.
 - retour {} C'est noté : ne pas parler à Lazare. | Noted: don't talk to Lazare.
-- . {} Je vais me renseigner. | I'll ask around.
+- . {} Je vais me renseigner. | I'll look into it.
 = cousu {&MAIRE:=5; xp 700; karma 5}
-Il le coud lui-même, debout, sans se piquer une seule fois. C'est la seule chose qu'il sache faire de ses mains, et il la fait très bien. Le lendemain, il est réélu à l'unanimité moins une voix, la sienne, parce qu'il a voulu avoir l'air modeste. A l'office, quelqu'un remarque qu'il y a un petit 1 gravé sur le bouton. | He sews it on himself, standing up, without a prick: it's the only thing he knows how to do. Reelected, unanimous but for one vote. His own: he wanted to look modest. At the service, somebody notices a small 1 engraved on the button.
-- retour {iq 0} C'est un détail, personne n'y fera attention. | A detail.
+Il le coud lui-même, debout, sans se piquer une seule fois. C'est la seule chose qu'il sache faire de ses mains, et il la fait très bien. Le lendemain, il est réélu à l'unanimité moins une voix, la sienne, parce qu'il a voulu avoir l'air modeste. A l'office, quelqu'un remarque qu'il y a un petit 1 gravé sur le bouton. | He sews it on himself, standing up, without pricking himself once. It's the only thing he knows how to do with his hands, and he does it very well. The next day, he is reelected unanimously but for one vote, his own, because he wanted to look modest. At the service, somebody notices a small 1 engraved on the button.
+- retour {iq 0} C'est un détail, personne n'y fera attention. | It's a detail, nobody will pay any attention to it.
+- . {iq 0} [Regarder ailleurs, très intéressé<^e> par une statue.] | [Look elsewhere, suddenly fascinated by a statue.]
 = costume
-Vous êtes direct<^e>, vous. Avant moi, deux autres l'avaient essayé : il était trop grand pour le premier, et trop petit pour le second. A une taille près, vous seriez en train de parler à quelqu'un d'autre. On croit que le mérite est une affaire de courage, mais c'est surtout une affaire d'épaules. | You're blunt. Two men tried it before me: too big for one, too small for the other. One size up and you'd be talking to somebody else. That's what merit is: a matter of shoulders.
-- q1 {} Et ce bouton qui manque, on le voit tant que ça ? | That missing button, does it really show?
-- . {} Je vous laisse gouverner. | I'll leave you to reign.
+Vous êtes direct<^e>, vous. Avant moi, deux autres l'avaient essayé : il était trop grand pour le premier, et trop petit pour le second. A une taille près, vous seriez en train de parler à quelqu'un d'autre. On croit que le mérite est une affaire de courage, mais c'est surtout une affaire d'épaules. | You're direct, aren't you. Two others had tried it on before me: it was too big for the first and too small for the second. One size different, and you'd be talking to somebody else. People think merit is a matter of courage, but it's mostly a matter of shoulders.
+- q1 {} Et ce bouton qui manque, on le voit tant que ça ? | And that missing button, does it show that much?
+- . {} Je vous laisse gouverner. | I'll leave you to govern.
 = rivaux
-Personne. Une fois, il y a quelques années, quelqu'un s'est présenté contre moi. Il avait des idées. On l'a applaudi très fort, tout le village était debout, et puis on l'a raccompagné jusqu'à la route, la nuit, sans lui rendre ses chaussures. Je crois qu'il y est encore. | Nobody. We had a rival once. He had ideas. We gave him a big hand, then walked him out to the road. He must still be there, here and there.
+Personne. Une fois, il y a quelques années, quelqu'un s'est présenté contre moi. Il avait des idées. On l'a applaudi très fort, tout le village était debout, et puis on l'a raccompagné jusqu'à la route, la nuit, sans lui rendre ses chaussures. Je crois qu'il y est encore. | Nobody. Once, a few years ago, somebody ran against me. He had ideas. We applauded him very loudly, the whole village was on its feet, and then we walked him out to the road, at night, without giving him back his shoes. I believe he's still there.
 - retour {} Je comprends. | I understand.
-- . {} C'est une bien belle démocratie. | Lovely democracy.
+- . {} C'est une bien belle démocratie. | What a very fine democracy.
 = bouton {&MAIRE:=2; xp 350}
-"Donné ? Mais à qui ? ... A un pauvre. Un seul bouton, mais le plus beau." Il se le répète, il a les larmes aux yeux, et tu vois qu'il s'est convaincu lui-même. Le soir, tout Providence fait comme lui : chacun s'arrache un bouton et le lance aux pauvres, par-dessus le mur. De l'autre côté, il y a des blessés. | Gave it away? To whom? ... To a poor man. One button, the finest. He says it again, he wells up, he's convinced himself. By evening all of Providence is tearing off a button and throwing it over the wall. There are injuries on the other side.
-- retour {iq 0} C'est la générosité qui compte. | All heart.
+"Donné ? Mais à qui ? ... A un pauvre. Un seul bouton, mais le plus beau." Il se le répète, il a les larmes aux yeux, et tu vois qu'il s'est convaincu lui-même. Le soir, tout Providence fait comme lui : chacun s'arrache un bouton et le lance aux pauvres, par-dessus le mur. De l'autre côté, il y a des blessés. | "Gave it away? But to whom? ... To a poor man. A single button, but the finest one." He says it over to himself, his eyes fill with tears, and you can see that he has convinced himself. By evening all of Providence is following his example: everybody tears off a button and throws it to the poor, over the wall. On the other side, there are injuries.
+- retour {iq 0} C'est la générosité qui compte. | It's the generosity that counts.
+- . {iq 0} [Passer par l'autre porte, à l'abri des boutons.] | [Leave by the other gate, out of range of the buttons.]
 = bouton_non
-Donné ? Ici, à Providence ? Mais si je disais que j'ai donné quelque chose, on me croirait malade, et on m'enverrait dormir à côté de Lazare ! Je vous en prie, trouvez-moi une explication moins inquiétante. | Give? Here? They'd have me treated. Think of something else, please: something less alarming.
-- retour {} Laissez-moi réfléchir. | I'm thinking.
-- . {} On en reparlera. | Later.
+Donné ? Ici, à Providence ? Mais si je disais que j'ai donné quelque chose, on me croirait malade, et on m'enverrait dormir à côté de Lazare ! Je vous en prie, trouvez-moi une explication moins inquiétante. | Gave it away? Here, in Providence? But if I said I'd given something away, people would think I was ill, and I'd be sent to sleep next to Lazare! I beg you, find me a less alarming explanation.
+- retour {} Laissez-moi réfléchir. | Let me think.
+- . {} On en reparlera. | We'll talk about it later.
 = habille {&MAIRE:=3; xp 350; karma 5}
-"Le costume, tout seul ?" Il rit, puis il s'arrête, et tu le vois faire le compte de tout ce qu'il a dit d'utile en dix-neuf ans. Le lendemain, la veste est sur la statue, et le vote est unanime. Le soir, Fulgence passe demander, en chemise, s'il pourrait au moins récupérer le pantalon. | The suit, by itself? ... He laughs. He stops. He adds up what he says in a year. By morning the jacket is on the statue and the vote is unanimous. Fulgence drops by to ask about the trousers.
-- retour {iq 0} Voilà un maire qui se tient droit. | A mayor who stands up straight.
+"Le costume, tout seul ?" Il rit, puis il s'arrête, et tu le vois faire le compte de tout ce qu'il a dit d'utile en dix-neuf ans. Le lendemain, la veste est sur la statue, et le vote est unanime. Le soir, Fulgence passe demander, en chemise, s'il pourrait au moins récupérer le pantalon. | "The suit, all by itself?" He laughs, then he stops, and you see him adding up all the useful things he's said in nineteen years. The next day, the jacket is on the statue, and the vote is unanimous. That evening Fulgence comes by in his shirtsleeves to ask whether he could at least have the trousers back.
+- retour {iq 0} Voilà un maire qui se tient droit. | Now there's a mayor who stands up straight.
+- hab_pantal {iq 0} Rendez-lui au moins son pantalon. | At least give him back his trousers.
+= hab_pantal
+On met la question aux voix. Le pantalon revient à Fulgence par onze voix contre dix, et la veste, qui n'avait pas été consultée, ne s'y oppose pas. "C'est la première fois que je gagne quelque chose sans le costume", dit-il en l'enfilant. Il a l'air d'y réfléchir. | The question is put to a vote. The trousers go to Fulgence by eleven votes to ten, and the jacket, which had not been consulted, raises no objection. "It's the first time I've ever won anything without the suit," he says as he puts them on. He seems to be thinking about it.
+- . {} Félicitations, monsieur l'ancien maire. | Congratulations, Mister former mayor.
 = chantage {&MAIRE:=4; caps 400; xp 500; karma -10}
-"Lazare ! J'aurais dû voter deux fois pour qu'on le chasse." Il baisse la voix. "Bon. Ce costume n'est pas tout à fait tombé d'une caisse. Il y avait un voyageur dedans, et vers la fin, il n'en avait plus l'usage. Voilà quatre cents dollars. Si on vous pose la question, ce trou, c'est de l'usure." | Lazare. I voted him out with both hands. ... Fine. The suit didn't fall out of a crate. It was on a traveler, who had no further use for it, toward the end. Four hundred dollars, and what you saw was wear.
-- retour {iq 0} De l'usure de neuf millimètres, oui. | Nine-millimeter wear.
+"Lazare ! J'aurais dû voter deux fois pour qu'on le chasse." Il baisse la voix. "Bon. Ce costume n'est pas tout à fait tombé d'une caisse. Il y avait un voyageur dedans, et vers la fin, il n'en avait plus l'usage. Voilà quatre cents dollars. Si on vous pose la question, ce trou, c'est de l'usure." | "Lazare! I should have voted twice to have him thrown out." He lowers his voice. "All right. This suit didn't exactly fall out of a crate. There was a traveler inside it, and toward the end, he had no further use for it. Here's four hundred dollars. If anybody asks you, that hole is from wear."
+- retour {iq 0} De l'usure de neuf millimètres, oui. | Nine-millimeter wear, yes.
+- . {iq 0} [Prendre l'argent, et ne plus regarder la poche.] | [Take the money, and stop looking at the pocket.]
 = mode
-J'ai été réélu avec cent pour cent des voix ! Et il y a trois boutons par habitant dans le fossé. Vous n'imaginez pas ce que coûte la générosité, quand tout le monde s'y met. A l'annonce du résultat, personne n'a pu applaudir : ils tenaient tous leur pantalon à deux mains. Mais j'ai senti que le coeur y était. | Reelected! A hundred percent, and three buttons per head in the ditch. You can't imagine what generosity costs by the yard. Everybody's holding their trousers up with both hands: I've never had so little applause, but it's heartfelt.
-- divorce {$DIVORCE=1; &RUBAN=0} Un maire marie les gens. Est-ce qu'il peut aussi les séparer ? | A mayor marries people. Can he do the reverse?
-- . {} Tenez bien votre pantalon. | Hold on tight.
+J'ai été réélu avec cent pour cent des voix ! Et il y a trois boutons par habitant dans le fossé. Vous n'imaginez pas ce que coûte la générosité, quand tout le monde s'y met. A l'annonce du résultat, personne n'a pu applaudir : ils tenaient tous leur pantalon à deux mains. Mais j'ai senti que le coeur y était. | I was reelected with a hundred percent of the vote! And there are three buttons per resident in the ditch. You can't imagine what generosity costs when everybody joins in. When the result was announced, nobody could applaud: they were all holding up their trousers with both hands. But I could feel their hearts were in it.
+- divorce {$DIVORCE=1; &RUBAN=0} Un maire marie les gens. Est-ce qu'il peut aussi les séparer ? | A mayor marries people. Can he separate them too?
+- . {} Tenez bien votre pantalon. | Hold on tight to your trousers.
 = statue
-Si vous cherchez le maire, il est là-bas, sur le socle. Moi, je suis l'ancien. On me demande encore de tenir la porte, de temps en temps. Il paraît que la veste écoute beaucoup mieux que moi, et qu'elle n'a encore fait aucune promesse. C'est vexant, vous savez, d'être remplacé par ses propres vêtements. | The mayor's over there, on the pedestal. I'm the former one. They still ask me to hold the door. I hear he listens better than I did, and he hasn't promised anybody anything.
-- divorce {$DIVORCE=1; &RUBAN=0} Un maire marie les gens. Est-ce qu'il peut aussi les séparer ? | A mayor marries people. Can he do the reverse?
-- . {} Au revoir, monsieur l'ancien maire. | Mister former mayor.
+Si vous cherchez le maire, il est là-bas, sur le socle. Moi, je suis l'ancien. On me demande encore de tenir la porte, de temps en temps. Il paraît que la veste écoute beaucoup mieux que moi, et qu'elle n'a encore fait aucune promesse. C'est vexant, vous savez, d'être remplacé par ses propres vêtements. | If you're looking for the mayor, he's over there, on the pedestal. I'm the former one. They still ask me to hold the door, now and then. I hear the jacket listens much better than I did, and that it hasn't made a single promise yet. It's hurtful, you know, being replaced by your own clothes.
+- divorce {$DIVORCE=1; &RUBAN=0} Un maire marie les gens. Est-ce qu'il peut aussi les séparer ? | A mayor marries people. Can he separate them too?
+- . {} Au revoir, monsieur l'ancien maire. | Goodbye, Mister former mayor.
 = complice
-"Ah, <mon cher ami^ma chère amie> ! Quel plaisir !" Il te serre la main un peu trop longtemps, et il te parle à l'oreille. "J'ai fait repriser le trou, sous la poche. On ne voit plus rien, à moins de chercher. Et personne ne va chercher, n'est-ce pas ?" | Ah, my friend! He shakes your hand a little too hard. I had it darned. You can't see a thing, unless you go looking. And nobody's going looking, are they?
-- divorce {$DIVORCE=1; &RUBAN=0} Un maire marie les gens. Est-ce qu'il peut aussi les séparer ? | A mayor marries people. Can he do the reverse?
-- . {} Non, personne ne va chercher. | Nobody.
+"Ah, <mon cher ami^ma chère amie> ! Quel plaisir !" Il te serre la main un peu trop longtemps, et il te parle à l'oreille. "J'ai fait repriser le trou, sous la poche. On ne voit plus rien, à moins de chercher. Et personne ne va chercher, n'est-ce pas ?" | "Ah, my dear friend! What a pleasure!" He shakes your hand a little too long, and he speaks into your ear. "I had the hole mended, under the pocket. You can't see a thing anymore, unless you go looking. And nobody's going to go looking, are they?"
+- divorce {$DIVORCE=1; &RUBAN=0} Un maire marie les gens. Est-ce qu'il peut aussi les séparer ? | A mayor marries people. Can he separate them too?
+- . {} Non, personne ne va chercher. | No, nobody's going to go looking.
 = impair
-J'ai été réélu ! On m'a demandé ce que voulait dire le petit 1, sur le bouton, et j'ai répondu que ça voulait dire "premier". Tout le monde a trouvé ça normal. Depuis, il y a un monsieur très maigre qui vient me saluer de loin, sur la route. Il a l'air très ému. Je me demande bien qui c'est. | Reelected! They asked me what the 1 on the button meant. I said: first. True, from a certain point of view. Since then a very thin gentleman waves at me from down the road. He looks moved.
-- divorce {$DIVORCE=1; &RUBAN=0} Un maire marie les gens. Est-ce qu'il peut aussi les séparer ? | A mayor marries people. Can he do the reverse?
-- . {} Il doit avoir ses raisons. | He has his reasons.
+J'ai été réélu ! On m'a demandé ce que voulait dire le petit 1, sur le bouton, et j'ai répondu que ça voulait dire "premier". Tout le monde a trouvé ça normal. Depuis, il y a un monsieur très maigre qui vient me saluer de loin, sur la route. Il a l'air très ému. Je me demande bien qui c'est. | I was reelected! They asked me what the little 1 on the button meant, and I answered that it meant "first." Everybody found that natural. Since then, there's a very thin gentleman who comes and salutes me from a distance, on the road. He looks very moved. I do wonder who he is.
+- divorce {$DIVORCE=1; &RUBAN=0} Un maire marie les gens. Est-ce qu'il peut aussi les séparer ? | A mayor marries people. Can he separate them too?
+- . {} Il doit avoir ses raisons. | He must have his reasons.
 = coupe
-Je m'appelle Fulgence, et j'étais le maire de Providence. Mais un maire qui n'a plus de caisses à distribuer, ce n'est plus qu'un monsieur en costume. Ce matin, on m'a demandé d'aller chercher de l'eau, comme tout le monde. J'ai voulu inaugurer le seau, pour détendre l'atmosphère. Personne n'a ri. | My name is Fulgence, and I was the mayor of Providence. But a mayor without crates is just a man in a suit. This morning they asked me to carry water. I inaugurated the bucket. They didn't laugh.
-- divorce {$DIVORCE=1; &RUBAN=0} Un maire marie les gens. Est-ce qu'il peut aussi les séparer ? | A mayor marries people. Can he do the reverse?
-- . {} Je vous souhaite bon courage. | Good luck.
+Je m'appelle Fulgence, et j'étais le maire de Providence. Mais un maire qui n'a plus de caisses à distribuer, ce n'est plus qu'un monsieur en costume. Ce matin, on m'a demandé d'aller chercher de l'eau, comme tout le monde. J'ai voulu inaugurer le seau, pour détendre l'atmosphère. Personne n'a ri. | My name is Fulgence, and I was the mayor of Providence. But a mayor who has no more crates to hand out is just a gentleman in a suit. This morning they asked me to go and fetch water, like everybody else. I tried to inaugurate the bucket, to lighten the mood. Nobody laughed.
+- divorce {$DIVORCE=1; &RUBAN=0} Un maire marie les gens. Est-ce qu'il peut aussi les séparer ? | A mayor marries people. Can he separate them too?
+- . {} Je vous souhaite bon courage. | I wish you luck.
+- . {} Moi, j'aurais applaudi le seau. | I would have applauded the bucket.
 = divorce {&RUBAN:=1; xp 200}
-"Les séparer ? C'est que je n'ai jamais fait que commencer des choses. J'ai même inauguré un pont que personne n'a construit." Il touche ses ciseaux, dans sa poche. "Tenez, prenez ce ruban. Qu'ils en tiennent chacun un bout, vous coupez au milieu, et vous dites : 'Je déclare ce mariage fermé.' C'est très beau, une chose qu'on ferme bien. On n'y pense jamais." | The reverse? All I've ever done is start things. I inaugurated a bridge that was never built. He feels for the scissors in his pocket, and strokes the edge. "Here, a ribbon. Have them each take an end. You cut in the middle, and you say: 'I declare this closed.' It's a beautiful thing, closing something properly. Nobody ever thinks of it."
-- retour {iq 0} Merci beaucoup, monsieur Fulgence. | Thank you, Mister Fulgence.
+"Les séparer ? C'est que je n'ai jamais fait que commencer des choses. J'ai même inauguré un pont que personne n'a construit." Il touche ses ciseaux, dans sa poche. "Tenez, prenez ce ruban. Qu'ils en tiennent chacun un bout, vous coupez au milieu, et vous dites : 'Je déclare ce mariage fermé.' C'est très beau, une chose qu'on ferme bien. On n'y pense jamais." | "Separate them? The thing is, all I've ever done is start things. I even inaugurated a bridge nobody ever built." He feels for the scissors in his pocket. "Here, take this ribbon. Have them each hold an end, you cut it in the middle, and you say: 'I declare this marriage closed.' It's a very beautiful thing, something that's been closed properly. Nobody ever thinks of it."
+- retour {iq 0} Merci beaucoup, monsieur Fulgence. | Thank you very much, Mister Fulgence.
+- . {iq 0} Je couperai bien droit. | I'll cut it nice and straight.
 = q1
-Il manque juste au milieu, à la hauteur du ventre. Quand je parle, je vois bien que les gens ne me regardent plus dans les yeux. Ils regardent le fil. Hier, j'ai inauguré une clôture, et personne n'a regardé la clôture. | There's one missing, in the middle. It's all anyone sees. Well, all anyone doesn't.
-- retour {} Je voulais vous parler d'autre chose. | Something else.
-- . {} Je vais y aller. | I'm off.
+Il manque juste au milieu, à la hauteur du ventre. Quand je parle, je vois bien que les gens ne me regardent plus dans les yeux. Ils regardent le fil. Hier, j'ai inauguré une clôture, et personne n'a regardé la clôture. | The missing one is right in the middle, at stomach height. When I speak, I can see that people no longer look me in the eye. They look at the thread. Yesterday I inaugurated a fence, and nobody looked at the fence.
+- retour {} J'irai la regarder, votre clôture. | I'll go and look at that fence of yours.
+- . {} Je vais y aller. | I'll be going.

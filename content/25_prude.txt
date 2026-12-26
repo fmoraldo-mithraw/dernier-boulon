@@ -49,7 +49,7 @@ Quand on nous paie, oui. L'abri qui nous emploie a trois mois de retard, et ça 
 - . {} Je vais plaider votre cause. | I'll plead your case.
 = rendre {caps -900; $PRUD:=4; xp 700; karma 10}
 Le compte y est. Vous êtes la première personne honnête que je rencontre, et je vous avoue que ça me met très mal à l'aise. Pour vous remercier, je vous laisse choisir notre prochaine catastrophe. Le planning est vide, et c'est la maison qui offre. | It's all there. You're the first honest person I've ever met, and I confess it makes me very uncomfortable. To thank you, I'll let you choose our next disaster. The schedule is empty, and it's on the house.
-- cible {} Montrez-moi ce planning. | Show me that schedule.
+- cible {} Voyons ce planning. | Let's see that schedule.
 - rendre2 {} Vous pourriez surtout payer vos hommes. | You could start by paying your men.
 = garder
 Alors nous ne travaillons plus pour personne ? Nous sommes... libres ? Mais c'est affreux ! Choisissez-nous quelque chose à piller, et vite, avant que mes hommes ne se mettent à réfléchir. | So we don't work for anybody anymore? We're... free? But that's awful! Pick us something to raid, and quickly, before my men start thinking.
@@ -105,7 +105,7 @@ Lui ? Il a reçu trois rappels et il n'a pas versé un dollar. Demain matin, c'e
 ? {$APPR=3} Lui ? Il a reçu trois rappels et il n'a pas versé un dollar. Il devait servir d'examen à Colin, mais Colin nous a quittés. Demain matin, c'est donc son père qui s'en charge. Ca lui fera du bien de sortir un peu. La place assise est à dix dollars. | Him? He got three reminders and he hasn't paid a dollar. He was meant to be Colin's exam, but Colin has left us. So tomorrow morning it's his father who'll do it. It'll do him good to get out a little. A seat is ten dollars.
 - poteau_embauche {&AVANCE=1; c>=150; caps -150; $TROI:=2; xp 600; karma 25} Il a un patron, maintenant. Voilà son avance. [150 $] | He has an employer now. Here's his advance. [$150]
 - poteau_paie {c>=150; caps -150; $TROI:=2; xp 400; karma 20} Voilà cent cinquante dollars, pour payer ses trois rappels. | Here's a hundred and fifty dollars, to pay for his three reminders.
-~ poteau_nom/poteau_non 14 -10 {} Le formulaire dit "Morel". Vous êtes sûre que c'est lui ? | The form says "Morel". Are you sure that's him?
+~ poteau_nom/poteau_non 14 -10 {} J'ai lu son formulaire. Vous êtes sûre d'avoir attaché le bon ? | I read his form. Are you sure you tied up the right man?
 - poteau_rate {c>=10; caps -10; $TROI:=4; xp 150; karma -30; fade} Une place assise. [Rester jusqu'au matin. 10 $] | One seat, please. [Stay until morning. $10]
 - . {} Je repasserai. | I'll be back.
 = poteau_paie

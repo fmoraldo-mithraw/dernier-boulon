@@ -21,7 +21,7 @@ Oui, je suis toujours là. Où veux-tu que j'aille ? Tous les gens que je connai
 + retour
 - chambre {x((global_var($ONCE) bwand 2097152) == 0)} Tu m'as parlé d'une chambre. De quoi s'agit-il ? | You mentioned a room. What is it about?
 + accueil,retour
-- femme {&TOMBE=1; &PELLE=1; &PELLE:=2; karma -5} Parle-moi de ta femme. [L'occuper pendant que Narcisse creuse.] | Tell me about your wife.
+- femme {&TOMBE=1; &PELLE=1; &PELLE:=2; karma -5} Parle-moi de ta femme. [L'occuper pendant que Narcisse creuse.] | Tell me about your wife. [Keep him busy while Narcisse digs.]
 - alerte {&TOMBE=1; &PELLE<2} L'homme à la pelle veut déterrer tes morts. | The man with the shovel is after your dead.
 - journal {$LOG=1} Il paraît qu'un observateur tenait un journal, ici. | I hear an observer was keeping a log here.
 + retour
@@ -86,7 +86,7 @@ L'abri a envoyé des hommes armés, le jour où je t'ai donné le journal, mais 
 ? {&ARDOIS=1} L'abri a envoyé des hommes armés, l'autre jour, et je n'ai pas compris ce qu'ils cherchaient. Mon journal n'a pourtant pas bougé : tous les soirs, je passe la main sous la planche, et il est toujours là. Je l'ai seulement trouvé un peu plus lourd. En tout cas, aucun de ces hommes n'avait ma clé. Ils me l'apporteront peut-être demain. | The Vault sent men with guns the other day, and I couldn't make out what they were after. My log hasn't moved, though: every evening I slip my hand under the floorboard, and it's still there. It only felt a little heavier. Anyway, none of those men had my key. Maybe they'll bring it tomorrow.
 ? {&TOMBE=2} L'homme à la pelle est parti. Je n'aimais pas sa façon de regarder les tombes, on aurait dit qu'il faisait son marché. Je te remercie. Je vais mettre ton nom sur ma liste, tout en bas. Il y a encore de la place. | The man with the shovel is gone. I didn't like the way he looked at the graves, as if he were out shopping. I thank you. I'm going to put your name on my list, right at the bottom. There's still room.
 - lits {$LITS=1; &CHAMBR=0} Je connais soixante goules qui cherchent des lits. | I know sixty ghouls who are looking for beds.
-- femme {&TOMBE=1; &PELLE=1; &PELLE:=2; karma -5} Parle-moi de ta femme. [L'occuper pendant que Narcisse creuse.] | Tell me about your wife.
+- femme {&TOMBE=1; &PELLE=1; &PELLE:=2; karma -5} Parle-moi de ta femme. [L'occuper pendant que Narcisse creuse.] | Tell me about your wife. [Keep him busy while Narcisse digs.]
 - alerte {&TOMBE=1; &PELLE<2} L'homme à la pelle veut déterrer tes morts. | The man with the shovel is after your dead.
 - clef {x((global_var($ONCE) bwand 512) != 0); fresh 21} La dirigeante m'a donné la clé de ta chambre. | The Overseer gave me the key to your room.
 - croise {x(party_member_obj(%IRISPID) != 0); fresh 22} Iris écrivait des rapports, elle aussi. [La présenter.] | Iris used to write reports too.

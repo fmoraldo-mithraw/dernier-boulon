@@ -1,5 +1,5 @@
 @ BOPALAD | Paladin Durance, Confrérie de l'Acier | Paladin Durance, Brotherhood of Steel | Escouade ! Protégez ce civil contre lui-même ! | Squad! Protect the civilian from the civilian! | bos | Paladin Durance | Paladin Durance
-! Une super-armure de la Confrérie de l'Acier. Il y a sûrement quelqu'un dedans. | A suit of Brotherhood of Steel power armor. There is probably somebody inside.
+! Une super-armure de la Confrérie de l'Acier. Il y a sûrement quelqu'un dedans. | A suit of Brotherhood of Steel power armor. There must be somebody inside it.
 * tombe {x(global_var(694) == 5); $BOS<3; &SILENC=0}
 * prise {$BOS=8; $PLAN=2}
 * site6 {$BOS=9}
@@ -8,197 +8,202 @@
 * retour {met}
 * accueil
 = accueil {met; $BOS=0?1; xp 100}
-Le sol tremble un peu à chacun de ses pas. "Paladin Durance, de la Confrérie de l'Acier. N'ayez pas peur, civil. Mon escouade recherche une technologie dangereuse dans cette région, et nous sommes ici pour vous en protéger." | The ground shakes a little with every step. "Paladin Durance, Brotherhood of Steel. Do not be afraid, civilian. We are here to protect you from dangerous technology."
-? {x(party_member_obj(16777377) != 0)} Le sol tremble à chacun de ses pas. Il s'arrête devant Marcus et doit lever la tête, ce qui ne lui arrive jamais. "Un super mutant ? ... Seriez-vous celui de Jacob ? Chez nous, on raconte cette histoire aux initiés pour leur faire peur : un paladin qui s'était fait un ami." Il se tourne vers toi. "Paladin Durance. Nous recherchons une technologie dangereuse." | The ground shakes. He stops in front of Marcus and looks up, which never happens to him. "A super mutant? ... Jacob's? We tell that story to the initiates to scare them: a paladin who made a friend. Paladin Durance. I will address the civilian: we are looking for dangerous technology."
-- quelle {} De quelle technologie dangereuse parlez-vous ? | Such as?
-- bizarre {iq -3} Toi gros robot ? | Big robot?
-- armure {} Vous vous promenez dans un char d'assaut. | You're wearing a tank.
-- . {} Je n'ai rien vu du tout. Au revoir. | I haven't seen anything.
+Le sol tremble un peu à chacun de ses pas. "Paladin Durance, de la Confrérie de l'Acier. N'ayez pas peur, civil. Mon escouade recherche une technologie dangereuse dans cette région, et nous sommes ici pour vous en protéger." | The ground shakes a little with each of his steps. "Paladin Durance, of the Brotherhood of Steel. Do not be afraid, civilian. My squad is searching for dangerous technology in this region, and we are here to protect you from it."
+? {x(party_member_obj(16777377) != 0)} Le sol tremble à chacun de ses pas. Il s'arrête devant Marcus et doit lever la tête, ce qui ne lui arrive jamais. "Un super mutant ? ... Seriez-vous celui de Jacob ? Chez nous, on raconte cette histoire aux initiés pour leur faire peur : un paladin qui s'était fait un ami." Il se tourne vers toi. "Paladin Durance. Nous recherchons une technologie dangereuse." | The ground shakes with each of his steps. He stops in front of Marcus and has to look up, which never happens to him. "A super mutant? ... Would you be Jacob's? We tell that story to our initiates to scare them: a paladin who made a friend." He turns to you. "Paladin Durance. We are looking for a dangerous technology."
+- quelle {} De quelle technologie dangereuse parlez-vous ? | Such as? What dangerous technology do you mean?
+- bizarre {iq -3} Toi gros robot ? | You big robot?
+- armure {} Vous vous promenez dans un char d'assaut. | You're walking around in a tank.
+- . {} Je n'ai rien vu du tout. Au revoir. | I didn't see a thing. Goodbye.
 = bizarre
-Non, civil. Je suis un homme. A l'intérieur. Mais c'est une erreur que l'on fait souvent, et je préfère être pris pour un robot que pour un marchand. | Close, civilian. Close.
-- retour {iq 0} Beau robot. | Nice robot.
+Non, civil. Je suis un homme. A l'intérieur. Mais c'est une erreur que l'on fait souvent, et je préfère être pris pour un robot que pour un marchand. | No, civilian. I am a man. Inside. But it's a common mistake, and I would rather be taken for a robot than for a trader.
+- retour {iq 0} Beau robot. | Pretty robot.
 = armure
-C'est une super-armure, civil. Son poids nous rappelle notre devoir envers les faibles, et son casque nous évite de les entendre quand ils se plaignent. Nos fondateurs avaient pensé à tout. | Power armor. It reminds us of our duty to the weak. It also keeps us from hearing them.
-- quelle {} Et cette technologie, qu'est-ce que c'est ? | What technology are you talking about?
-- . {} Je voulais seulement dire que c'est un joli casque. | I said: nice helmet.
+C'est une super-armure, civil. Son poids nous rappelle notre devoir envers les faibles, et son casque nous évite de les entendre quand ils se plaignent. Nos fondateurs avaient pensé à tout. | This is power armor, civilian. Its weight reminds us of our duty to the weak, and its helmet spares us from hearing them when they complain. Our founders thought of everything.
+- quelle {} Et cette technologie, qu'est-ce que c'est ? | And this technology, what is it?
+- . {} Je voulais seulement dire que c'est un joli casque. | I only meant to say that it's a nice helmet.
 = quelle
-Nos appareils captent des micros, un réacteur et une pompe, au nord d'ici, sous les collines. C'est donc un abri Vault-Tec, et il est encore en activité. Seulement, nous ne savons pas où se trouve l'entrée. Imaginez les dégâts si un tel savoir tombait entre de mauvaises mains ! | Our instruments are picking up microphones, a reactor and a pump, somewhere to the north, under the hills. A Vault-Tec Vault, active. In the wrong hands, imagine the damage.
-- mains {} Et entre vos mains à vous, que deviendrait-il ? | And in yours?
-- offre {} Et l'adresse de cet abri, vous la paieriez combien ? | How much is the address worth?
-- . {} Alors bonne chasse. | Happy hunting.
+Nos appareils captent des micros, un réacteur et une pompe, au nord d'ici, sous les collines. C'est donc un abri Vault-Tec, et il est encore en activité. Seulement, nous ne savons pas où se trouve l'entrée. Imaginez les dégâts si un tel savoir tombait entre de mauvaises mains ! | Our instruments are picking up microphones, a reactor and a pump, north of here, under the hills. So it's a Vault-Tec Vault, and it is still operating. Only, we do not know where the entrance is. Imagine the damage if such knowledge fell into the wrong hands!
+- mains {} Et entre vos mains à vous, que deviendrait-il ? | And in your hands, what would become of it?
+- offre {} Et l'adresse de cet abri, vous la paieriez combien ? | What would you pay for this Vault's address?
+- . {} Alors bonne chasse. | Happy hunting, then.
 = mains
-Entre nos mains, il ne servira plus jamais à personne, civil. Nous le mettrons dans des caisses, et les caisses dans un bunker. C'est tout le principe de la Confrérie. | In ours, it will be of no use to anyone. That's the whole point.
-- offre {} Et vous paieriez combien pour l'adresse ? | And how much is that worth?
-- foule {} Les gens d'ici auraient bien besoin d'une pompe, pourtant. | These people could really use a pump.
-- . {} Je vous laisse à votre mission. | I'll leave you to it.
+Entre nos mains, il ne servira plus jamais à personne, civil. Nous le mettrons dans des caisses, et les caisses dans un bunker. C'est tout le principe de la Confrérie. | In our hands, it will never be of use to anyone again, civilian. We will put it in crates, and the crates in a bunker. That is the whole principle of the Brotherhood.
+- offre {} Et vous paieriez combien pour l'adresse ? | And what would you pay for the address?
+- foule {} Les gens d'ici auraient bien besoin d'une pompe, pourtant. | The people around here could really use a pump, though.
+- . {} Je vous laisse à votre mission. | I'll leave you to your mission.
 = foule
-Certainement. Donnez-leur une pompe aujourd'hui, et demain ils en voudront une deuxième. Ensuite, leurs voisins en voudront une aussi. C'est exactement de cette façon que la dernière guerre a commencé. | Of course. And tomorrow they'd need a second pump. That's how the last war started.
-- offre {} Admettons. Et vous paieriez combien pour l'adresse ? | Say I believe you. How much?
-- . {} C'est une façon de voir les choses. | That's one way to see it.
+Certainement. Donnez-leur une pompe aujourd'hui, et demain ils en voudront une deuxième. Ensuite, leurs voisins en voudront une aussi. C'est exactement de cette façon que la dernière guerre a commencé. | Certainly. Give them one pump today, and tomorrow they'll want a second. Then their neighbors will want one too. That is exactly how the last war started.
+- offre {} Admettons. Et vous paieriez combien pour l'adresse ? | Let's say so. And what would you pay for the address?
+- . {} C'est une façon de voir les choses. | That's one way of looking at it.
 = offre {&OFFRED=0?1}
-A qui nous conduira jusqu'à cet abri, la Confrérie offre mille dollars, une armure de combat et sa reconnaissance éternelle. Pour l'argent et l'armure, il faudra signer à l'armurerie. Pour la reconnaissance, ma parole suffit. | One thousand dollars, a suit of combat armor and the eternal gratitude of the Brotherhood. The first two are in the armory.
+A sa ceinture, un détecteur grésille tout seul. "A qui nous conduira jusqu'à cet abri, la Confrérie offre mille dollars, une armure de combat et sa reconnaissance éternelle. Pour l'argent et l'armure, il faudra signer à l'armurerie. Pour la reconnaissance, ma parole suffit." | On his belt, a detector crackles away by itself. "To whoever leads us to that Vault, the Brotherhood offers one thousand dollars, a suit of combat armor and its eternal gratitude. For the money and the armor, you will have to sign at the armory. For the gratitude, my word is enough."
 = offre2
-Comme vous voudrez, civil. Notre offre tient toujours : mille dollars, une armure de combat et la reconnaissance éternelle de la Confrérie, à qui nous conduira jusqu'à cet abri. | As you wish, civilian. Our offer still stands: one thousand dollars, a suit of combat armor and the eternal gratitude of the Brotherhood, to whoever leads us to that Vault.
+"Comme vous voudrez, civil. Notre offre tient toujours : mille dollars, une armure de combat et la reconnaissance éternelle de la Confrérie, à qui nous conduira jusqu'à cet abri." Le détecteur grésille à sa ceinture, et il lui donne une tape distraite. | "As you wish, civilian. Our offer still stands: one thousand dollars, a suit of combat armor and the eternal gratitude of the Brotherhood, to whoever leads us to that Vault." The detector crackles on his belt, and he gives it an absent-minded slap.
 + offre,offre2
-- coeur {i%COEUR>=1; take %COEUR 1; $BOS:=7; $PROG<11?18; $PLAN:=6; caps 1200; xp 1200; karma -10; vanish} J'ai mieux que l'adresse : voici leur Coeur d'écoute. | Here's your Listening Core.
-- piege {$PLAN=3; $PROG!=11; $PROG<14; $BOS:=9; caps 1000; give 17 1; xp 1200; karma -20; vanish} Sous l'usine de Dernier Boulon. Après vous. [Les trahir.] | Under the factory. After you, paladin. [Betray them.]
-- offre {&ACCRE<2; &SILENC=1; &ACCRE:=9} Il n'y a plus de Conseil pour voter, paladin. | There's no Council left to vote.
-- accre {&ACCRE=0; &SILENC=0; $PORTE>=2} Je connais l'adresse de cet abri. | I know the address.
+- coeur {i%COEUR>=1; take %COEUR 1; $BOS:=7; $PROG<11?18; $PLAN:=6; caps 1200; xp 1200; karma -10; vanish} J'ai mieux que l'adresse : voici leur Coeur d'écoute. | I have something better than the address: here's their Listening Core.
+- piege {$PLAN=3; $PROG!=11; $PROG<14; $BOS:=9; caps 1000; give 17 1; xp 1200; karma -20; vanish} Sous l'usine de Dernier Boulon. Après vous. [Les trahir.] | Under the Last Bolt plant. After you. [Betray them.]
+- offre {&ACCRE<2; &SILENC=1; &ACCRE:=9} Il n'y a plus de Conseil pour voter, paladin. | There's no Council left to vote, Paladin.
+- accre {&ACCRE=0; &SILENC=0; $PORTE>=2} Je connais l'adresse de cet abri. | I know that Vault's address.
 - accre_dit {&ACCRE=1; &SILENC=0} Rappelez-moi ce qu'il faut pour être accrédité. | Remind me what it takes to be accredited.
-- traite {&ACCRE>=2; $PORTE>=2; x((global_var($ONCE) bwand 536870912) != 0); x(global_var($PLAN) != 3 or global_var($PROG) == 11 or global_var($PROG) >= 14)} Sous l'usine de Dernier Boulon, mot de passe "cuivre rouge". | Under the factory. The password is "red copper".
-- traite {&ACCRE>=2; $PORTE>=2; x((global_var($ONCE) bwand 536870912) == 0); x(global_var($PLAN) != 3 or global_var($PROG) == 11 or global_var($PROG) >= 14)} Sous l'usine de Dernier Boulon, au fond des galeries. | Under the factory. There's a hatch at the far end of the tunnels.
-- vol {&ACCRE>=2; $PORTE>=2; $PLAN=0; $PROG<14} Et si je vous rapportais le plus important, sans bruit ? | What if I quietly brought it to you?
-- vol_ou {$PLAN=1; i%COEUR=0} Où est-ce que je le trouve, déjà, ce Coeur d'écoute ? | Where do I find this Listening Core again?
-~ leurre/leurre_non 14 -25 {$LOG>=1} L'abri est sous Bonne-Entente. Creusez profond. [Mentir.] | At Harmony. Dig deep. [Lie.]
-~ leurre/leurre_rate 13 -15 {$LOG>=1} [Dérégler leur détecteur : il indiquera Bonne-Entente.] | [Tamper with their detector.] It's pointing at Harmony.
-- caisse {i%CAISSE>=1; take %CAISSE 1} J'ai mieux : une caisse Vault-Tec, encore sous scellés. | I have something better: a sealed Vault-Tec crate.
-- goules {$LITS>=1} Soixante goules connaissent l'adresse. Demandez-leur. | Sixty ghouls know the address. Did you ask them?
-- rappel {&DOCTR=1; &SILENC=0; $BOS<3; $BOS:=10; xp 1200; karma 25; vanish} Le Conseil a voté : on n'enfonce plus les portes des autres. | The Council has voted: we open our doors, we don't take other people's.
-- . {} Je vais y réfléchir. | I'll think about it.
+- traite {&ACCRE>=2; $PORTE>=2; x((global_var($ONCE) bwand 536870912) != 0); x(global_var($PLAN) != 3 or global_var($PROG) == 11 or global_var($PROG) >= 14)} Sous l'usine de Dernier Boulon, mot de passe "cuivre rouge". | Under the Last Bolt plant. The password is "red copper."
+- traite {&ACCRE>=2; $PORTE>=2; x((global_var($ONCE) bwand 536870912) == 0); x(global_var($PLAN) != 3 or global_var($PROG) == 11 or global_var($PROG) >= 14)} Sous l'usine de Dernier Boulon, au fond des galeries. | Under the Last Bolt plant, at the far end of the tunnels.
+- vol {&ACCRE>=2; $PORTE>=2; $PLAN=0; $PROG<14} Et si je vous rapportais le plus important, sans bruit ? | What if I brought you the most important part, without any noise?
+- vol_ou {$PLAN=1; i%COEUR=0} Où est-ce que je le trouve, déjà, ce Coeur d'écoute ? | Where do I find this Listening Core, again?
+~ leurre/leurre_non 14 -25 {$LOG>=1} L'abri est sous Bonne-Entente. Creusez profond. [Mentir.] | The Vault is under Harmony. Dig deep. [Lie.]
+~ leurre/leurre_rate 13 -15 {$LOG>=1} [Dérégler leur détecteur : il indiquera Bonne-Entente.] | [Tamper with their detector: it will point to Harmony.]
+- caisse {i%CAISSE>=1; take %CAISSE 1} J'ai mieux : une caisse Vault-Tec, encore sous scellés. | I have something better: a Vault-Tec crate, still sealed.
+- goules {$LITS>=1} Soixante goules connaissent l'adresse. Demandez-leur. | Sixty ghouls know the address. Ask them.
+- rappel {&DOCTR=1; &SILENC=0; $BOS<3; $BOS:=10; xp 1200; karma 25; vanish} Le Conseil a voté : on n'enfonce plus les portes des autres. | The Council has voted: we don't break down other people's doors anymore.
+- . {} Mille dollars... Je vais dormir dessus. | A thousand dollars... I'll sleep on it.
 = goules
-Interroger des goules ? Dans le Manuel, civil, elles sont classées au même chapitre que les courroies de rechange. On n'interroge pas une courroie. Quand elle est usée, on la remplace. | Question a ghoul? The Manual files them with the fan belts. One does not question a fan belt, civilian. One replaces it.
-- offre2 {} Elles ont pourtant payé leur place dans cet abri. Elles ont gardé les reçus. | They did keep the receipts, though.
-- . {} Alors bonne chasse. | Happy hunting.
+Interroger des goules ? Dans le Manuel, civil, elles sont classées au même chapitre que les courroies de rechange. On n'interroge pas une courroie. Quand elle est usée, on la remplace. | Question ghouls? In the Manual, civilian, they are filed in the same chapter as the spare belts. One does not question a belt. When it wears out, one replaces it.
+- offre2 {} Elles ont pourtant payé leur place dans cet abri. Elles ont gardé les reçus. | And yet they paid for their place in that Vault. They kept the receipts.
+- . {} Alors bonne chasse. | Happy hunting, then.
 = traite
-Etes-vous certain<^e> de votre renseignement, civil ? Réfléchissez bien, car une fois entrés dans cet abri, nous n'en ressortirons plus. C'est ce que la Confrérie appelle une libération. | Are you certain? Once we go in, we will not be coming out. That is what we call a liberation.
-- gens {$PROG<14} Et que deviendront les quarante-trois personnes qui vivent là-dedans ? | What about the forty-three people who live in there?
-- traite_ok {$BOS:=3; $PROG!=14?15; caps 1000; give 17 1; xp 1000; karma -30; vanish} J'en suis certain<^e>. Où est-ce que je retire mon armure ? | Certain. Where's the armory?
-- offre2 {} Attendez, je dois encore réfléchir. | Wait.
+Etes-vous certain<^e> de votre renseignement, civil ? Réfléchissez bien, car une fois entrés dans cet abri, nous n'en ressortirons plus. C'est ce que la Confrérie appelle une libération. | Are you certain of your information, civilian? Think carefully, because once we have gone into that Vault, we will not be coming out again. It is what the Brotherhood calls a liberation.
+- gens {$PROG<14} Et que deviendront les gens qui vivent là-dedans ? | And what will happen to the people who live in there?
+- traite_ok {$BOS:=3; $PROG!=14?15; caps 1000; give 17 1; xp 1000; karma -30; vanish} J'en suis certain<^e>. Où est-ce que je retire mon armure ? | Certain. Where do I pick up my armor?
+- offre2 {} Attendez, je dois encore réfléchir. | Wait, I still have to think.
 = traite_ok
-Au nom de la Confrérie, merci, civil. Le savoir de cet abri est désormais en sécurité, puisque plus personne ne pourra s'en servir. Quant à ses habitants, nous les avons invités à aller respirer l'air pur. Voici vos mille dollars et votre armure. | Thank you, civilian. This Vault's knowledge is now safe: nobody will ever be able to use it. Its residents have been invited to enjoy the fresh air.
-? {$PROG=14} Au nom de la Confrérie, merci, civil. Nous avons trouvé quarante-trois occupants, tous couchés, et pas un seul n'a protesté. Mes hommes ont salué leur discipline. Ce savoir est désormais en sécurité : il ne reste personne pour venir le réclamer. | Thank you, civilian. Forty-three occupants, and not one complaint. Our men were impressed by the discipline. This knowledge is now safe: nobody will be coming to claim it.
-- . {} C'est lourd, une armure de combat. | Combat armor sure is heavy.
+Au nom de la Confrérie, merci, civil. Le savoir de cet abri est désormais en sécurité, puisque plus personne ne pourra s'en servir. Quant à ses habitants, nous les avons invités à aller respirer l'air pur. Voici vos mille dollars et votre armure. | On behalf of the Brotherhood, thank you, civilian. This Vault's knowledge is safe from now on, since nobody will be able to use it anymore. As for its residents, we invited them to go and breathe some fresh air. Here are your thousand dollars and your armor.
+? {$PROG=14} Au nom de la Confrérie, merci, civil. Nous avons trouvé quarante-trois occupants, tous couchés, et pas un seul n'a protesté. Mes hommes ont salué leur discipline. Ce savoir est désormais en sécurité : il ne reste personne pour venir le réclamer. | On behalf of the Brotherhood, thank you, civilian. We found forty-three occupants, all of them in bed, and not one of them protested. My men saluted their discipline. This knowledge is safe from now on: there is nobody left to come and claim it.
+- . {} C'est lourd, une armure de combat. | It's heavy, combat armor.
+- . {} [Compter l'argent sans regarder la trappe.] | [Count the money without looking at the hatch.]
 = gens
-Ces personnes figurent à l'inventaire, dans la colonne "divers". Nous les inviterons d'abord à sortir. Si elles refusent, le Manuel prévoit une seconde invitation, au lance-flammes. | They're on the inventory, under "miscellaneous". We will invite them to leave. If they decline, the Manual provides for a second invitation. A warmer one.
-- assaut {$PLAN:=2; karma -100} Passez tout de suite à la seconde. J'entre devant. [Prendre l'abri d'assaut.] | Skip the first one. I'll lead the way. [Storm the Vault.]
-- traite_ok {$BOS:=3; $PROG!=14?15; caps 1000; give 17 1; xp 1000; karma -30; vanish} La première invitation suffira. Le renseignement est sûr. | The first one will do.
-- offre2 {} Laissez-moi y réfléchir. | I need to think about it.
+Ces personnes figurent à l'inventaire, dans la colonne "divers". Nous les inviterons d'abord à sortir. Si elles refusent, le Manuel prévoit une seconde invitation, au lance-flammes. | These people are listed in the inventory, in the "miscellaneous" column. We will first invite them to leave. If they refuse, the Manual provides for a second invitation, with a flamethrower.
+- assaut {$PLAN:=2; karma -100} Passez tout de suite à la seconde. J'entre devant. [Prendre l'abri d'assaut.] | Go straight to the second one. I'll go in first. [Storm the Vault.]
+- traite_ok {$BOS:=3; $PROG!=14?15; caps 1000; give 17 1; xp 1000; karma -30; vanish} La première invitation suffira. Le renseignement est sûr. | The first invitation will be enough. The information is good.
+- offre2 {} Au lance-flammes ? Alors j'ai besoin de temps. | With a flamethrower? Then I need some time.
 = assaut
-Il pose sa main sur ton épaule, et ton épaule descend de trois centimètres. "Voilà enfin un civil qui comprend la paix. Votre objectif est leur dirigeante : tuez-la, et nous nous occuperons des autres. Vous entrerez en tête de l'escouade. C'est un grand honneur, et c'est aussi beaucoup plus prudent pour nous." | He lays a hand on your shoulder, which sinks an inch. "At last, a civilian who understands peace. Kill their Overseer, and we'll handle the rest. You go first: it's an honor, and it's safer for us."
+Il pose sa main sur ton épaule, et ton épaule descend de trois centimètres. "Voilà enfin un civil qui comprend la paix. Votre objectif est leur dirigeante : tuez-la, et nous nous occuperons des autres. Vous entrerez en tête de l'escouade. C'est un grand honneur, et c'est aussi beaucoup plus prudent pour nous." | He lays his hand on your shoulder, and your shoulder sinks an inch. "At last, a civilian who understands peace. Your objective is their Overseer: kill her, and we will take care of the others. You will go in at the head of the squad. It is a great honor, and it is also a good deal safer for us."
 - . {charge} [Donner l'assaut.] | [Attack.]
 = assaut2
-Leur dirigeante est toujours en vie, civil. Tant qu'elle respire, l'abri ne se rendra pas, et le Manuel m'interdit d'écrire "mission accomplie". | Their Overseer is still alive. The Manual calls that "an open file".
-- . {} J'y retourne. | I'm on it.
+Leur dirigeante est toujours en vie, civil. Tant qu'elle respire, l'abri ne se rendra pas, et le Manuel m'interdit d'écrire "mission accomplie". | Their Overseer is still alive, civilian. As long as she is breathing, the Vault will not surrender, and the Manual forbids me to write "mission accomplished."
+- . {} J'y retourne. | I'm going back in.
 = prise {$PLAN:=7; caps 1500; give 239 1; xp 2500}
-Il regarde le couloir, puis ses bottes. "Quarante-trois ennemis du savoir, et pas un seul qui ait su se servir d'une arme. C'est bien ce qui les rendait si dangereux : on ne se serait jamais méfié d'eux." Il te remet quinze cents dollars et une armure à ta taille. Elle était déjà prête. | He looks down the corridor, then at his boots. "Forty-three enemies of knowledge, and not one of them could shoot. That's exactly what made them so dangerous." He hands you a suit of armor in your size. It was already waiting.
-- prise_fin {} Comment connaissiez-vous ma taille d'avance ? | You had my size ready?
-- . {} Eh bien, c'est fait. | It's done.
+Il regarde le couloir, puis ses bottes. "Quarante-trois ennemis du savoir, et pas un seul qui ait su se servir d'une arme. C'est bien ce qui les rendait si dangereux : on ne se serait jamais méfié d'eux." Il te remet quinze cents dollars et une armure à ta taille. Elle était déjà prête. | He looks at the corridor, then at his boots. "Forty-three enemies of knowledge, and not one of them knew how to use a weapon. That is precisely what made them so dangerous: nobody would ever have suspected them." He hands you fifteen hundred dollars and a suit of armor in your size. It was already waiting.
+- prise_fin {} Comment connaissiez-vous ma taille d'avance ? | How did you know my size in advance?
+- . {} Eh bien, c'est fait. | Well, it's done.
 = prise_fin
-Nous ne la connaissions pas. Mais dans chaque région, civil, nous finissons par rencontrer quelqu'un comme vous. Alors nous emportons toujours trois armures : une petite, une moyenne et une grande. | There's someone like you in every village. We always bring three: small, medium and large.
-- . {} [Prendre l'armure et partir.] | ...
+Nous ne la connaissions pas. Mais dans chaque région, civil, nous finissons par rencontrer quelqu'un comme vous. Alors nous emportons toujours trois armures : une petite, une moyenne et une grande. | We did not know it. But in every region, civilian, we end up meeting somebody like you. So we always bring three suits of armor: a small, a medium and a large.
+- . {} [Prendre l'armure et partir.] | [Take the armor and leave.]
 = vol {}
-La Confrérie ne vole pas, civil. Il lui arrive seulement de mettre à l'abri des objets mal rangés. Tous leurs micros dépendent d'une seule pièce, le Coeur d'écoute. Rapportez-la-moi, et vous toucherez douze cents dollars. Bien entendu, cette conversation n'a jamais eu lieu. | The Brotherhood does not steal, civilian. It gives a home to things left lying around. Bring us the Listening Core, the part that runs all their microphones. Twelve hundred dollars, and this conversation never took place.
-- vol_ou {} Et où est-ce que je le trouve, ce Coeur ? | And where do I find it?
+La Confrérie ne vole pas, civil. Il lui arrive seulement de mettre à l'abri des objets mal rangés. Tous leurs micros dépendent d'une seule pièce, le Coeur d'écoute. Rapportez-la-moi, et vous toucherez douze cents dollars. Bien entendu, cette conversation n'a jamais eu lieu. | The Brotherhood does not steal, civilian. It merely happens to give shelter to things that were left lying around. All their microphones depend on a single part, the Listening Core. Bring it to me, and you will receive twelve hundred dollars. Naturally, this conversation never took place.
+- vol_ou {} Et où est-ce que je le trouve, ce Coeur ? | And where do I find this Core?
 - vol_ok {$PLAN:=1} Quelle conversation ? | What conversation?
-- offre2 {} Parlons plutôt d'autre chose. | Let's talk about something else.
+- offre2 {} Je préfère m'en tenir à l'adresse. | I'd rather stick to the address.
 = vol_ou
-Dans une console, au niveau scientifique de l'abri. D'après mes appareils, il bat comme un vrai coeur. Mon scribe prétend que c'est une image. Dans le doute, portez-le avec douceur. | Inside a console, on the science level. My instruments say it beats. My scribe says that's a figure of speech. I prefer my instruments.
-- vol_ok {$PLAN:=1} D'accord, je m'en charge. | I'll take care of it.
-- offre2 {} C'est trop risqué pour moi. | Too risky.
+Dans une console, au niveau scientifique de l'abri. D'après mes appareils, il bat comme un vrai coeur. Mon scribe prétend que c'est une image. Dans le doute, portez-le avec douceur. | Inside a console, on the Vault's science level. According to my instruments, it beats like a real heart. My scribe claims that is a figure of speech. When in doubt, carry it gently.
+- vol_ok {$PLAN:=1} D'accord, je m'en charge. | All right, I'll take care of it.
+- offre2 {} C'est trop risqué pour moi. | That's too risky for me.
 = vol_ok
-Qu'une chose soit bien claire, civil : si vous êtes pris<^e>, la Confrérie ne vous a jamais vu<^e>. Et si vous réussissez, le rapport dira que c'est elle qui a trouvé le Coeur. | If you get caught, we don't know you. If you succeed, we're the ones who found it.
-- retour {iq 0} Au moins, l'honneur est sauf. | Honor is safe.
+Qu'une chose soit bien claire, civil : si vous êtes pris<^e>, la Confrérie ne vous a jamais vu<^e>. Et si vous réussissez, le rapport dira que c'est elle qui a trouvé le Coeur. | Let one thing be quite clear, civilian: if you are caught, the Brotherhood has never seen you. And if you succeed, the report will say that the Brotherhood found the Core.
+- retour {iq 0} Au moins, l'honneur est sauf. | Honor is safe, at least.
+- . {iq 0} Quel paladin ? Je n'ai vu personne. | What paladin? I didn't see anybody.
 = coeur
-Il le prend dans ses gants d'acier, comme un nouveau-né. Le scribe propose de l'allumer, pour comprendre comment il marche. "Comprendre", répond Durance, "c'est toujours comme ça que les ennuis commencent." On range le Coeur dans une boîte, et la boîte dans une boîte plus grande. | He holds it like a newborn. The scribe suggests turning it on, to understand it. "Understanding," says Durance, "is always how it starts." The Core goes into a box, and the box goes into another.
-- . {} Il vous écoute encore, vous savez. | It's still listening, you know.
+Il le prend dans ses gants d'acier, comme un nouveau-né. Le scribe propose de l'allumer, pour comprendre comment il marche. "Comprendre", répond Durance, "c'est toujours comme ça que les ennuis commencent." On range le Coeur dans une boîte, et la boîte dans une boîte plus grande. | He takes it in his steel gloves like a newborn baby. The scribe suggests turning it on, to understand how it works. "Understanding," answers Durance, "is always how trouble begins." The Core is put away in a box, and the box in a bigger box.
+- . {} Il vous écoute encore, vous savez. | It's still listening to you, you know.
 = piege
-"Vous êtes <un véritable ami^une véritable amie> de l'humanité, civil. Voici ce que nous vous devions." Les paladins descendent un par un dans la trappe, en chantant. Derrière le dernier, elle se referme toute seule, et le verrou claque. Le chant continue, un peu étouffé. | "You are a friend of mankind. Here is your due." They climb down one by one, singing. After the last one, the hatch closes by itself. The singing goes on, slightly muffled.
-- . {} Ils ont de belles voix. | Lovely voices.
+"Vous êtes <un véritable ami^une véritable amie> de l'humanité, civil. Voici ce que nous vous devions." Les paladins descendent un par un dans la trappe, en chantant. Derrière le dernier, elle se referme toute seule, et le verrou claque. Le chant continue, un peu étouffé. | "You are a true friend of mankind, civilian. Here is what we owed you." The paladins climb down through the hatch one by one, singing. Behind the last of them it closes by itself, and the bolt slams home. The singing goes on, a little muffled.
+- . {} Ils ont de belles voix. | They have lovely voices.
+- . {} [S'éloigner avant le deuxième couplet.] | [Walk away before the second verse.]
 = site6
-Bonne nouvelle, civil ! Le quartier général a retrouvé notre trace, et il glisse chaque jour un ordre sous la porte. Hier, il fallait compter les rivets. Aujourd'hui, il faut oublier le résultat. Je sers depuis vingt-six ans, et jamais le commandement n'avait été aussi clair. | Civilian! Headquarters has found us. They slide one order a day under the door. Yesterday: count the rivets. Today: forget the total. Command has never been so clear.
+Bonne nouvelle, civil ! Le quartier général a retrouvé notre trace, et il glisse chaque jour un ordre sous la porte. Hier, il fallait compter les rivets. Aujourd'hui, il faut oublier le résultat. Je sers depuis vingt-six ans, et jamais le commandement n'avait été aussi clair. | Good news, civilian! Headquarters has found us again, and every day it slips an order under the door. Yesterday, we were to count the rivets. Today, we are to forget the total. I have been serving for twenty-six years, and Command had never been so clear.
 - site6_porte {} Vous savez que cette porte se ferme de l'extérieur ? | You know that door locks from the outside?
-- site6_vrai {} Ce n'est pas le quartier général. C'est une expérience, et vous êtes les rats. | It's an experiment. You're the rats.
-- . {} Continuez comme ça, paladin. | Carry on, paladin.
+- site6_vrai {} Ce n'est pas le quartier général. C'est une expérience, et vous êtes les rats. | That's not headquarters. It's an experiment, and you're the rats.
+- . {} Continuez comme ça, paladin. | Keep it up, Paladin.
 = site6_porte
-Naturellement. A l'intérieur, il n'y a que nous, et nous sommes dignes de confiance. C'est donc bien de l'extérieur qu'il fallait mettre le verrou. | Naturally. We are on the inside. So it's the outside that needs locking up.
-- site6_vrai {} C'est une expérience, Durance. On vous étudie. | It's an experiment, Durance.
-- . {} Je n'ai rien à répondre à ça. | Flawless.
+Naturellement. A l'intérieur, il n'y a que nous, et nous sommes dignes de confiance. C'est donc bien de l'extérieur qu'il fallait mettre le verrou. | Naturally. Inside there is only us, and we can be trusted. So the outside was indeed the place to put the lock.
+- site6_vrai {} C'est une expérience, Durance. On vous étudie. | It's an experiment, Durance. You're being studied.
+- . {} Je n'ai rien à répondre à ça. | I have no answer to that.
 = site6_vrai
-Il réfléchit longtemps. Dans le silence, on entend ronronner les moteurs de l'armure. "C'est impossible, civil. Si on nous avait enfermés pour une expérience, on nous aurait donné l'ordre d'être enfermés." | He thinks it over. You can hear the armor thinking too. "If that were true, there would be an order about it."
-- . {} Repos, paladin. | At ease, paladin.
+Il réfléchit longtemps. Dans le silence, on entend ronronner les moteurs de l'armure. "C'est impossible, civil. Si on nous avait enfermés pour une expérience, on nous aurait donné l'ordre d'être enfermés." | He thinks for a long time. In the silence you can hear the motors of the armor purring. "That is impossible, civilian. If we had been locked up for an experiment, we would have been given the order to be locked up."
+- . {} Repos, paladin. | At ease, Paladin.
 = leurre {$BOS:=4; xp 700; karma 10; vanish}
-Un village abandonné du jour au lendemain, sans raison apparente, avec un abri en dessous ? Mais oui, tout concorde ! Escouade, en marche, et prenez les pelles ! Merci, civil. Nous en avons pour un mois. Peut-être deux, selon la profondeur. | An abandoned village, for no apparent reason? That's exactly what a Vault would do. Squad, move out! We'll be back in a month. Or two, depending on the depth.
-- . {} Et surtout, creusez bien au fond. | Dig all the way down.
+Un village abandonné du jour au lendemain, sans raison apparente, avec un abri en dessous ? Mais oui, tout concorde ! Escouade, en marche, et prenez les pelles ! Merci, civil. Nous en avons pour un mois. Peut-être deux, selon la profondeur. | A village abandoned overnight, for no apparent reason, with a Vault underneath? Why yes, it all fits! Squad, move out, and bring the shovels! Thank you, civilian. This will take us a month. Perhaps two, depending on the depth.
+- . {} Et surtout, creusez bien au fond. | And be sure to dig all the way down.
 = leurre_non
-C'est impossible. Mon scribe a déjà creusé à Bonne-Entente. Il n'y a pas trouvé d'abri, il y a trouvé soixante et un corps, et depuis, il ne dort plus. Il faudra chercher mieux que ça, civil. | My scribe already dug there. He found sixty-one bodies and he no longer sleeps. Try harder, civilian.
-- offre2 {} Laissez-moi réfléchir encore un peu. | Let me think.
+C'est impossible. Mon scribe a déjà creusé à Bonne-Entente. Il n'y a pas trouvé d'abri, il y a trouvé soixante et un corps, et depuis, il ne dort plus. Il faudra chercher mieux que ça, civil. | Impossible. My scribe has already dug at Harmony. He did not find a Vault there, he found sixty-one bodies, and he hasn't slept since. You will have to do better than that, civilian.
+- offre2 {} Laissez-moi réfléchir encore un peu. | Let me think a little more.
 - . {} Au temps pour moi. | My mistake.
 = leurre_rate
 Il pose sa main sur l'appareil, et la tienne se retrouve coincée dessous. "Ce détecteur se règle à l'armurerie, civil, par un frère qualifié. Si vous vouliez savoir où se trouve l'abri, il ne vous l'aurait pas dit : vous le teniez à l'envers." | He puts his hand on the device, and yours ends up trapped underneath. "That detector is adjusted at the armory, civilian, by a qualified brother. If you were hoping to find out where the Vault is, it wouldn't have told you: you were holding it upside down."
 - offre2 {} Je voulais seulement le dépoussiérer. | I was only dusting it.
 - . {} Rendez-moi ma main, s'il vous plaît. | May I have my hand back, please?
 = caisse {$BOS:=5; xp 1000; caps 500; karma 20; vanish}
-Il fait sauter les scellés, ouvre la caisse et reste longtemps immobile. "Il y en a quatre mille. Coniques, en carton, avec un élastique." Il referme le couvercle avec un profond respect. "Le Manuel les classera comme casques légers, de fonction inconnue. La mission est accomplie. Escouade, on rentre !" | He opens the crate and stands still for a long time. "Four thousand units. Conical. With an elastic band." He closes it with reverence. "The Manual will list them as light helmets, function unknown. Mission accomplished."
-- . {} N'en portez jamais deux à la fois. | Never wear two at once.
+Il fait sauter les scellés, ouvre la caisse et reste longtemps immobile. "Il y en a quatre mille. Coniques, en carton, avec un élastique." Il referme le couvercle avec un profond respect. "Le Manuel les classera comme casques légers, de fonction inconnue. La mission est accomplie. Escouade, on rentre !" | He breaks the seals, opens the crate and stands still for a long time. "There are four thousand of them. Conical, made of cardboard, with an elastic band." He closes the lid again with deep respect. "The Manual will list them as light helmets, function unknown. The mission is accomplished. Squad, we're going home!"
+- . {} N'en portez jamais deux à la fois. | Never wear two of them at the same time.
 = retour
-Vous revoilà, civil. Nous cherchons toujours cet abri. Quelque chose vous serait-il revenu en mémoire ? | Civilian. Has your memory come back?
-? {x(global_var(565) >= 4)} Civil, j'ai reçu un message du frère Matthew, de San Francisco. Il dit que vous lui avez rapporté des plans, et il reconnaît y avoir jeté un oeil. Un membre de la Confrérie, LIRE des plans ! Je ne lui ai pas répondu. Mais j'ai relu son message trois fois. Il a l'air content. | Civilian. I had a message from San Francisco. Matthew. He says you brought him some plans, and that he took a look at them. A paladin, READING plans. I didn't reply. I reread the message.
-% Est-ce que ce sera tout, civil ? | Is that all, civilian?
+Vous revoilà, civil. Nous cherchons toujours cet abri. Quelque chose vous serait-il revenu en mémoire ? | You again, civilian. We are still looking for that Vault. Has something come back to you?
+? {x(global_var(565) >= 4)} Civil, j'ai reçu un message du frère Matthew, de San Francisco. Il dit que vous lui avez rapporté des plans, et il reconnaît y avoir jeté un oeil. Un membre de la Confrérie, LIRE des plans ! Je ne lui ai pas répondu. Mais j'ai relu son message trois fois. Il a l'air content. | Civilian, I received a message from Brother Matthew, in San Francisco. He says you brought him some plans, and he admits to having taken a look at them. A member of the Brotherhood, READING plans! I did not answer him. But I reread his message three times. He sounds happy.
+% Est-ce que ce sera tout, civil ? | Will that be all, civilian?
 - rappel {&DOCTR=1; &SILENC=0; $BOS<3; $BOS:=10; xp 1200; karma 25; vanish} J'apporte un ordre du Conseil : on n'enfonce plus les portes des autres. | I bring an order from the Council: we don't break down other people's doors anymore.
-- caution {&ALDNON=1; &ACCRE=1; &VALDRI=0; &DURAN=0} Aldric refuse de voter pour mon accréditation. Un ordre de vous suffirait. | Aldric won't vote. One order from you would do it.
-- offre {&OFFRED=0} Et qu'est-ce que vous offrez, à qui vous donnerait l'adresse ? | And what are you offering for the address?
-- offre {&OFFRED=1} Rappelez-moi ce que vous offrez pour cet abri. | Remind me of your offer.
-- quelle {} Qu'est-ce que vous cherchez, au juste ? | What are you looking for again?
-- . {} Non, rien pour l'instant. | Not yet.
+- caution {&ALDNON=1; &ACCRE=1; &VALDRI=0; &DURAN=0} Aldric refuse de voter pour mon accréditation. Un ordre de vous suffirait. | Aldric refuses to vote for my accreditation. One order from you would be enough.
+- offre {&OFFRED=0} Et qu'est-ce que vous offrez, à qui vous donnerait l'adresse ? | And what do you offer whoever gives you the address?
+- offre {&OFFRED=1} Rappelez-moi ce que vous offrez pour cet abri. | Remind me what you're offering for that Vault.
+- quelle {} Qu'est-ce que vous cherchez, au juste ? | What are you looking for, exactly?
+- . {} Non, rien pour l'instant. | No, nothing for now.
 = fini
-La Confrérie n'oublie jamais ceux qui l'ont aidée, civil. Leur nom est classé, avec la date et le montant. | The Brotherhood never forgets its friends. It files them.
-? {$BOS=10} J'ai frappé à une porte, ce matin, comme vous me l'avez appris. Une vieille dame a ouvert, et elle m'a demandé si je venais pour l'évier. J'ai répondu que oui. Je ne sais pas réparer un évier, civil. Mais elle m'a fait du thé, et j'y retourne demain. | I knocked on a door this morning. An old lady opened. She asked if I'd come about the sink. I said yes. I don't know how to fix a sink. I'm going back tomorrow.
-? {$BOS=4; area 63} Nous sommes à quatre mètres de profondeur, et nous n'avons toujours pas trouvé l'abri. C'est excellent, civil : cela prouve qu'il est très bien caché. | Thirteen feet down and still nothing. That's excellent: it proves they're hiding extremely well.
-? {$BOS=8; area 62} L'abri est à nous, civil. J'ai demandé au scribe de compter les occupants. Il s'est arrêté à vingt et il m'a dit qu'il avait mal à la main. Je ne savais pas que l'on pouvait avoir mal à la main en comptant. | The Vault is ours. The scribe is counting the occupants. He stopped at twenty. He says his hand hurts.
-? {$BOS=3; area 62} Tout est dans des caisses, civil. Si l'humanité se montre sage pendant cent ans, nous envisagerons de lui dire que ces caisses existent. Ce qu'elles contiennent, ce sera pour les cent ans d'après. | Everything is in crates. In a hundred years, if mankind has behaved, we will consider telling it there were crates.
-- . {$BOS=10} Demandez à Ysolde. Elle doit bien avoir un joint quelque part. | Ask Ysolde. She must have a washer somewhere.
-- . {x(global_var($BOS) != 10 and global_var($BOS) != 4)} Classez-moi à la lettre A, comme "ami<^e>". | File me under F, for "friend".
+La Confrérie n'oublie jamais ceux qui l'ont aidée, civil. Leur nom est classé, avec la date et le montant. | The Brotherhood never forgets those who have helped it, civilian. Their names are on file, with the date and the amount.
+? {$BOS=10} J'ai frappé à une porte, ce matin, comme vous me l'avez appris. Une vieille dame a ouvert, et elle m'a demandé si je venais pour l'évier. J'ai répondu que oui. Je ne sais pas réparer un évier, civil. Mais elle m'a fait du thé, et j'y retourne demain. | I knocked at a door this morning, as you taught me. An old lady opened it, and she asked me if I had come about the sink. I said yes. I do not know how to fix a sink, civilian. But she made me tea, and I'm going back tomorrow.
+? {$BOS=4; area 63} Nous sommes à quatre mètres de profondeur, et nous n'avons toujours pas trouvé l'abri. C'est excellent, civil : cela prouve qu'il est très bien caché. | We are thirteen feet down, and we still haven't found the Vault. That is excellent, civilian: it proves that it is very well hidden.
+? {$BOS=8; area 62} L'abri est à nous, civil. J'ai demandé au scribe de compter les occupants. Il s'est arrêté à vingt et il m'a dit qu'il avait mal à la main. Je ne savais pas que l'on pouvait avoir mal à la main en comptant. | The Vault is ours, civilian. I asked the scribe to count the occupants. He stopped at twenty and told me his hand hurt. I did not know that counting could make a man's hand hurt.
+? {$BOS=3; area 62} Tout est dans des caisses, civil. Si l'humanité se montre sage pendant cent ans, nous envisagerons de lui dire que ces caisses existent. Ce qu'elles contiennent, ce sera pour les cent ans d'après. | Everything is in crates, civilian. If mankind behaves itself for a hundred years, we will consider telling it that these crates exist. What they contain will be for the next hundred years.
+- . {$BOS=10} Demandez à Ysolde. Elle doit bien avoir un joint quelque part. | Ask Ysolde. She must have a gasket somewhere.
+- . {x(global_var($BOS) != 10 and global_var($BOS) != 4)} Classez-moi à la lettre A, comme "ami<^e>". | File me under F, as in "friend."
 - . {} Au revoir, paladin. | Goodbye, Paladin.
 = tombe {&SILENC:=1; &ACCRE:=9; $BOS=0?1}
-Il ne se retourne pas. "Le bunker ne répond plus depuis trois jours, civil. J'ai appelé à chaque relève. Le soir, j'ai chanté ma partie, et personne n'a repris la suivante." Il se tait un moment. "On m'a parlé d'une brahmine malade, livrée par le Tribut. C'est de là que vous venez, je crois ?" | He doesn't turn around. "The bunker isn't answering. Three days. I've called at every watch. I sang my part, and nobody picked up the next one." A pause. "Somebody mentioned a brahmin. Do you come from Tribute, civilian?"
-- tombe_vrai {} Oui. C'est moi qui ai fait livrer cette brahmine. | Yes. I had it delivered.
-- tombe_faux {karma -5} Je n'y ai jamais mis les pieds. [Mentir.] | Never set foot there. [Lie.]
+Il ne se retourne pas. "Le bunker ne répond plus depuis trois jours, civil. J'ai appelé à chaque relève. Le soir, j'ai chanté ma partie, et personne n'a repris la suivante." Il se tait un moment. "On m'a parlé d'une brahmine malade, livrée par le Tribut. C'est de là que vous venez, je crois ?" | He doesn't turn around. "The bunker has not answered for three days, civilian. I have called at every watch. In the evening I sang my part, and nobody came in with the next one." He is silent for a moment. "I was told about a sick brahmin, delivered by Tribute. That is where you come from, I believe?"
+- tombe_vrai {} Oui. C'est moi qui ai fait livrer cette brahmine. | Yes. I'm the one who had that brahmin delivered.
+- tombe_faux {karma -5} Je n'y ai jamais mis les pieds. [Mentir.] | I've never set foot there. [Lie.]
 - offre {l0=1} Et pour l'abri que vous cherchez, votre offre tient toujours ? | And about that Vault you're looking for, does your offer still stand?
 - quelle {l0=0} Et vous, qu'est-ce que vous cherchez, par ici ? | And you, what are you looking for around here?
 - . {} Je vous laisse, paladin. | I'll leave you alone, Paladin.
 = tombe_vrai
-Il enlève son casque et te regarde sans rien dire, puis il le remet. "Merci de me l'avoir dit, civil. La plupart des gens mentent. Il faut enquêter pendant des semaines, et à la fin, on doit quand même les tuer. Le Manuel est très clair sur ce qui vient maintenant. Avez-vous quelque chose à ajouter ?" | He takes off his helmet and looks at you without a word, then puts it back on. "Thank you for telling me, civilian. Most people lie. There has to be an inquiry, for weeks, and in the end they still have to be killed. The Codex is very clear about what comes next. Have you anything to add?"
+Il enlève son casque et te regarde sans rien dire, puis il le remet. "Merci de me l'avoir dit, civil. La plupart des gens mentent. Il faut enquêter pendant des semaines, et à la fin, on doit quand même les tuer. Le Manuel est très clair sur ce qui vient maintenant. Avez-vous quelque chose à ajouter ?" | He takes off his helmet and looks at you without saying anything, then puts it back on. "Thank you for telling me, civilian. Most people lie. It takes weeks of inquiries, and in the end they still have to be killed. The Manual is very clear about what comes next. Have you anything to add?"
 - . {m7:=1; fight} Non. Finissons-en. [Se battre.] | No. Let's get it over with. [Fight.]
-~ tombe_paix/tombe_guerre 14 -20 {} Le Tribut vous donnait une bête par mois, ou un enfant. Est-ce que le Manuel en parle ? | Tribute gave you an animal every month, or else a child. Does the Codex mention that?
+~ tombe_paix/tombe_guerre 14 -20 {} Le Tribut vous donnait une bête par mois, ou un enfant. Est-ce que le Manuel en parle ? | Tribute gave you an animal every month, or else a child. Does the Manual mention that?
 = tombe_paix {xp 600}
-La main posée sur son arme ne bouge plus. "Un enfant", répète-t-il. "On nous disait : une recrue." Il regarde longtemps vers le sud. "Le seul exemplaire du Manuel était au bunker. Je ne peux donc pas vérifier la procédure. Partez, civil, avant que je m'en souvienne." | The hand resting on his weapon goes still. "A child," he repeats. "They told us: a recruit." He looks south for a long time. "The only copy of the Codex was in the bunker. So I can't check the procedure. Go, civilian, before I remember it."
-- . {} [Partir sans rien ajouter.] | [Leave without another word.]
+La main posée sur son arme ne bouge plus. "Un enfant", répète-t-il. "On nous disait : une recrue." Il regarde longtemps vers le sud. "Le seul exemplaire du Manuel était au bunker. Je ne peux donc pas vérifier la procédure. Partez, civil, avant que je m'en souvienne." | The hand resting on his weapon stops moving. "A child," he repeats. "They told us: a recruit." He looks south for a long time. "The only copy of the Manual was in the bunker. So I cannot check the procedure. Go, civilian, before I remember it."
+- . {} [Partir sans rien ajouter.] | [Leave without adding anything.]
 = tombe_guerre
-"Le Manuel dit que les plaintes se déposent par écrit, civil." Il abaisse sa visière. "Et le bureau est fermé." | "The Codex says complaints must be filed in writing, civilian." He lowers his visor. "And the office is closed."
+"Le Manuel dit que les plaintes se déposent par écrit, civil." Il abaisse sa visière. "Et le bureau est fermé." | "The Manual says that complaints are to be filed in writing, civilian." He lowers his visor. "And the office is closed."
 - . {m7:=1; fight} [Se battre.] | [Fight.]
 = tombe_faux
-"Bien", dit-il, et il le note. "Nous étions quatorze au bunker, et nous sommes quatre ici. Cela suffit pour continuer la mission." Il recompte sur ses doigts d'acier. Il trouve encore quatre, et ça n'a pas l'air de l'aider. | "Good." He writes it down. "There were fourteen of us in the bunker and four here. So there's a majority in favor of carrying on." He seems to be working it out again. The numbers are right, and it doesn't help.
-- retour {iq 0} Je voulais aussi parler d'autre chose. | There's something else I wanted to talk about.
+"Bien", dit-il, et il le note. "Nous étions quatorze au bunker, et nous sommes quatre ici. Cela suffit pour continuer la mission." Il recompte sur ses doigts d'acier. Il trouve encore quatre, et ça n'a pas l'air de l'aider. | "Good," he says, and writes it down. "There were fourteen of us at the bunker, and there are four of us here. That is enough to carry on the mission." He counts again on his steel fingers. He gets four again, and it doesn't seem to help him.
+- retour {iq 0} Vous êtes encore quatre pour chanter, paladin. | There are still four of you to sing, Paladin.
 - . {} Bon courage, paladin. | Good luck, Paladin.
 = accre {&ACCRE=0?1}
-Il lève la main. "Pas un mot de plus, civil ! Venant d'un inconnu, un renseignement n'est qu'une rumeur, et la Confrérie ne prend pas un abri sur une rumeur. Faites-vous d'abord accréditer par le Conseil. Voyez l'Ancien Hautmont, il vous faudra quatre voix. Et méfiez-vous d'Aldric : il a déjà demandé qu'on vous raccompagne dehors. Les pieds devant." | He raises a hand, which moves some air. "Not another word, civilian. I'm not able to hear it. Information from a stranger is a rumor, and the Brotherhood does not liberate rumors. Get yourself accredited. You need Elder Hautmont, and four votes. I warn you: Aldric has already asked to have you escorted out. Feet first."
-- accre2 {} Et vous, vous voteriez pour moi ? | And how do you vote?
-- . {} Quatre voix. D'accord, je vais les trouver. | Four votes.
+Il lève la main. "Pas un mot de plus, civil ! Venant d'un inconnu, un renseignement n'est qu'une rumeur, et la Confrérie ne prend pas un abri sur une rumeur. Faites-vous d'abord accréditer par le Conseil. Voyez l'Ancien Hautmont, il vous faudra quatre voix. Et méfiez-vous d'Aldric : il a déjà demandé qu'on vous raccompagne dehors. Les pieds devant." | He raises his hand. "Not another word, civilian! Coming from a stranger, information is only a rumor, and the Brotherhood does not take a Vault on a rumor. Get yourself accredited by the Council first. See Elder Hautmont, you will need four votes. And beware of Aldric: he has already asked for you to be escorted out. Feet first."
+- accre2 {} Et vous, vous voteriez pour moi ? | And you, would you vote for me?
+- . {} Quatre voix. D'accord, je vais les trouver. | Four votes. All right, I'll find them.
 = accre2
-"Un paladin en campagne ne vote pas, civil. Il obéit au résultat." Il compte sur ses doigts. "Allez voir Berthe, qui tient les vivres, Guibert, qui forme les recrues, Mélisande, qui garde les archives, et Ysolde, qui s'occupe des saisies. Aucun des quatre ne supporte les trois autres. C'est ce qui maintient l'équilibre." | "I'm on campaign. I don't vote, I obey the result." A silence. "Berthe holds the supplies, Guibert the recruits, Mélisande the archives, Ysolde the seizures. None of them can stand the other three. That's what holds the bunker up."
-- retour {iq 0} Je voulais aussi parler d'autre chose. | There's something else I wanted to talk about.
-- . {} Je vais aller les voir un par un. | I'll see them one at a time.
+"Un paladin en campagne ne vote pas, civil. Il obéit au résultat." Il compte sur ses doigts. "Allez voir Berthe, qui tient les vivres, Guibert, qui forme les recrues, Mélisande, qui garde les archives, et Ysolde, qui s'occupe des saisies. Aucun des quatre ne supporte les trois autres. C'est ce qui maintient l'équilibre." | "A paladin in the field does not vote, civilian. He obeys the result." He counts on his fingers. "Go and see Berthe, who keeps the supplies, Guibert, who trains the recruits, Mélisande, who guards the archives, and Ysolde, who deals with seizures. Not one of the four can stand the other three. That is what keeps things in balance."
+- retour {iq 0} Et moi qui venais seulement donner une adresse. | And all I came to do was give you an address.
+- . {} Je vais aller les voir un par un. | I'll go and see them one by one.
 = accre_dit
 Quatre voix du Conseil, civil, et c'est l'Ancien Hautmont qui les compte, au bunker. Berthe, Guibert, Mélisande et Ysolde peuvent voter pour vous. Aldric aussi, en théorie, mais la dernière fois qu'il a voté pour quelqu'un, c'était pour lui-même. | Four votes from the Council, civilian, and it's Elder Hautmont who counts them, in the bunker. Berthe, Guibert, Mélisande and Ysolde can vote for you. So can Aldric, in theory, but the last time he voted for somebody, it was himself.
-- retour {} C'est noté. Parlons d'autre chose. | Noted. Let's talk about something else.
-- . {} Je m'en occupe. | I'm on it.
+- retour {} Alors j'oublie Aldric. | Then I'll forget about Aldric.
+- . {} Je m'en occupe. | I'll take care of it.
 = rappel
-Il écoute l'ordre au garde-à-vous, puis il s'assoit, et le banc s'affaisse. "Alors, on rentre, et sans rien. ... Ca fait vingt-six ans que je cherche une porte à enfoncer, civil." Il retire son casque. Il a les cheveux gris, et la marque du casque tout autour du front. "Dites-moi. Comment fait-on, pour frapper ?" | He takes the order standing, then sits down. So does the bench. "We're going home. With nothing. ... Twenty-six years I've been looking for a door to break down." He takes off his helmet. His hair is gray, with the mark of the helmet all the way around. "How does one knock?"
-- . {} Doucement. Et ensuite, on attend. | Gently. And then you wait.
+Il écoute l'ordre au garde-à-vous, puis il s'assoit, et le banc s'affaisse. "Alors, on rentre, et sans rien. ... Ca fait vingt-six ans que je cherche une porte à enfoncer, civil." Il retire son casque. Il a les cheveux gris, et la marque du casque tout autour du front. "Dites-moi. Comment fait-on, pour frapper ?" | He listens to the order standing at attention, then he sits down, and the bench sags. "So we're going home, and with nothing. ... For twenty-six years I've been looking for a door to break down, civilian." He takes off his helmet. His hair is gray, and the helmet has left a mark all around his forehead. "Tell me. How does one go about knocking?"
+- . {} Doucement. Et ensuite, on attend. | Gently. And after that, you wait.
+- . {} Commencez par une porte que vous connaissez. | Start with a door you know.
 = caution
-"Un ordre, cela se mérite. Aldric et moi, nous avons fait nos classes ensemble. Je ne vais pas lui forcer la main pour quelqu'un que je connais depuis un quart d'heure." Il baisse la voix. "Mais il y a un camp de pillards, au Relais, qui vole les vivres de mon bunker. Débarrassez-nous d'eux, par la force ou autrement, et vous aurez votre ordre." | "An order has to be earned, civilian. Aldric and I trained together. I'm not going to bend him for somebody I've known a quarter of an hour." He lowers his voice, and the floor with it. "There's a raider camp at the Relay. It's starving my bunker. Settle that, any way you please, and he'll have his order."
-- caution_ok {x(global_var(694) == 3 or global_var(694) == 4)} Le Relais ? C'est déjà réglé, paladin. | It's already settled.
-~ caution_ok/caution_non 14 -30 {} Vous le connaissez depuis vos classes. Et s'il se trompait déjà, à l'époque ? | What if he's been wrong ever since you trained together?
-- . {area $A_RL} Le Relais, donc. Je m'en occupe. | The Relay.
+"Un ordre, cela se mérite. Aldric et moi, nous avons fait nos classes ensemble. Je ne vais pas lui forcer la main pour quelqu'un que je connais depuis un quart d'heure." Il baisse la voix. "Mais il y a un camp de pillards, au Relais, qui vole les vivres de mon bunker. Débarrassez-nous d'eux, par la force ou autrement, et vous aurez votre ordre." | "An order has to be earned. Aldric and I went through training together. I am not going to force his hand for somebody I've known for a quarter of an hour." He lowers his voice. "But there is a raider camp, at the Relay, that has been stealing my bunker's supplies. Rid us of them, by force or otherwise, and you will have your order."
+- caution_ok {x(global_var(694) == 3 or global_var(694) == 4)} Le Relais ? C'est déjà réglé, paladin. | The Relay? That's already been settled, Paladin.
+~ caution_ok/caution_non 14 -30 {} Vous le connaissez depuis vos classes. Et s'il se trompait déjà, à l'époque ? | You've known him since training. And what if he was already wrong back then?
+- . {area $A_RL} Le Relais, donc. Je m'en occupe. | The Relay, then. I'll take care of it.
 = caution_ok {&DURAN:=1; xp 300}
-Il écrit quelques mots sur une plaquette. L'écriture est minuscule, au bout d'un gant pareil. "Vote pour <lui^elle>. Durance." Il hésite, il ajoute : "S'il te plaît", puis il le raye, et il te tend la plaquette. | He writes a few words on a tag. The handwriting is tiny, at the end of a glove like that. "Vote for them. Durance." He hesitates, and adds: "Please." Then he crosses it out.
-- retour {iq 0} Ca se lit encore, vous savez. | You can still read it.
+Il écrit quelques mots sur une plaquette. L'écriture est minuscule, au bout d'un gant pareil. "Vote pour <lui^elle>. Durance." Il hésite, il ajoute : "S'il te plaît", puis il le raye, et il te tend la plaquette. | He writes a few words on a tag. The handwriting is tiny, at the end of a glove like that. "Vote for <him^her>. Durance." He hesitates, adds "Please," then crosses it out and holds the tag out to you.
+- retour {iq 0} Ca se lit encore, vous savez. | You can still read it, you know.
 = caution_non
-"Il se trompe depuis le premier jour, civil, et je le sais mieux que vous. C'est même pour cela que je marche toujours devant lui. Mais il me suit depuis vingt-six ans, et cela, je ne vais pas l'oublier parce que vous parlez bien." | "He's been wrong since day one. That's why I walk in front."
-- retour {iq 0} Je comprends. | I see.
+"Il se trompe depuis le premier jour, civil, et je le sais mieux que vous. C'est même pour cela que je marche toujours devant lui. Mais il me suit depuis vingt-six ans, et cela, je ne vais pas l'oublier parce que vous parlez bien." | "He has been wrong since the very first day, civilian, and I know it better than you do. It is even the reason I always walk in front of him. But he has followed me for twenty-six years, and I am not going to forget that because you talk well."
+- retour {iq 0} Je comprends. | I understand.
+- . {iq 0} Alors ce sera le Relais. | The Relay it is, then.
 + accueil
-- ton_seul {t1>=7} Vous avez déjà récité ça combien de fois, aujourd'hui ? | How many times have you said that today?
+- ton_seul {t1>=7} Vous avez déjà récité ça combien de fois, aujourd'hui ? | How many times have you recited that today?
 = ton_seul
-"Quarante fois." C'est sorti un peu trop vite. "Les gens s'en vont toujours avant la fin. J'ai demandé à mon scribe ce qui n'allait pas. D'après lui, c'est quand je dis de ne pas avoir peur : il paraît que c'est là qu'ils prennent peur." Le casque se penche vers toi. "Mais vous, civil, vous êtes resté<^e>. Quelle partie avez-vous préférée ?" | "Forty." The answer came too fast. "People leave before the end. I asked the scribe what was wrong. He said: it's the 'do not be afraid'. Apparently that's the frightening part." The helmet tilts. "You stayed. Which part did you like best?"
-- quelle {} La technologie dangereuse. De quoi s'agit-il ? | The dangerous technology. Which one?
-- . {} Le silence, juste après. | The silence, afterwards.
+"Quarante fois." C'est sorti un peu trop vite. "Les gens s'en vont toujours avant la fin. J'ai demandé à mon scribe ce qui n'allait pas. D'après lui, c'est quand je dis de ne pas avoir peur : il paraît que c'est là qu'ils prennent peur." Le casque se penche vers toi. "Mais vous, civil, vous êtes resté<^e>. Quelle partie avez-vous préférée ?" | "Forty." It came out a little too fast. "People always leave before the end. I asked my scribe what was wrong. According to him, it's when I say not to be afraid: apparently that is when they get frightened." The helmet leans toward you. "But you, civilian, you stayed. Which part did you like best?"
+- quelle {} La technologie dangereuse. De quoi s'agit-il ? | The dangerous technology. What is it?
+- . {} Le silence, juste après. | The silence, just afterward.

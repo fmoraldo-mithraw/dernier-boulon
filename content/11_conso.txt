@@ -1,37 +1,37 @@
 @ BOCONSO | Console du programme | Program console | ... | ... | none | Console | Console
-! Une grande armoire noire avec un écran vert, sous une pile de manteaux. Le curseur clignote. C'est la console du programme. | The green screen blinks. It seems to be waiting for you to get it wrong.
+! Une grande armoire noire avec un écran vert, sous une pile de manteaux. Le curseur clignote. C'est la console du programme. | A big black cabinet with a green screen, under a pile of coats. The cursor is blinking. This is the Program's console.
 * vide {$PLAN=4}
 * vide {$PROG=18}
 * mort {$PROG>=12}
 * accueil
 = accueil
-PROGRAMME BON VOISIN. "PARCE QU'IL FAUT BIEN QUE QUELQU'UN VOUS REGARDE." VEUILLEZ SAISIR VOTRE MOT DE PASSE. | GOOD NEIGHBOR PROGRAM. "BECAUSE SOMEBODY HAS TO WATCH." PASSWORD?
-- menu {m9=1} [Taper "motdepasse2".] | [password2]
-~ menu/intrus 12 -20 {} [Forcer l'accès.] | [Hack in.]
+PROGRAMME BON VOISIN. "PARCE QU'IL FAUT BIEN QUE QUELQU'UN VOUS REGARDE." VEUILLEZ SAISIR VOTRE MOT DE PASSE. | GOOD NEIGHBOR PROGRAM. "BECAUSE SOMEBODY HAS TO WATCH OVER YOU." PLEASE ENTER YOUR PASSWORD.
+- menu {m9=1} [Taper "motdepasse2".] | [Type "password2".]
+~ menu/intrus 12 -20 {} [Forcer l'accès.] | [Force access.]
 - module {$PLAN=1; m10=1; xp 300; m10:=2} [Profiter du noir pour prendre le Coeur d'écoute.] | [Take the Listening Core, in the dark.]
 ~ module/alarme 11 10 {$PLAN=1; m10=0; m1=0; s11>=40} [Neutraliser l'alarme, puis démonter le Coeur d'écoute.] | [Disarm the alarm, then remove the Core.]
 ~ module/alarme 13 -20 {$PLAN=1; m10=0; m1=0} [Démonter le Coeur d'écoute.] | [Remove the Listening Core.]
 ~ module/alerte 13 -20 {$PLAN=1; m10=0; m1=1} [Essayer encore de démonter le Coeur d'écoute.] | [Remove the Listening Core. Again.]
 - gros {iq -3; $PROG<12; $PROG:=12; xp 1500; karma 40} Gros bouton ! | Big button!
-- refus {} [Taper "Vasseur".] | [Try "Vasseur".]
+- refus {} [Taper "abri47".] | [Type "vault47".]
 - . {} [Partir.] | [Leave.]
 = module {give %COEUR 1; $PLAN:=4; xp 500}
-Le Coeur d'écoute se détache avec un petit bruit de succion, et tu le sens encore battre dans ta main. Dans la salle derrière toi, vingt personnes enlèvent leur casque au même moment et se regardent. Certaines ont l'air de se voir pour la première fois. | It comes out with a small sucking sound, still beating. Behind you, twenty people take off their headsets and look at one another. Some seem to be doing it for the first time.
+Le Coeur d'écoute se détache avec un petit bruit de succion, et tu le sens encore battre dans ta main. Dans la salle derrière toi, vingt personnes enlèvent leur casque au même moment et se regardent. Certaines ont l'air de se voir pour la première fois. | The Listening Core comes loose with a small sucking sound, and you can feel it still beating in your hand. In the room behind you, twenty people take off their headsets at the same moment and look at one another. Some of them seem to be seeing each other for the first time.
 - . {} [Partir sans courir.] | [Leave without running.]
 = alarme {m1:=1}
-UNE MAIN NON AUTORISEE A ETE DETECTEE SUR LA CONSOLE. LA SECURITE INTERVIENDRA DES QU'ELLE AURA RETROUVE SON SIFFLET. CECI EST UN PREMIER AVERTISSEMENT. | UNAUTHORIZED HAND DETECTED. SECURITY WILL BE HERE AS SOON AS IT FINDS ITS WHISTLE.
+UNE MAIN NON AUTORISEE A ETE DETECTEE SUR LA CONSOLE. LA SECURITE INTERVIENDRA DES QU'ELLE AURA RETROUVE SON SIFFLET. CECI EST UN PREMIER AVERTISSEMENT. | AN UNAUTHORIZED HAND HAS BEEN DETECTED ON THE CONSOLE. SECURITY WILL INTERVENE AS SOON AS IT HAS FOUND ITS WHISTLE. THIS IS A FIRST WARNING.
 - . {} [Retirer ta main.] | [Withdraw your hand.]
 = alerte {m1:=2; hostile}
-LA MEME MAIN A ETE DETECTEE UNE SECONDE FOIS. LE SIFFLET A ETE RETROUVE. LA SECURITE ARRIVE. | SAME HAND. WHISTLE FOUND.
+LA MEME MAIN A ETE DETECTEE UNE SECONDE FOIS. LE SIFFLET A ETE RETROUVE. LA SECURITE ARRIVE. | THE SAME HAND HAS BEEN DETECTED A SECOND TIME. THE WHISTLE HAS BEEN FOUND. SECURITY IS ON ITS WAY.
 - . {} [Retirer ta main, trop tard.] | [Withdraw your hand. Too late.]
 = vide
-AUCUN SIGNAL. LE COEUR D'ECOUTE NE REPOND PLUS. AUCUN SIGNAL. EST-CE QU'IL Y A QUELQU'UN ? | NO SIGNAL. NO SIGNAL. NO SIGNAL. IS ANYBODY THERE?
+AUCUN SIGNAL. LE COEUR D'ECOUTE NE REPOND PLUS. AUCUN SIGNAL. EST-CE QU'IL Y A QUELQU'UN ? | NO SIGNAL. THE LISTENING CORE IS NOT RESPONDING. NO SIGNAL. IS ANYBODY THERE?
 - . {} [Partir.] | [Leave.]
 = gros
-MOT DE PASSE INCORRECT. MOT DE PASSE INCORRECT. VOULEZ-VOUS VRAIMENT QUIT... En cherchant le bouton, tu as appuyé sur tout le reste avec le coude. L'écran s'éteint, et avec lui cent soixante ans de programme. Au loin, tu entends Bruno crier qu'il dormait. | INCORRECT PASSWORD. INCORRECT PASSWORD. ARE YOU SURE YOU WANT TO QU... You pressed it with your elbow. A hundred and sixty years go dark. In the distance, Bruno shouts that he was asleep.
+MOT DE PASSE INCORRECT. MOT DE PASSE INCORRECT. VOULEZ-VOUS VRAIMENT QUIT... En cherchant le bouton, tu as appuyé sur tout le reste avec le coude. L'écran s'éteint, et avec lui cent soixante ans de programme. Au loin, tu entends Bruno crier qu'il dormait. | INCORRECT PASSWORD. INCORRECT PASSWORD. ARE YOU SURE YOU WANT TO QU... While looking for the button, you pressed everything else with your elbow. The screen goes dark, and with it a hundred and sixty years of the Program. In the distance, you hear Bruno shouting that he was asleep.
 - . {iq 0} Gah ! | Guh!
 = refus
-MOT DE PASSE INCORRECT. INDICE LAISSE PAR LE TECHNICIEN : "C'EST LE MOT DE PASSE, MAIS EN MIEUX." | INCORRECT PASSWORD. HINT: "THE PASSWORD, ONLY BETTER".
+MOT DE PASSE INCORRECT. INDICE LAISSE PAR LE TECHNICIEN : "C'EST LE MOT DE PASSE, MAIS EN MIEUX." | INCORRECT PASSWORD. HINT LEFT BY THE TECHNICIAN: "IT'S THE PASSWORD, ONLY BETTER."
 - accueil {} [Recommencer.] | [Try again.]
 - . {} [Partir.] | [Leave.]
 = intrus
@@ -39,58 +39,58 @@ TENTATIVE D'ACCES NON AUTORISEE. LE TECHNICIEN DE SERVICE A ETE PREVENU. LE TECH
 - accueil {} [Revenir au mot de passe.] | [Back to the password.]
 - . {} [Partir.] | [Leave.]
 = menu
-BIENVENUE, TECHNICIEN BRUNO. VOUS ETES CONNECTE DEPUIS 4 112 JOURS SANS INTERRUPTION. QUE SOUHAITEZ-VOUS FAIRE ? | WELCOME, TECHNICIAN BRUNO. YOU HAVE BEEN LOGGED IN FOR 4,112 DAYS.
-- sites {} [Consulter la liste des sites.] | [List of sites.]
-- courrier {} [Lire le courrier du siège.] | [Mail from headquarters.]
-- valid {$PROG<12} [Voir ce qu'il faut pour arrêter le programme.] | [Required validations.]
+BIENVENUE, TECHNICIEN BRUNO. VOUS ETES CONNECTE DEPUIS 4 112 JOURS SANS INTERRUPTION. QUE SOUHAITEZ-VOUS FAIRE ? | WELCOME, TECHNICIAN BRUNO. YOU HAVE BEEN LOGGED IN FOR 4,112 DAYS WITHOUT INTERRUPTION. WHAT WOULD YOU LIKE TO DO?
+- sites {} [Consulter la liste des sites.] | [View the list of sites.]
+- courrier {} [Lire le courrier du siège.] | [Read the mail from Headquarters.]
+- valid {$PROG<12} [Voir ce qu'il faut pour arrêter le programme.] | [See what it takes to stop the Program.]
 - stop {$PROG<12; &TECH>=1; &CODE>=1; &SALLE>=1} [Arrêter le programme.] | [Stop the Program.]
-- diffuse {i%BILAN>=1; $PROG<12; &TECH>=1; &CODE>=1; &SALLE>=1} [Inverser les micros et lire le bilan à tous les villages.] | [Reverse the microphones and read out the findings.]
-- p9 {$PROG<12; &TECH>=1; &CODE>=1} [Lancer le Protocole 9.] | [Protocol 9.]
+- diffuse {i%BILAN>=1; $PROG<12; &TECH>=1; &CODE>=1; &SALLE>=1} [Inverser les micros et lire le bilan à tous les villages.] | [Reverse the microphones and read the findings to all the villages.]
+- p9 {$PROG<12; &TECH>=1; &CODE>=1} [Lancer le Protocole 9.] | [Launch Protocol 9.]
 - . {} [Se déconnecter.] | [Log out.]
 = sites {area $A_VV; area $A_PR; area $A_PE}
-ARROYO : ABANDONNE, SUJETS TROP RELIGIEUX. LA FOSSE : ABANDONNE, LES HABITANTS SE NUISENT DEJA TOUT SEULS. DERNIER BOULON : ON LEUR RETIRE TOUT, EN COURS. PROVIDENCE : ON LEUR DONNE TOUT, AUCUN REMERCIEMENT A CE JOUR. VIS-A-VIS : ON LES DIVISE, ILS CONTINUENT SEULS DEPUIS 2231. BONNE-ENTENTE : SITE CLOTURE. LE PEAGE : PILLARDS SOUS CONTRAT. | ARROYO: ABANDONED, SUBJECTS TOO RELIGIOUS. THE DEN: POINTLESS, RESIDENTS ARE HANDLING IT. LAST BOLT: DEPRIVATION, ONGOING. PROVIDENCE: ABUNDANCE, GRATITUDE NONE. LOGGERHEADS: DIVISION, SELF-SUSTAINING SINCE 2231. HARMONY: CLOSED. CONTRACTOR: THE TOLLHOUSE.
+ARROYO : ABANDONNE, SUJETS TROP RELIGIEUX. LA FOSSE : ABANDONNE, LES HABITANTS SE NUISENT DEJA TOUT SEULS. DERNIER BOULON : ON LEUR RETIRE TOUT, EN COURS. PROVIDENCE : ON LEUR DONNE TOUT, AUCUN REMERCIEMENT A CE JOUR. VIS-A-VIS : ON LES DIVISE, ILS CONTINUENT SEULS DEPUIS 2231. BONNE-ENTENTE : SITE CLOTURE. LE PEAGE : PILLARDS SOUS CONTRAT. | ARROYO: ABANDONED, SUBJECTS TOO RELIGIOUS. THE DEN: ABANDONED, RESIDENTS ALREADY HARM ONE ANOTHER UNAIDED. LAST BOLT: EVERYTHING IS TAKEN AWAY, ONGOING. PROVIDENCE: EVERYTHING IS GIVEN, NO THANKS RECEIVED TO DATE. LOGGERHEADS: DIVIDED, CONTINUING ON THEIR OWN SINCE 2231. HARMONY: SITE CLOSED. THE TOLLHOUSE: RAIDERS UNDER CONTRACT.
 - menu {} [Retour au menu.] | [Back.]
 = courrier
-DERNIER MESSAGE RECU DU SIEGE : LE 23 OCTOBRE 2077, A 9 H 47. OBJET : "RE: RE: RE: FETE DE NOEL". 58 214 RAPPORTS SONT EN ATTENTE D'ENVOI. DEPUIS 2236, UN POSTE INCONNU ECOUTE CETTE LIGNE. IL N'A POSE QU'UNE SEULE QUESTION : "COMBIEN AVEZ-VOUS DE LITS ?" | LAST MESSAGE FROM HEADQUARTERS: OCTOBER 23, 2077, 9:47 AM. SUBJECT: "RE: RE: RE: CHRISTMAS PARTY". 58,214 REPORTS WAITING TO BE SENT. SINCE 2236, AN UNKNOWN STATION HAS BEEN LISTENING ON THIS LINE. IT HAS ASKED ONE QUESTION: "HOW MANY BEDS?"
+DERNIER MESSAGE RECU DU SIEGE : LE 23 OCTOBRE 2077, A 9 H 47. OBJET : "RE: RE: RE: FETE DE NOEL". 58 214 RAPPORTS SONT EN ATTENTE D'ENVOI. DEPUIS 2236, UN POSTE INCONNU ECOUTE CETTE LIGNE. IL N'A POSE QU'UNE SEULE QUESTION : "COMBIEN AVEZ-VOUS DE LITS ?" | LAST MESSAGE RECEIVED FROM HEADQUARTERS: OCTOBER 23, 2077, 9:47 AM. SUBJECT: "RE: RE: RE: CHRISTMAS PARTY." 58,214 REPORTS ARE WAITING TO BE SENT. SINCE 2236, AN UNKNOWN STATION HAS BEEN LISTENING ON THIS LINE. IT HAS ASKED ONLY ONE QUESTION: "HOW MANY BEDS DO YOU HAVE?"
 - menu {} [Retour au menu.] | [Back.]
 = stop
-VOULEZ-VOUS VRAIMENT QUITTER LE PROGRAMME ? TOUTE EXPERIENCE NON ENREGISTREE SERA PERDUE. | ARE YOU SURE YOU WANT TO QUIT? ANY UNSAVED EXPERIMENT WILL BE LOST.
+VOULEZ-VOUS VRAIMENT QUITTER LE PROGRAMME ? TOUTE EXPERIENCE NON ENREGISTREE SERA PERDUE. | DO YOU REALLY WANT TO QUIT THE PROGRAM? ANY UNSAVED EXPERIMENT WILL BE LOST.
 - stop_ok {$PROG:=12; xp 1200; karma 40} [Oui.] | [Yes.]
 - menu {} [Non.] | [No.]
 = stop_ok
-LE PROGRAMME EST ARRETE. NOUS VOUS REMERCIONS DE VOTRE PARTICIPATION. Quelque part, un ventilateur ralentit et se tait. Puis tu entends des voix dans le couloir, et l'une d'elles demande : "Et maintenant, qu'est-ce qu'on fait ?" | PROGRAM STOPPED. THANK YOU FOR PARTICIPATING. Somewhere a fan winds down. Then voices in the corridor: "So what do we do now?"
+LE PROGRAMME EST ARRETE. NOUS VOUS REMERCIONS DE VOTRE PARTICIPATION. Quelque part, un ventilateur ralentit et se tait. Puis tu entends des voix dans le couloir, et l'une d'elles demande : "Et maintenant, qu'est-ce qu'on fait ?" | THE PROGRAM HAS BEEN STOPPED. WE THANK YOU FOR YOUR PARTICIPATION. Somewhere a fan slows down and falls silent. Then you hear voices in the corridor, and one of them asks: "So what do we do now?"
 - . {} [S'éloigner.] | [Walk away.]
 = diffuse
-LES MICROS VONT ETRE INVERSES. VOTRE VOIX SERA DIFFUSEE SUR TOUS LES SITES. CETTE FONCTION N'A JAMAIS ETE UTILISEE. VOULEZ-VOUS CONTINUER ? | BROADCAST TO ALL SITES. THIS FUNCTION HAS NEVER BEEN USED. CONTINUE?
-- diffuse_iris {x(party_member_obj(%IRISPID) != 0); take %BILAN 1; $PROG:=17; $BILAN:=3; xp 3000; karma 60} [Donner le micro à Iris.] | [Hand Iris the microphone.]
-- diffuse_ok {take %BILAN 1; $PROG:=17; $BILAN:=3; xp 2500; karma 50} [Lire le bilan toi-même.] | [Read out the findings.]
+LES MICROS VONT ETRE INVERSES. VOTRE VOIX SERA DIFFUSEE SUR TOUS LES SITES. CETTE FONCTION N'A JAMAIS ETE UTILISEE. VOULEZ-VOUS CONTINUER ? | THE MICROPHONES WILL BE REVERSED. YOUR VOICE WILL BE BROADCAST TO ALL SITES. THIS FUNCTION HAS NEVER BEEN USED. DO YOU WISH TO CONTINUE?
+- diffuse_iris {x(party_member_obj(%IRISPID) != 0); take %BILAN 1; $PROG:=17; $BILAN:=3; xp 3000; karma 60} [Donner le micro à Iris.] | [Give Iris the microphone.]
+- diffuse_ok {take %BILAN 1; $PROG:=17; $BILAN:=3; xp 2500; karma 50} [Lire le bilan toi-même.] | [Read out the findings yourself.]
 - menu {} [Annuler.] | [Cancel.]
 = diffuse_ok
-Tu lis le bilan du début à la fin. Trois villages t'entendent, par les poutres, sous l'autel et au fond du puits. Le quatrième t'entend aussi, mais il n'y a plus personne pour répondre. Après la dernière ligne, le silence dure longtemps. Puis la voix de Basile sort de la console : "Et les caisses, alors, c'est qui qui les avait ?" | You read. Three villages can hear you, in the beams, under the altar, down the well. So can the fourth, but it won't say anything. When you finish, there's a long silence. Then Basile's voice comes out of the console: "So who was getting the crates?"
+Tu lis le bilan du début à la fin. Trois villages t'entendent, par les poutres, sous l'autel et au fond du puits. Le quatrième t'entend aussi, mais il n'y a plus personne pour répondre. Après la dernière ligne, le silence dure longtemps. Puis la voix de Basile sort de la console : "Et les caisses, alors, c'est qui qui les avait ?" | You read the findings from beginning to end. Three villages hear you, through the beams, under the altar and at the bottom of the well. The fourth hears you too, but there's nobody left there to answer. After the last line, the silence lasts a long time. Then Basile's voice comes out of the console: "So who was it had the crates, then?"
 - . {} [Eteindre le micro.] | [Turn off the microphone.]
 = diffuse_iris
-Elle lit tout, d'une voix égale, sans rien ajouter. Arrivée à la fin, elle hésite, puis elle dit : "Bonjour. Je m'appelle Iris, et c'est moi qui vous écoutais." Il y a un long silence. Puis la voix de Josette sort de la console : "Tu dois avoir froid, là-dessous, ma petite. Monte donc." | She reads it all, without a single adjective. At the end, she adds: "Hello. I'm the one who was listening." A long silence. Then Josette's voice: "You must be cold down there, dear. Come on up."
+Elle lit tout, d'une voix égale, sans rien ajouter. Arrivée à la fin, elle hésite, puis elle dit : "Bonjour. Je m'appelle Iris, et c'est moi qui vous écoutais." Il y a un long silence. Puis la voix de Josette sort de la console : "Tu dois avoir froid, là-dessous, ma petite. Monte donc." | She reads it all in an even voice, without adding anything. When she gets to the end, she hesitates, then says: "Hello. My name is Iris, and I'm the one who was listening to you." There's a long silence. Then Josette's voice comes out of the console: "You must be cold down there, my dear. Come on up."
 - . {} [La laisser répondre.] | [Let her answer.]
 = p9
-PROTOCOLE 9 : CLOTURE DEFINITIVE D'UN SITE ET DE SES OCCUPANTS. LE GAZ EST INODORE ET LA PROCEDURE EST CERTIFIEE CONFORME. VEUILLEZ CHOISIR UN SITE. | PROTOCOL 9: SITE CLOSURE. THE GAS IS ODORLESS AND THE PROCEDURE FULLY CERTIFIED. SELECT A SITE.
-- p9_sur {} [Choisir l'Abri 47.] | [Vault 47.]
+PROTOCOLE 9 : CLOTURE DEFINITIVE D'UN SITE ET DE SES OCCUPANTS. LE GAZ EST INODORE ET LA PROCEDURE EST CERTIFIEE CONFORME. VEUILLEZ CHOISIR UN SITE. | PROTOCOL 9: PERMANENT CLOSURE OF A SITE AND ITS OCCUPANTS. THE GAS IS ODORLESS AND THE PROCEDURE IS CERTIFIED COMPLIANT. PLEASE SELECT A SITE.
+- p9_sur {} [Choisir l'Abri 47.] | [Select Vault 47.]
 - menu {} [Retour au menu.] | [Back.]
 = p9_sur
-ATTENTION : CE SITE EST OCCUPE PAR LE PERSONNEL DU PROGRAMME, SOIT 43 PERSONNES. VOULEZ-VOUS CONTINUER ? | THIS SITE IS OCCUPIED BY STAFF. 43 PEOPLE. CONTINUE?
+ATTENTION : CE SITE EST OCCUPE PAR LE PERSONNEL DU PROGRAMME, SOIT 43 PERSONNES. VOULEZ-VOUS CONTINUER ? | WARNING: THIS SITE IS OCCUPIED BY PROGRAM STAFF, 43 PEOPLE IN ALL. DO YOU WISH TO CONTINUE?
 - p9_ok {$PROG:=14; m0:=1; xp 800; karma -250} [Oui.] | [Yes.]
 - menu {} [Non.] | [No.]
 = p9_ok
-LA PROCEDURE EST TERMINEE. AUCUNE OBJECTION N'A ETE ENREGISTREE. Tu n'as rien entendu, pas même un cri. L'écran te demande si tu acceptes de remplir un questionnaire de satisfaction. | PROCEDURE COMPLETE. NO OBJECTIONS. There wasn't even a sound. The screen asks if you would like to fill out a satisfaction survey.
+LA PROCEDURE EST TERMINEE. AUCUNE OBJECTION N'A ETE ENREGISTREE. Tu n'as rien entendu, pas même un cri. L'écran te demande si tu acceptes de remplir un questionnaire de satisfaction. | THE PROCEDURE IS COMPLETE. NO OBJECTIONS WERE RECORDED. You didn't hear a thing, not even a scream. The screen asks you whether you would agree to fill out a satisfaction survey.
 - . {} [Partir.] | [Leave.]
 = mort
-LE PROGRAMME EST TERMINE. CETTE SESSION EST FERMEE. NOUS VOUS SOUHAITONS UNE BONNE JOURNEE. | SESSION ENDED. HAVE A NICE DAY.
+LE PROGRAMME EST TERMINE. CETTE SESSION EST FERMEE. NOUS VOUS SOUHAITONS UNE BONNE JOURNEE. | THE PROGRAM HAS ENDED. THIS SESSION IS CLOSED. WE WISH YOU A PLEASANT DAY.
 ? {$PROG=13} PROGRAMME BON VOISIN, NOUVELLE VERSION : LES SUJETS SONT VOLONTAIRES, INFORMES ET PAYES. CETTE CONSOLE N'EST PLUS NECESSAIRE. POUR CONNAITRE L'AVIS DES HABITANTS, VEUILLEZ LE LEUR DEMANDER. | GOOD NEIGHBOR PROGRAM, NEW VERSION: SUBJECTS ARE VOLUNTEERS, INFORMED AND PAID. THIS CONSOLE IS NO LONGER REQUIRED. TO LEARN WHAT THE RESIDENTS THINK, PLEASE ASK THEM.
 ? {$PROG=17} DIFFUSION TERMINEE. LES MICROS SONT RESTES DANS L'AUTRE SENS. VOUS AVEZ RECU 212 REPONSES. LA PLUPART SONT DES INSULTES. | BROADCAST COMPLETE. THE MICROPHONES ARE STILL REVERSED. YOU HAVE RECEIVED 212 REPLIES. MOST OF THEM ARE INSULTS.
 - module {$PLAN=1} [Prendre le Coeur d'écoute.] | [Take the Listening Core.]
 - . {} [Partir.] | [Leave.]
 = valid {&VALID=0?1}
-L'ARRET ET LA DIFFUSION DEMANDENT TROIS VALIDATIONS, LE PROTOCOLE 9 LES DEUX PREMIERES. 1. TECHNIQUE : BRUNO DOIT METTRE LE REACTEUR EN VEILLE. 2. DIRECTION : UN CODE A SIX CHIFFRES. 3. SALLE D'ECOUTE : ELLE DOIT ETRE VIDE. "UNE DECISION PRISE SEUL EST UNE ERREUR SANS TEMOIN." | STOP AND BROADCAST: THREE VALIDATIONS. PROTOCOL 9: TWO. TECHNICAL: THE TECHNICIAN PUTS THE REACTOR ON STANDBY. MANAGEMENT: SIX-DIGIT CODE. LISTENING ROOM: EMPTY. "A DECISION MADE ALONE IS A MISTAKE WITH NO WITNESS."
-? {&TECH>=1; &CODE>=1; &SALLE>=1} VALIDATION TECHNIQUE : RECUE. CODE DE LA DIRECTION : ACCEPTE. SALLE D'ECOUTE : VIDE. TOUTES LES CONDITIONS SONT REUNIES, VOUS N'AVEZ PLUS D'EXCUSE. | TECHNICAL: VALIDATED. MANAGEMENT: VALIDATED. LISTENING ROOM: EMPTY. YOU HAVE RUN OUT OF EXCUSES.
+L'ARRET ET LA DIFFUSION DEMANDENT TROIS VALIDATIONS, LE PROTOCOLE 9 LES DEUX PREMIERES. 1. TECHNIQUE : BRUNO DOIT METTRE LE REACTEUR EN VEILLE. 2. DIRECTION : UN CODE A SIX CHIFFRES. 3. SALLE D'ECOUTE : ELLE DOIT ETRE VIDE. "UNE DECISION PRISE SEUL EST UNE ERREUR SANS TEMOIN." | STOPPING AND BROADCASTING REQUIRE THREE VALIDATIONS, PROTOCOL 9 THE FIRST TWO. 1. TECHNICAL: BRUNO MUST PUT THE REACTOR ON STANDBY. 2. MANAGEMENT: A SIX-DIGIT CODE. 3. LISTENING ROOM: IT MUST BE EMPTY. "A DECISION MADE ALONE IS A MISTAKE WITHOUT A WITNESS."
+? {&TECH>=1; &CODE>=1; &SALLE>=1} VALIDATION TECHNIQUE : RECUE. CODE DE LA DIRECTION : ACCEPTE. SALLE D'ECOUTE : VIDE. TOUTES LES CONDITIONS SONT REUNIES, VOUS N'AVEZ PLUS D'EXCUSE. | TECHNICAL VALIDATION: RECEIVED. MANAGEMENT CODE: ACCEPTED. LISTENING ROOM: EMPTY. ALL CONDITIONS HAVE BEEN MET, YOU HAVE NO EXCUSE LEFT.
 ? {&TECH>=1; &CODE>=1} VALIDATION TECHNIQUE : RECUE. CODE DE LA DIRECTION : ACCEPTE. LE PROTOCOLE 9 EST DISPONIBLE. POUR L'ARRET ET LA DIFFUSION, IL FAUT ENCORE QUE LA SALLE D'ECOUTE SOIT VIDE. | TECHNICAL VALIDATION: RECEIVED. MANAGEMENT CODE: ACCEPTED. PROTOCOL 9 IS AVAILABLE. TO STOP OR BROADCAST, THE LISTENING ROOM MUST STILL BE EMPTIED.
 ? {&TECH>=1; &SALLE>=1} VALIDATION TECHNIQUE : RECUE. SALLE D'ECOUTE : VIDE. IL MANQUE LE CODE DE LA DIRECTION, EN SIX CHIFFRES. | TECHNICAL VALIDATION: RECEIVED. LISTENING ROOM: EMPTY. STILL MISSING: THE SIX-DIGIT MANAGEMENT CODE.
 ? {&CODE>=1; &SALLE>=1} CODE DE LA DIRECTION : ACCEPTE. SALLE D'ECOUTE : VIDE. IL MANQUE LA VALIDATION TECHNIQUE : BRUNO DOIT METTRE LE REACTEUR EN VEILLE. | MANAGEMENT CODE: ACCEPTED. LISTENING ROOM: EMPTY. STILL MISSING: TECHNICAL VALIDATION. BRUNO MUST PUT THE REACTOR ON STANDBY.
@@ -98,11 +98,11 @@ L'ARRET ET LA DIFFUSION DEMANDENT TROIS VALIDATIONS, LE PROTOCOLE 9 LES DEUX PRE
 ? {&CODE>=1} CODE DE LA DIRECTION : ACCEPTE. LE PROTOCOLE 9 DEMANDE ENCORE LA VALIDATION TECHNIQUE DE BRUNO. L'ARRET ET LA DIFFUSION DEMANDENT CETTE VALIDATION ET UNE SALLE D'ECOUTE VIDE. | MANAGEMENT CODE: ACCEPTED. PROTOCOL 9 STILL REQUIRES BRUNO'S TECHNICAL VALIDATION. STOP AND BROADCAST REQUIRE THAT VALIDATION AND AN EMPTY LISTENING ROOM.
 ? {&SALLE>=1} SALLE D'ECOUTE : VIDE. IL MANQUE LA VALIDATION TECHNIQUE DE BRUNO ET LE CODE DE LA DIRECTION, EN SIX CHIFFRES. LE PROTOCOLE 9 NE DEMANDE RIEN DE PLUS. | LISTENING ROOM: EMPTY. STILL MISSING: BRUNO'S TECHNICAL VALIDATION AND THE SIX-DIGIT MANAGEMENT CODE. PROTOCOL 9 REQUIRES NOTHING ELSE.
 - code {&CODE=0} [Entrer le code de la direction.] | [Enter the management code.]
-~ salle/salle_rate 8 -10 {&SALLE=0} [Débrancher sans bruit les vingt casques de la salle d'écoute.] | [Unplug the twenty headsets, one by one, quietly.]
+~ salle/salle_rate 8 -10 {&SALLE=0} [Débrancher sans bruit les vingt casques de la salle d'écoute.] | [Quietly unplug the twenty headsets in the listening room.]
 - menu {} [Retour au menu.] | [Back.]
 = code
-VEUILLEZ SAISIR LE CODE DE LA DIRECTION, EN SIX CHIFFRES. INDICE : "LE DERNIER JOUR OU LE SIEGE NOUS A ECRIT." | MANAGEMENT CODE. SIX DIGITS. HINT: "THE LAST DAY ANYBODY ANSWERED US."
-- code_ok {i%DOSSIER>=1} [Taper le code noté dans le dossier de Vasseur.] | [Read the code from Vasseur's file.]
+VEUILLEZ SAISIR LE CODE DE LA DIRECTION, EN SIX CHIFFRES. INDICE : "LE DERNIER JOUR OU LE SIEGE NOUS A ECRIT." | PLEASE ENTER THE SIX-DIGIT MANAGEMENT CODE. HINT: "THE LAST DAY HEADQUARTERS WROTE TO US."
+- code_ok {i%DOSSIER>=1} [Taper le code noté dans le dossier de Vasseur.] | [Type the code noted in Vasseur's file.]
 - code_faux {} [010177] | [010177]
 - code_ok {} [231077] | [102377]
 - code_faux {} [251277] | [122577]
@@ -116,7 +116,7 @@ CODE INCORRECT. LA DIRIGEANTE CONNAIT SON PROPRE CODE, DONC VOUS N'ETES PAS LA D
 CODE ACCEPTE. BONJOUR, MADAME LA DIRIGEANTE. VOUS AVEZ 58 214 RAPPORTS NON LUS. | CODE ACCEPTED. GOOD MORNING, MADAM OVERSEER. YOU HAVE 58,214 UNREAD REPORTS.
 - valid {} [Retour aux validations.] | [Back.]
 = salle {&SALLE=0?1; xp 200}
-Tu débranches les vingt casques l'un après l'autre, avec un petit clic à chaque fois. Personne ne se retourne. Par habitude, ils continuent tous à écouter un casque qui ne dit plus rien, et certains hochent même la tête. | Twenty plugs, twenty small clicks. Nobody turns around: they go on listening, out of habit, to a headset that says nothing now. Some of them nod.
+Tu débranches les vingt casques l'un après l'autre, avec un petit clic à chaque fois. Personne ne se retourne. Par habitude, ils continuent tous à écouter un casque qui ne dit plus rien, et certains hochent même la tête. | You unplug the twenty headsets one after another, with a small click each time. Nobody turns around. Out of habit, they all go on listening to a headset that no longer says anything, and some of them even nod.
 - valid {} [Retourner à la console.] | [Back to the console.]
 = salle_rate {m1:=1}
 Au troisième casque, tu tires trop fort et la prise claque. Une opératrice se retourne, te regarde de haut en bas, puis rebranche elle-même les trois casques. "Le ménage, c'est le jeudi", dit-elle à voix basse. Elle note tout de même ton passage dans son carnet. | At the third headset you pull too hard, and the plug snaps. An operator turns around, looks you up and down, and plugs all three headsets back in herself. "Cleaning day is Thursday," she whispers. She writes you down in her notebook all the same.

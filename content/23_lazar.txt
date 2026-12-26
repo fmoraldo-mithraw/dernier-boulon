@@ -7,7 +7,7 @@
 * retour {met}
 * accueil
 = accueil {met; $LAZ=0?1}
-Un homme tousse dans son coude, longuement, puis il lève l'autre main. "N'approchez pas trop, s'il vous plaît, je ne mérite pas. Ce n'est pas moi qui le dis, c'est officiel : il y a un écriteau. Avant, je m'appelais Lazare et j'habitais à Providence. Maintenant, j'habite à côté." | A man coughs into his elbow for a long time, then raises his other hand. "Don't come too close, please, I don't deserve. It's not me saying so, it's official: there's a sign. I used to be called Lazare, and I lived in Providence. Now I live next to it."
+Il tousse dans son coude, longuement, puis il lève l'autre main. "N'approchez pas trop, s'il vous plaît, je ne mérite pas. Ce n'est pas moi qui le dis, c'est officiel : il y a un écriteau. Avant, je m'appelais Lazare et j'habitais à Providence. Maintenant, j'habite à côté." | He coughs into his elbow for a long time, then raises his other hand. "Don't come too close, please, I don't deserve. It's not me saying so, it's official: there's a sign. I used to be called Lazare, and I lived in Providence. Now I live next to it."
 = retour
 Il finit de tousser, et il s'essuie les yeux. "Je suis toujours là, comme vous voyez. J'ai un peu amélioré l'écriteau, pour m'occuper." | He finishes coughing, and wipes his eyes. "I'm still here, as you can see. I improved the sign a little, to keep busy."
 ? {&MERITE=2} Ils m'ont apporté une plaque : "Mérite du mois". Je l'ai clouée sur l'écriteau, juste en dessous de "N'A PAS MERITE". Depuis, les gens qui passent ne savent plus quoi penser, et moi non plus. Je tousse toujours, mais avec une plaque. On m'a dit que c'était grâce à vous. Asseyez-vous donc un moment. | They brought me a plaque: "Merit of the Month". I nailed it to the sign, right underneath "DID NOT DESERVE". Since then the people going by don't know what to think anymore, and neither do I. I still cough, but with a plaque. I'm told it's thanks to you. Do sit down a while.
@@ -21,7 +21,7 @@ Il finit de tousser, et il s'essuie les yeux. "Je suis toujours là, comme vous 
 - ausculte {s7>=50; $LAZ=1} [L'ausculter.] Toussez. Encore une fois. | Cough. Again. [Examine him.]
 - trou {&MAIRE=1; &TROU=0} Le costume du maire, il est vraiment tombé d'une caisse ? | Did the mayor's suit really fall out of a crate?
 - nom {&MERITE=1; &TEMOIN=0} On cherche un nom pour le Mérite du mois. J'ai pensé à vous. | They need a Merit of the month. I thought of you.
-- remede {$LAZ<3; x(global_var($JOS) >= 2 or global_var($LAZ) == 2 or &TOUX >= 1 or &SOLAVO >= 1)} Il existe un remède contre cette toux, vous savez. | There's a remedy for that cough, you know.
+- remede {$LAZ<3; x(global_var($JOS) >= 2 or global_var($LAZ) == 2 or &TOUX >= 1 or &SOLREM >= 1)} Il existe un remède contre cette toux, vous savez. | There's a remedy for that cough, you know.
 - . {} Bon courage à vous. | Good luck to you.
 = ausculte
 Ce n'est pas la poussière qui le fait tousser, et ce n'est pas un péché non plus : il a respiré quelque chose dans la salle de l'office. Tu lui demandes si les autres toussent aussi. "Pendant l'office ? Tout le monde", dit-il, étonné que tu poses la question. "C'est pour ça qu'on chante." | It isn't the dust that makes him cough, and it isn't a sin either: he breathed something in, in the prayer hall. You ask him if the others cough too. "During the service? Everybody," he says, surprised that you'd ask. "That's what the singing is for."

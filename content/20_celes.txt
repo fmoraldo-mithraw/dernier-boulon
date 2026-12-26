@@ -1,85 +1,96 @@
 @ BOCELES | Célestin, le facteur | Célestin, the postman | On ne tire pas sur le facteur ! C'est une règle ! | You don't shoot the postman! It's a rule! | town | Célestin | Célestin
-! Un facteur, avec une sacoche, un drapeau blanc et de l'encre sur les doigts. | A postman, with a satchel, a white flag and ink on his fingers.
+! Un facteur, avec une sacoche, un drapeau blanc et de l'encre sur les doigts. | A postman, with a satchel, a white flag, and ink on his fingers.
 * fin {$VIS=3}
 * serein {$VIS=4}
 * concours {$LETTRES=5}
 * retour {met}
 * accueil
 = accueil {met}
-Courrier ! ... Non, il n'y a rien pour vous. Je crie quand même en passant, parce que ça rassure les gens. Je suis Célestin, le facteur, comme mon père et mon grand-père. En s'installant ici, mon grand-père avait trouvé la sacoche pendue derrière une porte. Elle était pleine de factures d'électricité, et il les a toutes distribuées. Il paraît que les gens ont pleuré. | Mail! ... No, nothing. I shout anyway, people find it reassuring. I'm Célestin. My father was a postman, and my grandfather became one because the bag was hanging in the house they moved into. It was full. Electric bills, mostly. He delivered every one. They say people cried.
+Courrier ! ... Non, il n'y a rien pour vous. Je crie quand même en passant, parce que ça rassure les gens. Je suis Célestin, le facteur, comme mon père et mon grand-père. En s'installant ici, mon grand-père avait trouvé la sacoche pendue derrière une porte. Elle était pleine de factures d'électricité, et il les a toutes distribuées. Il paraît que les gens ont pleuré. | Mail! ... No, there's nothing for you. I shout as I go by all the same, because it reassures people. I'm Célestin, the postman, like my father and my grandfather. When he settled here, my grandfather found the satchel hanging behind a door. It was full of electric bills, and he delivered every single one. They say people cried.
 = retour
-Je n'ai toujours rien pour vous. Si ça vous manque, je peux vous écrire une lettre moi-même... Je plaisante, bien sûr. Un facteur ne fait pas ce genre de choses. | Still nothing for you. I can write you a letter, if you're feeling left out. ... Just kidding.
-? {$PROG=17; $LETTRES>=2} Maintenant, tout le monde sait que les premières lettres venaient d'un abri. Ils sont venus me demander lesquelles étaient de moi. Je leur ai dit que l'abri avait écrit les plus mauvaises, et ils m'ont félicité pour toutes les autres. | They know now that the first letters came from a Vault. They came and asked me which ones. I showed them the worst. They congratulated me on the rest.
-% Il y a autre chose ? J'ai tout mon temps, ma tournée fait quarante mètres. | Anything else? I've got time, my route is forty yards long.
+Je n'ai toujours rien pour vous. Si ça vous manque, je peux vous écrire une lettre moi-même... Je plaisante, bien sûr. Un facteur ne fait pas ce genre de choses. | I still have nothing for you. If it bothers you, I can write you a letter myself... I'm joking, of course. A postman doesn't do that sort of thing.
+? {$PROG=17; $LETTRES>=2} Maintenant, tout le monde sait que les premières lettres venaient d'un abri. Ils sont venus me demander lesquelles étaient de moi. Je leur ai dit que l'abri avait écrit les plus mauvaises, et ils m'ont félicité pour toutes les autres. | Now everybody knows that the first letters came from a Vault. They came and asked me which ones were mine. I told them the Vault had written the worst ones, and they congratulated me on all the rest.
+% Il y a autre chose ? J'ai tout mon temps, ma tournée fait quarante mètres. | Is there something else? I have all the time in the world, my route is forty yards long.
 + accueil,retour
-- copie {$DOSSIER=1; $PROG<11; $LETTRES>=2; &FAUXDO=0; c>=100; caps -100} Il me faudrait un faux dossier sur une nommée Vasseur. [100 $] | I need a fake file on a woman called Vasseur. [$100]
-- copie {$LETTRES=1; $DOSSIER=1; $PROG<11; &FAUXDO=0; c>=200; caps -200} Un faux dossier sur une nommée Vasseur, vous feriez ça ? [200 $] | A fake file on a woman called Vasseur, could you do that? [$200]
-- metier {} C'est tout petit, ici. Il faut vraiment un facteur ? | A postman, for such a small village?
-- lettres {$LETTRES=1} Vous savez qui écrit les lettres anonymes ? | Who writes the anonymous letters?
-- paix {$LETTRES=2} Et si vous leur écriviez une lettre gentille ? | What if you wrote a nice letter?
-- rapport {$LETTRES>=2; i%RAPV=0; $BILAN<2} Et vous, vous envoyiez quelque chose à l'abri ? | And you, did you ever send the Vault anything?
+- copie {$DOSSIER=1; $PROG<11; $LETTRES>=2; &FAUXDO=0; c>=100; caps -100} Il me faudrait un faux dossier sur une nommée Vasseur. [100 $] | I need a fake file on somebody named Vasseur. [$100]
+- copie {$LETTRES=1; $DOSSIER=1; $PROG<11; &FAUXDO=0; c>=200; caps -200} Avec toute cette encre, vous me feriez un faux dossier ? Sur une nommée Vasseur. [200 $] | With all that ink, could you make me a fake file? On somebody named Vasseur. [$200]
+- metier {} C'est tout petit, ici. Il faut vraiment un facteur ? | This is a tiny place. Does it really need a postman?
+- lettres {$LETTRES=1} Vous savez qui écrit les lettres anonymes ? | Do you know who writes the anonymous letters?
+- paix {$LETTRES=2} Et si vous leur écriviez une lettre gentille ? | What if you wrote them a nice letter?
+- rapport {$LETTRES>=2; i%RAPV=0; $BILAN<2} Et vous, vous envoyiez quelque chose à l'abri ? | And you, did you ever send anything to the Vault?
 - . {} Bonne tournée. | Enjoy your route.
 = metier
-Il en faut même deux, à vrai dire : il n'y a qu'un village, mais ça fait deux tournées, une de chaque côté de la route, et aucun des deux côtés ne veut passer après l'autre. J'ai donc un drapeau blanc pour traverser, une trentaine de clients, et un seul sujet de conversation. | It needs two, really: there's one village but two routes, one for each side of the road, and neither side will be served second. So I've got a white flag for crossing, about thirty customers and a single topic of conversation.
-- retour {} Je crois deviner lequel. | I can guess which.
-- . {} N'agitez pas trop votre drapeau. | Don't wave that flag too hard.
+Il en faut même deux, à vrai dire : il n'y a qu'un village, mais ça fait deux tournées, une de chaque côté de la route, et aucun des deux côtés ne veut passer après l'autre. J'ai donc un drapeau blanc pour traverser, une trentaine de clients, et un seul sujet de conversation. | It even takes two, to tell the truth: there's only one village, but that makes two routes, one on each side of the road, and neither side will be served after the other. So I have a white flag for crossing, about thirty customers, and a single topic of conversation.
+- retour {} Je crois deviner lequel. | I think I can guess which one.
+- . {} N'agitez pas trop votre drapeau. | Don't wave that flag of yours too much.
 = lettres {$LETTRES=0?1}
-Je ne peux rien vous dire, c'est le secret professionnel. Et puis, ces lettres sont anonymes : s'il y avait un nom à connaître, vous pensez bien qu'il serait écrit dessus. | That's confidential. Besides, they're anonymous. It says so right where the name isn't.
-- aveu {&ENCRE=1} Firmin vous vend deux bouteilles d'encre par mois. Il vous salue. | Two bottles of ink a month. Firmin says hello.
-- aveu {t1>=7} Il y en a une dans votre sacoche, et elle n'est pas finie. | There's one in your satchel. It isn't finished.
-~ aveu/niet 14 0 {} C'est vous. Vous avez de l'encre jusqu'aux coudes. | You've got ink up to your elbows.
+Je ne peux rien vous dire, c'est le secret professionnel. Et puis, ces lettres sont anonymes : s'il y avait un nom à connaître, vous pensez bien qu'il serait écrit dessus. | I can't tell you anything, it's professional secrecy. Besides, those letters are anonymous: if there were a name to know, you can be sure it would be written on them.
+- aveu {&ENCRE=1} Firmin vous vend deux bouteilles d'encre par mois. Il vous salue. | Firmin sells you two bottles of ink a month. He says hello.
+- aveu {t1>=7} Il y en a une dans votre sacoche, et elle n'est pas finie. | There's one in your satchel, and it isn't finished.
+~ aveu/niet 14 0 {} C'est vous. Vous avez de l'encre jusqu'aux coudes. | It's you. You've got ink up to your elbows.
 ~ aveu/niet 12 0 {} [Comparer l'encre des lettres avec celle de ses doigts.] | [Compare the ink on the letters with the ink on his fingers.]
-- retour {} Tant pis, n'en parlons plus. | Pity.
+- retour {} Tant pis, n'en parlons plus. | Too bad, let's say no more about it.
 - . {} Au revoir. | Goodbye.
 = niet
-De l'encre ? Mais je suis facteur, je manipule du papier toute la journée ! C'est vrai que je suis très affectueux avec lui, et que ça laisse des traces. Ca ne prouve rien du tout. | I'm very affectionate with paper.
-- retour {} Si vous l'aimez à ce point, il faudra l'épouser. | You'll have to marry it.
+De l'encre ? Mais je suis facteur, je manipule du papier toute la journée ! C'est vrai que je suis très affectueux avec lui, et que ça laisse des traces. Ca ne prouve rien du tout. | Ink? But I'm a postman, I handle paper all day long! It's true that I'm very affectionate with it, and that leaves marks. It doesn't prove a thing.
+- retour {} Si vous l'aimez à ce point, il faudra l'épouser. | If you love it that much, you'll have to marry it.
+- . {} Je repasserai quand vous aurez les mains propres. | I'll come back when your hands are clean.
 = aveu {$LETTRES:=2; xp 200}
-Chut, pas si fort ! ... Bon, d'accord, c'est moi. Au début, les lettres arrivaient de l'abri, toutes prêtes, dans un tube, et je n'avais plus qu'à les distribuer. Et puis un jour, il y a dix ans, il n'est plus rien arrivé. Une restriction de budget, je suppose. | Shh! ... All right. In the beginning they came from the Vault, ready-made, in a tube. All I had to do was deliver them. Then, ten years ago, nothing. Budget cuts, I suppose.
+Chut, pas si fort ! ... Bon, d'accord, c'est moi. Au début, les lettres arrivaient de l'abri, toutes prêtes, dans un tube, et je n'avais plus qu'à les distribuer. Et puis un jour, il y a dix ans, il n'est plus rien arrivé. Une restriction de budget, je suppose. | Shh, not so loud! ... Oh, all right, it's me. In the beginning the letters came from the Vault, all ready, in a tube, and I only had to deliver them. And then one day, ten years ago, nothing came anymore. Budget cuts, I suppose.
 - aveu2 {} Et vous avez continué tout seul ? | And you carried on all by yourself?
+- . {} Ne changez rien à votre tournée. Je n'ai rien vu. | Don't change a thing about your route. I didn't see anything.
 = aveu2
-Il fallait bien ! La première semaine sans lettre, ils ont failli se réconcilier. Dès le lundi, un Pair avait prêté son échelle à un Impair. Vous imaginez la suite ? Un village où les gens se parlent n'a plus besoin de facteur. | The first week without a letter, they nearly made up. On Monday, an Even lent someone a ladder! A village where people talk to each other doesn't need a postman.
+Il fallait bien ! La première semaine sans lettre, ils ont failli se réconcilier. Dès le lundi, un Pair avait prêté son échelle à un Impair. Vous imaginez la suite ? Un village où les gens se parlent n'a plus besoin de facteur. | I had to! The first week without a letter, they nearly made up. By Monday, an Even had lent his ladder to an Odd. Can you imagine what comes next? A village where people talk to each other doesn't need a postman anymore.
 - aveu3 {} Vous gâchez leur vie pour garder votre tournée. | You're ruining their lives to keep your route.
-- retour {} C'est vrai qu'il faut bien vivre. | A man has to make a living.
+- retour {} C'est vrai qu'il faut bien vivre. | It's true, a person has to make a living.
 = aveu3
-J'ai trois enfants à nourrir, vous savez. Et puis, je soigne mon style : en dix ans, personne ne s'est jamais plaint d'une faute d'orthographe. | I've got three children. And I take care over my style: in ten years, nobody's ever complained about the spelling.
-- q1 {} Et vous trouvez que c'est une excuse ? | Is that an excuse?
+J'ai trois enfants à nourrir, vous savez. Et puis, je soigne mon style : en dix ans, personne ne s'est jamais plaint d'une faute d'orthographe. | I have three children to feed, you know. And besides, I take care over my style: in ten years, nobody has ever complained about a spelling mistake.
+- q1 {} Et vous trouvez que c'est une excuse ? | And you think that's an excuse?
 - . {} Je vous laisse à votre art. | I'll leave you to your art.
 = paix
-J'ai essayé, une fois. J'avais écrit : "Un ami vous informe que vos voisins vous trouvent sympathiques." Ils ont cru que c'était une menace, et il y a eu deux blessés. | I tried. "A friend informs you that your neighbors find you pleasant." They took it as a threat. Two people got hurt.
-- paix2 {} Alors il n'y a vraiment rien à faire ? | So there's nothing to be done?
-- retour {} Oubliez cette idée. | Forget it.
+J'ai essayé, une fois. J'avais écrit : "Un ami vous informe que vos voisins vous trouvent sympathiques." Ils ont cru que c'était une menace, et il y a eu deux blessés. | I tried, once. I'd written: "A friend informs you that your neighbors find you pleasant." They thought it was a threat, and two people got hurt.
+- paix2 {} Alors il n'y a vraiment rien à faire ? | So there really is nothing to be done?
+- retour {} Oubliez cette idée. | Forget that idea.
 = paix2
-Je ne dis pas ça. Seulement, les gens ne se mettent jamais à s'aimer comme ça, sans raison. Ils s'aiment contre quelqu'un. Trouvez-leur donc quelqu'un à détester ensemble, et vous verrez, ce sera très émouvant. | People never love each other just like that. They love each other against somebody. Find them somebody, and you'll see, it'll be very moving.
-- q2 {} Et contre qui, par exemple ? | Against whom?
+Je ne dis pas ça. Seulement, les gens ne se mettent jamais à s'aimer comme ça, sans raison. Ils s'aiment contre quelqu'un. Trouvez-leur donc quelqu'un à détester ensemble, et vous verrez, ce sera très émouvant. | I'm not saying that. Only, people never start loving each other just like that, for no reason. They love each other against somebody. So find them somebody to hate together, and you'll see, it'll be very moving.
+- q2 {} Et contre qui, par exemple ? | Against whom, for example?
 - . {} Je vais y penser. | I'll think about it.
 = rapport {give %RAPV 1; once 7 200}
-J'étais leur observateur, si c'est ce que vous voulez savoir. Je leur ai envoyé un rapport par mois pendant quatorze ans, et ils ne m'ont répondu qu'une fois, pour me rappeler la largeur des marges. Tenez, voilà mon double. Vous êtes <le premier^la première> à vouloir le lire. | I was their observer, if that's what you're asking. One report a month, for fourteen years. They only wrote back once, to remind me about the margins. Here, my copy. You're the first person who's ever wanted to read it.
+J'étais leur observateur, si c'est ce que vous voulez savoir. Je leur ai envoyé un rapport par mois pendant quatorze ans, et ils ne m'ont répondu qu'une fois, pour me rappeler la largeur des marges. Tenez, voilà mon double. Vous êtes <le premier^la première> à vouloir le lire. | I was their observer, if that's what you want to know. I sent them a report a month for fourteen years, and they only answered me once, to remind me how wide the margins should be. Here, this is my copy. You're the first person who's ever wanted to read it.
 - retour {iq 0} Je respecterai les marges. | I'll respect the margins.
+- rapp_marge {iq 0} Quatorze ans. Et qu'est-ce que vous leur racontiez ? | Fourteen years. What did you tell them?
+= rapp_marge
+Les disputes, le prix des oeufs, qui avait souri à qui. Au bout de deux ans, je me suis mis à inventer une partie des disputes, parce qu'il n'y en avait pas assez pour remplir la page. Le plus vexant, c'est qu'elles ont fini par arriver toutes, dans l'ordre. | The quarrels, the price of eggs, who had smiled at whom. After two years I started making up some of the quarrels, because there weren't enough to fill the page. The most annoying thing is that all of them ended up happening, in order.
+- retour {} Vous devriez inventer autre chose. | You should make up something else.
+- . {} Je lirai entre les lignes, alors. | Then I'll read between the lines.
 = fin
-J'ai deux tournées, un seul ennemi à décrire, et du courrier à porter à Providence trois fois par semaine. On m'a même augmenté. On dit beaucoup de bien de la paix, mais personne ne parle jamais du volume. | Two routes, a single enemy, and mail for Providence three times a week. I got a raise. That's what peace is: volume.
-- rapport {i%RAPV=0; $BILAN<2} Et vous, vous envoyiez quelque chose à l'abri ? | And you, did you send anything back to the Vault?
+J'ai deux tournées, un seul ennemi à décrire, et du courrier à porter à Providence trois fois par semaine. On m'a même augmenté. On dit beaucoup de bien de la paix, mais personne ne parle jamais du volume. | I have two routes, a single enemy to describe, and mail to take to Providence three times a week. I even got a raise. People have a lot of good things to say about peace, but nobody ever mentions the volume.
+- rapport {i%RAPV=0; $BILAN<2} Et vous, vous envoyiez quelque chose à l'abri ? | And you, did you ever send anything to the Vault?
 - . {} Félicitations. | Congratulations.
 = concours
-Quand vous leur avez dit la vérité, ils m'ont renvoyé, bien sûr. Ensuite, ils ont ouvert un concours pour me remplacer, et c'est moi qui l'ai gagné. J'étais le seul candidat à connaître le style. | They fired me, of course. Then they held a contest to replace me. I won: I was the only one who knew the style.
-- rapport {i%RAPV=0; $BILAN<2} Et vous, vous envoyiez quelque chose à l'abri ? | And you, did you send anything back to the Vault?
-- . {} Le meilleur a gagné, c'est l'essentiel. | May the best man win.
+Quand vous leur avez dit la vérité, ils m'ont renvoyé, bien sûr. Ensuite, ils ont ouvert un concours pour me remplacer, et c'est moi qui l'ai gagné. J'étais le seul candidat à connaître le style. | When you told them the truth, they fired me, of course. Then they held a contest to replace me, and I'm the one who won it. I was the only candidate who knew the style.
+- rapport {i%RAPV=0; $BILAN<2} Et vous, vous envoyiez quelque chose à l'abri ? | And you, did you ever send anything to the Vault?
+- . {} Le meilleur a gagné, c'est l'essentiel. | The best man won, that's what matters.
 = serein
-Je leur ai écrit : "Vos voisins vous méprisent." Ils m'ont répondu : "Tant mieux pour eux." Alors j'ai ajouté des menaces, et ils m'ont envoyé un gâteau. J'ai travaillé mon style pendant dix ans, et il ne me reste plus un seul lecteur. | I wrote: "Your neighbors despise you." They wrote back: "Good for them." I tried threats. They sent me a cake. Ten years of style, and not one reader left.
-- rapport {i%RAPV=0; $BILAN=1} Vous faisiez des rapports à l'abri. Je peux les voir ? | You used to write reports for the Vault. May I see them?
-- . {} Vous devriez goûter le café. | Try the coffee.
+Je leur ai écrit : "Vos voisins vous méprisent." Ils m'ont répondu : "Tant mieux pour eux." Alors j'ai ajouté des menaces, et ils m'ont envoyé un gâteau. J'ai travaillé mon style pendant dix ans, et il ne me reste plus un seul lecteur. | I wrote to them: "Your neighbors despise you." They answered: "Good for them." So I added threats, and they sent me a cake. I worked on my style for ten years, and I don't have a single reader left.
+- rapport {i%RAPV=0; $BILAN=1} L'abri recevait des rapports sur Vis-à-Vis. Vous savez de qui ? | The Vault used to get reports on Loggerheads. Do you know who from?
+- . {} Vous devriez goûter le café. | You should try the coffee.
 = copie {&FAUXDO:=1; xp 200}
-Cette Vasseur, je ne l'ai jamais rencontrée, mais ça n'en sera que plus facile. Il écrit toute la nuit, en changeant d'encre pour chaque année. A l'aube, elle a eu une enfance, elle a commis une faute, et elle avait un chat. "J'espère qu'elle existe un peu quand même", dit-il en te tendant le dossier. "Je m'y suis attaché." | This Vasseur? Never met her. That makes it easier. He writes all night, changing ink for every year. By dawn she's had a childhood, a misdeed and a cat. "I hope she's a little bit real," he says. "I've grown fond of her."
+Cette Vasseur, je ne l'ai jamais rencontrée, mais ça n'en sera que plus facile. Il écrit toute la nuit, en changeant d'encre pour chaque année. A l'aube, elle a eu une enfance, elle a commis une faute, et elle avait un chat. "J'espère qu'elle existe un peu quand même", dit-il en te tendant le dossier. "Je m'y suis attaché." | This Vasseur, I've never met her, but that will only make it easier. He writes all night, changing ink for every year. By dawn she has had a childhood, she has done something wrong, and she used to have a cat. "I hope she exists a little bit, all the same," he says, handing you the file. "I've grown attached to her."
 - retour {iq 0} [Prendre le dossier.] | [Take the file.]
+- . {iq 0} Elle existe. Mais je préfère la vôtre. | She exists. But I prefer yours.
 + accueil
 - ton_lettre {} [Lui écrire deux lignes, et les lui tendre.] C'est pour vous. | [Write him two lines, and hand them over.] It's for you.
 = ton_lettre {karma 3}
-Pour... moi ? Il retourne la feuille, il cherche le timbre, et il la range dans sa sacoche. Puis il fait le tour de sa maison, frappe à sa propre porte et se remet la lettre. "Il fait beau, bon courage", lit-il à voix haute. Il la plie en huit et la garde dans sa main. "C'est tout à fait ça", dit-il. "C'est exactement le temps qu'il fait." | For... me? He turns the sheet over. He looks for the stamp. He puts it in the bag, walks around the house, comes back, knocks on his own door, and delivers it. He reads. "Nice weather, good luck." He folds it in eight. "That's exactly it," he says. "That's exactly what the weather's like."
-- retour {} Il n'y a pas de quoi. | You're welcome.
+Pour... moi ? Il retourne la feuille, il cherche le timbre, et il la range dans sa sacoche. Puis il fait le tour de sa maison, frappe à sa propre porte et se remet la lettre. "Il fait beau, bon courage", lit-il à voix haute. Il la plie en huit et la garde dans sa main. "C'est tout à fait ça", dit-il. "C'est exactement le temps qu'il fait." | For... me? He turns the sheet over, looks for the stamp, and puts it away in his satchel. Then he walks all the way around his house, knocks at his own door and hands himself the letter. "Nice weather, keep it up," he reads out loud. He folds it in eight and keeps it in his hand. "That's exactly it," he says. "That's exactly what the weather is like."
+- retour {} Il n'y a pas de quoi. | Don't mention it.
 = q1
 Non, c'est une raison. Une excuse, c'est quand on regrette. | No, it's a reason. An excuse is when you're sorry.
 = q2
-Quelqu'un qui habite loin, qui soit riche et qui sente le savon. Je ne donne pas de nom, parce que j'ai des clients là-bas. | Somebody far away, rich, and smelling of soap. I won't name names: I have customers there.
+Quelqu'un qui habite loin, qui soit riche et qui sente le savon. Je ne donne pas de nom, parce que j'ai des clients là-bas. | Somebody who lives a long way off, who's rich, and who smells of soap. I'm not naming any names, because I have customers over there.
++ q1
+- retour {} Au moins, vous ne vous cherchez pas d'excuse. | At least you're not looking for an excuse.
++ q2
+- retour {} Du savon... Ca réduit la liste. | Soap... That narrows it down.
 + q1,q2
-- retour {} J'ai une autre question. | Something else.
-- . {} Je m'en vais. | I'm off.
+- . {} Je m'en vais. | I'm leaving.

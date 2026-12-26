@@ -1,80 +1,81 @@
 @ BOCASIM | Casimir, la corde des Impairs | Casimir, rope man for the Odds | A la corde ! Attachez tout ! | Rope! Tie up everything! | town | Casimir | Casimir
-! Un homme avec une corde sur l'épaule. On dirait qu'il la porte depuis très longtemps, et qu'il a fini par lui donner un nom. | A man with a rope over his shoulder. He looks like he's carried it a long time, and given it a name.
+! Un homme avec une corde sur l'épaule. On dirait qu'il la porte depuis très longtemps, et qu'il a fini par lui donner un nom. | A man with a rope over his shoulder. He looks as if he's been carrying it for a very long time, and has ended up giving it a name.
 * parti {&CORDES>=2}
 * chien {&COMPTE=4}
 * six {&COMPTE=3}
 * retour {met}
 * accueil
 = accueil {met}
-Je suis Casimir, des Impairs. Celui qui est derrière moi, c'est un Pair. On devait venir chacun son jour, mais on n'a qu'une corde pour deux. L'ardoise de votre vieux dit que vous êtes huit, seulement il y a une tente où personne n'habite. Alors, est-ce qu'une tente vide, ça compte ? Si oui, vous êtes pairs, et c'est lui qui vous ramène. Sinon, c'est moi. Dans les deux cas, vous rentrez attachés. | Casimir. Odds. Him behind me, he's Evens: we were meant to take turns, but there's only the one rope. Slate says eight, one tent empty. Does empty count? Depending, it's him or me who takes them home. Either way they're going tied up.
+Je suis Casimir, des Impairs. Celui qui est derrière moi, c'est un Pair. On devait venir chacun son jour, mais on n'a qu'une corde pour deux. L'ardoise de votre vieux dit que vous êtes huit, seulement il y a une tente où personne n'habite. Alors, est-ce qu'une tente vide, ça compte ? Si oui, vous êtes pairs, et c'est lui qui vous ramène. Sinon, c'est moi. Dans les deux cas, vous rentrez attachés. | I'm Casimir, of the Odds. The one behind me is an Even. We were supposed to come on different days, but we've only got one rope between us. Your old man's slate says there are eight of you, only there's a tent nobody lives in. So does an empty tent count? If it does, you're even, and he's the one who takes you home. If it doesn't, it's me. Either way, you're going back tied up.
 = retour
-Alors, cette tente vide, elle compte, oui ou non ? J'ai une corde très longue, mais ma patience est plus courte. Je le sais, je l'ai mesurée. | So, the tent? Does it count? The rope is long. My patience isn't. I've measured it.
+Alors, cette tente vide, elle compte, oui ou non ? J'ai une corde très longue, mais ma patience est plus courte. Je le sais, je l'ai mesurée. | So, does that empty tent count, yes or no? I've got a very long rope, but my patience is shorter. I know, I measured it.
 ? {&COMPTE=4} Alors, ce chien, il compte, oui ou non ? S'il compte, vous êtes huit, et vous êtes aux Pairs. S'il compte pas, vous êtes sept, et vous êtes à moi. J'ai toute la corde qu'il faut, mais j'ai pas toute la journée. | So does this dog count, yes or no? If he counts, you're eight, and you belong to the Evens. If he doesn't, you're seven, and you're mine. I've got all the rope I need, but I haven't got all day.
-% Vous vouliez autre chose ? Dites-le vite, la corde attend. | Anything else? The rope's waiting.
+% Vous vouliez autre chose ? Dites-le vite, la corde attend. | Did you want something else? Say it fast, the rope's waiting.
 = six
-Moi, c'est Casimir, des Impairs. L'ardoise dit que vous êtes six. C'est un nombre pair, donc vous n'êtes pas à moi. Seulement, le vieil Anatole devait encore trois jours de travail à mon oncle, et je le vois pas. Vous savez où il est ? Si je le trouve pas, je serai obligé d'en prendre un autre. De loin, au bout d'une corde, ils se ressemblent tous. | I'm Casimir, of the Odds. The slate says six. Even, tidy, none of my business. Only old Anatole owed my uncle three days' work, and I don't see him. Seen him? If not, I'll take another. They look alike, from this end of the rope.
-- anatole {$CAGE<2} Il est chez Malor, l'esclavagiste. Dans la cage. | He's at Malor's. In the cage.
-- paye {c>=150; caps -150} Voilà cent cinquante dollars, pour ses trois jours de travail. | Three days' work. Here's a hundred and fifty dollars.
+Moi, c'est Casimir, des Impairs. L'ardoise dit que vous êtes six. C'est un nombre pair, donc vous n'êtes pas à moi. Seulement, le vieil Anatole devait encore trois jours de travail à mon oncle, et je le vois pas. Vous savez où il est ? Si je le trouve pas, je serai obligé d'en prendre un autre. De loin, au bout d'une corde, ils se ressemblent tous. | I'm Casimir, of the Odds. The slate says there are six of you. That's an even number, so you're not mine. Only, old Anatole still owed my uncle three days' work, and I don't see him. Do you know where he is? If I can't find him, I'll have to take somebody else. From far off, at the end of a rope, they all look alike.
+- anatole {$CAGE<2} Il est chez Malor, l'esclavagiste. Dans la cage. | He's with Malor, the slaver. In the cage.
+- paye {c>=150; caps -150} Voilà cent cinquante dollars, pour ses trois jours de travail. | Here's a hundred and fifty dollars, for his three days' work.
 + accueil,retour
-~ noue/noue_non 14 -20 {} Et la corde, elle appartient à qui ? A lui, ou à vous ? | What about the rope? Is it his, or yours?
+~ noue/noue_non 14 -20 {} Et la corde, elle appartient à qui ? A lui, ou à vous ? | And the rope, who does it belong to? Him, or you?
 ~ lache/lache_non 10 -10 {} [Couper la corde pendant qu'il parle.] | [Cut the rope while he's talking.]
-~ lutte/lutte_non 3 -10 {} [Attraper l'autre bout de la corde, et tirer.] | [Take the other end, and pull.]
+~ lutte/lutte_non 3 -10 {} [Attraper l'autre bout de la corde, et tirer.] | [Grab the other end of the rope, and pull.]
 + accueil,retour,six
-- livre {} Et vous me donneriez combien, si je regardais ailleurs ? | How much, to look the other way?
-- combat {} Vous n'attacherez personne. | Nobody's tying up anybody.
-- . {} Un instant, je reviens. | One moment.
+- livre {} Et vous me donneriez combien, si je regardais ailleurs ? | And how much would you give me, if I looked the other way?
+- combat {} Vous n'attacherez personne. | You're not tying anybody up.
+- . {} Un instant, je reviens. | One moment, I'll be back.
 = noue {&CORDES:=2; &DOSADO:=1; xp 700; karma 15; fade}
-"Elle est à moi", dit Casimir. "Non, à moi", dit le Pair. Ils se mettent à tirer dessus, puis à tourner, puis à faire des noeuds pour prouver qu'ils ont raison. Le soir, ils sont attachés dos à dos, très serrés, et chacun est sûr de ramener l'autre. On les tourne dans la bonne direction, et on les pousse un peu. | "Mine," says Casimir. "Mine," says the other. They pull. There's a question of length, then a question of middle. By evening they're tied back to back, very tight, each one sure he's caught the other. Somebody points them down the road.
-- . {} Bon retour à tous les deux. | Safe home. Both of you.
+"Elle est à moi", dit Casimir. "Non, à moi", dit le Pair. Ils se mettent à tirer dessus, puis à tourner, puis à faire des noeuds pour prouver qu'ils ont raison. Le soir, ils sont attachés dos à dos, très serrés, et chacun est sûr de ramener l'autre. On les tourne dans la bonne direction, et on les pousse un peu. | "It's mine," says Casimir. "No, mine," says the Even. They start pulling on it, then turning around, then tying knots to prove they're right. By evening they're tied back to back, very tight, and each one is sure he's bringing the other one home. They get turned in the right direction, and given a little push.
+- . {} Bon retour à tous les deux. | Safe journey home, both of you.
 = noue_non
-"Elle est à nous deux. On l'a achetée moitié-moitié." Il te montre le milieu de la corde, marqué d'un trait de charbon. "Les Pairs et les Impairs, on se déteste. Mais ça nous a jamais empêchés de compter." | "It's ours. We went halves." He shows you the middle, marked in charcoal. "We're enemies, not idiots."
-- retour {} C'est un partage équitable, en effet. | Fair split.
-- . {} Un instant, je reviens. | One moment.
+"Elle est à nous deux. On l'a achetée moitié-moitié." Il te montre le milieu de la corde, marqué d'un trait de charbon. "Les Pairs et les Impairs, on se déteste. Mais ça nous a jamais empêchés de compter." | "It belongs to both of us. We went halves on it." He shows you the middle of the rope, marked with a line of charcoal. "Evens and Odds hate each other. But that's never stopped us from counting."
+- retour {} C'est un partage équitable, en effet. | That's a fair split, indeed.
+- . {} Recomptez-la bien. Je reviens. | Measure it again. I'll be back.
 = lache {&CORDES:=2; xp 700; karma 15; fade}
-Un seul coup de lame suffit. Casimir lance sa corde vers les tentes : elle part tout entière, et il ne lui reste qu'un bout dans la main. Il l'examine. "Avec ça, je peux attacher un enfant. Et encore, un calme." Il va falloir en racheter une, et le marchand de cordes le plus proche est à Klamath. Ils se mettent en route en se disputant sur le prix. | One stroke of the blade. Casimir throws the rope: it goes, and the end stays. He looks at his piece. "With that I could tie up a child. A quiet one." They go home for another. The nearest rope seller is in Klamath.
-- . {} C'est loin, Klamath. | Long way, Klamath.
+Un seul coup de lame suffit. Casimir lance sa corde vers les tentes : elle part tout entière, et il ne lui reste qu'un bout dans la main. Il l'examine. "Avec ça, je peux attacher un enfant. Et encore, un calme." Il va falloir en racheter une, et le marchand de cordes le plus proche est à Klamath. Ils se mettent en route en se disputant sur le prix. | One stroke of the blade is enough. Casimir throws his rope toward the tents: the whole thing goes, and he's left with just an end in his hand. He examines it. "With this, I could tie up a child. And only a quiet one." They'll have to buy another, and the nearest rope seller is in Klamath. They set off, arguing about the price.
+- . {} C'est loin, Klamath. | It's a long way, Klamath.
 = lache_non
-Il t'attrape le poignet sans même te regarder. "C'est du chanvre d'avant-guerre. Il a tenu des bateaux, à ce qu'on m'a dit. C'est pas avec ce petit couteau que vous allez en venir à bout." | He catches your wrist without looking. "That's pre-War hemp. You won't wear it down with that."
-- retour {} Je voulais seulement voir si c'était de la bonne qualité. | Just admiring the quality.
-- . {} Un instant, je reviens. | One moment.
+Il t'attrape le poignet sans même te regarder. "C'est du chanvre d'avant-guerre. Il a tenu des bateaux, à ce qu'on m'a dit. C'est pas avec ce petit couteau que vous allez en venir à bout." | He catches your wrist without even looking at you. "It's pre-War hemp. It used to hold boats, so I'm told. You're not going to get through it with that little knife."
+- retour {} Je voulais seulement voir si c'était de la bonne qualité. | I only wanted to see if it was good quality.
+- . {} Rendez-moi mon poignet, et je reviens. | Give me back my wrist, and I'll be back.
 = anatole {&CORDES:=2; xp 300; karma -10; fade}
-"Dans une cage ? Déjà ?" Il regarde sa corde, un peu vexé. "Alors, quelqu'un a fait le travail avant moi." Il fait signe aux autres, et ils s'en vont. En passant devant la cage, il salue Anatole d'un signe de tête. Anatole lui rend son salut, parce qu'il est bien élevé. | "In a cage? Already?" He looks at his rope, a little hurt. "Then the job's done." They leave. Passing the cage, he nods to Anatole. Anatole nods back: he has manners.
-- . {} [Baisser les yeux.] | [Don't nod.]
+"Dans une cage ? Déjà ?" Il regarde sa corde, un peu vexé. "Alors, quelqu'un a fait le travail avant moi." Il fait signe aux autres, et ils s'en vont. En passant devant la cage, il salue Anatole d'un signe de tête. Anatole lui rend son salut, parce qu'il est bien élevé. | "In a cage? Already?" He looks at his rope, a little offended. "Then somebody did the job before me." He signals to the others, and they leave. As he passes the cage, he greets Anatole with a nod. Anatole returns it, because he has good manners.
+- . {} [Baisser les yeux.] | [Lower your eyes.]
 = paye {&CORDES:=2; xp 400; karma 10; fade}
-Il compte les billets. "En trois jours, le vieux aurait jamais fait pour cent cinquante dollars de travail. Mon oncle va être content." Puis il fait un noeud dans un bout de ficelle, et il te le tend. "C'est votre reçu. Si on vous réclame encore quelque chose pour Anatole, vous montrez le noeud." | He counts it. "More than he was worth standing up." He hands you a receipt: a knot in a bit of string. "If my uncle asks, you show him the knot."
-- . {} C'est un très joli noeud. | Nice knot.
+Il compte les billets. "En trois jours, le vieux aurait jamais fait pour cent cinquante dollars de travail. Mon oncle va être content." Puis il fait un noeud dans un bout de ficelle, et il te le tend. "C'est votre reçu. Si on vous réclame encore quelque chose pour Anatole, vous montrez le noeud." | He counts the bills. "In three days, the old man would never have done a hundred and fifty dollars' worth of work. My uncle's going to be happy." Then he ties a knot in a bit of string and hands it to you. "That's your receipt. If anybody ever asks you for anything more for Anatole, you show them the knot."
+- . {} C'est un très joli noeud. | That's a very pretty knot.
 = livre
-Trois cents dollars. On en prend seulement deux, un chacun, et on vous laisse tranquilles jusqu'au printemps. Les gens vont crier un peu, faut pas y faire attention. Ils s'étaient attachés les uns aux autres. Nous aussi, on attache les gens, mais ça dure plus longtemps. | Three hundred. We take two, one each, and forget the rest till spring. The folks here will yell some. That's natural. They're attached.
-- livre_ok {&CORDES:=4; caps 300; karma -40; fade} D'accord. Prenez les deux qui dorment au fond. | Take the two at the back.
-- . {} Je n'ai rien demandé. | I must have misheard.
+Trois cents dollars. On en prend seulement deux, un chacun, et on vous laisse tranquilles jusqu'au printemps. Les gens vont crier un peu, faut pas y faire attention. Ils s'étaient attachés les uns aux autres. Nous aussi, on attache les gens, mais ça dure plus longtemps. | Three hundred dollars. We only take two, one each, and we leave you alone till spring. People will shout a bit, don't pay any attention. They'd gotten attached to each other. We attach people too, only it lasts longer.
+- livre_ok {&CORDES:=4; caps 300; karma -40; fade} D'accord. Prenez les deux qui dorment au fond. | All right. Take the two who sleep at the back.
+- . {} Je n'ai rien demandé. | I didn't ask for anything.
 = livre_ok
-Tu regardes les pierres. Tu les regardes très attentivement, l'une après l'autre, tant qu'il y a du bruit derrière toi. Quand tu relèves la tête, il y a trois cents dollars dans ta main, et deux chaises vides près du feu. | You look at the stones. Very interesting, stones. When you raise your head there's three hundred dollars in your hand and two empty chairs by the fire.
+Tu regardes les pierres. Tu les regardes très attentivement, l'une après l'autre, tant qu'il y a du bruit derrière toi. Quand tu relèves la tête, il y a trois cents dollars dans ta main, et deux chaises vides près du feu. | You look at the stones. You look at them very carefully, one after another, for as long as there's noise behind you. When you raise your head again, there are three hundred dollars in your hand, and two empty chairs by the fire.
 - . {} [Compter les dollars.] | [Count the dollars.]
 = combat
-"Personne ? C'est un nombre, ça ?" Il fait glisser la corde de son épaule et il la déroule avec soin. "Zéro, alors. Pas de doute, vous êtes bien d'ici. Vous êtes tout<^e> seul<^e>, et nous, on est plusieurs. Vous voulez recompter avant de commencer ?" | "Nobody? Is that a number?" He slides the rope off his shoulder and uncoils it, carefully. "Zero, then. You're from here, all right. There's one of you and several of us. Want to count again before we start?"
-- . {m4:=1; &CORDES:=3; xp 200} C'est tout compté. [Se battre.] | I've done the math. [Fight.]
-- retour {iq 0} Vous avez raison, parlons encore un peu. | You're right, let's talk some more.
+"Personne ? C'est un nombre, ça ?" Il fait glisser la corde de son épaule et il la déroule avec soin. "Zéro, alors. Pas de doute, vous êtes bien d'ici. Vous êtes tout<^e> seul<^e>, et nous, on est plusieurs. Vous voulez recompter avant de commencer ?" | "Nobody? Is that a number?" He slides the rope off his shoulder and uncoils it carefully. "Zero, then. No doubt about it, you're from here all right. You're all alone, and there are several of us. Do you want to count again before we start?"
+- . {m4:=1; &CORDES:=3; xp 200} C'est tout compté. [Se battre.] | I've already counted. [Fight.]
+- retour {iq 0} Vous avez raison, parlons encore un peu. | You're right, let's talk a little more.
 = chien
-"Je suis Casimir, des Impairs, et on vient à cause de l'électeur. Le chien. S'il vote, c'est qu'il compte. S'il compte, vous êtes huit. Et si vous êtes huit, vous êtes aux Pairs, et le monsieur derrière moi va tous vous ramener, en commençant par lui." Il tend la corde au chien. Le chien regarde la corde, puis il regarde la main. | "I'm Casimir, of the Odds, and we're here about the voter. The dog. If he votes, he counts. If he counts, you're eight. And if you're eight, you belong to the Evens, and the gentleman behind me will take you all home, starting with him." He holds the rope out to the dog. The dog looks at the rope.
-- mord {} Demandez-lui donc ce qu'il en pense. | Ask him what he thinks.
+"Je suis Casimir, des Impairs, et on vient à cause de l'électeur. Le chien. S'il vote, c'est qu'il compte. S'il compte, vous êtes huit. Et si vous êtes huit, vous êtes aux Pairs, et le monsieur derrière moi va tous vous ramener, en commençant par lui." Il tend la corde au chien. Le chien regarde la corde, puis il regarde la main. | "I'm Casimir, of the Odds, and we've come about the voter. The dog. If he votes, that means he counts. If he counts, there are eight of you. And if there are eight of you, you belong to the Evens, and the gentleman behind me will take you all home, starting with him." He holds out the rope to the dog. The dog looks at the rope, then he looks at the hand.
+- mord {} Demandez-lui donc ce qu'il en pense. | Why don't you ask him what he thinks?
 - retour {} Laissez ce chien tranquille. | Leave the dog alone.
-- . {} Un instant, je reviens. | One moment.
+- . {} Ne le touchez pas. Je reviens. | Don't touch him. I'll be back.
 = mord {&CORDES:=2; xp 500; karma 10; fade}
-Le chien donne son avis, et il le donne aussi à l'homme qui est derrière. Puis il traîne la corde jusqu'au feu et se couche dessus. Casimir s'en va en tenant ce qui lui reste de manche. "Il a voté contre", dit-il aux autres. "Y a rien à discuter, c'était très clair." | The dog gives his opinion. He gives one to the fellow behind, too. Then he drags the rope back to the fire and lies down on it. Casimir leaves holding what he's got left of a sleeve. "Against," he says. "Couldn't be clearer."
-- . {} La démocratie a de bonnes dents. | Democracy has teeth.
+Le chien donne son avis, et il le donne aussi à l'homme qui est derrière. Puis il traîne la corde jusqu'au feu et se couche dessus. Casimir s'en va en tenant ce qui lui reste de manche. "Il a voté contre", dit-il aux autres. "Y a rien à discuter, c'était très clair." | The dog gives his opinion, and he gives it to the man behind too. Then he drags the rope over to the fire and lies down on it. Casimir leaves, holding what's left of his sleeve. "He voted against," he tells the others. "There's nothing to discuss, it was very clear."
+- . {} La démocratie a de bonnes dents. | Democracy has good teeth.
 = parti
-C'est bon, on s'en va, on s'en va. | We're going, we're going.
+C'est bon, on s'en va, on s'en va. | All right, we're going, we're going.
 - . {} Bonne route. | Safe travels.
 = lutte {&CORDES:=2; xp 800; karma 15; fade}
-Casimir tire, et tu tires aussi. Ses hommes viennent l'aider. Alors quelqu'un du Zéro prend la corde derrière toi, puis deux autres, puis le chien. Il n'y a jamais eu autant de monde du même côté, dans cette vallée. Casimir finit par lâcher. Il regarde ses mains, puis toutes celles qui tiennent encore la corde, et il s'en va sans dire un mot. | Casimir pulls. You pull. His men pull too, then somebody from the Zero takes the rope behind you, then two, then the dog. There have never been so many people on the same side in this valley. Casimir lets go. He looks at his hands, then at yours. He leaves without a word.
+Casimir tire, et tu tires aussi. Ses hommes viennent l'aider. Alors quelqu'un du Zéro prend la corde derrière toi, puis deux autres, puis le chien. Il n'y a jamais eu autant de monde du même côté, dans cette vallée. Casimir finit par lâcher. Il regarde ses mains, puis toutes celles qui tiennent encore la corde, et il s'en va sans dire un mot. | Casimir pulls, and you pull too. His men come to help him. Then somebody from the Zero takes the rope behind you, then two more, then the dog. There have never been so many people on the same side in this valley. In the end Casimir lets go. He looks at his hands, then at all the ones still holding the rope, and he leaves without saying a word.
 - . {} [Lâcher la corde.] | [Let go of the rope.]
+- . {} [Regarder qui tenait la corde derrière toi.] | [Look at who was holding the rope behind you.]
 = lutte_non
-Tu te retrouves les paumes à vif et le nez dans le sable. Il t'aide à te relever, très poliment, et il te rend ton bout de corde. "C'est une question d'habitude, vous savez. Moi, j'en ramène trois par semaine." | Your palms are raw and your nose is in the sand. He helps you up, politely, and hands you back your end. "It's practice. I bring home three a week."
+Tu te retrouves les paumes à vif et le nez dans le sable. Il t'aide à te relever, très poliment, et il te rend ton bout de corde. "C'est une question d'habitude, vous savez. Moi, j'en ramène trois par semaine." | You end up with your palms rubbed raw and your nose in the sand. He helps you up, very politely, and gives you back your end of the rope. "It's a matter of habit, you know. Me, I bring three of them home a week."
 - retour {iq 0} [Souffler sur tes mains.] | [Blow on your hands.]
 + retour
-- mord {&COMPTE=4} Demandez au chien ce qu'il en pense. | Ask the dog what he thinks.
+- mord {&COMPTE=4} Demandez au chien ce qu'il en pense. | Ask the dog what he thinks about it.
 + accueil,retour,six,chien
-- filleul {&FILLEU=1} Votre filleul Zéphyrin vous invite à rester dîner. | Your godson wants to know if you're staying for dinner.
+- filleul {&FILLEU=1} Votre filleul Zéphyrin vous invite à rester dîner. | Your godson Zéphyrin invites you to stay for dinner.
 = filleul {&CORDES:=2; xp 900; karma 25; fade}
-Il ne répond pas, il cherche quelqu'un des yeux. Zéphyrin est debout devant chez lui, une assiette dans chaque main. Alors Casimir enroule sa corde, bien proprement, comme il le lui avait appris, et il la pose sous le banc. Ses hommes attendent un ordre, et quelqu'un leur tend une cuillère. Ils repartent à la nuit tombée, et la corde est restée sous le banc. | He doesn't answer. He's looking for somebody. Zéphyrin is in the doorway, a plate in each hand. Casimir puts the rope down. He coils it first, properly, the way he'd taught him. The others wait for an order, then somebody hands them a spoon. They leave after dark. The rope stayed under the bench.
-- . {} Il reste une chaise de libre, je crois. | There's a chair left.
+Il ne répond pas, il cherche quelqu'un des yeux. Zéphyrin est debout devant chez lui, une assiette dans chaque main. Alors Casimir enroule sa corde, bien proprement, comme il le lui avait appris, et il la pose sous le banc. Ses hommes attendent un ordre, et quelqu'un leur tend une cuillère. Ils repartent à la nuit tombée, et la corde est restée sous le banc. | He doesn't answer, he's looking around for somebody. Zéphyrin is standing outside his place with a plate in each hand. So Casimir coils up his rope, nice and neatly, the way he'd once taught him, and sets it down under the bench. His men are waiting for an order, and somebody hands them a spoon. They leave after nightfall, and the rope has stayed under the bench.
+- . {} Il reste une chaise de libre, je crois. | There's one chair left, I think.
