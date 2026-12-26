@@ -10,9 +10,13 @@ Le paladin Durance est mort. Le rapport dit : "par un civil". Nous avons donc dr
 Circulez, civil. Patrouille de la Confrérie de l'Acier. Nous cherchons une technologie dangereuse. Pour l'instant, nous avons saisi un réveil, deux fourchettes et un aimant. | Move along, civilian. Brotherhood of Steel patrol. We're searching for dangerous technology. So far we've seized an alarm clock, two forks and a magnet.
 = retour
 Encore vous. Le réveil n'a rien avoué. Son propriétaire a avoué pour deux. | You again. The alarm clock hasn't confessed. Its owner confessed enough for two.
+? {&REVEIL=1} Le réveil s'est évadé. J'ai doublé la garde autour de l'aimant. Vous l'auriez vu passer ? Il fait un bruit régulier. | The alarm clock has escaped. I've doubled the guard on the magnet. You haven't seen it go by? It makes a regular noise.
+? {x(global_var(694) == 5)} Le bunker ne répond plus. J'ai demandé des ordres à l'abeille. ... C'est de l'humour. Je n'en fais pas. Je crois que je suis seul, civil. | The bunker's stopped answering. I asked the bee for orders. ... That was humor. I don't do humor. I think I'm alone out here, civilian.
+? {$BOS=8} L'abri est pris. J'ai fini ma mission. Personne n'est venu me le dire : je l'ai lu sur une caisse. | The Vault's been taken. My mission's over. Nobody came to tell me: I read it on a crate.
 + accueil,retour
 - qui {} Et si quelqu'un savait quelque chose ? | What if somebody knew something?
 - radio {} Pourquoi ici ? | Why here?
+~ reveil/reveil_non 10 0 {&REVEIL=0} [Reprendre le réveil.] | [Take back the alarm clock.]
 - . {} Je circule. | Moving along.
 = radio
 Nos appareils bourdonnent, sous cette colline. Un abri, peut-être. Ou alors une très grosse abeille. Les deux nous intéressent. | Our instruments hum, under this hill. A Vault, maybe. Or a very large bee. We're interested in either.
@@ -26,6 +30,12 @@ Alors il irait au bunker, au sud, passé les montagnes, et il demanderait le pal
 = carte
 Il dessine une croix, puis une flèche, puis "SECRET", souligné. "Si on vous demande le chemin, vous ne savez pas. Si vous êtes perdu<^e>, demandez à un paysan : ils savent tous." | He draws an X, then an arrow, then "SECRET", underlined. "If anyone asks you the way, you don't know. If you get lost, ask a farmer: they all know."
 - . {} Discrétion assurée. | My lips are sealed.
+= reveil {&REVEIL:=1; xp 200; karma 5}
+Il monte la garde face à la route. Le réveil est derrière lui. Tu le rends à la première porte. Une vieille dame le serre contre elle : "Il retarde. C'est pour ça que je l'aime." | He's standing guard facing the road. The alarm clock is behind him. You give it back at the first door. An old lady hugs it: "It runs slow. That's why I love it."
+- . {} [La laisser le remonter.] | [Let her wind it.]
+= reveil_non
+Le réveil sonne. Le paladin se met au garde-à-vous, par réflexe, puis te regarde la main. "Il parle, enfin. Reposez-le, civil. Je prends sa déposition." | The alarm goes off. The paladin snaps to attention, out of habit, then looks at your hand. "It's talking at last. Put it down, civilian. I'm taking its statement."
+- . {} [Le reposer.] | [Put it down.]
 @ BOINITI | Initié Gontran | Initiate Gontran | Alerte ! Alerte ! C'est par où, l'alarme ? | Alert! Alert! Where's the alarm? | fort | Initié Gontran | Initiate Gontran
 ! Un initié de la Confrérie, en robe, devant une porte. Il a un fusil, et une notice pour le fusil. | A Brotherhood initiate in a robe, standing by a door. He has a rifle, and the manual for the rifle.
 * retour {met}
@@ -34,8 +44,11 @@ Il dessine une croix, puis une flèche, puis "SECRET", souligné. "Si on vous de
 Halte ! Donnez le mot de passe ! ... Vous ne l'avez pas ? Tant mieux. Moi non plus, je l'ai oublié, et je n'ose pas le leur dire. | Halt! Give the password! ... You don't have it? Good. I've forgotten it too, and I don't dare tell them.
 = retour
 Entrez, entrez. L'ascenseur est au milieu. Ne lui parlez pas, il est sacré. | Go on in. The elevator's in the middle. Don't talk to it, it's sacred.
+? {&TOUR=1; &EMBUS>=4} Elles ont tiré. J'ai tourné la clé et elles ont tiré. J'ai vomi dans la notice. Un monsieur du village m'a serré la main, un vrai sourire, avec les yeux. Je vais dire que c'était un orage. | They fired. I turned the key and they fired. I threw up in the manual. A man from the village shook my hand, with a real smile, eyes and all. I'm going to say it was a thunderstorm.
+? {&TOUR=0; &EMBUS>=4} J'ai tout vu, de la porte. J'avais la clé des tourelles dans la main. Le règlement dit qu'il faut deux signatures. Je n'en ai trouvé qu'une. J'ai continué à chercher jusqu'à ce que ça s'arrête. | I saw it all from the door. I had the key to the turrets in my hand. The rules say it takes two signatures. I only found one. I went on looking until it stopped.
 ? {$RECR>=2} Entrez, entrez. Le nouveau a gardé mon fusil. On m'a laissé la notice. Je monte la garde à la page quatre. | Go on in. The new boy kept my rifle. They let me keep the manual. I'm standing guard on page four.
 + accueil,retour
+- tourelle {&RELAIS=2; &EMBUS=0; &TOUR=0} Les Coupe-Route vont venir se venger. Vos tourelles tirent, parfois ? | The Roadcutters will come for revenge. Do your turrets ever fire?
 - lieu {} C'est quoi, cet endroit ? | What is this place?
 - entrer {} Comment entre-t-on dans la Confrérie ? | How does one join the Brotherhood?
 - . {} Je descends. | I'm going down.
@@ -45,6 +58,18 @@ Un avant-poste des Collines Perdues. On y met à l'abri les merveilles de l'anci
 = entrer
 Avant, on envoyait les candidats chercher un objet au fond d'un cratère radioactif. C'était une plaisanterie. Il y en a un qui est revenu. Depuis, les Anciens ont peur de faire de l'humour. | We used to send applicants to fetch something from the bottom of a radioactive crater. It was a joke. One of them came back. Since then the Elders have been afraid to be funny.
 - retour {} Je comprends mieux. | That explains a lot.
+= tourelle
+Pour des civils ? Il baisse la voix. "Il faut l'accord du Conseil. Le Conseil est mort, aux deux tiers. Il y a une clé. Elle est là. Je l'ai toujours sur moi, je n'ai jamais su pourquoi c'était moi." Il ne la montre pas. Il la montre un peu. | For civilians? He lowers his voice. "It takes the Council's approval. Two thirds of the Council is dead. There's a key. It's here. I always have it on me, I never knew why it was me." He doesn't show it. He shows it a little.
+~ tourelle_ok/tourelle_non 14 -15 {} Dans trente ans, vous raconterez ce que vous avez fait aujourd'hui. Ou le règlement. | Thirty years from now you'll be telling people what you did today. Or about the rules.
+~ tourelle_ok/tourelle_non 13 -20 {} [Ouvrir le panneau et court-circuiter le Conseil.] | [Open the panel and bypass the Council.]
+~ tourelle_ok/tourelle_non 10 -10 {} [Lui prendre la clé, et la tourner.] | [Take the key off him, and turn it.]
+- . {} Gardez votre clé. | Keep your key.
+= tourelle_ok {&TOUR:=1; xp 400; karma 5}
+Quatre canons se redressent, avec un bruit de vieux genoux. L'initié a les deux mains sur la bouche. "Elles sont armées. Pour DEHORS. Oh, mon Dieu. Si quelqu'un demande, c'est la page douze. Il n'y a pas de page douze." | Four barrels straighten up, with a sound like old knees. The initiate has both hands over his mouth. "They're armed. For OUTSIDE. Oh, God. If anybody asks, it's on page twelve. There is no page twelve."
+- . {} Page douze. | Page twelve.
+= tourelle_non
+"Deux signatures", dit-il, et il recule d'un pas, la main sur sa poche. "J'aimerais. Je vous jure que j'aimerais. J'ai peur d'aimer ça." | "Two signatures," he says, and takes a step back, hand on his pocket. "I'd like to. I swear I'd like to. I'm afraid I might like it."
+- . {} Réfléchissez vite. | Think fast.
 @ BOANCIE | L'Ancien Hautmont | Elder Hautmont | Vous levez la main sur le Manuel ! | You raise your hand against the Manual! | fort | Ancien Hautmont | Elder Hautmont
 ! Un très vieil homme, assis entre deux fauteuils vides. Il se tourne vers l'un, puis vers l'autre, et hoche la tête. | A very old man, sitting between two empty chairs. He turns to one, then to the other, and nods.
 * merci {$RECR=2}
@@ -77,7 +102,7 @@ Le Conseil a débattu de votre cas. L'Ancien Taillefer s'est tu, ce qui, chez lu
 - . {iq 0} Gah ? | Guh?
 = soleil
 Un coup de soleil. Le Conseil l'a examiné, de loin. L'Ancien Rouvre dit qu'il a vu pire. L'Ancien Taillefer, lui, EST pire, et il ne se plaint pas. Nous avons recommandé un chapeau. | Sunburn. The Council examined it, from a distance. Elder Rouvre says he has seen worse. Elder Taillefer IS worse, and he doesn't complain. We recommended a hat.
-~ voix/voix_non 14 10 {} [Se glisser derrière le fauteuil de Taillefer, et parler pour lui.] | [Slip behind Taillefer's chair, and speak for him.]
+~ voix/voix_non 8 0 {} [Se glisser derrière le fauteuil de Taillefer, et parler pour lui.] | [Slip behind Taillefer's chair, and speak for him.]
 - retour {} Le soleil tape, à trente mètres sous terre. | The sun's strong, a hundred feet underground.
 = voix {$SOLE:=2; xp 800; karma 15; give 144 1}
 "Soignez-le, imbécile", dit le fauteuil. Hautmont se redresse, blême. "Taillefer ? Six ans que tu ne disais plus rien !" On revote. Désormais, les hommes en noir existent, un peu, le mardi. L'infirmerie reçoit de vrais remèdes. Il t'en reste un en trop. | "Treat the man, you fool," says the chair. Hautmont sits up, white as a sheet. "Taillefer? You haven't said a word in six years!" They vote again. From now on the men in black exist, a little, on Tuesdays. The infirmary gets real medicine. There's one left over for you.
@@ -108,17 +133,20 @@ Le jeune Colin est arrivé. Il a braqué l'initié Gontran, qui lui a donné son
 * retour {met}
 * accueil
 = accueil {met}
-Intendante Berthe. La Confrérie ne vend pas d'armes à l'extérieur. C'est interdit. Elle les confie à des donateurs. | Quartermaster Berthe. The Brotherhood does not sell weapons to outsiders. It's forbidden. We entrust them to donors.
+Cinq mille six cent douze, cinq mille six cent treize... Hein ? Oui. Intendante Berthe. On ne vend pas d'armes à l'extérieur, c'est interdit, on les confie à des... comment on dit... des donateurs. Cinq mille six cent... Vous me l'avez fait perdre. Ce n'est rien, je les connais par coeur. | Five thousand six hundred twelve, five thousand six hundred thirteen... Huh? Yes. Quartermaster Berthe. We don't sell weapons to outsiders, it's forbidden, we entrust them to... what's the word... donors. Five thousand six hundred... You made me lose it. It's nothing, I know them by heart.
 = retour
-Encore envie de donner ? | Feeling generous again?
+Mm ? Je ne dormais pas. Je comptais les yeux fermés, ça repose les... Vous voulez donner quelque chose, c'est ça ? | Mm? I wasn't asleep. I was counting with my eyes shut, it rests the... You wanted to donate something, is that it?
+? {&RAVIT=3} La brahmine théorique a mis bas. Deux veaux. J'ai dû leur ouvrir une ligne, et le Conseil demande à les voir. J'ai répondu qu'ils dormaient. | The theoretical brahmin has calved. Twins. I had to open a line for them, and the Council wants to see them. I said they were asleep.
+? {&AVANT>=3} Le poste avancé ne rend plus ses bons de graisse. Trois hommes. J'ai gardé leurs portions sur l'étagère. Je sais bien. Je les garde quand même. | The forward post has stopped sending in its grease vouchers. Three men. I've kept their rations on the shelf. I know. I'm keeping them anyway.
+? {$BOS=6} On m'a rendu la super-armure de Durance. Elle est à l'envers, sur le cintre. Personne ne veut la retourner. | They brought me back Durance's power armor. It's inside out on the hanger. Nobody wants to turn it.
 + accueil,retour
 - retour {barter 60} Voyons ce que je pourrais vous donner. | Let's see what I could donate.
 - jamais {} Ces armes servent, parfois ? | Do these weapons ever get used?
 ~ rabais/rabais_non 15 0 {&RAVIT=1} Le tribut de lundi sera court d'une brahmine. | Monday's tribute will be one brahmin short.
 - . {} Une autre fois. | Some other time.
 = jamais
-Une fois. En 2162, contre des mutants. On en parle encore. Depuis, on les graisse. Un fusil qui n'a jamais tiré vaut le double, et un chevalier qui n'a jamais tiré vit trois fois plus vieux. | Once. In 2162, against mutants. We still talk about it. Since then, we oil them. A rifle that's never been fired is worth double, and a knight who's never fired lives three times as long.
-- retour {} La paix par la graisse. | Peace through grease.
+Ma grand-mère a tiré avec celui-ci, en 2162, contre des mutants. Elle en parlait au dîner. Moi, je le graisse tous les mardis depuis vingt-six ans. Je me demande s'il se souvient. ... C'est idiot. C'est un fusil. Plus de mille fois que je le graisse, et je ne sais pas quel bruit il fait. | My grandmother fired this one, in 2162, against mutants. She used to talk about it at dinner. I've been oiling it every Tuesday for twenty-six years. I wonder if it remembers. ... That's silly. It's a rifle. I've oiled it over a thousand times, and I don't know what it sounds like.
+- retour {} Il n'a pas oublié. | It hasn't forgotten.
 = rabais {&RAVIT:=3; xp 300}
 Court ? Elle ouvre le registre. "Une brahmine manquante, c'est un homme de corvée. C'est le tarif." Tu marchandes. Elle soupire, et écrit : "Brahmine : une, théorique." "Le Conseil ne descend jamais vérifier. Il a peur de l'escalier." | Short? She opens the ledger. "One brahmin missing is one man for chores. That's the rate." You haggle. She sighs, and writes: "Brahmin: one, theoretical." "The Council never comes down to check. It's afraid of the stairs."
 - . {} Merci, intendante. | Thank you, Quartermaster.
@@ -136,6 +164,8 @@ Le tribut ne se négocie pas. Il se constate. Lundi, je constaterai. | The tribu
 Ne touchez à rien ! ... Vous avez touché à l'air. Bon. Scribe Mélisande. Je veille sur soixante mille pages que personne n'a le droit de lire. | Don't touch anything! ... You touched the air. Fine. Scribe Mélisande. I watch over sixty thousand pages that nobody is allowed to read.
 = retour
 Deux cent douze. J'ai recompté. Il y en a toujours deux cent douze. | Two hundred and twelve. I counted again. There are still two hundred and twelve.
+? {&GRILLE=4} Vous avez enterré la pièce 4012. J'avais trois cents pages sur elle. Je les ai relues, ce soir. C'était bien une bombe : tout le monde en parle. | You buried item 4012. I had three hundred pages on it. I reread them tonight. It really was a bomb: everybody's talking about it.
+? {&PUITS=3} Il me manque un joint dans l'inventaire et il y a de l'eau à la surface. J'ai mis les deux faits dans deux dossiers différents. Dans deux salles différentes. | I'm one gasket short, and there's water on the surface. I put the two facts in two separate folders. In two separate rooms.
 + accueil,retour
 - quoi {$GPAI=0} Deux cent douze quoi ? | Two hundred and twelve what?
 - rend {$GPAI=2; i%PAIN>=1; take %PAIN 1; $GPAI:=3; caps 250; xp 500} Voici le numéro 213. | Here's number 213.
@@ -194,6 +224,15 @@ Je mange froid, je dors bien et je ne me pose plus de questions. Ils disent que 
 = amis
 On est six, maintenant. On se retrouve la nuit. Hier, quelqu'un a apporté de la confiture. Si les Anciens l'apprennent, c'est la guerre civile. | There are six of us now. We meet at night. Yesterday somebody brought jam. If the Elders find out, it'll be civil war.
 - . {} Vive la révolution. | Long live the revolution.
++ accueil,retour,fini,amis
+- pere {&FILS=1} Un homme s'assoit devant la pompe, là-haut. Tous les matins. | There's a man who sits by the pump up there. Every morning.
+= pere {&FILS:=2; xp 300; karma 5}
+Il ne dit rien. Il s'assoit par terre, dans les miettes. "On m'avait dit qu'ils avaient déménagé." Il cherche quelque chose dans sa robe, et il trouve une tartine. "Dites-lui que je mange chaud. Il s'inquiétait toujours pour ça." | He says nothing. He sits down on the floor, in the crumbs. "They told me they'd moved away." He feels around in his robe and finds a piece of toast. "Tell him I eat hot food. He always worried about that."
+- joint {&JOINT=0} Il se bat avec une pompe. Il lui manque un joint. | He's fighting with a pump. It needs a gasket.
+- . {} Je lui dirai. | I'll tell him.
+= joint {&JOINT:=1; xp 200}
+Il se lève, il va à l'étagère, il revient. Ca dure le temps qu'il faut pour désobéir une première fois. "Un seul. Si j'en prends deux, Berthe le verra. C'est du matériel de réacteur, ça tient à tout." Il te le met dans la main et la referme dessus. "Pour la pompe. Hein ? Pour la pompe." | He gets up, goes to the shelf, comes back. It takes as long as it takes to disobey for the first time. "Just the one. If I take two, Berthe will notice. It's reactor grade, it'll hold anything." He puts it in your hand and closes your fingers over it. "For the pump. All right? For the pump."
+- . {} Pour la pompe. | For the pump.
 @ BOLIFT2 | Ascenseur du bunker | Bunker elevator | ... | ... | none | Ascenseur du bunker | Bunker elevator
 ! Une plate-forme ronde, avec une rambarde. Quelqu'un a déposé une bougie devant. | A round platform with a railing. Somebody has left a candle in front of it.
 * accueil

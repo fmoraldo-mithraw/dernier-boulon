@@ -14,8 +14,9 @@ Six. C'est pair, c'est propre, c'est pas pour moi. Seulement le vieux Anatole de
 - anatole {} Il est chez Malor. Dans la cage. | He's at Malor's. In the cage.
 - paye {c>=150; caps -150} Trois jours de travail. Voilà cent cinquante dollars. | Three days' work. Here's a hundred and fifty dollars.
 + accueil,retour
-~ noue/noue_non 14 0 {} Et la corde ? Elle est à lui, ou à vous ? | What about the rope? Is it his, or yours?
+~ noue/noue_non 14 -20 {} Et la corde ? Elle est à lui, ou à vous ? | What about the rope? Is it his, or yours?
 ~ lache/lache_non 10 -10 {} [Couper la corde pendant qu'il parle.] | [Cut the rope while he's talking.]
+~ lutte/lutte_non 3 -10 {} [Prendre l'autre bout, et tirer.] | [Take the other end, and pull.]
 + accueil,retour,six
 - livre {} Combien, pour regarder ailleurs ? | How much, to look the other way?
 - combat {m4:=1; &CORDES:=3; xp 200} Personne n'attache personne. | Nobody's tying up anybody.
@@ -60,3 +61,9 @@ Le chien donne son avis. Il en donne aussi un à celui de derrière. Puis il ram
 = parti
 On s'en va, on s'en va. | We're going, we're going.
 - . {} Bonne route. | Safe travels.
+= lutte {&CORDES:=2; xp 800; karma 15; fade}
+Casimir tire. Tu tires. Les siens tirent aussi, puis quelqu'un du Zéro prend la corde derrière toi, puis deux, puis le chien. Il n'y a jamais eu autant de monde du même côté, dans cette vallée. Casimir lâche. Il regarde ses mains, puis vos mains. Il s'en va sans parler. | Casimir pulls. You pull. His men pull too, then somebody from the Zero takes the rope behind you, then two, then the dog. There have never been so many people on the same side in this valley. Casimir lets go. He looks at his hands, then at yours. He leaves without a word.
+- . {} [Lâcher la corde.] | [Let go of the rope.]
+= lutte_non
+Tu as les paumes ouvertes et le nez dans le sable. Il t'aide à te relever, poliment, et te rend ton bout. "C'est l'habitude. Moi, j'en ramène trois par semaine." | Your palms are raw and your nose is in the sand. He helps you up, politely, and hands you back your end. "It's practice. I bring home three a week."
+- . {} [Souffler sur tes mains.] | [Blow on your hands.]

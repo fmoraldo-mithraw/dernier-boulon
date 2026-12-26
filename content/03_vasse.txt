@@ -14,6 +14,8 @@ Asseyez-vous. Vous êtes l'étrang<er^ère> : une variable non contrôlée, arri
 ? {x(critter_inven_obj(dude_obj, 0) == 0)} Asseyez-vous. Un 13, dans le dos... L'Abri 13 devait rester fermé deux cents ans. Il en a tenu quatre-vingt-quatre, puis quelqu'un est sorti chercher une puce d'eau. Et vous voilà : seize rats, une panne de courant et deux ans de données. C'est de famille. | Do sit down. A 13, on your back... Vault 13 was meant to stay shut for two hundred years. It managed eighty-four, then somebody went out for a water chip. And here you are: sixteen rats, one blackout and two years of data. It runs in the family.
 = retour
 Je vous écoute. Je vous ai toujours écouté<^e>, d'ailleurs. | I'm listening. I always have been, in fact.
+? {&SEPT=4} Church-City émet. Je ne sais pas comment. Mes vingt opérateurs écoutent un sermon, tous ensemble, casque sur les genoux. Je mesure : c'est la première fois que mes gens entendent quelqu'un leur dire "je reviens". Ils ne travaillent plus. | Church-City is broadcasting. I don't know how. My twenty operators are listening to a sermon, all together, headsets in their laps. I'm measuring: it's the first time anybody ever told my people "I'll be right back". They've stopped working.
+? {&SEPT=3} Le site 7 obéit. Hier, je leur ai dit de se taire une journée. Ils se sont tus deux jours, par excès de zèle. Je n'ai rien demandé d'autre. Je ne trouve rien à demander. | Site 7 obeys. Yesterday I told them to be silent for a day. They were silent for two, out of zeal. I haven't asked for anything else. I can't think of anything to ask.
 ? {x(global_var(694) == 5)} Le bunker de la Confrérie n'émet plus. Trente ans que je les écoutais chanter, par roulement. Une vache, me dit-on. Je mesure le silence. Il est de meilleure qualité que le leur, mais il ne se tait pas pour les mêmes raisons. | The Brotherhood bunker has stopped transmitting. Thirty years I listened to them sing, in shifts. A cow, I'm told. I'm measuring the silence. It's better quality than theirs, but it isn't quiet for the same reasons.
 ? {&RECLAM=2} Onze mille quatre cents réclamations traitées en une après-midi. Mon abri n'a officiellement plus aucun problème. Je mesure : c'est le pire qui pouvait m'arriver. Un abri sans problème n'a pas besoin de dirigeante. | Eleven thousand four hundred complaints processed in one afternoon. My Vault officially has no problems left. I measure: that is the worst thing that could happen to me. A Vault with no problems has no need of an Overseer.
 ? {&RECLAM=4} Quelqu'un a pris une décision dans mon abri. "Refusé." Sans moi. Je mesure le précédent : un par jour pendant trente et un ans. C'est vous. Je le note. | Somebody made a decision in my Vault. "Denied." Without me. I measure the precedent: one a day for thirty-one years. That was you. I'm writing it down.
@@ -23,6 +25,8 @@ Je vous écoute. Je vous ai toujours écouté<^e>, d'ailleurs. | I'm listening. 
 - idiot {iq -3} Gah ! | Guh!
 - agent {$PROG<10; $DIT<2} Vous n'auriez pas besoin de quelqu'un, dehors ? | Could you use an agent outside?
 - pacte {$DIT=2; $PROG<10} Dernier Boulon veut bien continuer. Mais payé. | Last Bolt is willing to go on. For pay.
+- sept {&DOCTEU>=1; &SEPT=0; $PROG<11} A l'est, un village prie une cabine vide. | There's a village out east that prays to an empty box.
+- sept_ok {&SEPT=2} Le haut-parleur est en place, à Church-City. | The speaker's in place, at Church-City.
 - papiers {x(((obj_is_carrying_obj_pid(dude_obj, %DOSSIER) > 0 or obj_is_carrying_obj_pid(dude_obj, %BILAN) > 0) and global_var($PROG) < 10) or obj_is_carrying_obj_pid(dude_obj, %LOG) > 0)} J'ai lu des choses. | I've been reading.
 - divers {x(global_var($PRUD) == 2 or (global_var($IRIS) == 1 and global_var($PROG) < 10) or global_var($FERDI) == 2 or global_var($BOS) == 1 or global_var($BILL) == 1 or global_var($SOLE) == 1 or (global_var(494) == 8 and (global_var($ONCE) bwand 33554432) == 0) or (global_var($LOG) >= 2 and (global_var($ONCE) bwand 512) == 0))} Il y a autre chose. | There's something else.
 - combat {} Ca s'arrête aujourd'hui. Pour vous aussi. | This ends today. So do you.
@@ -184,7 +188,8 @@ Tout le monde le dit. La différence, c'est que moi, j'ai des chiffres. Et eux, 
 Payé... Un sujet payé sait qu'il est un sujet. Il ment, il cherche à plaire, il fausse tout. Vous me demandez de remplacer la science par la politique. | Paid... A paid subject knows he's a subject. He lies, he tries to please, he ruins everything. You are asking me to replace science with politics.
 - pacte_ok {$LOG=3} Le comité d'éthique a voté. A l'unanimité d'Auguste. | The Ethics Committee has voted. By a unanimous Auguste.
 - pacte_ok {i%DOSSIER>=1; take %DOSSIER 1; $DOSSIER:=4} Signez, et ce dossier retourne à la cave. Celui sur le siège. | Sign, and this file goes back to the cellar. The one about headquarters.
-~ pacte_ok/pacte_non 14 -20 {} Un sujet payé, au moins, ne vous tirera pas dessus. Mesurez donc ça. | At least a paid subject won't shoot you. Try measuring that.
+~ pacte_ok/pacte_non 14 -40 {} Un sujet payé, au moins, ne vous tirera pas dessus. Mesurez donc ça. | At least a paid subject won't shoot you. Try measuring that.
+~ pacte_ok/pacte_non 12 -25 {} [Lui montrer l'erreur de sa courbe.] Il vous manque une donnée : leur avis. | [Show her the error in her chart.] There's a figure missing: what they think.
 - retour {} Réfléchissez-y. | Think it over.
 = pacte_non
 Joli. Mais je mange avec des orateurs tous les midis, et ils sont mieux coiffés. Apportez-moi une raison qui se range dans un classeur. | Pretty. But I lunch with orators every day, and their hair is better. Bring me a reason I can put in a filing cabinet.
@@ -230,3 +235,10 @@ Je sais. Cela nous dispense de le payer. Et quand la vieille dame tousse, il aug
 + fin10,fin13,fin17,fin18
 - papiers {i%LOG>=1} J'ai lu des choses. | I've been reading.
 - divers {x(global_var($PRUD) == 2 or global_var($FERDI) == 2 or global_var($BOS) == 1 or global_var($BILL) == 1 or global_var($SOLE) == 1 or (global_var($LITS) == 1 and global_var($PROG) != 10) or (global_var(494) == 8 and (global_var($ONCE) bwand 33554432) == 0) or (global_var($LOG) >= 2 and (global_var($ONCE) bwand 512) == 0))} Il y a autre chose. | There's something else.
+= sept
+Vide ? Elle pose son stylo. "Depuis cent soixante-quatre ans, je retire des choses aux gens pour voir. Et là-bas, on ne leur a rien donné, et ils obéissent." Elle ouvre une chemise neuve. Elle écrit "Site 7". "Il leur manque une voix. Glissez ceci dans leur cabine. Huit cents dollars au retour." C'est un haut-parleur, gros comme le poing. | Empty? She puts down her pen. "For a hundred and sixty-four years I've been taking things away from people, to see. And out there nobody gave them anything, and they obey." She opens a fresh folder. She writes "Site 7". "All they lack is a voice. Slip this into their box. Eight hundred dollars when you're back." It's a speaker, the size of a fist.
+- . {&SEPT:=1; xp 100} Donnez. | Hand it over.
+- . {} Laissez-les attendre tranquilles. | Let them wait in peace.
+= sept_ok {&SEPT:=3; caps 800; xp 600; karma -25}
+Elle appuie sur un bouton. Elle hésite : c'est la première fois que quelqu'un l'écoutera. "Bonjour", dit-elle. Dans l'écouteur, loin, dix personnes tombent à genoux. Elle coupe le micro. Elle a l'air d'avoir touché quelque chose de chaud. "Voilà votre argent. Partez, maintenant." | She presses a button. She hesitates: it's the first time anyone will be listening to her. "Hello," she says. In the earpiece, far away, ten people drop to their knees. She cuts the mike. She looks as if she'd touched something hot. "Here's your money. Leave now."
+- . {} Que leur direz-vous, demain ? | What will you tell them tomorrow?

@@ -28,7 +28,8 @@ De l'abri. J'écris un rapport par mois : "Gratitude : néant." En échange, ils
 = rapport
 Mon double ? Trois cents dollars. C'est un document historique : vingt ans sans un seul merci. | My copy? Three hundred dollars. It's a historical document: twenty years without a single thank you.
 - rapport_ok {c>=300; caps -300; give %RAPP 1; once 5 200} Tenez. | Here.
-~ rapport_ok2/rapport_non 14 0 {} Donnez-le-moi, ou je dis merci. Très fort. Devant témoins. | Hand it over, or I'll say thank you. Very loudly. In front of witnesses.
+~ rapport_ok2/rapport_non 14 -10 {} Donnez-le-moi, ou je dis merci. Très fort. Devant témoins. | Hand it over, or I'll say thank you. Very loudly. In front of witnesses.
+~ rapport_vol/rapport_non 10 -15 {} [Le prendre sous le comptoir.] | [Take it from under the counter.]
 - . {} Plus tard. | Later.
 = rapport_ok
 Un plaisir. Ne le prêtez à personne, ça se vend. | A pleasure. Don't lend it to anyone, it sells.
@@ -48,3 +49,6 @@ On nous en livre trente par an. Une fois, il en manquait un. Le bordereau disait
 = secher
 Rien, dimanche. J'ai déjà vendu les étagères. Hier, un client m'a demandé pardon. Je crois que c'est la faim. | Nothing on Sunday. I've already sold the shelves. Yesterday a customer apologized to me. I think it's the hunger.
 - retour {} Pauvre Séraphin. | Poor Séraphin.
+= rapport_vol {give %RAPP 1; once 5 400}
+Il range des savons, par ordre de mérite. Le rapport est sous le tiroir. Quand il relève la tête, tu as déjà l'air de quelqu'un qui n'a rien. Il connaît cet air. Il se remet à ses savons. | He's shelving soap, in order of merit. The report is under the drawer. By the time he looks up you already look like somebody who has nothing. He knows that look. He goes back to his soap.
+- . {} [Sortir.] | [Leave.]

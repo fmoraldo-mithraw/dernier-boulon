@@ -86,6 +86,18 @@ Des goules. SOUS le village. On ne les voit pas, on ne les sent pas, et la nuit 
 J'ai dit ça, moi ? "Et en plus" ? C'était important ? ... Alors, j'avais sûrement raison. | Did I say that? "And what's more"? Was it important? ... Then I must have been right.
 - retour {} Quelqu'un attend la suite. | Somebody's waiting for the rest.
 - . {} Je transmettrai. | I'll pass it on.
+= vallee
+Les gens parlent. Moi, j'écoute, et je réponds que c'est pareil chez nous. | People talk. I listen, and I tell them it's the same here.
+? {x(global_var(514) == 4)} Il paraît qu'on a vendu des gens, au Zéro. Devant tout le monde. On m'a dit par qui. J'ai répondu que ce n'était pas possible, que je te connaissais. Dis-moi que je te connais. | I hear people got sold, at the Zero. In front of everybody. They told me who did it. I said that couldn't be, that I knew you. Tell me I know you.
+? {x(global_var(694) == 5)} La Confrérie ne répond plus. Trente ans que je me plains de ces gens-là. Hier, j'ai voulu me plaindre, et il n'y avait plus personne à qui penser. C'est bête. J'ai arrosé mon chou. | The Brotherhood's stopped answering. Thirty years I've been complaining about those people. Yesterday I felt like complaining, and there was nobody left to picture. Silly. I watered my cabbage.
+? {x(global_var(727) == 3)} Providence a élu une veste. J'ai regardé la mienne. Elle a un trou, elle ne dit rien, et elle est là tous les matins. Je me suis senti menacé. | Providence elected a jacket. I looked at mine. It's got a hole in it, it doesn't say anything, and it's there every morning. I felt threatened.
+? {x(global_var(727) == 5 or global_var(727) == 2)} Fulgence est réélu. Il m'a écrit : "De maire à maire." J'ai cherché à quoi répondre. J'ai mis : "Chez nous aussi, il fait beau." | Fulgence got reelected. He wrote to me: "From one mayor to another." I tried to think what to answer. I put: "Nice weather here, too."
+? {x(global_var(695) == 3)} A Church-City, ils ont une piscine dans une boîte. Firmin veut y aller, pour voir s'ils vendent des bouées. | In Church-City they've got a swimming pool in a box. Firmin wants to go and see if they'd stock water wings.
+? {x(global_var(515) == 2)} C'est toi, la pompe des Rivets ? Je vais dire que c'est moi. Ne le prends pas mal, c'est la procédure. | Was that you, the pump in the Rivets? I'm going to say it was me. Don't take it badly, that's the procedure.
+? {x(global_var(495) >= 2)} Les gens du Tribut me saluent, maintenant. Très fort. Avec toutes les dents. J'ai demandé ce que je leur avais fait. | The Tribute folks wave at me now. Very hard. With all their teeth. I asked what I'd done to them.
+? {x(global_var(514) == 2)} Au Zéro, ils mangent tous à la même table, il paraît. J'ai proposé la même chose ici. On cherche encore qui apporte la table. | They all eat at one table at the Zero, I hear. I suggested we do the same. We're still working out who brings the table.
+- retour {} Autre chose. | Something else.
+- . {} Au revoir. | Goodbye.
 = neuf
 Assieds-toi. Tu veux la version courte, ou tu as une soirée devant toi ? | Have a seat. Do you want the short version, or have you got all evening?
 ? {$EAU=1} Assieds-toi. Ce qu'il y a de neuf ? Rien que du bon. On a perdu deux brahmines, un toit et la recette du mois. Quelle belle semaine. | Have a seat. What's new? Nothing but good things. We lost two brahmin, a roof and the month's take. What a lovely week.
@@ -103,6 +115,7 @@ Assieds-toi. Tu veux la version courte, ou tu as une soirée devant toi ? | Have
 - retour {} Une autre fois. | Another time.
 + accueil,retour
 - neuf {x(global_var($EAU) == 1 or global_var($DOSE) == 6 or global_var($MANNE) >= 1 or global_var($RAID) >= 1 or global_var($VIS) >= 1 or global_var($PRUD) >= 1 or global_var($BOS) == 1 or global_var($PROG) >= 10 or global_var($PORTE) >= 1 or global_var($PETI) >= 1)} Quoi de neuf ? | What's new?
+- vallee {x(global_var(495) >= 1 or global_var(514) >= 1 or global_var(727) >= 1 or global_var(695) >= 1 or global_var(694) >= 1 or global_var(515) >= 2)} Et plus loin, dans la vallée ? | And further out, in the valley?
 - trappe {$RATS=3; $PORTE=0} Tout va bien, sans les rats ? | Everything all right without the rats?
 - trappe_ok {$PORTE=1} Où est la trappe, déjà ? | Where's that hatch again?
 - vu {$PORTE=2; x((global_var($PROG) >= 1 and global_var($PROG) < 12) or global_var($PROG) == 18)} J'ai vu ce qu'il y a sous la trappe. | I've seen what's under the hatch.
@@ -211,6 +224,9 @@ Ils ont grillé mon régulateur exprès ? Pour voir ? ... Je vais leur envoyer l
 Trois ouvriers. Vingt-huit doigts à eux trois : ils ont pris les plus complets. Des connaisseurs. Si tu les croises à la Fosse, dis-leur que c'est retenu sur leur paye. | Three workers. Twenty-eight fingers between them: they took the most complete ones. Connoisseurs. If you run into them in the Den, tell them it's coming out of their pay.
 - retour {} Autre chose. | Something else.
 - . {} Au revoir. | Goodbye.
++ retour
+? {x(global_var(515) == 6)} Rosalie me doit la moitié de chaque seau. Elle compte lentement. J'ai rien contre : plus elle compte, moins elle dévisse. | Rosalie owes me half of every bucket. She counts slow. I don't mind: the more she counts, the less she unscrews.
+? {x(global_var(515) == 4)} T'es associé<^e> avec Rosalie. Mes gars boivent plus que le matin et le soir. Ils tiennent moins bien la plaque. Hier, un pouce. Je te l'aurais bien facturé, mais je sais pas ce que ça vaut, un pouce. | You're partners with Rosalie. My boys only drink mornings and evenings now. They don't hold the plate so steady. Yesterday, a thumb. I'd have billed you, but I don't know what a thumb is worth.
 +Nino
 = caravanier {$FERDI=0?1}
 Ferdinand. Il est toujours près de l'enclos, avec son sac. Il avait le remède dans la poche le jour même où elle a commencé à tousser. J'ai trouvé ça... C'était un coup de chance, non ? | Ferdinand. He's always by the corral, with his bag. He had the cure in his pocket the very day she started coughing. I thought that was... It was a stroke of luck, right?
@@ -222,6 +238,11 @@ Ils ont rendu ma grand-mère malade pour voir si j'allais voler ? ... Et j'ai vo
 + aveu,attend,promis,sauve
 - caravanier {$FERDI=0} Qui est ce caravanier ? | Who's this trader?
 - abri {$DIT>=1} C'est l'abri qui rendait Josette malade. | It was the Vault that made Josette sick.
++ sauve
+? {x(global_var(514) == 4)} Ma grand-mère va mieux. ... Au Zéro, ils ont pris deux personnes, avec une corde. On dit que tu étais payé<^e>. Moi, j'ai volé du cuivre pour elle. Je croyais que c'était grave. | My grandmother's better. ... At the Zero they took two people, with a rope. They say you got paid. Me, I stole copper for her. I thought that was bad.
+? {x(global_var(515) == 2)} Ma grand-mère boit l'eau des Rivets, maintenant qu'elle est gratuite. Elle dit qu'elle a un goût de boulon. Elle dit ça en souriant. Je crois que c'est le meilleur mois de ma vie. | My grandmother drinks the water from the Rivets, now it's free. She says it tastes of bolts. She smiles when she says it. I think this is the best month of my life.
++ retour
+? {x(global_var(515) == 4)} Salut. L'eau est à deux dollars. Je gagne trois dollars par jour. J'essaie de tousser moins fort que ma grand-mère, pour pas lui donner soif. | Hey. Water's two dollars. I make three a day. I try to cough quieter than my grandmother, so I don't make her thirsty.
 +Josette
 = remede {take %REMEDE 1; $JOS:=3; xp 350; karma 25}
 Elle boit d'un trait. "Oh ! On dirait de la menthe... et un peu de honte." Elle respire à fond, une fois, deux fois. "Tiens. J'avais oublié que ça allait jusqu'en bas." | She drinks it in one go. "Oh! It tastes of mint... and a little shame." She takes a deep breath, then another. "Well now. I'd forgotten it goes all the way down."
@@ -240,6 +261,10 @@ Pour voir ? Il leur a fallu un abri entier ? J'ai toussé, Nino a volé, les voi
 - . {} Reposez-vous. | Get some rest.
 + accueil,retour
 - abri {$DIT>=1} C'est l'abri qui vous faisait tousser. Pour voir. | It was the Vault making you cough. To see what would happen.
++ retour
+? {x(global_var(514) == 2)} Assieds-toi. Mon cousin est au Zéro. Il m'a fait dire qu'ils mangeaient tous à la même table. Ca fait quarante ans que je mange en face d'un mur. J'ai envie d'y aller. Tu crois qu'ils ont une chaise qui tient debout ? | Sit down. I've got a cousin at the Zero. He sent word they all eat at one table. I've been eating opposite a wall for forty years. I'd like to go. Do you think they've got a chair that stands up?
+? {x(global_var(694) == 5)} Assieds-toi. Des gens en armure sont venus, quand j'étais petite. Ils ont pris le poste de radio de mon père. Pour notre bien. On me dit qu'ils sont tous morts, d'un ragoût. J'ai prié pour eux. Pas longtemps, mais j'ai prié. | Sit down. People in armor came when I was little. They took my father's radio. For our own good. I'm told they're all dead, of a stew. I prayed for them. Not for long, but I prayed.
+? {x(global_var($JOS) == 3)} Assieds-toi, il y a une chaise neuve. J'ai dormi toute la nuit. Je n'avais plus l'habitude du silence. J'ai toussé un peu, exprès, pour voir si c'était toujours moi. | Sit down, there's a new chair. I slept all night. I'd got out of the way of silence. I coughed a little, on purpose, to see if it was still me.
 +Leo
 = jouet
 Il était au pied de l'échelle, tout neuf, avec une étiquette bleue. Je suis descendu voir s'il y en avait d'autres. | It was at the foot of the ladder, brand new, with a blue tag on it. I went down to see if there were any more.

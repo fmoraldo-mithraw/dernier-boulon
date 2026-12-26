@@ -175,7 +175,7 @@ public static class Content {
   d.R("grosse,bete","Je vois.","retour",null,0); d.R("part","File, je te suis.",null,null,0);
   return d.Done(); }
  public static D LeoHome(){ var d=new D("BOLEO2","Léo, à la boutique","Papa ! Papa !");
-  d.N("accueil","Papa a dit que je n'avais plus le droit de descendre à la cave. Il n'a rien dit pour le toit.");
+  d.N("accueil","Papa a dit que je n'avais plus le droit de descendre à la cave. Il n'a rien dit pour le toit."); d.Line("accueil","Il y a une piscine dans une boîte, à Church-City ! Papa dit que c'est pas possible. J'ai compté : ma boîte à moi fait trois biscuits.",C.At(695,3)); d.Line("accueil","Au Zéro, ils ont pris des gens avec une corde. Papa a remis le verrou. Il m'a compté quatre fois. J'ai rien dit, cette fois.",C.At(514,4)); d.Line("accueil","Ils ont un chien qui vote, au Zéro ! Papa dit que je pourrai voter quand j'aurai mordu personne pendant un an.",C.At(514,2));
   d.N("rats","Tu les as tous eus ? Même la Grosse ? Quand je serai grand, je ferai pareil. Mais avec un lance-flammes.");
   d.Start("accueil"); d.R("accueil","Tu n'as plus peur des rats ?","rats"); d.R("accueil,rats","Sois sage.",null,null,0);
   return d.Done(); }

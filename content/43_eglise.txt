@@ -8,10 +8,14 @@
 Bienvenue à Church-City. Ceci est la Cabine. Elle est apparue un matin, avec un bruit. Mon arrière-grand-père a entendu le bruit. Il l'a imité jusqu'à sa mort, on ne lui avait rien demandé. Dedans, il y a le Docteur. Il est sorti une fois, il a dit "je reviens", et il est rentré. Depuis, on attend. Vous n'êtes pas docteur, par hasard ? | Welcome to Church-City. This is the Box. It appeared one morning, with a noise. My great-grandfather heard the noise. He did it for the rest of his life; nobody had asked. Inside is the Doctor. He came out once, said "I'll be right back", and went back in. We've been waiting since. You wouldn't happen to be a doctor?
 = retour
 La Cabine n'a pas bougé. C'est ce qu'elle fait de mieux. Vous avez trouvé un docteur ? | The Box hasn't moved. It's what it does best. Found a doctor?
+? {&CABINE=2} On a mis une chaise dans la Cabine. Il y a tout juste la place. La moitié du village est partie mesurer le monde. Ceux qui restent chantent plus fort, pour remplir. | We put a chair in the Box. It only just fits. Half the village left to measure the world. The ones who stayed sing louder, to fill in.
+? {&CABINE=3} Il y a une piscine. Je n'ai jamais appris à nager. Je m'entraîne, sur le sable. Il ne faudrait pas le décevoir. | There's a pool. I never learned to swim. I've been practicing, on the sand. I wouldn't want to let him down.
+? {&TIBERE=2} Tibère mange pour le Docteur. Ce matin, le Docteur a demandé du rab. Par Tibère. | Tibère eats for the Doctor. This morning the Doctor asked for seconds. Through Tibère.
 + accueil,retour
 - dogme {} Qu'est-ce qu'il y a, dedans ? | What's inside?
+~ pose/pose_non 13 -10 {&SEPT=1} [Glisser le haut-parleur dans la Cabine.] | [Slip the speaker into the Box.]
 ~ medecin/medecin_non 7 0 {&DOCTEU=1} Je soigne les gens. Ca compte ? | I patch people up. Does that count?
-~ menteur/menteur_non 14 -10 {&DOCTEU=1} C'est moi. Je suis revenu<^e>. | It's me. I'm back.
+~ menteur/menteur_non 14 -20 {&DOCTEU=1} C'est moi. Je suis revenu<^e>. | It's me. I'm back.
 - tibere {&TIBERE=1} Votre bedeau mange les repas du Docteur. | Your sexton eats the Doctor's meals.
 - . {} Je vais chercher. | I'll look around.
 = dogme
@@ -35,6 +39,8 @@ Tu lui montres ta trousse. Il la regarde, puis toi, puis la Cabine. "Un docteur.
 - . {} Ce n'est pas ce que je voulais dire. | That's not what I meant.
 = docteur
 Docteur. Vous êtes resté<^e> dehors plus de cinq minutes. Certains commencent à dire que vous êtes peut-être seulement quelqu'un. Vous pourriez rentrer dans la Cabine, pour la forme ? | Doctor. You've been outside more than five minutes. Some are starting to say you may be just somebody. Could you step back into the Box, for form's sake?
+? {&DIME=1} Docteur. Vous avez pris la quête et vous êtes resté<^e>. C'est inattendu. Les textes prévoient le contraire. On a dû ajouter une page. | Doctor. You took the collection and you stayed. That's unexpected. The texts say otherwise. We had to add a page.
+~ pose/pose_non 13 -10 {&SEPT=1} [Glisser le haut-parleur dans la Cabine.] | [Slip the speaker into the Box.]
 - dime {&DIME=0; &DIME:=1; caps 150} Et la quête de la semaine ? | And this week's collection?
 - tibere {&TIBERE=1} Votre bedeau mange mes repas. | Your sexton eats my meals.
 - . {} Plus tard. Je reviens. | Later. I'll be right back.
@@ -46,6 +52,12 @@ Le docteur Octave a fait dire qu'il viendrait samedi. Il ne soigne rien, il pren
 - tibere {&TIBERE=1} Votre bedeau mange les repas du Docteur. | Your sexton eats the Doctor's meals.
 - . {} A samedi, alors. | Saturday, then.
 
+= pose {&SEPT:=2; xp 200}
+Tu demandes à toucher la Cabine, pour la forme. Derrière ton dos, deux fils, une grille, un clic. Horace ferme les yeux. "J'ai entendu un bruit." Il tremble. "Un petit bruit. Il est rentré." | You ask to touch the Box, as a formality. Behind your back: two wires, a grille, a click. Horace shuts his eyes. "I heard a sound." He's trembling. "A little sound. He's home."
+- . {} [Retourner voir Vasseur.] | [Go back to Vasseur.]
+= pose_non
+Le haut-parleur te glisse des mains et roule jusqu'à ses pieds. Horace le ramasse, l'époussette, te le rend. "Vous avez perdu votre montre, je crois." | The speaker slips out of your hands and rolls to his feet. Horace picks it up, dusts it off, hands it back. "I think you dropped your watch."
+- . {} Merci. | Thank you.
 @ BOCLEME | Soeur Clémence, qui a mesuré | Sister Clémence, who measured | Ma ficelle ! | My string! | town | Soeur Clémence | Sister Clémence
 ! Une femme assise à l'écart, une ficelle à noeuds sur les genoux. Elle mesure tout ce qui passe à portée, toi compris. | A woman sitting apart, a knotted string on her knees. She measures whatever comes within reach, you included.
 * fini {&CABINE>=2}
@@ -55,14 +67,19 @@ Le docteur Octave a fait dire qu'il viendrait samedi. Il ne soigne rien, il pren
 Un mètre vingt de large. Deux mètres dix de haut. Je l'ai mesurée de nuit, à la ficelle. Ils disent que c'est plus grand dedans. Moi je dis : montrez. Ils m'ont montré la tente du fond. Tu sais crocheter une serrure ? | Four feet wide. Seven feet high. I measured it at night, with string. They say it's bigger inside. I say: show me. They showed me the far tent. Can you pick a lock?
 = retour
 Un mètre vingt. Ca n'a pas changé. C'est ça, mon problème avec les miracles. | Four feet. Hasn't changed. That's my trouble with miracles.
+? {&TIBERE=2} Tibère est la Bouche du Docteur. J'ai mesuré Tibère. Il a pris onze centimètres. Voilà au moins une chose qui est plus grande dehors. | Tibère is the Doctor's Mouth. I measured Tibère. He's put on four inches. There's one thing that's bigger on the outside.
+? {&DOCTEU=2} Il paraît que tu es le Docteur. Un mètre soixante-dix-huit. J'ai mesuré ton ombre quand tu es <passé^passée>. Tu ne tiendrais pas dedans avec le balai. | I hear you're the Doctor. Five foot ten. I measured your shadow when you went by. You wouldn't fit in there with the broom.
 + accueil,retour
+- ouvre {&CABINE=1; &CLEF=1} J'ai la clé. | I've got the key.
 ~ ouvre/ouvre_non 9 -10 {&CABINE=1} [Crocheter la Cabine, de nuit.] | [Pick the lock of the Box, by night.]
+- hautparleur {&SEPT=1} L'Abri 47 veut mettre une voix dans la Cabine. | Vault 47 wants to put a voice in the Box.
+- hautparleur {&SEPT=2} J'ai mis une voix dans la Cabine. Je le regrette. | I put a voice in the Box. I regret it.
 - refus {&CABINE=1} Je n'ouvrirai pas ça. Ils ont l'air heureux. | I won't open that. They look happy.
 - . {} Plus tard. | Later.
 = ouvre
 Le pêne cède. Dedans : un mètre vingt. Un balai. Un téléphone, avec rien au bout du fil. Et l'odeur de cent soixante-quatre ans d'attente. Clémence passe sa ficelle. "Un mètre dix-huit. C'est plus petit dedans." Elle est ravie. Elle va le leur dire. | The bolt gives. Inside: four feet. A broom. A telephone, with nothing on the end of the cord. And the smell of a hundred and sixty-four years of waiting. Clémence runs her string. "Three foot eleven. It's smaller inside." She's delighted. She's going to tell them.
 - verite {} Dis-leur. | Tell them.
-~ grand/verite 14 0 {} Attends. On leur dit que c'est immense. | Wait. We tell them it's huge.
+~ grand/verite 14 -10 {} Attends. On leur dit que c'est immense. | Wait. We tell them it's huge.
 = verite {&CABINE:=2; xp 500}
 Elle le leur dit. Silence. Puis frère Horace : "Plus petit dedans. C'est donc un miracle plus grand : il y tient." La moitié du village reste avec lui. L'autre moitié suivra Clémence sur la route, une ficelle chacun. | She tells them. Silence. Then Brother Horace: "Smaller inside. Then it's a greater miracle: he fits." Half the village stays with him. The other half will follow Clémence onto the road, a string apiece.
 - . {} Bonne route. | Safe travels.
@@ -80,8 +97,17 @@ Le crochet casse dans la serrure. Un bruit. Dans les tentes, quelqu'un imite le 
 On part demain. Onze, avec onze ficelles. On mesurera les villes. Dernier Boulon fait moins que ce qu'ils disent, je le sens. | We leave tomorrow. Eleven of us, eleven strings. We'll measure towns. Last Bolt is smaller than they say, I can feel it.
 ? {&CABINE=3} Un escalier, une bibliothèque, une piscine. Hier j'ai ajouté une cuisine. Personne ne mesure un mensonge : c'est reposant. | A staircase, a library, a pool. Yesterday I added a kitchen. Nobody measures a lie: it's restful.
 ? {&CABINE=4} Tu n'as pas ouvert. Un mètre vingt dehors, et dedans on ne saura pas. Je continue de mesurer. Toi, tu as rétréci depuis la dernière fois. | You didn't open it. Four feet outside, and inside we'll never know. I keep measuring. You've shrunk since last time.
+- hautparleur {&SEPT=1} L'Abri 47 veut mettre une voix dans la Cabine. | Vault 47 wants to put a voice in the Box.
+- hautparleur {&SEPT=2} J'ai mis une voix dans la Cabine. Je le regrette. | I put a voice in the Box. I regret it.
 - . {} Bonne mesure. | Measure well.
 
+= hautparleur
+Une voix. Elle prend l'objet, le retourne, le mesure : neuf centimètres. "Un fil pour parler, c'est aussi un fil pour écouter, si on le branche à l'envers. Qui est au bout ?" | A voice. She takes the thing, turns it over, measures it: three and a half inches. "A wire for talking is a wire for listening, if you hook it up backwards. Who's at the other end?"
+- retourne {} Vingt personnes, avec un casque. Elles écoutent toute la vallée. | Twenty people with headsets. They listen to the whole valley.
+- . {} Laisse tomber. | Forget it.
+= retourne {&SEPT:=4; &SALLE:=1; xp 900; karma 20}
+Elle inverse deux fils. Frère Horace s'approche, s'éclaircit la voix, et parle dans la boîte. "On vous attend. On ne sait pas qui vous êtes. Prenez votre temps." Loin sous une colline, vingt opérateurs posent leur crayon. La salle d'écoute se vide : ils sont tous assis dans le couloir, autour d'un seul casque. | She swaps two wires. Brother Horace comes up, clears his throat, and speaks into the box. "We're waiting for you. We don't know who you are. Take your time." Far away under a hill, twenty operators put down their pencils. The listening room empties: they're all sitting in the corridor, around a single headset.
+- . {} Continuez de leur parler. | Keep talking to them.
 @ BOTIBER | Tibère, bedeau | Tibère, sexton | Pas le repas ! | Not the meal! | town | Tibère | Tibère
 ! Un bedeau rond dans un village maigre. Il porte une écuelle vers la Cabine avec beaucoup de précaution. | A round sexton in a thin village. He carries a bowl toward the Box with great care.
 * bouche {&TIBERE=2}
@@ -92,8 +118,10 @@ On part demain. Onze, avec onze ficelles. On mesurera les villes. Dernier Boulon
 Chut. C'est le repas du Docteur. Je le glisse sous la porte, trois fois par jour. Il ne laisse jamais rien. C'est bon signe : il a de l'appétit. ... Tu regardes l'écuelle. Elle est vide, et la porte n'a pas de dessous. | Hush. It's the Doctor's meal. I slide it under the door, three times a day. He never leaves a thing. Good sign: healthy appetite. ... You look at the bowl. It's empty, and the door has no gap under it.
 = retour
 Trois repas par jour. Il mange bien. Moi aussi, par solidarité. | Three meals a day. He eats well. So do I, in solidarity.
+? {&CLEF=1} Tu ne diras rien, hein ? J'ai mis un coussin, dedans. Si jamais il revient, il aura mal au dos. | You won't tell, will you? I put a cushion in there. If he ever comes back, he'll have a sore back.
 + accueil,retour
 - part {&TIBERE=1; &TIBERE:=3; caps 60} La moitié des offrandes, et je n'ai rien vu. | Half the offerings, and I saw nothing.
+~ suivre/suivre_non 8 0 {&CLEF=0} [Le suivre, à l'heure du repas.] | [Follow him at mealtime.]
 - . {} Bon appétit à lui. | Tell him to enjoy it.
 = part
 "La moitié. Le Docteur va maigrir." Il te tend une bourse et un demi-pain. "C'est un sacrilège. Enfin, deux demi-sacrilèges." | "Half. The Doctor will lose weight." He hands you a purse and half a loaf. "It's a sacrilege. Well, two half-sacrileges."
@@ -104,3 +132,9 @@ Tu m'as dénoncé. Frère Horace a réfléchi : si je mange pour le Docteur, je 
 = complice
 Moitié-moitié. Le Docteur fait un régime. Il paraît que c'est spirituel. | Half and half. The Doctor's on a diet. I hear it's spiritual.
 - . {} Très. | Very.
+= suivre {&CLEF:=1; xp 300}
+Il ne glisse rien sous la porte. Il sort une clé, il ouvre, il s'assoit dedans, avec l'écuelle, et il mange dans le noir. Il te voit. "J'ai toujours eu la clé. Elle était dans le manteau de mon père. Il avait dit : je reviens." Il mâche. "Si je leur disais que c'est vide, on n'aurait plus personne à attendre." Il te tend la clé. "Prends-la. Moi, je n'arrive pas à la jeter." | He slides nothing under the door. He takes out a key, opens up, sits down inside with the bowl, and eats in the dark. He sees you. "I've always had the key. It was in my father's coat. He'd said: I'll be right back." He chews. "If I told them it's empty, we'd have nobody left to wait for." He holds out the key. "Take it. I can't bring myself to throw it away."
+- . {} [Prendre la clé.] | [Take the key.]
+= suivre_non
+Il se retourne. Tu regardes le ciel. Il regarde le ciel aussi, avec espoir, et reste là un quart d'heure, l'écuelle à la main. Ca refroidit. | He turns around. You look at the sky. He looks at the sky too, hopefully, and stands there a quarter of an hour, bowl in hand. It's getting cold.
+- . {} Fausse alerte. | False alarm.

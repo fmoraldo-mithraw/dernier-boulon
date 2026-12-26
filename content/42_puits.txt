@@ -55,14 +55,15 @@ Deux cent cinquante dollars, mouillés. Un ouvrier fait la queue derrière toi. 
 * retour {met}
 * accueil
 = accueil {met; &MILLE=0?1}
-Le puits est sur la ligne. Seau pair : côté pair. Seau impair : côté impair. Je compte depuis dix-neuf ans. Celui-ci, c'est le millième. Ou le mille et unième : j'ai éternué vers le six cent quarante. Les deux côtés attendent, et moi j'ai le bras qui fatigue. | The well sits on the line. Even bucket: Even side. Odd bucket: Odd side. I've been counting nineteen years. This one's the thousandth. Or the thousand and first: I sneezed around six hundred and forty. Both sides are waiting, and my arm's getting tired.
+Ah, vous tombez bien, enfin non, vous tombez mal, mais asseyez-vous. Pas là. Le puits est sur la ligne, vous comprenez, alors seau pair côté pair, seau impair côté impair, je compte depuis dix-neuf ans, ma mère comptait déjà mais elle s'aidait de cailloux, et celui-ci c'est le millième, ou le suivant, parce que vers six cent quarante j'ai éternué, et ils attendent tous, et j'ai le bras qui fatigue. | Oh, good timing, well no, it's bad timing, but sit down. Not there. The well's on the line, you see, so even bucket Even side, odd bucket Odd side, I've been counting nineteen years, my mother counted before me but she used pebbles, and this one's the thousandth, or the one after, because around six hundred and forty I sneezed, and they're all waiting, and my arm's getting tired.
 = retour
-Je le tiens toujours. Dites un chiffre. N'importe lequel. Non : pas n'importe lequel. | Still holding it. Say a number. Any number. No: not any number.
+Je le tiens toujours, regardez, je change de main, c'est un truc de ma mère, elle avait de ces bras. Dites un chiffre. N'importe lequel. Non, pas n'importe lequel. De quoi on parlait ? | I'm still holding it, look, I switch hands, that's a trick of my mother's, she had such arms. Say a number. Any number. No, not any number. What were we talking about?
 + accueil,retour
 - pair {&MILLE=1} C'est le millième. Pair. | It's the thousandth. Even.
 - impair {&MILLE=1} Mille et un. Impair. | A thousand and one. Odd.
+- secret {t1>=6; &AVOUE=0} Vous n'avez pas éternué, à six cent quarante. | You didn't sneeze at six hundred and forty.
 - bois {&MILLE=1} [Boire le seau.] | [Drink the bucket.]
-~ renverse/renverse_non 14 0 {&MILLE=1} Reversez-le dans le puits. Un seau qui y retourne ne compte pas. | Pour it back in the well. A bucket that goes back doesn't count.
+~ renverse/renverse_non 12 0 {&MILLE=1} Reversez-le dans le puits. Un seau qui y retourne ne compte pas. | Pour it back in the well. A bucket that goes back doesn't count.
 - . {} Tenez bon. | Hold on.
 = pair {&MILLE:=2; xp 200}
 Pair. Elle tend le seau à droite. A gauche, dix-neuf pierres se lèvent, puis retombent : ils attendront le suivant. "Mille. Dix-neuf ans, et un chiffre rond. Je peux mourir." Elle ne meurt pas. Elle remonte un seau. | Even. She holds the bucket out to the right. On the left, nineteen stones go up, then come down: they'll wait for the next one. "A thousand. Nineteen years, and a round number. I can die now." She doesn't die. She hauls up another bucket.
@@ -81,6 +82,10 @@ Le reverser ? De l'eau déjà tirée ? Elle a vu le jour. On ne remet pas au pui
 - retour {} Alors choisissons. | Then let's choose.
 - . {} Tenez bon. | Hold on.
 = fini
-Je compte. Ne me parlez pas : la dernière fois que j'ai éternué, ça a duré dix-neuf ans. | I'm counting. Don't talk to me: the last time I sneezed, it lasted nineteen years.
+Je compte, je compte, ne me parlez pas, enfin si, parlez-moi, mais pas de chiffres, la dernière fois ça a duré dix-neuf ans. Votre manteau est mal boutonné. | I'm counting, I'm counting, don't talk to me, well do, talk to me, but no numbers, last time it lasted nineteen years. Your coat's buttoned wrong.
 ? {&MILLE=4} Vous avez bu le millième. Ou le mille et unième. Depuis, je recompte à partir de vous : vous êtes le zéro. Ne revenez pas, vous faussez tout. | You drank the thousandth. Or the thousand and first. I've been counting again from you: you're zero. Don't come back, you throw everything off.
 - . {} Bon compte. | Good counting.
+= secret {&AVOUE:=1; xp 300}
+Elle s'arrête de parler. Tu n'aurais pas cru ça possible. "Il y avait un petit, côté impair, avec de la fièvre. C'était un seau pair. Je l'ai porté en face. Deux fois. Après, il a fallu un éternuement, pour les comptes." Elle change de bras. "Il a dix-neuf ans. Il me jette des pierres. Il vise très bien." | She stops talking. You wouldn't have thought it possible. "There was a little boy on the Odd side, with a fever. It was an even bucket. I carried it across. Twice. Afterwards I needed a sneeze, for the books." She switches arms. "He's nineteen now. He throws stones at me. He's got very good aim."
+- retour {} Je ne dirai rien. | I won't say a word.
+- . {karma 5} Vous comptez très bien. | You count very well.

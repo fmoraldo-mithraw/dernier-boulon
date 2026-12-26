@@ -10,6 +10,7 @@ Une, deux. Une, deux. Une, une. Recommencez. | One, two. One, two. One, one. Sta
 + accueil,retour
 - qui {} Contre qui vous entraînez-vous ? | Who are you training to fight?
 ~ gagne/perd 3 0 {&ENTRA=1} [Affronter sa meilleure recrue, à mains nues.] | [Take on his best recruit, bare-handed.]
+~ gagne/perd 4 -10 {&ENTRA=1} [L'affronter au bâton.] | [Take her on with a staff.]
 - sable {&ENTRA=1} Je leur montre le coup du sable dans les yeux. | I'll show them the sand-in-the-eyes move.
 - . {} Continuez. | Carry on.
 = qui
@@ -28,8 +29,13 @@ Tu ramasses une poignée de poussière, tu la lances, tu frappes. Silence. "Ce n
 - . {} C'est comme ça, dehors. | That's how it is outside.
 = fini
 Ils savent maintenant que l'ennemi rend les coups. Deux ont demandé leur mutation aux archives. Les autres tapent plus fort. C'est un bon ratio. | They know now that the enemy hits back. Two have asked for a transfer to the archives. The rest hit harder. That's a good ratio.
+? {&VESTE=1} Une, deux. ... Vous n'avez rien dit aux recrues. Je l'ai vu : elles comptent toujours aussi mal. Merci. | One, two. ... You didn't tell the recruits. I can see it: they still count just as badly. Thank you.
 ? {&ENTRA=3} Nous avons reçu trois seaux de sable. Le Conseil l'a classé "munition". Les recrues s'entraînent à le lancer ; l'initié Gontran s'en est mis dans l'oeil tout seul. Nous progressons. | We've taken delivery of three buckets of sand. The Council filed it under "ammunition". The recruits practice throwing it; Initiate Gontran got some in his own eye. We are making progress.
-- . {} Bon entraînement. | Train well.
+- veste {&VESTE=0} Vous vous êtes déjà battu, vous ? | Have you ever fought, yourself?
+- . {} Bon entraînement. | Good training.
+= veste {&VESTE:=1; xp 300}
+Il attend que les recrues soient au bout de la salle. "En 2211, on m'a envoyé dehors. Un homme a couru vers moi. J'ai pensé : le manuel dit de compter. J'ai compté. A trois, il était mort, et ce n'était pas moi qui avais tiré. C'était mon frère, derrière. Ils ont dû être deux à tirer." Il redresse la veste du mannequin. Il y a un nom cousu au col. "Alors je leur apprends à compter plus vite." | He waits until the recruits are at the far end of the room. "In 2211 they sent me outside. A man ran at me. I thought: the manual says to count. I counted. At three he was dead, and I wasn't the one who'd fired. It was my brother, behind me. Two people must have fired." He straightens the dummy's jacket. There's a name sewn in the collar. "So I teach them to count faster."
+- . {} Une, deux. | One, two.
 @ BORECRU | Recrue à l'entraînement | Recruit in training | Chevalier ! Il rend les coups ! | Knight! It's hitting back! | fort | Recrue | Recruit
 ! Une recrue en armure de combat. Elle frappe le vide avec application, et le vide encaisse bien. | A recruit in combat armor, punching thin air with great care. The air takes it well.
 * accueil

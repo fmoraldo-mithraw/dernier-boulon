@@ -39,7 +39,7 @@ Elle est toujours là. Toute seule. Comme moi, mais mieux cirée. | Still there.
 + accueil,retour
 - achat {$BOTTE=1; c>=80; caps -80; $BOTTE:=2} Je vous l'achète. Quatre-vingts dollars. | I'll buy it. Eighty dollars.
 ~ vol/vol_non 10 0 {$BOTTE=1} [Prendre la botte pendant qu'elle époussette.] | [Take the boot while she's dusting.]
-~ troc/troc_non 14 0 {$BOTTE=1} Les trois frères d'en face ont trois bottes. Avec la vôtre, ça ferait deux paires. Chez vous. | The three brothers across the road have three boots. With yours, that makes two pairs. In your house.
+~ troc/troc_non 14 -10 {$BOTTE=1} Les trois frères d'en face ont trois bottes. Avec la vôtre, ça ferait deux paires. Chez vous. | The three brothers across the road have three boots. With yours, that makes two pairs. In your house.
 - . {} Mes condoléances. | My condolences.
 = achat
 Quatre-vingts ? Un nombre pair. Vous êtes bien élevé<^e>. Prenez. Je dirai qu'elle est partie le rejoindre. | Eighty? An even number. You were raised right. Take it. I'll say it went to join him.
@@ -67,17 +67,18 @@ La cheminée est vide. On m'a réinvitée jeudi. J'ai apporté deux gâteaux. | 
 * retour {met}
 * accueil
 = accueil {met; $LISTE=0?1}
-J'attends un lit à l'usine. Il y en a un qui se libère chaque fois que la presse prend quelqu'un. Je suis quatrième sur la liste. Les trois premiers sont morts en attendant. Ca avance. | I'm waiting on a bunk at the factory. One comes free every time the press takes somebody. I'm fourth on the list. The first three died waiting. It's moving along.
+J'attends un lit. A l'usine. Il s'en libère un quand la presse... enfin, quand quelqu'un s'en va. Je suis quatrième. Non, premier, les trois autres sont... Je souhaite de mal à personne, hein. Je veux que tu le saches. Je demande juste, le matin. | I'm waiting for a bed. At the factory. One comes free when the press... I mean, when somebody leaves. I'm fourth. No, first, the other three are... I don't wish anybody harm, all right? I want you to know that. I just ask, in the mornings.
 = retour
-Rien de neuf ? Personne n'a crié, ce matin ? Je dors mal quand personne ne crie. | Anything new? Nobody screamed this morning? I sleep badly when nobody screams.
+Personne a... non, laisse. J'allais demander si quelqu'un avait crié. C'est moche, comme question. Je me l'étais promis, hier, de plus la poser. | Did anybody... no, forget it. I was going to ask if somebody had screamed. It's an ugly question. I promised myself yesterday I'd stop asking it.
 + accueil,retour
 - liste {} C'est quoi, cette liste ? | What's that list?
 - vide {$LISTE=1; $LISTE:=2; xp 300} La dernière baraque à gauche est vide. | The last shack on the left is empty.
-~ odile/odile_non 14 0 {$LISTE=1} Je peux parler de vous à Odile. | I can put in a word with Odile.
+~ odile/odile_non 14 10 {$LISTE=1} Je peux parler de vous à Odile. | I can put in a word with Odile.
+~ presse/presse_non 13 -5 {$LISTE=1} [Réparer la sécurité de la presse. Odile vous devra une place.] | [Fix the guard on the press. Odile will owe you a job.]
 - attendre {$LISTE=1; $LISTE:=4; xp 100} Continuez d'attendre. Ca finit toujours par crier. | Keep waiting. Somebody always screams in the end.
 - . {} Bon courage. | Good luck.
 = liste
-Les gars de l'usine, par nombre de doigts. Moins ils en ont, plus ils sont près de la sortie. Celui-là, sept. Celui-là, six et demi. Je leur dis bonjour tous les matins. Ils répondent moins. | The factory boys, by number of fingers. The fewer they've got, the closer they are to the door. That one, seven. That one, six and a half. I say good morning to them every day. They answer less and less.
+C'est les gars de l'usine. A côté, c'est leurs doigts. C'est pas pour... Au début, je notais les prénoms, pour dire bonjour. Après, j'ai ajouté une colonne. Je sais même pas quand. | It's the factory boys. Next to them, that's their fingers. It's not so I can... At first I wrote down the names, to say good morning. Then I added a column. I don't even know when.
 - retour {} Autre chose. | Something else.
 - . {} Bon courage. | Good luck.
 = vide
@@ -90,13 +91,19 @@ Tu lui en parlerais ? A Odile ? Dis-lui que j'ai dix doigts. Dis-lui bien dix. C
 Odile ? Elle m'a déjà vu. Elle a dit : "Trop pressé. Les pressés, la presse les aime." | Odile? She's seen me already. She said: "Too eager. The press loves the eager ones."
 - . {} Elle n'a pas tort. | She's not wrong.
 = attendre
-C'est ce que je me dis. Faut juste être là le bon matin. | That's what I tell myself. You just have to be here on the right morning.
+Dis pas ça. ... Tu crois que ce sera quand ? Non. Dis pas. | Don't say that. ... When do you think it'll be? No. Don't tell me.
 - . {} A demain. | See you tomorrow.
 = fini
 Je suis dans la baraque. Les bottes me vont. Il y avait une facture dans la gauche : "une épaule, deux cuisses". J'ai rien dit. J'ai un toit. | I'm in the shack. The boots fit. There was a bill in the left one: "one shoulder, two thighs". I said nothing. I've got a roof.
-? {$LISTE=3} Odile m'a pris. Dix doigts lundi. On est jeudi, j'en ai toujours dix. Les autres me regardent avec une liste. | Odile took me on. Ten fingers on Monday. It's Thursday, still ten. The others look at me with a list.
+? {$LISTE=3} J'ai un lit. J'ai déchiré la liste. Il y a un type, sous ma tente, maintenant, il me dit bonjour tous les matins, très gentiment. Il regarde mes mains. Je lui apporte du pain. | I've got a bed. I tore up the list. There's a fellow in my tent now, says good morning to me every day, very nicely. He looks at my hands. I bring him bread.
 ? {$LISTE=4} J'attends. Hier, quelqu'un a crié. C'était de joie. J'ai été déçu toute la journée. | I'm waiting. Somebody screamed yesterday. For joy. I was let down all day.
 - . {} Bonne continuation. | Carry on.
+= presse {$LISTE:=3; xp 500; karma 10}
+Tu remets le cran que quelqu'un avait limé pour aller plus vite. Odile essaie la presse avec une carotte. La carotte ressort entière. Elle la regarde longtemps, puis elle dit : "Il commence lundi, ton protégé. Et toi, tu ne le dis à personne, ou ils vont tous vouloir ralentir." | You put back the catch somebody had filed off to go faster. Odile tests the press with a carrot. The carrot comes out whole. She looks at it a long time, then says: "Your friend starts Monday. And don't you tell anybody, or they'll all want to slow down."
+- . {} [Manger la carotte.] | [Eat the carrot.]
+= presse_non
+La presse mord ta clé à molette en deux. Odile ramasse les morceaux. "Bon. C'était une clé." Elle les pèse, par habitude. | The press bites your wrench in two. Odile picks up the pieces. "All right. It was a wrench." She weighs them, out of habit.
+- . {} J'ai mes dix doigts. | I've got my ten fingers.
 @ BOHECTO | Hector, marié depuis 2077 | Hector, married since 2077 | Hermine ! On nous attaque ! Enfin, moi ! | Hermine! We're under attack! Well, I am! | town | Hector | Hector
 ! Une goule en cravate. Il parle très fort, pour quelqu'un qui habite à deux mètres de la personne à qui il ne parle plus. | A ghoul in a necktie. He talks very loud, for somebody living six feet from the person he's stopped talking to.
 * fini {$DIVORCE>=3}
@@ -106,11 +113,12 @@ Je suis dans la baraque. Les bottes me vont. Il y avait une facture dans la gauc
 Cent soixante-quatre ans de mariage. "Jusqu'à ce que la mort nous sépare." On a attendu. Elle n'est pas venue. Hermine veut divorcer, et le dernier juge du comté a fondu en 2077. | A hundred and sixty-four years of marriage. "Till death do us part." We waited. It never came. Hermine wants a divorce, and the last judge in the county melted in 2077.
 = retour
 Vous avez trouvé un juge ? Un tampon ? N'importe quoi d'officiel. Même un facteur. | Did you find a judge? A stamp? Anything official. Even a mailman.
+? {&PRADEL=2} Pradel a réglé son ardoise. Hermine dit que tout finit par se régler, si on y met du sien. Elle me regardait en le disant. | Pradel settled his tab. Hermine says everything gets settled in the end, if people make an effort. She was looking at me when she said it.
 + accueil,retour
 - quoi {} Pourquoi divorcer maintenant ? | Why divorce now?
 - papier {$DIVORCE=2; $DIVORCE:=3; xp 500} L'Abri 47 a tamponné votre divorce. | Vault 47 stamped your divorce.
 - morts {$DIVORCE=1; $DIVORCE:=5; xp 300} D'après les registres, vous êtes morts tous les deux en 2077. Le mariage est fini. | According to the records, you both died in 2077. The marriage is over.
-~ reste/reste_non 14 0 {$DIVORCE=1} Cent soixante-quatre ans, et vous abandonnez si près du but ? | A hundred and sixty-four years, and you're quitting this close to the end?
+~ reste/reste_non 14 -15 {$DIVORCE=1} Cent soixante-quatre ans, et vous abandonnez si près du but ? | A hundred and sixty-four years, and you're quitting this close to the end?
 - . {} Je vais voir. | I'll see what I can do.
 = quoi
 Elle dit que je mâche fort. Je n'ai plus de lèvres ! Tout le monde mâche fort, ici. Elle m'a supporté quand j'avais un nez. C'est maintenant qu'elle fait la difficile. | She says I chew loud. I've got no lips! Everybody chews loud around here. She put up with me when I had a nose. Now she gets picky.

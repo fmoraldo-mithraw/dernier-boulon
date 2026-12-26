@@ -13,6 +13,9 @@ On nous a invités à dîner. Des deux côtés, à la même table. J'ai lancé u
 Ne le dites à personne : je suis du 2, il est du 3, et on s'aime depuis neuf ans. Aucun des deux côtés ne veut de nous. Alors on habite au zéro. | Don't tell anyone: I'm from number 2, he's from number 3, and we've been in love for nine years. Neither side will have us. So we live at number zero.
 = retour
 Chut. Si quelqu'un arrive, je lui jette une assiette. C'est convenu. | Shh. If anyone comes, I throw a plate at him. We've agreed on it.
+? {&CORDES=4} Ils ont pris les deux du fond. Zéphyrin dit que vous étiez là. Il dit que vous regardiez les pierres. J'ai une assiette dans la main, là. Ne restez pas devant moi. | They took the two at the back. Zéphyrin says you were there. He says you were looking at the stones. I've got a plate in my hand right now. Don't stand in front of me.
+? {&CORDES=2} On a dîné ensemble, tous. Zéphyrin m'a passé le sel sans que je le lui jette. C'est à cause de vous. Ne le répétez pas, on perdrait nos clients. | We all had dinner together. Zéphyrin passed me the salt without my throwing anything. That's your doing. Don't spread it around, we'd lose our customers.
+? {&CORDES=3} Il y a trois hommes couchés sur le chemin. J'en connaissais un. Il me jetait des pierres quand on était petits. Il visait à côté exprès. | There are three men lying on the path. I knew one. He used to throw stones at me when we were kids. He missed on purpose.
 ? {&COMPTE=2} Gédéon vous a inscrit<^e>. Huit. Vous êtes d'ici, maintenant : si quelqu'un arrive, je vous jette une assiette aussi. C'est un honneur. | Gédéon put your name down. Eight. You're one of us now: if anybody comes, I'll throw a plate at you too. It's an honor.
 ? {&COMPTE=3} Anatole n'est plus là. Gédéon dit qu'il est "parti". Malor dit qu'il "pesait peu". Et vous, vous dites quoi ? Non. Ne dites rien. C'est ce que vous faites le mieux. | Anatole's gone. Gédéon says he "left". Malor says he "didn't weigh much". And what do you say? No. Say nothing. It's what you do best.
 + accueil,retour
@@ -52,6 +55,8 @@ Deux cents dollars ! De quoi racheter des assiettes. Les dernières, on les a ca
 @ BOZEPH | Zéphyrin, un Impair | Zéphyrin, an Odd | Zoé ! Là, ce n'est pas dans le scénario ! | Zoé! This isn't in the script! | town | Zéphyrin | Zéphyrin
 ! Un Impair. Il a une bosse en forme d'assiette. | An Odd. He has a lump in the shape of a plate.
 * union {$VIS>=3}
+* vendus {&CORDES=4}
+* sauve {&CORDES=2; met}
 * accueil
 = accueil {met}
 Elle vise bien, hein ? Au début, elle me ratait exprès. Puis un jour, Achille a dit que ça manquait de sincérité. | Good arm on her, huh? In the beginning she'd miss on purpose. Then one day Achille said it lacked sincerity.
@@ -67,6 +72,12 @@ Malor ? Très poli. Il nous a demandé combien on valait, tous les deux. Sépar�
 = union
 Avant, elle me jetait des assiettes pour de l'argent. Maintenant, elle le fait gratuitement. | She used to throw plates at me for money. Now she does it for free.
 - . {} C'est ça, le mariage. | That's marriage for you.
+= vendus
+Ils dormaient au fond, derrière nous. Elle ronflait. Depuis, je ne dors plus : c'est trop calme. ... Non, je ne vous en veux pas. J'ai regardé les pierres aussi. | They slept at the back, behind us. She snored. I haven't slept since: it's too quiet. ... No, I don't hold it against you. I was looking at the stones too.
+- . {} ... | ...
+= sauve
+Casimir, c'était mon parrain. Il m'a appris à faire les noeuds. Je suis content qu'il soit rentré. Et content qu'il soit rentré sans moi. | Casimir was my godfather. He taught me to tie knots. I'm glad he got home. And glad he got home without me.
+- . {} Vous faites de bons noeuds ? | Do you tie good knots?
 @ BOMALOR | Malor, esclavagiste | Malor, slaver | Tu abîmes la marchandise ! | You're damaging the merchandise! | slaver | Malor | Malor
 ! Un esclavagiste de la Fosse. Il a le tatouage de la Guilde sur le front, et des dents en or. Elles n'ont pas toutes la même taille. | A slaver from the Den. He has the Guild tattoo on his forehead, and gold teeth. They're not all the same size.
 * retour {met}
@@ -80,6 +91,8 @@ Malor, de la Guilde des Esclavagistes, à la Fosse. D'habitude, je cours après 
 ? {$VIS=3} Malor, de la Guilde des Esclavagistes, à la Fosse. Ici, les Pairs me livraient un Impair, les Impairs me livraient un Pair. Puis quelqu'un les a réconciliés. Maintenant, ils me promettent Providence. J'attends : je suis payé à la tête, pas à l'heure. | Malor, Slaver's Guild, out of the Den. The Evens used to bring me an Odd, the Odds used to bring me an Even. Then somebody got them to make up. Now they're promising me Providence. I'm waiting: I get paid by the head, not by the hour.
 = retour
 Alors, on achète ? Je pars demain. Ca fait trois semaines que je pars demain : on n'arrête pas de m'en apporter. | So, are you buying? I'm leaving tomorrow. I've been leaving tomorrow for three weeks: they keep bringing me more.
+? {&CORDES=4} Trois cents les deux ? A des gens avec UNE corde ? Tu m'aurais demandé, je te les prenais à quatre. J'ai une cage, moi. C'est un métier. | Three hundred for the pair? To people with ONE rope? If you'd asked, I'd have given you four. I've got a cage. This is a profession.
+? {&CORDES=2} J'ai vu passer la concurrence, avec sa corde. Des amateurs. Ils demandent leur avis aux gens. Aux chiens, même. | I saw the competition go by, with their rope. Amateurs. They ask people their opinion. They even ask dogs.
 ? {&COMPTE=3} Votre recenseur m'a vendu un vieux qui tousse. Au poids. J'ai payé la toux en plus, par erreur. C'est vous qui lui avez appris à compter ? Vous avez de l'avenir dans le métier. | Your census man sold me an old fellow with a cough. By weight. I paid for the cough too, by mistake. Did you teach him to count? You've got a future in the trade.
 ? {$VIS=3} Ils ont fait la paix : plus une livraison. Hier, les deux côtés sont venus ensemble me demander ce que je donnais pour quelqu'un de Providence. J'ai dit : moitié prix. Ils ont dit merci. Je reste. | They've made peace: not one delivery since. Yesterday both sides came to me together and asked what I'd pay for somebody from Providence. I said: half price. They said thank you. I'm staying.
 ? {$VIS=4} Ils montent dans la cage tout seuls. Il y en a un qui m'a tenu la porte. Je n'ai pas baissé les prix. Mais j'y ai pensé, et ça m'a fait peur. | They climb into the cage by themselves. One of them held the gate for me. I haven't cut my prices. But I thought about it, and it scared me.
@@ -103,9 +116,10 @@ Moi, je les nourris, je les compte et je sais leur nom. Leurs voisins, eux, ont 
 = prix
 Trois cents la dame, trois cent un le monsieur. Il a insisté pour le un. | Three hundred for the lady, three hundred and one for the gentleman. He insisted on the one.
 - achat {c>=601; caps -601; $CAGE:=2; xp 700; karma 30; vanish1} Les deux. Ouvrez la cage. [601 $] | Both. Open the cage. [$601]
-~ peur/peur_non 14 -10 {} La Confrérie de l'Acier patrouille par ici. Elle confisque ce qui brille. | The Brotherhood of Steel patrols around here. They confiscate anything shiny.
+~ peur/peur_non 14 -30 {} La Confrérie de l'Acier patrouille par ici. Elle confisque ce qui brille. | The Brotherhood of Steel patrols around here. They confiscate anything shiny.
 - achat_c {x(global_var(11) == 1); c>=400; caps -400; $CAGE:=2; xp 700; karma 20; vanish1} Et pour un collègue ? [400 $] | And for a colleague? [$400]
 ~ cle/cle_non 10 -20 {} [Prendre la clé pendant qu'il compte ses dents.] | [Take the key while he's counting his teeth.]
+~ charniere/charniere_non 11 -15 {} [Dévisser la charnière de la cage, à l'arrière.] | [Unscrew the hinge at the back of the cage.]
 - associe {} Et lui, derrière vous, il vaut combien ? | And him, behind you, what's he worth?
 - combat {} Gardez vos chiffres. Je prends la clé. | Keep your numbers. I'll take the key.
 - retour {} C'est cher. | That's a lot.
@@ -133,24 +147,32 @@ Les boîtes de conserve ? Elles m'ont déjà fouillé. Elles ont pris mon ouvre-
 = combat {m5:=1}
 Il soupire, comme un homme qui va devoir baisser un prix. "Vivant<^e>, tu valais quatre cents." | He sighs, like a man about to mark something down. "Alive, you were worth four hundred."
 - . {fight} [Se battre.] | [Fight.]
+= charniere {$CAGE:=3; xp 700; karma 20; vanish1}
+Quatre vis. La porte tient encore, debout, par politesse. Malor vient vérifier le cadenas, content. Il tire dessus. Toute la porte lui vient dans les bras. Il reste un moment comme ça, à tenir une porte. Puis il la pose, et il rentre à la Fosse. | Four screws. The gate still stands, out of politeness. Malor comes to check the padlock, pleased with it. He gives it a tug. The whole gate comes into his arms. He stands there a while, holding a gate. Then he puts it down and goes home to the Den.
+- . {} [Garder les vis.] | [Keep the screws.]
+= charniere_non
+La dernière vis grince. Malor ne se retourne pas. "Celle-là, tout le monde l'essaie. Je ne la graisse jamais." | The last screw squeals. Malor doesn't turn around. "Everybody tries that one. I never oil it."
+- retour {} [Remettre la vis.] | [Put the screw back.]
 @ BOODETT | Odette, une Paire en cage | Odette, an Even in a cage | Pas moi ! Lui ! | Not me! Him! | town | Odette | Odette
 ! Une Paire, assise du côté pair de la cage. | An Even, sitting on the even side of the cage.
 * libre {$CAGE>=2}
 * accueil
 = accueil {met}
-C'est mon beau-frère qui m'a livrée. Il voulait ma chaise. Enfin, le pire, ce n'est pas la cage. C'est qu'on m'a mise avec LUI. | It was my brother-in-law who turned me in. He wanted my chair. Still, the cage isn't the worst of it. They put me in with HIM.
+C'est mon beau-frère. Il voulait ma chaise. Une chaise. J'essaie de me rappeler si je la lui aurais donnée, s'il l'avait demandée. Je crois que oui. ... Ne parlez pas trop fort, l'Impair dort. Il dort mal. | It was my brother-in-law. He wanted my chair. A chair. I keep trying to remember whether I'd have given it to him if he'd asked. I think so. ... Keep your voice down, the Odd one's asleep. He sleeps badly.
 ? {$VIS=3} Dehors, ils se sont réconciliés, il paraît. Personne n'est venu nous chercher : mon beau-frère a gardé la chaise. Et le pire, c'est que je n'ai plus le droit de LE détester. | They've made up out there, I hear. Nobody came for us: my brother-in-law kept the chair. And the worst of it is, I'm not allowed to hate HIM anymore.
 - sortir {} Je vais vous faire sortir. | I'm going to get you out.
 - . {} Tenez bon. | Hang on.
 = sortir
-Bien. Mais lui d'abord. Je ne veux pas qu'il puisse raconter qu'une Paire est passée devant. ... Non. Moi d'abord. ... Laissez-moi réfléchir. | Good. But him first. I don't want him telling people an Even went ahead of him. ... No. Me first. ... Let me think.
+Lui d'abord. Il tient moins bien que moi. Ne lui dites pas que j'ai dit ça. Dites-lui que c'est moi qui ai exigé de passer la première. Ca lui donnera la force de se lever. | Him first. He's holding up worse than I am. Don't tell him I said so. Tell him I insisted on going first. That'll give him the strength to get up.
 - . {} Je repasse demain. | I'll come back tomorrow.
 = libre
-La porte est ouverte, je sais. Mais si je sors la première, il dira que les Pairs fuient. Si je sors la deuxième, il dira que les Pairs suivent. Alors j'attends. On est très bien, ici. | The gate's open, I know. But if I go out first, he'll say Evens run away. If I go out second, he'll say Evens follow. So I'm waiting. It's perfectly nice in here.
+La porte est ouverte, je sais. Dehors, il y a mon beau-frère, assis sur ma chaise. Ici, il y a quelqu'un qui me garde la moitié de son pain et qui dit que c'est par mépris. Laissez-nous encore un peu. | The gate's open, I know. Out there is my brother-in-law, sitting on my chair. In here there's somebody who saves me half his bread and says it's out of contempt. Give us a little longer.
 - . {} Je vous laisse la clé. Côté pair. | I'll leave you the key. On the Even side.
 @ BODENIS | Denis, un Impair en cage | Denis, an Odd in a cage | Pas moi ! Elle ! | Not me! Her! | town | Denis | Denis
 ! Un Impair en cage. Il a gravé "301" sur un piquet. | An Odd in a cage. He has carved "301" on a post.
 * libre {$CAGE>=2}
+* seul {&CORDES=4}
+* retour {met}
 * accueil
 = accueil {met}
 Trois cent un. Elle, trois cents. C'est officiel, il l'a écrit. Vous pouvez le répéter en face ? Fort ? | Three hundred and one. Her, three hundred. It's official, he wrote it down. Could you repeat that across the road? Loudly?
@@ -166,3 +188,10 @@ On était trois. Le dernier ne voulait pas dire s'il était pair ou impair. Malo
 = libre
 Libre ? Moi, je l'étais déjà, dans ma tête. Je sortirai quand elle sera sortie. Et pas une seconde avant. On a une dignité, ou on n'en a pas. | Free? I already was, inside. I'll come out when she's out. And not a second before. Either you have your dignity or you don't.
 - . {} Bonne éternité. | Enjoy eternity.
+= retour
+Elle a parlé dans son sommeil. Elle a dit un prénom. Pas le mien. J'ai quand même été content qu'elle dorme. | She talked in her sleep. She said a name. Not mine. I was glad she was sleeping, all the same.
+? {&COMPTE=3} Il y a un vieux, maintenant, entre nous deux. Anatole. Il tousse. Odette lui a donné sa couverture. Je lui ai donné la mienne aussi, mais plus tard. | There's an old man between us now. Anatole. He coughs. Odette gave him her blanket. I gave him mine too, but later.
+- . {} Tenez bon. | Hang on.
+= seul
+On les a entendus passer, la nuit, avec la corde. Les deux du fond. La dame ne criait pas. Odette m'a pris la main à travers les barreaux. On n'en a pas reparlé. | We heard them go by in the night, with the rope. The two from the back. The lady wasn't screaming. Odette took my hand through the bars. We haven't mentioned it since.
+- . {} ... | ...

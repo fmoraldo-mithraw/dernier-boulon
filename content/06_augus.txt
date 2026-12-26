@@ -119,7 +119,7 @@ Un divorce ? Nous avons le formulaire 12-D, "Dissolution d'un foyer d'observatio
 Formulaire 7-B. Quarante cases, délai de six à huit semaines. Il existe une procédure accélérée : une question de contrôle, tirée du règlement. Case 12 : "L'Abri 47 existe-t-il ?" | Form 7-B. Forty boxes, six to eight weeks' processing. There is an expedited procedure: one control question, taken from the regulations. Box 12: "Does Vault 47 exist?"
 - aud_ok {&QUIZ=0} "Non." | "No."
 - aud_faux {&QUIZ=0} "Oui. J'y suis." | "Yes. I'm standing in it."
-~ aud_ok/aud_refus 14 0 {&QUIZ=1} Cochez "urgent". Ca doit bien exister, "urgent". | Check "urgent". There has to be an "urgent".
+~ aud_ok/aud_refus 14 -15 {&QUIZ=1} Cochez "urgent". Ca doit bien exister, "urgent". | Check "urgent". There has to be an "urgent".
 ~ aud_ok/aud_refus 12 0 {&QUIZ=1} [Remplir toi-même les quarante cases.] | [Fill in the forty boxes yourself.]
 - . {} Je reviendrai. | I'll be back.
 = aud_ok {&ACCES=1?2; xp 250; msg Ton badge ouvre maintenant le niveau 3.^Your badge now opens level 3.}

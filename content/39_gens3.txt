@@ -11,7 +11,8 @@ Tu as réfléchi ? Soixante et un fois quarante. Je sais pas combien ça fait, m
 - chasse {&TOMBE=1; &TOMBE:=2; xp 300; karma 10; vanish1} Pose la pelle et prends la route. | Put the shovel down and hit the road.
 - marche {&TOMBE=1; &PELLE=0; &PELLE:=1} Je distrais le vieux, tu creuses. Moitié-moitié. | I distract the old man, you dig. Fifty-fifty.
 - associe {&TOMBE=1; &PELLE=2; &TOMBE:=3; caps 240; karma -20} Il a parlé deux heures. Tu as fini ? | He talked for two hours. You done?
-~ reste/reste_non 14 0 {&TOMBE=1} Il fait du café pour soixante-deux tous les matins. Il en reste soixante et un. | He makes coffee for sixty-two every morning. Sixty-one go begging.
+~ reste/reste_non 14 -10 {&TOMBE=1} Il fait du café pour soixante-deux tous les matins. Il en reste soixante et un. | He makes coffee for sixty-two every morning. Sixty-one go begging.
+~ rebouche/rebouche_non 8 0 {&TOMBE=1} [La nuit, reboucher ce qu'il creuse.] | [Fill in at night what he digs by day.]
 - . {} Je regarde, c'est tout. | Just looking.
 = chasse
 Bon, bon. Je m'en vais. Mais c'est du gâchis, et le gâchis, dans ce pays, ça se paie toujours. Pas par moi, remarque. | All right, all right. I'm going. But it's a waste, and in this country waste always gets paid for. Not by me, mind you.
@@ -32,6 +33,12 @@ Du café. Tu me parles de café devant deux mille quatre cents dollars de toile.
 J'ai mis ma tasse à côté de la sienne. Il m'a donné la chambre du 9. Le 9 ronflait, il paraît. Moi aussi. Il est content. | I put my cup next to his. He gave me number 9's room. Number 9 snored, I'm told. So do I. He's pleased.
 ? {&TOMBE=3} Encore quarante-neuf. Tu le distrais demain ? Parle-lui de sa femme, il en a pour la journée. Elle est au 3. Je l'ai gardée pour la fin, par respect. | Forty-nine to go. Keep him busy tomorrow? Ask about his wife, that's good for a whole day. She's number 3. I'm saving her for last, out of respect.
 - . {} A demain. | See you tomorrow.
+= rebouche {&TOMBE:=2; xp 400; karma 10; vanish1}
+Trois nuits de suite, tu rebouches. Le quatrième matin, Narcisse trouve la terre lisse, et une tasse de café posée dessus. Elle fume encore. Il laisse sa pelle. Il laisse aussi une botte. | Three nights in a row you fill it in. On the fourth morning Narcisse finds the dirt smooth, and a cup of coffee sitting on it. Still steaming. He leaves his shovel. He leaves a boot, too.
+- . {} [Boire le café.] | [Drink the coffee.]
+= rebouche_non
+"T'as de la terre jusqu'aux coudes", dit Narcisse, assis sur une croix. "C'est gentil de vouloir aider. Mais on creuse dans l'autre sens." | "You've got dirt up to your elbows," says Narcisse, sitting on a cross. "Nice of you to want to help. But we're digging the other way."
+- . {} Je m'entraînais. | I was practicing.
 @ BOGEDEO | Gédéon, qui compte | Gédéon, who counts | Huit ! Non, sept ! A l'aide ! | Eight! No, seven! Help! | town | Gédéon | Gédéon
 ! Un vieil homme avec une ardoise. Il compte les gens du Zéro tous les matins, et tous les matins ça tombe mal. | An old man with a slate. He counts the people of the Zero every morning, and every morning it comes out wrong.
 * noue {&CORDES=2}
@@ -47,7 +54,8 @@ Toujours sept. J'ai recompté en commençant par la fin. | Still seven. I counte
 + accueil,retour
 - huit {&COMPTE=1; &COMPTE:=2; x&JEUDI:=today; xp 100} Inscrivez-moi. Ca fait huit. | Put my name down. That's eight.
 - six {&COMPTE=1; &COMPTE:=3; x&JEUDI:=today; xp 100; karma -15} Six, c'est plus vite fait que huit. | Six is quicker than eight.
-~ chien/chien_non 14 0 {&COMPTE=1} Vous avez compté le chien ? | Did you count the dog?
+~ chien/chien_non 14 10 {&COMPTE=1} Vous avez compté le chien ? | Did you count the dog?
+~ chien/chien_non 17 0 {&COMPTE=1} [Siffler le chien et le faire asseoir dans le rang.] | [Whistle for the dog and sit him in the line.]
 - . {} Bon courage. | Good luck.
 = huit
 Vous ? Vous habitez ici ? ... Non, ne répondez pas. Il écrit ton nom, très gros. "Huit. On est pairs. Jeudi, ce sont les Pairs qui viendront nous chercher. Avec des cordes aussi, mais mieux nouées." Il réfléchit. "Il faudra être neuf." | You? You live here? ... No, don't answer. He writes your name, very large. "Eight. We're even. Thursday it'll be the Evens coming for us. With ropes too, but better knots." He thinks. "We'll need to be nine."

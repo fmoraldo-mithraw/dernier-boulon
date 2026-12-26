@@ -70,6 +70,7 @@ def load():
             rest=s[1:].strip()
             if s[0]=='+':
                 attach=[z.strip() for z in rest.split(',')]
+                if len(attach)==1: cur=attach[0]
                 for z in attach:
                     if z not in who.nodes: err(f,n,'pas de noeud '+z)
                 continue
