@@ -1,87 +1,110 @@
 @ BOCORBI | Le docteur Corbin | Doctor Corbin | Pas les échantillons ! | Not the samples! | vault | Docteur Corbin | Doctor Corbin
-! Un savant en blouse blanche. Du moins, elle a dû être blanche avant les taches. | A lab coat, some stains, a man inside.
+! Un savant en blouse blanche. Du moins, elle a dû être blanche avant les taches. | A scientist in a white lab coat. At least, it must have been white before the stains.
 * fini {$DOSE=5}
 * retour {met}
 * accueil
 = accueil {met; $PROG=0?1}
-Fermez la porte, ils vont s'échapper ! ... Trop tard. Tant pis, je n'avais pas fini de leur donner un nom. Je suis le docteur Corbin. J'ai déjà envoyé quarante-deux articles au siège, et j'attends encore la réponse, mais les grandes revues prennent leur temps. Dites donc, pour quelqu'un d'en haut, vous avez de très bonnes dents. Je peux les voir ? | Shut the door, they'll get out. Who will? Well, I haven't finished naming them. Doctor Corbin. I've sent forty-two articles to headquarters. They haven't replied yet, but you know what it's like, the big journals, the delays. You have very good teeth, for somebody from up there. May I?
+Fermez la porte, ils vont s'échapper ! ... Trop tard. Tant pis, je n'avais pas fini de leur donner un nom. Je suis le docteur Corbin. J'ai déjà envoyé quarante-deux articles au siège, et j'attends encore la réponse, mais les grandes revues prennent leur temps. Dites donc, pour quelqu'un d'en haut, vous avez de très bonnes dents. Je peux les voir ? | Shut the door, they'll get out! ... Too late. Never mind, I hadn't finished naming them. I'm Dr. Corbin. I've already sent forty-two papers to Headquarters, and I'm still waiting for the reply, but the big journals do take their time. Say, for somebody from up there, you have very good teeth. May I see them?
 = retour
-Dites-moi vite ce que vous voulez. Je suis sur le point de découvrir quelque chose, ou alors d'éternuer, je n'arrive pas encore à faire la différence. | Quickly, I'm about to discover something. Or sneeze.
-? {$PROG=11} Brandt me commande dix mille fioles de Sérénité-7 pour les casinos de New Reno. J'ai écrit quarante-deux articles que personne n'a lus, et tout à coup, dix mille personnes vont boire mes travaux. Je suppose que c'est ça, être publié. | Brandt wants ten thousand vials for New Reno. Forty-two papers, one reader, and suddenly ten thousand drinkers. So that's what being published feels like.
-? {x(global_var($PROG) == 12 or global_var($PROG) == 16)} Depuis que le programme est arrêté, je n'ai plus de sujets, alors je fais mes essais sur moi. Je prends de la Sérénité-7 matin et soir, et les premiers résultats sont excellents. Du moins, je crois. Ca m'est complètement égal. | No Program, no subjects. That leaves me. The early results are excellent: I don't care.
-? {$PROG=13} Des volontaires, maintenant ! Ils lisent l'étiquette, ils me demandent ce qu'il y a dedans, et il y en a même un qui a voulu savoir si c'était dangereux. Comment voulez-vous que je fasse de la science avec des gens prévenus ? | Volunteers! They read the label. They ask what's in it. How is one supposed to do science on people who've been told?
-? {$PROG=17} Vous avez lu mes résultats à trois villages entiers ! C'était mon tout premier public. J'ai attendu les questions toute la soirée, et personne ne m'a interrogé sur la méthode. Ils voulaient seulement connaître le nom du responsable. | You read my results out to three villages. My first audience! Not one question about the method. All they wanted to know was who.
-? {$LABO=4} C'est vous qui avez réconcilié mes deux sociologues ? Ils se détestaient depuis onze ans, et maintenant ils sont d'accord pour dire que je les ai copiés ! Leur théorie se trouve dans une note que j'ai écrite en 2219. J'avais complètement oublié que j'avais eu une idée. Ne touchez plus à rien, dans ce laboratoire. | Was it you who got my two sociologists to agree? Against me? A note from 2219! I'd forgotten I ever had an idea. Don't touch anything else in this laboratory.
-? {&SANTE=2} Ah, le sujet 44 ! Le premier qui soit arrivé ici à pied ! Alors, ce vaccin ? Est-ce que vous mangez bien ? Est-ce que vous rêvez en couleurs ? Notez-moi tout. Et si jamais vous mourez, notez aussi l'heure exacte, parce que mes assistants ont la mauvaise habitude d'arrondir. | Subject 44! Walked in! Have you eaten? Slept? Dreamed in color? Write everything down. And if you die, write down the time: my assistants round off.
-% Oui, oui, et ensuite ? Parlez, ça ne me dérange pas, je prends des notes. | Yes, yes. And then? Talk while I write.
+Dites-moi vite ce que vous voulez. Je suis sur le point de découvrir quelque chose, ou alors d'éternuer, je n'arrive pas encore à faire la différence. | Tell me quickly what you want. I'm on the verge of discovering something, or else of sneezing, I can't tell the difference yet.
+? {$PROG=11} Brandt me commande dix mille fioles de Sérénité-7 pour les casinos de New Reno. J'ai écrit quarante-deux articles que personne n'a lus, et tout à coup, dix mille personnes vont boire mes travaux. Je suppose que c'est ça, être publié. | Brandt is ordering ten thousand vials of Serenity-7 from me for the New Reno casinos. I wrote forty-two papers nobody read, and all of a sudden ten thousand people are going to drink my work. I suppose that's what being published feels like.
+? {x(global_var($PROG) == 12 or global_var($PROG) == 16)} Depuis que le programme est arrêté, je n'ai plus de sujets, alors je fais mes essais sur moi. Je prends de la Sérénité-7 matin et soir, et les premiers résultats sont excellents. Du moins, je crois. Ca m'est complètement égal. | Since the Program was shut down I have no more subjects, so I run my trials on myself. I take Serenity-7 morning and night, and the early results are excellent. At least, I think so. I couldn't care less.
+? {$PROG=13} Des volontaires, maintenant ! Ils lisent l'étiquette, ils me demandent ce qu'il y a dedans, et il y en a même un qui a voulu savoir si c'était dangereux. Comment voulez-vous que je fasse de la science avec des gens prévenus ? | Volunteers, now! They read the label, they ask me what's in it, and there was even one who wanted to know if it was dangerous. How do you expect me to do science with people who've been warned?
+? {$PROG=17} Vous avez lu mes résultats à trois villages entiers ! C'était mon tout premier public. J'ai attendu les questions toute la soirée, et personne ne m'a interrogé sur la méthode. Ils voulaient seulement connaître le nom du responsable. | You read my results out to three whole villages! It was my very first audience. I waited for questions all evening, and nobody asked me about the method. All they wanted was the name of the person responsible.
+? {$LABO=4} C'est vous qui avez réconcilié mes deux sociologues ? Ils se détestaient depuis onze ans, et maintenant ils sont d'accord pour dire que je les ai copiés ! Leur théorie se trouve dans une note que j'ai écrite en 2219. J'avais complètement oublié que j'avais eu une idée. Ne touchez plus à rien, dans ce laboratoire. | Are you the one who made peace between my two sociologists? They'd hated each other for eleven years, and now they agree that I copied them! Their theory is in a note I wrote in 2219. I had completely forgotten I'd ever had an idea. Don't touch anything else in this laboratory.
+? {&SANTE=2} Ah, le sujet 44 ! Le premier qui soit arrivé ici à pied ! Alors, ce vaccin ? Est-ce que vous mangez bien ? Est-ce que vous rêvez en couleurs ? Notez-moi tout. Et si jamais vous mourez, notez aussi l'heure exacte, parce que mes assistants ont la mauvaise habitude d'arrondir. | Ah, subject 44! The first one ever to get here on foot! So, how's that vaccine? Are you eating well? Do you dream in color? Write everything down for me. And if you should die, write down the exact time as well, because my assistants have a bad habit of rounding off.
+% Oui, oui, et ensuite ? Parlez, ça ne me dérange pas, je prends des notes. | Yes, yes, and then what? Do talk, it doesn't bother me, I'm taking notes.
 + accueil,retour
-- grosse {$RATS>=1} Le rat géant de la cave, la Grosse, c'était à vous ? | Was Big Mama one of yours?
-- serenite {$DOSE!=5} Sur quoi travaillez-vous, en ce moment ? | What are you working on?
-- dose {$DOSE=0; $PROG<11} Vous n'auriez pas du travail pour moi ? | Got any work for me?
-- fait {$DOSE=2} C'est fait, j'ai versé la fiole dans le puits. | The vial's in the well.
-~ menti/capteur 14 -20 {$DOSE=1; take %FIOLE 1} C'est fait, j'ai versé la fiole dans le puits. [Mentir.] | The vial's in the well. [Lie.]
-~ menti/capteur 13 -10 {$DOSE=1; take %FIOLE 1} C'est fait. [Avoir d'abord bricolé le capteur du puits.] | It's done. [Rig the sensor in the well.]
-- science {s12>=65; $DOSE<4} J'ai regardé vos courbes. Il y a un problème. | I've read your charts. There's a problem.
+- grosse {x(global_var($RATS) >= 3 or obj_is_carrying_obj_pid(dude_obj, %TAG) > 0)} Le rat géant de la cave, la Grosse, c'était à vous ? | The giant rat in the cellar, Big Mama, was she yours?
+- serenite {$DOSE!=5} Sur quoi travaillez-vous, en ce moment ? | What are you working on at the moment?
+- dose {$DOSE=0; $PROG<11} Vous n'auriez pas du travail pour moi ? | You wouldn't have any work for me, would you?
+- fait {$DOSE=2} C'est fait, j'ai versé la fiole dans le puits. | It's done, I poured the vial into the well.
+~ menti/capteur 14 -20 {$DOSE=1; take %FIOLE 1} C'est fait, j'ai versé la fiole dans le puits. [Mentir.] | It's done, I poured the vial into the well. [Lie.]
+~ menti/capteur 13 -10 {$DOSE=1; take %FIOLE 1} C'est fait. [Avoir d'abord bricolé le capteur du puits.] | It's done. [After first rigging the sensor in the well.]
+- science {s12>=65; $DOSE<4} J'ai regardé vos courbes. Il y a un problème. | I looked at your curves. There's a problem.
 - delmas {&LECTEU=1; $FICHE=1} Que faites-vous des rapports d'Iris Delmas ? | What do you do with Iris Delmas's reports?
 - gouter {iq -3} Glou ? | Glug?
-- . {} Je vous laisse à vos recherches. | I'll let you get on with it.
+- . {} Je vous laisse à vos recherches. | I'll leave you to your research.
 = gouter
-Ah non, ne buvez pas ça, c'est un échantillon ! ... <Il^Elle> l'a bu. <Il^Elle> a même tout bu. ... <Il^Elle> a l'air content<^e>. L'ennui, c'est qu'<il^elle> avait déjà cet air-là en entrant, alors je ne peux rien en conclure. | No, we don't drink that. ... <He^She> drank it. All of it. ... <He^She> looks happy. How would we tell?
+Ah non, ne buvez pas ça, c'est un échantillon ! ... <Il^Elle> l'a bu. <Il^Elle> a même tout bu. ... <Il^Elle> a l'air content<^e>. L'ennui, c'est qu'<il^elle> avait déjà cet air-là en entrant, alors je ne peux rien en conclure. | Oh no, don't drink that, it's a sample! ... <He^She> drank it. <He^She> drank the whole thing, even. ... <He^She> looks happy. The trouble is, <he^she> already looked like that when <he^she> came in, so I can't conclude anything from it.
 - retour {iq 0} Glou. | Glug.
 = delmas {give %FICHE 1; $FICHE:=2; xp 200}
-Delmas ? C'est ma meilleure source ! Les autres opérateurs écrivent : "Le sujet semble attaché à son fils." Elle, elle en fait neuf pages, elle explique pourquoi, et grâce à elle, on sait exactement quoi leur prendre. Tenez, voilà sa fiche, tout est noté dedans. Elle ne m'a jamais demandé à quoi servait son travail. | Delmas! My best source! The others write: "Subject appears attached to his son." She writes nine pages, and we know exactly what to take. Here, her form. She's never asked to see it. The good ones are always so modest.
-? {$DOSE=5} Delmas... Elle écrivait neuf pages sur ces gens parce qu'elle les aimait bien, et moi, je m'en servais pour souligner ce qu'il fallait leur prendre. Tenez, voilà sa fiche. Dites-lui que c'était pour la science. ... Non, tout compte fait, ne lui dites pas ça. | Delmas... She wrote nine pages, and I underlined what to take from them. Here, her form. Tell her it was science. No. Don't tell her that.
-- retour {iq 0} Elle croit que ses rapports les protègent. | She thinks she's protecting them.
-- retour {iq 0} [Prendre la fiche sans rien dire.] | ...
+Delmas ? C'est ma meilleure source ! Les autres opérateurs écrivent : "Le sujet semble attaché à son fils." Elle, elle en fait neuf pages, elle explique pourquoi, et grâce à elle, on sait exactement quoi leur prendre. Tenez, voilà sa fiche, tout est noté dedans. Elle ne m'a jamais demandé à quoi servait son travail. | Delmas? She's my best source! The other operators write: "Subject appears attached to his son." She gives me nine pages of it, she explains why, and thanks to her we know exactly what to take from them. Here, this is her form, it's all noted in there. She's never asked me what her work was for.
+? {$DOSE=5} Delmas... Elle écrivait neuf pages sur ces gens parce qu'elle les aimait bien, et moi, je m'en servais pour souligner ce qu'il fallait leur prendre. Tenez, voilà sa fiche. Dites-lui que c'était pour la science. ... Non, tout compte fait, ne lui dites pas ça. | Delmas... She wrote nine pages about those people because she was fond of them, and I used them to underline what should be taken away. Here, this is her form. Tell her it was for science. ... No, on second thought, don't tell her that.
+- retour {iq 0; $DOSE!=5} Elle croit que ses rapports les protègent. | She believes her reports protect them.
+- retour {iq 0; $DOSE=5} Je trouverai mieux à lui dire. | I'll find something better to tell her.
+- retour {iq 0} [Prendre la fiche sans rien dire.] | [Take the form without a word.]
 = grosse
-R-1 ? Bien sûr qu'elle était à moi, il m'a fallu vingt ans d'élevage pour l'obtenir ! Je voulais mesurer le courage d'un village face à un animal un peu trop gros. Le résultat, c'est qu'ils ont fermé la porte de la cave à clé. J'en ai tiré un article d'une demi-page, c'est mon plus court. | R-1! Twenty years of breeding! She was meant to measure a village's courage against a slightly oversized animal. Result: they locked the door. It's my shortest paper.
-- retour {} C'est passionnant. | Fascinating.
+R-1 ? Bien sûr qu'elle était à moi, il m'a fallu vingt ans d'élevage pour l'obtenir ! Je voulais mesurer le courage d'un village face à un animal un peu trop gros. Le résultat, c'est qu'ils ont fermé la porte de la cave à clé. J'en ai tiré un article d'une demi-page, c'est mon plus court. | R-1? Of course she was mine, it took me twenty years of breeding to get her! I wanted to measure the courage of a village faced with a slightly oversized animal. The result is that they locked the cellar door. I got a half-page paper out of it, my shortest ever.
+- retour {} C'est passionnant. | How fascinating.
+- grosse_mord {} Elle aurait pu tuer quelqu'un. | She could have killed somebody.
+= grosse_mord
+C'était prévu, j'avais même préparé une colonne pour ça. Elle est restée vide pendant quatre ans, et le comité de lecture me l'a reproché. Enfin, il me l'aurait reproché, s'il m'avait répondu. | That was planned for, I'd even prepared a column for it. It stayed empty for four years, and the review board held it against me. Well, it would have, if it had answered.
+- retour {} J'espère que la colonne est toujours vide. | I hope that column's still empty.
+- . {} Je préfère sortir avant de vous frapper. | I'd better leave before I hit you.
 = serenite
-Sur la Sérénité-7. C'est une molécule qui rend les gens satisfaits de ce qu'ils ont. Imaginez, la paix universelle dans une fiole ! Il y a bien un petit effet secondaire : comme ils ne réclament plus rien, au bout de dix ans, on leur a tout pris. Mais ils le vivent très bien. | Serenity-7. A molecule that makes people content with what they have. World peace in a vial! The only side effect: after ten years, they have nothing left. But they take it very well.
-- serenite2 {} Et ici, dans l'abri, vous en prenez ? | Do you take it here?
-- retour {} Je voulais vous parler d'autre chose. | Something else.
+Sur la Sérénité-7. C'est une molécule qui rend les gens satisfaits de ce qu'ils ont. Imaginez, la paix universelle dans une fiole ! Il y a bien un petit effet secondaire : comme ils ne réclament plus rien, au bout de dix ans, on leur a tout pris. Mais ils le vivent très bien. | On Serenity-7. It's a molecule that makes people satisfied with what they have. Imagine it, universal peace in a vial! There is one small side effect: since they no longer ask for anything, after ten years everything has been taken from them. But they take it very well.
+- serenite2 {} Et ici, dans l'abri, vous en prenez ? | And here in the Vault, do you take it?
+- retour {} La paix universelle attendra. | Universal peace can wait.
 = serenite2
-Nous ? Certainement pas ! Il faut bien que quelques personnes restent mécontentes, sinon plus rien n'avancerait. Si tout le monde ici était satisfait de ce qu'il a, qui voudrait encore faire le ménage ? | Us? What an idea! Somebody has to stay dissatisfied. Otherwise, who'd do the cleaning?
+Nous ? Certainement pas ! Il faut bien que quelques personnes restent mécontentes, sinon plus rien n'avancerait. Si tout le monde ici était satisfait de ce qu'il a, qui voudrait encore faire le ménage ? | Us? Certainly not! A few people have to stay dissatisfied, otherwise nothing would ever move forward. If everybody here were satisfied with what they had, who would still want to do the cleaning?
+? {x(global_var($PROG) == 12 or global_var($PROG) == 16)} Avant, jamais. Il fallait bien que quelques personnes restent mécontentes, sinon plus rien n'aurait avancé. Maintenant, je suis le seul à en prendre, et je dois dire que plus rien n'avance. Mais je le vis très bien. | We never used to. A few people had to stay dissatisfied, otherwise nothing would have moved forward. Now I'm the only one taking it, and I must say nothing is moving forward anymore. But I'm taking it very well.
 - retour {} Vous avez pourtant l'air ravi. | And yet you look delighted.
 = dose
-Justement, oui ! A Dernier Boulon, l'eau du puits contient de la Sérénité-7, mais la dernière dose a trois mois, et Ferdinand, qui la verse d'habitude, a mal au dos. Il me faut quelqu'un pour vider une fiole là-haut. C'est payé trois cents dollars, personne n'en saura rien, et tout le village sera content. | The dose in the well is three months old, and Ferdinand has a bad back. One vial to pour, three hundred dollars. Nobody will know, and everybody will be happy. Literally.
-- dose_ok {$DOSE:=1; give %FIOLE 1} D'accord, donnez-moi cette fiole. | Hand it over.
-- dose_non {} Vous êtes en train de droguer un village entier ! | You're drugging an entire village.
+Justement, oui ! A Dernier Boulon, l'eau du puits contient de la Sérénité-7, mais la dernière dose a trois mois, et Ferdinand, qui la verse d'habitude, a mal au dos. Il me faut quelqu'un pour vider une fiole là-haut. C'est payé trois cents dollars, personne n'en saura rien, et tout le village sera content. | I do, as it happens! In Last Bolt, the well water contains Serenity-7, but the last dose is three months old, and Ferdinand, who usually pours it, has a bad back. I need somebody to empty a vial up there. It pays three hundred dollars, nobody will ever know, and the whole village will be happy.
+- dose_ok {$DOSE:=1; give %FIOLE 1} D'accord, donnez-moi cette fiole. | All right, give me that vial.
+- dose_non {} Vous êtes en train de droguer un village entier ! | You're drugging an entire village!
 - . {} Non merci. | No thanks.
 = dose_non
-Je préfère dire que nous les accompagnons. Avant, ces gens-là se seraient battus pour une brahmine. Maintenant, quelqu'un leur en a volé une, et ils ont dit merci. Vous ne trouvez pas que c'est un progrès ? | I prefer "supporting". They used to fight over a brahmin. Now somebody's stolen it, and they said thank you.
-- dose_ok {$DOSE:=1; give %FIOLE 1} Bon, donnez-moi cette fiole. | Fine. Give me the vial.
-- . {} Non, trouvez quelqu'un d'autre. | I'll pass.
+Je préfère dire que nous les accompagnons. Avant, ces gens-là se seraient battus pour une brahmine. Maintenant, quelqu'un leur en a volé une, et ils ont dit merci. Vous ne trouvez pas que c'est un progrès ? | I prefer to say that we're supporting them. In the old days, those people would have fought over a brahmin. Now somebody has stolen one from them, and they said thank you. Don't you think that's progress?
+- dose_ok {$DOSE:=1; give %FIOLE 1} Bon, donnez-moi cette fiole. | Fine, give me that vial.
+- . {} Non, trouvez quelqu'un d'autre. | No, find somebody else.
 = dose_ok
-La voilà. Vous la videz dans le puits, au milieu du village, et surtout pas dans votre gourde. Votre prédécesseur en a bu une gorgée en route, et après ça, il a trouvé que tout allait bien. Même quand il est arrivé au bord du ravin. | Into the well, in the middle of the village. Not into your flask. The last fellow decided everything was fine. Even the ravine.
-- retour {iq 0} J'ai encore une question. | I have one more question.
-- . {} J'y vais. | On my way.
+La voilà. Vous la videz dans le puits, au milieu du village, et surtout pas dans votre gourde : j'ai un capteur au fond, il me dira ce que vous en avez fait. Votre prédécesseur en a bu une gorgée en route, et après ça, il a trouvé que tout allait bien. Même quand il est arrivé au bord du ravin. | Here it is. You empty it into the well, in the middle of the village, and most definitely not into your flask: I have a sensor at the bottom, it'll tell me what you did with it. Your predecessor drank a sip on the way, and after that he felt that everything was fine. Even when he got to the edge of the ravine.
+- retour {iq 0} Je ferai attention aux ravins. | I'll watch out for ravines.
+- . {} J'y vais. | I'm on my way.
 = fait {$DOSE:=4; caps 300; xp 300; karma -30}
-C'est merveilleux ! Voilà vos trois cents dollars, vous les avez bien gagnés. Et si jamais vous avez des remords, dites-le-moi : il me reste un fond de fiole. | Wonderful! Here are your three hundred dollars. If you feel any remorse, I have a few drops left.
-- retour {iq 0} Ca ira, merci. | I'll manage.
+C'est merveilleux ! Voilà vos trois cents dollars, vous les avez bien gagnés. Et si jamais vous avez des remords, dites-le-moi : il me reste un fond de fiole. | That's marvelous! Here are your three hundred dollars, you've earned them. And if you should ever feel any remorse, just tell me: I have a few drops left at the bottom of a vial.
+- retour {iq 0} Ca ira, merci. | I'll be all right, thanks.
+- fait_dose {iq 0} Et moi, j'en ai bu, au village ? | Did I drink any of it, in the village?
+= fait_dose
+Forcément, puisque tout le monde boit au puits. Il te regarde de plus près, très intéressé. "Et vous êtes quand même descendu<^e> jusqu'ici pour demander du travail et poser des questions. Vous réagissez très mal au traitement. Vous permettez que je le note ?" | You must have, since everybody drinks from the well. He takes a closer look at you, very interested. "And yet you came all the way down here to ask for work and pose questions. You respond very badly to the treatment. Do you mind if I write that down?"
+- retour {} Notez, notez. | Write away.
+- . {} A partir d'aujourd'hui, je bois du Nuka-Cola. | From now on, I'm drinking Nuka-Cola.
 = menti {$DOSE:=4; caps 300; xp 350; karma 10}
-C'est merveilleux ! Mes capteurs n'indiquent aucun effet pour le moment. Remarquez, ils n'ont jamais rien indiqué du tout, alors je ne vais pas m'inquiéter pour ça. Voilà vos trois cents dollars. | Wonderful! The sensors show no effect, but then they never have, so... Here are three hundred dollars.
+C'est merveilleux ! Mes capteurs n'indiquent aucun effet pour le moment. Remarquez, ils n'ont jamais rien indiqué du tout, alors je ne vais pas m'inquiéter pour ça. Voilà vos trois cents dollars. | That's marvelous! My sensors show no effect for the moment. Mind you, they've never shown anything at all, so I'm not going to worry about it. Here are your three hundred dollars.
 - retour {iq 0} C'est beau, la science. | Science is beautiful.
 = capteur {give %FIOLE 1}
-C'est curieux, parce que le capteur du puits me dit que non. Et puis, votre poche tinte quand vous marchez, exactement comme une fiole pleine. Alors reprenez-la, retournez là-haut, et cette fois, versez-la. | The sensors say otherwise. And your pocket is clinking. Take it back and try again.
+C'est curieux, parce que le capteur du puits me dit que non. Et puis, votre poche tinte quand vous marchez, exactement comme une fiole pleine. Alors reprenez-la, retournez là-haut, et cette fois, versez-la. | That's odd, because the sensor in the well tells me otherwise. Besides, your pocket clinks when you walk, exactly like a full vial. So take it back, go up there again, and this time, pour it.
 - retour {iq 0} Zut. | Damn.
+- . {iq 0} Ce sera pour une autre fois, alors. | Some other time, then.
 = science
-Un problème ? Dans mes courbes à moi ? Eh bien, montrez-moi ça. Mais je vous préviens, le dernier statisticien qui m'a fait une remarque est reparti en pleurant. | A problem? In MY charts? Show me. I warn you, I once made a statistician cry.
-- science2 {} Vos deux groupes, le traité et le témoin, boivent au même puits. | Your control group drinks from the same well as your test group.
-- retour {} Non, rien. J'ai dû mal lire. | Nothing. Forget it.
+Un problème ? Dans mes courbes à moi ? Eh bien, montrez-moi ça. Mais je vous préviens, le dernier statisticien qui m'a fait une remarque est reparti en pleurant. | A problem? In my own curves? Well, show me. But I warn you, the last statistician who made a comment to me left in tears.
+- science2 {} Vos deux groupes, le traité et le témoin, boivent au même puits. | Your two groups, the treated one and the control, drink from the same well.
+- retour {} Non, rien. J'ai dû mal lire. | No, never mind. I must have misread.
 = science2 {$DOSE:=5; xp 750; karma 20}
-Il regarde la courbe, puis le plan du village, puis encore la courbe. "Le même puits... Alors mes quarante-deux articles ne valent rien. Quarante-deux !" Il s'assoit par terre, au milieu des fioles. "J'arrête tout. Je veux bien empoisonner des gens pour la science, mais pas pour des résultats impubliables. Il y a des limites." | He looks at the chart. Then at the well. Then at the chart. "... Forty-two papers. Forty-two!" He sits on the floor. "I'm stopping everything. I won't poison people for unpublishable results. There are limits."
-- retour {iq 0} C'est la première que je vous vois. | That's your first one.
+Il regarde la courbe, puis le plan du village, puis encore la courbe. "Le même puits... Alors mes quarante-deux articles ne valent rien. Quarante-deux !" Il s'assoit par terre, au milieu des fioles. "J'arrête tout. Je veux bien empoisonner des gens pour la science, mais pas pour des résultats impubliables. Il y a des limites." | He looks at the curve, then at the map of the village, then at the curve again. "The same well... Then my forty-two papers are worthless. Forty-two!" He sits down on the floor, among the vials. "I'm stopping everything. I'm willing to poison people for science, but not for unpublishable results. There are limits."
+- retour {iq 0} C'est la première que je vous vois. | That's the first one I've seen you have.
+- . {iq 0} Remettez-vous, docteur. Le village, lui, va déjà mieux. | Get a hold of yourself, doctor. The village is doing better already.
 = fini
-Ne me dérangez pas, s'il vous plaît. J'écris mon quarante-troisième article, pour expliquer que les quarante-deux premiers étaient faux. J'ai déjà le titre : "Oups". | Don't talk to me. I'm writing a forty-third paper. It's called "Oops".
-- delmas {&LECTEU=1; $FICHE=1} Avant que je parte, que faisiez-vous des rapports d'Iris Delmas ? | One last thing. Iris Delmas's reports?
-- . {} J'ai hâte d'en lire le résumé. | I look forward to the abstract.
+Ne me dérangez pas, s'il vous plaît. J'écris mon quarante-troisième article, pour expliquer que les quarante-deux premiers étaient faux. J'ai déjà le titre : "Oups". | Don't disturb me, please. I'm writing my forty-third paper, to explain that the first forty-two were wrong. I already have the title: "Oops."
+- delmas {&LECTEU=1; $FICHE=1} Avant que je parte, que faisiez-vous des rapports d'Iris Delmas ? | Before I go, what did you do with Iris Delmas's reports?
+- . {} J'ai hâte d'en lire le résumé. | I can't wait to read the abstract.
 + accueil
 - ton_dents {} [Le laisser regarder tes dents.] | [Let him look at your teeth.]
-- ton_mords {t0>=6} Essayez un peu, et je vous mords. | Try it, and I'll bite.
+- ton_mords {t0>=6} Essayez un peu, et je vous mords. | Just try it, and I'll bite you.
 = ton_dents {xp 75}
-Il compte à voix haute, s'arrête, puis recompte. "Trente-deux ? Vous vivez dans la poussière, vous mangez du lézard, et vous avez toutes vos dents ? Cela fait vingt-six ans que je démontre, courbes à l'appui, que c'est impossible !" Il a l'air absolument ravi. Tu viens de lui offrir la meilleure journée de son mois. | He counts out loud, stops, counts again. "Thirty-two! THIRTY-TWO! You live in the dust, you eat lizard, and you've got thirty-two of them. I have a hypothesis, twenty-six years of charts, and you come and sit on it with your teeth." He looks delighted. It's the best day of his month.
-- retour {} Je suis désolé<^e> pour vos courbes. | Sorry about your charts.
+Il compte à voix haute, s'arrête, puis recompte. "Trente-deux ? Vous vivez dans la poussière, vous mangez du lézard, et vous avez toutes vos dents ? Cela fait vingt-six ans que je démontre, courbes à l'appui, que c'est impossible !" Il a l'air absolument ravi. Tu viens de lui offrir la meilleure journée de son mois. | He counts out loud, stops, then counts again. "Thirty-two? You live in the dust, you eat lizard, and you have all your teeth? For twenty-six years I've been proving, with curves to back me up, that it's impossible!" He looks absolutely delighted. You've just given him the best day of his month.
+- retour {} Je suis désolé<^e> pour vos courbes. | I'm sorry about your curves.
+- ton_dent2 {} Et moi, qu'est-ce que j'y gagne ? | And what do I get out of it?
+= ton_dent2
+Une ligne entière dans mon prochain article ! Il réfléchit, puis il sort de sa poche une pastille grise, couverte de peluches. "Ou alors ceci. C'est à la menthe, je crois." | A whole line in my next paper! He thinks it over, then takes a gray tablet covered in lint out of his pocket. "Or else this. It's mint, I think."
+- retour {} Va pour la ligne dans l'article. | I'll take the line in the paper.
+- retour {} Je ne mange rien qui sorte d'une blouse. | I don't eat anything that comes out of a lab coat.
 = ton_mords
-"Vous feriez ça ? Et avec quelle force, à peu près ?" Il a déjà sorti de sa poche un petit appareil à ressort, et il te le tend gentiment à hauteur de la bouche. "Mordez là-dedans, je vous prie, aussi fort que vous pouvez." | "Really? How hard?" He's already taken out a little device with a spring, and he's holding it up to you, kindly, at mouth height.
-- retour {} Euh... laissez tomber. | ... Never mind.
+"Vous feriez ça ? Et avec quelle force, à peu près ?" Il a déjà sorti de sa poche un petit appareil à ressort, et il te le tend gentiment à hauteur de la bouche. "Mordez là-dedans, je vous prie, aussi fort que vous pouvez." | "Would you really? And how hard, roughly?" He has already taken a little spring-loaded device out of his pocket, and he kindly holds it up level with your mouth. "Bite down on this, please, as hard as you can."
+- retour {} Euh... laissez tomber. | Uh... never mind.
+- ton_mordu {} [Mordre l'appareil.] | [Bite the device.]
+= ton_mordu
+Le ressort casse net, et l'aiguille sort du cadran. Il ramasse les morceaux avec une joie d'enfant. "C'est la première fois qu'un appareil de cette maison mesure vraiment quelque chose !" | The spring snaps clean, and the needle jumps off the dial. He gathers up the pieces with childlike joy. "It's the first time an instrument in this place has actually measured something!"
+- retour {} [Recracher une vis.] | [Spit out a screw.]

@@ -6,15 +6,17 @@
 * retour {met}
 * accueil
 = accueil {met; $PRUD=0?1}
-Halte, ceci est une attaque ! Enfin, c'est un péage. Je suis la capitaine Prudence, et voici les Imprévus. Nous faisons du pillage sur commande depuis quatorze ans. Pour vous, ce sera cinquante dollars, et je vous fais un reçu. | Freeze, this is a stickup! Well, a toll. Captain Prudence, the Contingencies. Custom raiding, fourteen years in the business. Fifty dollars, and I'll write you a receipt.
+Halte, ceci est une attaque ! Enfin, c'est un péage. Je suis la capitaine Prudence, et voici les Imprévus. Nous faisons du pillage sur commande depuis quatorze ans. Pour vous, ce sera cinquante dollars, et je vous fais un reçu. | Freeze, this is a stickup! Well, it's a toll, really. I'm Captain Prudence, and these are the Contingencies. We've been doing custom raiding for fourteen years. For you that'll be fifty dollars, and I'll write you a receipt.
 - paie {c>=50; caps -50; xp 50} Voilà vos cinquante dollars. | Here's fifty dollars.
 - gratuit {} Et si je ne veux pas payer ? | And if I don't pay?
 = paie
-Je vous remercie. Gardez bien ce reçu : il vous évite d'être pillé<^e> une deuxième fois dans la même journée. Nous sommes des gens sérieux, vous savez. Plus à l'est, il y a les hommes que Bishop paie, et eux ne laissent ni reçu ni témoins. | Thank you. Hang on to it: it keeps you from being robbed twice in one day. The boys Bishop pays, out east, leave neither receipts nor witnesses.
+Je vous remercie. Gardez bien ce reçu : il vous évite d'être pillé<^e> une deuxième fois dans la même journée. Nous sommes des gens sérieux, vous savez. Plus à l'est, il y a les hommes que Bishop paie, et eux ne laissent ni reçu ni témoins. | Thank you. Hang on to that receipt: it keeps you from being robbed twice in the same day. We're serious people, you know. Further east there are the men Bishop pays, and they leave neither receipts nor witnesses.
 - retour {} C'est très professionnel. | Very professional.
+- recu {} Votre reçu, là, il est écrit à l'envers. | This receipt of yours is written upside down.
 = gratuit
-Alors je coche la case "refus", et vous recevrez un rappel. Au bout du troisième, nous venons chez vous, la nuit, avec des torches. Le dernier qui a refusé jurait qu'il n'avait jamais rien reçu. Nous avons cherché ses rappels dans les cendres, par acquit de conscience. | Then I check "refused" and we send you a reminder. After the third, we come at night, with torches. The last fellow swore he never got any. We went through the ashes looking for his reminders, just to be fair.
+Alors je coche la case "refus", et vous recevrez un rappel. Au bout du troisième, nous venons chez vous, la nuit, avec des torches. Le dernier qui a refusé jurait qu'il n'avait jamais rien reçu. Nous avons cherché ses rappels dans les cendres, par acquit de conscience. | Then I check the "refused" box, and you'll get a reminder. After the third one we come to your place, at night, with torches. The last fellow who refused swore he'd never received a thing. We went through the ashes looking for his reminders, just to be fair.
 - retour {} Je prends le risque. | I'll take my chances.
+- paie {c>=50; caps -50} D'accord, d'accord. Voilà cinquante dollars. | All right, all right. Here's fifty dollars.
 = retour
 Je vous écoute, mais faites vite. J'ai un inventaire à finir. | I'm listening. Quickly, I've got an inventory to do.
 ? {x(global_var(474) >= 2)} On m'a dit que Darion était mort, à l'Abri 15. C'était le dernier des Khans. Il était vieux, il se cachait derrière des squatteurs, et quelqu'un est quand même venu le chercher... J'ai fait doubler la provision de bois. | I hear Darion's dead, over at Vault 15. The last of the Khans. He was an old man, hiding behind a bunch of squatters, and somebody came for him all the same. ... I've doubled the firewood.
@@ -32,128 +34,162 @@ Je vous écoute, mais faites vite. J'ai un inventaire à finir. | I'm listening.
 - garder {$PRUD=3; $PRUD:=5; xp 200; karma -10} L'abri refuse de payer. [Garder l'argent.] | The Vault refuses to pay. [Keep the money.]
 - garder {$PRUD=2; x(global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19); $PRUD:=5; xp 200} Vous ne serez jamais payés. L'abri a fermé pour de bon. | You'll never be paid. The Vault's closed for good.
 - commande {$RAID=0; x(global_var($CONH) == 1 or global_var($CONA) == 1)} J'ai une commande de Vis-à-Vis. | I've got an order from Loggerheads.
-- poteau {$TROI=1} Je voulais vous parler de l'homme du poteau. | That man, tied to the post...
+- poteau {$TROI=1} Je voulais vous parler de l'homme du poteau. | I wanted to talk to you about the man tied to the post.
 - bos {$BOS=1} Vous avez vu les paladins, sur la route ? | Have you seen the paladins?
 - . {} Je ne fais que passer. | Just passing through.
 = metier
 Un abri, au nord d'ici. Il commande et nous livrons : un raid à tel endroit, un incendie à tel autre, selon le planning. Avant, nous pillions au hasard, comme des bêtes. Maintenant, nous avons des tampons. On ne tue que les gens qui sont inscrits, et jamais aucun mort ne s'est plaint du service. | A Vault, north of here. It orders, we deliver. A raid here, a fire there, according to schedule. We used to raid at random, like animals. Now we've got rubber stamps. We only kill what's written down, and no dead man has ever complained.
 ? {$RAID=5} Avant, c'était un abri, au nord d'ici, et nous pillions selon son planning. Maintenant, ce sont les gens qui nous commandent de ne pas les piller. Le tarif est le même, et la peine aussi. Nous avons gardé les tampons, parce que les hommes y étaient attachés. | It used to be a Vault, north of here, and we raided according to its schedule. Now it's the people themselves who hire us not to raid them. Same rates, same effort. We kept the rubber stamps, because the men were attached to them.
 ? {x(global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)} C'était un abri, au nord d'ici. Il commandait et nous livrions : un raid à tel endroit, un incendie à tel autre, selon le planning. Il a fermé, et depuis, plus personne ne nous dit chez qui aller. Il nous reste les tampons. On ne tuait que les gens qui étaient inscrits, et jamais aucun mort ne s'est plaint du service. | It was a Vault, north of here. It ordered, we delivered: a raid here, a fire there, according to the schedule. It has closed, and nobody tells us where to go anymore. We still have the rubber stamps. We only killed people who were on the list, and no dead man ever complained about the service.
-- q1 {} Et les victimes, qu'est-ce qu'elles en pensent ? | And the victims?
+- q1 {} Et les victimes, qu'est-ce qu'elles en pensent ? | And what do the victims think about it?
 - . {} C'est impressionnant. | Impressive.
 = salaire {$PRUD:=2}
-Quand on nous paie, oui. L'abri qui nous emploie a trois mois de retard, et ça fait neuf cents dollars. Mes hommes parlent de se mettre en grève, et des pillards en grève, c'est très mauvais pour la région : les gens ne sauraient plus à quoi s'attendre. Allez voir la dirigeante, à l'Abri 47. Elle vous écoutera peut-être. | When we get paid, yes. The Vault we work for is three months behind. Nine hundred dollars. My men are talking about a strike, and raiders on strike are very bad for the region: nobody knows what to expect anymore. Go see the Overseer.
+Quand on nous paie, oui. L'abri qui nous emploie a trois mois de retard, et ça fait neuf cents dollars. Mes hommes parlent de se mettre en grève, et des pillards en grève, c'est très mauvais pour la région : les gens ne sauraient plus à quoi s'attendre. Allez voir la dirigeante, à l'Abri 47. Elle vous écoutera peut-être. | When we get paid, yes. The Vault that hires us is three months behind, and that makes nine hundred dollars. My men are talking about going on strike, and raiders on strike are very bad for the region: people wouldn't know what to expect anymore. Go see the Overseer, in Vault 47. Maybe she'll listen to you.
 - garder {x(global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19); $PRUD:=5; xp 200} L'abri a fermé pour de bon. Vous ne serez jamais payés. | The Vault has closed for good. You'll never be paid.
 - . {} Je vais plaider votre cause. | I'll plead your case.
 = rendre {caps -900; $PRUD:=4; xp 700; karma 10}
-Le compte y est. Vous êtes la première personne honnête que je rencontre, et je vous avoue que ça me met très mal à l'aise. Pour vous remercier, je vous laisse choisir notre prochaine catastrophe. Le planning est vide, et c'est la maison qui offre. | It's all there. You're the first honest person I've ever met, and it makes me very uncomfortable. The schedule's empty: you pick the next disaster. It's on the house.
-- cible {} Voyons ça. | Let's see.
+Le compte y est. Vous êtes la première personne honnête que je rencontre, et je vous avoue que ça me met très mal à l'aise. Pour vous remercier, je vous laisse choisir notre prochaine catastrophe. Le planning est vide, et c'est la maison qui offre. | It's all there. You're the first honest person I've ever met, and I confess it makes me very uncomfortable. To thank you, I'll let you choose our next disaster. The schedule is empty, and it's on the house.
+- cible {} Montrez-moi ce planning. | Show me that schedule.
+- rendre2 {} Vous pourriez surtout payer vos hommes. | You could start by paying your men.
 = garder
-Alors nous ne travaillons plus pour personne ? Nous sommes... libres ? Mais c'est affreux ! Choisissez-nous quelque chose à piller, et vite, avant que mes hommes ne se mettent à réfléchir. | Then we're... free? That's awful. Pick something, quickly, before my men start thinking.
-- cible {} Voyons ça. | Let's see.
+Alors nous ne travaillons plus pour personne ? Nous sommes... libres ? Mais c'est affreux ! Choisissez-nous quelque chose à piller, et vite, avant que mes hommes ne se mettent à réfléchir. | So we don't work for anybody anymore? We're... free? But that's awful! Pick us something to raid, and quickly, before my men start thinking.
+- cible {} Passez-moi le planning, alors. | Then hand me the schedule.
+- libre {} Libres, oui. Vous pourriez rentrer chez vous. | Free, yes. You could all go home.
 = cible
-La page du planning est toujours blanche. Alors, où est-ce qu'on frappe ? | Where do we strike?
-- poteau {$TROI=1} Je voulais d'abord vous parler de l'homme du poteau. | First, that man at the post...
-- r_db {$RAID:=1; mark 2; x$RAIDJ:=today; xp 300; karma -30} Frappez à Dernier Boulon. | Last Bolt.
-- r_im {$RAID:=2; mark 2; x$RAIDJ:=today; xp 300; karma -15; $CONH=1?2} Frappez à Vis-à-Vis, du côté impair. | Loggerheads, the Odd side.
-- r_pa {$RAID:=3; mark 2; x$RAIDJ:=today; xp 300; karma -15; $CONA=1?2} Frappez à Vis-à-Vis, du côté pair. | Loggerheads, the Even side.
-- r_pr {$RAID:=4; mark 2; x$RAIDJ:=today; xp 300; karma -5} Frappez à Providence. | Providence.
-~ garde/garde_non 14 -25 {} Ne frappez nulle part. Devenez plutôt des gardes. | Nowhere. Become guards.
-~ garde/garde_non 15 -15 {} Nulle part. Vendez plutôt votre protection, à l'année. | Nowhere. Sell your protection instead, by the year.
+La page du planning est toujours blanche. Alors, où est-ce qu'on frappe ? | The page on the schedule is still blank. So, where do we strike?
+- poteau {$TROI=1} Je voulais d'abord vous parler de l'homme du poteau. | First I wanted to talk to you about the man at the post.
+- r_db {$RAID:=1; mark 2; x$RAIDJ:=today; xp 300; karma -30} Frappez à Dernier Boulon. | Hit Last Bolt.
+- r_im {$RAID:=2; mark 2; x$RAIDJ:=today; xp 300; karma -15; $CONH=1?2} Frappez à Vis-à-Vis, du côté impair. | Hit Loggerheads, the Odd side.
+- r_pa {$RAID:=3; mark 2; x$RAIDJ:=today; xp 300; karma -15; $CONA=1?2} Frappez à Vis-à-Vis, du côté pair. | Hit Loggerheads, the Even side.
+- r_pr {$RAID:=4; mark 2; x$RAIDJ:=today; xp 300; karma -5} Frappez à Providence. | Hit Providence.
+~ garde/garde_non 14 -25 {} Ne frappez nulle part. Devenez plutôt des gardes. | Don't hit anybody. Become guards instead.
+~ garde/garde_non 15 -15 {} Nulle part. Vendez plutôt votre protection, à l'année. | Nobody. Sell people your protection instead, by the year.
 - . {} Je vais y penser. | I'll think about it.
 = garde {$RAID:=5; mark 2; xp 900; karma 30}
-Des gardes ? Attendez que je comprenne bien. Nous ferions la même chose, au même endroit, avec les mêmes fusils, mais les gens nous diraient merci ? ... Et on pourrait garder les fusils ? Alors c'est d'accord ! | Guards? We'd do the same thing, in the same place, with the same guns, but people would thank us? ... And we keep the guns? Sold!
+Des gardes ? Attendez que je comprenne bien. Nous ferions la même chose, au même endroit, avec les mêmes fusils, mais les gens nous diraient merci ? ... Et on pourrait garder les fusils ? Alors c'est d'accord ! | Guards? Let me make sure I understand. We'd do the same thing, in the same place, with the same guns, but people would thank us? ... And we could keep the guns? Then it's a deal!
 - retour {iq 0} Bienvenue du bon côté. | Welcome to the right side.
+- garde2 {} Il faudra aussi apprendre à ne pas tirer. | You'll also have to learn not to shoot.
 = garde_non
-Et garder quoi, je vous prie ? Les gens de la région n'ont plus rien. Je suis bien placée pour le savoir, c'est nous qui sommes passés. | Guard what? People have nothing left. I should know.
-- cible {} Bon, c'était une idée. | It was just an idea.
+Et garder quoi, je vous prie ? Les gens de la région n'ont plus rien. Je suis bien placée pour le savoir, c'est nous qui sommes passés. | And guard what, if you please? People around here have nothing left. I'm well placed to know: we're the ones who came through.
+- cible {} Bon, bon. Montrez-moi la liste. | Fine, fine. Show me the list.
 = commande
 Et c'est pour quel côté ? Je vous demande, parce que toutes les semaines nous recevons une commande de chacun. Quand c'est possible, nous faisons les deux le même jour, et nous ne facturons le déplacement qu'une seule fois. | And which side is it for? I ask because every week we get an order from each of them. When we can, we do both on the same day and only charge for travel once.
 - r_im {$CONH=1; c>=400; caps -400; $CONH:=2; $RAID:=2; x$RAIDJ:=today; xp 250; karma -15} Hortense paie pour qu'on pille le côté impair. | Hortense is paying for the Odd side.
 - r_pa {$CONA=1; c>=300; caps -300; $CONA:=2; $RAID:=3; x$RAIDJ:=today; xp 250; karma -15} Achille paie pour qu'on pille le côté pair. | Achille is paying for the Even side.
-- r_deux {$CONH=1; $CONA=1; c>=700; caps -700; $CONH:=2; $CONA:=2; $RAID:=6; x$RAIDJ:=today; xp 600; karma -20} Pour les deux, justement. Faites-les le même jour. | Both. On the same day.
+- r_deux {$CONH=1; $CONA=1; c>=700; caps -700; $CONH:=2; $CONA:=2; $RAID:=6; x$RAIDJ:=today; xp 600; karma -20} Pour les deux, justement. Faites-les le même jour. | For both, as it happens. Do them on the same day.
 - retour {} Finalement, laissez tomber. [Garder l'argent.] | Actually, never mind. [Keep the money.]
 = r_deux
 C'est ce que nous appelons de bonnes relations de voisinage. Pendant que nous pillerons un côté, l'autre viendra regarder, et ensuite on change. A la fin, chacun aura vu l'autre perdre ses poules, et tout le monde sera content. | We call that being good neighbors. While we raid one side, the other comes to watch, and then we swap. By the end each of them has seen the other lose its chickens, and everybody's happy.
-- retour {iq 0} C'est du grand art. | It's an art.
+- retour {iq 0} C'est du grand art. | It's a real art.
+- . {} Je préfère ne pas être là pour voir ça. | I'd rather not be around to see it.
 = r_db
-C'est noté. Leur maire, Basile, ferme toujours sa porte à clé. Nous n'avons jamais eu le coeur de lui dire que ça fait trois ans que nous avons la clé. | Perfect. Basile always locks the door, but we've had the key for three years.
-- retour {iq 0} Essayez de ne rien casser. | Don't break anything.
+C'est noté. Leur maire, Basile, ferme toujours sa porte à clé. Nous n'avons jamais eu le coeur de lui dire que ça fait trois ans que nous avons la clé. | Noted. Their mayor, Basile, always locks his door. We've never had the heart to tell him that we've had the key for three years.
+- retour {iq 0} Essayez de ne rien casser. | Try not to break anything.
+- r_db2 {} Trois ans ? Et vous ne vous en êtes jamais servis ? | Three years? And you've never used it?
 = r_im
 Les Impairs, très bien, c'est noté. Nous leur laisserons un nombre pair de poules, et ça leur fera beaucoup plus de peine que le vol. | The Odds, very good. We'll leave them an even number of chickens. It'll hurt them more than the theft.
 - retour {iq 0} Quelle finesse. | How subtle.
 = r_pa
-Les Pairs, c'est noté. Et pour le râteau rouge, on le prend ou on le laisse ? C'est une clause qui revient souvent, de ce côté-là. | The Evens. With or without the red rake? That clause comes up a lot.
-- retour {iq 0} Laissez-le. | Without.
+Les Pairs, c'est noté. Et pour le râteau rouge, on le prend ou on le laisse ? C'est une clause qui revient souvent, de ce côté-là. | The Evens, noted. And the red rake, do we take it or leave it? That clause comes up a lot, on that side.
+- retour {iq 0} Laissez-le. Ils n'ont que ça pour s'occuper. | Leave it. It's all they've got to keep them busy.
+- . {} Prenez-le. Que ça serve à quelque chose. | Take it. Let some good come of this.
 = r_pr
-Providence ? Personne n'a jamais osé. Ils ont mis des statues partout, et pas un seul homme armé qui sache se servir de son arme. Je crois qu'ils pensaient que ça ne se faisait pas. | Providence? Nobody's ever dared. They've put up statues everywhere, and not one guard. They thought that would do.
+Providence ? Personne n'a jamais osé. Ils ont mis des statues partout, et pas un seul homme armé qui sache se servir de son arme. Je crois qu'ils pensaient que ça ne se faisait pas. | Providence? Nobody's ever dared. They've put statues everywhere, and not one armed man who knows how to use his weapon. I think they believed it simply wasn't done.
 - retour {iq 0} J'aimerais bien voir leur tête. | I'd love to see their faces.
+- r_pr2 {} Ne tuez personne, si c'est possible. | Don't kill anybody, if you can help it.
 = idiot
-Ah, vous ne savez pas lire non plus ? Alors asseyez-vous. Je crois que nous allons nous entendre. | You can't read either? Sit down. We'll get along.
+Ah, vous ne savez pas lire non plus ? Alors asseyez-vous. Je crois que nous allons nous entendre. | Ah, you can't read either? Then sit down. I think we're going to get along.
 - retour {iq 0} Gah. | Guh.
 = poteau
-Lui ? Il a reçu trois rappels et il n'a pas versé un dollar. Demain matin, c'est le petit Colin qui s'en occupe, avec son fusil. C'est son examen. Si ça vous intéresse, vous pouvez rester regarder : la place assise est à dix dollars. | Him? Three reminders, zero dollars. Tomorrow morning Colin takes care of it. It's his exam. You can watch: ten dollars for a seat.
-? {$APPR=3} Lui ? Il a reçu trois rappels et il n'a pas versé un dollar. Il devait servir d'examen à Colin, mais Colin nous a quittés. Demain matin, c'est donc son père qui s'en charge. Ca lui fera du bien de sortir un peu. La place assise est à dix dollars. | Him? Three reminders, zero dollars. He was meant to be Colin's exam. Tomorrow morning it's the father who takes care of it: he needs to get out more. Ten dollars for a seat.
+Lui ? Il a reçu trois rappels et il n'a pas versé un dollar. Demain matin, c'est le petit Colin qui s'en occupe, avec son fusil. C'est son examen. Si ça vous intéresse, vous pouvez rester regarder : la place assise est à dix dollars. | Him? He got three reminders and he hasn't paid a dollar. Tomorrow morning young Colin takes care of it, with his rifle. It's his exam. If you're interested, you can stay and watch: a seat is ten dollars.
+? {$APPR=3} Lui ? Il a reçu trois rappels et il n'a pas versé un dollar. Il devait servir d'examen à Colin, mais Colin nous a quittés. Demain matin, c'est donc son père qui s'en charge. Ca lui fera du bien de sortir un peu. La place assise est à dix dollars. | Him? He got three reminders and he hasn't paid a dollar. He was meant to be Colin's exam, but Colin has left us. So tomorrow morning it's his father who'll do it. It'll do him good to get out a little. A seat is ten dollars.
 - poteau_embauche {&AVANCE=1; c>=150; caps -150; $TROI:=2; xp 600; karma 25} Il a un patron, maintenant. Voilà son avance. [150 $] | He has an employer now. Here's his advance. [$150]
-- poteau_paie {c>=150; caps -150; $TROI:=2; xp 400; karma 20} Voilà cent cinquante dollars, pour payer ses trois rappels. | A hundred and fifty dollars. All three reminders.
+- poteau_paie {c>=150; caps -150; $TROI:=2; xp 400; karma 20} Voilà cent cinquante dollars, pour payer ses trois rappels. | Here's a hundred and fifty dollars, to pay for his three reminders.
 ~ poteau_nom/poteau_non 14 -10 {} Le formulaire dit "Morel". Vous êtes sûre que c'est lui ? | The form says "Morel". Are you sure that's him?
-- poteau_rate {c>=10; caps -10; $TROI:=4; xp 150; karma -30; fade} Une place assise. [Rester jusqu'au matin. 10 $] | One seat, please. [Stay until morning.]
+- poteau_rate {c>=10; caps -10; $TROI:=4; xp 150; karma -30; fade} Une place assise. [Rester jusqu'au matin. 10 $] | One seat, please. [Stay until morning. $10]
 - . {} Je repasserai. | I'll be back.
 = poteau_paie
 Le compte y est, vous pouvez le détacher ! ... Non, attendez, il lui faut un reçu. Colin, range ce fusil. Tu passeras ton examen sur un épouvantail, comme tous les autres. | It's all there. Untie him! ... No, wait, he needs a receipt. Colin, put that away. You'll take the exam on a scarecrow, like everybody else.
 ? {$APPR=3} Le compte y est, vous pouvez le détacher ! ... Non, attendez, il lui faut un reçu. Et que quelqu'un prévienne le père de Colin. Il avait mis sa chemise propre pour demain. | It's all there. Untie him! ... No, wait, he needs a receipt. And tell Colin's father he can change. He'd put on his clean shirt.
-- retour {iq 0} Il sera soulagé. | He'll be relieved.
+- retour {iq 0} Il a eu de la chance que je passe. | He was lucky I came by.
+- . {} Je vais le détacher moi-même, si ça ne vous fait rien. | I'll untie him myself, if it's all the same to you.
 = poteau_nom {$TROI:=3; xp 500; karma -10}
-Vous savez LIRE ? Attendez, montrez-moi du doigt... Bon. Je vois ce qui s'est passé : le vrai Morel habite tout en haut d'une côte, et mes hommes se sont arrêtés à la maison d'avant. Vous pouvez détacher celui-là. Colin ! Tu montes chercher l'autre ! | You can READ? ... Show me with your finger. ... Fine. My men took the nearest house. Morel does live at the top of a hill. Untie him, and go up and fetch the other one. Colin! We've found the right one!
-? {$APPR=3} Vous savez LIRE ? Attendez, montrez-moi du doigt... Bon. Je vois ce qui s'est passé : le vrai Morel habite tout en haut d'une côte, et mes hommes se sont arrêtés à la maison d'avant. Vous pouvez détacher celui-là. Et dites au père de Colin de ne pas ranger son fusil. | You can READ? ... Fine. My men took the nearest house. Morel does live at the top of a hill. Untie him, and go up and fetch the other one. And tell the old man not to put his gun away.
-- retour {iq 0} Eh bien, justice est faite. | Justice is served.
+Vous savez LIRE ? Attendez, montrez-moi du doigt... Bon. Je vois ce qui s'est passé : le vrai Morel habite tout en haut d'une côte, et mes hommes se sont arrêtés à la maison d'avant. Vous pouvez détacher celui-là. Colin ! Tu montes chercher l'autre ! | You can READ? Wait, show me with your finger... Right. I see what happened: the real Morel lives at the very top of a hill, and my men stopped at the house before. You can untie this one. Colin! Go up and fetch the other!
+? {$APPR=3} Vous savez LIRE ? Attendez, montrez-moi du doigt... Bon. Je vois ce qui s'est passé : le vrai Morel habite tout en haut d'une côte, et mes hommes se sont arrêtés à la maison d'avant. Vous pouvez détacher celui-là. Et dites au père de Colin de ne pas ranger son fusil. | You can READ? Wait, show me with your finger... Right. I see what happened: the real Morel lives at the very top of a hill, and my men stopped at the house before. You can untie this one. And tell Colin's father not to put his rifle away.
+- retour {iq 0} Pour celui-ci, au moins, justice est faite. | For this one, at least, justice is done.
+- . {} Je n'aurais peut-être pas dû vous lire le nom. | Maybe I shouldn't have read you the name.
 = poteau_non
 Ils disent tous que ce n'est pas eux, une fois au poteau. Si je les écoutais, je n'aurais jamais attaché que des innocents. | They all say it isn't them, once they're at the post. If I listened to them, I'd never have tied up anybody but innocent men.
 - poteau {} Alors parlons d'argent. | Let's talk money.
 - . {} C'est une façon de voir les choses. | That's one school of thought.
 = poteau_rate
-Le petit tremble tellement qu'il manque son coup trois fois. A chaque fois il demande pardon, et l'homme du poteau lui répond : "Ce n'est rien." Le quatrième coup est le bon. Prudence donne un coup de tampon sur le formulaire. "Reçu", dit-elle à Colin. | The kid shakes so badly that he misses three times. He says sorry each time, and the other one says: "Never mind." The fourth does it. Prudence brings down the stamp. "Passed," she says.
+Le petit tremble tellement qu'il manque son coup trois fois. A chaque fois il demande pardon, et l'homme du poteau lui répond : "Ce n'est rien." Le quatrième coup est le bon. Prudence donne un coup de tampon sur le formulaire. "Reçu", dit-elle à Colin. | The kid shakes so badly that he misses three times. Each time he says he's sorry, and the man at the post answers: "Never mind." The fourth shot does it. Prudence brings her stamp down on the form. "Passed," she tells Colin.
 ? {$APPR=3} Le père de Colin ne tremble pas. Il ne tire qu'une fois, puis il cherche des yeux quelqu'un à qui expliquer comment on s'y prend. Il n'y a que toi. Prudence donne un coup de tampon sur le formulaire. "Reçu", dit-elle. | Colin's father doesn't shake. He fires once, then looks around for somebody to explain it to. There's only you. Prudence brings down the stamp. "Passed," she says.
 - retour {iq 0} J'étais mal assis<^e>. | It wasn't a good seat.
+- . {} [Te lever et partir sans rien dire.] | [Get up and leave without a word.]
 = bouteilles
-Mes hommes ont bu leur salaire. Vous savez ce qu'ils ont fait, hier ? Ils ont rendu une poule. ILS L'ONT RENDUE ! Et il y en a un qui repeint la barrière en jaune, parce que c'est plus gai. Mais qu'est-ce que vous avez mis dans ces bouteilles ? | My men drank their wages. Yesterday they gave back a chicken. THEY GAVE IT BACK. One of them is repainting the barrier. Yellow. What have you done to them?
-- poteau {$TROI=1} Et l'homme du poteau, qu'est-ce que vous en faites ? | What about the man at the post?
+Mes hommes ont bu leur salaire. Vous savez ce qu'ils ont fait, hier ? Ils ont rendu une poule. ILS L'ONT RENDUE ! Et il y en a un qui repeint la barrière en jaune, parce que c'est plus gai. Mais qu'est-ce que vous avez mis dans ces bouteilles ? | My men drank their wages. Do you know what they did yesterday? They gave back a chicken. THEY GAVE IT BACK! And there's one repainting the barrier yellow, because it's more cheerful. What on earth did you put in those bottles?
+- poteau {$TROI=1} Et l'homme du poteau, qu'est-ce que vous en faites ? | And the man at the post, what are you doing with him?
 - . {} Regardez-les, ils ont l'air heureux. | They look happy.
 - . {} C'est vrai que le jaune est très gai. | Yellow's a cheerful color.
 = bos
-Oui, et nous avons même essayé de les attaquer, mardi. Nous étions neuf. Ils ont cru que nous venions nous engager. Le temps que le malentendu se dissipe, nous n'étions plus que six, et il y en a deux qui ont gardé la brochure. | We tried to attack them on Tuesday. There were nine of us. They thought we'd come to enlist. By the time we'd cleared that up, there were six of us. Two of them kept the brochure.
-- q2 {} Et maintenant, qu'est-ce que vous comptez faire ? | And?
+Oui, et nous avons même essayé de les attaquer, mardi. Nous étions neuf. Ils ont cru que nous venions nous engager. Le temps que le malentendu se dissipe, nous n'étions plus que six, et il y en a deux qui ont gardé la brochure. | Yes, and we even tried to attack them, on Tuesday. There were nine of us. They thought we'd come to enlist. By the time the misunderstanding was cleared up there were only six of us left, and two of those had kept the brochure.
+- q2 {} Et maintenant, qu'est-ce que vous comptez faire ? | And what are you going to do now?
+- . {} Je vous laisse à vos pertes. | I'll leave you to your losses.
 = apres
 La catastrophe a été livrée à l'heure et à la bonne adresse, et j'ai tamponné le formulaire moi-même. L'abri y tient beaucoup. Je ne sais pas lire, mais j'aime bien le bruit que ça fait. | Disaster delivered, on time and at the right address, and I stamped the form myself. The Vault insists. I can't read, but I do like the sound it makes.
-? {$RAID!=5; x((game_time / 864000) - global_var($RAIDJ) < 1)} L'équipe est en route, avec le formulaire et les échelles. Repassez demain si vous voulez savoir comment ça s'est passé. Une catastrophe, ça ne s'improvise pas. | The team's on its way, with the form and the ladders. Come back tomorrow for the summary. You can't improvise a disaster.
-? {$RAID!=5; x(global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)} Il n'y a plus de planning et plus de salaire. Hier, mes hommes ont recommencé à piller au hasard, et comme il ne passait personne, ils se sont pillés entre eux. On n'a jamais su à quel nom faire le reçu. | No schedule, no pay. Yesterday my men raided at random. They raided each other. Nobody knew how to fill out the receipt.
-? {$RAID=5} Nous sommes des gardes, maintenant. C'est la même barrière, aux mêmes heures, et c'est toujours cinquante dollars. Hier, un homme a refusé de payer. Nous l'avons frappé, comme avant, et la foule nous a applaudis. | Guard duty. Same barrier, same hours, same fifty dollars. Yesterday a fellow wouldn't pay. We hit him, same as before, and the crowd applauded.
+? {$RAID!=5; x((game_time / 864000) - global_var($RAIDJ) < 1)} L'équipe est en route, avec le formulaire et les échelles. Repassez demain si vous voulez savoir comment ça s'est passé. Une catastrophe, ça ne s'improvise pas. | The team's on its way, with the form and the ladders. Come back tomorrow if you want to know how it went. A disaster isn't something you improvise.
+? {$RAID!=5; x(global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)} Il n'y a plus de planning et plus de salaire. Hier, mes hommes ont recommencé à piller au hasard, et comme il ne passait personne, ils se sont pillés entre eux. On n'a jamais su à quel nom faire le reçu. | There's no more schedule and no more pay. Yesterday my men went back to raiding at random, and since nobody was passing by, they raided each other. We never found out whose name to put on the receipt.
+? {$RAID=5} Nous sommes des gardes, maintenant. C'est la même barrière, aux mêmes heures, et c'est toujours cinquante dollars. Hier, un homme a refusé de payer. Nous l'avons frappé, comme avant, et la foule nous a applaudis. | We're guards now. It's the same barrier, at the same hours, and it's still fifty dollars. Yesterday a man refused to pay. We hit him, same as before, and the crowd applauded.
 - metier {} Rappelez-moi en quoi consiste votre métier ? | Remind me what you do?
 - . {} Je vous laisse travailler. | I'll let you get on.
 + apres
 - salaire {$PRUD=1} Et l'abri, il vous paie bien ? | Does the Vault pay you well?
 - rendre {$PRUD=3; c>=900} Voilà les neuf cents dollars qu'on vous devait. | Here's the nine hundred dollars you were owed.
 - garder {$PRUD=3; $PRUD:=5; xp 200; karma -10} L'abri refuse de payer. [Garder l'argent.] | The Vault refuses to pay. [Keep the money.]
-- garder {$PRUD=2; x(global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19); $PRUD:=5; xp 200} Vous ne serez jamais payés. L'abri a fermé pour de bon. | The Vault's closed. For good.
+- garder {$PRUD=2; x(global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19); $PRUD:=5; xp 200} Vous ne serez jamais payés. L'abri a fermé pour de bon. | You'll never be paid. The Vault has closed for good.
 - commande {$RAID!=5; x(global_var($CONH) == 1 or global_var($CONA) == 1)} J'ai une autre commande de Vis-à-Vis. | I've got another order from Loggerheads.
-- poteau {$TROI=1} Je voulais vous parler de l'homme du poteau. | That man, tied to the post...
+- poteau {$TROI=1} Je voulais vous parler de l'homme du poteau. | I wanted to talk to you about the man tied to the post.
 - cible {$PRUD>=4; fresh 2; $RAID!=5} Et la prochaine catastrophe, ce sera où ? | What about the next disaster?
 = poteau_embauche
-Un EMPLOYE ? Elle feuillette son règlement à l'envers, une fois, puis deux. "On ne peut pas exécuter un salarié pendant ses heures de travail. Et s'il commence à l'aube..." Elle range son fusil. "Mais détachez-le donc, il va être en retard !" Fulbert pleure. Il demande si l'usine est loin, on lui répond que oui, et il part en courant. | An EMPLOYEE? She leafs through the rules, once, twice. "You can't execute a salaried man during working hours. And if he starts at dawn..." She puts her rifle away. "Untie him, he'll be late!" Fulbert's crying. He asks if it's far. They tell him yes. He leaves at a run.
+Un EMPLOYE ? Elle feuillette son règlement à l'envers, une fois, puis deux. "On ne peut pas exécuter un salarié pendant ses heures de travail. Et s'il commence à l'aube..." Elle range son fusil. "Mais détachez-le donc, il va être en retard !" Fulbert pleure. Il demande si l'usine est loin, on lui répond que oui, et il part en courant. | An EMPLOYEE? She leafs through her rule book upside down, once, then twice. "You can't execute a wage earner during working hours. And if he starts at dawn..." She puts her rifle away. "Well, untie him, he's going to be late!" Fulbert is crying. He asks whether the factory is far, he's told it is, and he leaves at a run.
 - retour {iq 0} Il pointera en arrivant. | He can clock in when he gets there.
+- . {} Je n'en demandais pas tant. | That's more than I'd hoped for.
 + retour
 - khans {$RAID!=5} Comment est-ce qu'on devient pillarde ? | How does a person become a raider?
 = khans
-C'est de famille. Mon oncle était chez les Khans, dans le sud. Un soir, quelqu'un est entré dans leur camp, en combinaison bleue, avec l'air de chercher son chemin. Au matin, il n'y avait plus de Khans, sauf mon oncle, qui était parti chercher du bois. Il me le racontait tous les dimanches. Alors je me suis promis d'être toujours celle qui est partie chercher du bois. C'est pour ça que j'ai un planning. | It runs in the family. My uncle was with the Khans, down south. The real ones, the old ones. One night somebody walked into their camp in a blue jumpsuit, looking like they were lost. By morning there were no more Khans. Except my uncle: he'd gone to get firewood. He told me about it every Sunday. So all my life I've told myself: be the one who went to get firewood. That's where the schedule comes from.
+C'est de famille. Mon oncle était chez les Khans, dans le sud. Un soir, quelqu'un est entré dans leur camp, en combinaison bleue, avec l'air de chercher son chemin. Au matin, il n'y avait plus de Khans, sauf mon oncle, qui était parti chercher du bois. Il me le racontait tous les dimanches. Alors je me suis promis d'être toujours celle qui est partie chercher du bois. C'est pour ça que j'ai un planning. | It runs in the family. My uncle was with the Khans, down south. One night somebody walked into their camp, in a blue jumpsuit, looking lost. By morning there were no more Khans, except my uncle, who'd gone to get firewood. He told me about it every Sunday. So I promised myself I'd always be the one who's gone to get firewood. That's why I have a schedule.
 - khans2 {x(critter_inven_obj(dude_obj, 0) == 0)} [Lisser ta combinaison bleue.] | [Smooth down your blue jumpsuit.]
 - retour {} C'est un bon conseil. | That's good advice.
 = khans2
-Elle regarde le numéro 13 sur ta combinaison. Elle le regarde très longtemps. Puis elle prend une hache, et elle dit d'une voix parfaitement normale : "Colin, tu tiens la caisse. Moi, je vais chercher du bois." | She looks at the 13. She looks at it for a very long time. Then she picks up an axe and says, in a perfectly ordinary voice: "Colin, mind the till. I'm going to get some firewood."
-- retour {iq 0} C'est de l'histoire ancienne. | It's ancient history.
+Elle regarde le numéro 13 sur ta combinaison. Elle le regarde très longtemps. Puis elle prend une hache, et elle dit d'une voix parfaitement normale : "Colin, tu tiens la caisse. Moi, je vais chercher du bois." | She looks at the number 13 on your jumpsuit. She looks at it for a very long time. Then she picks up an axe and says, in a perfectly ordinary voice: "Colin, you mind the till. I'm going to get some firewood."
+- retour {iq 0} Je vous assure que je ne fais que passer. | I promise you I'm only passing through.
+- . {} Prenez votre temps. | Take your time.
 = q1
-Elles ont droit à un double, le rose. Nous leur conseillons toujours de bien le garder. | They get a copy. The pink one. We advise them to hang on to it.
+Elles ont droit à un double, le rose. Nous leur conseillons toujours de bien le garder. | They're entitled to a copy, the pink one. We always advise them to hang on to it.
 = q2
-Nous ne les attaquons plus. C'est écrit sur le planning : "Confrérie : non", et j'ai fait souligner trois fois. Une fois pour chaque homme que nous avons perdu. | So we don't attack them anymore. It's on the schedule: "Brotherhood: no." Underlined three times. Once per man.
+Nous ne les attaquons plus. C'est écrit sur le planning : "Confrérie : non", et j'ai fait souligner trois fois. Une fois pour chaque homme que nous avons perdu. | We don't attack them anymore. It's written on the schedule: "Brotherhood: no," and I had it underlined three times. Once for each man we lost.
++ q1
+- retour {} J'espère ne jamais avoir le mien. | I hope I never get mine.
++ q2
+- retour {} C'est la première chose sensée que je lis ici. | That's the first sensible thing I've read around here.
 + q1,q2
-- retour {} J'ai une autre question. | Something else.
 - . {} Je m'en vais. | I'm off.
+= recu
+Ah bon ? Elle le retourne, le regarde, puis le retourne encore. "Personne ne me l'avait dit, en quatorze ans. C'est mon formulaire le plus demandé." Elle te le rend. "Il est valable dans les deux sens, je vous le garantis." | Is it? She turns it around, looks at it, then turns it around again. "Nobody ever told me, in fourteen years. It's my most popular form." She hands it back. "It's good either way up, you have my word."
+- retour {iq 0} Je vous crois sur parole. | I'll take your word for it.
+= rendre2
+C'est la première chose que j'ai faite dans ma tête : cent dollars chacun, et cent pour les veuves. Ils vont tout boire à la Fosse, mais ils le boiront avec dignité. Bon, et cette catastrophe ? Je tiens à mes politesses. | It's the first thing I did, in my head: a hundred dollars each, and a hundred for the widows. They'll drink it all in the Den, but they'll drink it with dignity. Now, about that disaster? I insist on being polite.
+- cible {iq 0} Puisque vous insistez. | Since you insist.
+= libre
+Chez nous ? La moitié de mes hommes ont pillé leur propre village, la première année, parce qu'ils connaissaient le chemin. Non, il nous faut du travail. Dites un nom, n'importe lequel. | Home? Half my men raided their own village, the first year, because they knew the way. No, we need work. Give me a name, any name.
+- cible {iq 0} Voyons ce qu'il y a de libre. | Let's see what's open.
+= garde2
+Ne pas tirer ? Elle prend une page blanche et y fait une croix, très appliquée. "Je leur en parlerai petit à petit. D'abord nous tirerons en l'air. Il y a des hommes de quarante ans, là-dedans, qui n'ont jamais rien appris d'autre." | Not shoot? She takes a blank page and draws an X on it, very carefully. "I'll break it to them gently. First we'll shoot in the air. There are men of forty in there who never learned anything else."
+- retour {iq 0} En l'air, c'est un bon début. | In the air is a good start.
+= r_db2
+Si, une fois, en plein hiver. Il dormait sur sa chaise, le fusil sur les genoux, avec une couverture jusqu'au menton. Colin lui a remis une bûche dans le poêle et nous sommes repartis. Ne le répétez à personne, j'ai une réputation. | Once, in the middle of winter. He was asleep in his chair, his rifle on his knees and a blanket up to his chin. Colin put a log in his stove and we left. Don't tell a soul, I have a reputation.
+- retour {iq 0} Cette fois, vous prendrez quelque chose, j'imagine. | This time you'll take something, I imagine.
+= r_pr2
+Je peux le faire écrire sur le formulaire, à la rubrique "souhaits du client". Je ne vous cache pas que c'est la rubrique que mes hommes lisent le moins, et qu'ils ne savent pas lire. | I can have it put on the form, under "customer's wishes". I won't hide from you that it's the section my men read least, and that they can't read.
+- retour {iq 0} Dites-le-leur de vive voix. | Then tell them out loud.

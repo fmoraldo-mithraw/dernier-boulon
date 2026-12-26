@@ -7,64 +7,65 @@
 * retour {met}
 * accueil
 = accueil {met; $LAZ=0?1}
-N'approchez pas trop, s'il vous plaît, je ne mérite pas. Ce n'est pas moi qui le dis, c'est officiel : il y a un écriteau. Avant, je m'appelais Lazare et j'habitais à Providence. Maintenant, j'habite à côté. | Don't come too close, please, I don't deserve. It's not me saying so, it's official: there's a sign. I used to be called Lazare and live in Providence. Now I live next to it.
+Un homme tousse dans son coude, longuement, puis il lève l'autre main. "N'approchez pas trop, s'il vous plaît, je ne mérite pas. Ce n'est pas moi qui le dis, c'est officiel : il y a un écriteau. Avant, je m'appelais Lazare et j'habitais à Providence. Maintenant, j'habite à côté." | A man coughs into his elbow for a long time, then raises his other hand. "Don't come too close, please, I don't deserve. It's not me saying so, it's official: there's a sign. I used to be called Lazare, and I lived in Providence. Now I live next to it."
 = retour
-Je suis toujours là, comme vous voyez. J'ai un peu amélioré l'écriteau, pour m'occuper. | Still here. I've improved the sign.
-? {&MERITE=2} Ils m'ont apporté une plaque : "Mérite du mois". Je l'ai clouée sur l'écriteau, juste en dessous de "N'A PAS MERITE". Depuis, les gens qui passent ne savent plus quoi penser, et moi non plus. On m'a dit que c'était grâce à vous. Asseyez-vous donc un moment. | They brought me a plaque. "Merit of the Month." I nailed it to the sign, under "DID NOT DESERVE". Now nobody knows what to think. Neither do I. Thanks to you, I'm told. Have a seat.
-? {$LAZ=6} Je suis toujours là. On m'a dit que le remède contre la toux avait disparu avec les gens qui le gardaient. Alors j'ai ajouté une ligne en bas de l'écriteau : "ET C'EST DEFINITIF". | Still here. I hear the remedy died with the people who were keeping it. I've added a line to the sign: "AND THAT'S FINAL".
-? {x((global_var($MANNE) >= 3 and ((game_time / 864000) - global_var($MANNEJ)) >= 2) or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)} Je ne suis plus tout seul, maintenant : ils en ont chassé neuf autres. Seulement, eux n'ont pas d'écriteau, et ils regardent le mien toute la journée. Je leur ai expliqué que ça venait avec l'ancienneté. | Still here. There are ten of us now. The other nine don't have a sign. They keep looking at mine. I told them it goes by seniority.
-% Vous pouvez me poser d'autres questions. Je ne crois pas que ce soit interdit. | You can go on asking. I don't believe that's forbidden.
+Il finit de tousser, et il s'essuie les yeux. "Je suis toujours là, comme vous voyez. J'ai un peu amélioré l'écriteau, pour m'occuper." | He finishes coughing, and wipes his eyes. "I'm still here, as you can see. I improved the sign a little, to keep busy."
+? {&MERITE=2} Ils m'ont apporté une plaque : "Mérite du mois". Je l'ai clouée sur l'écriteau, juste en dessous de "N'A PAS MERITE". Depuis, les gens qui passent ne savent plus quoi penser, et moi non plus. Je tousse toujours, mais avec une plaque. On m'a dit que c'était grâce à vous. Asseyez-vous donc un moment. | They brought me a plaque: "Merit of the Month". I nailed it to the sign, right underneath "DID NOT DESERVE". Since then the people going by don't know what to think anymore, and neither do I. I still cough, but with a plaque. I'm told it's thanks to you. Do sit down a while.
+? {$LAZ=6} Je suis toujours là. On m'a dit que le remède contre la toux avait disparu avec les gens qui le gardaient. Alors j'ai ajouté une ligne en bas de l'écriteau : "ET C'EST DEFINITIF". | I'm still here. They tell me the remedy for the cough disappeared along with the people who were keeping it. So I added a line at the bottom of the sign: "AND THAT'S FINAL".
+? {x((global_var($MANNE) >= 3 and ((game_time / 864000) - global_var($MANNEJ)) >= 2) or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)} Je ne suis plus tout seul à tousser ici, maintenant : ils en ont chassé neuf autres. Seulement, eux n'ont pas d'écriteau, et ils regardent le mien toute la journée. Je leur ai expliqué que ça venait avec l'ancienneté. | I'm not the only one coughing out here anymore: they've driven out nine others. Only they don't have a sign, and they look at mine all day long. I explained to them that it comes with seniority.
+% Vous pouvez me poser d'autres questions. Je ne crois pas que ce soit interdit. | You can ask me other questions. I don't believe it's forbidden.
 + accueil,retour
 - refuge {$LAZ!=3; $LAZ!=5; &REFUGE=1; &REFUGE:=2; $LAZ:=3; xp 600; karma 25} Le Zéro vous garde une place. On y tousse quand on veut. | They're keeping you a place at the Zero. You can cough when you like.
-- quoi {$LAZ<3} Qu'est-ce que vous avez fait pour mériter ça ? | What did you do?
-- soin {$LAZ<3; i%REMEDE>=1; take %REMEDE 1; $LAZ:=3; xp 400; karma 25} Buvez ça, c'est un remède contre la toux. | Drink this. It's medicine.
+- quoi {$LAZ<3} Qu'est-ce que vous avez fait pour mériter ça ? | What did you do to deserve this?
+- soin {$LAZ<3; i%REMEDE>=1; take %REMEDE 1; $LAZ:=3; xp 400; karma 25} Buvez ça, c'est un remède contre la toux. | Drink this, it's a remedy for the cough.
 - ausculte {s7>=50; $LAZ=1} [L'ausculter.] Toussez. Encore une fois. | Cough. Again. [Examine him.]
 - trou {&MAIRE=1; &TROU=0} Le costume du maire, il est vraiment tombé d'une caisse ? | Did the mayor's suit really fall out of a crate?
 - nom {&MERITE=1; &TEMOIN=0} On cherche un nom pour le Mérite du mois. J'ai pensé à vous. | They need a Merit of the month. I thought of you.
-- remede {$LAZ<3; $LAZ!=6; x(global_var($JOS) >= 1 or global_var($LAZ) >= 2 or &TOUX >= 1)} Il existe un remède contre cette toux, vous savez. | There's a cure, you know.
-- . {} Bon courage à vous. | Good luck.
+- remede {$LAZ<3; x(global_var($JOS) >= 2 or global_var($LAZ) == 2 or &TOUX >= 1 or &SOLAVO >= 1)} Il existe un remède contre cette toux, vous savez. | There's a remedy for that cough, you know.
+- . {} Bon courage à vous. | Good luck to you.
 = ausculte
-Ce n'est pas la poussière qui le fait tousser, et ce n'est pas un péché non plus : il a respiré quelque chose dans la salle de l'office. Tu lui demandes si les autres toussent aussi. "Pendant l'office ? Tout le monde", dit-il, étonné que tu poses la question. "C'est pour ça qu'on chante." | It isn't the dust, and it isn't a sin: it's in the air of the hall. "Everybody coughs during the service," he says, surprised that it's a question. "That's what the singing is for."
-- remede {} Rassurez-vous, ça se soigne. Il y a sûrement un remède. | It can be cured. There must be a remedy.
-- . {} Alors continuez de chanter. | Keep singing.
+Ce n'est pas la poussière qui le fait tousser, et ce n'est pas un péché non plus : il a respiré quelque chose dans la salle de l'office. Tu lui demandes si les autres toussent aussi. "Pendant l'office ? Tout le monde", dit-il, étonné que tu poses la question. "C'est pour ça qu'on chante." | It isn't the dust that makes him cough, and it isn't a sin either: he breathed something in, in the prayer hall. You ask him if the others cough too. "During the service? Everybody," he says, surprised that you'd ask. "That's what the singing is for."
+- remede {} Rassurez-vous, ça se soigne. Il y a sûrement un remède. | Don't worry, it can be treated. There must be a remedy.
+- . {} Alors continuez de chanter. | Then keep on singing.
 = quoi
-J'ai toussé pendant l'office. Deux fois. Quand je suis rentré chez moi après la deuxième, mes affaires étaient déjà dehors, devant la porte. Elles étaient très bien pliées, d'ailleurs, je ne peux pas dire le contraire. | I coughed during the service. Twice. By the second time, my things were already outside. Very neatly folded, mind you.
+J'ai toussé pendant l'office. Deux fois. Quand je suis rentré chez moi après la deuxième, mes affaires étaient déjà dehors, devant la porte. Elles étaient très bien pliées, d'ailleurs, je ne peux pas dire le contraire. | I coughed during the service. Twice. When I got home after the second time, my things were already outside, in front of the door. They were very neatly folded, by the way, I can't say otherwise.
 - colere {} Et vous ne leur en voulez pas ? | And you're not angry with them?
 - retour {} C'est monstrueux. | That's monstrous.
 = colere
-Leur en vouloir ? Mais j'ai voté l'expulsion des trois personnes d'avant ! C'est une bonne règle, il en faut une. C'est juste que moi, voyez-vous, je suis un cas particulier. | Angry? I voted to expel the last three. It's a good rule. It's just that I'm a special case.
-- retour {} Les trois autres ont dû dire la même chose. | Like the other three.
-- . {} Je vous laisse y réfléchir. | I'll let you ponder that.
+Leur en vouloir ? Mais j'ai voté l'expulsion des trois personnes d'avant ! C'est une bonne règle, il en faut une. C'est juste que moi, voyez-vous, je suis un cas particulier. | Angry? But I voted to drive out the three before me! It's a good rule, there has to be one. It's just that I, you see, am a special case.
+- retour {} Les trois autres ont dû dire la même chose. | The other three must have said the same thing.
+- . {} Je vous laisse y réfléchir. | I'll leave you to think it over.
 = remede
-Alors il faut le garder pour quelqu'un de bien. Pour Dame Félicité, par exemple. Remarquez, elle ne tousse jamais. Elle sort souvent au milieu de l'office, la main devant la bouche, mais elle ne tousse jamais. | Then it's for someone worthy. Sister Felicity, for instance. She never coughs. She steps out a lot during the service, but she never coughs.
-- retour {} Tiens donc. | Is that so.
-- . {} C'est très intéressant, ce que vous me dites. | Interesting.
+Alors il faut le garder pour quelqu'un de bien. Pour Dame Félicité, par exemple. Remarquez, elle ne tousse jamais. Elle sort souvent au milieu de l'office, la main devant la bouche, mais elle ne tousse jamais. | Then it should be kept for somebody worthy. For Sister Felicity, for instance. Mind you, she never coughs. She often steps out in the middle of the service, with her hand over her mouth, but she never coughs.
+- retour {} Tiens donc. | Well, well.
+- . {} C'est très intéressant, ce que vous me dites. | That's very interesting, what you're telling me.
 = soin
-Il boit, il respire, puis il se lève et il reboutonne sa chemise jusqu'au col. "Je vous remercie. Et maintenant, si vous le permettez, écartez-vous un peu de moi. Vous n'avez pas l'air de mériter grand-chose, et on pourrait nous voir ensemble." | He drinks, breathes, stands up and buttons his shirt. "Thank you. Now, if you don't mind, step aside a little. You don't look like you deserve very much."
-- . {} Il n'y a pas de quoi. | You're welcome.
+Il boit, il respire, puis il se lève et il reboutonne sa chemise jusqu'au col. "Je vous remercie. Et maintenant, si vous le permettez, écartez-vous un peu de moi. Vous n'avez pas l'air de mériter grand-chose, et on pourrait nous voir ensemble." | He drinks, he breathes, then he gets up and buttons his shirt all the way to the collar. "Thank you. And now, if you'll allow me, move away from me a little. You don't look like you deserve very much, and somebody might see us together."
+- . {} Il n'y a pas de quoi. | Don't mention it.
+- . {} [Lui rendre son écriteau.] | [Hand him back his sign.]
 = conseil
-Ah, c'est vous. Vous savez que j'ai retrouvé ma place au conseil ? Nous étudions en ce moment le cas d'une femme qui a éternué, et je plaide pour la fermeté. | I'm back on the council. We're reviewing the case of a woman who sneezed. I'm arguing for firmness.
-- . {} Vous n'avez vraiment rien appris. | You've learned nothing.
-- ecriteau {} Souvenez-vous de votre écriteau. | Remember the sign.
+Ah, c'est vous. Vous savez que j'ai retrouvé ma place au conseil ? Nous étudions en ce moment le cas d'une femme qui a éternué, et je plaide pour la fermeté. | Ah, it's you. Did you know I got my seat back on the council? We're currently reviewing the case of a woman who sneezed, and I'm arguing for firmness.
+- . {} Vous n'avez vraiment rien appris. | You really haven't learned a thing.
+- ecriteau {} Souvenez-vous de votre écriteau. | Remember your sign.
 = seul
-Dame Félicité a guéri d'une maladie qu'elle n'avait pas. On dit que c'est un miracle. Moi, je tousse toujours, et au fond, c'est rassurant : si nous avions guéri tous les deux, plus personne n'aurait cru à la règle. | Sister Felicity was cured of something she didn't have. It's a miracle. I'm still coughing. At least now we know the rule works.
+Dame Félicité a guéri d'une maladie qu'elle n'avait pas. On dit que c'est un miracle. Moi, je tousse toujours, et au fond, c'est rassurant : si nous avions guéri tous les deux, plus personne n'aurait cru à la règle. | Sister Felicity was cured of an illness she didn't have. They say it's a miracle. Me, I'm still coughing, and in a way it's reassuring: if we'd both gotten better, nobody would have believed in the rule anymore.
 - soin {i%REMEDE>=1; take %REMEDE 1; $LAZ:=3; xp 400; karma 25} Buvez ça, et taisez-vous. | Drink this. And be quiet.
 - refuge {&REFUGE=1; &REFUGE:=2; $LAZ:=3; xp 600; karma 25} Le Zéro vous garde une place. On y tousse quand on veut. | They're keeping you a place at the Zero. You can cough when you like.
 - . {} Je suis désolé<^e>. | I'm sorry.
 = ecriteau
-Quel écriteau ? ... Ah oui, celui-là. Je l'ai gardé, il est presque neuf. Il servira pour la dame qui a éternué. | What sign? ... Oh, that one. I kept it. It'll do for the lady who sneezed, it's nearly new.
+Quel écriteau ? ... Ah oui, celui-là. Je l'ai gardé, il est presque neuf. Il servira pour la dame qui a éternué. | What sign? ... Oh yes, that one. I kept it, it's nearly new. It'll do for the lady who sneezed.
 - retour {iq 0} Rien ne se perd, à Providence. | Nothing goes to waste in Providence.
 = trou
 D'une caisse, oui. C'était une caisse longue, avec deux poignées, et on l'a refermée après. Il y avait un trou dans la veste, sous la poche, et un monsieur dans la veste. C'est moi qui tenais la lanterne. J'ai dit qu'il ne méritait sûrement pas, puisqu'il ne connaissait personne ici... Ca m'a aidé, de le dire. A l'époque. | Out of a crate, yes. A long crate, with two handles, that we shut again afterwards. There was a hole under the pocket and a gentleman around it. I held the lantern. I said he didn't deserve, he didn't know anybody here. ... Saying it did me good. At the time.
-- retour {iq 0; &TROU:=1; xp 200} Merci de me l'avoir raconté, Lazare. | Thank you, Lazare.
-- retour {iq 0} Je préfère oublier ce que vous venez de dire. | I'd rather not know.
+- retour {iq 0; &TROU:=1; xp 200} Merci de me l'avoir raconté, Lazare. | Thank you for telling me, Lazare.
+- retour {iq 0} Je préfère oublier ce que vous venez de dire. | I'd rather forget what you just said.
 = nom
-Moi ? Avec mon écriteau ? Il regarde ses mains. "Et il faut que je signe ? Vous savez, c'est moi qui ai écrit 'N'A PAS MERITE'. Ils m'ont demandé de le faire moi-même, parce que j'avais la plus belle écriture du village." Il signe, et c'est vrai qu'elle est belle. | Me? With my sign? He looks at his hands. "Do I have to sign? I wrote 'DID NOT DESERVE' myself, you know. They said I had the best handwriting." He signs. It really is lovely.
-- retour {iq 0; &TEMOIN:=1; xp 100} Je porte votre signature à Honorine. | I'll take it to Honorine.
-- retour {iq 0} Tout compte fait, gardez votre papier. | Keep your paper.
+Moi ? Avec mon écriteau ? Il regarde ses mains. "Et il faut que je signe ? Vous savez, c'est moi qui ai écrit 'N'A PAS MERITE'. Ils m'ont demandé de le faire moi-même, parce que j'avais la plus belle écriture du village." Il signe, et c'est vrai qu'elle est belle. | Me? With my sign? He looks at his hands. "And I have to sign? You know, I'm the one who wrote 'DID NOT DESERVE'. They asked me to do it myself, because I had the finest handwriting in the village." He signs, and it's true that it's beautiful.
+- retour {iq 0; &TEMOIN:=1; xp 100} Je porte votre signature à Honorine. | I'll take your signature to Honorine.
+- retour {iq 0} Tout compte fait, gardez votre papier. | All things considered, keep your paper.
 = refuge
-Une place ? Mais je ne l'ai pas méritée. Tu lui répètes que ce n'est pas la peine. "Alors, s'ils me prennent quand même..." Il regarde son écriteau, et tu le vois refaire le calcul de toute sa vie. "Alors on a le droit." Il tousse un bon coup, sans mettre la main devant la bouche. Puis il sort un couteau, et il commence à gratter les mots "N'A PAS". | Without deserving it? He doesn't understand. You say it again. "But if they'd take me without my deserving, then..." He looks at the sign, and you watch him redo the sum of his whole life. "Then you can." He has a good cough, without putting his hand over his mouth. Then he takes out a knife and starts scraping off the words "DID NOT".
+Une place ? Mais je ne l'ai pas méritée. Tu lui répètes que ce n'est pas la peine. "Alors, s'ils me prennent quand même..." Il regarde son écriteau, et tu le vois refaire le calcul de toute sa vie. "Alors on a le droit." Il tousse un bon coup, sans mettre la main devant la bouche. Puis il sort un couteau, et il commence à gratter les mots "N'A PAS". | A place? But I didn't deserve it. You tell him again that he doesn't need to. "Then if they'll take me all the same..." He looks at his sign, and you watch him redo the math on his whole life. "Then it's allowed." He has a good cough, without putting his hand over his mouth. Then he takes out a knife, and he starts scraping off the words "DID NOT".
 - . {} Bon voyage, Lazare. | Safe travels, Lazare.
 = poele
-Je pars demain pour le Zéro. Ca fait déjà deux jours que je le dis. Je crois que j'attendais que quelqu'un d'ici essaie de me retenir, mais personne n'est venu... C'est très bien comme ça. J'avais besoin d'en être sûr. | I'm leaving for the Zero tomorrow. I've been saying that for two days. I think I'm waiting for somebody to stop me. Nobody's stopping me. ... It's all right. I needed to be sure.
-- . {} Là-bas, ils ont déjà mis votre assiette. | They've set a plate.
+Je pars demain pour le Zéro. Ca fait déjà deux jours que je le dis. Je crois que j'attendais que quelqu'un d'ici essaie de me retenir, mais personne n'est venu... C'est très bien comme ça. J'avais besoin d'en être sûr. | I'm leaving for the Zero tomorrow. I've been saying that for two days now. I think I was waiting for somebody from here to try to stop me, but nobody came... It's just as well. I needed to be sure.
+- . {} Là-bas, ils ont déjà mis votre assiette. | Over there, they've already set your plate.

@@ -1,80 +1,106 @@
 @ BOSOLEN | L'infirmière Solène | Nurse Solène | Aïe ! Et qui va me soigner, moi ? | Ow! And who's going to patch ME up? | vault | Solène | Solène
-! Une infirmière épuisée. Sur son badge, on peut lire : "Soins : toujours. Guérison : sur demande". | A tired nurse. Her badge says "Care: always. Cure: on request".
+! Une infirmière épuisée. Sur son badge, on peut lire : "Soins : toujours. Guérison : sur demande". | An exhausted nurse. Her badge reads: "Care: always. Cure: on request."
 * retour {met}
 * accueil
 = accueil {met; $PROG=0?1}
-Asseyez-vous. Non, pas sur celle-là, elle n'est pas encore nettoyée, prenez l'autre. Je m'appelle Solène, et je suis toute seule pour soigner cet abri depuis onze ans. Tirez la langue... Regardez-moi... Bon, vous n'allez pas mourir aujourd'hui. Qu'est-ce qui vous amène ? Parlez vite, il y a sûrement quelqu'un qui attend derrière vous. | Sit down. No, the other one, that one's still got... the other one. Solène. I've been on my own since Tuesday, well, for eleven years. Tongue. Eyes. You'll do. What's wrong with you? Quickly, there's somebody behind you. There's nobody? Then take your time, but quickly.
+Asseyez-vous. Non, pas sur celle-là, elle n'est pas encore nettoyée, prenez l'autre. Je m'appelle Solène, et je suis toute seule pour soigner cet abri depuis onze ans. Tirez la langue... Regardez-moi... Bon, vous n'allez pas mourir aujourd'hui. Qu'est-ce qui vous amène ? Parlez vite, il y a sûrement quelqu'un qui attend derrière vous. | Sit down. No, not on that one, it hasn't been cleaned yet, take the other. I'm Solène, and I've been looking after this Vault all by myself for eleven years. Stick out your tongue... Look at me... All right, you're not going to die today. What brings you here? Talk fast, there's bound to be somebody waiting behind you.
 = retour
-Ah, c'est vous. Vous tenez encore debout, c'est très bien, je n'en demande pas plus. J'ai réussi à dormir vingt minutes cette nuit, alors ne parlez pas trop fort, s'il vous plaît. | Oh. You. On your feet, you're on your feet, good. I slept twenty minutes, don't talk too loud.
-? {&DOCTEU=2} Des gens de Church-City ont sonné à l'interphone de la trappe, et ils ont demandé si j'étais le Docteur. J'ai répondu que j'étais infirmière, mais que je pouvais les examiner. Ils m'ont dit que ce n'était pas la peine, qu'ils avaient déjà trouvé le leur, et qu'il avait changé de visage. Ce ne serait pas vous, par hasard ? | People from Church-City rang the intercom at the hatch, asking if I was THE doctor. I said: A doctor. They said the job was taken, by somebody who changed faces. You wouldn't have any idea?
-% Oui, il y a autre chose ? Dites-le-moi vite, je suis en train de m'endormir debout. | Yes? Something else? Say it fast, I'm asleep on my feet.
+Ah, c'est vous. Vous tenez encore debout, c'est très bien, je n'en demande pas plus. J'ai réussi à dormir vingt minutes cette nuit, alors ne parlez pas trop fort, s'il vous plaît. | Oh, it's you. You're still on your feet, that's very good, I don't ask for more. I managed twenty minutes' sleep last night, so please don't talk too loud.
+? {&DOCTEU=2} Des gens de Church-City ont sonné à l'interphone de la trappe, et ils ont demandé si j'étais le Docteur. J'ai répondu que j'étais infirmière, mais que je pouvais les examiner. Ils m'ont dit que ce n'était pas la peine, qu'ils avaient déjà trouvé le leur, et qu'il avait changé de visage. Ce ne serait pas vous, par hasard ? | Some people from Church-City rang the intercom at the hatch and asked if I was the Doctor. I said I was a nurse, but that I could examine them. They told me not to bother, they'd already found theirs, and he'd changed his face. That wouldn't be you, by any chance?
+? {x(global_var($PROG) == 12 or global_var($PROG) == 16)} Depuis que le programme est arrêté, il y a la queue devant ma porte. Personne n'est malade. Ils viennent s'asseoir, ils me disent qu'ils n'ont rien à faire, et ils repartent au bout d'une heure. J'ai fini par sortir une deuxième chaise. | Since the Program was shut down, there's been a line at my door. Nobody's sick. They come and sit, they tell me they have nothing to do, and they leave after an hour. I ended up bringing out a second chair.
+% Oui, il y a autre chose ? Dites-le-moi vite, je suis en train de m'endormir debout. | Yes, is there something else? Tell me quickly, I'm falling asleep standing up.
 + accueil,retour
-- plasma {$SOLE=1; &BAUME=0} Un homme a eu le dos brûlé par un tir de plasma, et personne n'arrive à le soigner. | A man took a plasma burn across half his back, and nobody can do anything for him.
-- soin {c>=50; caps -50; heal} Soignez-moi, s'il vous plaît. [50 dollars] | Patch me up. [$50]
-- aero {x(&TOUXJO >= 1 or global_var($JOS) >= 1); $PROG>=1; $JOS<2; &SOLAVO=0} Au village, une vieille dame n'arrête pas de tousser. C'est vous ? | An old lady in the village has a cough. Is that you?
-- aero2 {$JOS<2; &SOLAVO=1} Le remède contre la toux de Josette, vous l'avez toujours ? | The cure for Josette's cough, do you still have it?
-- flacon {$JOS>=2; i%REMEDE=0; x(global_var($JOS) == 2 or (global_var($LAZ) >= 1 and global_var($LAZ) != 3 and global_var($LAZ) != 5))} Il me faudrait un autre flacon de remède. | I need another bottle.
-- josette {$JOS=3} Josette est guérie. | Josette's cured.
+- plasma {$SOLE=1; &BAUME=0} Un homme a eu le dos brûlé par un tir de plasma, et personne n'arrive à le soigner. | A man's back was burned by a plasma shot, and nobody can heal it.
+- soin {c>=50; caps -50; heal} Soignez-moi, s'il vous plaît. [50 dollars] | Patch me up, please. [$50]
+- aero {x(&TOUXJO >= 1 or global_var($JOS) >= 1); $PROG>=1; $JOS<2; &SOLAVO=0} Au village, une vieille dame n'arrête pas de tousser. C'est vous ? | In the village, there's an old lady who never stops coughing. Is that you?
+- aero2 {$JOS<2; &SOLAVO=1} Le remède contre la toux de Josette, vous l'avez toujours ? | The remedy for Josette's cough, do you still have it?
+- flacon {$JOS>=2; i%REMEDE=0; x(global_var($JOS) == 2 or (global_var($LAZ) >= 1 and global_var($LAZ) != 3 and global_var($LAZ) != 5))} Il me faudrait un autre flacon de remède. | I need another bottle of the remedy.
+- josette {$JOS=3} Josette est guérie. | Josette is cured.
 - metier {} En quoi consiste votre travail, au juste ? | What exactly is your job?
-- visite {&CERTIF=1; &SANTE=0; &ACCES=0; x(not (global_var($PLAN) == 2 or global_var($BOS) == 3 or global_var($BOS) == 8 or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19 or map_var(4) >= 1))} Brandt me demande un certificat de l'infirmerie. | Brandt wants a certificate from the infirmary.
+- visite {&CERTIF=1; &SANTE=0; &ACCES=0; x(not (global_var($PLAN) == 2 or global_var($BOS) == 3 or global_var($BOS) == 8 or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19 or map_var(4) >= 1))} Brandt me demande un certificat de l'infirmerie. | Brandt is asking me for a certificate from the infirmary.
 - . {} Je vais bien, merci. | I'm fine, thanks.
 = soin
-Voilà, c'est recousu. Vous êtes en bien meilleur état que la moyenne de mes patients. Il faut dire que la plupart étaient morts en arrivant, mais tout de même, c'est encourageant. | There. You're in better shape than average. The average is dead, but still.
-- retour {iq 0} C'est très rassurant. | Reassuring.
+Voilà, c'est recousu. Vous êtes en bien meilleur état que la moyenne de mes patients. Il faut dire que la plupart étaient morts en arrivant, mais tout de même, c'est encourageant. | There, you're stitched up. You're in much better shape than my average patient. Most of them were dead on arrival, I grant you, but still, it's encouraging.
+- retour {iq 0} C'est très rassurant. | How very reassuring.
+- . {} Ne me racontez pas la suite. | Don't tell me the rest.
 = metier
-Je soigne les gens d'en bas, et je compte les malades d'en haut, sans avoir le droit de les soigner. Une fois, j'ai demandé à faire l'inverse pendant une semaine, juste pour voir. On m'a répondu que j'étais fatiguée, et on m'a donné trois jours de repos. Je les ai passés ici, sur cette chaise. Je n'avais nulle part où aller. | I treat the ones down here. I count the ones up there. I asked to swap, for one week, just to see. They gave me three days' leave. I spent it here, on this chair. I had nowhere to go.
-- retour {} Et vous avez repris le travail. | And you came back.
+Je soigne les gens d'en bas, et je compte les malades d'en haut, sans avoir le droit de les soigner. Une fois, j'ai demandé à faire l'inverse pendant une semaine, juste pour voir. On m'a répondu que j'étais fatiguée, et on m'a donné trois jours de repos. Je les ai passés ici, sur cette chaise. Je n'avais nulle part où aller. | I treat the people down here, and I count the sick ones up there without being allowed to treat them. Once, I asked to do it the other way around for a week, just to see. They told me I was tired, and gave me three days off. I spent them here, on this chair. I had nowhere to go.
+- retour {} Et vous avez repris le travail. | And then you went back to work.
+- metier_qui {} Et vous, qui est-ce qui vous soigne ? | And who takes care of you?
+= metier_qui
+Elle ouvre la bouche, puis la referme, et elle regarde la chaise vide en face d'elle. "On ne me l'avait jamais demandé. Je crois que j'ai mal au dos depuis l'hiver 2235. Je vais noter ça quelque part. Merci. Excusez-moi, je ne sais pas très bien quoi répondre à cette question." | She opens her mouth, closes it again, and looks at the empty chair across from her. "Nobody has ever asked me that. I think my back has been hurting since the winter of 2235. I'm going to write that down somewhere. Thank you. I'm sorry, I don't really know how to answer that question."
+- retour {} Asseyez-vous cinq minutes. Je surveille la porte. | Sit down for five minutes. I'll watch the door.
+- . {} Je vous laisse vous reposer, alors. | Then I'll let you get some rest.
 = aero {$JOS=0?1; &SOLAVO=0?1}
 C'est l'aérosol 12. On le diffuse chez elle, et elle tousse depuis le 3 mars, à peu près quatre cents fois par jour. C'est moi qui compte. Le soir, j'ai mal à la gorge pour elle. On compare avec son chien, qui n'y est pas sensible, et lui se porte très bien. Vous vouliez savoir si c'était nous. Eh bien oui, c'est nous. | Aerosol 12. We release it in her house, and she's been coughing since March 3, about four hundred times a day. I'm the one who counts. By evening my own throat hurts for her. We compare her with her dog, who isn't sensitive to it, and he's doing just fine. You wanted to know if it was us. Well, yes, it's us.
 ? {x(global_var($PROG) == 12 or global_var($PROG) == 16)} C'était l'aérosol 12. On le diffusait chez elle depuis le 3 mars, et c'est moi qui comptais ses quintes, quatre cents par jour. On a tout coupé en même temps que le programme, mais ce produit reste dans les poumons. Vous vouliez savoir si c'était nous. Eh bien oui, c'était nous. | It was Aerosol 12. We'd been releasing it in her house since March 3, and I was the one who counted, four hundred fits a day. We shut it all off along with the Program, but that stuff stays in the lungs. You wanted to know if it was us. Well, yes, it was us.
 - aero2 {} Est-ce qu'il existe un remède ? | Is there a cure?
-- . {} Je préfère faire comme si je n'avais rien entendu. | I didn't hear that.
+- . {} Je préfère faire comme si je n'avais rien entendu. | I'd rather act as if I hadn't heard anything.
+- aero_chien {} Et vous arrivez à dormir, avec un compte pareil ? | And you manage to sleep, with a count like that?
+= aero_chien
+Non, justement, je ne dors pas. Elle le dit sans se défendre, comme on donne un résultat. "Vous avez raison d'être en colère. Moi, je n'y arrive plus, ça demande de la force. Alors posez-moi plutôt une question utile, s'il vous plaît, et j'y répondrai." | No, that's just it, I don't sleep. She says it without defending herself, the way you'd read out a result. "You're right to be angry. I can't manage it anymore, it takes strength. So please, ask me something useful instead, and I'll answer."
+- aero2 {} D'accord. Est-ce qu'il existe un remède ? | All right. Is there a cure?
+- . {} Je n'ai rien d'utile à vous dire. | I've got nothing useful to say to you.
 = aero2
 Oui. Il est là, dans cette armoire, il y en a deux cents doses. Nous ne l'avons jamais donné à personne en haut, parce que ça aurait faussé les résultats. Celui que Ferdinand lui vend la calme un peu, c'est tout. | Yes. It's right there, in that cabinet, two hundred doses of it. We never gave any to anyone up top, because it would have skewed the results. What Ferdinand sells her calms it down a little, that's all.
-- aero_ok {c>=150; caps -150} Je vous en achète une dose. [150 dollars] | I'll buy one. [$150]
-- aero_ok {$DOSE=5} Le docteur Corbin a arrêté toutes ses expériences. | Doctor Corbin has called everything off.
-- aero_ok {$DOSE!=5; x(global_var($PROG) == 12 or global_var($PROG) == 16)} Le programme est arrêté. Il n'y a plus de résultats à fausser. | There are no results left to skew.
-- aero_ok {s7>=60} A cette dose-là, le chien toussera aussi dans un mois. Regardez. | At that dosage the dog will be coughing too in a month. Look at the formula.
-~ aero_ok/aero_non 14 -10 {} Vous comptez sa toux tous les jours. Soignez-la, une seule fois. | You've been counting her for years. You could treat her once.
+- aero_ok {c>=150; caps -150} Je vous en achète une dose. [150 dollars] | I'll buy a dose from you. [$150]
+- aero_ok {$DOSE=5} Le docteur Corbin a arrêté toutes ses expériences. | Dr. Corbin has stopped all his experiments.
+- aero_ok {$DOSE!=5; x(global_var($PROG) == 12 or global_var($PROG) == 16)} Le programme est arrêté. Il n'y a plus de résultats à fausser. | The Program has been shut down. There are no results left to skew.
+- aero_ok {s7>=60; $PROG!=12; $PROG!=16} A cette dose-là, le chien toussera aussi dans un mois. Regardez. | At that dosage, the dog will be coughing too in a month. Look.
+~ aero_ok/aero_non 14 -10 {$PROG!=12; $PROG!=16} Vous comptez sa toux tous les jours. Soignez-la, une seule fois. | You count her coughs every day. Treat her, just this once.
 - . {} Je reviendrai. | I'll be back.
 = aero_non
-Ne me demandez pas ça, je vous en prie. Si j'ouvre cette armoire pour elle, il faudra que je me demande pourquoi je ne l'ai pas ouverte plus tôt. Je travaille ici depuis onze ans. Ca fait beaucoup de gens pour qui je ne l'ai pas ouverte. | Don't ask me that. If I open that cabinet once, I'll have to ask myself why not sooner. I've got eleven years of "not sooner".
-- aero2 {} Réfléchissez encore. Le remède est juste là. | Think about it.
-- . {} Tant pis. | Too bad.
+Ne me demandez pas ça, je vous en prie. Si j'ouvre cette armoire pour elle, il faudra que je me demande pourquoi je ne l'ai pas ouverte plus tôt. Je travaille ici depuis onze ans. Ca fait beaucoup de gens pour qui je ne l'ai pas ouverte. | Don't ask me that, I beg you. If I open that cabinet for her, I'll have to ask myself why I didn't open it sooner. I've been working here for eleven years. That's a lot of people I didn't open it for.
+- aero2 {} Réfléchissez encore. Le remède est juste là. | Think it over. The remedy is right there.
+- . {} Tant pis. | Never mind, then.
 = aero_ok {$JOS:=2; give %REMEDE 1; xp 100}
-Tenez, prenez-la vite, avant que je change d'avis. Elle doit la boire d'un seul trait. Et si on vous pose la question, vous l'avez volée, d'accord ? Dites que j'ai crié. ... Il en reste cent quatre-vingt-dix-neuf. C'est bizarre, je n'arrive pas à refermer cette porte. | Here. Quick. To be drunk in one go. You stole it, all right? Say I was screaming. ... That leaves a hundred and ninety-nine. I can't seem to shut the door.
-- retour {iq 0} Alors laissez-la ouverte. | Leave it open.
+Tenez, prenez-la vite, avant que je change d'avis. Elle doit la boire d'un seul trait. Et si on vous pose la question, vous l'avez volée, d'accord ? Dites que j'ai crié. ... Il en reste cent quatre-vingt-dix-neuf. C'est bizarre, je n'arrive pas à refermer cette porte. | Here, take it quickly, before I change my mind. She has to drink it in one go. And if anybody asks, you stole it, all right? Say I screamed. ... That leaves a hundred and ninety-nine. It's strange, I can't seem to close this door again.
+- retour {iq 0} Alors laissez-la ouverte. | Then leave it open.
+- aero_cri {iq 0} Vous voulez crier un peu, pour que ce soit vrai ? | Would you like to scream a little, so it's true?
+- . {} Je file lui porter. Merci, Solène. | I'll run it over to her. Thank you, Solène.
+= aero_cri
+"Ah", dit-elle, très poliment, et elle regarde si quelqu'un arrive. Personne ne vient. "Je crois que je pourrais crier beaucoup plus fort que ça", ajoute-t-elle au bout d'un moment. "Mais pas aujourd'hui, j'ai une garde de nuit." | "Ah," she says, very politely, and looks to see if anyone is coming. Nobody comes. "I think I could scream a great deal louder than that," she adds after a moment. "But not today, I have a night shift."
+- retour {} Gardez-le pour le jour où ça servira. | Save it for the day it'll do some good.
+- . {} Bonne garde, Solène. | Have a good shift, Solène.
 = flacon
-C'est pour Providence, je suppose ? Là-bas, on leur donne tout ce qu'ils veulent, et on leur a donné la toux aussi. Le protocole dit : "Observer s'ils partagent le remède." La première année, j'avais préparé un flacon de plus, au cas où ils en demanderaient un pour quelqu'un d'autre. Il est resté là jusqu'à la date de péremption. | For Providence? They get everything. Even the cough. The protocol says: "Observe whether they share the cure." The first year, I set aside a spare bottle, just in case. It had time to expire.
-? {$JOS=2} Un autre ? Mais Josette tousse toujours, on l'entend d'ici. A qui est-ce que vous avez donné la première dose ? ... Non, ne me répondez pas. Je suis trop fatiguée pour être en colère, et j'aime mieux croire que vous l'avez perdue. | Josette's still coughing. We can hear her from here. Who did you give the dose to? ... No, don't tell me. I'd rather think you lost it.
-? {x(global_var($PROG) == 12 or global_var($PROG) == 16)} C'est pour Providence, je suppose ? Autrefois, on leur donnait tout ce qu'ils voulaient, et on leur a donné la toux aussi. Les caisses se sont arrêtées en même temps que le programme. La toux, elle, continue : maintenant qu'elle est là-bas, elle n'a plus besoin de nous. | For Providence? They used to get everything. Even the cough. The crates stopped with the Program. The cough didn't: it never needed us.
-- flacon_ok {c>=150; caps -150; give %REMEDE 1} Donnez-moi un flacon, je vous le paie. [150 dollars] | One bottle. [$150]
+C'est pour Providence, je suppose ? Là-bas, on leur donne tout ce qu'ils veulent, et on leur a donné la toux aussi. Le protocole dit : "Observer s'ils partagent le remède." La première année, j'avais préparé un flacon de plus, au cas où ils en demanderaient un pour quelqu'un d'autre. Il est resté là jusqu'à la date de péremption. | For Providence, I suppose? Over there they're given everything they want, and they were given the cough too. The protocol says: "Observe whether they share the remedy." The first year, I prepared one extra bottle, in case they asked for one for somebody else. It stayed there until its expiration date.
+? {$JOS=2} Un autre ? Mais Josette tousse toujours, on l'entend d'ici. A qui est-ce que vous avez donné la première dose ? ... Non, ne me répondez pas. Je suis trop fatiguée pour être en colère, et j'aime mieux croire que vous l'avez perdue. | Another one? But Josette is still coughing, we can hear her from here. Who did you give the first dose to? ... No, don't answer. I'm too tired to be angry, and I'd rather believe you lost it.
+? {x(global_var($PROG) == 12 or global_var($PROG) == 16)} C'est pour Providence, je suppose ? Autrefois, on leur donnait tout ce qu'ils voulaient, et on leur a donné la toux aussi. Les caisses se sont arrêtées en même temps que le programme. La toux, elle, continue : maintenant qu'elle est là-bas, elle n'a plus besoin de nous. | For Providence, I suppose? They used to be given everything they wanted, and they were given the cough too. The crates stopped at the same time as the Program. The cough goes on, though: now that it's there, it doesn't need us anymore.
+- flacon_ok {c>=150; caps -150; give %REMEDE 1} Donnez-moi un flacon, je vous le paie. [150 dollars] | Give me a bottle, I'll pay for it. [$150]
 - . {} Je reviendrai. | I'll be back.
 = flacon_ok
-Le voilà. Si jamais ils le partagent avec quelqu'un, est-ce que vous voudrez bien venir me le dire ? Je ne l'écrirai dans aucun rapport. C'est seulement que j'aimerais le savoir. | Here. If by some miracle they do share, tell me. I won't write it down. I'd just like to know.
-- retour {iq 0} N'y comptez pas trop. | Don't hold your breath.
+Le voilà. Si jamais ils le partagent avec quelqu'un, est-ce que vous voudrez bien venir me le dire ? Je ne l'écrirai dans aucun rapport. C'est seulement que j'aimerais le savoir. | Here it is. If they ever do share it with somebody, would you please come and tell me? I won't write it in any report. It's just that I'd like to know.
+- retour {iq 0} N'y comptez pas trop. | Don't count on it too much.
+- retour {iq 0} Je reviendrai vous le dire, promis. | I'll come back and tell you, I promise.
 = josette
-Oui, je le sais, on l'a entendue rire sur le canal quatre. Tout le monde s'est arrêté de travailler pour écouter. Et puis quelqu'un s'est levé pour aller vérifier le micro, parce que personne ici n'avait jamais entendu ce bruit-là dans cette maison. | I know, we heard her laugh on channel four. The whole ward went quiet. Then somebody went to check the microphone.
+Oui, je le sais, on l'a entendue rire sur le canal quatre. Tout le monde s'est arrêté de travailler pour écouter. Et puis quelqu'un s'est levé pour aller vérifier le micro, parce que personne ici n'avait jamais entendu ce bruit-là dans cette maison. | Yes, I know, we heard her laugh on channel four. Everybody stopped working to listen. And then somebody got up to check the microphone, because nobody here had ever heard that sound in that house.
 ? {x(global_var($PROG) == 12 or global_var($PROG) == 16 or global_var($PROG) == 18)} Elle est guérie ? Depuis que les micros sont coupés, je ne savais plus rien d'elle, et je continuais à compter sa toux dans ma tête, le soir, pour m'endormir. ... Quatre cents par jour. Et maintenant, zéro. Laissez-moi l'écrire quelque part. Je n'ai jamais eu l'occasion d'écrire ce chiffre-là. | She's cured? Since the microphones went dead I hadn't heard a thing about her, and at night I kept counting her coughs in my head, to fall asleep. ... Four hundred a day. And now, zero. Let me write that down somewhere. I've never had the chance to write that number.
-- retour {iq 0; x(not (global_var($PROG) == 12 or global_var($PROG) == 16 or global_var($PROG) == 18))} Surtout, ne réparez rien. | Don't fix anything.
+- retour {iq 0; x(not (global_var($PROG) == 12 or global_var($PROG) == 16 or global_var($PROG) == 18))} Surtout, ne réparez rien. | Whatever you do, don't fix anything.
 - retour {iq 0; x(global_var($PROG) == 12 or global_var($PROG) == 16 or global_var($PROG) == 18)} Vous allez pouvoir dormir, alors. | Then you'll be able to sleep.
-- retour {iq 0} Prenez soin de vous, Solène. | Take care of yourself, Solene.
+- retour {iq 0} Prenez soin de vous, Solène. | Take care of yourself, Solène.
 = visite
-Ah oui, le certificat d'entrée. Je dois jurer que vous êtes en bonne santé, seulement je n'ai aucun moyen de le vérifier, parce que nos appareils sont réglés pour des gens qui n'ont jamais vu le soleil. On peut s'arranger pour soixante dollars, vous pouvez me prouver que vous vous y connaissez, ou alors je vous vaccine. | The entry certificate. You're from outside: dust, sun, people. I have to declare you healthy, and I have no way of knowing. Our instruments are set for residents who've never seen the sky. There are three ways to do this.
-- sante {c>=60; caps -60} Voilà soixante dollars. Vous voyez, je suis en pleine santé. | Sixty dollars says I'm in perfect health.
-~ sante/sante_refus 7 0 {} Je me suis examiné<^e>. Voici mon pouls et ma tension. | I examined myself. Here's my pulse, my pressure and my teeth.
+Ah oui, le certificat d'entrée. Je dois jurer que vous êtes en bonne santé, seulement je n'ai aucun moyen de le vérifier, parce que nos appareils sont réglés pour des gens qui n'ont jamais vu le soleil. On peut s'arranger pour soixante dollars, vous pouvez me prouver que vous vous y connaissez, ou alors je vous vaccine. | Oh yes, the entry certificate. I have to swear that you're in good health, only I have no way of checking, because our instruments are set for people who have never seen the sun. We can settle it for sixty dollars, or you can prove to me you know something about medicine, or else I vaccinate you.
+- sante {c>=60; caps -60} Voilà soixante dollars. Vous voyez, je suis en pleine santé. | Here's sixty dollars. You see, I'm in perfect health.
+~ sante/sante_refus 7 0 {} Je me suis examiné<^e>. Voici mon pouls et ma tension. | I examined myself. Here's my pulse and my blood pressure.
 - sante_pique {} Faites-moi le vaccin de l'abri. | Give me the Vault's vaccine.
-- . {} Je vais y réfléchir. | I'll think about it.
+- . {} Je vais d'abord compter mes dollars. | Let me count my dollars first.
 = sante {&SANTE=0?1}
-Alors je vous déclare sain<^e>, puisque rien ne prouve le contraire. Elle signe le certificat sans te regarder. "Vous pouvez l'apporter à Brandt. Et si vous devez tomber malade, essayez d'attendre d'être au niveau 2, je dois déjà rendre des comptes pour celui-ci." | Healthy, by presumption. She signs. "If you get sick, do it on level 2. I have statistics to keep up here."
-- retour {iq 0} Merci, Solène. | Thanks.
-= sante_refus
-Vous avez trouvé un pouls à cent vingt ? Alors soit vous comptez mal, soit vous êtes en train de mourir. Dans les deux cas, je ne peux pas signer. | A pulse of a hundred and twenty? Either you're lying or you're dying. Either way I'm not signing.
-- visite {} Reprenons depuis le début. | Let's start over.
-- . {} Je repasserai plus tard. | I'll come back.
-= sante_pique {&SANTE=0?2}
-Elle te pique sans prévenir. "C'est le lot 44. Le docteur Corbin va être ravi, il n'a jamais pu l'essayer sur quelqu'un de l'extérieur." Elle signe ton certificat. "Dans les prochains jours, vous entendrez un petit déclic en avalant, c'est tout à fait normal. Si vous ne l'entendez pas, par contre, revenez me voir très vite." | She jabs. "Batch 44. Doctor Corbin will be thrilled: he's never had a subject who walked in." She signs. "If you hear a little click when you swallow, that's normal. If you hear nothing, tell me fast."
-- retour {iq 0} J'espère que je vais l'entendre, ce déclic. | I do hope I'll hear that click.
-= plasma {&BAUME:=1; xp 200}
-Du plasma ? Et il tient encore debout ? ... Non, ne me dites pas dans quel camp il est, ça m'est égal. Prenez cette boîte jaune. Il faut une couche fine matin et soir, et surtout, il faut qu'il dorme. Si on vous arrête avec ça, dites que je ne vous ai jamais vu<^e>. ... Non. Dites que c'est moi qui vous l'ai donnée. J'en ai assez de compter les malades. | Plasma, and he's still on his feet? ... Don't tell me whose side he's on, I don't care, I... Here. The yellow tin. A thin layer, morning and night, and make him SLEEP. If anyone stops you with that, I never saw you. No, I did see you. Tell them it was me. I'm tired of counting.
+Alors je vous déclare sain<^e>, puisque rien ne prouve le contraire. Elle signe le certificat sans te regarder. "Vous pouvez l'apporter à Brandt. Et si vous devez tomber malade, essayez d'attendre d'être au niveau 2, je dois déjà rendre des comptes pour celui-ci." | Then I declare you healthy, since nothing proves otherwise. She signs the certificate without looking at you. "You can take this to Brandt. And if you have to get sick, try to wait until you're on level 2, I already have to answer for the figures on this one."
 - retour {iq 0} Merci, Solène. | Thank you, Solène.
+- . {} Je tâcherai de tomber malade ailleurs. | I'll try to get sick somewhere else.
+= sante_refus
+Vous avez trouvé un pouls à cent vingt ? Alors soit vous comptez mal, soit vous êtes en train de mourir. Dans les deux cas, je ne peux pas signer. | You got a pulse of a hundred and twenty? Then either you can't count, or you're dying. In both cases, I can't sign.
+- visite {} C'était l'émotion. Il reste d'autres solutions ? | It was just nerves. What other options are there?
+- . {} Je vais m'allonger un peu, au cas où. | I'll go lie down for a bit, just in case.
+= sante_pique {&SANTE=0?2}
+Elle te pique sans prévenir. "C'est le lot 44. Le docteur Corbin va être ravi, il n'a jamais pu l'essayer sur quelqu'un de l'extérieur." Elle signe ton certificat. "Dans les prochains jours, vous entendrez un petit déclic en avalant, c'est tout à fait normal. Si vous ne l'entendez pas, par contre, revenez me voir très vite." | She jabs you without warning. "This is batch 44. Dr. Corbin will be thrilled, he's never been able to try it on somebody from outside." She signs your certificate. "Over the next few days you'll hear a little click when you swallow, that's perfectly normal. If you don't hear it, though, come back and see me very quickly."
+- retour {iq 0} J'espère que je vais l'entendre, ce déclic. | I hope I'll hear it, that click.
+- pique_43 {iq 0} Le lot 44 ? Et les quarante-trois autres ? | Batch 44? What about the other forty-three?
+= pique_43
+Ils vont tous bien. Enfin, les lots vont tous bien : ils sont sur l'étagère, personne n'a voulu les essayer. Elle voit ta tête et s'excuse aussitôt. "Pardon. J'aurais dû vous le dire avant. D'habitude, les gens ne posent la question qu'après avoir payé." | They're all fine. Well, the batches are all fine: they're on the shelf, nobody wanted to try them. She sees your face and apologizes at once. "I'm sorry. I should have told you before. People usually ask only after they've paid."
+- retour {} Au moins, vous êtes honnête. | At least you're honest.
+- . {} [Avaler sa salive, et écouter.] | [Swallow, and listen.]
+= plasma {&BAUME:=1; xp 200}
+Du plasma ? Et il tient encore debout ? ... Non, ne me dites pas dans quel camp il est, ça m'est égal. Prenez cette boîte jaune. Il faut une couche fine matin et soir, et surtout, il faut qu'il dorme. Si on vous arrête avec ça, dites que je ne vous ai jamais vu<^e>. ... Non. Dites que c'est moi qui vous l'ai donnée. J'en ai assez de compter les malades. | Plasma? And he's still on his feet? ... No, don't tell me whose side he's on, I don't care. Take this yellow tin. A thin layer morning and night, and above all, he has to sleep. If you get stopped with it, say I never saw you. ... No. Say I'm the one who gave it to you. I've had enough of counting sick people.
+- retour {iq 0} Merci, Solène. | Thank you, Solène.
+- . {} Je dirai que c'est vous. Avec fierté. | I'll say it was you. Proudly.

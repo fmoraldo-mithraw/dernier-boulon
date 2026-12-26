@@ -59,7 +59,7 @@ public static class Content {
   d.R("accueil,ville","D'où vient ce nom, Dernier Boulon ?","nom");
   foreach(var n in new[]{"accueil","retour","suite"}){
    d.R(n,"J'ai nettoyé la cave et les galeries. Il n'y a plus un seul rat vivant.","rats_fini",P(C.Quest(Q.Rats,CondOp.AtLeast,1),C.Quest(Q.Rats,CondOp.LessThan,3),C.Is(M.RatsCellar,0),C.Is(M.RatsGallery,0)));
-   d.R(n,"Les rats de l'usine sont morts, tous. Je suis passé<^e> par la cave.","rats_seul",P(C.At(Q.Rats,0),C.Is(M.RatsCellar,0),C.Is(M.RatsGallery,0)));
+   d.R(n,"Les rats de l'usine sont morts, tous. Je reviens de la cave.","rats_seul",P(C.At(Q.Rats,0),C.Is(M.RatsCellar,0),C.Is(M.RatsGallery,0)));
    d.R(n,"Est-ce que je peux vous aider à quelque chose ?","rats",P(C.At(Q.Rats,0),C.Or(C.MVar(M.RatsCellar,CondOp.AtLeast,1)),C.MVar(M.RatsGallery,CondOp.AtLeast,1)));
    d.R(n,"Tu crois qu'il reste encore beaucoup de rats ?","rats_reste",P(C.At(Q.Rats,1),C.Or(C.MVar(M.RatsCellar,CondOp.AtLeast,1)),C.MVar(M.RatsGallery,CondOp.AtLeast,1)));
    d.R(n,"De quoi est-ce que vous vivez, ici ?","ville"); d.R(n,"Je viens d'Arroyo, au nord d'ici.","arroyo");

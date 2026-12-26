@@ -1,98 +1,122 @@
 @ BOEDMEE | Docteur Edmée, sociologue | Doctor Edmée, sociologist | Mes notes ! Pas les notes ! | My notes! Not the notes! | vault | Docteur Edmée | Doctor Edmée
-! Une femme qui serre un dossier contre elle, comme un enfant qu'on voudrait lui prendre. | A woman clutching a folder like a child somebody wants to take away.
+! Une femme qui serre un dossier contre elle, comme un enfant qu'on voudrait lui prendre. | A woman hugging a folder to her chest, like a child somebody wants to take away from her.
 * fini {$LABO>=2}
 * retour {met}
 * accueil
 = accueil {met; $LABO=0?1}
-Ah, quelqu'un d'impartial ! Je suis le docteur Edmée. Ca fait onze ans que j'étudie la gratitude chez les gens d'en haut, et maintenant que l'article est fini, le docteur Octave veut le signer en premier. Je lui ai parlé de l'ordre alphabétique. Il m'a répondu que c'était "une convention". Vous vous rendez compte ? | You're just in time. Eleven years of work on subject gratitude, and Doctor Octave wants his name first. He says alphabetical order is "a convention".
+Ah, quelqu'un d'impartial ! Je suis le docteur Edmée. Ca fait onze ans que j'étudie la gratitude chez les gens d'en haut, et maintenant que l'article est fini, le docteur Octave veut le signer en premier. Je lui ai parlé de l'ordre alphabétique. Il m'a répondu que c'était "une convention". Vous vous rendez compte ? | Ah, somebody impartial! I'm Dr. Edmée. For eleven years I've been studying gratitude in the people up there, and now that the paper is finished, Dr. Octave wants to sign it first. I mentioned alphabetical order to him. He replied that it was "a convention." Can you believe it?
 = retour
-Alors, vous lui avez parlé ? Il a encore dit que l'alphabet était "une convention" ? | Well? Did you talk to him? Did he say "convention" again?
-% Vous aviez une autre question ? Une question courte, si possible ? | Yes? You have another question? A short question?
+Alors, vous lui avez parlé ? Il a encore dit que l'alphabet était "une convention" ? | Well, did you speak to him? Did he say again that the alphabet was "a convention"?
+% Vous aviez une autre question ? Une question courte, si possible ? | Did you have another question? A short one, if possible?
 + accueil,retour
-- merci {&EDMMER=0} En onze ans d'étude, personne n'a jamais dit merci ? | In eleven years, nobody ever said thank you?
-- quoi {} De quoi parle-t-il, cet article ? | What's the paper about?
-- lui {$LABO=1} Et Octave, qu'est-ce qu'il vous reproche ? | And what does Doctor Octave say?
+- merci {&EDMMER=0} En onze ans d'étude, personne n'a jamais dit merci ? | In eleven years of study, nobody ever said thank you?
+- quoi {} De quoi parle-t-il, cet article ? | What is it about, this paper?
+- lui {$LABO=1} Et Octave, qu'est-ce qu'il vous reproche ? | And Octave, what does he hold against you?
 - pour_e {$LABO=1; $LABO:=2; xp 200} Signez en premier : E vient avant O. | You sign first. E comes before O.
 ~ meme/lire_non 12 0 {$LABO=1} [Lire les deux brouillons.] | [Read both drafts.]
-- personne {$LABO=1; $LABO:=5; xp 200} Signez comme vous voulez. Qui va lire cet article ? | Sign in whatever order you like. Who's going to read it?
-- experience {$LABO=1; x(global_var($MANNE) >= 3); $LABO:=6; xp 500} J'ai coupé les caisses, et toujours pas de merci. | The crates are cut off. Still no thank you.
+- personne {$LABO=1; $LABO:=5; xp 200} Signez comme vous voulez. Qui va lire cet article ? | Sign however you like. Who's going to read this paper?
+- experience {$LABO=1; &QAGRAT=1; x(global_var($MANNE) >= 3); $LABO:=6; xp 500} J'ai coupé les caisses, et toujours pas de merci. | I cut off the crates, and still no thank you.
 - . {} Je vous laisse travailler. | I'll let you get back to work.
-= quoi
-La question est : "La gratitude diminue-t-elle quand les dons augmentent ?" Depuis vingt ans, on envoie à Providence tout ce qu'ils demandent, et ils n'ont jamais dit merci. J'en ai conclu que oui. Octave a eu exactement la même idée. Mais il l'a eue un mardi, et moi, la veille. | "Does gratitude decrease with gifts?" Providence gets everything and never says thank you. That's my conclusion. Octave reached the same one, but he reached it on a Tuesday, and I on a Monday.
-= lui {&EDMDIT=0?1}
-Il dit que je lui ai volé son idée. Mais nous partageons le même bureau depuis onze ans, et nous étudions le même village, parce que c'est le seul qui ne dise jamais merci ! Forcément, nous finissons par penser la même chose. J'avais bien proposé d'en fabriquer un deuxième, mais on m'a refusé le budget. | That I stole his idea. We've shared one desk for eleven years, and one subject. There's only one village that doesn't say thank you. We weren't going to invent a second one. Well, not without a budget.
+= quoi {&QAGRAT=0?1}
+La question est : "La gratitude diminue-t-elle quand les dons augmentent ?" Depuis vingt ans, on envoie à Providence tout ce qu'ils demandent, et ils n'ont jamais dit merci. J'en ai conclu que oui. Octave a eu exactement la même idée. Mais il l'a eue un mardi, et moi, la veille. | The question is: "Does gratitude decrease as gifts increase?" For twenty years we've been sending Providence everything it asks for, and they've never said thank you. I concluded that yes, it does. Octave had exactly the same idea. But he had it on a Tuesday, and I had it the day before.
+? {$MANNE>=3} La question est : "La gratitude diminue-t-elle quand les dons augmentent ?" Pendant vingt ans, on a envoyé à Providence tout ce qu'ils demandaient, et ils n'ont jamais dit merci. Il paraît que les caisses n'arrivent plus, mais la conclusion est déjà tapée. Octave a eu la même idée que moi. Seulement, il l'a eue un mardi, et moi, la veille. | The question is: "Does gratitude decrease as gifts increase?" For twenty years we sent Providence everything it asked for, and they never said thank you. I hear the crates have stopped arriving, but the conclusion is already typed. Octave had the same idea as I did. Only, he had it on a Tuesday, and I had it the day before.
+= lui {&EDMDIT=0?1; &QAGRAT=0?1}
+Il dit que je lui ai volé son idée. Mais nous partageons le même bureau depuis onze ans, et nous étudions le même village, parce que c'est le seul qui ne dise jamais merci ! Forcément, nous finissons par penser la même chose. J'avais bien proposé d'en fabriquer un deuxième, mais on m'a refusé le budget. | He says I stole his idea. But we've shared the same office for eleven years, and we study the same village, because it's the only one that never says thank you! Naturally we end up thinking the same thing. I did suggest making a second one, but I was refused the budget.
 = pour_e
-Enfin quelqu'un de raisonnable ! Je vais l'annoncer tout de suite au comité. Et pour consoler Octave, je lui laisserai le bureau près de la fenêtre. Bien sûr, à cette profondeur, la fenêtre est une affiche, mais il y tient beaucoup. | At last! I'll inform the Committee. Octave can keep the desk by the window. It's a poster, but he's attached to it.
-- double {&LECTEU=1; $FICHE=1} Dites-moi, que fait le docteur Corbin des rapports d'Iris Delmas ? | What does Corbin do with Iris Delmas's reports?
+Enfin quelqu'un de raisonnable ! Je vais l'annoncer tout de suite au comité. Et pour consoler Octave, je lui laisserai le bureau près de la fenêtre. Bien sûr, à cette profondeur, la fenêtre est une affiche, mais il y tient beaucoup. | Somebody reasonable at last! I'm going to tell the Committee right away. And to console Octave, I'll leave him the desk by the window. Of course, at this depth, the window is a poster, but he's very attached to it.
+- double {&LECTEU=1; $FICHE=1} Dites-moi, que fait le docteur Corbin des rapports d'Iris Delmas ? | Tell me, what does Dr. Corbin do with Iris Delmas's reports?
 - . {} Félicitations, docteur. | Congratulations, Doctor.
 = lire_non
-Vous tenez la page à l'envers. Non, ne vous excusez pas : le docteur Octave la lit comme ça depuis des années, et ça ne l'empêche pas d'avoir un avis. | You're holding the page upside down. It's all right: Doctor Octave has been reading it that way for years.
+Vous tenez la page à l'envers. Non, ne vous excusez pas : le docteur Octave la lit comme ça depuis des années, et ça ne l'empêche pas d'avoir un avis. | You're holding the page upside down. No, don't apologize: Dr. Octave has been reading it that way for years, and it doesn't stop him from having an opinion.
 + quoi,lui
-- double {&LECTEU=1; $FICHE=1} Et les rapports d'Iris Delmas, le docteur Corbin en fait quoi ? | And Iris Delmas's reports, what does Doctor Corbin do with them?
+- double {&LECTEU=1; $FICHE=1} Et les rapports d'Iris Delmas, le docteur Corbin en fait quoi ? | And Iris Delmas's reports, what does Dr. Corbin do with them?
++ quoi
+- retour {} Au moins, vous êtes d'accord sur la conclusion. | At least you agree on the conclusion.
++ lui
+- retour {} Un deuxième village ingrat... Vous n'aviez qu'à demander. | A second ungrateful village... You only had to ask.
++ lire_non
+- retour {} [Retourner la page.] | [Turn the page the right way up.]
 + quoi,lui,lire_non
-- retour {} Je voulais vous parler d'autre chose. | Something else.
 - . {} Au revoir, docteur. | Goodbye, Doctor.
 = meme {$LABO:=4; xp 400}
-Tu poses les deux brouillons côte à côte. C'est le même texte, mot pour mot, avec les mêmes fautes. Et en bas de chacun, il y a la même note : "D'après une idée du docteur Corbin, 2219." Edmée relit trois fois. "Octave, viens voir ! On nous a volé notre idée, à tous les deux ! Et il l'a fait avant qu'on l'ait eue !" | You lay the two drafts side by side. It's the same text, word for word, typos included. At the bottom of both: "after a note by Doctor Corbin, 2219". Edmée reads it three times. "Octave! Come and see. We've been plagiarized. Both of us. By the same person. Before we wrote it."
-- retour {iq 0} Bonne chance au docteur Corbin. | Good luck to Doctor Corbin.
+Tu poses les deux brouillons côte à côte. C'est le même texte, mot pour mot, avec les mêmes fautes. Et en bas de chacun, il y a la même note : "D'après une idée du docteur Corbin, 2219." Edmée relit trois fois. "Octave, viens voir ! On nous a volé notre idée, à tous les deux ! Et il l'a fait avant qu'on l'ait eue !" | You lay the two drafts side by side. It's the same text, word for word, with the same mistakes. And at the bottom of each one there's the same note: "From an idea by Dr. Corbin, 2219." Edmée reads it three times. "Octave, come and look! Our idea was stolen, from both of us! And he did it before we'd had it!"
+- retour {iq 0} Bonne chance au docteur Corbin. | Good luck to Dr. Corbin.
+- . {iq 0} [Sortir avant que Corbin n'arrive.] | [Leave before Corbin arrives.]
 = personne
-"Qui va le lire ? Mais enfin, il y a..." Elle compte sur ses doigts, et elle s'arrête à deux. "Il y a Octave et moi. Et encore, Octave ne lit que son nom." Elle pose le dossier. "Dans ce cas, après nos deux noms, on ajoutera 'et al.'. Ca veut dire 'et les autres'. On aura l'air plus nombreux." | Who's going to... She counts on her fingers. She stops at two. "Octave and me. And he only reads his own name." She puts the folder down. "Then we'll sign 'et al.'. It sounds like more people."
-- retour {iq 0} Voilà, vous êtes déjà une équipe. | That's a team already.
+"Qui va le lire ? Mais enfin, il y a..." Elle compte sur ses doigts, et elle s'arrête à deux. "Il y a Octave et moi. Et encore, Octave ne lit que son nom." Elle pose le dossier. "Dans ce cas, après nos deux noms, on ajoutera 'et al.'. Ca veut dire 'et les autres'. On aura l'air plus nombreux." | "Who's going to read it? Why, there's..." She counts on her fingers, and stops at two. "There's Octave and me. And even then, Octave only reads his own name." She puts down the folder. "In that case, after our two names, we'll add 'et al.' It means 'and the others.' We'll look like more people."
+- retour {iq 0} Voilà, vous êtes déjà une équipe. | There, you're a team already.
+- . {iq 0} Je peux être un des autres, si ça vous arrange. | I can be one of the others, if it helps.
 = experience
-"Vous avez tout coupé ? Sans protocole ? Sans groupe témoin ?" Elle est déjà en train d'écrire. "Les sujets ne disent merci ni quand on leur donne, ni quand on leur reprend. Donc, la gratitude n'existe pas." Elle relève la tête, tout émue. "C'est le premier article de cet abri qui contienne un vrai résultat. C'est zéro, mais il est vrai." | You did... with no protocol? No control group? She is already writing. "The subjects give thanks neither when we give nor when we take away. Conclusion: gratitude does not exist." She looks up. "It's the first paper in this Vault with an actual number in it. The number is zero."
-- retour {iq 0} N'oubliez pas de me citer dans les remerciements. | Put me in the acknowledgments.
+"Vous avez tout coupé ? Sans protocole ? Sans groupe témoin ?" Elle est déjà en train d'écrire. "Les sujets ne disent merci ni quand on leur donne, ni quand on leur reprend. Donc, la gratitude n'existe pas." Elle relève la tête, tout émue. "C'est le premier article de cet abri qui contienne un vrai résultat. C'est zéro, mais il est vrai." | "You cut off everything? Without a protocol? Without a control group?" She is already writing. "The subjects say thank you neither when they're given things nor when things are taken back. Therefore gratitude does not exist." She looks up, quite moved. "It's the first paper in this Vault that contains a real result. The result is zero, but it's real."
+- exp_merci {iq 0} Vous pourriez me dire merci, pour l'exemple. | You could say thank you to me, just to set an example.
+- . {iq 0} N'oubliez pas de me citer dans les remerciements. | Don't forget to mention me in the acknowledgments.
+= exp_merci
+Elle ouvre la bouche, et son stylo reste en l'air. "Si je vous le dis, je fausse le résultat." Elle réfléchit, puis elle ferme la porte du laboratoire, vérifie qu'Octave n'écoute pas, et te serre la main très vite. "Ca, ce n'est pas mesurable." | She opens her mouth, and her pen hangs in the air. "If I say it, I'll skew the result." She thinks, then closes the laboratory door, checks that Octave isn't listening, and shakes your hand very fast. "That can't be measured."
+- . {} Je n'ai rien vu, docteur. | I didn't see a thing, Doctor.
+- . {} De rien, docteur. | You're welcome, Doctor.
 = fini
-Le comité a bien reçu notre article. Auguste a coché la case "lu". Il ne l'a pas lu, évidemment, mais la procédure demande seulement que la case soit cochée. | The Committee has received the paper. Auguste checked "read". He didn't read it: that's the procedure.
-? {$LABO=2} J'ai signé en premier, et depuis, Octave ne m'adresse plus la parole. Il m'écrit. Son bureau est à deux mètres du mien, et il m'envoie des lettres avec accusé de réception. | I signed first. Octave has stopped speaking to me. He writes. From six feet away. With acknowledgment of receipt.
-? {$LABO=3} Octave a signé en premier. Alors j'ai refait toute l'étude de mon côté, et cette fois, j'arrive à la conclusion inverse. Je la publierai le jour de sa mort. J'ai déjà préparé la page de titre. | He signed first. I redid the study in a year, alone. It proves the opposite. I'll publish it when he dies.
-? {$LABO=4} Octave et moi, nous avons écrit ensemble au docteur Corbin pour nous plaindre. Il nous a répondu par un nouvel article : "L'ingratitude chez les subordonnés." Il paraît que ça fait onze ans qu'il nous observe. | We wrote to Doctor Corbin. Together. He answered with a paper: "Ingratitude in Subordinates". Eleven years of data, he says.
-? {$LABO=5} On a signé : "Edmée, Octave, et al." Le comité a exigé de savoir qui étaient les autres, alors on a déclaré la brahmine du niveau deux. Comme elle a deux têtes, ça nous fait quatre auteurs. | "Edmée, Octave, et al." The "et al." is the brahmin on level two. She has two heads: that makes four authors.
-? {$LABO=6} Le comité a refusé l'article, avec pour motif : "résultat obtenu". On nous a expliqué que lorsqu'une étude trouve un résultat, elle est finie, et qu'une étude finie n'a plus droit à un budget. | The Committee rejected the paper. Reason: "result obtained". Apparently a result ends a study, and a finished study has no budget.
-- double {&LECTEU=1; $FICHE=1} Que fait le docteur Corbin des rapports d'Iris Delmas ? | What does Doctor Corbin do with Iris Delmas's reports?
+Le comité a bien reçu notre article. Auguste a coché la case "lu". Il ne l'a pas lu, évidemment, mais la procédure demande seulement que la case soit cochée. | The Committee has indeed received our paper. Auguste checked the "read" box. He didn't read it, of course, but the procedure only requires that the box be checked.
+? {$LABO=2} J'ai signé en premier, et depuis, Octave ne m'adresse plus la parole. Il m'écrit. Son bureau est à deux mètres du mien, et il m'envoie des lettres avec accusé de réception. | I signed first, and since then Octave hasn't said a word to me. He writes to me. His desk is six feet from mine, and he sends me letters with acknowledgment of receipt.
+? {$LABO=3} Octave a signé en premier. Alors j'ai refait toute l'étude de mon côté, et cette fois, j'arrive à la conclusion inverse. Je la publierai le jour de sa mort. J'ai déjà préparé la page de titre. | Octave signed first. So I redid the whole study on my own, and this time I come to the opposite conclusion. I'll publish it the day he dies. I've already prepared the title page.
+? {$LABO=4} Octave et moi, nous avons écrit ensemble au docteur Corbin pour nous plaindre. Il nous a répondu par un nouvel article : "L'ingratitude chez les subordonnés." Il paraît que ça fait onze ans qu'il nous observe. | Octave and I wrote to Dr. Corbin together, to complain. He answered with a new paper: "Ingratitude in Subordinates." It seems he's been observing us for eleven years.
+? {$LABO=5} On a signé : "Edmée, Octave, et al." Le comité a exigé de savoir qui étaient les autres, alors on a déclaré la brahmine du niveau deux. Comme elle a deux têtes, ça nous fait quatre auteurs. | We signed it: "Edmée, Octave, et al." The Committee demanded to know who the others were, so we declared the brahmin on level two. Since she has two heads, that makes four authors.
+? {$LABO=6} Le comité a refusé l'article, avec pour motif : "résultat obtenu". On nous a expliqué que lorsqu'une étude trouve un résultat, elle est finie, et qu'une étude finie n'a plus droit à un budget. | The Committee rejected the paper, on the grounds of "result obtained." It was explained to us that when a study finds a result, it's finished, and that a finished study is no longer entitled to a budget.
+- double {&LECTEU=1; $FICHE=1} Que fait le docteur Corbin des rapports d'Iris Delmas ? | What does Dr. Corbin do with Iris Delmas's reports?
 - . {} Au revoir, docteur. | Goodbye, Doctor.
 = double {give %FICHE 1; $FICHE:=2; xp 200}
-"Les rapports de Delmas ?" Elle baisse la voix. "Corbin y cherche ce que les gens aiment le plus, pour le leur prendre. La page quatre, il l'a lue à table. Tout le monde a applaudi, et moi aussi, j'ai applaudi. J'ai gardé un double de la fiche. Comme ça, je ne pourrai jamais dire que je ne savais pas." Elle te le met dans la main. | Delmas? She lowers her voice, and for once she doesn't end on a question. "Page four, underlined twice. He read it out at dinner. Everybody clapped. I clapped. I kept a copy, I don't know why. So I couldn't say I hadn't known."
-- retour {iq 0} Je voulais aussi parler d'autre chose. | There's something else I wanted to talk about.
+"Les rapports de Delmas ?" Elle baisse la voix. "Corbin y cherche ce que les gens aiment le plus, pour le leur prendre. La page quatre, il l'a lue à table. Tout le monde a applaudi, et moi aussi, j'ai applaudi. J'ai gardé un double de la fiche. Comme ça, je ne pourrai jamais dire que je ne savais pas." Elle te le met dans la main. | "Delmas's reports?" She lowers her voice. "Corbin searches them for what people love most, so he can take it away from them. Page four, he read out at the dinner table. Everybody clapped, and I clapped too. I kept a copy of the form. That way, I'll never be able to say I didn't know." She puts it in your hand.
+- retour {iq 0} Vous ne l'avez pas brûlée. C'est déjà quelque chose. | You didn't burn it. That's something, at least.
+- double_lai {iq 0} Et vous l'avez laissé faire ? | And you let him do it?
+= double_lai
+Oui. Elle ne serre plus son dossier, elle le tient seulement, comme on tient un plateau. "On m'a demandé si la présentation était claire. J'ai répondu qu'elle était très claire. C'est tout ce que j'ai dit, ce soir-là." | Yes. She isn't hugging her folder anymore, she's only holding it, the way you hold a tray. "They asked me whether the presentation was clear. I said it was very clear. That's all I said that evening."
+- retour {} Au moins, vous le dites maintenant. | At least you're saying it now.
+- . {} Vous direz ça à Delmas, un jour. | You can tell Delmas that yourself someday.
 - . {} Je vais le lui donner. | I'll give it to her.
 = merci {&EDMMER=0?1}
-Si, une fois. A Dernier Boulon, il y a une vieille dame qui tousse, et le micro est caché dans sa lampe. Un soir, elle a dit à sa lampe : "Merci d'être là." Nous étions quatre, avec nos casques, et personne n'a bougé. Octave a noté : "Merci, 21 h 40, sans destinataire." Moi, j'ai barré "sans destinataire". C'est de là que vient la dispute. | Yes. Once. In Last Bolt, subject 12, an old lady with a cough. She used to talk to her lamp in the evenings, and the microphone's in the lamp. She said: thank you for being there. There were four of us, headsets on. Nobody moved. Octave wrote down the time. He put: "thank you, 9:40 p.m., no addressee." I crossed out "no addressee". There, you wanted to know where the quarrel comes from.
-- retour {} C'est vous qui devriez signer en premier. | You ought to sign first.
+Si, une fois. A Dernier Boulon, il y a une vieille dame qui tousse, et le micro est caché dans sa lampe. Un soir, elle a dit à sa lampe : "Merci d'être là." Nous étions quatre, avec nos casques, et personne n'a bougé. Octave a noté : "Merci, 21 h 40, sans destinataire." Moi, j'ai barré "sans destinataire". C'est de là que vient la dispute. | Yes, once. In Last Bolt there's an old lady with a cough, and the microphone is hidden in her lamp. One evening she said to her lamp: "Thank you for being there." There were four of us, with our headsets on, and nobody moved. Octave noted: "Thank you, 9:40 p.m., no addressee." I crossed out "no addressee." That's where the quarrel comes from.
+- retour {} Vous avez bien fait de rayer. | You were right to cross it out.
 - . {} Bonsoir, docteur. | Good evening, Doctor.
 @ BOOCTAV | Docteur Octave, sociologue | Doctor Octave, sociologist | C'est une agression non sollicitée ! | This is an unsolicited assault! | vault | Docteur Octave | Doctor Octave
-! Un homme en blouse. Il a écrit son nom sur sa blouse, sur sa tasse et sur la moitié du bureau. | A man in a lab coat. He has written his name on the coat, on his mug and on half the desk.
+! Un homme en blouse. Il a écrit son nom sur sa blouse, sur sa tasse et sur la moitié du bureau. | A man in a lab coat. He has written his name on his coat, on his mug and on half of the desk.
 * fini {$LABO>=2}
 * retour {met}
 * accueil
 = accueil {met; $LABO=0?1}
-Laissez-moi deviner : le docteur Edmée vous a parlé de l'alphabet, n'est-ce pas ? Docteur Octave. Ca fait onze ans que nous travaillons ensemble sur la gratitude. Moi, je trouve les idées, et elle, elle trouve les lettres pour les écrire. | She told you about the alphabet, didn't she? Eleven years I've been coming up with the ideas while she comes up with the letters.
+Laissez-moi deviner : le docteur Edmée vous a parlé de l'alphabet, n'est-ce pas ? Docteur Octave. Ca fait onze ans que nous travaillons ensemble sur la gratitude. Moi, je trouve les idées, et elle, elle trouve les lettres pour les écrire. | Let me guess: Dr. Edmée told you about the alphabet, didn't she? Dr. Octave. For eleven years we've been working together on gratitude. I come up with the ideas, and she comes up with the letters to write them in.
 = retour
-Vous revoilà. Je parie qu'elle vous a dit qu'elle avait eu l'idée un lundi. Elle dit toujours que c'était un lundi. | You again. Did she say "Monday"? She always says "Monday".
-% Allez-y, demandez. Je vous répondrai tout de suite. Elle, elle commencerait par vous faire un plan. | Go on. I'll answer you right away. She'd give you an outline first.
+Vous revoilà. Je parie qu'elle vous a dit qu'elle avait eu l'idée un lundi. Elle dit toujours que c'était un lundi. | There you are again. I bet she told you she had the idea on a Monday. She always says it was a Monday.
+% Allez-y, demandez. Je vous répondrai tout de suite. Elle, elle commencerait par vous faire un plan. | Go on, ask. I'll answer you right away. She'd start by giving you an outline.
 + accueil,retour
-- quoi {} De quoi parle-t-il, votre article ? | What's the paper about?
-- elle {$LABO=1; &EDMDIT=1} Le docteur Edmée dit que l'idée vient d'elle. | Doctor Edmée says you took her idea.
-- pour_o {$LABO=1; $LABO:=3; xp 200} Signez en premier, docteur. Les idées passent avant les lettres. | You sign first. Ideas before letters.
-- eglise {&DOCTEU=1; &DOCTEU:=3; xp 200} A Church-City, un village attend "le Docteur" depuis 164 ans. | In Church-City a whole village has been waiting for "the Doctor" for 164 years. You're a doctor.
+- quoi {} De quoi parle-t-il, votre article ? | What is it about, this paper of yours?
+- elle {$LABO=1; &EDMDIT=1} Le docteur Edmée dit que l'idée vient d'elle. | Dr. Edmée says the idea came from her.
+- pour_o {$LABO=1; $LABO:=3; xp 200} Signez en premier, docteur. Les idées passent avant les lettres. | You sign first, Doctor. Ideas come before letters.
+- eglise {&DOCTEU=1; &DOCTEU:=3; xp 200} A Church-City, un village attend "le Docteur" depuis 164 ans. | In Church-City, a village has been waiting for "the Doctor" for 164 years.
 - . {} Je vous laisse travailler. | I'll let you get back to work.
 = eglise
-Tout un village qui attend quelqu'un depuis cent soixante-quatre ans, et personne n'a encore rien publié dessus ? Mais c'est un échantillon parfait ! J'irai samedi. Prévenez-les que je viens prendre des notes, et que je ne soigne personne. Non, attendez, ne leur dites rien. Il ne faudrait pas fausser les résultats. | A whole village, waiting a hundred and sixty-four years, and nobody has published it? That's a captive sample! I'll go Saturday. Tell them I take notes, and that noting is not curing. No, don't tell them that: it would skew everything.
-- retour {iq 0} A samedi, docteur. | Saturday, Doctor.
-= quoi
-De Providence. On leur donne tout ce qu'ils veulent, et ils ne disent jamais merci. J'avais proposé qu'on arrête de leur donner, pour voir ce qui se passerait. Le comité m'a répondu que ce serait une expérience, et que nous n'avions pas de budget pour en faire. | Providence. We give them everything, they never say thank you. I suggested we stop giving, to see. The Committee replied that would be an experiment. We don't have the budget for experiments.
+Tout un village qui attend quelqu'un depuis cent soixante-quatre ans, et personne n'a encore rien publié dessus ? Mais c'est un échantillon parfait ! J'irai samedi. Prévenez-les que je viens prendre des notes, et que je ne soigne personne. Non, attendez, ne leur dites rien. Il ne faudrait pas fausser les résultats. | A whole village that's been waiting for somebody for a hundred and sixty-four years, and nobody has published anything on it yet? But that's a perfect sample! I'll go on Saturday. Let them know that I'm coming to take notes, and that I don't treat anybody. No, wait, don't tell them anything. We mustn't skew the results.
+- retour {iq 0} A samedi, docteur. | See you Saturday, Doctor.
+- . {iq 0} Ils vont vous adorer. Au sens propre. | They'll worship you. Literally.
+= quoi {&QAGRAT=0?1}
+De Providence. On leur donne tout ce qu'ils veulent, et ils ne disent jamais merci. J'avais proposé qu'on arrête de leur donner, pour voir ce qui se passerait. Le comité m'a répondu que ce serait une expérience, et que nous n'avions pas de budget pour en faire. | About Providence. They're given everything they want, and they never say thank you. I'd suggested we stop giving them things, to see what would happen. The Committee replied that that would be an experiment, and that we had no budget for one.
+? {$MANNE>=3} De Providence. On leur donnait tout ce qu'ils voulaient, et ils n'ont jamais dit merci. J'avais proposé d'arrêter, pour voir, et le comité me l'a refusé faute de budget. Et voilà que quelqu'un a coupé les caisses gratuitement, sans même prendre de notes ! | About Providence. They used to be given everything they wanted, and they never said thank you. I'd suggested stopping, to see, and the Committee turned me down for lack of budget. And now somebody has cut off the crates for free, without even taking notes!
 = elle
-D'elle ? Cette idée, je l'ai eue un mardi, et devant témoin ! Bon, le témoin, c'était le docteur Edmée. Je lui ai tout expliqué, et elle a osé me répondre : "C'est ce que je te disais hier." Vous voyez comme elle est. | Her idea! I had it on a Tuesday, in front of a witness. The witness was her. She even said: "That's what I was saying yesterday." You see what she's like.
+D'elle ? Cette idée, je l'ai eue un mardi, et devant témoin ! Bon, le témoin, c'était le docteur Edmée. Je lui ai tout expliqué, et elle a osé me répondre : "C'est ce que je te disais hier." Vous voyez comme elle est. | From her? That idea, I had it on a Tuesday, and in front of a witness! All right, the witness was Dr. Edmée. I explained everything to her, and she dared to answer: "That's what I was telling you yesterday." You see what she's like.
++ quoi
+- retour {} Vous pourriez commencer par leur dire bonjour. | You could start by saying hello to them.
++ elle
+- retour {} Une idée, deux témoins, et chacun est celui de l'autre. | One idea, two witnesses, and each is the other's.
 + quoi,elle
-- retour {} Je voulais vous parler d'autre chose. | Something else.
 - . {} Au revoir, docteur. | Goodbye, Doctor.
 = pour_o
-Voilà qui est bien parlé. Je vais tout de suite l'annoncer au comité. Et pour consoler le docteur Edmée, je lui laisse la tasse. C'est la mienne, il y a mon nom dessus, mais je suis beau joueur. | Of course. I'll inform the Committee. She can keep the mug. It's mine, but I'm a good sport.
+Voilà qui est bien parlé. Je vais tout de suite l'annoncer au comité. Et pour consoler le docteur Edmée, je lui laisse la tasse. C'est la mienne, il y a mon nom dessus, mais je suis beau joueur. | Now that's well said. I'm going to tell the Committee right away. And to console Dr. Edmée, I'm leaving her the mug. It's mine, it has my name on it, but I'm a good sport.
 - retour {iq 0} Félicitations, docteur. | Congratulations, Doctor.
+- . {iq 0} Prévenez-la vous-même. Moi, je sors. | You tell her yourself. I'm leaving.
 = fini
-Le comité a bien reçu notre article. | The Committee has received the paper.
-? {$LABO=3} J'ai signé en premier, comme il se doit. Le docteur Edmée a relu l'article et elle a corrigé une virgule. Depuis, elle raconte à tout le monde que c'est une collaboration. | I signed first. She reread the paper and fixed one comma. Now she calls it a collaboration.
-? {$LABO=2} Elle a signé en premier, alors j'ai exigé une contre-expertise. Comme nous ne sommes que deux dans la spécialité, c'est moi qu'on a nommé expert. J'ai rendu un avis très défavorable. | She signed first. I asked for a second opinion. I'm the second opinion: there are only two of us. I ruled against.
-? {$LABO=4} C'était Corbin, et depuis 2219 ! En onze ans, le docteur Edmée et moi, nous n'avions jamais été d'accord sur rien. Il a fallu qu'on nous vole la même chose, à tous les deux. Depuis, nous déjeunons ensemble. | Corbin! Since 2219! She and I had never agreed on anything. It took somebody stealing the same thing from both of us.
-? {$LABO=5} On a signé : "Edmée, Octave, et al." J'ai demandé au docteur Edmée qui étaient ces autres. Elle m'a dit que c'étaient nos lecteurs. Alors on les attend. | "Et al." I asked who "al." was. She said: "The reader." We're waiting for him.
-? {$LABO=6} Je l'avais bien dit, qu'il fallait arrêter de donner pour voir ce qui se passerait ! Eh bien, on a vu. On nous a refusé l'article, mais au moins, on a vu. | I said so! Stop giving, to see. We saw. We got rejected. But we saw.
-- eglise {&DOCTEU=1; &DOCTEU:=3; xp 200} A Church-City, un village attend "le Docteur" depuis 164 ans. | In Church-City a whole village has been waiting for "the Doctor" for 164 years. You're a doctor.
+Le comité a bien reçu notre article. | The Committee has indeed received our paper.
+? {$LABO=3} J'ai signé en premier, comme il se doit. Le docteur Edmée a relu l'article et elle a corrigé une virgule. Depuis, elle raconte à tout le monde que c'est une collaboration. | I signed first, as is only right. Dr. Edmée reread the paper and corrected one comma. Since then she's been telling everybody it's a collaboration.
+? {$LABO=2} Elle a signé en premier, alors j'ai exigé une contre-expertise. Comme nous ne sommes que deux dans la spécialité, c'est moi qu'on a nommé expert. J'ai rendu un avis très défavorable. | She signed first, so I demanded a second opinion. As there are only two of us in the field, I was the one appointed as expert. I delivered a very unfavorable opinion.
+? {$LABO=4} C'était Corbin, et depuis 2219 ! En onze ans, le docteur Edmée et moi, nous n'avions jamais été d'accord sur rien. Il a fallu qu'on nous vole la même chose, à tous les deux. Depuis, nous déjeunons ensemble. | It was Corbin, and since 2219! In eleven years, Dr. Edmée and I had never agreed on anything. It took somebody stealing the same thing from both of us. We've been having lunch together ever since.
+? {$LABO=5} On a signé : "Edmée, Octave, et al." J'ai demandé au docteur Edmée qui étaient ces autres. Elle m'a dit que c'étaient nos lecteurs. Alors on les attend. | We signed it: "Edmée, Octave, et al." I asked Dr. Edmée who those others were. She told me they were our readers. So we're waiting for them.
+? {$LABO=6} Je l'avais bien dit, qu'il fallait arrêter de donner pour voir ce qui se passerait ! Eh bien, on a vu. On nous a refusé l'article, mais au moins, on a vu. | I did say we should stop giving, to see what would happen! Well, we saw. They rejected our paper, but at least we saw.
+- eglise {&DOCTEU=1; &DOCTEU:=3; xp 200} A Church-City, un village attend "le Docteur" depuis 164 ans. | In Church-City, a village has been waiting for "the Doctor" for 164 years.
 - . {} Au revoir, docteur. | Goodbye, Doctor.

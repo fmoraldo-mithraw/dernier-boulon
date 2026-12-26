@@ -3,61 +3,67 @@
 * retour {met}
 * accueil
 = accueil {met}
-Bienvenue au magasin de la Grâce. Je suis Séraphin, et je vous demanderai de regarder avec les yeux. Le savon est à huit dollars. Je sais, on m'a déjà dit qu'il était à deux dollars à la Fosse. Seulement, celui de la Fosse n'est que du savon, alors que celui-ci nous a été donné, à NOUS. Vous comprenez, ce que vous payez, c'est notre sacrifice. | Welcome to the Grace Store. I'm Séraphin. Look, but with your eyes. Soap is eight dollars. I know, I've been told, it's two in the Den. But in the Den it's soap. This was given, to US. You're not paying for the object, you understand. You're paying for the fact that we gave it up.
+Bienvenue au magasin de la Grâce. Je suis Séraphin, et je vous demanderai de regarder avec les yeux. Le savon est à huit dollars. Je sais, on m'a déjà dit qu'il était à deux dollars à la Fosse. Seulement, celui de la Fosse n'est que du savon, alors que celui-ci nous a été donné, à NOUS. Vous comprenez, ce que vous payez, c'est notre sacrifice. | Welcome to the Grace Store. I'm Séraphin, and I'll ask you to look with your eyes. Soap is eight dollars. I know, I've already been told it's two dollars in the Den. Only, the Den's soap is nothing but soap, while this was given to us, to US. You understand, what you're paying for is our sacrifice.
 = retour
-Vous revoilà. J'ai augmenté tous les prix depuis votre dernier passage, pour vous donner une seconde chance de les mériter. | Back again. I've raised the prices, to give you a second chance to deserve them.
-? {$RAID=4; x((game_time / 864000) - global_var($RAIDJ) >= 1)} Vous revoilà. Les pillards du Péage sont passés, et ils m'ont laissé un reçu. C'est le premier papier de ma vie qu'on me donne sans me le faire payer. Je l'ai mis en vitrine. Il est à cent dollars, si ça vous intéresse. | Back again. The raiders came through. They left a receipt: the first piece of paper anyone ever gave me for free. I've put it in the window. A hundred dollars.
+Vous revoilà. J'ai augmenté tous les prix depuis votre dernier passage, pour vous donner une seconde chance de les mériter. | Here you are again. I've raised all the prices since your last visit, to give you a second chance to deserve them.
+? {$RAID=4; x((game_time / 864000) - global_var($RAIDJ) >= 1)} Vous revoilà. Les pillards du Péage sont passés, et ils m'ont laissé un reçu. C'est le premier papier de ma vie qu'on me donne sans me le faire payer. Je l'ai mis en vitrine. Il est à cent dollars, si ça vous intéresse. | Here you are again. The Tollhouse raiders came through, and they left me a receipt. It's the first piece of paper in my life that anybody gave me without making me pay for it. I put it in the window. It's a hundred dollars, if you're interested.
 % Et avec ceci ? | Will there be anything else?
 + accueil,retour
 - flacons {$FERDI=1; &BONFER=0} Un certain Ferdinand vous livre des remèdes, à vous aussi ? | Does a certain Ferdinand supply you with remedies too?
-- retour {barter 60} Montrez-moi ce que vous avez à vendre. | Show me your blessings.
-- poincon {} Ce cuivre porte le poinçon de Dernier Boulon. | This copper bears Last Bolt's stamp.
+- retour {barter 60} Montrez-moi ce que vous avez à vendre. | Show me what you've got for sale.
+- poincon {} Il y a un poinçon sur ce cuivre : "Dernier Boulon". | There's a hallmark on this copper: "Last Bolt".
 - jouets {} D'où viennent ces jouets ? | Where do these toys come from?
 - rapport {l1=1; i%RAPP=0; $BILAN<2} Je voudrais ce rapport que vous écrivez pour l'abri. | I'd like that report you write for the Vault.
-- secher {x((global_var($MANNE) >= 3 and ((game_time / 864000) - global_var($MANNEJ)) >= 2) or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)} Vous n'avez plus de livraisons ? | No more deliveries?
+- secher {x((global_var($MANNE) >= 3 and ((game_time / 864000) - global_var($MANNEJ)) >= 2) or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)} Vous n'avez plus de livraisons ? | Aren't you getting deliveries anymore?
 - . {} Que la grâce vous garde. | May grace keep you.
 = poincon {$MANNE=0?1}
-Il le portait, oui, mais j'ai une lime. Vous n'imaginez pas le nombre de miracles qui nous arrivent avec une étiquette dessus. | Used to. I've got a file. You wouldn't believe how many miracles turn up with a label on them.
-- savoir {l1=0; xp 100} Alors vous savez très bien d'où ça vient. | You know where it comes from.
-- savoir {l1=1} Et vous savez toujours très bien d'où ça vient. | You still know where it comes from.
+Ah, celui-là m'a échappé. J'ai pourtant une bonne lime. Vous n'imaginez pas le nombre de miracles qui nous arrivent avec une étiquette dessus. | Ah, I missed that one. And I've got a good file, too. You wouldn't believe how many miracles come to us with a label on them.
+- savoir {l1=0; xp 100} Alors vous savez très bien d'où ça vient. | Then you know very well where it comes from.
+- savoir {l1=1} Et vous savez toujours très bien d'où ça vient. | And you still know very well where it comes from.
 - retour {} Des miracles, bien sûr. | Miracles. Of course.
 = savoir {l1:=1}
-Ca vient d'un abri, le 47. Une fois par mois, je leur écris un rapport : "Gratitude des habitants : néant." Ils continuent d'envoyer les caisses pour voir jusqu'où ça ira. Le jour où quelqu'un ici dira merci, l'expérience sera terminée, et mon commerce aussi. Alors, je décourage la politesse. | A Vault, number 47. I write them one report a month: "Gratitude of the inhabitants: none." They keep the crates coming to see how far it'll go. The day somebody here says thank you, the experiment is over. So I discourage politeness.
-? {x((global_var($MANNE) >= 3 and ((game_time / 864000) - global_var($MANNEJ)) >= 2) or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)} Ca venait d'un abri, le 47. Une fois par mois, je leur écrivais un rapport : "Gratitude des habitants : néant." Et puis un dimanche, les caisses ne sont pas arrivées. Personne ici ne s'est demandé ce qu'étaient devenus ceux qui les envoyaient. Mon dernier rapport s'est écrit tout seul. | A Vault, number 47. I used to write them one report a month: "Gratitude of the inhabitants: none." One Sunday there were no more crates, and nobody here wondered what had become of the senders. The last report wrote itself.
+Ca vient d'un abri, le 47. Une fois par mois, je leur écris un rapport : "Gratitude des habitants : néant." Ils continuent d'envoyer les caisses pour voir jusqu'où ça ira. Le jour où quelqu'un ici dira merci, l'expérience sera terminée, et mon commerce aussi. Alors, je décourage la politesse. | It comes from a Vault, number 47. Once a month I write them a report: "Gratitude of the inhabitants: none." They keep on sending the crates to see how far it will go. The day somebody here says thank you, the experiment will be over, and so will my business. So I discourage politeness.
+? {x((global_var($MANNE) >= 3 and ((game_time / 864000) - global_var($MANNEJ)) >= 2) or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)} Ca venait d'un abri, le 47. Une fois par mois, je leur écrivais un rapport : "Gratitude des habitants : néant." Et puis un dimanche, les caisses ne sont pas arrivées. Personne ici ne s'est demandé ce qu'étaient devenus ceux qui les envoyaient. Mon dernier rapport s'est écrit tout seul. | It came from a Vault, number 47. Once a month I'd write them a report: "Gratitude of the inhabitants: none." And then one Sunday the crates didn't come. Nobody here wondered what had become of the people who sent them. My last report wrote itself.
 - rapport {i%RAPP=0; $BILAN<2} J'aurais besoin de ce rapport. | I need that report.
 - retour {} C'est ignoble. | That's vile.
-- . {} C'est très ingénieux. | Ingenious.
+- . {} C'est très ingénieux. | That's very ingenious.
 = rapport
-Vous voulez mon double ? Ce sera trois cents dollars. C'est un document historique, vous savez : il couvre vingt ans, et on n'y trouve pas un seul merci. | My copy? Three hundred dollars. It's a historical document: twenty years without a single thank you.
-- rapport_ok {c>=300; caps -300; give %RAPP 1; once 5 200} Voilà vos trois cents dollars. | Here.
+Vous voulez mon double ? Ce sera trois cents dollars. C'est un document historique, vous savez : il couvre vingt ans, et on n'y trouve pas un seul merci. | You want my copy? That'll be three hundred dollars. It's a historical document, you know: it covers twenty years, and there isn't a single thank you in it.
+- rapport_ok {c>=300; caps -300; give %RAPP 1; once 5 200} Voilà vos trois cents dollars. | Here's your three hundred dollars.
 ~ rapport_ok2/rapport_non 14 -10 {} Donnez-le-moi, ou je dis merci. Très fort, et devant témoins. | Hand it over, or I'll say thank you. Very loudly. In front of witnesses.
-~ rapport_vol/vol_non 10 -15 {} [Le prendre discrètement sous le comptoir.] | [Take it from under the counter.]
+~ rapport_vol/vol_non 10 -15 {} [Le prendre discrètement sous le comptoir.] | [Slip it out from under the counter.]
 - . {} Plus tard, peut-être. | Later.
 = rapport_ok
-C'est un plaisir de faire des affaires avec vous. Ne le prêtez à personne : ça se vend. | A pleasure. Don't lend it to anyone, it sells.
+C'est un plaisir de faire des affaires avec vous. Ne le prêtez à personne : ça se vend. | It's a pleasure doing business with you. Don't lend it to anybody: this sort of thing sells.
 - retour {iq 0} Merci. | Thank you.
+- . {} [Partir sans dire merci.] | [Leave without saying thank you.]
 = rapport_ok2 {give %RAPP 1; once 5 400}
-Vous n'oseriez pas ! ... Bon, d'accord, prenez-le. Mais sortez à reculons, et sans un mot aimable. | You wouldn't dare! ... Take it. And leave walking backwards, without a kind word.
+Vous n'oseriez pas ! ... Bon, d'accord, prenez-le. Mais sortez à reculons, et sans un mot aimable. | You wouldn't dare! ... Oh, all right, take it. But walk out backwards, and without one kind word.
 - . {} Vous êtes un sale type. | You creep.
-- . {} Au plaisir de vous revoir. | Pleased to meet you.
+- . {} Au plaisir de vous revoir. | Looking forward to seeing you again.
 = rapport_non
-Eh bien, dites-le. On pensera que vous êtes malade, voilà tout. Et vous savez ce qu'on fait des malades, à Providence. | Go right ahead. They'll think you're ill, and you know what we do with the ill.
-- rapport {} Et si on parlait d'argent, plutôt ? | How about we talk money?
-- . {} Oui, on leur peint un écriteau. | You make them a sign.
+Eh bien, dites-le. On pensera que vous êtes malade, voilà tout. Et à Providence, les malades, on les installe au bord de la route. | Well, go ahead and say it. They'll think you're ill, that's all. And in Providence, sick people get settled by the side of the road.
+- rapport {} Et si on parlait d'argent, plutôt ? | What if we talked about money instead?
+- . {} Avec un écriteau, je suppose. | With a sign, I suppose.
 = vol_non
 Il pose la main sur la tienne, sans cesser de sourire. "On regarde avec les yeux, je vous l'ai dit en entrant. Ce que vous cherchez là-dessous coûte trois cents dollars. Ne croyez pas que je sois fâché : c'est la première fois qu'on essaie de me voler autre chose que du savon." | He puts his hand on yours, still smiling. "We look with our eyes, I told you when you came in. What you're after down there costs three hundred dollars. Don't think I'm angry: it's the first time anyone's tried to steal something other than soap from me."
 - rapport {} Alors parlons d'argent. | Then let's talk money.
 - . {} Je vérifiais la solidité du comptoir. | I was checking how solid the counter is.
 = jouets
-Ils arrivent dans les caisses, trente par an. Une année, il en manquait un, et le bordereau expliquait pourquoi : "Un exemplaire réservé au site 5, pour usage à proximité d'une échelle." Le site 5, c'est Dernier Boulon, je crois. Le Ciel est toujours très précis. | They send us thirty a year. One time, one was missing. The slip said: "One unit reserved for site 5, for use near a ladder." Site 5 would be Last Bolt, I believe. Heaven is very specific.
-- retour {} ... | ...
-- . {$LEO>=1} Je connais l'enfant qui l'a ramassé, ce jouet. | I know the child who picked it up.
+Ils arrivent dans les caisses, trente par an. Une année, il en manquait un, et le bordereau expliquait pourquoi : "Un exemplaire réservé au site 5, pour usage à proximité d'une échelle." Le site 5, c'est Dernier Boulon, je crois. Le Ciel est toujours très précis. | They come in the crates, thirty a year. One year there was one missing, and the packing slip explained why: "One unit reserved for site 5, for use near a ladder." Site 5 is Last Bolt, I believe. Heaven is always very precise.
+- retour {} Un jouet, près d'une échelle. Drôle d'idée. | A toy, near a ladder. Funny idea.
+- . {$LEO>=1} Je connais l'enfant qui l'a ramassé, ce jouet. | I know the child who picked up that toy.
 = secher
-Il n'est rien arrivé dimanche, et j'ai déjà vendu les étagères. Hier, un client est venu me demander pardon, sans que je sache de quoi. Je crois que c'est la faim. | Nothing on Sunday. I've already sold the shelves. Yesterday a customer apologized to me. I think it's the hunger.
+Il n'est rien arrivé dimanche, et j'ai déjà vendu les étagères. Hier, un client est venu me demander pardon, sans que je sache de quoi. Je crois que c'est la faim. | Nothing came on Sunday, and I've already sold the shelves. Yesterday a customer came to ask my forgiveness, without my knowing what for. I think it's the hunger.
 - retour {} Pauvre Séraphin. | Poor Séraphin.
+- . {} Il vous reste vingt ans de bénéfices. | You've still got twenty years of profits.
 = rapport_vol {give %RAPP 1; once 5 400}
-Il est en train de ranger ses savons par ordre de mérite. Tu trouves le rapport sous le tiroir-caisse. Quand il relève la tête, tu as déjà pris l'air de quelqu'un qui n'a pas de quoi payer. C'est un air qu'il connaît bien, alors il se remet à ses savons. | He's shelving soap, in order of merit. The report is under the drawer. By the time he looks up you already look like somebody who has nothing. He knows that look. He goes back to his soap.
+Il est en train de ranger ses savons par ordre de mérite. Tu trouves le rapport sous le tiroir-caisse. Quand il relève la tête, tu as déjà pris l'air de quelqu'un qui n'a pas de quoi payer. C'est un air qu'il connaît bien, alors il se remet à ses savons. | He's busy arranging his soaps in order of merit. You find the report under the cash drawer. By the time he raises his head, you've already put on the look of somebody who can't afford to pay. It's a look he knows well, so he goes back to his soaps.
 - . {} [Sortir.] | [Leave.]
 = flacons {&BONFER:=1; xp 150}
-Ce monsieur ? Il est passé au printemps, pour nous vendre un remède contre la toux. Il connaissait même le nom des malades. Seulement, nous n'en avions pas encore, des malades, et nous avons trouvé cela de très mauvais goût. Tenez, voilà son bon de livraison : il est daté de la veille de la première toux. | That gentleman? He came offering us remedies, in the spring. He gave us the names of the sick. We didn't have any sick yet. We thought it in very poor taste. Here, his delivery slip: it's dated the day before the first cough.
-- retour {iq 0} Je vous l'emprunte. | I'll borrow this.
+Ce monsieur ? Il est passé au printemps, pour nous vendre un remède contre la toux. Il connaissait même le nom des malades. Seulement, nous n'en avions pas encore, des malades, et nous avons trouvé cela de très mauvais goût. Tenez, voilà son bon de livraison : il est daté de la veille de la première toux. | That gentleman? He came by in the spring, to sell us a remedy for the cough. He even knew the names of the sick people. Only we didn't have any sick people yet, and we thought it was in very poor taste. Here, this is his delivery slip: it's dated the day before the first cough.
+- retour {iq 0} Je vous l'emprunte. | I'll borrow this from you.
+- flacons2 {} Et vous n'en avez parlé à personne ? | And you didn't tell anybody about it?
+= flacons2
+A qui voulez-vous que j'en parle ? Une semaine après, ces dames se battaient pour mon miel. Je l'ai passé de trois à onze dollars. Il replie le bon et le pousse vers toi. "Gardez-le. Il me gênait un peu, dans ce tiroir." | Who would I have told? A week later the ladies were fighting over my honey. I raised it from three dollars to eleven. He folds the slip and pushes it toward you. "Keep it. It was bothering me a little, in that drawer."
+- retour {iq 0} Il vous reste donc une conscience. | So you do have a conscience left.
