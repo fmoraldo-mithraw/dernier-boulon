@@ -13,7 +13,7 @@ iris(); pick('Que disent'); leave(); print([p[:3] for p in folk(0)])
 for n in ('Paire','Impair'):
     f=[p for p in folk(0) if p[0]==n]; cmd(f'talk {h(f[0][1],f[0][2])} 0',wait=1)
 cmd(f'look {h(92,99)} 0 {(2<<24)|596}',f'look {h(92,108)} 0 {(2<<24)|596}')
-print('=== Providence'); go(177,64,108,0); shot('g1'); meet('Lazare',0); pick("Qu'est-ce que vous avez fait pour"); pick('en voulez'); pick('Les trois autres ont dû dire la'); pick('Il existe'); pick('Tiens donc'); pick('Bon courage'); gv(668,1)
+print('=== Providence'); cmd('sets botoux__ 1'); go(177,64,108,0); shot('g1'); meet('Lazare',0); pick("Qu'est-ce que vous avez fait pour"); pick('en voulez'); pick('Les trois autres ont dû dire la'); pick('Il existe'); pick('Tiens donc'); pick('Bon courage'); gv(668,1)
 meet('Félicité',0); pick('Mais qui vous donne toutes ces'); pick('Il est bien arrangeant, votre'); pick('Et vous partagez avec les autres'); pick('délicatesse'); pick('chassé Lazare'); pick('Mais vous toussez, vous aussi.'); pick('Je vais voir'); gv(668,2)
 meet('Séraphin',0); pick('poinçon'); pick('Vous savez'); pick('besoin de ce rapport'); pick('je dis merci'); pick('Vous êtes un sale type.'); meet('Séraphin',0); pick('jouets'); pick('...'); pick('Montrez-moi ce que vous avez à'); time.sleep(1); shot('g2'); key('Escape'); time.sleep(1); leave()
 usex(103,88,0,(2<<24)|1820); pick('registre'); pick('Refermer'); gv(669,2); pick('Ouvrir'); pick("[Régler l'aiguille sur Dernier"); pick('Partir'); gv(669,3)
