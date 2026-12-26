@@ -127,11 +127,16 @@ La pièce 4012 n'a pas bougé de l'étagère, et je n'ai toujours pas rendu mon 
 + accueil,retour
 - voix {&ACCRE=1; &VYSOLD=0} Le Conseil vote sur mon cas. Est-ce que j'ai votre voix ? | The Council is voting on whether to accept me. Do I have your vote?
 - camp {&CAMPS=1; &ACCRE=2; &DOCTR=0; &VYSOLD=0} Hautmont dit que vous êtes du côté des Fenêtres. Pourquoi ? | Hautmont says you're with the Windows. Why?
+- joint {&PUITS=1; &JOINTY=0; &JOINT!=1; x(&GRILLE == 3 or &DOCTR == 1); &JOINTY:=1; xp 100} Il me faudrait un joint, pour la pompe du village. | I'd need a gasket, for the village pump.
 - classe {&GRILLE=1; &GRILLE:=2; xp 200} Cet objet est dangereux. Laissez-le sous scellés. | This object is dangerous. Leave it under seal.
 ~ pain/pain_non 13 0 {&GRILLE=1} C'est un grille-pain. Donnez-moi une tranche de pain et je vous montre. | It's a toaster. Give me a slice of bread and I'll show you.
 ~ bombe/bombe_non 11 0 {&GRILLE=1} [Coller l'oreille dessus.] C'est une bombe amorcée. Il faut l'enterrer loin d'ici. | [Put your ear to it.] It's a live bomb. It has to be buried a long way from here.
 - . {&GRILLE=1} Je ne suis pas expert<^e>, désolé<^e>. | I'm no expert, sorry.
 - . {} Je vous laisse à vos étiquettes, scribe. | I'll leave you to your labels, scribe.
+= joint
+"Un joint. Usage prévu : être utilisé." Elle ouvre un tiroir où il y en a quatre cents, tous pareils, et elle met longtemps à en choisir un. "Pièce 0077. Je note qu'elle est sortie. Dans la colonne 'motif', je vais écrire 'soif'. Il n'y a encore jamais rien eu d'écrit, dans cette colonne." | "One gasket. Intended use: to be used." She opens a drawer that holds four hundred of them, all alike, and takes a long time choosing one. "Item 0077. I'm noting that it has gone out. In the 'reason' column I'll write 'thirst'. There has never been anything written in that column before."
+- retour {iq 0} C'est un bon motif. | It's a good reason.
+- . {iq 0} Je le porte à Léonard. | I'll take it to Léonard.
 = classe
 "Avis : dangereux", écrit-elle, soulagée. "C'est celui que le Conseil préfère, parce qu'il ne demande aucun travail à personne." Elle ajoute un quatrième sceau. Derrière elle, un initié qui passait avec une tranche de pain froid s'arrête, regarde l'étagère très longtemps, puis s'en va sans rien dire. | "Opinion: dangerous," she writes, relieved. "It's the one the Council prefers, because it doesn't make work for anybody." She adds a fourth seal. Behind her an initiate, passing by with a slice of cold bread, stops, looks at the shelf for a very long time, then goes away without a word.
 - retour {iq 0} Alors gardez-le bien. | Then guard it well.
@@ -154,6 +159,7 @@ La pièce 4012 est toujours sur l'étagère, sous quatre sceaux. Le Conseil dit 
 ? {&DOCTR=2} Etagère : une. Contenu : néant. Ils ont tout pris, mais ils m'ont laissé l'étagère, alors je l'époussette le matin. Vous ne devriez pas rester ici. Ils notent le nom de ceux qui me parlent, et j'aimerais mieux qu'ils n'écrivent pas le vôtre. | Shelf: one. Contents: none. They took everything, but they left me the shelf, so I dust it in the mornings. You shouldn't stay here. They write down the names of the people who talk to me, and I'd rather they didn't write yours.
 ? {&GRILLE=3} Le Conseil a ouvert une enquête sur l'odeur. En attendant, la pièce 4012 est officiellement "en cours d'évaluation", et nous l'évaluons deux fois par jour, au petit déjeuner et au souper. Tous les initiés se sont portés volontaires, et ils apportent leur beurre. | The Council has opened an inquiry into the smell. In the meantime item 4012 is officially "under evaluation", and we evaluate it twice a day, at breakfast and at supper. All the initiates volunteered, and they bring their own butter.
 ? {&GRILLE=4} La pièce 4012 repose dehors, sous le troisième poteau. Le Conseil a fait poser une plaque : "Elle n'a jamais explosé. Exemple pour tous." Je n'étais pas sûre de votre avis, vous savez, mais la cérémonie était très réussie. | Item 4012 lies outside, under the third post. The Council had a plaque put up: "It never went off. An example to us all." I wasn't sure about your opinion, you know, but the ceremony was very nice.
+- joint {&PUITS=1; &JOINTY=0; &JOINT!=1; x(&GRILLE == 3 or &DOCTR == 1); &JOINTY:=1; xp 100} Il me faudrait un joint, pour la pompe du village. | I'd need a gasket, for the village pump.
 - voix {&ACCRE=1; &VYSOLD=0} Le Conseil vote sur mon cas. Est-ce que j'ai votre voix ? | The Council is voting on whether to accept me. Do I have your vote?
 - camp {&CAMPS=1; &ACCRE=2; &DOCTR=0; &VYSOLD=0} Hautmont dit que vous êtes du côté des Fenêtres. Pourquoi ? | Hautmont says you're with the Windows. Why?
 - . {} Bonne continuation, scribe. | Carry on, scribe.

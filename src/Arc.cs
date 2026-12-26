@@ -568,6 +568,7 @@ end
   Raw("BOPUIT2","Puits des villages",0,null,(@"
 procedure start;
 procedure use_p_proc;
+procedure use_skill_on_p_proc;
 
 procedure start begin
 end
@@ -585,7 +586,69 @@ procedure use_p_proc begin
    else if (get_sfall_global_int(""bopuits_"") >= 2) then display_msg(message_str(NAME, 104));
    else display_msg(message_str(NAME, 103));
 end
-").Replace("{RI}",Dsl.Numbers["M_RI"].ToString()).Replace("{VV}",Dsl.Numbers["M_VV"].ToString()).Replace("{RL}",Dsl.Numbers["M_RL"].ToString()).Replace("{EG}",Dsl.Numbers["M_EG"].ToString()).Replace("{NC}",Dsl.Numbers["M_NC"].ToString()).Replace("{PR}",Dsl.Numbers["M_PR"].ToString()).Replace("{PA}",Dsl.Numbers["M_PA"].ToString()).Replace("{BE}",Dsl.Numbers["M_BE"].ToString()),"Rosalie pose la main sur son seau. C'est un dollar, et elle ne fait pas crédit.¦Rosalie puts her hand on her bucket. It's a dollar, and she doesn't give credit.","Il n'y a qu'un seau, et c'est Perpétue qui le tient.¦There's only one bucket, and Perpetua is holding it.","Tu bois. L'eau est fraîche. Sur la margelle, quelqu'un a gravé deux colonnes de chiffres, et elles sont égales.¦You drink. The water is cool. Somebody has carved two columns of figures on the rim, and they balance.","Le seau remonte vide. Sans la pompe, l'eau reste au fond.¦The bucket comes up empty. Without the pump the water stays at the bottom.","Tu bois. L'eau est claire, et tout le village te sourit. Pour de vrai, cette fois.¦You drink. The water is clear, and the whole village smiles at you. For real, this time.","Tu bois, et personne ne te demande rien en échange. C'est presque inquiétant.¦You drink, and nobody asks for anything in return. It's almost unsettling.","Tu bois. L'eau est tiède, elle a un goût de fer, et elle brille à peine.¦You drink. The water is lukewarm, it tastes of iron, and it hardly glows at all.","Tu bois. Sur la margelle, il y a une plaque : \"Don du Ciel. Prière de ne pas dire merci.\"¦You drink. There's a plaque on the rim: \"A gift from Heaven. Kindly refrain from saying thank you.\"","Quelqu'un tousse derrière toi. Ici, il y a aussi une file pour le puits, et tu n'as pas de numéro.¦Somebody coughs behind you. There's a line for the well here too, and you don't have a number.","Tu bois. L'eau est très froide. Moïse en tire un seau par jour, et il s'en sert pour laver les pierres.¦You drink. The water is very cold. Moses draws one bucket a day, and he uses it to wash the stones.");
+
+// La pompe du Tribut : un joint taille dans une semelle, une fois par jour.
+procedure use_skill_on_p_proc begin
+   variable today;
+   if ((action_being_used == 13) and (cur_map_index == {BK}) and (get_sfall_global_int(""bopuits_"") < 2)) then begin
+      script_overrides;
+      today := (game_time / 864000) + 1;
+      if (get_sfall_global_int(""bopuitjo"") == today) then display_msg(message_str(NAME, 112));
+      else if (is_success(roll_vs_skill(dude_obj, 13, 0))) then begin
+         set_sfall_global(""bopuits_"", 2);
+         display_msg(message_str(NAME, 110));
+         give_exp_points(300);
+         set_global_var(0, global_var(0) + 10);
+      end
+      else begin
+         set_sfall_global(""bopuitjo"", today);
+         display_msg(message_str(NAME, 111));
+      end
+   end
+end
+").Replace("{RI}",Dsl.Numbers["M_RI"].ToString()).Replace("{VV}",Dsl.Numbers["M_VV"].ToString()).Replace("{RL}",Dsl.Numbers["M_RL"].ToString()).Replace("{EG}",Dsl.Numbers["M_EG"].ToString()).Replace("{NC}",Dsl.Numbers["M_NC"].ToString()).Replace("{PR}",Dsl.Numbers["M_PR"].ToString()).Replace("{PA}",Dsl.Numbers["M_PA"].ToString()).Replace("{BK}",Dsl.Numbers["M_BK"].ToString()).Replace("{BE}",Dsl.Numbers["M_BE"].ToString()),"Rosalie pose la main sur son seau. C'est un dollar, et elle ne fait pas crédit.¦Rosalie puts her hand on her bucket. It's a dollar, and she doesn't give credit.","Il n'y a qu'un seau, et c'est Perpétue qui le tient.¦There's only one bucket, and Perpetua is holding it.","Tu bois. L'eau est fraîche. Sur la margelle, quelqu'un a gravé deux colonnes de chiffres, et elles sont égales.¦You drink. The water is cool. Somebody has carved two columns of figures on the rim, and they balance.","La pompe aspire de l'air. Il lui manque un joint, et n'importe quel morceau de cuir bien taillé ferait l'affaire.¦The pump sucks air. It's missing a gasket, and any well-cut piece of leather would do.","Tu bois. L'eau est claire, et tout le village te sourit. Pour de vrai, cette fois.¦You drink. The water is clear, and the whole village smiles at you. For real, this time.","Tu bois, et personne ne te demande rien en échange. C'est presque inquiétant.¦You drink, and nobody asks for anything in return. It's almost unsettling.","Tu bois. L'eau est tiède, elle a un goût de fer, et elle brille à peine.¦You drink. The water is lukewarm, it tastes of iron, and it hardly glows at all.","Tu bois. Sur la margelle, il y a une plaque : \"Don du Ciel. Prière de ne pas dire merci.\"¦You drink. There's a plaque on the rim: \"A gift from Heaven. Kindly refrain from saying thank you.\"","Quelqu'un tousse derrière toi. Ici, il y a aussi une file pour le puits, et tu n'as pas de numéro.¦Somebody coughs behind you. There's a line for the well here too, and you don't have a number.","Tu bois. L'eau est très froide. Moïse en tire un seau par jour, et il s'en sert pour laver les pierres.¦You drink. The water is very cold. Moses draws one bucket a day, and he uses it to wash the stones.","Tu tailles un joint dans la semelle de ta botte, et il tient. L'eau qui monte est brune, puis un peu moins brune, puis presque claire. Léonard boit dans ses mains, les yeux fermés, et il va chercher les petits.¦You cut a gasket out of the sole of your boot, and it holds. The water comes up brown, then a little less brown, then almost clear. Leonard drinks from his hands, his eyes closed, and goes to get the little ones.","La semelle se déchire en deux. Il te reste une botte et demie, et Léonard te regarde avec l'air de quelqu'un qui a déjà essayé.¦The sole tears in two. You've got a boot and a half left, and Leonard looks at you like somebody who's already tried it.","Il ne te reste plus assez de semelle pour aujourd'hui. Reviens demain.¦You don't have enough sole left for today. Come back tomorrow.");
+  Raw("BOPRESS","Presses de l'usine",0,null,@"
+procedure start;
+procedure use_p_proc;
+procedure use_skill_on_p_proc;
+procedure description_p_proc;
+
+procedure start begin
+end
+
+procedure bo_look begin
+   script_overrides;
+   if (get_sfall_global_int(""bocran__"") == 1) then display_msg(message_str(NAME, 101));
+   else display_msg(message_str(NAME, 100));
+end
+
+procedure use_p_proc begin
+   call bo_look;
+end
+
+procedure description_p_proc begin
+   call bo_look;
+end
+
+// Le cran de securite : Clovis attend qu'un doigt libere un lit ; repare, il en faut un de plus a l'usine.
+procedure use_skill_on_p_proc begin
+   variable today;
+   if ((action_being_used == 13) and (get_sfall_global_int(""bocran__"") == 0)) then begin
+      script_overrides;
+      today := (game_time / 864000) + 1;
+      if (get_sfall_global_int(""bocranjo"") == today) then display_msg(message_str(NAME, 104));
+      else if (is_success(roll_vs_skill(dude_obj, 13, -5))) then begin
+         set_sfall_global(""bocran__"", 1);
+         display_msg(message_str(NAME, 102));
+         give_exp_points(300);
+      end
+      else begin
+         set_sfall_global(""bocranjo"", today);
+         display_msg(message_str(NAME, 103));
+      end
+   end
+end
+","Une presse de l'usine. Il y avait un cran de sécurité, sur le côté, mais quelqu'un l'a limé pour aller plus vite.¦One of the factory's presses. There was a safety catch on the side, but somebody filed it off to go faster.","La presse, avec son cran de sécurité. Elle va moins vite, et tout le monde repart avec ses doigts.¦The press, with its safety catch. It's slower, and everybody goes home with their fingers.","Tu refais le cran de sécurité. Odile essaie la presse avec une carotte, et la carotte en ressort entière. Elle la regarde longtemps. \"Ils vont travailler moins vite. Il va me falloir un homme de plus.\"¦You put the safety catch back. Odile tests the press with a carrot, and the carrot comes out whole. She looks at it for a long time. \"They'll be working slower. I'm going to need one more man.\"","La presse se referme sur ta clé à molette et la coupe en deux. Odile ramasse les morceaux et les pèse, par habitude. \"D'ordinaire, ce n'est pas une clé que je ramasse.\"¦The press closes on your wrench and cuts it in two. Odile picks up the pieces and weighs them, out of habit. \"Usually it isn't a wrench I'm picking up.\"","Odile te surveille. Elle ne te laissera pas recommencer avant demain.¦Odile's watching you. She won't let you try again before tomorrow.");
   Raw("BOPUIZE","Puits du Zero",0,null,@"
 procedure start;
 procedure use_p_proc;
@@ -857,12 +920,13 @@ end
  static readonly Dictionary<string,(int e,int pid,int x,int y,int nx,int ny,(int x,int y)[] blocks)[]> Shifts=new Dictionary<string,(int,int,int,int,int,int,(int,int)[])[]>{
   ["BUNKER"]=new[]{(1,11,122,106,124,106,new[]{(1,-2),(-1,-2),(0,-1),(1,-1),(-1,-1)}),(1,190,81,105,75,113,new[]{(-2,0),(-1,1),(0,1),(-3,1),(-2,1)}),(1,2320,98,106,104,106,Shelf),(2,2320,81,106,85,106,Shelf),(2,2320,75,106,73,111,Shelf)},
   ["NEUFCENT"]=new[]{(0,402,124,73,130,73,new (int,int)[0])}, ["RIVETS"]=new (int,int,int,int,int,int,(int,int)[])[0], ["BOULON2"]=new (int,int,int,int,int,int,(int,int)[])[0] };
+ static readonly (int pid,int x,int y)[] Presses={(588,116,92),(588,108,92),(589,118,93),(589,110,93)};
  static string Tidy(string map){ if(!Shifts.TryGetValue(map,out var all)) return ""; string flag="\"botid"+map.Substring(0,3).ToLowerInvariant()+"\""; var sb=new StringBuilder("   if (get_sfall_global_int("+flag+") == 0) then begin\n      set_sfall_global("+flag+", 1);\n      if (not map_first_run) then begin\n");
   void Go(int pid,int e,int x,int y,int nx,int ny){ string o="tile_contains_pid_obj("+BuildingGeometry.Tile(x,y)+", "+e+", "+(2<<24|pid)+")"; sb.Append("         if ("+o+" != 0) then move_to("+o+", "+BuildingGeometry.Tile(nx,ny)+", "+e+");\n"); }
   void Gone(int pid,int e,int x,int y){ string o="tile_contains_pid_obj("+BuildingGeometry.Tile(x,y)+", "+e+", "+(2<<24|pid)+")"; sb.Append("         if ("+o+" != 0) then destroy_object("+o+");\n"); }
   void Whole(int pid,int e,int x,int y){ Gone(pid,e,x,y); foreach(int h in Hexes(pid,BuildingGeometry.Tile(x,y))) Gone(67,e,BuildingGeometry.Hx(h),BuildingGeometry.Hy(h)); }
   if(map=="BUNKER"){ foreach(int e in new[]{1,2}) foreach(int x in new[]{93,110}) Gone(160,e,x,74); Whole(11,1,97,74); Whole(404,2,101,106); Whole(585,2,118,116); Whole(1651,2,127,117); New(sb,11,2,105,106,false); foreach(var (pid,x,y) in Quarters.Engines) New(sb,pid,2,x,y,false); }
-  if(map=="RIVETS"){ Whole(220,0,86,117); } if(map=="BOULON2"){ Whole(572,0,129,91); Gone(2324,0,129,91); Whole(398,0,130,86); }
+  if(map=="RIVETS"){ Whole(220,0,86,117); } if(map=="BOULON2"){ foreach(var (p,x,y) in Presses){ string at="tile_contains_pid_obj("+BuildingGeometry.Tile(x,y)+", 0, "+(2<<24|p)+")"; sb.Append("         if ("+at+" != 0) then begin\n            destroy_object("+at+");\n            if (create_object_sid("+(2<<24|p)+", "+BuildingGeometry.Tile(x,y)+", 0, get_sfall_global_int(\"bopresid\")) == 0) then debug_msg(\"no press\");\n         end\n"); } Whole(572,0,129,91); Gone(2324,0,129,91); Whole(398,0,130,86); }
   foreach(var z in all){ Go(z.pid,z.e,z.x,z.y,z.nx,z.ny); foreach(var (bx,by) in z.blocks) Go(67,z.e,z.x+bx,z.y+by,z.nx+bx,z.ny+by); } if(map=="BUNKER") foreach(var (e,pid,x,y) in new[]{(1,65,97,117),(2,63,121,113)}){ string o="tile_contains_pid_obj("+BuildingGeometry.Tile(x,y)+", "+e+", "+(1<<24|pid)+")"; sb.Append("         if (("+o+" != 0) and (get_sfall_global_int(\"boscrsid\") > 0)) then set_script("+o+", get_sfall_global_int(\"boscrsid\"));\n"); }
   if(map=="BUNKER") foreach(var (e,list,flat) in new[]{(1,Quarters.LiftOne,false),(1,Quarters.LiftOneFlat,true),(2,Quarters.LiftTwo,false),(2,Quarters.LiftTwoFlat,true)}) foreach(var (pid,x,y) in list) New(sb,pid,e,x,y,flat);
   return sb+"      end\n   end\n"; }
@@ -874,8 +938,8 @@ end
  static string Street(){ int b=BuildingGeometry.Tile(BarrowAt.x,BarrowAt.y), p=BuildingGeometry.Tile(PumpAt.x,PumpAt.y); string pid=(2<<24|368).ToString(); return "   if (get_sfall_global_int(\"borivfai\") == 0) then begin\n      if (map_first_run) then set_sfall_global(\"borivfai\", 1);\n      else if (get_sfall_global_int(\"bobrosid\") > 0) then begin\n         set_sfall_global(\"borivfai\", 1);\n         if (tile_contains_pid_obj("+b+", 0, "+pid+") != 0) then destroy_object(tile_contains_pid_obj("+b+", 0, "+pid+"));\n         if (create_object_sid("+pid+", "+b+", 0, get_sfall_global_int(\"bobrosid\")) == 0) then debug_msg(\"no barrow\");\n         if (create_object_sid("+(2<<24|904)+", "+p+", 0, get_sfall_global_int(\"bopomsid\")) == 0) then debug_msg(\"no pump\");\n      end\n   end\n"; }
  /// Scenery the game only lets you look at: a click never reaches its script unless the prototype carries the "use" flag (0x800). Given at run time, so that a map already visited gets it too.
  /// The flag belongs to the prototype, not to one object: it is given for the map one enters and taken back for the others, so that the same scenery elsewhere stays what it was.
- public static readonly Dictionary<string,int[]> HandsOf=new Dictionary<string,int[]>{ ["ABRI47"]=new[]{55,56,171,173,421,553}, ["BOULON2"]=new[]{171,197,383,656}, ["RIVETS"]=new[]{368,383,904}, ["PROVID"]=new[]{450,1820}, ["BUNKER"]=new[]{18,38,77,383}, ["ZERO"]=new[]{77,450}, ["VISAVIS"]=new[]{383}, ["RELAIS"]=new[]{383}, ["EGLISE"]=new[]{383}, ["NEUFCENT"]=new[]{450}, ["PASENC"]=new[]{450}, ["BONENT"]=new[]{450} };
- public static readonly HashSet<int> Hands=new HashSet<int>(HandsOf.Values.SelectMany(z=>z)); static readonly int[] OnlyLooked={38,55,56,171,173,368,383,450,553,656,904};
+ public static readonly Dictionary<string,int[]> HandsOf=new Dictionary<string,int[]>{ ["ABRI47"]=new[]{55,56,171,173,421,553}, ["BOULON2"]=new[]{171,197,383,588,589,656}, ["RIVETS"]=new[]{368,383,904}, ["PROVID"]=new[]{450,1820}, ["BUNKER"]=new[]{18,38,77,383}, ["ZERO"]=new[]{77,450}, ["VISAVIS"]=new[]{383}, ["RELAIS"]=new[]{383}, ["EGLISE"]=new[]{383}, ["NEUFCENT"]=new[]{450}, ["PASENC"]=new[]{450}, ["BONENT"]=new[]{450} };
+ public static readonly HashSet<int> Hands=new HashSet<int>(HandsOf.Values.SelectMany(z=>z)); static readonly int[] OnlyLooked={38,55,56,171,173,368,383,450,588,589,553,656,904};
  public static string Usable(string pad,string map){ HandsOf.TryGetValue(map,out var here); here=here??new int[0]; string P(int n)=>(2<<24|n).ToString(); return string.Concat(here.Select(n=>pad+"set_proto_data("+P(n)+", 24, get_proto_data("+P(n)+", 24) bwor 2048);\n"))+string.Concat(OnlyLooked.Where(n=>!here.Contains(n)).Select(n=>pad+"set_proto_data("+P(n)+", 24, get_proto_data("+P(n)+", 24) bwand (bwnot 2048));\n")); }
  /// Every well answers when it is used. In a place already visited the old one is replaced, once, by one that has the script.
  static readonly Dictionary<string,(int x,int y,int pid)> Wells=new Dictionary<string,(int,int,int)>{ ["RIVETS"]=(118,132,383), ["VISAVIS"]=(132,103,383), ["RELAIS"]=(100,110,383), ["BUNKER"]=(102,120,383), ["EGLISE"]=(86,120,383), ["NEUFCENT"]=(134,106,450), ["PROVID"]=(95,94,450), ["PASENC"]=(86,112,450), ["BONENT"]=(110,117,450), ["ZERO"]=(76,136,450) };
@@ -1102,7 +1166,7 @@ public static partial class Make {
   t.E=2; int at=Near(m,2,g,122,68); int hx=BuildingGeometry.Hx(at), hy=BuildingGeometry.Hy(at); var trap=t.S(197,hx,hy,0,false); m.AttachObjectScript(trap,Index["BOTRAPP"]);
   // in the open, with no rock over it and a light beside it: the cave used to bury it under its boulders
   foreach(var o in m.Objects[2].Where(o=>o!=trap&&(o.Pid>>24)==2&&o.ScriptIndex<0&&Math.Abs(BuildingGeometry.Hx(o.Tile)-hx)<=3&&Math.Abs(BuildingGeometry.Hy(o.Tile)-hy)<=3).ToList()) m.RemoveObject(o); t.S(141,hx+1,hy,0,false); at=Near(m,2,g,130,66); var box=t.S(57,1,1); m.RemoveObject(box); box=t.S(171,BuildingGeometry.Hx(at),BuildingGeometry.Hy(at),0,false); m.AttachObjectScript(box,Index["BOINTER"]); t.S(141,128,65,0,false);
-  t.E=0; var well=t.S(383,80,94); m.AttachObjectScript(well,Index["BOPUITS"]);
+  t.E=0; var well=t.S(383,80,94); m.AttachObjectScript(well,Index["BOPUITS"]); foreach(var (p,x,y) in Presses) m.AttachObjectScript(m.Objects[0].First(o=>o.Pid==(2<<24|p)&&o.Tile==BuildingGeometry.Tile(x,y)),Index["BOPRESS"]);
   Hold(t,Person(t,0,s0,58,77,111,1,TEAM,"BOFERDI"),4);
   foreach(var (x,y,art) in new[]{(98,130,"nmvalt"),(94,131,"nfvalt"),(102,122,"nmvalt"),(80,124,"nfvalt"),(107,107,"nmvalt")}) Look(Person(t,0,s0,65,x,y,(x+y)%6,TEAM,"BOREFUG"),art);
   t.S(612,96,64,0,false); t.S(401,92,60); t.S(402,94,59); t.S(178,90,62); t.S(323,84,62);

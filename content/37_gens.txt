@@ -93,8 +93,9 @@ Dis, est-ce que quelqu'un a... Non, laisse. J'allais te demander si t'avais ente
 + accueil,retour
 - vide {$LISTE=1; $LISTE:=2; xp 300} J'ai vu une baraque vide, la dernière à gauche. Installez-vous. | I saw an empty shack, the last one on the left. Move in.
 ~ odile/odile_non 14 10 {$LISTE=1} Je pourrais parler de vous à la patronne de l'usine. | I could put in a word for you with the factory boss.
-~ presse/presse_non 13 -5 {$LISTE=1} [Aller voir cette presse, et la rendre moins dangereuse.] | [Go look at that press, and make it less dangerous.]
-- attendre {$LISTE=1; $LISTE:=4; xp 100} Attendez. A l'usine, quelqu'un finit toujours par crier. | Wait. At the factory, somebody always ends up screaming.
+- machine {$LISTE=1; &CRAN=0} Cette presse, elle a toujours été dangereuse ? | That press, was it always dangerous?
+- presse {$LISTE=1; &CRAN=1; $LISTE:=3; xp 300; karma 10} La presse a un cran de sécurité, et Odile embauche. | The press has a safety catch, and Odile's hiring.
+- attendre {$LISTE=1; $LISTE:=4; xp 100} Attendez. Quelqu'un finit toujours par crier. | Wait. At the factory, somebody always ends up screaming.
 - . {} Je vous souhaite bon courage. | Good luck.
 = liste
 C'est les gars de l'usine, avec leur nom, et à côté, c'est le nombre de doigts qui leur reste. C'est pas pour... Au début, je notais juste les prénoms, pour pouvoir leur dire bonjour. Et puis un jour, j'ai ajouté la colonne des doigts. Je sais même pas quand. | It's the factory guys, with their names, and next to that is the number of fingers they've got left. It's not so I can... At first I only wrote down their first names, so I could say good morning. And then one day I added the fingers column. I don't even know when.
@@ -121,13 +122,14 @@ Ca y est, je suis dans la baraque à Raymond. Ses bottes me vont. Y avait un pap
 ? {$LISTE=3} J'ai un lit à l'usine, alors j'ai déchiré ma liste. Sous ma tente, y a un autre type, maintenant. Il me dit bonjour tous les matins, très gentiment, et pendant ce temps-là, il regarde mes mains. Je lui en veux pas. Je lui apporte du pain. | I've got a bed at the factory, so I tore up my list. There's another fellow in my tent now. He says good morning to me every day, very nicely, and all the while he's looking at my hands. I don't hold it against him. I bring him bread.
 ? {$LISTE=4} J'attends toujours. Hier, quelqu'un a crié, et je me suis levé d'un coup. C'était de joie, il venait de gagner aux dés. J'ai été déçu toute la journée, et après, j'ai pas pu dormir. | I'm still waiting. Yesterday somebody screamed, and I jumped right up. It was for joy, he'd just won at dice. I was let down all day long, and afterward I couldn't sleep.
 - . {} Bonne continuation, Clovis. | Take care, Clovis.
-= presse {$LISTE:=3; xp 500; karma 10}
-Tu remets en place le cran de sécurité, que quelqu'un avait limé pour aller plus vite. Odile essaie la presse avec une carotte, et la carotte en ressort entière. Elle la regarde longtemps. "Il commence lundi, ton protégé. Mais ne parle de ce cran à personne, sinon, ils vont tous vouloir travailler moins vite." | You put back the safety catch, which somebody had filed off to go faster. Odile tests the press with a carrot, and the carrot comes out whole. She looks at it for a long time. "He starts Monday, that fellow of yours. But don't tell anybody about that catch, or they'll all want to work slower."
-- . {iq 0} [Manger la carotte.] | [Eat the carrot.]
-- . {iq 0} [Rapporter la carotte à Clovis.] | [Take the carrot back to Clovis.]
-= presse_non
-La presse se referme sur ta clé à molette et la coupe en deux. Odile ramasse les morceaux et les pèse, par habitude. "Bon", dit-elle. "D'ordinaire, ce n'est pas une clé que je ramasse." | The press closes on your wrench and cuts it in two. Odile picks up the pieces and weighs them, out of habit. "Well," she says. "Usually it isn't a wrench I'm picking up."
-- retour {iq 0} J'ai encore mes dix doigts, c'est le principal. | I've still got my ten fingers, that's the main thing.
+= machine
+Y avait un cran de sécurité, avant. Quelqu'un l'a limé, parce que ça ralentissait. C'est à l'usine de Dernier Boulon, sur les deux grosses presses. Moi, j'y connais rien en réparation. Et puis si elle attrapait plus personne... Non. J'ai rien dit. | There used to be a safety catch. Somebody filed it off, because it slowed things down. It's at the factory in Last Bolt, on the two big presses. Me, I don't know anything about repairs. And besides, if it didn't catch anybody anymore... No. I didn't say anything.
+- . {iq 0} J'irai la voir, cette presse. | I'll go and see that press.
+- retour {iq 0} Je n'y connais rien non plus. | I don't know anything about it either.
+= presse
+Elle attrape plus personne ? Et ils embauchent ? Il regarde sa liste, et il la plie en deux. "Un homme de plus... Alors j'aurais un lit parce qu'il y a du travail. Pas parce qu'il manque quelqu'un. J'avais jamais pensé que ça pouvait marcher dans ce sens-là." | It doesn't catch anybody anymore? And they're hiring? He looks at his list, and folds it in half. "One more man... So I'd get a bed because there's work. Not because somebody's missing. I never thought it could go in that direction."
+- . {iq 0} Vous commencez lundi. | You start Monday.
+- . {iq 0} Gardez vos dix doigts, Clovis. | Keep all ten fingers, Clovis.
 = recrue {$RECR:=2; $LISTE:=6; &CLORE:=1; xp 600; karma 10}
 "Un vrai lit ? Et il faut attendre que quelqu'un... Non ? Il est juste vide ?" Tu lui expliques où est le bunker, et que la Confrérie cherche des recrues. Il plie sa liste, et il ne sait pas où la mettre. "J'y vais ce soir. En arrivant, je dirai bonjour, et je demanderai rien d'autre." Il finit par te la tendre. "Tu veux bien la brûler ? Moi, j'y arrive pas." | "A real bed? And I have to wait for somebody to... No? It's just empty?" You explain to him where the bunker is, and that the Brotherhood is looking for recruits. He folds up his list, and he doesn't know where to put it. "I'll go tonight. When I get there I'll say good morning, and I won't ask for anything else." In the end he holds it out to you. "Would you burn it? I can't manage to."
 - . {} [La brûler devant lui.] | [Burn it in front of him.]

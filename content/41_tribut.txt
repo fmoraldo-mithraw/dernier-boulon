@@ -47,7 +47,7 @@ Il est accroupi derrière une caisse, et il ne crie pas le moindre compliment. "
 + ravit,ravit2
 - ravit_ok {c>=150; caps -150} Voilà cent cinquante dollars. Achetez votre brahmine. | Here's a hundred and fifty dollars. Buy your brahmin.
 - peaux {i276>=10; take 276 10} J'ai justement dix peaux de gecko. Les voilà. | As it happens I've got ten gecko pelts. Here they are.
-~ piege/chasse_non 17 0 {} [Suivre des traces de geckos, au sud, et en rapporter dix.] | [Follow some gecko tracks, to the south, and bring back ten.]
+- . {i276<10} Dix peaux de gecko, c'est entendu. Je vais les chercher. | Ten gecko pelts, understood. I'll go and find them.
 - . {} Je vais voir ce que je peux faire. | I'll see what I can do.
 = ravit_ok {&RAVIT:=2; xp 300; karma 10}
 Il ne crie rien du tout. Il compte les billets, et il les plie en quatre. "Lundi, quand la brahmine descendra, on sourira pour de vrai. Enfin, pas trop. Il ne faudrait pas qu'ils voient la différence, ils seraient capables de réclamer le même tous les mois." | He doesn't shout anything at all. He counts the bills and folds them in four. "On Monday, when the brahmin goes down, we'll smile for real. Well, not too much. They mustn't see the difference, or they might start demanding the same every month."
@@ -55,13 +55,6 @@ Il ne crie rien du tout. Il compte les billets, et il les plie en quatre. "Lundi
 = peaux {&RAVIT:=2; xp 500; karma 10}
 "COMME ILS SONT GRAS !" Il a compté les peaux deux fois, à l'ombre, le dos tourné aux tourelles. Puis, plus bas : "On va les bourrer avec du navet et les recoudre. Personne ne verra rien. Le Conseil prend ses repas dans le noir, pour économiser les ampoules." | "NICE AND FAT!" He counted the pelts twice, in the shade, with his back to the turrets. Then, lower: "We'll stuff them with turnip and sew them back up. Nobody will notice a thing. The Council takes its meals in the dark, to save on light bulbs."
 - retour {iq 0} Alors bon appétit au Conseil. | My compliments to the Council.
-= piege {&RAVIT:=2; xp 400; karma 5}
-Tu passes une nuit entière à plat ventre, derrière une butte. A l'aube, tu rentres au village avec dix geckos au bout d'une corde. Onésime sourit, puis il se touche la joue, l'air surpris. "C'est curieux", dit-il. "Quand c'est pour de vrai, ça ne tire pas du tout aux mêmes endroits." | You spend a whole night flat on your belly, behind a rise. At dawn you walk back into the village with ten geckos on the end of a rope. Onésime smiles, then he touches his cheek, looking surprised. "That's odd," he says. "When it's for real, it doesn't pull in the same places at all."
-- retour {iq 0} Alors gardez celui-là, et laissez reposer le sourire des tourelles. | Then keep that one, and give the smile for the turrets a rest.
-= chasse_non
-Tu reviens avec deux geckos et une morsure à la jambe. Onésime les compte, par politesse. "Il en faudrait dix, et il en manque huit. Et vous, il vous manque un morceau de mollet. Asseyez-vous donc, je vais chercher de l'eau." | You come back with two geckos and a bite on the leg. Onésime counts them, to be polite. "It would take ten, and we're eight short. And you, you're short a piece of calf. Do sit down, I'll go get some water."
-- ravit2 {} Et si on essayait autre chose ? | What if we tried something else?
-- . {} On verra ça plus tard. | We'll see about that later.
 = pillards {&DEMREL=0?1; &RELAIS=0?1; area $A_RL}
 Les caravanes qui viennent des Collines Perdues n'arrivent plus. Ce sont des pillards qui les arrêtent, les Coupe-Route, installés au Relais, très loin au sud-est. Et quand la Confrérie a faim, elle double le tribut. Elle n'ira pas se battre elle-même, son règlement l'interdit pour si peu. Alors c'est nous qui payons. Si vous pouviez faire quelque chose, on se cotiserait. | The caravans from Lost Hills aren't getting through anymore. Raiders are stopping them, the Roadcutters, who've set up at the Relay, very far to the southeast. And when the Brotherhood gets hungry, it doubles the tribute. It won't go and fight them itself, its regulations forbid it over so little. So we're the ones who pay. If you could do something, we'd all chip in.
 - . {&RELAIS=1} J'irai voir ce qui se passe à ce Relais. | I'll go see what's happening at this Relay.
@@ -120,21 +113,22 @@ C'est toujours ce joint. Hier, j'ai essayé d'en faire un avec du pain. Ca a ten
 ? {&JOINT=3} Colas m'a fait dire qu'il avait trouvé un joint, et qu'il vous l'avait donné pour moi. Je ne l'ai pas reçu. Il a dû se perdre en route. Ces petites choses-là, ça se perd facilement. | Colas sent word to me that he'd found a gasket, and that he'd given it to you for me. I never got it. It must have gotten lost on the way. Little things like that are easy to lose.
 % Vous vouliez savoir autre chose ? Asseyez-vous, si vous voulez. | Was there something else you wanted to know? Sit down, if you like.
 + accueil,retour
-~ repare/repare_non 13 0 {&PUITS=1} [Tailler un joint dans la semelle de ta botte.] | [Cut a gasket out of the sole of your boot.]
+- cuir {&PUITS=1} Et avec du cuir ? La semelle d'une botte, par exemple ? | What about leather? The sole of a boot, say?
 - fils {&FILS=0} Vous regardez souvent du côté du bunker, on dirait. | You seem to look at the bunker a lot.
 - fils2 {&FILS=2} J'ai vu votre fils, au bunker. Il m'a donné une réponse pour vous. | I saw your son, in the bunker. He gave me an answer for you.
 - joint_colas {&PUITS=1; &JOINT=1; &JOINT:=2; &PUITS:=3; xp 400; karma 10} Voilà un joint pour votre pompe. C'est Colas qui vous l'envoie. | Here's a gasket for your pump. Colas sent it.
-- joint {&PUITS=1; x(&GRILLE == 3 or &DOCTR == 1); &JOINT!=1} Je connais une scribe, Ysolde, qui m'en donnera un. [Aller le chercher.] | I know a scribe, Ysolde, who'll give me one. [Go and get it.]
+- ysolde {&PUITS=1; &JOINTY=0; x(&GRILLE == 3 or &DOCTR == 1); &JOINT!=1} Je connais une scribe, Ysolde, qui m'en donnera peut-être un. | I know a scribe, Ysolde, who might give me one.
+- joint {&PUITS=1; &JOINTY=1; &JOINTY:=2} Ysolde m'a donné un joint pour vous. Un vrai. | Ysolde gave me a gasket for you. A real one.
 - . {} Je vous souhaite bon courage. | Good luck.
-= repare {&PUITS:=2; xp 300; karma 10}
-Ca tient. L'eau qui monte est brune, puis un peu moins brune, puis presque claire. Léonard boit dans ses mains, les yeux fermés. "Elle a un goût de cuir. Ca ne fait rien, elle est fraîche. Je vais aller chercher les petits." | It holds. The water comes up brown, then a little less brown, then almost clear. Léonard drinks from his hands, his eyes closed. "It tastes of leather. That doesn't matter, it's cool. I'll go get the little ones."
-- retour {iq 0} A votre santé. | Your health.
-= repare_non
-La semelle se déchire en deux. Il te reste une botte et demie, et Léonard te regarde avec l'air de quelqu'un qui a déjà essayé. | The sole tears in two. You've got a boot and a half left, and Léonard looks at you like somebody who's already tried it.
-- retour {} [Remettre ce qui reste de ta botte.] | [Put what's left of your boot back on.]
-- . {} On réessaiera plus tard. | We'll try again later.
+= cuir
+Du cuir... Oui, ça tiendrait peut-être. Moi, je n'ai que des sandales, et mes mains tremblent trop pour tailler droit. La pompe est là, sur le puits. Si vous vous y connaissez un peu en réparation, essayez. Au pire, vous boiterez. | Leather... Yes, that might hold. Me, I only have sandals, and my hands shake too much to cut straight. The pump's right there, on the well. If you know a bit about repairs, try it. At worst, you'll limp.
+- . {iq 0} Je vais regarder cette pompe. | I'll take a look at that pump.
+- retour {iq 0} Je tiens à mes bottes. | I'm fond of my boots.
+= ysolde
+Une scribe qui donne quelque chose ? Je n'ai jamais vu ça. Mais je veux bien y croire. Je vous attends ici. De toute façon, je suis toujours ici. | A scribe who gives something away? I've never seen that. But I'm willing to believe it. I'll wait for you here. I'm always here, anyway.
+- . {iq 0} Je reviens avec un joint. | I'll be back with a gasket.
 = joint {&PUITS:=3; xp 400}
-Ysolde te donne un vrai joint, tout neuf, avec son étiquette : "Pièce 0077. Ne pas utiliser." Léonard lit l'étiquette, puis il pose le joint. L'eau monte, tout de suite claire. "Dites-lui merci", dit-il. "Dites-lui aussi que j'ai fait le contraire de ce qui était écrit. Je pense que ça ne la fâchera pas." | Ysolde gives you a real gasket, brand new, with its label: "Item 0077. Do not use." Léonard reads the label, then fits the gasket. The water comes up, clear right away. "Tell her thank you," he says. "Tell her I did the opposite of what it said, too. I don't think she'll mind."
+Le joint est tout neuf, et il a gardé son étiquette : "Pièce 0077. Ne pas utiliser." Léonard lit l'étiquette, puis il pose le joint. L'eau monte, tout de suite claire. "Dites-lui merci", dit-il. "Dites-lui aussi que j'ai fait le contraire de ce qui était écrit. Je pense que ça ne la fâchera pas." | The gasket is brand new, and it still has its label: "Item 0077. Do not use." Léonard reads the label, then fits the gasket. The water comes up, clear right away. "Tell her thank you," he says. "Tell her I did the opposite of what it said, too. I don't think she'll mind."
 - retour {iq 0} Je crois même que ça lui fera plaisir. | I think she'll be glad, actually.
 = fini
 Elle marche. Je n'ai plus de raison de venir, mais je viens quand même tous les matins. J'ai pris l'habitude de m'asseoir ici. On voit bien la porte du bunker. | It works. I don't have a reason to come anymore, but I still come every morning. I've gotten used to sitting here. You get a good view of the bunker door.
