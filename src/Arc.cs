@@ -799,7 +799,7 @@ public static partial class Make {
   // The Zero: a couple, a family of three, two houses nobody wanted.
   Man(q[1],"BOZERO",VILLAGE,(85,91,"nmpeas"),(65,119,"nmbpea")); Woman(q[1],"BOZERO",VILLAGE,(87,92,"nfpeas"),(67,121,"nfbrlp")); Kids(q[1],VILLAGE,(68,118)); P(q[1],63,84,94,"BOGEDEO","nmoldd"); foreach(var (x,y,a,who) in new[]{(92,99,"nmbrlp","BOCASIM"),(95,100,"nmpeas","BOCORDE"),(94,97,"nmlthr","BOCORDE")}){ var o=Person(q[1],0,q[1].M.EnteringTile,65,x,y,4,236,who); Look(o,a); Hold(q[1],o,5); } Beasts(q[1],DOG,(76,107));
   // Providence: the hall is full, three men share a house, and the house of Lazare, who was driven out, stays empty.
-  Man(v[1],"BOPROVH",VILLAGE,(103,84,"nmfatt"),(99,81,"nmbsnp"),(110,97,"nmoldd"),(77,118,"nmbpea"),(80,119,"nmmyrn"),(90,98,"nmbsnp")); Kids(v[1],VILLAGE,(98,97),(100,98)); P(v[1],66,110,94,"BOHONOR","nfpeas");
+  Man(v[1],"BOPROVH",VILLAGE,(103,84,"nmfatt"),(99,81,"nmbsnp"),(110,97,"nmoldd"),(77,118,"nmbpea"),(80,119,"nmfatt"),(90,98,"nmbsnp")); Kids(v[1],VILLAGE,(98,97),(100,98)); P(v[1],66,110,94,"BOHONOR","nfpeas");
   // The Not-Yets: three sleep in one shack by turns, the others wait in line.
   Man(q[2],"BOPASE",VILLAGE,(102,109,"nmpeas"),(125,86,"nmbpea")); Woman(q[2],"BOPASE",VILLAGE,(102,112,"nfbrlp"),(123,84,"nfpeas")); Kids(q[2],VILLAGE,(126,83)); P(q[2],65,102,94,"BOPLACI","nmoldd");
   // Tribute, around the bunker: families in the shacks and the tents, children, a dog, the geckos in their pen; and the Roadcutters who sit there once the bunker has fallen.
