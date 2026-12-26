@@ -41,6 +41,7 @@ public static class Quarters {
   Many(t,true,(383,118,132));
   // The lot of two tents is wider than the ground left of the houses: the pale one, half off the map, goes down to the empty corner.
   foreach(var o in t.M.Objects[0].Where(o=>o.Tile>=0&&((o.Pid>>24)==2||(o.Pid>>24)==3||(o.Pid>>24)==0)&&(o.Pid&0xffffff)!=344&&!Town.Art(o).StartsWith("black")).ToList()){ int x=BuildingGeometry.Hx(o.Tile),y=BuildingGeometry.Hy(o.Tile); if(x>=44&&x<=59&&y>=78&&y<=97) o.Tile=H(x-2,y+32); }
+  for(int x=42;x<=62;x+=2) for(int y=78;y<=98;y+=2){ int a=Sq(x,y),b=Sq(x-2,y+32); uint roof=t.M.Tiles[0][a]>>16; if((roof&0xFFF)<=1) continue; t.M.Tiles[0][b]=t.M.Tiles[0][b]&0xFFFF|roof<<16; t.M.Tiles[0][a]=t.M.Tiles[0][a]&0xFFFF|0x10000; }   // its roof goes with it
   return t; }
 
  // ---- Loggerheads: the dead end where the road stops

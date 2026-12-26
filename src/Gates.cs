@@ -3,37 +3,56 @@ using System; using System.IO; using System.Linq; using System.Collections.Gener
 /// A town of the game (the Den, Klamath, Modoc) only has them where a road leaves it: the others are taken away here. What stopped the player
 /// behind them, a ring of unseen blocks (scenery 344), belongs to DESERT3 and stays, so the edge is closed everywhere else.
 public static class Gates {
- public class Out { public int X,Y,N,In; public string To; public int AX,AY,Turn; }   // the N grids nearest to X,Y; to the world map, or to AX,AY of the map To
+ public class Out { public char Side; public int X,Y,In; public string To; public int AX,AY,Turn; }   // the patch on that side of the map (Left, Right, Top, Bottom), centred on X,Y; to the world map, or to AX,AY of the map To
  public class Place { public int SX,SY,Turn,CX,CY; public Out[] Outs; }             // where one arrives from the world map, and where the car stands
- static Out World(int x,int y,int n)=>new Out{X=x,Y=y,N=n}; static Out Way(int x,int y,int n,string to,int ax,int ay,int turn,int inside=0)=>new Out{X=x,Y=y,N=n,To=to,AX=ax,AY=ay,Turn=turn,In=inside};
+ static Out World(char side,int x,int y)=>new Out{Side=side,X=x,Y=y}; static Out Way(char side,int x,int y,string to,int ax,int ay,int turn,int inside=0)=>new Out{Side=side,X=x,Y=y,To=to,AX=ax,AY=ay,Turn=turn,In=inside};
  static Place P(int sx,int sy,int turn,int cx,int cy,params Out[] outs)=>new Place{SX=sx,SY=sy,Turn=turn,CX=cx,CY=cy,Outs=outs};
  // The engine reads the number of the hex the player left by again while it loads the next map: if there is a grid on it there too, it takes
- // it for a new exit and forgets where to put him. So a grid never has the number of a grid of the map it leads to: those of the Zero stand two hexes further in.
+ // it for a new exit and forgets where to put him. So a grid never has the number of a grid of the map it leads to: Patch moves those hexes to the nearest number that is free there.
  public static readonly Dictionary<string,Place> Of=new Dictionary<string,Place>{
-  {"BOULON2",P(56,103,1,62,107,World(43,104,20),World(145,97,20),Way(72,143,16,"RIVETS",104,53,3))},
-  {"BONENT",P(57,103,1,66,104,World(43,104,20),World(145,97,20))},
-  {"VISAVIS",P(57,103,1,60,109,World(43,104,20),Way(145,97,20,"ZERO",56,106,1))},
-  {"PROVID",P(57,103,1,63,105,World(44,103,16),World(142,102,16),Way(112,45,16,"PASENC",88,140,0))},
-  {"PEAGE",P(57,103,1,59,116,World(43,104,20),World(145,97,20))},
-  {"RIVETS",P(98,146,0,104,140,World(99,157,24),Way(102,41,22,"BOULON2",72,132,0))},
-  {"ZERO",P(53,121,0,55,115,World(46,131,18),Way(43,104,20,"VISAVIS",133,99,4,2))},
-  {"PASENC",P(63,92,1,52,107,World(50,94,18),Way(84,150,18,"PROVID",112,57,3))},
-  {"BUNKER",P(48,117,1,56,120,World(34,118,20))},
-  {"NEUFCENT",P(60,98,1,66,104,World(47,99,20),World(145,96,18))},
-  {"RELAIS",P(50,122,1,58,126,World(35,124,24),World(130,119,20))},
-  {"AVANT",P(56,107,1,62,110,World(42,107,20),World(140,104,20))},
-  {"EGLISE",P(52,113,1,56,118,World(40,110,20))}};
+  {"BOULON2",P(56,103,1,62,107,World('L',43,104),World('R',145,97),Way('B',66,141,"RIVETS",104,53,3))},
+  {"BONENT",P(57,103,1,66,104,World('L',43,104),World('R',145,97))},
+  {"VISAVIS",P(57,103,1,60,109,World('L',43,104),Way('R',145,97,"ZERO",56,106,1))},
+  {"PROVID",P(57,103,1,63,105,World('L',44,103),World('R',142,102),Way('T',112,45,"PASENC",92,134,0))},
+  {"PEAGE",P(57,103,1,59,116,World('L',43,104),World('R',145,97))},
+  {"RIVETS",P(102,138,0,104,128,World('B',93,154),Way('T',102,41,"BOULON2",74,126,0))},
+  {"ZERO",P(55,116,0,59,108,World('B',42,130),Way('L',43,104,"VISAVIS",131,99,4,2))},
+  {"PASENC",P(63,92,1,53,111,World('L',50,94),Way('B',84,150,"PROVID",112,57,3))},
+  {"BUNKER",P(48,117,1,56,120,World('L',38,112))},
+  {"NEUFCENT",P(60,98,1,66,104,World('L',47,99),World('R',145,96))},
+  {"RELAIS",P(50,122,1,58,126,World('L',37,115),World('R',130,119))},
+  {"AVANT",P(56,107,1,62,110,World('L',42,107),World('R',140,104))},
+  {"EGLISE",P(52,113,1,56,118,World('L',40,110))}};
  public static int Car(string map){ var p=Of[map]; return Town.H(p.CX,p.CY); }
  static string Key(string map)=>Path.GetFileNameWithoutExtension(map).ToUpperInvariant();
  static float Far(int a,int b){ MapScenePainter.HexCenter(a,out float ax,out float ay); MapScenePainter.HexCenter(b,out float bx,out float by); return (ax-bx)*(ax-bx)+(ay-by)*(ay-by); }
- /// Takes away every grid that is not at the end of a road, and sets where the others lead. Run before Fabien's retouches, which have the last word.
- public static void Apply(FalloutMap m,string map){ if(!Of.TryGetValue(Key(map),out var p)) return; var all=m.Objects[0].Where(o=>PidUtil.IsExitGrid(o.Pid)).ToList(); var ring=all.Where(o=>o.Data[1]==-2).ToList(); var keep=new HashSet<MapObject>();
-  foreach(var w in p.Outs){ int at=Town.H(w.X,w.Y); foreach(var o in ring.Where(o=>!keep.Contains(o)).OrderBy(o=>Far(o.Tile,at)).Take(w.N)){ keep.Add(o); if(w.In>0) o.Tile=Town.H(BuildingGeometry.Hx(o.Tile)+w.In,BuildingGeometry.Hy(o.Tile)); if(w.To!=null){ o.Data[1]=Number[w.To]; o.Data[2]=Town.H(w.AX,w.AY); o.Data[3]=0; o.Data[4]=w.Turn; } } }
-  foreach(var o in all) if(!keep.Contains(o)) m.RemoveObject(o);
+ // ---- the shape of the patches: those of the game's own towns, one for each side of the map. A trapezium several rows deep, its long side on the edge, its two short sides
+ // slanting; each side has its own picture. Orange (ext2grd1 to 8) leads to the world map, green (exitgrd1 to 8) to another map of the same town.
+ static readonly Dictionary<char,(string map,int x0,int y0,int x1,int y1)> Models=new Dictionary<char,(string,int,int,int,int)>{['L']=("BROKEN1.MAP",27,76,41,99),['R']=("KLADWTWN.MAP",133,117,145,137),['B']=("MODMAIN.MAP",35,129,60,145),['T']=("MODMAIN.MAP",126,45,153,57)};
+ static Dictionary<string,int> looks;   // picture -> fid
+ static int Look(string art){ if(looks==null){ looks=new Dictionary<string,int>(); foreach(string n in new[]{"BROKEN1.MAP","KLADWTWN.MAP","MODMAIN.MAP","DENBUS1.MAP","DENBUS2.MAP"}) foreach(var o in T.Map(n).Objects[0].Where(o=>PidUtil.IsExitGrid(o.Pid))) looks[Town.Art(o)]=o.Fid; } return looks[art]; }
+ static float X(int t){ MapScenePainter.HexCenter(t,out float x,out _); return x; } static float Y(int t){ MapScenePainter.HexCenter(t,out _,out float y); return y; }
+ /// The hexes of a patch: the model of that side, its outer row near the last hexes one can walk on, its middle at the given place, then that outer row again and again
+ /// up to the edge of the map (Fabien: the zone goes right to the end of its side, with no strip of ground behind it).
+ static List<(int tile,MapObject like)> Lay(Out w){ var (map,x0,y0,x1,y1)=Models[w.Side]; var model=T.Map(map).Objects[0].Where(o=>PidUtil.IsExitGrid(o.Pid)&&BuildingGeometry.Hx(o.Tile)>=x0&&BuildingGeometry.Hx(o.Tile)<=x1&&BuildingGeometry.Hy(o.Tile)>=y0&&BuildingGeometry.Hy(o.Tile)<=y1).GroupBy(o=>o.Tile).Select(g=>g.First()).ToList();
+  bool flat=w.Side=='T'||w.Side=='B'; Func<int,float> across=flat?Y:X, along=flat?X:Y; int at=Town.H(w.X,w.Y); bool low=across(at)<across(Town.H(97,97)); float line=across(w.Side=='L'?Town.H(44,103):w.Side=='R'?Town.H(145,97):w.Side=='T'?Town.H(101,40):Town.H(64,140)), push=flat?36:72; line+=low?-push:push;
+  float mid=(model.Min(o=>along(o.Tile))+model.Max(o=>along(o.Tile)))/2; int first=model.OrderBy(o=>(low?1:-1)*across(o.Tile)).ThenBy(o=>Math.Abs(along(o.Tile)-mid)).First().Tile;
+  int Move(int t,int dx,int dy)=>Town.H(BuildingGeometry.Hx(t)+dx,BuildingGeometry.Hy(t)+dy); var best=(d:float.MaxValue,dx:0,dy:0); int bx=w.X-BuildingGeometry.Hx(first), by=w.Y-BuildingGeometry.Hy(first);
+  for(int dx=bx-14;dx<=bx+14;dx++) if((dx&1)==0) for(int dy=by-14;dy<=by+14;dy++){ int t=Move(first,dx,dy); float a=Math.Abs(across(t)-line)*3+Math.Abs(along(t)-(along(at)+along(first)-mid)); if(a<best.d) best=(a,dx,dy); }
+  var made=model.Select(o=>(tile:Move(o.Tile,best.dx+w.In,best.dy),like:o)).ToList(); var taken=made.Select(z=>z.tile).ToHashSet();
+  float far=low?made.Min(z=>across(z.tile)):made.Max(z=>across(z.tile)); var outer=made.Where(z=>Math.Abs(across(z.tile)-far)<(flat?30:50)).ToList(); var (ox,oy)=w.Side=='L'?(-2,-1):w.Side=='R'?(2,1):w.Side=='T'?(2,-3):(-2,3);
+  for(int k=1;k<=4;k++) foreach(var z in outer){ int t=Move(z.tile,ox*k,oy*k); if(taken.Add(t)) made.Add((t,z.like)); } return made; }
+ static List<MapObject> Patch(FalloutMap m,Out w){ var avoid=new HashSet<int>(); if(w.To!=null) foreach(var z in Of[w.To].Outs) avoid.UnionWith(Lay(z).Select(q=>q.tile));   // see the note above Of
+  uint Floor(int t)=>m.Tiles[0][BuildingGeometry.SquareOf(BuildingGeometry.Hx(t),BuildingGeometry.Hy(t))]&0xFFFF; uint black=Floor(Town.H(20,40)); var made=new List<MapObject>();
+  var lay=Lay(w); var used=lay.Select(z=>z.tile).ToHashSet(); foreach(var (t0,o) in lay){ int t=t0; if(avoid.Contains(t)){ t=Enumerable.Range(1,3).SelectMany(r=>HexLattice.Disc(t0,r)).FirstOrDefault(z=>!avoid.Contains(z)&&!used.Contains(z)); used.Add(t); } if(t==0||Floor(t)==black||!T.Db.TryGet(o.Pid,out var p)) continue; var g=MapObjectFactory.CreateFromProto(m,p,t,0,0,false); string art=Town.Art(o); g.Fid=Look((w.To==null?"ext2grd":"exitgrd")+art[art.Length-1]); g.Flags=o.Flags; g.Frame=o.Frame;
+   g.Data[1]=w.To==null?-2:Number[w.To]; g.Data[2]=w.To==null?-1:Town.H(w.AX,w.AY); g.Data[3]=0; g.Data[4]=w.To==null?-1:w.Turn; m.Objects[0].Add(g); made.Add(g); } return made; }
+ /// Takes the whole orange ring away and lays the patches at the end of the roads. Run before Fabien's retouches, which have the last word.
+ public static void Apply(FalloutMap m,string map){ if(!Of.TryGetValue(Key(map),out var p)) return; var all=m.Objects[0].Where(o=>PidUtil.IsExitGrid(o.Pid)).ToList(); int n=0;
+  foreach(var o in all) m.RemoveObject(o); foreach(var w in p.Outs) n+=Patch(m,w).Count;
   // what a lot or a garden has laid beyond the painted ground
   uint Floor(int t)=>m.Tiles[0][BuildingGeometry.SquareOf(BuildingGeometry.Hx(t),BuildingGeometry.Hy(t))]&0xFFFF; uint black=Floor(Town.H(20,40));
   foreach(var o in m.Objects[0].Where(o=>o.Tile>=0&&(o.Pid>>24)==2&&Floor(o.Tile)==black&&!System.Text.RegularExpressions.Regex.IsMatch(Town.Art(o),"^(block|black|wallblk)")).ToList()) m.RemoveObject(o);
-  m.EnteringTile=Town.H(p.SX,p.SY); m.EnteringElevation=0; m.EnteringRotation=p.Turn; Console.WriteLine($"acces {map}: {keep.Count} grilles gardees sur {all.Count}"); }
+  m.EnteringTile=Town.H(p.SX,p.SY); m.EnteringElevation=0; m.EnteringRotation=p.Turn; Console.WriteLine($"acces {map}: {n} grilles en {p.Outs.Length} plaques, au lieu de {all.Count}"); }
  public static readonly Dictionary<string,int> Number=new Dictionary<string,int>();
  // ---- the car, laid as the game's macro Create_Car does: a ring of unseen blocks, and the trunk
  static int Dir(int t,int r,int n=1){ int[,] d={{-1,199,200,201,1,-200},{-201,-1,200,1,-199,-200}}; for(int i=0;i<n;i++) t+=d[(t%200)&1,r]; return t; }
@@ -56,14 +75,16 @@ public static class Gates {
   double near=grids.Where(o=>o.Data[1]==-2).Select(o=>Math.Sqrt(Far(o.Tile,start))/32).DefaultIfEmpty(99).Min(); Console.WriteLine($"  {map} arrivee {S(start)} a {near:0.0} cases d'une sortie"); if(!View(m).Contains(start)) Console.WriteLine("!!! "+map+" arrivee "+S(start)+" hors du cadre de defilement"); if(near<3||near>16) Console.WriteLine("!!! "+map+" arrivee trop pres ou trop loin de la sortie");
   uint Floor(int t)=>m.Tiles[0][BuildingGeometry.SquareOf(BuildingGeometry.Hx(t),BuildingGeometry.Hy(t))]&0xFFFF; uint black=Floor(Town.H(20,40)); var dark=walk.Where(t=>Floor(t)==black).ToList(); if(dark.Count>0) Console.WriteLine("  "+map+" cases noires accessibles "+dark.Count+": "+string.Join(" ",dark.Take(12).Select(S)));
   // The orange ring of DESERT3 is a rectangle on the screen: whatever stands beyond it cannot be reached, and is hardly seen.
-  float X(int t){ MapScenePainter.HexCenter(t,out float ax,out _); return ax; } float Y(int t){ MapScenePainter.HexCenter(t,out _,out float ay); return ay; } float l=X(Town.H(44,103)),r=X(Town.H(145,97)),u=Y(Town.H(101,40)),d=Y(Town.H(64,140)); if(l>r) (l,r)=(r,l); if(u>d) (u,d)=(d,u);
+  float l=X(Town.H(44,103)),r=X(Town.H(145,97)),u=Y(Town.H(101,40)),d=Y(Town.H(64,140)); if(l>r) (l,r)=(r,l); if(u>d) (u,d)=(d,u);
   var off=m.Objects[0].Where(o=>o.Tile>=0&&(o.Pid>>24)!=5&&(X(o.Tile)<l-20||X(o.Tile)>r+20||Y(o.Tile)<u-20||Y(o.Tile)>d+20)).Where(o=>!System.Text.RegularExpressions.Regex.IsMatch(Town.Art(o),"^(block|black|wallblk|weed|tree|bush|ro[ck]|grass|eggs)")).ToList(); if(off.Count>0) Console.WriteLine("  "+map+" objets hors de la carte "+off.Count+": "+string.Join(" ",off.GroupBy(Town.Art).Take(14).Select(z=>z.Key+"x"+z.Count()+"@"+S(z.First().Tile))));
   // for the test games "sorties" and "voiture": map, arrival, car, then one grid of each way out and where it leads
-  if(Number.Count>0) File.AppendAllText("work/acces.txt",Key(map)+" "+Number[Key(map)]+" "+start+" "+Town.H(p.CX,p.CY)+string.Concat(p.Outs.Select(w=>{ int at=Town.H(w.X,w.Y); var o=grids.Where(z=>z.Data[1]==(w.To==null?-2:Number[w.To])).OrderBy(z=>Far(z.Tile,at)).First(); return " | "+o.Tile+" "+o.Data[1]+" "+o.Data[2]; }))+"\n");
+  if(!quiet&&Number.Count>0) File.AppendAllText("work/acces.txt",Key(map)+" "+Number[Key(map)]+" "+start+" "+Town.H(p.CX,p.CY)+string.Concat(p.Outs.Select(w=>{ int at=Town.H(w.X,w.Y); var o=grids.Where(z=>z.Data[1]==(w.To==null?-2:Number[w.To])).OrderBy(z=>Far(z.Tile,at)).First(); return " | "+o.Tile+" "+o.Data[1]+" "+o.Data[2]; }))+"\n");
   int car=Town.H(p.CX,p.CY); string why=Bad(m,car,b,walk,start); if(why==null){ Console.WriteLine("  "+map+" voiture "+S(car)+" bien placee"); return; }
   var ok=Enumerable.Range(1,14).SelectMany(r=>HexLattice.Disc(car,r)).Distinct().Where(t=>Bad(m,t,b,walk,start)==null).Take(8).Select(S); Console.WriteLine("!!! "+map+" voiture "+S(car)+": "+why+" ; libre : "+string.Join(" ",ok)); }
  /// ./build.sh acces [maps...] : the same checks on the maps already built, without building them again.
- public static void Again(string[] names){ var all=new Dictionary<string,FalloutMap>(); foreach(string n in names.Length>0?names:Of.Keys.ToArray()){ var m=T.Map(n+".MAP"); m.EnteringTile=Town.H(Of[n].SX,Of[n].SY); all[n]=m; Check(m,n); } if(all.Count==Of.Count){ foreach(var (n,p) in Of) foreach(var w in p.Outs.Where(w=>w.To!=null)) Number[w.To]=all[n].Objects[0].First(o=>PidUtil.IsExitGrid(o.Pid)&&o.Data[1]>0).Data[1]; Arrivals(all); } }
+public static void Again(string[] names){ foreach(string l in File.ReadAllLines("work/acces.txt")){ var z=l.Split(' '); Number[z[0]]=int.Parse(z[1]); } var all=new Dictionary<string,FalloutMap>(); quiet=true;
+  foreach(string n in names.Length>0?names:Of.Keys.ToArray()){ var m=T.Map(n+".MAP"); Apply(m,n); all[n]=m; Check(m,n); if(names.Length>0) T.Whole(m,0,"work/shots/acces_"+n+".png",1600,1000); } if(all.Count==Of.Count) Arrivals(all); }
+ static bool quiet;   // checks only: the file for the test games is left as it is
  /// Whether somebody arriving on foot from the next map stands on free ground, beside the way back.
  public static void Arrivals(Dictionary<string,FalloutMap> maps){ foreach(var (from,p) in Of) foreach(var w in p.Outs.Where(w=>w.To!=null)){ var m=maps[w.To]; int at=Town.H(w.AX,w.AY); var b=CaveCheck.Blocked(m,0,T.Db); var walk=CaveCheck.Walk(m.EnteringTile,b); double back=m.Objects[0].Where(o=>PidUtil.IsExitGrid(o.Pid)&&o.Data[1]==Number[from]).Select(o=>Math.Sqrt(Far(o.Tile,at))/32).DefaultIfEmpty(99).Min();
    var there=m.Objects[0].Where(o=>PidUtil.IsExitGrid(o.Pid)).Select(o=>o.Tile).ToHashSet(); int same=maps[from].Objects[0].Count(o=>PidUtil.IsExitGrid(o.Pid)&&o.Data[1]==Number[w.To]&&there.Contains(o.Tile)); if(same>0) Console.WriteLine($"!!! passage {from} -> {w.To}: {same} grilles ont le numero d'une grille de {w.To}");
