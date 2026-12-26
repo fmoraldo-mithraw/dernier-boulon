@@ -2,6 +2,9 @@
 # Copie le mod dans le jeu. L'ancienne version est gardee a cote, sous un nom date.
 # Usage : ./install.sh "/mnt/c/Program Files (x86)/Steam/steamapps/common/Fallout 2"
 set -e; cd "$(dirname "$0")"; GAME="${1:-$FALLOUT2_DIR}"; M="$GAME/mods"; [ -f "$M/mods_order.txt" ] || { echo "Dossier de Fallout 2 ?"; exit 1; }
+# Les meubles deplaces a la main dans SHELTER (cartes du dossier mods) sont d'abord releves dans retouches/ : s'il y en a, refabriquer avant d'installer.
+if [ -d work/installe ] && [ -d "$M/dernier_boulon/maps" ]; then n=$(./bin/Debug/net8.0/town retouches "$M/dernier_boulon/maps" | tee /dev/stderr | grep -o '^[0-9]* retouche' | grep -o '^[0-9]*' || true); [ "${n:-0}" = 0 ] || { echo "Des retouches faites dans SHELTER viennent d'etre relevees : refaire ./build.sh, puis ./install.sh."; exit 2; }; fi
 [ -d "$M/dernier_boulon" ] && { mkdir -p "$GAME/_anciens_mods"; mv "$M/dernier_boulon" "$GAME/_anciens_mods/dernier_boulon_$(date +%Y%m%d_%H%M%S)"; }
 cp -r work/game/mods/dernier_boulon "$M/"; grep -q '^dernier_boulon' "$M/mods_order.txt" || printf '\r\ndernier_boulon\r\n' >> "$M/mods_order.txt"
+rm -rf work/installe; mkdir -p work/installe; cp work/game/mods/dernier_boulon/maps/*.[mM][aA][pP] work/installe/; printf '%s' "$GAME" > work/installe/jeu.txt   # la reference pour les prochaines retouches
 echo "Installe."
