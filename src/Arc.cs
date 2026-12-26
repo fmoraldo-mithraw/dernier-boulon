@@ -107,7 +107,7 @@ end
  static readonly string[] Newest={"BOSAS","BOEDMEE","BOOCTAV","BOANICE","BOLEONI","BOCLOVI","BOHECTO","BOHERMI","BOHONOR","BOURSUL","BOPLACI","BONARCI","BOGEDEO","BOYSOLD","BORECLA","BOINSTR","BORECRU"}; static readonly List<Talker> last=new List<Talker>(), last2=new List<Talker>();
  /// Talkers that came after the Relay: registered after its map script and its crowds, for good.
  /// Talkers that came after the door of the armoury (registered after it, for good).
- static readonly string[] Newest3={"BOHORAC","BOCLEME","BOTIBER"}; static readonly List<Talker> last3=new List<Talker>();
+ static readonly string[] Newest3={"BOHORAC","BOCLEME","BOTIBER","BOGASTO","BOGINET"}; static readonly List<Talker> last3=new List<Talker>();
  static readonly string[] Newest2={"BOONESI","BOLEONA","BOCARMI","BOROSAL","BOPERPE"};
  /// The bunker has fallen to the Roadcutters.
  static string Fall=>"("+Dsl.Sg("RELAIS")+" == 6 or "+Dsl.Sg("RELAIS")+" == 7 or "+Dsl.Sg("RELAIS")+" >= 10)";
@@ -749,6 +749,9 @@ public static partial class Make {
   Man(q[3],"BOCOUP2",235,(98,100,"nmlthr"),(104,102,"hmlthr"),(92,104,"nmlthr"),(110,104,"hmmetl"));
   // Nine Hundred: couples of a hundred and sixty-four years, three who share, and the houses of those still waiting in line.
   foreach(var (x,y,pid) in new[]{(136,121,159),(141,120,179),(109,87,179),(111,88,159),(110,86,258),(73,123,179),(75,124,159),(114,124,179),(132,104,159)}) P(q[4],pid,x,y,"BONEUF",null); P(q[4],159,69,87,"BOHECTO",null); P(q[4],258,71,89,"BOHERMI",null);
+  // The two bars: the Last Glass at Last Bolt, the Bicentennial at Nine Hundred. Each keeper has a stock, and two regulars.
+  { var o=Person(home,0,home.M.EnteringTile,65,140,117,3,TEAM,"BOGASTO"); Look(o,"nmbrlp"); home.Item(o,124,8); home.Item(o,125,5); home.Item(o,106,4); Man(home,"BOHABIT",TEAM,(128,122,"nmpeas"),(132,124,"nmbpea"));
+    o=Person(q[4],0,q[4].M.EnteringTile,258,148,109,3,VILLAGE,"BOGINET"); q[4].Item(o,124,6); q[4].Item(o,125,6); q[4].Item(o,106,6); P(q[4],159,137,114,"BONEUF",null); P(q[4],179,139,117,"BONEUF",null); }
   // forty-three people live in the Vault: three more at the tables and the screens
   int k=0; foreach(var (x,y) in new[]{(108,89)}){ var o=Person(vault,2,VaultBuild.Lift[2],66,x,y,(x+y)%6,ABRI,"BORECLA"); Look(o,"nfvalt"); k++; }
  }
