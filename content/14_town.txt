@@ -19,7 +19,7 @@ Bleue et jaune, et elle bourdonne, c'est bien ça ? Les ouvriers en parlent à v
 - retour {iq 0} Moi non plus, je ne veux pas m'en approcher. | I don't want to go near it either.
 = vu
 Alors, qu'est-ce qu'il y a sous cette trappe ? Dis-moi que c'est une cave à vin, ça ferait plaisir à tout le monde. | So, what's under that hatch? Tell me it's a wine cellar, it would make everybody happy.
-- verite {} C'est un abri. Des gens y vivent, et ils vous étudient depuis des générations. | It's a Vault. There are people living in it, and they've been studying you for generations.
+- verite {x(&LUMIER >= 1 or &ETUDIE >= 1 or &IRAMIE >= 1 or &PARIS >= 1 or &AEROS >= 1 or &SOLAVO >= 1 or global_var($FERDI) >= 2 or global_var($PROG) >= 10)} C'est un abri. Des gens y vivent, et ils vous étudient depuis des générations. | It's a Vault. There are people living in it, and they've been studying you for generations.
 - mensonge {} Rien qu'un vieux dépôt, complètement vide. [Mentir.] | Just an old storeroom, completely empty. [Lie.]
 - . {} Je t'en parlerai plus tard. | I'll tell you about it later.
 = vu_tard {$PORTE:=3; $DIT:=1; xp 100}
@@ -92,7 +92,7 @@ Les pillards sont venus jeudi. Très polis, je dois dire. Ils avaient un double 
 = dessous
 Il y a des goules. SOUS le village. On ne les voit pas, on ne les sent pas, et la nuit, on les entend tondre un gazon, je ne sais pas comment. ... Pour être honnête, ce sont les meilleurs voisins qu'on ait jamais eus. Mais ne va pas le leur répéter. | There are ghouls. UNDER the village. We don't see them, we don't smell them, and at night we hear them mowing a lawn, don't ask me how. ... To be honest, they're the best neighbors we've ever had. But don't go telling them that.
 ? {$LITS=5; $PROG=13} Il y a des goules, là-dessous, et on leur fait remplir des formulaires, comme à nous. Seulement, il paraît qu'elles répondent "tout à fait satisfait" à toutes les questions. A cause d'elles, on nous paie moins qu'avant. | There are ghouls down there, and they get forms to fill out, just like us. Only, I hear they answer "completely satisfied" to every question. Because of them, we're getting paid less than before.
-- neuf2 {} Je ne leur répéterai rien. | I won't tell them a thing.
+- neuf2 {} Ca restera entre toi et moi. | That'll stay between you and me.
 - . {} Au revoir, Basile. | Goodbye, Basile.
 = phrase {mark 28}
 J'ai dit "et en plus", moi ? Et je me suis arrêté là ? ... Alors là, aucun souvenir. C'était important, tu crois ? En tout cas, vu comme ça commence, j'avais sûrement raison. | I said "and what's more"? Me? And I stopped there? ... Well, I don't remember a thing. Was it important, do you think? In any case, from the way it starts, I'm sure I was right.

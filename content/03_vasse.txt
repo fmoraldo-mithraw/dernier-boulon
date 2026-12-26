@@ -9,7 +9,7 @@
 * fin10 {$PROG=10}
 * retour {met}
 * accueil
-= accueil {&VASCON=0?1; met; $PROG=0?1}
+= accueil {&VASCON=0?1; &ETUDIE=0?1; met; $PROG=0?1}
 Asseyez-vous. Vous êtes donc l'étrang<er^ère> dont tous mes rapports parlent. Nous observons ce village depuis cent soixante ans, et vous êtes la première variable que je n'avais pas prévue. Depuis votre arrivée, plus aucune de nos courbes ne tombe juste, et nous avons perdu deux ans de données. Je tenais à vous féliciter en personne. | Do sit down. So you're the outsider all my reports talk about. We have been observing this village for a hundred and sixty years, and you are the first variable I hadn't planned for. Since you arrived, not one of our curves has come out right, and we've lost two years of data. I wanted to congratulate you in person.
 ? {x(critter_inven_obj(dude_obj, 0) == 0)} Asseyez-vous. Je vois un 13 dans votre dos. L'Abri 13 devait rester fermé deux cents ans, et il en a tenu quatre-vingt-quatre, parce que quelqu'un est sorti chercher une puce d'eau. Vous, vous nous avez déjà coûté deux ans de données. Je suppose que c'est de famille. | Do sit down. I see a 13 on your back. Vault 13 was meant to stay sealed for two hundred years, and it managed eighty-four, because somebody went out to fetch a water chip. You have already cost us two years of data. I suppose it runs in the family.
 ? {$RATS=3} Asseyez-vous. Vous êtes donc l'étrang<er^ère> dont tous mes rapports parlent. Nous observons ce village depuis cent soixante ans, et vous êtes la première variable que je n'avais pas prévue. Depuis votre arrivée, nous avons perdu tous nos rats et gâché deux ans de données. Je tenais à vous féliciter en personne. | Do sit down. So you're the outsider all my reports talk about. We have been observing this village for a hundred and sixty years, and you are the first variable I hadn't planned for. Since you arrived, we've lost all our rats and wasted two years of data. I wanted to congratulate you in person.
@@ -156,7 +156,7 @@ Non, celle-là est tout à fait naturelle, nous l'avons vérifié deux fois. Ell
 = leo {&LEOABR=0?1}
 Nous avons seulement laissé un jouet au pied de l'échelle, dans la cave, et l'enfant a fait le reste tout seul. Personne ne l'a touché. Les enfants sont des sujets très coopératifs. | We merely left a toy at the foot of the ladder, in the cellar, and the child did the rest by himself. Nobody laid a hand on him. Children are very cooperative subjects.
 - pourquoi {} Mais pourquoi lui avoir fait ça ? | But why do that to him?
-- combat {} Je vais vous faire passer l'envie de sourire. | I'm going to make you sorry you smiled.
+- combat {} C'était un enfant. Vous allez me payer ça. | He was a child. You're going to pay for that.
 - leo_mere {} Vous avez entendu sa famille l'appeler, dans vos micros ? | Did you hear his family calling for him, through your microphones?
 = leo_mere
 Toute la première nuit. Elle aligne son stylo sur le bord de la table. "J'ai demandé à l'opérateur de baisser le volume, et ensuite j'ai demandé une copie de la bande. Je ne l'ai pas encore écoutée. Vous pouvez en conclure ce que vous voudrez." | The whole first night. She lines her pen up with the edge of the table. "I asked the operator to turn down the volume, and then I asked for a copy of the tape. I haven't listened to it yet. You may conclude whatever you like from that."
@@ -238,7 +238,7 @@ Les rapports continuent, mais sans micros, je suis obligée de les inventer. Hie
 = pareil
 Tout le monde le dit, en effet. La différence, c'est que moi, je peux vous montrer des chiffres. Eux, quand on leur demande des preuves, ils chantent leur hymne. | Everybody says so, yes. The difference is that I can show you figures. When you ask them for proof, they sing their anthem.
 - divers2 {} L'hymne est plus facile à retenir. | The anthem's easier to remember.
-- divers2 {} Et leurs victimes, elles chantent aussi. Comme les vôtres. | Their victims sing too, you know. Just like yours.
+- divers2 {} Avec vos chiffres ou avec leur hymne, ce sont toujours les villages qui paient. | With your figures or with their anthem, it's always the villages that pay.
 = pacte
 Des volontaires payés ? Mais un sujet que l'on paie sait qu'il est observé. Il va mentir, il va chercher à nous plaire, et tous les résultats seront faussés. Vous me demandez de renoncer à la science pour faire de la politique. Il me faudrait une très bonne raison. | Paid volunteers? But a subject who's paid knows he's being observed. He'll lie, he'll try to please us, and every result will be skewed. You're asking me to give up science and go into politics. I would need a very good reason.
 - pacte_ok {$LOG=3} Auguste a réuni le comité d'éthique, et le comité vote contre. | Auguste convened the Ethics Committee, and it votes against.

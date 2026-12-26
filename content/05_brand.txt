@@ -22,7 +22,7 @@ Ah, c'est encore vous. Ne vous occupez pas de moi, je suis en train de surveille
 - trop_tard {$DOSSIER=4; $BOS!=3; $BOS!=8; &DOSDEM=1; &DOSDEM:=2} Pour le dossier, c'est trop tard : Vasseur l'a récupéré. | About that file, it's too late: Vasseur got it back.
 - coup {$DOSSIER=3; $PROG<=10} Et maintenant que vous avez le dossier, que va-t-il se passer ? | Now that you've got the file, what happens next?
 - iris {$IRIS=1; $DOSSIER=3} C'est vous qui tenez le registre ? Il faudrait en rayer Iris Delmas. | You keep the register, don't you? Iris Delmas needs to come off it.
-- iris_non {$PROG<11; $IRIS=1; $DOSSIER<3} Est-ce qu'Iris Delmas a le droit de sortir de l'abri ? | Is Iris Delmas allowed to leave the Vault?
+- iris_non {$PROG<11; $IRIS=1; $DOSSIER!=3} Il faudrait rayer Iris Delmas de votre registre. | Iris Delmas needs to come off your register.
 - bos {$BOS=1} Je dois vous prévenir : il y a des paladins en super-armure, là-haut. | I should warn you: there are paladins in power armor up there.
 - arrivant {&ACCUEI=1; &PASSE=0; &ACCES=0; x(not (global_var($PLAN) == 2 or global_var($BOS) == 3 or global_var($BOS) == 8 or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19 or map_var(4) >= 1))} Régis dit que c'est vous qui vous occupez des nouveaux arrivants. | Regis says you're the one who takes care of new arrivals.
 - fiche {&PASSE=1; &ACCES=0; x(not (global_var($PLAN) == 2 or global_var($BOS) == 3 or global_var($BOS) == 8 or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19 or map_var(4) >= 1))} J'aurais besoin d'un badge pour prendre l'ascenseur. | I need a badge for the elevator.
@@ -41,7 +41,7 @@ Je m'en servirais pour le bien de l'abri, évidemment. Et comme je serai à la t
 = dossier_ok
 Je vous en donne quatre cents dollars. Le dossier est dans l'armoire fermée à clé de la salle d'archives, au niveau de la cafétéria. C'est le vieil Auguste qui a la clé, à moins qu'il ne l'ait avalée en la prenant pour un cachet. | I'll give you four hundred dollars for it. The file's in the locked cabinet in the archive room, on the cafeteria level. Old Auguste has the key, unless he's swallowed it thinking it was a pill.
 - donne {i%DOSSIER>=1; take %DOSSIER 1; $DOSSIER:=3; caps 400; xp 300} Vous tombez bien, je l'ai déjà sur moi. | As it happens, I already have it on me.
-- badge {&ACCES=0; &SANTE>=1} Alors il me faut l'ascenseur. La voilà, ma raison. | Then I'll need the elevator. There's your reason.
+- badge {&ACCES=0; &SANTE>=1} Alors donnez-moi un badge : il me faut l'ascenseur pour aller chercher ce dossier. | Then give me a badge: I need the elevator to go and get that file.
 - fiche {&ACCES=0; &SANTE=0; &CERTIF=0} Et comment est-ce que je descends jusque-là ? | And how do I get down there?
 - . {} D'accord, je m'en occupe. | I'm on it.
 = rappel
@@ -78,7 +78,7 @@ Elle aura trois repas par jour, ses livres et une lampe. Il hésite, la main sur
 = trop_tard
 Elle l'a récupéré ? Autrement dit, elle vous a payé plus cher que moi. Combien vous a-t-elle... Non, ne me répondez pas. Je dois encore travailler ici, et j'aime autant ne pas savoir ce que je vaux. | She got it back? In other words, she paid you more than I did. How much did she... No, don't answer. I still have to work here, and I'd just as soon not know what I'm worth.
 - retour {iq 0} Je suis désolé<^e>. | I'm sorry.
-- retour {} Un peu plus que vous, Brandt. C'est tout ce que je dirai. | A little more than you, Brandt. That's all I'll say.
+- retour {} Vous avez raison, Brandt. Il vaut mieux que vous ne le sachiez pas. | You're right, Brandt. You're better off not knowing.
 - . {} Consolez-vous : elle non plus ne sait pas ce que vous valez. | Cheer up: she doesn't know what you're worth either.
 = iris {$IRIS:=2; xp 150}
 Delmas, Delmas... Ah, la voilà. Je la raye, et j'écris à côté : chute dans l'escalier. C'est ce que je mets toujours, dans ces cas-là, et on ne m'a jamais posé de question. | Delmas, Delmas... Ah, there she is. I'm striking her off, and I'm writing next to it: fell down the stairs. It's what I always put in cases like this, and nobody has ever asked me a question.
@@ -89,9 +89,12 @@ Je sais bien. Onze personnes y sont tombées depuis que je tiens ce registre, et
 - retour {} Vous êtes meilleur que vous n'en avez l'air, Brandt. | You're a better man than you look, Brandt.
 - retour {} Je ne vous demanderai pas combien des onze étaient encore en vie. | I won't ask how many of the eleven were still alive.
 = iris_non
-D'après le registre, personne ne sort jamais. Vous me direz que Ferdinand va et vient comme il veut, mais lui n'est pas inscrit dans le registre. Pour une exception, il faut voir la dirigeante. A moins, bien sûr, que vous ne me rendiez d'abord un petit service. | According to the register, nobody ever leaves. You'll tell me Ferdinand comes and goes as he pleases, but he isn't in the register. For an exception, you have to see the Overseer. Unless, of course, you did me a little favor first.
-? {$DOSSIER=1} D'après le registre, personne ne sort jamais. Pour une exception, il faut voir la dirigeante. A moins, bien sûr, que vous ne m'apportiez d'abord le dossier dont nous avons parlé : avec ça entre les mains, je pourrais rayer qui je veux. | The register says nobody ever leaves. For an exception, see the Overseer. Unless, of course, you bring me that file we talked about first: with that in my hands, I could strike off anyone I like.
+La rayer ? Ca se fait, à condition qu'elle soit morte. Et pour qu'elle soit morte, il me faut la signature de la dirigeante, ou bien une très bonne raison de m'en passer. Trois cents dollars, par exemple. Je le ferais même pour rien, si vous me rendiez d'abord un petit service. | Strike her off? It can be done, provided she's dead. And for her to be dead, I need the Overseer's signature, or else a very good reason to do without it. Three hundred dollars, say. I'd even do it for nothing, if you did me a little favor first.
+? {$DOSSIER=1} La rayer ? Ca se fait, à condition qu'elle soit morte. Et pour qu'elle soit morte, il me faut la signature de la dirigeante, ou bien trois cents dollars. A moins que vous ne m'apportiez le dossier dont nous avons parlé : ce jour-là, je la déclare morte pour rien. | Strike her off? It can be done, provided she's dead. And for her to be dead, I need the Overseer's signature, or else three hundred dollars. Unless you bring me that file we talked about: that day, I'll declare her dead for nothing.
+? {$DOSSIER=4} La rayer ? Ca se fait, à condition qu'elle soit morte. Et pour qu'elle soit morte, il me faut la signature de la dirigeante. Je l'aurais fait pour rien, si vous ne lui aviez pas rendu son dossier. Maintenant, c'est trois cents dollars. | Strike her off? It can be done, provided she's dead. And for her to be dead, I need the Overseer's signature. I'd have done it for nothing, if you hadn't given her back her file. Now it's three hundred dollars.
+- iris {c>=300; caps -300} Voilà trois cents dollars. Déclarez-la morte. | Here's three hundred dollars. Declare her dead.
 - q1 {$DOSSIER=0} Quel genre de service ? | What kind of favor?
+- retour {} Laissez-la en vie pour l'instant. Autre chose... | Leave her alive for now. Something else...
 - . {} Il a bon dos, votre registre. | That register gets blamed for a lot.
 = bos
 En super-armure ? Et ils sont combien ? ... Quatre ? Ecoutez, mes hommes ont des pistolets et un sifflet. Si ces gens-là trouvent la porte, je la leur tiendrai ouverte moi-même. C'est ce que le manuel appelle un repli stratégique. | In power armor? And how many of them? ... Four? Listen, my men have pistols and a whistle. If those people find the door, I'll hold it open for them myself. The manual calls that a strategic withdrawal.
@@ -143,7 +146,7 @@ Un badge, oui, c'est possible, mais il me faut trois choses. D'abord un certific
 - badge {&SANTE>=1; $DOSSIER=3} Après le dossier que je vous ai rapporté, vous pouvez bien répondre de moi. | After the file I brought you, you can surely vouch for me.
 - badge {&SANTE>=1; &ALERTE=0; c>=200; caps -200} Est-ce que deux cents dollars suffiraient pour que vous répondiez de moi ? | Would two hundred dollars be enough for you to vouch for me?
 - badge {&SANTE>=1; &ALERTE=1; c>=400; caps -400} Voilà quatre cents dollars : pour répondre de moi, et pour oublier l'histoire du lecteur. | Here's four hundred dollars: to vouch for me, and to forget that business with the reader.
-~ badge/badge_refus 14 -10 {&SANTE>=1; x(&CUIVRE >= 1 or global_var($FERDI) >= 1 or (global_var($ONCE) bwand 536870912) != 0)} Je livre le cuivre de vos écrans. Si je ne passe pas, il ne passe pas non plus. | I'm the one delivering the copper for your screens. If I don't get through, neither does it.
+~ badge/badge_refus 14 -10 {&SANTE>=1; x(&CUIVRE >= 1 or global_var($FERDI) >= 1 or (global_var($ONCE) bwand 536870912) != 0)} C'est moi qui livre le cuivre, maintenant. Si je ne passe pas, il ne passe pas non plus. [Mentir.] | I'm the one delivering the copper now. If I don't get through, neither does it. [Lie.]
 - . {} Je repasserai plus tard. | I'll come back later.
 = fiche_non
 Alors commencez par l'infirmerie, elle est au fond du couloir. Demandez Solène. Elle vous regardera les dents et elle vous signera le papier du moment que vous respirez encore. Il faudra payer, bien sûr : on a appris le commerce en vous écoutant, vous autres, là-haut. | Then start with the infirmary, it's at the end of the corridor. Ask for Solène. She'll look at your teeth and sign the paper as long as you're still breathing. You'll have to pay, of course: we learned business by listening to you people up there.
@@ -163,7 +166,7 @@ Voilà votre badge de visiteur, il est valable pour les niveaux 1 et 2. Le nivea
 Deux pistolets. J'avais tout prévu : le discours, les chiffres, et même un dessin. Depuis, j'ai refait le dessin trois fois, parce que les hommes ont vieilli. | Two pistols. I had it all ready: the speech, the figures, even a drawing. I've redone the drawing three times since, because the men have gotten older.
 - retour {} Si je la vois, je lui en toucherai un mot. | If I see her, I'll put in a word.
 - dossier {$PROG<11; $DOSSIER=0; &DOSVU=0} Onze ans sans réponse. A votre place, je n'attendrais plus. | Eleven years without an answer. In your place, I'd stop waiting.
-- retour {} Il vous restait le sifflet. | You still had the whistle.
+- retour {} Au bout de onze ans, vous auriez pu lui envoyer le dessin. | After eleven years, you could have sent her the drawing.
 = badge_refus
 Le cuivre nous arrive dans un seau, par la trappe, et il n'a jamais eu besoin de badge pour ça. Je vous avoue d'ailleurs que je l'apprécie de plus en plus : lui, au moins, il ne discute pas. | The copper reaches us in a bucket, down the hatch, and it never needed a badge for that. I'll admit I'm growing fonder of it by the day: the copper, at least, doesn't argue.
 - fiche {} Attendez, j'ai peut-être une autre idée. | Wait, I may have another idea.

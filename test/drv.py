@@ -78,6 +78,7 @@ def meet(name,e,n=0):
     print('== ',f[n][0],f[n][1:3]); r=talk(f[n][1],f[n][2],e); OPEN[0]=1 if r else 0; return r
 def usex(x,y,e,pid,wait=1.5): 
     close(); cmd(f'tele {h(x+1,y+1)} {e}'); n=len(log()); cmd(f'use {h(x,y)} {e} {pid}',wait=wait)
+    if 'can only look' in log()[n:]: print('!!! pas utilisable d un clic',x,y,e); FAIL.append(('clic',x,y,e))
     if '[REPLY]' in log()[n:]: time.sleep(.6); show(); OPEN[0]=1
 def go(m,x,y,e): close(); cmd(f'goto {m} {h(x,y)} {e}',wait=4); cmd('where')
 def iris():

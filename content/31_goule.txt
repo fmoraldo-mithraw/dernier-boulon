@@ -61,7 +61,7 @@ Elle va chercher une boîte en fer et elle la vide devant toi. "Voilà six cents
 - . {} Ils ne vous ont même pas ouvert, en 2077. | They never even opened the door for you.
 = lits_morts2
 <Mon petit^Ma petite>, à mon âge, on ne demande plus comment, et on ne demande surtout plus qui. On demande à quelle heure est l'enterrement, et si on doit apporter une chaise. | My dear, at my age you don't ask how anymore, and you certainly don't ask who. You ask what time the funeral is, and whether you should bring a chair.
-- retour {iq 0} Je crois qu'ils sont déjà en bas. | They're already underground.
+- retour {iq 0} Pour l'enterrement, ne vous pressez pas : ils sont déjà sous terre. | No rush for the funeral: they're already underground.
 = lits_pris {$LITS:=6; xp 200}
 Des gens en armure ? Dans NOS lits ? ... Et ils ont un reçu, au moins, ces gens-là ? | People in armor? In OUR beds? ... Do they at least have a receipt?
 - retour {iq 0} Non, ils ont des lasers. | No, they have lasers.
@@ -231,7 +231,7 @@ C'est mon ticket pour l'Abri 47. Il n'y avait que quarante-trois lits et, malgr�
 En cent soixante ans, j'ai perdu mes cheveux, mon nez et mes amis. Mais ce geste-là, personne ne me l'a pris. Je me demande seulement si elle s'en est souvenue, après. Ca me ferait plaisir de le savoir. | In a hundred and sixty years, I've lost my hair, my nose and my friends. But that gesture, nobody ever took it from me. I only wonder whether she remembered it, afterward. I'd be so glad to know.
 - . {x(&VASCON >= 1 or global_var($DOSSIER) >= 1 or global_var($PROG) >= 10); x(global_var($PROG) < 11 or global_var($PROG) == 12 or global_var($PROG) == 13 or global_var($PROG) == 17 or global_var($PROG) == 18); $BILL=0?1} Il y a encore une Vasseur, dans l'abri. Je lui poserai la question. | There's still a Vasseur in the Vault. I'll ask her.
 - ment {x(global_var($PROG) == 11 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19); $BILL=0?1} Il y avait encore une Vasseur dans l'abri, il n'y a pas longtemps. | There was still a Vasseur in the Vault, not long ago.
-- . {x(&VASCON == 0 and global_var($DOSSIER) == 0 and global_var($PROG) < 10); $BILL=0?1} Je chercherai quelqu'un qui l'a connue. | I'll look for somebody who knew her.
+- . {x(&VASCON == 0 and global_var($DOSSIER) == 0 and global_var($PROG) < 10); $BILL=0?1} Je chercherai si sa famille se souvient de vous. | I'll find out if her family remembers you.
 - . {} Je suis sûr<^e> qu'elle ne vous a pas oublié. | I'm sure she never forgot you.
 = dit
 Il enlève son chapeau, et une mèche part avec. "Vraiment ? Et alors, est-ce qu'elle s'en est souvenue ? Est-ce qu'elle en a parlé à quelqu'un ?" | He takes off his hat, and a lock of hair comes with it. "Really? And did she remember? Did she ever tell anybody?"

@@ -3,8 +3,8 @@ from drv import *
 S=('sk 14 280','sk 15 250','stat 4 9','stat 3 9','stat 0 9','give 41 5000','setg 680 3','setg 684 2','setg 672 1','setg 685 1')
 def vis(e,*names): print('  vis',[(p[0],p[1:3],'mort' if p[3] else 'cache' if p[4] else 'la') for p in folk(e) if any(n in p[0] for n in names)])
 new(); cmd(*S); cmd('sets boaccre_ 2')
-print('=== Vol'); go(182,101,107,2); meet("Durance",2); pick('De quelle technologie dangereuse parlez-vous ?'); pick("Et l'adresse de cet abri, vous la paieriez combien ?") or pick('combien') or pick("l'adresse"); pick('sans bruit'); pick('je le trouve'); pick("m'en charge"); pick("Au moins, l'honneur est sauf."); gv(658,1)
-go(174,103,98,2); meet('Gaspard',2); pick('panne de courant'); pick('Dans cinq'); pick('professionnels'); usex(142,110,2,(2<<24)|553); shot('h0'); pick("[Profiter du noir pour prendre le Coeur d'écoute.]"); pick('sans courir'); gv(658,4); meet('Vasseur',2); pick('Reposez')
+print('=== Vol'); go(182,101,107,2); meet("Durance",2); pick('De quelle technologie dangereuse parlez-vous ?'); pick("Et l'adresse de cet abri, vous la paieriez combien ?") or pick('combien') or pick("l'adresse"); pick('machine la plus importante'); pick('je le trouve'); pick("m'en charge"); pick("Au moins, l'honneur est sauf."); gv(658,1)
+go(174,103,98,2); meet('Gaspard',2); pick('on parie, ici'); pick('répugnant'); pick('panne de courant'); pick('Dans cinq'); pick('professionnels'); usex(142,110,2,(2<<24)|553); shot('h0'); pick("[Profiter du noir pour prendre le Coeur d'écoute.]"); pick('sans courir'); gv(658,4); meet('Vasseur',2); pick('Reposez')
 usex(142,110,2,(2<<24)|553); pick('Partir')
 go(182,101,107,2); meet("Durance",2); pick('Rappelez'); pick("Coeur d'écoute"); pick('Il vous écoute encore'); time.sleep(3); vis(2,"Pala","Scribe"); go(173,72,103,0); gv(672,7); gv(685,18); meet('Basile',0); pick('Quoi de neuf'); pick('Comment va'); leave()
 go(174,134,111,2); meet('Vasseur',2); leave(); f=[p for p in folk(2) if p[0]=="Locataire de l'abri"]; [cmd(f'talk {h(f[0][1],f[0][2])} 2',wait=1) for _ in range(3)]
