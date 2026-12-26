@@ -121,6 +121,7 @@ Si ça tombe en panne, c'est que je ne l'ai pas encore réparé. Si ça tombe en
 ? {&SEAU=2} C'est vous, la pompe des Rivets ? Bien serré. Un peu trop. Je suis repassé la nuit, j'ai desserré d'un quart de tour. Ne le prenez pas mal : je fais ça depuis avant les bombes. | Was that you, the pump in the Rivets? Nice and tight. Bit too tight. I went by at night and backed it off a quarter turn. Don't take it badly: I've been at this since before the bombs.
 ? {&PUITS=2} Une semelle ! Au Tribut ! Je suis descendu voir. J'ai pleuré, ou j'ai fui, à mon âge c'est pareil. Gardez la main. On cherche quelqu'un, pour après nous. | A boot sole! In Tribute! I went down to look. I wept, or leaked, at my age it's the same thing. Keep your hand in. We're looking for somebody, for after us.
 + accueil,retour
+- porte {} C'était quoi, votre toute première réparation ? | What was your very first repair?
 - depanne {&SEAU=1; &DEPANA=0} La pompe des Rivets est en panne. | The pump in the Rivets is broken.
 - depanne2 {&PUITS=1; &DEPANB=0} Au Tribut, un homme s'use les mains sur une pompe. | In Tribute there's a man wearing his hands out on a pump.
 - grille {x(global_var($GPAI) == 1 or global_var($GPAI) == 2); &GRPAIN=0} Vous auriez un grille-pain ? Chromé, deux fentes. | Would you have a toaster? Chrome, two slots.
@@ -160,6 +161,10 @@ Lequel ? J'en ai onze. Le chromé, c'est un cadeau de mariage, mais pas du mien.
 Signé ? Par ceux de qui, les signatures ? ... Il lit la feuille au-dessus de sa loupe. "Celui-là, je lui ai réparé son poêle. Elle, sa lampe. Lui, son père." Il plie la feuille. "On pourrait s'arrêter une semaine. Toutes les pompes. On ne dirait rien. On attendrait qu'ils viennent." | Signed? By which ones? ... He reads the sheet over his magnifying glass. "Him, I fixed his stove. Her, her lamp. Him, his father." He folds the sheet. "We could stop for a week. Every pump. We wouldn't say anything. We'd just wait for them to come."
 - . {&GREVE:=1; xp 300} Arrêtez tout. | Shut it all down.
 - . {} Non. Pas les pompes. | No. Not the pumps.
+= porte
+Celle de l'Abri 47. Le 23 octobre, vers dix heures. J'étais plombier, j'avais ma caisse. Les gens criaient qu'elle était coincée. Alors je me suis mis à genoux, j'ai démonté la plaque, j'ai tout vérifié. Ca m'a pris vingt minutes, avec le ciel qu'il faisait. Elle marchait très bien. J'ai remonté la plaque. ... J'ai rangé mes outils, et j'ai dit que c'était coincé. | The one on Vault 47. October 23, around ten. I was a plumber, I had my toolbox. People were shouting that it was stuck. So I got down on my knees, took the plate off, checked everything. It took me twenty minutes, with the sky the way it was. It was working fine. I put the plate back on. ... I packed up my tools, and I said it was stuck.
+- retour {} Vous avez bien fait. | You did right.
+- . {} Bonne journée, Hubert. | Good day, Hubert.
 @ BOTICKE | Monsieur Quarante-Quatre | Mister Forty-Four | Après vous, je vous en prie ! | After you, I insist! | town | Monsieur 44 | Mister 44
 ! Une goule très droite, avec un chapeau et un ticket encadré : "N° 44". | A ghoul with very good posture, a hat, and a framed ticket: "No. 44".
 * lit {$LITS=2}
@@ -173,6 +178,7 @@ Bonjour. Ne me dites pas votre nom, je m'attache. Moi, on m'appelle Quarante-Qua
 Après vous. ... Non, vraiment, après vous. J'ai l'habitude. | After you. ... No, really, after you. I'm used to it.
 ? {$LITS=7} J'ai un lit. J'ai laissé passer tout le monde, et il en restait un. Je me suis couché tout habillé. J'ai peur que ce soit une erreur, et de devoir me relever vite. | I have a bed. I let everybody else go first, and there was one left. I lay down fully dressed. I'm afraid it's a mistake, and that I'll have to get up in a hurry.
 + accueil,retour
+- lait {} Et avant la file, vous alliez où ? | And before the line, where were you going?
 - ticket {} Il y avait quarante-trois lits. | There were forty-three beds.
 - dit {$BILL=2} J'ai parlé à la descendante de la dame. | I spoke to the lady's descendant.
 - ment {$BILL=1; $PROG>=11} Au sujet de cette dame... | About that lady...
@@ -215,4 +221,8 @@ On m'a offert le lit quarante-trois. J'y suis allé, avec mon ticket. Il y avait
 - ticket {$BILL=0} Ce n'est pas la première fois. | It's not the first time.
 - dit {$BILL=2} J'ai parlé à la descendante de l'autre dame. | I spoke to the other lady's descendant.
 - ment {$BILL=1} Au sujet de l'autre dame... | About the other lady...
+- . {} Après vous. | After you.
+= lait
+Acheter du lait. J'avais laissé la radio allumée, pour le chien, il n'aimait pas le silence. J'ai vu les gens courir, et j'ai pensé : tiens, une promotion. Alors je me suis mis dans la file. ... Je l'ai gardée longtemps, vous savez, la liste des courses. Du lait, des allumettes, une surprise pour Anne. Je n'ai jamais trouvé ce que ça aurait été, la surprise. Je cherche encore, dans les magasins. | To buy milk. I'd left the radio on, for the dog, he didn't care for silence. I saw people running, and I thought: well, there must be a sale. So I got in line. ... I kept it a long time, you know, the shopping list. Milk, matches, a surprise for Anne. I never worked out what it would have been, the surprise. I still look, in shops.
+- retour {} Elle l'aurait aimée. | She'd have loved it.
 - . {} Après vous. | After you.

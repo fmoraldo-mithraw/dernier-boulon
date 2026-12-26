@@ -8,6 +8,7 @@ Un dollar le seau. C'est mon puits : c'est moi qui l'ai trouvé, sous une plaque
 = retour
 Un dollar. C'est pas plus cher qu'hier, c'est juste que t'as plus soif. | A dollar. It's no dearer than yesterday, you're just thirstier.
 + accueil,retour
+- cle {} Elle vient d'où, cette clé à molette ? | Where's that wrench from?
 - pourquoi {} Il n'y avait pas une pompe, dans la rue ? | Wasn't there a pump in the street?
 ~ pompe/pompe_non 13 0 {&SEAU=1} [Réparer la pompe de la rue.] | [Fix the pump in the street.]
 - associe {&SEAU=1; c>=100; caps -100} Cent dollars. Je deviens ton associé<^e>. | A hundred dollars. I'm your partner.
@@ -49,6 +50,10 @@ L'eau est gratuite. Je vends des seaux, maintenant. Deux dollars. Ils en ont bes
 = part
 Deux cent cinquante dollars, mouillés. Un ouvrier fait la queue derrière toi. Il te regarde compter. Il a très soif. | Two hundred and fifty dollars, damp. A worker is in line behind you. He watches you count. He's very thirsty.
 - . {} [Partir.] | [Leave.]
+= cle
+De ma mère. Elle réparait les pompes, de la Fosse à Modoc, elle demandait jamais rien. Les gens disaient : quelle brave femme. Quand elle est tombée malade, elle a envoyé chercher dans tous les villages. On m'a donné des bénédictions et une demi-pomme de terre. Je l'ai enterrée avec la pomme de terre. J'ai gardé la clé, et j'ai changé de méthode. | My mother. She fixed pumps, from the Den to Modoc, never asked for a thing. People said: what a good woman. When she took sick she sent word to every village. I got blessings, and half a potato. I buried her with the potato. I kept the wrench, and changed the approach.
+- retour {} ... Un dollar, alors. | ... A dollar it is.
+- . {} Je n'ai pas soif. | I'm not thirsty.
 @ BOPERPE | Perpétue, qui compte les seaux | Perpétue, who counts the buckets | Le compte ! Je vais perdre le compte ! | The count! I'll lose the count! | town | Perpétue | Perpétue
 ! Une vieille femme près du puits, un seau plein à la main. Elle ne le pose pas. Des deux côtés de la clôture, des gens attendent, une pierre dans chaque main. | An old woman by the well, a full bucket in her hand. She won't put it down. On both sides of the fence people are waiting, a stone in each hand.
 * fini {&MILLE>=2}
@@ -75,7 +80,7 @@ Impair. Elle tend le seau à gauche. A droite, on compte les pierres deux par de
 Tu bois. Tout. Plus de seau, plus de question. Un grand silence. Puis, pour la première fois en dix-neuf ans, les deux côtés sont d'accord : c'est toi qu'ils visent. | You drink it. All of it. No bucket, no question. A great silence. Then, for the first time in nineteen years, both sides agree: you're the one they're aiming at.
 - . {} [Reculer lentement.] | [Back away slowly.]
 = renverse {&MILLE:=5; xp 400}
-Elle le reverse. L'eau tombe longtemps. "Il ne compte pas. Ca fait neuf cent quatre-vingt-dix-neuf." Elle réfléchit. "Ou mille. Mon Dieu." Elle remonte un seau et recommence à ne pas savoir. | She pours it back. The water falls a long time. "It doesn't count. That makes nine hundred and ninety-nine." She thinks. "Or a thousand. Dear God." She hauls up a bucket and starts not knowing all over again.
+Elle le reverse. L'eau tombe longtemps. "Il ne compte pas. Ca fait neuf cent quatre-vingt-dix-neuf." Le seau s'arrête à mi-hauteur. "Ou mille. Mon Dieu." Elle remonte un seau et recommence à ne pas savoir. | She pours it back. The water falls a long time. "It doesn't count. That makes nine hundred and ninety-nine." The bucket stops halfway up. "Or a thousand. Dear God." She hauls up a bucket and starts not knowing all over again.
 - . {} Bon courage. | Good luck.
 = renverse_non
 Le reverser ? De l'eau déjà tirée ? Elle a vu le jour. On ne remet pas au puits quelque chose qui a vu le jour. | Pour it back? Water that's been drawn? It's seen daylight. You don't put back in the well a thing that's seen daylight.

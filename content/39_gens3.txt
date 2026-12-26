@@ -8,6 +8,7 @@ Soixante et une tombes, toutes en combinaison bleue. De la toile d'avant-guerre,
 = retour
 Tu as réfléchi ? Soixante et un fois quarante. Je sais pas combien ça fait, mais ça fait beaucoup. | Thought it over? Sixty-one times forty. I don't know what that makes, but it makes a lot.
 + accueil,retour
+- bottes {} On commence comment, dans ce métier ? | How does a person start in your line of work?
 - journal {$LOG=1; c>=60; caps -60; $HLOG:=1; $LOG:=2; give %LOG 1; m3:=1; xp 250} Tu n'aurais pas trouvé un holodisque, en creusant ? [60 $] | You didn't turn up a holodisk, digging? [$60]
 - chasse {&TOMBE=1; &TOMBE:=2; xp 300; karma 10; vanish1} Pose la pelle et prends la route. | Put the shovel down and hit the road.
 - marche {&TOMBE=1; &PELLE=0; &PELLE:=1} Je distrais le vieux, tu creuses. Moitié-moitié. | I distract the old man, you dig. Fifty-fifty.
@@ -43,6 +44,10 @@ Trois nuits de suite, tu rebouches. Le quatrième matin, Narcisse trouve la terr
 = journal
 Un disque ? Ouais. Sous la planche du vieux, dans la maison du puits. Ca se vend pas, ces trucs, c'est que des noms. Tiens. ... Il t'a pas entendu, hein ? Il croit que personne sait où c'est. Il vérifie tous les soirs. Je vais mettre une ardoise à la place, qu'il sente quelque chose, sous la planche. | A disk? Yeah. Under the old man's floorboard, in the house by the well. You can't sell those, it's just names. Here. ... He didn't hear you, did he? He thinks nobody knows where it is. He checks every night. I'll put a slate there instead, so he can feel something under the board.
 - . {} Mets-la bien à plat. | Lay it nice and flat.
+= bottes
+Par mon père. Il est mort l'hiver, avec mes bottes aux pieds, il me les avait empruntées. J'avais onze ans. J'ai attendu trois jours, pour être poli. Après, j'ai creusé. Et tu sais quoi ? J'ai eu chaud, et il a rien dit. Depuis, chaque fois que quelqu'un me parle du respect des morts, je regarde ses pieds. | With my father. He died in winter, wearing my boots, he'd borrowed them. I was eleven. I waited three days, to be polite. Then I dug. And you know what? I was warm, and he never said a word. Ever since, when somebody talks to me about respect for the dead, I look at his feet.
+- retour {} Et tu les as rendues, depuis ? | Did you ever give them back?
+- . {} Je regarde, c'est tout. | I'm just looking.
 @ BOGEDEO | Gédéon, qui compte | Gédéon, who counts | Huit ! Non, sept ! A l'aide ! | Eight! No, seven! Help! | town | Gédéon | Gédéon
 ! Un vieil homme avec une ardoise. Il compte les gens du Zéro tous les matins, et tous les matins ça tombe mal. | An old man with a slate. He counts the people of the Zero every morning, and every morning it comes out wrong.
 * noue {&CORDES=2}
@@ -62,7 +67,7 @@ Toujours sept. J'ai recompté en commençant par la fin. | Still seven. I counte
 ~ chien/chien_non 17 0 {&COMPTE=1} [Siffler le chien et le faire asseoir dans le rang.] | [Whistle for the dog and sit him in the line.]
 - . {} Bon courage. | Good luck.
 = huit
-Vous ? Vous habitez ici ? ... Non, ne répondez pas. Il écrit ton nom, très gros. "Huit. On est pairs. Jeudi, ce sont les Pairs qui viendront nous chercher. Avec des cordes aussi, mais mieux nouées." Il réfléchit. "Il faudra être neuf." | You? You live here? ... No, don't answer. He writes your name, very large. "Eight. We're even. Thursday it'll be the Evens coming for us. With ropes too, but better knots." He thinks. "We'll need to be nine."
+Vous ? Vous habitez ici ? ... Non, ne répondez pas. Il écrit ton nom, très gros. "Huit. On est pairs. Jeudi, ce sont les Pairs qui viendront nous chercher. Avec des cordes aussi, mais mieux nouées." Il mouille sa craie. "Il faudra être neuf." | You? You live here? ... No, don't answer. He writes your name, very large. "Eight. We're even. Thursday it'll be the Evens coming for us. With ropes too, but better knots." He wets his chalk. "We'll need to be nine."
 - . {} Je serai là jeudi. | I'll be here Thursday.
 = six
 Six... Il regarde le vieil Anatole, qui tousse près du feu. Puis la cage de Malor. Puis toi. "Je n'ai rien entendu. Vous n'avez rien dit. Et Anatole ne dira rien non plus." | Six... He looks at old Anatole, coughing by the fire. Then at Malor's cage. Then at you. "I heard nothing. You said nothing. And Anatole won't say anything either."
@@ -149,6 +154,7 @@ Bureau des réclamations. Ouvert depuis 2077. Aucune n'a été traitée : le for
 = retour
 Onze mille quatre cents. Douze, depuis ce matin : quelqu'un se plaint du gris. | Eleven thousand four hundred. Twelve, as of this morning: somebody's complaining about the gray.
 + accueil,retour
+- oiseau {} Il y en a une que vous aimez bien ? | Is there one you're fond of?
 - tampon {&RECLAM=1; &TAMPON=1; &RECLAM:=2; xp 400} Voilà le tampon d'Auguste. Tamponnez tout "traité". | Here's Auguste's stamp. Mark them all "handled".
 - outils {&RECLAM=1; &TAMPON=0} Et sans formulaire de traitement ? | What about without the processing form?
 - brule {&RECLAM=1; &FEU=1; &RECLAM:=3; xp 300} Bruno prend tout, pour le réacteur. Il a dit : en marchant. | Bruno will take the lot, for the reactor. He said: at a walk.
@@ -172,3 +178,7 @@ Guichet fermé. Il n'y a plus de réclamations. Les gens sont inquiets : ils ne 
 ? {&RECLAM=3} Guichet fermé. Les réclamations ont chauffé l'abri trois jours. Les gens sont venus se plaindre de la chaleur. Je les ai envoyés chez Bruno : il prend tout. | Window closed. The complaints heated the Vault for three days. People came to complain about the heat. I sent them to Bruno: he'll take anything.
 ? {&RECLAM=4} J'en traite une par jour. "Refusé." Il m'en reste pour trente et un ans. Je n'ai jamais été aussi utile. On m'a adressé une réclamation à ce sujet. Refusée. | I process one a day. "Denied." I've got thirty-one years' worth. I've never been so useful. Somebody filed a complaint about it. Denied.
 - . {} Bonne journée. | Good day.
+= oiseau
+Une réclamation ? Oui. 2081, une petite fille, au crayon : "Le ciel du couloir B est mal peint, il n'y a pas d'oiseau." J'ai vérifié. Elle avait raison. Ca n'entrait dans aucune case, alors un soir, je suis montée sur ma chaise avec de la peinture. Personne n'a rien remarqué. Il est au-dessus de l'extincteur. On dirait une fourchette. Je n'en avais jamais vu. | A complaint? Yes. 2081, a little girl, in crayon: "The sky in corridor B is painted wrong, there's no bird." I checked. She was right. It didn't fit in any box, so one evening I stood on my chair with some paint. Nobody ever noticed. It's above the fire extinguisher. It looks like a fork. I'd never seen one.
+- retour {} C'est un très bel oiseau. | It's a very fine bird.
+- . {} J'irai voir. | I'll go and look.
