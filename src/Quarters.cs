@@ -68,7 +68,8 @@ public static class Quarters {
   // Tribute: the village that grew in the shade of the bunker and feeds it. Patched shacks, two small houses of worn brick, a pump, the gecko pen.
   House(t,"patched",116,104,128,116,122,116); t.S(612,132,102,0,false); Many(t,true,(234,130,103),(234,134,104),(398,136,100)); Fit(t,116,104,128,116,2); House(t,"patched",70,78,82,90,76,90); Fit(t,70,78,82,90,2);
   House(t,"brickworn",120,60,132,72,126,72); Fit(t,120,60,132,72,1); House(t,"brickworn",68,128,80,140,74,128); Fit(t,68,128,80,140,1);
-  Pen(t,84,126,96,136,90); t.S(77,90,136); Many(t,true,(383,108,109),(157,95,99),(157,105,99),(527,80,112),(531,72,111),(532,71,109));
+  Pen(t,84,126,96,136,90); t.S(77,90,136); Many(t,true,(383,108,109),(157,95,99),(157,105,99),(527,80,112),(529,72,111),(530,71,110));
+  foreach(var (wx,wy) in new[]{(80,112),(72,111)}) for(int x=wx-3;x<=wx+1;x++) for(int y=wy-1;y<=wy+1;y++) if(!(x==wx&&y==wy)&&!(x==71&&y==110)) t.S(67,x,y);   // the game rings each wagon with unseen blocks
   for(int e=1;e<=2;e++){ t.M.EnsureElevation(e); t.E=e; t.House("base",70,72,130,124); Wall(t,70,92,130,92); Wall(t,70,104,130,104); foreach(int x in new[]{90,112}){ Wall(t,x,72,x,92); Wall(t,x,104,x,124); } foreach(int x in new[]{80,101,121}){ t.Door(x,92); t.Door(x,104); } }
   // level 1: training, lift, armoury / bunks, mess hall, infirmary
   t.E=1; Lifts.Add(t.S(38,101,82)); Many(t,true,(160,93,74),(160,110,74),(11,97,74));
