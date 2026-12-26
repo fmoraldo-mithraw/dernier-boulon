@@ -6,16 +6,17 @@
 * retour {met}
 * accueil
 = accueil {met}
-La file commence derrière moi, s'il vous plaît. Je suis Agathe, le numéro 4. Le numéro 5 est parti il y a six ans, alors vous pouvez prendre sa place, à condition de me promettre que vous ne la garderez pas. | The line starts behind me. Number 5 left six years ago. You can have his place if you promise not to keep it.
+La file commence derrière moi, s'il vous plaît. Je suis Agathe, le numéro 4. Le numéro 5 est parti il y a six ans, alors vous pouvez prendre sa place, à condition de me promettre que vous ne la garderez pas. | The line starts behind me, please. I'm Agathe, number 4. Number 5 left six years ago. You can have his place if you promise not to keep it.
 = retour
 Je suis toujours quatrième. C'est bon signe, vous savez : quand rien ne bouge pendant aussi longtemps, c'est que quelque chose se prépare. | Still fourth. It's holding steady. You can tell something's coming.
-? {&TROIS=3} Je suis numéro 3 ! Numéro 3 ! Je ne sais pas ce qui s'est passé cette nuit, et je ne veux surtout pas le savoir. Tenez, je vous montre mon savon. Je le gardais pour le jour où j'entrerais. Je vais commencer à m'en servir : je suis presque arrivée. | Number 3! I'm number 3! I don't know what happened last night and I don't want to. Here. It's my soap. I won't be needing it: I'm almost there.
+? {&TROIS=3} Je suis numéro 3 ! Numéro 3 ! Je ne sais pas ce qui s'est passé cette nuit, et je ne veux surtout pas le savoir. Tenez, je vous montre mon savon. Je le gardais pour le jour où j'entrerais. Je vais commencer à m'en servir : je suis presque arrivée. | Number 3! I'm number 3! I don't know what happened last night and I don't want to. Here, look, this is my soap. I was keeping it for the day I got in. I'm going to start using it: I'm almost there.
 ? {&TROIS=2} On a retiré le numéro 3 de la file, et son petit est passé devant moi. Il a huit ans, et il hérite de la place. Je ne peux rien dire, moi, j'ai hérité de ma mère. C'est vous qui en avez parlé à Dame Charité ? Je ne vous dis pas merci. Ici, ça ne se fait pas. | The kid went ahead of me. Eight years old. He inherited the spot. I inherited from my mother: number 4. Was it you who talked? I'm not saying thank you. It isn't done here.
 % Demandez toujours, nous avons le temps. La file ne bouge pas. | Ask away. We've got time, the line isn't moving.
 + accueil,retour
 - quoi {} Et qu'est-ce que vous attendez, tous ? | What are you waiting for?
-- trois {&TROIS=1} Le numéro 3 est mort. Vous le saviez ? | Number 3 is dead.
+- trois {&TROIS=1} Le numéro 3 est mort. Vous le saviez ? | Number 3 is dead. Did you know?
 - cinq {iq -3} Gah ! | Guh!
+- ouvre {$FILA=2} [Rouvrir la porte de la Réserve devant elle.] | [Open the storehouse door again in front of her.]
 - . {} Je vous souhaite une bonne attente. | Enjoy the wait.
 = cinq
 Un nouveau numéro 5 ! <Il^Elle> a une bonne tête, la tête de quelqu'un qui n'essaiera jamais de tourner la poignée. Mettez-vous là, derrière moi. Ne touchez à rien, et n'espérez pas trop fort, ça dérange les autres. | Number 5! <He^She> looks like somebody who won't try the handle. Stand there. Don't touch anything, and don't hope too loudly.
@@ -25,7 +26,7 @@ Nous attendons que la Réserve ouvre. A Providence, on nous a dit : "Pas encore.
 - poignee {$FILA<2} Et personne n'a jamais essayé la poignée ? | Has anybody tried the handle?
 - retour {} Onze ans... | Eleven years...
 = trois
-Oui, depuis mardi. Il est mort debout. Nous faisons tous comme si de rien n'était, parce que c'est un très bon voisin : il ne pousse pas, il ne se plaint pas, et il n'a jamais demandé s'il y en avait encore pour longtemps. On le donne même en exemple aux enfants. | Tuesday. On his feet. We're acting like nothing happened. At least he doesn't complain, he doesn't push, and he's never asked if it'll be much longer. We hold him up as an example.
+Oui, depuis mardi. Il est mort debout. Nous faisons tous comme si de rien n'était, parce que c'est un très bon voisin : il ne pousse pas, il ne se plaint pas, et il n'a jamais demandé s'il y en avait encore pour longtemps. On le donne même en exemple aux enfants. | Yes, since Tuesday. He died on his feet. We're acting like nothing happened. At least he doesn't complain, he doesn't push, and he's never asked if it'll be much longer. We hold him up as an example.
 - passer {} Vous pourriez passer devant lui. | You could go ahead of him.
 - retour {} Paix à son numéro. | May his number rest in peace.
 = passer
@@ -39,6 +40,7 @@ La poignée ? Essayer la POIGNEE ? Mais voyons, c'est exactement ce que ferait q
 La porte s'ouvre. Elle n'a jamais été fermée à clé. Agathe regarde les caisses empilées, puis la file, et tu la vois compter ses onze ans. "Refermez cette porte, vite ! S'ils voient qu'elle était ouverte, ils vont comprendre qu'on aurait pu entrer dès le premier jour." | The door opens. It was never locked. Agathe looks at the crates, then at the line, then at her eleven years. "Shut it. Quick. If they see it was open, they'll know we could have gone in."
 - cri {$FILA:=3; xp 400; karma 15} [Crier à toute la file que c'est ouvert.] | [Shout to everybody that it's open.]
 - silence {$FILA:=4; xp 200; karma -5; caps 60} Et si je me tais, ça vaut combien ? | And what's my silence worth?
+- . {} [Refermer la porte, sans rien dire.] | [Shut the door and say nothing.]
 = cri
 Il y a un grand cri, puis un grand bruit, et quand la poussière retombe, il n'y a plus de savon. "Il y en avait pour cent personnes", dit Agathe. "Nous étions neuf, nous nous sommes battus, et il ne reste plus rien. Et maintenant, qu'est-ce qu'on attend ?" Personne n'a de réponse, et tu sens bien qu'ils t'en veulent. | There's a loud shout, then a loud noise, then no more soap. "There was enough for a hundred," says Agathe. "There were nine of us. We fought over it, and it's all gone. So now what are we waiting for?" Nobody knows. You can tell they hold it against you.
 - . {} Maintenant, vous êtes libres. | You're free.
@@ -61,20 +63,21 @@ Je suis entrée. J'étais la quatrième. Une dame qui n'avait pas de gants m'a d
 * retour {met}
 * accueil
 = accueil {met}
-Ah, <un visiteur^une visiteuse> ! Je suis Dame Charité. Vous venez voir les pauvres ? C'est le dimanche, après l'office. Chacune de ces dames donne un savon, nous pleurons un peu, et nous rentrons avant la grosse chaleur. Enfin, nous pleurions. Barnabé, notre meilleur pauvre, s'est mis à se laver. | Ah, a visitor! Here for the poor? That's on Sunday, after the service. Each lady gives a bar of soap, we cry a little, and we go home before it gets hot. Well, we used to cry. Barnabé, our best one, has started washing.
+Ah, <un visiteur^une visiteuse> ! Je suis Dame Charité. Vous venez voir les pauvres ? C'est le dimanche, après l'office. Chacune de ces dames donne un savon, nous pleurons un peu, et nous rentrons avant la grosse chaleur. Enfin, nous pleurions. Barnabé, notre meilleur pauvre, s'est mis à se laver. | Ah, a visitor! I'm Sister Charity. Here for the poor? That's on Sunday, after the service. Each lady gives a bar of soap, we cry a little, and we go home before it gets hot. Well, we used to cry. Barnabé, our best one, has started washing.
 = retour
 Vous avez vu Barnabé ? C'était mon meilleur pauvre. Si vous aviez connu son regard... Et maintenant, voyez un peu ce gâchis : il est PROPRE ! | Have you seen Barnabé? He was my best. The look in his eyes... And now just see the mess: he's CLEAN.
 ? {&TROIS=2} Vous m'avez signalé le décès du numéro 3, et vous avez bien fait. Etre mort ne dispense pas d'attendre, mais il faut le déclarer. C'est son fils qui a sa place, maintenant. Il a huit ans, il apprendra. | You reported number 3 to me. Good. Death does not excuse one from waiting, but it must be declared. His son has the place. He'll learn.
 ? {x((global_var($MANNE) >= 3 and ((game_time / 864000) - global_var($MANNEJ)) >= 2) or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)} Nous n'avons plus de caisses, donc plus de savon. Dimanche, ces dames sont allées voir les pauvres les mains vides, et ils nous ont regardées d'une drôle de façon. On aurait dit que c'étaient eux qui nous plaignaient. C'était odieux. | No more crates, no more soap. On Sunday the ladies came to see the poor empty-handed. They looked at us. You'd have thought they felt sorry for us. It was hateful.
+? {$FILA=5} J'ai ouvert la Réserve dimanche. Ils sont entrés un par un, et je leur ai demandé leur prénom. J'avais préparé un mouchoir, par habitude, et personne n'a pleuré, même pas moi. C'est curieux, je n'ai plus froid aux mains. | I opened the storehouse on Sunday. They came in one at a time, and I asked them their names. I'd brought a handkerchief, out of habit, and nobody cried, not even me. It's odd, my hands aren't cold anymore.
 ? {$SAVO=2} Barnabé est redevenu absolument IGNOBLE ! Il a même ajouté un petit tremblement. Dame Félicité a mouillé deux mouchoirs en pleurant sur lui. Elle les a donnés à laver à une pauvre, d'ailleurs. | Barnabé is REVOLTING again! He's even added a tremble. Sister Felicity cried through two handkerchiefs. She gave them to a poor man to wash.
 % Vous vouliez savoir autre chose ? | Was there something else you wanted to know?
 + accueil,retour
 - faim {} Et vous, vous avez déjà manqué de quelque chose ? | Have you ever gone without, yourself?
 - ouvrir {$FILA=2} La Réserve n'est pas fermée à clé. Vous le saviez ? | The storehouse isn't locked. Did you know?
 - gene {$SAVO<2} Un pauvre qui se lave, ça vous gêne ? | A clean poor man bothers you?
-- file {$FILA>=1; $FILA!=3} Pourquoi ne pas leur ouvrir la Réserve ? | Why not open the storehouse for them?
+- file {x(global_var($FILA) == 1 or global_var($FILA) == 4)} Pourquoi ne pas leur ouvrir la Réserve ? | Why not open the storehouse for them?
 - videe {$FILA=3} La Réserve était ouverte. Ils l'ont vidée. | The storehouse was open. They've emptied it.
-- . {} Je vous laisse à vos pauvres. | One bar of soap. For everybody.
+- . {} Je vous laisse à vos pauvres. | I'll leave you to your poor.
 = videe
 Ils l'ont vidée ? Sans attendre qu'on la leur donne ? Mais ça fait onze ans que nous la gardions pour eux ! C'est du vol, ni plus ni moins : c'était à eux, je veux bien, mais c'était à nous de le leur donner. | Emptied? Without waiting to be given it? Eleven years we'd been keeping it for them! That's theft: it was theirs, but it was ours to give.
 - retour {} Il vous reste toujours un savon. | You've still got one bar of soap.
@@ -83,7 +86,7 @@ Mais enfin, il s'est lavé avec MON savon ! On ne peut plus rien donner à un ho
 - accepte {$SAVO=0?1} Je vais voir ce que je peux salir. | I'll see what I can dirty.
 - q1 {} Vous vous entendez parler ? | Can you hear yourself?
 = accepte
-N'en faites pas trop, n'est-ce pas ? Il faut que ça se voie de loin, mais que ça ne sente pas de près. Je lui laisse l'argent, il vous le remettra quand il aura compris. | Not too much, mind. It should show from a distance, but not smell up close.
+N'en faites pas trop, n'est-ce pas ? Il faut que ça se voie de loin, mais que ça ne sente pas de près. Je lui laisse l'argent, il vous le remettra quand il aura compris. | Not too much, mind. It should show from a distance, but not smell up close. I'll leave the money with him: he'll hand it over once he's understood.
 - . {} Je connais le genre. | I know the style.
 = file
 La Réserve ? Mais voyons, réfléchissez un peu : si nous leur donnons tout maintenant, qu'est-ce qu'il nous restera à leur donner dimanche ? | The storehouse? But my dear, if we give them everything, what will we have left to give them?
@@ -106,6 +109,8 @@ Oui, avant Providence. J'avais six ans, et nous montions de Klamath à pied. Un 
 Très bien, je vous remercie. Le dimanche, c'est moi qui donne le ton. | Perfectly well, thank you. On Sundays I'm the one who sets the tone.
 - retour {} J'ai une autre question. | Something else.
 - . {} Je m'en vais. | I'm off.
++ affaire,parti
+- ouvrir {$FILA=2} La Réserve n'est pas fermée à clé. Vous le saviez ? | The storehouse isn't locked. Did you know?
 @ BOBARNA | Barnabé, un pauvre | Barnabé, a poor man | Hé ! C'est dimanche seulement ! | Hey! Sundays only! | town | Barnabé | Barnabé
 ! Un pauvre. Il est d'une propreté choquante. | A poor man. He is shockingly clean.
 * affaire {$SAVO=3}
@@ -113,9 +118,9 @@ Très bien, je vous remercie. Le dimanche, c'est moi qui donne le ton. | Perfect
 * retour {met}
 * accueil
 = accueil {met}
-Je m'appelle Barnabé. Ca fait trois ans que les dames de Providence me donnent un savon par semaine. Je les ai tous gardés, et j'en ai fait un mur, contre le vent. Et puis un matin, j'en ai essayé un. Personne ne m'avait prévenu que c'était seulement symbolique. | Three years they've been giving me soap. One a week. I built a wall out of it. One morning I tried one. Nobody told me it was symbolic.
+Je m'appelle Barnabé. Ca fait trois ans que les dames de Providence me donnent un savon par semaine. Je les ai tous gardés, et j'en ai fait un mur, contre le vent. Et puis un matin, j'en ai essayé un. Personne ne m'avait prévenu que c'était seulement symbolique. | I'm Barnabé. Three years the ladies of Providence have been giving me soap. One a week. I built a wall out of it. One morning I tried one. Nobody told me it was symbolic.
 = retour
-Les dames ne viennent plus me voir, depuis que je suis propre. On m'a expliqué que ça me donnait l'air ingrat. | They've stopped coming to see me. I'm told I look "ungrateful".
+Les dames ne viennent plus me voir, depuis que je suis propre. On m'a expliqué que ça me donnait l'air ingrat. | The ladies have stopped coming to see me, now that I'm clean. I'm told it makes me look ungrateful.
 ? {x((global_var($MANNE) >= 3 and ((game_time / 864000) - global_var($MANNEJ)) >= 2) or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)} Il n'y a plus de savon à Providence, et moi, j'en ai tout un mur. Hier, Dame Charité est venue m'en demander un, très poliment. Je lui ai répondu : pas encore. | There's no soap left in Providence. I've got a wall of it. Yesterday Sister Charity came and asked me for a bar. Politely. I said: not yet.
 ? {$SAVO=2} Je me mets une couche de boue le samedi soir, et je fais une retouche avant l'office. Ces dames pleurent très bien. J'ai quand même gardé un savon neuf sous ma paillasse. Le dimanche soir, quand elles sont parties, je le sors et je le sens. | One coat on Saturday night, a touch-up before the service. They cry beautifully. I've kept one new bar of soap under my mattress. On Sunday nights, I smell it.
 % Oui ? Allez-y, c'est l'heure creuse. | Yes? Go on, it's the slow part of the day.
@@ -124,15 +129,15 @@ Les dames ne viennent plus me voir, depuis que je suis propre. On m'a expliqué 
 - . {} Vous sentez bon. | You smell nice.
 = charite
 Pour que ces dames puissent pleurer ? Et moi, qu'est-ce que j'y gagne ? Encore du savon ? | So they can cry? And what do I get out of it? Soap?
-- loue {$SAVO:=3; caps 150; xp 500; karma 5} Faites-les payer. Dix dollars la visite. | Charge them. Ten dollars a tear.
-- boue {$SAVO:=2; caps 150; xp 200; karma -15} C'est ça, ou elles ne donneront plus rien. Voilà de la boue. | It's that or nothing. Here's some mud.
+- loue {$SAVO:=3; caps 150; xp 500; karma 5} Faites-les payer. Dix dollars la visite. | Charge them. Ten dollars a visit.
+- boue {$SAVO:=2; caps 150; xp 200; karma -15} C'est ça, ou elles ne donneront plus rien. Voilà de la boue. | It's that, or they stop giving. Here's some mud.
 - travail {$SAVO:=4; xp 400; karma 15} Partez d'ici. A l'usine de Dernier Boulon, on se salit, mais on est payé. | Leave. At the factory in Last Bolt you get dirty for real, but they pay you.
 - . {} Oubliez ce que je viens de dire. | Forget I said anything.
 = loue
-Il réfléchit, et tu vois naître quelque chose dans ses yeux. Ce n'est pas de la reconnaissance. "Dix dollars la visite. Quinze, si je tousse. Et la semaine de la fête, j'emprunte l'enfant du voisin et je le prends sur mes genoux." Il te tend cent cinquante dollars. "Dame Charité avait laissé ça pour vous. Prenez-les, j'en gagnerai d'autres." | He thinks it over. Something is born in his eyes, and it isn't gratitude. "Ten dollars. Fifteen with the cough. And on holiday week I'll sit the neighbor's kid on my knee."
+Il réfléchit, et tu vois naître quelque chose dans ses yeux. Ce n'est pas de la reconnaissance. "Dix dollars la visite. Quinze, si je tousse. Et la semaine de la fête, j'emprunte l'enfant du voisin et je le prends sur mes genoux." Il te tend cent cinquante dollars. "Dame Charité avait laissé ça pour vous. Prenez-les, j'en gagnerai d'autres." | He thinks it over. Something is born in his eyes, and it isn't gratitude. "Ten dollars. Fifteen with the cough. And on holiday week I'll sit the neighbor's kid on my knee." He holds out a hundred and fifty dollars. "Sister Charity left this for you. Take it, I'll be earning more."
 - . {} Un artiste est né. | An artist is born.
 = boue
-Il prend la boue et il se l'étale avec soin, en commençant par le front. "Comme ça ? Ou il faudrait un peu plus de désespoir du côté gauche ?" Puis il s'essuie deux doigts pour te tendre cent cinquante dollars. "Dame Charité avait laissé ça pour vous." | He takes the mud and spreads it carefully, starting with the forehead. "Like this? A bit more despair on the left?"
+Il prend la boue et il se l'étale avec soin, en commençant par le front. "Comme ça ? Ou il faudrait un peu plus de désespoir du côté gauche ?" Puis il s'essuie deux doigts pour te tendre cent cinquante dollars. "Dame Charité avait laissé ça pour vous." | He takes the mud and spreads it carefully, starting with the forehead. "Like this? A bit more despair on the left?" Then he wipes two fingers clean to hand you a hundred and fifty dollars. "Sister Charity left this for you."
 - . {} C'est parfait. | Perfect.
 = travail
 Travailler ? Parce qu'on a le droit ? ... Personne ne m'en avait jamais parlé. Quand je leur demandais quelque chose, ces dames me répondaient toujours : "Pas encore." | Work? Are we allowed? ... Nobody ever mentioned it. They always said "not yet".
