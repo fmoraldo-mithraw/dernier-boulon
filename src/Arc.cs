@@ -564,6 +564,106 @@ end
   Crowd("BOPRADE","Monsieur Pradel","Monsieur Pradel¦Mister Pradel","Monsieur Pradel, une goule en veston. Il garde une main sur son portefeuille, par politesse.¦Mister Pradel, a ghoul in a sport coat. He keeps one hand on his wallet, out of politeness.","Monsieur ! Pas dans le bar !¦Sir! Not in the bar!",6,Acts(6,null,null),
    (Dsl.Sg("PRADEL")+" == 2",L("Quelqu'un a payé mon ardoise. Depuis, je commande debout. C'est très haut, finalement, un comptoir.¦Somebody paid my tab. I order standing up now. A counter's very high, when you get down to it.","J'ai offert une tournée à toute la salle, pour fêter ça. Je la réglerai demain.¦I bought the whole room a round, to celebrate. I'll settle up tomorrow.")),
    (null,L("J'ai de quoi payer, vous savez. Trente-deux tickets de rationnement, tous à mon nom.¦I can pay, you know. Thirty-two ration stamps, all in my name.","Le 22 octobre 2077, j'ai offert une tournée à toute la salle. On m'a applaudi.¦On October 22, 2077, I bought the whole room a round. They clapped.","Je règle demain. Ginette est au courant.¦I'll settle up tomorrow. Ginette knows.")));
+  Raw("BOPUIT2","Puits des villages",0,null,(@"
+procedure start;
+procedure use_p_proc;
+
+procedure start begin
+end
+
+procedure use_p_proc begin
+   script_overrides;
+   if (cur_map_index == {RI}) then display_msg(message_str(NAME, 100));
+   else if (cur_map_index == {VV}) then display_msg(message_str(NAME, 101));
+   else if (cur_map_index == {RL}) then display_msg(message_str(NAME, 102));
+   else if (cur_map_index == {EG}) then display_msg(message_str(NAME, 105));
+   else if (cur_map_index == {NC}) then display_msg(message_str(NAME, 106));
+   else if (cur_map_index == {PR}) then display_msg(message_str(NAME, 107));
+   else if (cur_map_index == {PA}) then display_msg(message_str(NAME, 108));
+   else if (cur_map_index == {BE}) then display_msg(message_str(NAME, 109));
+   else if (get_sfall_global_int(""bopuits_"") >= 2) then display_msg(message_str(NAME, 104));
+   else display_msg(message_str(NAME, 103));
+end
+").Replace("{RI}",Dsl.Numbers["M_RI"].ToString()).Replace("{VV}",Dsl.Numbers["M_VV"].ToString()).Replace("{RL}",Dsl.Numbers["M_RL"].ToString()).Replace("{EG}",Dsl.Numbers["M_EG"].ToString()).Replace("{NC}",Dsl.Numbers["M_NC"].ToString()).Replace("{PR}",Dsl.Numbers["M_PR"].ToString()).Replace("{PA}",Dsl.Numbers["M_PA"].ToString()).Replace("{BE}",Dsl.Numbers["M_BE"].ToString()),"Rosalie pose la main sur son seau. C'est un dollar, et elle ne fait pas crédit.¦Rosalie puts her hand on her bucket. It's a dollar, and she doesn't give credit.","Il n'y a qu'un seau, et c'est Perpétue qui le tient.¦There's only one bucket, and Perpetua is holding it.","Tu bois. L'eau est fraîche. Sur la margelle, quelqu'un a gravé deux colonnes de chiffres, et elles sont égales.¦You drink. The water is cool. Somebody has carved two columns of figures on the rim, and they balance.","Le seau remonte vide. Sans la pompe, l'eau reste au fond.¦The bucket comes up empty. Without the pump the water stays at the bottom.","Tu bois. L'eau est claire, et tout le village te sourit. Pour de vrai, cette fois.¦You drink. The water is clear, and the whole village smiles at you. For real, this time.","Tu bois, et personne ne te demande rien en échange. C'est presque inquiétant.¦You drink, and nobody asks for anything in return. It's almost unsettling.","Tu bois. L'eau est tiède, elle a un goût de fer, et elle brille à peine.¦You drink. The water is lukewarm, it tastes of iron, and it hardly glows at all.","Tu bois. Sur la margelle, il y a une plaque : \"Don du Ciel. Prière de ne pas dire merci.\"¦You drink. There's a plaque on the rim: \"A gift from Heaven. Kindly refrain from saying thank you.\"","Quelqu'un tousse derrière toi. Ici, il y a aussi une file pour le puits, et tu n'as pas de numéro.¦Somebody coughs behind you. There's a line for the well here too, and you don't have a number.","Tu bois. L'eau est très froide. Moïse en tire un seau par jour, et il s'en sert pour laver les pierres.¦You drink. The water is very cold. Moses draws one bucket a day, and he uses it to wash the stones.");
+  Raw("BOPUIZE","Puits du Zero",0,null,@"
+procedure start;
+procedure use_p_proc;
+procedure use_skill_on_p_proc;
+procedure description_p_proc;
+
+procedure start begin
+end
+
+procedure use_p_proc begin
+   script_overrides;
+   if (get_sfall_global_int(""bopuizer"") == 1) then display_msg(message_str(NAME, 103));
+   else display_msg(message_str(NAME, 101));
+end
+
+// Une fois par jour, comme les jets des dialogues.
+procedure use_skill_on_p_proc begin
+   variable today;
+   if (action_being_used == 13) then begin
+      script_overrides;
+      today := (game_time / 864000) + 1;
+      if (get_sfall_global_int(""bopuizer"") == 1) then display_msg(message_str(NAME, 103));
+      else if (get_sfall_global_int(""bopuizjo"") == today) then display_msg(message_str(NAME, 105));
+      else if (is_success(roll_vs_skill(dude_obj, 13, -10))) then begin
+         set_sfall_global(""bopuizer"", 1);
+         display_msg(message_str(NAME, 102));
+         give_exp_points(400);
+         set_global_var(0, global_var(0) + 10);
+      end
+      else begin
+         set_sfall_global(""bopuizjo"", today);
+         display_msg(message_str(NAME, 104));
+      end
+   end
+end
+
+procedure description_p_proc begin
+   script_overrides;
+   if (get_sfall_global_int(""bopuizer"") == 1) then display_msg(message_str(NAME, 103));
+   else display_msg(message_str(NAME, 100));
+end
+","Le puits du Zéro. Les rochers se sont éboulés dessus, et la chaîne pend dans le vide.¦The Zero's well. The rocks have come down on it, and the chain is hanging over nothing.","La manivelle tourne à vide. La chaîne a cassé, et des pierres bouchent le fond. Avec de la réparation, il remarcherait.¦The crank turns freely. The chain is broken, and stones are blocking the bottom. With some repair work, it would run again.","Tu remontes les pierres une par une, tu raccroches la chaîne, et le seau redescend. Il revient plein. Derrière toi, quelqu'un du Zéro va chercher une assiette, pour boire.¦You haul up the stones one by one, you hook the chain back on, and the bucket goes down again. It comes up full. Behind you, somebody from the Zero goes to fetch a plate, to drink from.","L'eau est claire. Tu bois, et personne ne te demande de quel côté tu es.¦The water is clear. You drink, and nobody asks which side you're on.","La chaîne t'échappe et retombe au fond avec un bruit long. Tu la repêcheras demain.¦The chain slips away and drops to the bottom with a long rattle. You'll fish it out tomorrow.","Tu as les mains en sang. Reviens demain.¦Your hands are bleeding. Come back tomorrow.");
+  Raw("BOPORTC","Portail de la cage de Malor",0,null,@"
+procedure start;
+procedure map_enter_p_proc;
+procedure use_p_proc;
+procedure use_skill_on_p_proc;
+procedure description_p_proc;
+
+procedure start begin
+end
+
+procedure map_enter_p_proc begin
+   if (global_var({CAGE}) >= 2) then obj_unlock(self_obj);
+   else obj_lock(self_obj);
+end
+
+// Tant que Malor tient ses prisonniers, c'est avec lui que ca se regle.
+procedure use_p_proc begin
+   if (global_var({CAGE}) >= 2) then obj_unlock(self_obj);
+   else begin
+      script_overrides;
+      display_msg(message_str(NAME, 101));
+   end
+end
+
+procedure use_skill_on_p_proc begin
+   if ((action_being_used == 9) and (global_var({CAGE}) < 2)) then begin
+      script_overrides;
+      display_msg(message_str(NAME, 102));
+   end
+end
+
+procedure description_p_proc begin
+   script_overrides;
+   if (global_var({CAGE}) >= 2) then display_msg(message_str(NAME, 103));
+   else display_msg(message_str(NAME, 100));
+end
+".Replace("{CAGE}",Dsl.G["CAGE"].ToString()),"Le portail de la cage. Il est fermé par un cadenas, et Malor porte la clé autour du cou.¦The gate of the pen. It's padlocked, and Malor wears the key around his neck.","Le cadenas tient bon. C'est Malor qui a la clé.¦The padlock holds. Malor has the key.","Au premier grincement, Malor se retourne et te regarde, sans un mot. Il va falloir régler ça avec lui.¦At the first squeak Malor turns around and looks at you, without a word. You'll have to settle this with him.","Le portail de la cage. Le cadenas pend, ouvert.¦The gate of the pen. The padlock hangs open.");
   // The storeroom of the vault: lockers and chests that were there already, now locked. Registered last.
   Raw("BOMAGAS","Magasin de l'abri",1,null,Locked(-20,"         if (is_success(do_check(dude_obj, 0, -2))) then begin   // Strength: it opens, and everybody hears it\n            obj_unlock(self_obj);\n            if ("+Dsl.Sg("ACCES")+" == 0) then set_sfall_global(\""+Dsl.Key("ALERTE")+"\", 1);\n            display_msg(message_str(NAME, 103));\n         end else display_msg(message_str(NAME, 104));\n")+"procedure description_p_proc begin\n   script_overrides;\n   if (obj_is_locked(self_obj)) then display_msg(message_str(NAME, 105 + (tile_num(self_obj) % 3)));\n   else display_msg(message_str(NAME, 108));\nend\n",LockTexts.Concat(new[]{
    "Tu fais levier de toutes tes forces, et la porte cède avec un bruit de casserole. Tout l'abri l'a entendu, et chacun a dû penser que c'était prévu.¦You lean on it with all your might, and the door gives with a noise like a dropped saucepan. The whole Vault heard it, and everyone must have assumed it was scheduled.",
@@ -747,15 +847,26 @@ end
  /// Mister Pradel, whom Ginette points at: one of the nameless ghouls at the back of the bar becomes him in a town already visited.
  static readonly (int x,int y,int pid) PradelAt=(121,86,159);
  static string Regular(){ int t=BuildingGeometry.Tile(PradelAt.x,PradelAt.y); string pid=(1<<24|PradelAt.pid).ToString(), at="tile_contains_pid_obj("+t+", 0, "+pid+")"; return "   if (get_sfall_global_int(\"bopradfa\") == 0) then begin\n      if (map_first_run) then set_sfall_global(\"bopradfa\", 1);\n      else if (get_sfall_global_int(\"boprasid\") > 0) then begin\n         set_sfall_global(\"bopradfa\", 1);\n         if ("+at+" != 0) then destroy_object("+at+");\n         if (create_object_sid("+pid+", "+t+", 0, get_sfall_global_int(\"boprasid\")) == 0) then debug_msg(\"no Pradel\");\n         if ("+at+" != 0) then critter_add_trait("+at+", 1, 6, 234);\n      end\n   end\n"; }
+ /// A gate for a pen that had a hole in its fence, in a place already visited.
+ static string PenGate(string flag,int x,int y,string sid)=>"   if (get_sfall_global_int(\""+flag+"\") == 0) then begin\n      if (map_first_run) then set_sfall_global(\""+flag+"\", 1);\n      else if ("+sid+" != 0) then begin\n         set_sfall_global(\""+flag+"\", 1);\n         if (create_object_sid("+(2<<24|77)+", "+BuildingGeometry.Tile(x,y)+", 0, "+sid+") == 0) then debug_msg(\"no gate\");\n      end\n   end\n";
  static string Street(){ int b=BuildingGeometry.Tile(BarrowAt.x,BarrowAt.y), p=BuildingGeometry.Tile(PumpAt.x,PumpAt.y); string pid=(2<<24|368).ToString(); return "   if (get_sfall_global_int(\"borivfai\") == 0) then begin\n      if (map_first_run) then set_sfall_global(\"borivfai\", 1);\n      else if (get_sfall_global_int(\"bobrosid\") > 0) then begin\n         set_sfall_global(\"borivfai\", 1);\n         if (tile_contains_pid_obj("+b+", 0, "+pid+") != 0) then destroy_object(tile_contains_pid_obj("+b+", 0, "+pid+"));\n         if (create_object_sid("+pid+", "+b+", 0, get_sfall_global_int(\"bobrosid\")) == 0) then debug_msg(\"no barrow\");\n         if (create_object_sid("+(2<<24|904)+", "+p+", 0, get_sfall_global_int(\"bopomsid\")) == 0) then debug_msg(\"no pump\");\n      end\n   end\n"; }
  /// Scenery the game only lets you look at: a click never reaches its script unless the prototype carries the "use" flag (0x800). Given at run time, so that a map already visited gets it too.
- public static readonly int[] Hands={18,38,55,56,171,173,197,368,383,421,553,656,904,1820};
- public static string Usable(string pad)=>string.Concat(Hands.Select(n=>pad+"set_proto_data("+(2<<24|n)+", 24, get_proto_data("+(2<<24|n)+", 24) bwor 2048);\n"));
+ /// The flag belongs to the prototype, not to one object: it is given for the map one enters and taken back for the others, so that the same scenery elsewhere stays what it was.
+ public static readonly Dictionary<string,int[]> HandsOf=new Dictionary<string,int[]>{ ["ABRI47"]=new[]{55,56,171,173,421,553}, ["BOULON2"]=new[]{171,197,383,656}, ["RIVETS"]=new[]{368,383,904}, ["PROVID"]=new[]{450,1820}, ["BUNKER"]=new[]{18,38,77,383}, ["ZERO"]=new[]{77,450}, ["VISAVIS"]=new[]{383}, ["RELAIS"]=new[]{383}, ["EGLISE"]=new[]{383}, ["NEUFCENT"]=new[]{450}, ["PASENC"]=new[]{450}, ["BONENT"]=new[]{450} };
+ public static readonly HashSet<int> Hands=new HashSet<int>(HandsOf.Values.SelectMany(z=>z)); static readonly int[] OnlyLooked={38,55,56,171,173,368,383,450,553,656,904};
+ public static string Usable(string pad,string map){ HandsOf.TryGetValue(map,out var here); here=here??new int[0]; string P(int n)=>(2<<24|n).ToString(); return string.Concat(here.Select(n=>pad+"set_proto_data("+P(n)+", 24, get_proto_data("+P(n)+", 24) bwor 2048);\n"))+string.Concat(OnlyLooked.Where(n=>!here.Contains(n)).Select(n=>pad+"set_proto_data("+P(n)+", 24, get_proto_data("+P(n)+", 24) bwand (bwnot 2048));\n")); }
+ /// Every well answers when it is used. In a place already visited the old one is replaced, once, by one that has the script.
+ static readonly Dictionary<string,(int x,int y,int pid)> Wells=new Dictionary<string,(int,int,int)>{ ["RIVETS"]=(118,132,383), ["VISAVIS"]=(132,103,383), ["RELAIS"]=(100,110,383), ["BUNKER"]=(102,120,383), ["EGLISE"]=(86,120,383), ["NEUFCENT"]=(134,106,450), ["PROVID"]=(95,94,450), ["PASENC"]=(86,112,450), ["BONENT"]=(110,117,450), ["ZERO"]=(76,136,450) };
+ /// The well of the Zero is caught in its rocks: one hex of unseen blocks is opened on its left.
+ public static readonly (int x,int y) WellDoor=(75,136);
+ static string Drink(string map){ if(!Wells.TryGetValue(map,out var w)) return ""; int t=BuildingGeometry.Tile(w.x,w.y); string pid=(2<<24|w.pid).ToString(), sid="get_sfall_global_int(\"bopui"+(map=="ZERO"?"zid":"sid")+"\")", open=""; if(map=="ZERO"){ int g=BuildingGeometry.Tile(WellDoor.x,WellDoor.y); foreach(int k in new[]{67,67,67,344,344}) open+="         if (tile_contains_pid_obj("+g+", 0, "+(2<<24|k)+") != 0) then destroy_object(tile_contains_pid_obj("+g+", 0, "+(2<<24|k)+"));\n"; } string flag="\"bopui"+map.Substring(0,3).ToLowerInvariant()+"\"", at="tile_contains_pid_obj("+t+", 0, "+pid+")"; return "   if (get_sfall_global_int("+flag+") == 0) then begin\n      if (map_first_run) then set_sfall_global("+flag+", 1);\n      else if (("+sid+" > 0) and ("+at+" != 0)) then begin\n         set_sfall_global("+flag+", 1);\n         destroy_object("+at+");\n"+open+"         if (create_object_sid("+pid+", "+t+", 0, "+sid+") == 0) then debug_msg(\"no well\");\n      end\n   end\n"; }
+ /// The player must be able to stand next to a thing to use it: a free hex beside it, in ground large enough to be the walkable part of the level.
+ public static bool Touch(FalloutMap m,int e,int tile){ var b=CaveCheck.Blocked(m,e,T.Db); foreach(var o in m.Objects[e].Where(o=>o.Tile>=0&&BuildingTemplate.IsDoor(T.Db,o.Pid))) b.Remove(o.Tile); if(e==m.EnteringElevation){ var w=CaveCheck.Walk(m.EnteringTile,b); return HexLattice.Ring1(tile).Any(w.Contains); } return HexLattice.Ring1(tile).Any(t=>!b.Contains(t)&&CaveCheck.Walk(t,b).Count>150); }
  /// Every piece of scenery whose script answers to "use" must be one the player can click.
  public static void CheckUsable(FalloutMap m,string name){ foreach(var list in m.Objects) foreach(var o in list.Where(o=>o.Pid>>24==2&&o.ScriptIndex>=0)){
    string f="work/game/scripts_src/"+T.Db.ScriptNames[o.ScriptIndex].Split('.')[0].Trim()+".ssl"; if(!File.Exists(Paths.Full(f))||!File.ReadAllText(Paths.Full(f)).Contains("use_p_proc begin")||!T.Db.TryGet(o.Pid,out var p)) continue;
-   byte[] raw=T.Vfs.ReadFile("proto/scenery/"+p.FileName); if((raw[26]&8)==0&&!Hands.Contains(o.Pid&0xffffff)) Say("!!! PAS UTILISABLE "+name+" "+(o.Pid&0xffffff)+" "+f); } }
- static void MapScript(string name,string about,int locals,string body,params string[] texts){ body=body.Replace("\r",""); if(body.Contains("procedure map_enter_p_proc begin\n")) body=body.Replace("procedure map_enter_p_proc begin\n","procedure map_enter_p_proc begin\n"+Dsl.FollowAll()+Usable("   ")+(name=="RIVETS"?Street():name=="NEUFCENT"?Regular():"")); else Say("NO map_enter in "+name); int me=Register(name,about,locals,null); Compile(name,("/* "+name+" - "+about+". Se compile avec les en-tetes du Restoration Project. */\n#define SCRIPT_REALNAME \""+name.ToLowerInvariant()+"\"\n#include \""+RpuHeaders+"/define.h\"\n#include \""+RpuHeaders+"/updatmap.h\"\n#define NAME ("+(me+1)+")   // ligne dans scripts.lst\n#include \""+RpuHeaders+"/command.h\"\n"+body).Replace("\r","").Replace("\n","\r\n")); var md=DialogueDocument.CreateNew(name+".MSG"); md.Entries.Clear(); for(int i=0;i<texts.Length;i++) md.Entries.Add(new DialogueEntry{Id=100+i,Text=texts[i]}); Text(name,md); }
+   byte[] raw=T.Vfs.ReadFile("proto/scenery/"+p.FileName); if((raw[26]&8)==0&&!(HandsOf.TryGetValue(name.ToUpperInvariant(),out var h)&&h.Contains(o.Pid&0xffffff))||!Touch(m,m.Objects.ToList().IndexOf(list),o.Tile)) Say("!!! PAS UTILISABLE "+name+" "+(o.Pid&0xffffff)+" "+f); } }
+ static void MapScript(string name,string about,int locals,string body,params string[] texts){ body=body.Replace("\r",""); if(body.Contains("procedure map_enter_p_proc begin\n")) body=body.Replace("procedure map_enter_p_proc begin\n","procedure map_enter_p_proc begin\n"+Dsl.FollowAll()+Usable("   ",name)+Drink(name)+(name=="RIVETS"?Street():name=="NEUFCENT"?Regular():name=="ZERO"?PenGate("bogatzer",104,124,"get_sfall_global_int(\"boporsid\")"):name=="BUNKER"?PenGate("bogatbun",86,118,"-1"):"")); else Say("NO map_enter in "+name); int me=Register(name,about,locals,null); Compile(name,("/* "+name+" - "+about+". Se compile avec les en-tetes du Restoration Project. */\n#define SCRIPT_REALNAME \""+name.ToLowerInvariant()+"\"\n#include \""+RpuHeaders+"/define.h\"\n#include \""+RpuHeaders+"/updatmap.h\"\n#define NAME ("+(me+1)+")   // ligne dans scripts.lst\n#include \""+RpuHeaders+"/command.h\"\n"+body).Replace("\r","").Replace("\n","\r\n")); var md=DialogueDocument.CreateNew(name+".MSG"); md.Entries.Clear(); for(int i=0;i<texts.Length;i++) md.Entries.Add(new DialogueEntry{Id=100+i,Text=texts[i]}); Text(name,md); }
 /// The endings have no voice: without subtitles they are only pictures. Said once, when a story has just ended.
  public const string NoVoice="Les fins de cette histoire n'ont pas de voix. Pour pouvoir les lire à la fin du jeu, active les sous-titres dans les préférences.¦This story's endings have no voices. To read them when the game ends, turn on subtitles in the preferences.";
  public const string Once="   if ((global_var(685) >= 10) and (global_var(647) == 0)) then begin\n      set_global_var(647, 1);\n      if (get_ini_setting(\"fallout2.cfg|preferences|subtitles\") == 0) then display_msg(mstr(101));\n   end\n"+World;
@@ -1101,6 +1212,7 @@ public static partial class Make {
   Sign(v[2],201,58,110); Set(v[2],(228,52,114),(224,66,116),(7,60,113)); { var o=Person(v[2],0,v[2].M.EnteringTile,71,61,110,3,RAIDER,"BOPARK"); Look(o,"hmlthr"); Dress(v[2],o); Hold(v[2],o,7); } Who(v[2],66,82,106,"BOURSUL","nfbrlp",VILLAGE);   // the car park of the Tollhouse
   Sign(q[0],203,94,48); Sign(q[0],203,94,137); Set(q[0],(1,106,50),(7,107,52),(368,92,52));
   { var cart=q[0].M.Objects[0].First(o=>o.Pid==(2<<24|368)); q[0].M.AttachObjectScript(cart,Index["BOBROUE"]); q[0].E=0; q[0].M.AttachObjectScript(q[0].S(904,PumpAt.x,PumpAt.y),Index["BOPOMPE"]); }
+  q[1].M.AttachObjectScript(q[1].M.Objects[0].First(o=>o.Pid==(2<<24|77)&&o.Tile==BuildingGeometry.Tile(104,124)),Index["BOPORTC"]);
   Sign(q[1],205,52,110); Set(q[1],(101,50,112),(101,55,111),(368,57,113));
   Sign(q[2],205,92,138); Sign(q[2],205,62,89); Who(q[2],65,64,97,"BOPASE","nmoldd",VILLAGE); Set(q[2],(1,84,138)); Who(q[2],65,95,136,"BOPASE","nmpeas",VILLAGE); Who(q[2],66,97,133,"BOPASE","nfbrlp",VILLAGE);   // the end of the line
   Sign(q[3],201,50,113); foreach(var (x,y,r) in new[]{(88,78,5),(112,78,1),(88,100,4),(112,100,2)}){ q[3].E=0; var o=q[3].Put(1,470,x,y,r,false); o.Data[6]=236; q[3].M.AttachObjectScript(o,Index["BOTOUR"]); }   // the turrets of the Brotherhood, on its side in a fight

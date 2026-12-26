@@ -305,6 +305,7 @@ def world(st):
     if st.get('$DOSE',0)==1 and random.random()<.1 and st.get('i%FIOLE',0): st['$DOSE']=2; st['$EAU']=1; st['i%FIOLE']-=1
     if st.get('$DOSE',0)==1 and random.random()<.05: st['$SFCAPTEU']=1              # le capteur bricole au puits
     if st.get('$SFSEAU',0)<2 and random.random()<.04: st['$SFSEAU']=2; st['$SFSUPOMP']=1      # la pompe reparee dans la rue
+    if random.random()<.03: st['$SFPUIZER']=1                                 # le puits du Zero repare
     if random.random()<.05: st['$SFBROUET']=1; st['$IGUA']=2 if st.get('$IGUA',0)==1 else st.get('$IGUA',0)   # la brouette, derriere chez Bertille
     if st.get('$PORTE',0)==0 and st.get('$RATS',0)==3: st['$PORTE']=1
     def now(p): return random.random()<p

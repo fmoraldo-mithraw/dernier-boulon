@@ -1,0 +1,11 @@
+import sys,os; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
+from drv import *
+# La cage de Malor est fermee par un portail cadenasse, qui s ouvre quand l affaire est reglee.
+def check(ok,what):
+    print(('   OK ' if ok else '!!! ')+what)
+    if not ok: FAIL.append(what)
+def seen(t): return any(t in v for v in options()[0].values())
+print('=== la cage du Zero'); new(); go(180,104,128,0); usex(104,124,0,(2<<24)|77); shot('cage'); check('Malor qui a la' in log()[-3000:],'le portail est cadenasse'); check(meet('Odette',0),'on parle a Odette'); leave(); OPEN[0]=0
+cmd('setg 651 2'); usex(104,124,0,(2<<24)|77); shot('cage_ouverte'); check(log()[-1500:].count('Malor qui a la')==0,'affaire reglee, il s ouvre')
+print('=== le puits du Zero'); go(180,72,138,0); cmd('sk 13 250'); usex(76,136,0,(2<<24)|450); shot('puits_zero'); cmd(f'skill {h(76,136)} 0 13',wait=2); check('seau redescend' in log()[-3000:],'le puits se repare'); check('points d' in log()[-3000:],'l experience s affiche'); check(meet('Zoé',0) and 'Zéphyrin s' in log()[-4000:],'Zoe le sait'); leave(); OPEN[0]=0
+print("ECHECS",FAIL)

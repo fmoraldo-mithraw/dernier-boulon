@@ -48,7 +48,7 @@ public static class Quarters {
  public static Town Zero(){ var t=Ground("ZERO.MAP",61,48,107,new[]{(70,64,3),(136,84,3),(130,132,3),(60,140,2),(112,70,2)},new[]{("Junk, DESERT7",120,122),("Rocks and bones, DESERT5",76,136),("2 tents, DESERT5",100,72),("2 tents, COAST12",96,140),("Junk, COAST9",58,126),("Shed, DESRT11 1",126,72)},(40,103,110,103));   // no side, no house: tents
   House(t,"brickworn",60,84,72,96,66,96); Fit(t,60,84,72,96,1); House(t,"patched",80,84,92,96,86,96); Fit(t,80,84,92,96,2); House(t,"brickworn",60,113,72,125,66,113); Fit(t,60,113,72,125,1); House(t,"patched",80,113,92,125,86,113); Fit(t,80,113,92,125,2);
   House(t,"plaster",112,92,126,106,112,99); Fit(t,112,92,126,106,0);   // number zero, right across the road
-  Fence(t,42,94,103,60,64); Pen(t,98,114,110,124,104);                 // the fence stops, and so does the quarrel; the slaver's pen
+  Fence(t,42,94,103,60,64); Pen(t,98,114,110,124,104); t.S(77,104,124);                 // the fence stops, and so does the quarrel; the slaver's pen
   Many(t,true,(298,52,97),(1,104,96),(396,100,111),(401,96,112),(292,106,92),(292,106,110)); Many(t,false,(612,106,103),(279,98,100),(82,96,106));
   return t; }
 
@@ -110,7 +110,7 @@ public static class Quarters {
  static void Shots(Town t,int e,string name,int x,int y){ Grid.Shot(t.M,e,"shots/"+name+".png",1900,1200,H(x,y),0.75f,false,10); }
  /// The Relay: an old station on the road from Lost Hills, where the Roadcutters open the Brotherhood's crates. Far from the valley.
  public static Town Relay(){ Kind=null; var t=Ground("RELAIS.MAP",97,60,110,new[]{(70,64,3),(140,80,3),(130,136,3),(60,140,2)},new[]{("Tent, DESRT10 4",98,90),("Tent, DESERT7 4",124,78),("Tent, DESRT10 1",100,76),("Junk, COAST9",124,112),("Junk, DESERT7",70,114),("Shed, DESRT11 1",136,98),("Rocks and bones, DESERT8",72,96)},(40,124,150,124));   // the old road they cut
-  House(t,"patched",112,96,124,108,112,102); Fit(t,112,96,124,108,2); Pen(t,80,106,92,118,86); Many(t,true,(383,100,110));
+  House(t,"patched",112,96,124,108,112,102); Fit(t,112,96,124,108,2); Pen(t,80,106,92,118,86); t.S(77,86,118); Many(t,true,(383,100,110));
   return t; }
  /// The forward post: two tents, crates, a fence across the caravan road.
  /// Church-City: the church is the Abbey's own building (ABBEY.MAP of the Restoration Project), ground floor only: no stairs, no ladders,

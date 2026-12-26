@@ -45,9 +45,14 @@ public static class Gates {
   if(!flat){ var outer=made.Where(z=>Math.Abs(across(z.tile)-far)<50).ToList(); int d=w.Side=='L'?-1:1; for(int k=1;k<=4;k++) foreach(var z in outer){ int t=Move(z.tile,2*d*k,d*k); if(taken.Add(t)) made.Add((t,z.like)); } return made; }
   int up=w.Side=='T'?1:-1; foreach(var o in T.Map("DESERT3.MAP").Objects[0].Where(o=>o.Pid==(5<<24|(w.Side=='B'?18:19))&&o.Data[1]==-2&&along(o.Tile)>=lo&&along(o.Tile)<=hi)) foreach(int k in new[]{0,1}){ int t=Move(o.Tile,2*up*k,-3*up*k); if(taken.Add(t)) made.Add((t,o)); else made[made.FindIndex(z=>z.tile==t)]=(t,o); }
   return made; }
+ /// Inside the patch: some of it on the left, on the right, above and below.
+ static bool Within(int n,HashSet<int> zone){ float x=X(n),y=Y(n); bool l=false,r=false,u=false,d=false; foreach(int t in zone){ float dx=X(t)-x,dy=Y(t)-y; if(Math.Abs(dy)<20){ l|=dx<-40; r|=dx>40; } if(Math.Abs(dx)<20){ u|=dy<-40; d|=dy>40; } } return l&&r&&u&&d; }
  static List<MapObject> Patch(FalloutMap m,Out w){ var avoid=new HashSet<int>(); if(w.To!=null) foreach(var z in Of[w.To].Outs) avoid.UnionWith(Lay(z).Select(q=>q.tile));   // see the note above Of
   uint Floor(int t)=>m.Tiles[0][BuildingGeometry.SquareOf(BuildingGeometry.Hx(t),BuildingGeometry.Hy(t))]&0xFFFF; uint black=Floor(Town.H(20,40)); var made=new List<MapObject>();
-  var lay=Lay(w); var used=lay.Select(z=>z.tile).ToHashSet(); foreach(var (t0,o) in lay){ int t=t0; if(avoid.Contains(t)){ t=Enumerable.Range(1,3).SelectMany(r=>HexLattice.Disc(t0,r)).FirstOrDefault(z=>!avoid.Contains(z)&&!used.Contains(z)); used.Add(t); } if(t==0||Floor(t)==black||!T.Db.TryGet(o.Pid,out var p)) continue; var g=MapObjectFactory.CreateFromProto(m,p,t,0,0,false); string art=Town.Art(o); g.Fid=Look((w.To==null?"ext2grd":"exitgrd")+art[art.Length-1]); g.Flags=o.Flags; g.Frame=o.Frame;
+  var lay=Lay(w); var used=lay.Select(z=>z.tile).ToHashSet();
+  // a hex that has to be avoided leaves a hole in the colour: its neighbours carry the same picture, so that it is covered
+  foreach(var (t0,o) in lay.ToList()) if(avoid.Contains(t0)) foreach(int n in HexLattice.Disc(t0,2)) if(!avoid.Contains(n)&&!used.Contains(n)&&Within(n,used)){ used.Add(n); lay.Add((n,o)); }
+  foreach(var (t0,o) in lay){ int t=t0; if(avoid.Contains(t)){ t=Enumerable.Range(1,3).SelectMany(r=>HexLattice.Disc(t0,r)).FirstOrDefault(z=>!avoid.Contains(z)&&!used.Contains(z)); used.Add(t); } if(t==0||Floor(t)==black||!T.Db.TryGet(o.Pid,out var p)) continue; var g=MapObjectFactory.CreateFromProto(m,p,t,0,0,false); string art=Town.Art(o); g.Fid=Look((w.To==null?"ext2grd":"exitgrd")+art[art.Length-1]); g.Flags=o.Flags; g.Frame=o.Frame;
    g.Data[1]=w.To==null?-2:Number[w.To]; g.Data[2]=w.To==null?-1:Town.H(w.AX,w.AY); g.Data[3]=0; g.Data[4]=w.To==null?-1:w.Turn; m.Objects[0].Add(g); made.Add(g); } return made; }
  /// Takes the whole orange ring away and lays the patches at the end of the roads. Run before Fabien's retouches, which have the last word.
  public static void Apply(FalloutMap m,string map){ if(!Of.TryGetValue(Key(map),out var p)) return; var all=m.Objects[0].Where(o=>PidUtil.IsExitGrid(o.Pid)).ToList(); int n=0;
