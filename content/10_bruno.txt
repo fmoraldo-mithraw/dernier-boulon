@@ -1,83 +1,83 @@
 @ BOBRUNO | Bruno, technicien du réacteur | Bruno, reactor technician | Pas près du réacteur, malade ! | Not near the reactor, you maniac! | vault | Bruno | Bruno
-! Un technicien en bleu. Ses sourcils ont repoussé, mais pas au même endroit. | A technician in blue. His eyebrows grew back, though not in the same place.
+! Un technicien en bleu de travail. Ses sourcils ont brûlé, puis repoussé, mais pas au même endroit. | A technician in blue. His eyebrows grew back, though not in the same place.
 * fin {$PROG>=12}
 * retour {met}
 * accueil
 = accueil {met}
-Ne touchez pas la barre verte. Ni la jaune, avant elle était verte. Bruno. Vous entendez ce bourdonnement ? C'est bon signe. S'il s'arrête, j'ai onze secondes, et la porte est à treize. Je l'ai signalé. J'ai demandé qu'on rapproche la porte. Ils ont fait venir quelqu'un, il a regardé, et il a avancé l'horloge. | Don't touch the green rod. Or the yellow one, it used to be green. Bruno. Hear that humming? That's good. If it stops I have eleven seconds, and the door's thirteen away. I reported it. I asked them to move the door closer. They sent a man down, he had a look, and he set the clock ahead.
+Ne touchez pas à la barre verte ! Ni à la jaune, elle était verte aussi, avant. Moi, c'est Bruno, je m'occupe du réacteur. Vous entendez ce bourdonnement ? Tant qu'il est là, tout va bien. S'il s'arrête, j'ai onze secondes pour sortir, et la porte est à treize secondes d'ici. J'ai demandé qu'on la rapproche. Ils m'ont envoyé quelqu'un, et il a changé l'heure de la pendule. | Don't touch the green rod. Or the yellow one, it used to be green. Bruno. Hear that humming? That's good. If it stops I have eleven seconds, and the door's thirteen away. I reported it. I asked them to move the door closer. They sent a man down, he had a look, and he set the clock ahead.
 = retour
-Je marche. Tout va bien. | I'm walking. All is well.
-? {&RECLAM=3} Cent soixante-quatre ans de réclamations dans la chaudière. Ca brûle mieux que les chapeaux. J'ai lu la dernière avant de la jeter : elle était de moi. Je marche. | A hundred and sixty-four years of complaints in the boiler. Burns better than the hats. I read the last one before I threw it in: it was mine. I'm walking.
-% Oui ? Je vous écoute d'une oreille. L'autre écoute le réacteur. | Yes? I'm listening with one ear. The other one's on the reactor.
+Vous voyez, je marche, donc tout va bien. Si un jour vous me voyez courir, ne posez pas de questions et courez avec moi. | I'm walking. All is well.
+? {&RECLAM=3} On a brûlé cent soixante-quatre ans de réclamations dans la chaudière, et ça chauffe bien mieux que les chapeaux. J'ai quand même lu la dernière avant de la jeter au feu. C'était la mienne, celle où je demandais qu'on rapproche la porte. | A hundred and sixty-four years of complaints in the boiler. Burns better than the hats. I read the last one before I threw it in: it was mine. I'm walking.
+% Oui ? Allez-y, je vous écoute d'une oreille. L'autre, je la garde pour le réacteur. | Yes? I'm listening with one ear. The other one's on the reactor.
 + accueil,retour
-- console {m9=0} Il y a un bouton pour tout arrêter ? | Is there a button that shuts it all down?
-- rappel {m9=1} Le mot de passe, c'est quoi, déjà ? | What was the password again?
-- chapeaux {} Et ces caisses, là ? | What about those crates?
+- console {m9=0} Est-ce qu'il y a un bouton pour arrêter le programme ? | Is there a button that shuts it all down?
+- rappel {m9=1} C'était quoi, déjà, le mot de passe de la console ? | What was the password again?
+- chapeaux {} Qu'est-ce qu'il y a dans toutes ces caisses ? | What about those crates?
 - jek {} Vault-Tec vous a laissé un Jardin d'Eden en Kit ? | Did Vault-Tec leave you a Garden of Eden Creation Kit?
-- generatrice {x(global_var(682) >= 1)} La génératrice du village, c'était vous ? | Was the village generator your work?
-- feu {&SUTAMP=1; &RECLAM=1; &FEU=0} Ghislaine a sept boîtes de papier très sec. | Ghislaine has seven boxes of very dry paper.
-- veille {&VALID=1; &TECH=0; $PROG<12} La console demande une validation technique. | The console wants a technical validation.
+- generatrice {x(global_var(682) >= 1)} La génératrice du village, c'est vous qui l'avez grillée ? | Was the village generator your work?
+- feu {&SUTAMP=1; &RECLAM=1; &FEU=0} Ghislaine a sept boîtes de vieux papiers à brûler. | Ghislaine has seven boxes of very dry paper.
+- veille {&VALID=1; &TECH=0; $PROG<12} La console demande votre validation technique. | The console wants a technical validation.
 - . {} Je vous laisse travailler. | I'll let you work.
 = chapeaux
-Vault-Tec devait nous livrer des pièces de rechange pour cent ans. On a reçu des chapeaux de fête, quatre mille par caisse. Quelque part, un autre abri a dû souffler dans nos joints d'étanchéité au Nouvel An. | Vault-Tec was supposed to send us a hundred years of spare parts. We got party hats, four thousand to a crate. Somewhere out there, another Vault rang in the New Year tooting on our gaskets.
-- caisse {$BOS=1; i%CAISSE=0} Donnez-m'en une caisse. Scellée, avec le logo. | Give me a crate of them. Sealed, with the logo.
+Vault-Tec devait nous livrer des pièces de rechange pour cent ans. A la place, on a reçu des chapeaux de fête, quatre mille par caisse. Ils ont dû se tromper d'adresse, et moi, je répare un réacteur avec du carton. Quelque part, il y a un autre abri qui a fêté le Nouvel An en soufflant dans nos joints d'étanchéité. | Vault-Tec was supposed to send us a hundred years of spare parts. We got party hats, four thousand to a crate. Somewhere out there, another Vault rang in the New Year tooting on our gaskets.
+- caisse {$BOS=1; i%CAISSE=0} Donnez-m'en une caisse, bien scellée, avec le logo dessus. | Give me a crate of them. Sealed, with the logo.
 - retour {} C'est bien triste. | How sad.
 = caisse {give %CAISSE 1; once 4 100}
-Une caisse de moins à enjamber ! J'ajoute un tampon "CLASSE" et un mot savant... "Coniforme". Voilà. On jurerait une bombe. | One less crate to step over! I'll add a "CLASSIFIED" stamp and a clever word... "Coniform". There. You'd swear it was a bomb.
+Avec plaisir, ça m'en fera une de moins à enjamber ! Attendez, si c'est pour impressionner quelqu'un, je vous mets un coup de tampon "CLASSE", et puis un mot savant sur l'étiquette. "Matériel coniforme", ça sonne bien, non ? Voilà. On jurerait que c'est une bombe. | One less crate to step over! I'll add a "CLASSIFIED" stamp and a clever word... "Coniform". There. You'd swear it was a bomb.
 - . {} C'est pour une bonne cause. | It's for a good cause.
 = jek
-Un J.E.K ? Le numéro 47. De quoi faire reverdir un désert. On a voté : un champ de patates, derrière les chapeaux. Une récolte par an. C'est pour ça qu'on vote le jour des frites. | A GECK? Number 47. Enough to turn a desert green. We took a vote: a potato patch, behind the hats. One harvest a year. That's why we vote on french fry day.
-? {x(global_var($PROG) == 12 or global_var($PROG) == 16)} Un J.E.K ? On en a fait un champ de patates. Il est mort la semaine où on a arrêté le programme : plus personne n'avait de raison d'arroser. | A GECK? We made a potato patch out of it. It died the week the Program stopped: nobody had a reason to water it anymore.
-- jek2 {} Et l'emballage ? | What about the box?
-- retour {$PROG<12} Mon village meurt de faim. | My village is starving.
-- . {} Toute la terre promise, en frites. | The promised land, in french fries.
+Un J.E.K. ? Oui, on a eu le numéro 47, et il y avait dedans de quoi faire reverdir un désert. On a voté pour savoir quoi en faire, et ils ont choisi un champ de patates. Il est derrière les chapeaux. Il nous donne une récolte par an, juste de quoi faire des frites le jour du vote sur le programme. | A GECK? Number 47. Enough to turn a desert green. We took a vote: a potato patch, behind the hats. One harvest a year. That's why we vote on french fry day.
+? {x(global_var($PROG) == 12 or global_var($PROG) == 16)} Un J.E.K. ? On en avait eu un, et on en a fait un champ de patates, derrière les chapeaux. Il est mort la semaine où le programme s'est arrêté. Les frites, c'était pour le jour du vote, et comme il n'y a plus rien à voter, personne n'a pensé à arroser. | A GECK? We made a potato patch out of it. It died the week the Program stopped: nobody had a reason to water it anymore.
+- jek2 {} Et la mallette, vous l'avez encore ? | What about the box?
+- retour {$PROG<12} Et pendant ce temps-là, mon village meurt de faim. | My village is starving.
+- . {} La terre promise, et vous en avez fait des frites. | The promised land, in french fries.
 = jek2
-Vide. Il restait la notice. Page une : "Félicitations, vous êtes l'avenir de l'humanité." Quelqu'un a fait la liste des courses au dos. | Empty. The manual was still in it. Page one: "Congratulations, you are the future of mankind." Somebody wrote a grocery list on the back.
-- . {} J'en trouverai un autre. | I'll find another one.
+Oui, mais elle est vide. Il ne restait que la notice dedans. A la première page, il y a écrit : "Félicitations, vous êtes l'avenir de l'humanité." Quelqu'un s'est servi du dos pour faire sa liste de courses. | Empty. The manual was still in it. Page one: "Congratulations, you are the future of mankind." Somebody wrote a grocery list on the back.
+- . {} Tant pis, j'en trouverai un autre. | I'll find another one.
 = generatrice
-Une surtension, un mardi. Ils ont tenu onze jours sans se voler. On avait prévu quatre. J'étais assez fier d'eux. Je l'ai mis dans le rapport, on m'a demandé de l'enlever. | A power surge, on a Tuesday. They lasted eleven days without stealing. We'd predicted four. I was rather proud of them. I put it in the report, they made me take it out.
-- retour {} Vous auriez pu leur dire. | You could have told them.
+Oui, c'était moi. Une surtension, un mardi, on m'avait donné l'ordre par écrit. D'après les calculs, les gens devaient commencer à se voler au bout de quatre jours, et ils en ont tenu onze. J'étais assez fier d'eux, alors je l'ai mis dans le rapport. On m'a demandé de l'enlever. | A power surge, on a Tuesday. They lasted eleven days without stealing. We'd predicted four. I was rather proud of them. I put it in the report, they made me take it out.
+- retour {} Vous auriez pu le leur dire. | You could have told them.
 = console
-Dans la salle de la dirigeante, à côté de la machine rouge : la grande armoire noire, contre le mur de droite. On dirait un placard. C'est la console du programme. De là, on peut tout arrêter. C'est un gros bouton, avec une question idiote. Il faut un mot de passe. | In the Overseer's room, next to the red machine: the big black cabinet, against the right-hand wall. It looks like a closet. It's the Program's console. You can shut it all down from there. It's a big button, with a stupid question. You need a password.
-- mdp {} Que vous connaissez. | Which you know.
-- . {} Je n'y touche pas. | I won't touch it.
+Oui, il y en a un, sur la console du programme. Elle est dans la salle de la dirigeante, à côté de la machine rouge : c'est la grande armoire noire, contre le mur de droite. On dirait un placard. De là, on peut tout arrêter, avec un gros bouton qui vous demande si vous êtes sûr<^e>. Mais il faut d'abord un mot de passe. | In the Overseer's room, next to the red machine: the big black cabinet, against the right-hand wall. It looks like a closet. It's the Program's console. You can shut it all down from there. It's a big button, with a stupid question. You need a password.
+- mdp {} Et ce mot de passe, vous le connaissez. | Which you know.
+- . {} Je préfère ne pas y toucher. | I won't touch it.
 = mdp
-Oui. Et j'aimerais bien que ça s'arrête. Mais je veux que ce soit la faute de quelqu'un d'autre. Signez là : "J'ai agi seul<^e>, le technicien dormait." | Yes. And I'd love for it to stop. But I want it to be somebody else's fault. Sign here: "I acted alone, the technician was asleep."
+Bien sûr que je le connais. Et je vais vous dire, j'aimerais bien que tout ça s'arrête. Seulement, je voudrais que ce soit la faute de quelqu'un d'autre. Alors si vous le voulez, vous signez ce papier : "J'ai agi seul<^e>, le technicien dormait." | Yes. And I'd love for it to stop. But I want it to be somebody else's fault. Sign here: "I acted alone, the technician was asleep."
 - mdp_ok {m9:=1; xp 100} [Signer.] | [Sign.]
 - mdp_x {m9:=1; xp 100} [Signer "Brandt".] | [Sign "Brandt".]
-- . {} Vous êtes courageux, vous. | Aren't you the brave one.
+- . {} Quel courage, dites donc. | Aren't you the brave one.
 = mdp_ok
-Parfait. Le mot de passe, c'était "motdepasse". Après l'incident de 2080, ils ont renforcé la sécurité. Maintenant, c'est "motdepasse2". La console, c'est l'armoire noire, chez la dirigeante, contre le mur de droite. | Perfect. The password used to be "password". After the incident of 2080 they tightened security. Now it's "password2". The console is the black cabinet in the Overseer's room, against the right-hand wall.
-- . {} Diabolique. | Diabolical.
+C'est parfait, merci. Alors, au début, le mot de passe, c'était "motdepasse". Mais après l'incident de 2080, ils ont renforcé la sécurité, et maintenant, c'est "motdepasse2". Vous le taperez sur la console : c'est l'armoire noire, chez la dirigeante, contre le mur de droite, à côté de la machine rouge. | Perfect. The password used to be "password". After the incident of 2080 they tightened security. Now it's "password2". The console is the black cabinet in the Overseer's room, against the right-hand wall.
+- . {} C'est diabolique. | Diabolical.
 = mdp_x
-Belle écriture. Le mot de passe, c'est "motdepasse2". Avant, c'était "motdepasse", mais quelqu'un avait trouvé. La console, c'est l'armoire noire, chez la dirigeante, contre le mur de droite. | Lovely handwriting. The password is "password2". It used to be "password", but someone figured it out. The console is the black cabinet in the Overseer's room, against the right-hand wall.
-- . {} On se demande comment. | One wonders how.
+Vous avez une belle écriture, chef. Le mot de passe, c'est "motdepasse2". Avant, c'était "motdepasse", mais quelqu'un avait fini par le deviner. Vous le taperez sur la console : c'est l'armoire noire, chez la dirigeante, contre le mur de droite, à côté de la machine rouge. | Lovely handwriting. The password is "password2". It used to be "password", but someone figured it out. The console is the black cabinet in the Overseer's room, against the right-hand wall.
+- . {} Je me demande bien comment il avait fait. | One wonders how.
 = rappel
-"motdepasse2". Avec le deux à la fin. C'est le deux qui fait tout. Et la console, c'est l'armoire noire, chez la dirigeante, contre le mur de droite. Tout le monde y pend son manteau. | "password2". With a two at the end. It's the two that does it. And the console is the black cabinet in the Overseer's room, against the right-hand wall. Everybody hangs their coat on it.
-- . {} Merci. | Thanks.
+C'est "motdepasse2". N'oubliez pas le deux à la fin, c'est lui qui fait toute la sécurité. Et la console, c'est l'armoire noire, chez la dirigeante, contre le mur de droite, à côté de la machine rouge. Vous la reconnaîtrez facilement, tout le monde y pend son manteau. | "password2". With a two at the end. It's the two that does it. And the console is the black cabinet in the Overseer's room, against the right-hand wall. Everybody hangs their coat on it.
+- . {} Merci, Bruno. | Thanks.
 = fin
-Je dormais. Demandez à n'importe qui. | I was asleep. Ask anyone.
-- jek {} Vous n'auriez pas un Jardin d'Eden en Kit ? | You wouldn't have a Garden of Eden Creation Kit?
-- chapeaux {} Et les chapeaux ? | And the hats?
-- . {} Dormez bien. | Sleep well.
+Si c'est à propos de l'arrêt du programme, je dormais. Je n'ai rien vu et rien entendu. Vous pouvez demander à n'importe qui, je l'ai dit à tout le monde. | I was asleep. Ask anyone.
+- jek {} Vault-Tec vous avait laissé un Jardin d'Eden en Kit ? | You wouldn't have a Garden of Eden Creation Kit?
+- chapeaux {} Et ces caisses, elles contiennent quoi ? | And the hats?
+- . {} Alors dormez bien, Bruno. | Sleep well.
 = veille
-Le réacteur en veille, pour qu'on coupe le programme ? Le programme, c'est les trois quarts de ma consommation. Sans lui, je surveille une bouilloire. ... Bon. Il faut purger le circuit d'écoute à la main, à deux. Celui qui tient la vanne du bas garde rarement ses sourcils. | The reactor on standby, so somebody can cut the Program? The Program is three quarters of my load. Without it I'm watching a kettle. ... All right. The listening circuit has to be purged by hand, two men. The one on the bottom valve seldom keeps his eyebrows.
+Vous voulez que je mette le réacteur en veille, pour couper le programme ? Il consomme à lui seul les trois quarts de mon courant. Sans lui, je n'aurai plus qu'une bouilloire à surveiller. ... Bon, d'accord. Mais il faut purger le circuit d'écoute à la main, et à deux. Je vous préviens, celui qui tient la vanne du bas y laisse souvent ses sourcils. | The reactor on standby, so somebody can cut the Program? The Program is three quarters of my load. Without it I'm watching a kettle. ... All right. The listening circuit has to be purged by hand, two men. The one on the bottom valve seldom keeps his eyebrows.
 ~ tech/tech_non 13 0 {} [Tenir la vanne du bas.] | [Take the bottom valve.]
-- tech {&RECLAM=3} Je vous ai fourni trois jours de chauffage. | I got you three days' worth of heat.
-- tech_joint {&JOINT=1; &TECH=0; &JOINT:=3; &TECH:=1; xp 500} [Donner le joint de Colas.] Un vrai joint. Pas un chapeau. | [Give him Colas's gasket.] A real gasket. Not a hat.
-- tech {c>=150; caps -150} Cent cinquante dollars de prime de risque. Pour vos sourcils à vous. | A hundred and fifty dollars hazard pay. For your own eyebrows.
+- tech {&RECLAM=3} Je vous ai fourni trois jours de chauffage. Vous me devez bien ça. | I got you three days' worth of heat.
+- tech_joint {&JOINT=1; &TECH=0; &JOINT:=3; &TECH:=1; xp 500} [Donner le joint de Colas.] Voilà un vrai joint, pas un chapeau. | [Give him Colas's gasket.] A real gasket. Not a hat.
+- tech {c>=150; caps -150} Cent cinquante dollars de prime, et c'est vous qui la tenez. | A hundred and fifty dollars hazard pay. For your own eyebrows.
 - . {} Plus tard. | Later.
 = tech {&TECH=0?1; xp 200}
-Purgé. Il tourne une clé que personne n'a tournée depuis 2077 ; elle grince comme une réclamation. "Validation technique. Si je cours, courez." Il marche. | Purged. He turns a key nobody has turned since 2077; it creaks like a complaint. "Technical validation. If I run, you run." He walks.
+Voilà, le circuit est purgé. Il tourne une clé que personne n'a touchée depuis 2077, et elle grince comme si elle protestait. "Le réacteur est en veille, la console a ma validation technique. Maintenant, on sort. Si je cours, vous courez." Tu le suis des yeux. Il marche. | Purged. He turns a key nobody has turned since 2077; it creaks like a complaint. "Technical validation. If I run, you run." He walks.
 - . {} Merci, Bruno. | Thanks, Bruno.
 = tech_non
-La vanne te crache à la figure. Bruno regarde tes sourcils. "Ils repousseront. Pas au même endroit." | The valve spits in your face. Bruno looks at your eyebrows. "They'll grow back. Not in the same place."
-- veille {} Autre idée. | Another idea.
-- . {} Plus tard. | Later.
+La vanne te crache un jet de vapeur en pleine figure, et tu lâches tout. Bruno examine l'endroit où étaient tes sourcils. "Ne vous inquiétez pas, ils repoussent. Un peu plus haut, ou un peu plus bas, on ne choisit pas." | The valve spits in your face. Bruno looks at your eyebrows. "They'll grow back. Not in the same place."
+- veille {} J'ai peut-être une autre idée. | Another idea.
+- . {} On verra ça plus tard. | Later.
 = feu
-Les réclamations ? Cent soixante-quatre ans de séchage ? Il regarde le réacteur, puis ses sourcils, dans le reflet. "Pour la chaudière d'appoint, c'est du premier choix. Qu'elle me les laisse. Je viendrai en marchant, pour ne pas inquiéter." | The complaints? A hundred and sixty-four years of drying? He looks at the reactor, then at his eyebrows, in the reflection. "For the backup boiler that's prime stuff. She can let me have them. I'll come at a walk, so nobody worries."
-- . {&FEU:=1; xp 100} Je la préviens. | I'll let her know.
-- retour {} C'était une idée. | Just a thought.
+Les réclamations ? Du papier qui sèche depuis cent soixante-quatre ans ? Il regarde ses sourcils dans une vitre, l'air songeur. "Pour la chaudière d'appoint, on ne peut pas rêver mieux. Dites-lui que je prends tout. Et dites-lui aussi que je viendrai en marchant, sinon les gens vont croire que le réacteur a sauté." | The complaints? A hundred and sixty-four years of drying? He looks at the reactor, then at his eyebrows, in the reflection. "For the backup boiler that's prime stuff. She can let me have them. I'll come at a walk, so nobody worries."
+- . {&FEU:=1; xp 100} Je vais la prévenir. | I'll let her know.
+- retour {} Oubliez ça, c'était juste une idée. | Just a thought.
 = tech_joint
-Il le prend avec deux doigts, comme un oeuf. "Cent soixante-quatre ans qu'on l'attend." Il le pose. Pour la première fois depuis que tu le connais, Bruno ne regarde ni la porte, ni ses sourcils. Le réacteur ronronne, baisse, s'endort. "Je pourrais marcher tout le temps, maintenant." Il te demande où tu l'as eu. Tu penses à une pompe. | He takes it with two fingers, like an egg. "A hundred and sixty-four years we've been waiting for this." He fits it. For the first time since you've known him, Bruno looks neither at the door nor at his eyebrows. The reactor purrs, sinks, falls asleep. "I could walk all the time now." He asks where you got it. You think of a pump.
-- . {} Quelqu'un en avait trop. | Somebody had too many.
+Il le prend du bout des doigts, comme un oeuf. "On attend ce joint depuis cent soixante-quatre ans." Il le met en place. Le réacteur ronronne, baisse, puis s'endort, et pour la première fois, Bruno ne regarde pas la porte. "La console a ma validation. Et moi, je crois que je n'aurai plus jamais à courir." Il te demande où tu l'as trouvé. Tu penses à la pompe qui l'attendait. | He takes it with two fingers, like an egg. "A hundred and sixty-four years we've been waiting for this." He fits it. For the first time since you've known him, Bruno looks neither at the door nor at his eyebrows. The reactor purrs, sinks, falls asleep. "I could walk all the time now." He asks where you got it. You think of a pump.
+- . {} Quelqu'un en avait un de trop. | Somebody had too many.

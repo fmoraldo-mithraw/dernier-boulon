@@ -1,0 +1,43 @@
+@ BOACCUE | Régis, garde à l'entrée de l'abri | Regis, guard at the Vault entrance | On ne tire pas sur l'accueil ! | You don't shoot the welcoming committee! | vault | Régis, à l'accueil | Regis, reception
+! Un garde en armure de combat. Il a accroché un petit badge "Bienvenue" par-dessus la plaque de blindage. | A guard in combat armor. He has pinned a little "Welcome" badge over the chest plate.
+* fin {$PROG>=12; $PROG!=13; $PROG!=17; $PROG!=18}
+* retour {met}
+* accueil
+= accueil {met; &ACCUEI:=1; $PROG=0?1; xp 50}
+Bonjour, et bienvenue à l'Abri 47 ! Excusez l'armure, c'est la tenue réglementaire quand on reçoit de la visite. Il s'arrête en apercevant ton poignet. "Mais... c'est un Pip-Boy que vous avez là ! Un vrai, de chez Vault-Tec ! Alors vous êtes de la maison, il fallait le dire ! Allez voir Brandt, le responsable de la sécurité : c'est lui qui s'occupe des nouveaux arrivants, et vous le trouverez à ce niveau, près de l'infirmerie." | Hello, and welcome to Vault 47! Pardon the armor, it's what regulations require when we have visitors. He stops when he notices your wrist. "But... that's a Pip-Boy you've got there! A real one, from Vault-Tec! Then you're one of us, you should have said so right away! Go and introduce yourself to Brandt, the head of security: he takes care of new arrivals, and his office is on this level, near the infirmary."
+- maison {} Et si je n'avais pas eu de Pip-Boy ? | And what if I hadn't had a Pip-Boy?
+- brandt {} Il est comment, ce Brandt ? | What's he like, this Brandt?
+- visites {} Vous recevez beaucoup de visites ? | Do you get many visitors?
+- . {iq 0} Merci, je vais aller le voir. | Thanks, I'll go and see him.
+- . {iq -3} Gah ? | Gah?
+= retour
+Ah, voilà quelqu'un de la maison ! Alors, vous vous y retrouvez un peu, dans nos couloirs ? | Ah, here's one of our own! So, are you finding your way around our corridors?
+? {&ACCES=0; $PROG<10} Ah, voilà quelqu'un de la maison ! Vous avez pu voir Brandt ? Il lui faut quelques papiers pour vous donner un badge, mais avec un Pip-Boy au poignet, ça devrait aller tout seul. | Ah, here's one of our own! Did you get to see Brandt? He needs a few papers before he can give you a badge, but with a Pip-Boy on your wrist it should be a breeze.
+% Je peux vous renseigner sur autre chose ? C'est la première fois qu'on me pose des questions, je suis très content. | Can I help you with anything else? It's the first time anyone has asked me questions, I'm delighted.
++ retour
+- ou {} Où est-ce que je peux trouver Brandt, déjà ? | Where can I find Brandt again?
+- brandt {} Il est comment, ce Brandt ? | What's he like, this Brandt?
+- visites {} Vous recevez beaucoup de visites ? | Do you get many visitors?
+- . {iq 0} Je vous laisse à votre poste. | I'll leave you to your post.
+= maison
+Le règlement prévoit un interrogatoire de six heures, une fouille complète, et ensuite je dois vous reconduire jusqu'à la porte. Pour être honnête, je suis soulagé : je n'ai jamais interrogé personne, et j'avais seulement préparé deux questions. | Regulations call for a six-hour interrogation and a full search, and then I have to walk you back to the door. To be honest, I'm relieved: I've never interrogated anyone, and I'd only prepared two questions.
+- questions {} Et c'était quoi, ces deux questions ? | And what were those two questions?
+- retour {} J'ai bien fait de le garder au poignet, alors. | Good thing I kept it on my wrist, then.
+= questions
+La première, c'était "Qui êtes-vous ?". Pour la seconde, j'avais prévu de demander si vous aviez fait bon voyage. Ma femme trouve que ça ne fait pas assez peur. | The first one was "Who are you?" For the second, I was going to ask if you'd had a pleasant trip. My wife thinks it isn't frightening enough.
+- retour {} C'était très bien comme ça. | It was very good as it was.
+= brandt
+C'est quelqu'un de très à cheval sur la sécurité, et il aime qu'on s'en aperçoive. Dites-lui que l'accueil vous a impressionné<^e>, ça lui fera plaisir. Ah, et ne vous asseyez pas dans son fauteuil. Il n'en a pas encore de vrai, mais il montre à tout le monde l'endroit où il le mettra. | He's very strict about security, and he likes people to notice. Tell him the reception impressed you, he'll be pleased. Oh, and don't sit in his armchair. He doesn't have a real one yet, but he shows everyone where he's going to put it.
+- retour {} C'est noté, merci. | Noted, thank you.
+- . {} J'y vais de ce pas. | I'm on my way.
+= visites
+Vous êtes la première personne à entrer par ici depuis que je suis de garde, et ça fait dix-neuf ans. Avant moi, c'était mon père. Lui n'a jamais vu personne. Il m'a dit, le jour de sa retraite : "Tu verras, c'est calme." | You're the first person to come in this way since I started guarding it, and that was nineteen years ago. Before me it was my father. He never saw anyone. The day he retired he told me: "You'll see, it's quiet."
+- retour {} Votre père serait fier de vous. | Your father would be proud of you.
+- . {} Bon courage pour la suite. | Good luck with the rest.
+= ou
+A ce niveau, près de l'infirmerie. Vous le reconnaîtrez facilement, c'est celui qui surveille tout le monde en faisant semblant de lire. | On this level, near the infirmary. You'll recognize him easily, he's the one watching everybody while pretending to read.
+- retour {} Merci. J'ai une autre question. | Thanks. I have another question.
+- . {} Merci, j'y vais. | Thanks, I'll go there.
+= fin
+La porte est toujours là, alors je la garde. On ne m'a pas dit si c'était pour empêcher les gens d'entrer ou de sortir, maintenant, et je n'ose pas trop demander. | The door's still here, so I'm guarding it. Nobody's told me whether it's to keep people in or out these days, and I don't quite dare ask.
+- . {} Bon courage. | Good luck.

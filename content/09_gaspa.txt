@@ -1,78 +1,78 @@
 @ BOGASPA | Gaspard, le bookmaker | Gaspard, the bookie | Je ne prends pas ce pari-là ! | I'm not taking THAT bet! | vault | Gaspard | Gaspard
-! Il regarde tes mains, tes bottes et tes chances. Dans cet ordre. | He looks at your hands, your boots and your odds. In that order.
+! Il regarde tes mains, puis tes bottes, puis il écrit un chiffre dans son carnet. Tu ne sauras pas lequel. | He looks at your hands, your boots and your odds. In that order.
 * gagne {m2=1; $PROG>=11}
 * retour {met}
 * accueil
 = accueil {met}
-Marchez jusqu'au mur et revenez, s'il vous plaît. ... Vous traînez la gauche. Je l'aurais parié. Je l'avais parié. Gaspard, statistiques appliquées. Il y a trois semaines, on vous donnait à douze contre un, à cause des rats. J'ai mis ma montre sur les rats. Ne vous excusez pas, c'est la science. Quelle heure est-il ? | Walk to the wall and back, please. ... You drag the left one. I'd have bet on it. I did bet on it. Gaspard, applied statistics. Three weeks ago you were twelve to one, on account of the rats. I put my watch on the rats. Don't apologize, that's science. What time is it?
+Marchez jusqu'au mur et revenez, s'il vous plaît. ... Vous traînez la jambe gauche, j'en étais sûr ! Je suis Gaspard, je m'occupe des statistiques, et accessoirement des paris. Il y a trois semaines, à cause des rats de la cave, on vous donnait à douze contre un. Moi, j'avais misé ma montre sur les rats. Vous n'auriez pas l'heure, d'ailleurs ? | Walk to the wall and back, please. ... You drag the left one. I'd have bet on it. I did bet on it. Gaspard, applied statistics. Three weeks ago you were twelve to one, on account of the rats. I put my watch on the rats. Don't apologize, that's science. What time is it?
 = retour
-Les jeux sont faits, sauf si vous avez de l'argent. | No more bets. Unless you have money.
-% Vous avez une autre question. J'avais misé là-dessus. | You have another question. I had money on that.
+Les paris sont fermés pour aujourd'hui. Enfin, sauf si vous avez de l'argent, auquel cas ils viennent de rouvrir. | No more bets. Unless you have money.
+% Vous avez encore une question à me poser, n'est-ce pas ? Je le savais, j'avais misé là-dessus. | You have another question. I had money on that.
 + accueil,retour
 + accueil
-- mort {} Vous avez parié sur ma mort ? | You bet on my death?
+- mort {} Vous aviez parié que je mourrais ? | You bet on my death?
 + retour
-- mort {} Vous avez vraiment parié sur ma mort ? | Did you really bet on my death?
+- mort {} Vous aviez vraiment parié que je mourrais ? | Did you really bet on my death?
 + accueil,retour
-- quoi {} On parie sur quoi, ici ? | What do people bet on here?
-- circuit {x(global_var($MANNE) >= 1 or global_var($PRUD) >= 1)} Qui paie tout ça, au bout du compte ? | Who pays for all this, in the end?
-- panne {$PLAN=1; m10=0; c>=300} Combien, pour une panne de courant ? | How much for a blackout?
-- part {m3=0} Le cheval réclame sa part. | The horse wants its cut.
-- pari {m2=0; $PROG<11; c>=100} Je veux parier. | I want to place a bet.
+- quoi {} Sur quoi est-ce qu'on parie, ici ? | What do people bet on here?
+- circuit {x(global_var($MANNE) >= 1 or global_var($PRUD) >= 1)} Au bout du compte, qui paie pour tout ce programme ? | Who pays for all this, in the end?
+- panne {$PLAN=1; m10=0; c>=300} Combien me coûterait une panne de courant dans l'abri ? | How much for a blackout?
+- part {m3=0} Vous misez sur moi comme sur un cheval. Je veux ma part. | The horse wants its cut.
+- pari {m2=0; $PROG<11; c>=100} Je voudrais parier, moi aussi. | I want to place a bet.
 - des {c>=50} Vous avez des dés ? | Got any dice?
-- . {} Bonne chance. | Good luck.
+- . {} Bonne chance pour vos paris. | Good luck.
 = panne
-Une panne, ça se cote. La dernière fois, Paulin a servi du gris au lieu du gris, et personne n'a rien vu. Trois cents dollars, et j'ouvre les paris sur l'heure exacte. | A blackout has odds, like anything else. Last time, Paulin served gray instead of gray, and nobody noticed. Three hundred dollars, and I'll open the betting on the exact time.
-- panne_ok {m10:=1; caps -300; xp 100} Dans cinq minutes. | Five minutes from now.
-- retour {} C'est cher, le noir. | Darkness is expensive.
+Ca peut s'arranger, je connais quelqu'un au tableau électrique. Pour trois cents dollars, vous aurez le noir complet, et personne ne trouvera ça louche. A la dernière panne, les gens ont dîné dans l'obscurité, et comme c'était du gris, ils n'ont rien remarqué. Il me faut seulement l'heure, pour prendre les paris. | A blackout has odds, like anything else. Last time, Paulin served gray instead of gray, and nobody noticed. Three hundred dollars, and I'll open the betting on the exact time.
+- panne_ok {m10:=1; caps -300; xp 100} Dans cinq minutes, ce serait possible ? | Five minutes from now.
+- retour {} C'est cher payé, pour du noir. | Darkness is expensive.
 = panne_ok
-Je viens de miser sur "dans cinq minutes", à quarante contre un. Bruno dormait. Il dort toujours, mais dans le noir, c'est moins grave. | I just bet on "five minutes from now", at forty to one. Bruno was asleep. He still is, but in the dark it's less of an issue.
-- . {} J'aime travailler avec des professionnels. | I love working with professionals.
+C'est entendu. J'ai même misé sur "dans cinq minutes", à quarante contre un, donc la panne aura lieu, je vous le garantis. Vous n'aurez pas à vous soucier de Bruno : il dormait déjà avec la lumière. | I just bet on "five minutes from now", at forty to one. Bruno was asleep. He still is, but in the dark it's less of an issue.
+- . {} C'est un plaisir de travailler avec des professionnels. | I love working with professionals.
 = mort
-Sur la date. On n'est pas des monstres. | On the date. We're not monsters.
+Mais non, voyons, pas sur votre mort ! Seulement sur la date. On n'est pas des monstres. | On the date. We're not monsters.
 - retour {} Me voilà rassuré<^e>. | What a relief.
 = quoi
-Sur le village. Qui va pleurer, qui va voler, qui va tomber dans le puits. Le jeune Nino a rapporté gros. Sa grand-mère est à trois contre un, mais personne n'ose le dire tout haut. | On the village. Who'll cry, who'll steal, who'll fall in the well. Young Nino paid out big. His grandmother's at three to one, but nobody dares say it out loud.
+Sur les gens du village. On écoute leurs vies toute la journée, alors autant que ça rapporte : on parie sur qui va pleurer, qui va voler, qui va tomber dans le puits. Le petit Nino m'a fait gagner gros. Sa grand-mère est à trois contre un pour l'hiver, mais on évite d'en parler à table. | On the village. Who'll cry, who'll steal, who'll fall in the well. Young Nino paid out big. His grandmother's at three to one, but nobody dares say it out loud.
 - retour {} Vous êtes répugnant. | You're disgusting.
-- q1 {} Et c'est rentable ? | Does it pay?
+- q1 {} Et ça rapporte beaucoup ? | Does it pay?
 = circuit
-Alors. On prend le cuivre à Dernier Boulon, on l'offre à Providence, qui le revend à Vis-à-Vis, qui paie le Péage, que nous payons déjà, pour piller Dernier Boulon. A chaque tour, il en disparaît un peu. Ca, c'est moi. | Right. We take copper from Last Bolt and give it to Providence, who sells it to Loggerheads, who pays the Tollhouse, whom we're already paying, to raid Last Bolt. A little disappears on every lap. That's me.
-- retour {} Tout le monde y gagne. | Everybody wins.
+Suivez bien. L'abri prend le cuivre de Dernier Boulon et l'offre à Providence, qui le revend à Vis-à-Vis. Pour le faire passer, Vis-à-Vis paie les pillards du Péage. Et nous aussi, nous payons les pillards, pour qu'ils aillent voler du cuivre à Dernier Boulon. A chaque tour, il en disparaît un petit peu. Ca, c'est moi. | Right. We take copper from Last Bolt and give it to Providence, who sells it to Loggerheads, who pays the Tollhouse, whom we're already paying, to raid Last Bolt. A little disappears on every lap. That's me.
+- retour {} Si je comprends bien, tout le monde y gagne. | Everybody wins.
 = part
-Le cheval ? Les chevaux ne touchent rien, c'est la base du métier. | The horse? Horses don't get paid, it's the foundation of the trade.
-~ part_ok/part_non 15 10 {m3:=1} Le cheval peut aussi perdre exprès. | The horse can also lose on purpose.
-- part_ok {t0>=8; m3:=1} Le cheval peut aussi donner des coups. | The horse can also kick.
-- retour {} C'était pour rire. | Just joking.
+Votre part ? Mais on n'a jamais payé un cheval ! C'est même tout l'intérêt de la profession. Si les chevaux commencent à réclamer, il n'y a plus de courses. | The horse? Horses don't get paid, it's the foundation of the trade.
+~ part_ok/part_non 15 10 {m3:=1} Un cheval peut aussi perdre exprès, vous savez. | The horse can also lose on purpose.
+- part_ok {t0>=8; m3:=1} Un cheval, ça peut aussi donner des coups de pied. | The horse can also kick.
+- retour {} Je disais ça pour rire. | Just joking.
 = part_ok {caps 200; xp 150; m3:=1}
-Voilà deux cents dollars. Un cheval syndiqué. On aura tout vu. | Here's two hundred dollars. A unionized horse. Now I've seen everything.
+Bon, bon, ne nous fâchons pas. Voilà deux cents dollars, pour votre part des gains. Payer un cheval ! Si mes confrères apprenaient ça, je serais fini dans le métier. | Here's two hundred dollars. A unionized horse. Now I've seen everything.
 - . {} Hue. | Giddy up.
 = part_non {m3:=1}
-Vous ? Perdre exprès ? Vous êtes incapable de laisser un rat gagner. | You? Lose on purpose? You couldn't let a rat win.
-- . {} Les rats ne parient pas. | Rats don't place bets.
+Vous, perdre exprès ? Laissez-moi rire. J'ai étudié votre dossier de près : vous n'êtes même pas capable de laisser gagner un rat. Je ne crois pas à votre menace, alors je ne paie pas. | You? Lose on purpose? You couldn't let a rat win.
+- . {} Les rats, au moins, ne vendent pas de paris. | Rats don't place bets.
 = des
-Des dés du laboratoire. Ils font six une fois sur six, c'est prouvé. C'est pour ça que je n'y joue jamais avec un client. ... Cinquante dollars ? Asseyez-vous. | Laboratory dice. They roll a six one time in six, it's been proven. That's why I never use them with customers. ... Fifty dollars? Have a seat.
+J'en ai, et ils viennent du laboratoire. Ils ont été testés, ils font six exactement une fois sur six. D'habitude, je n'y joue pas avec les clients, parce que des dés honnêtes, c'est très mauvais pour les affaires. ... Vous miseriez cinquante dollars ? Alors asseyez-vous. | Laboratory dice. They roll a six one time in six, it's been proven. That's why I never use them with customers. ... Fifty dollars? Have a seat.
 ~ des_gagne/des_perd 16 -15 {caps -50} [Lancer les dés.] | [Roll the dice.]
-- retour {} Je préfère les perdre en route. | I'd rather lose them on the way home.
+- retour {} Non, je préfère garder mes cinquante dollars. | I'd rather lose them on the way home.
 = des_gagne {caps 100; once 8 150}
-Un double six. ... Voilà cent dollars. Je vais devoir refaire toute l'étude. | Double sixes. ... Here's a hundred dollars. I'll have to redo the entire study.
-- des {c>=50} Encore. | Again.
-- . {} Publiez vite. | Publish quickly.
+Un double six, vous avez gagné ! Voilà vos cent dollars. C'est très ennuyeux, parce que ce n'était pas prévu, et je vais devoir refaire toute l'étude. | Double sixes. ... Here's a hundred dollars. I'll have to redo the entire study.
+- des {c>=50} On recommence. | Again.
+- . {} Publiez vite vos résultats. | Publish quickly.
 = des_perd
-Un et deux. C'est exactement ce qui était prévu, et ça me coûte de vous le dire. Non. Ca ne me coûte rien. | A one and a two. Exactly as predicted, and it pains me to tell you. No. It doesn't pain me at all.
-- des {c>=50} Encore. | Again.
-- . {} La science progresse. | Science marches on.
+Un et deux, vous avez perdu. C'est exactement le résultat que donnaient mes calculs. Je devrais vous dire que je suis désolé, mais mes calculs disent aussi que vous ne me croiriez pas. | A one and a two. Exactly as predicted, and it pains me to tell you. No. It doesn't pain me at all.
+- des {c>=50} On recommence. | Again.
+- . {} La science progresse, à ce que je vois. | Science marches on.
 = pari
-La grosse cote du moment : "Le programme s'arrête ou change de mains avant la fin de l'année." Dix contre un. Il tient depuis cent soixante ans. | The long shot of the day: "The Program stops or changes hands before the year is out." Ten to one. It's lasted a hundred and sixty years.
-- pari_ok {m2:=1; caps -100} Cent dollars là-dessus. | A hundred dollars on that.
+J'ai un pari à dix contre un, si ça vous tente : "Le programme s'arrête ou change de mains avant la fin de l'année." Je préfère être honnête avec vous, ce serait jeter votre argent. Il tient depuis cent soixante ans. | The long shot of the day: "The Program stops or changes hands before the year is out." Ten to one. It's lasted a hundred and sixty years.
+- pari_ok {m2:=1; caps -100} Je mise cent dollars là-dessus. | A hundred dollars on that.
 - . {} Non, merci. | No, thanks.
 = pari_ok
-Cent dollars de l'étrang<er^ère>. C'est presque du vol. J'aime ce moment. | A hundred dollars from the outsider. It's almost theft. I love this part.
-- . {} Moi aussi. | So do I.
+Cent dollars sur la fin du programme, c'est noté. Vous venez d'en haut, vous ne pouviez pas savoir, et j'ai presque l'impression de vous voler. J'adore cette impression. | A hundred dollars from the outsider. It's almost theft. I love this part.
+- . {} Moi aussi, je l'aime beaucoup. | So do I.
 = gagne {m2:=2; caps 1000; xp 200}
-Mille dollars. Voilà. C'était mes économies, celles de ma femme et la caisse du personnel. Vous saviez, hein ? C'est du délit d'initié ! | A thousand dollars. There. That was my savings, my wife's and the staff fund. You knew, didn't you? That's insider trading!
-? {x(global_var($PROG) == 13 or global_var($PROG) == 18)} Il n'est ni arrêté ni vendu, votre programme : je sais lire un ticket. J'ai contesté. L'arbitre des paris, c'est la dirigeante. Elle a regardé le ticket, puis moi, et elle a dit : "Payez." Mille dollars. Vous saviez, hein ? | It hasn't stopped and it hasn't been sold, your Program: I can read a betting slip. I appealed. The Overseer referees the bets. She looked at the slip, then at me, and she said: "Pay." A thousand dollars. You knew, didn't you?
-- . {} Non. C'est du travail. | No. It's hard work.
+Vous avez gagné votre pari, je suppose que je n'ai pas besoin de vous le dire. Voilà vos mille dollars. Il y avait là-dedans mes économies, celles de ma femme et la caisse du personnel. Mais vous le saviez déjà, hein, quand vous avez misé ? C'est vous qui avez tout arrangé ! Ca s'appelle tricher ! | A thousand dollars. There. That was my savings, my wife's and the staff fund. You knew, didn't you? That's insider trading!
+? {x(global_var($PROG) == 13 or global_var($PROG) == 18)} Votre programme, il n'est ni arrêté ni vendu, je sais encore lire un ticket ! Alors j'ai contesté. Seulement, c'est la dirigeante qui arbitre les paris. Elle a regardé votre ticket, puis elle m'a regardé, et elle m'a dit : "Payez." Voilà vos mille dollars. Vous aviez tout prévu, hein ? | It hasn't stopped and it hasn't been sold, your Program: I can read a betting slip. I appealed. The Overseer referees the bets. She looked at the slip, then at me, and she said: "Pay." A thousand dollars. You knew, didn't you?
+- . {} Non, j'ai seulement beaucoup travaillé. | No. It's hard work.
 = q1
-Pour celui qui tient les paris, toujours. En trente ans je n'ai perdu qu'une montre. C'était à cause de vous. | For the man who holds the bets, always. In thirty years all I've lost is a watch. That was your doing.
-- retour {} Autre chose. | Something else.
+Pour celui qui prend les paris, toujours. En trente ans de métier, je n'ai perdu qu'une montre, et c'était à cause de vous et de vos rats. | For the man who holds the bets, always. In thirty years all I've lost is a watch. That was your doing.
+- retour {} Je voulais vous demander autre chose. | Something else.
 - . {} Je m'en vais. | I'm off.

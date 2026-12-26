@@ -1,5 +1,5 @@
 @ BOSCRIB | Scribe Théodule, Confrérie de l'Acier | Scribe Théodule, Brotherhood of Steel | Je suis non combattant ! C'est écrit sur ma robe ! | I'm a non-combatant! It says so on my robe! | bos | Scribe Théodule | Scribe Théodule
-! Un scribe en robe. Il note que tu le regardes. | A scribe in a robe. He writes down that you are looking at him.
+! Un scribe en robe. Il vient de noter que tu le regardes, et l'heure à laquelle tu as commencé. | A scribe in a robe. He writes down that you are looking at him.
 * site6 {$BOS=9}
 * mort {$BOS=6}
 * libre {$BOS=10}
@@ -7,58 +7,58 @@
 * retour {met}
 * accueil
 = accueil {met}
-Ne marchez pas là, c'est peut-être une relique ! ... Ah non, c'est une casserole. Je la note quand même. Scribe Théodule. | Don't step there, that could be a relic! ... Oh no, it's a saucepan. I'll write it down anyway. Scribe Théodule.
+Arrêtez, ne marchez pas là, c'est peut-être une relique d'avant la guerre ! ... Ah non, c'est une casserole. Je vais quand même la noter, on ne sait jamais. Je suis le scribe Théodule. C'est moi qui fais l'inventaire de tout ce que l'escouade découvre. | Don't step there, that could be a relic! ... Oh no, it's a saucepan. I'll write it down anyway. Scribe Théodule.
 = retour
-J'ai répertorié trois casseroles, un grille-pain et un homme qui s'appelle Gus. | I have catalogued three saucepans, a toaster and a man named Gus.
-? {x(global_var(694) == 5); $BOS<3} Le bunker ne répond plus. J'ai donc le seul exemplaire du chant du soir. Je l'ai mis dans une boîte. J'ai mis la boîte derrière une porte. ... Je crois que je vais laisser la porte ouverte, cette fois. | The bunker isn't answering. So I have the only copy of the evening song. I put it in a box. I put the box behind a door. ... I think I'll leave the door open, this time.
-% Oui ? J'ai encore une page, je peux tout noter. | Yes? I still have a page left, I can write it all down.
+Vous revoilà. J'avance bien : aujourd'hui, j'ai répertorié trois casseroles, un grille-pain et un homme qui s'appelle Gus. Je ne sais pas encore où ranger Gus. | I have catalogued three saucepans, a toaster and a man named Gus.
+? {x(global_var(694) == 5); $BOS<3} Le bunker ne répond plus. Il paraît qu'ils sont tous morts. J'ai donc le seul exemplaire qui reste du chant du soir. J'ai suivi la procédure : je l'ai mis dans une boîte, et j'ai mis la boîte derrière une porte. ... Je crois que cette fois, je vais laisser la porte ouverte. | The bunker isn't answering. So I have the only copy of the evening song. I put it in a box. I put the box behind a door. ... I think I'll leave the door open, this time.
+% Oui ? Allez-y, il me reste une page, je peux tout noter. | Yes? I still have a page left, I can write it all down.
 + accueil,retour
-- lire {} Comment devient-on scribe ? | How does one become a scribe?
-- pourquoi {x(global_var($BOS) >= 1 or global_var($BUNK) >= 1)} Que ferez-vous de l'abri, si vous le trouvez ? | What will you do with the Vault, if you find it?
-- serenite {$DOSE>=1} Il y a là-dessous une molécule qui rend tout le monde content. | There's a molecule down there that makes everyone content.
-- doute {} Vous y croyez, à tout ça ? | Do you believe in all this?
-- . {} Bon inventaire. | Happy cataloguing.
+- lire {} Comment est-ce qu'on devient scribe ? | How does one become a scribe?
+- pourquoi {x(global_var($BOS) >= 1 or global_var($BUNK) >= 1)} Si vous trouvez cet abri, qu'est-ce que vous en ferez ? | What will you do with the Vault, if you find it?
+- serenite {$DOSE>=1} Dans cet abri, il y a une molécule qui rend tout le monde content. | There's a molecule down there that makes everyone content.
+- doute {} Et vous, vous y croyez, à la mission de la Confrérie ? | Do you believe in all this?
+- . {} Je vous laisse à votre inventaire. | Happy cataloguing.
 = pourquoi
-L'étudier, le copier, le ranger dans une boîte, et ranger la boîte derrière une porte. Ensuite, nous oublions où est la porte. C'est la partie la plus sacrée. | Study it, copy it, put it in a box, and put the box behind a door. Then we forget where the door is. That's the most sacred part.
-- q1 {} Et ça sert à qui ? | Who does that help?
+Nous étudierons tout ce qu'il y a dedans, nous le copierons, nous le rangerons dans des boîtes, et nous mettrons les boîtes derrière une porte. Ensuite, nous oublierons où est la porte. Vous souriez, mais c'est l'étape la plus sacrée. | Study it, copy it, put it in a box, and put the box behind a door. Then we forget where the door is. That's the most sacred part.
+- q1 {} Et tout ça servira à qui ? | Who does that help?
 = serenite
-Une arme qui supprime l'envie de se battre ? C'est la plus dangereuse de toutes ! Qui voudrait encore d'une armure ? ... Ne dites rien au paladin. Il adore son armure. | A weapon that removes the urge to fight? That's the most dangerous one of all! Who would still want a suit of armor? ... Don't tell the paladin. He loves his armor.
-- retour {} Votre secret est bien gardé. | Your secret's safe.
+Vous voulez dire une arme qui enlève aux gens l'envie de se battre ? Mais c'est la plus dangereuse de toutes ! Plus personne n'aurait besoin d'une armure ! ... Je vous en prie, n'en parlez pas au paladin Durance. Il aime tellement la sienne. | A weapon that removes the urge to fight? That's the most dangerous one of all! Who would still want a suit of armor? ... Don't tell the paladin. He loves his armor.
+- retour {} Je ne lui dirai rien. | Your secret's safe.
 = doute
-J'y ai cru. Puis j'ai creusé à Bonne-Entente. La Confrérie dit que la technologie tue. Mais là-bas, il n'y avait pas de technologie. Il y avait un formulaire. | I used to. Then I dug at Harmony. The Brotherhood says technology kills. But there was no technology there. There was a form.
-- conseil {$BOS<3} Et si vos paladins rentraient avec autre chose ? | What if your paladins went home with something else?
-- retour {} Notez-le quelque part. | Write that down somewhere.
+J'y ai cru, jusqu'au jour où on m'a envoyé creuser à Bonne-Entente. La Confrérie enseigne que c'est la technologie qui tue les hommes. J'ai trouvé soixante et un corps, là-bas, et pas la moindre technologie. Seulement un formulaire, rempli correctement. | I used to. Then I dug at Harmony. The Brotherhood says technology kills. But there was no technology there. There was a form.
+- conseil {$BOS<3} Et si vos paladins rentraient chez eux avec autre chose que cet abri ? | What if your paladins went home with something else?
+- retour {} Vous devriez noter ça quelque part. | Write that down somewhere.
 = conseil
-Durance ne lit pas. Si c'est sous scellés, avec un logo et un mot compliqué dessus, il rentrera heureux. Et moi, je dormirai peut-être. | Durance doesn't read. If it's sealed, with a logo and a complicated word on it, he'll go home happy. And maybe I'll sleep.
-- . {} Je vais voir ce que je trouve. | I'll see what I can find.
+Ca pourrait marcher. Durance ne lit jamais rien. Si vous lui apportez une caisse sous scellés, avec un logo de Vault-Tec et un mot compliqué écrit dessus, il rentrera au bunker le plus heureux des hommes. Et moi, je pourrai peut-être enfin dormir. | Durance doesn't read. If it's sealed, with a logo and a complicated word on it, he'll go home happy. And maybe I'll sleep.
+- . {} Je vais voir ce que je peux trouver. | I'll see what I can find.
 = site6
-J'ai compris au bout d'une heure. J'ai rédigé un rapport au paladin : neuf pages, avec des preuves. Il m'a félicité pour l'orthographe. | It took me an hour to work it out. I wrote the paladin a report: nine pages, with evidence. He complimented me on my spelling.
-- site6_sort {} Vous voulez sortir ? | Do you want out?
-- . {} Continuez d'écrire. | Keep writing.
+Moi, j'ai compris au bout d'une heure que nous étions enfermés et qu'on nous étudiait. J'ai rédigé un rapport de neuf pages pour le paladin, avec toutes les preuves. Il l'a gardé une journée entière, puis il m'a félicité pour mon orthographe. | It took me an hour to work it out. I wrote the paladin a report: nine pages, with evidence. He complimented me on my spelling.
+- site6_sort {} Vous voulez que je vous fasse sortir ? | Do you want out?
+- . {} Continuez d'écrire, alors. | Keep writing.
 = site6_sort
-Et où irais-je ? Ici, quelqu'un lit enfin ce que j'écris. La dirigeante m'a même renvoyé une page, avec "bien" dans la marge. | And go where? Here, somebody finally reads what I write. The Overseer even sent a page back with "good" in the margin.
+Pour aller où ? Ca fait vingt ans que j'écris des inventaires que personne n'ouvre. Ici, la dirigeante me lit. L'autre jour, elle m'a même renvoyé une page avec un mot dans la marge, de sa main. Elle avait écrit : "Bien." | And go where? Here, somebody finally reads what I write. The Overseer even sent a page back with "good" in the margin.
 - . {} Bien. | Good.
 = fini
-Mission accomplie, il paraît. J'ai écrit "accomplie" et j'ai laissé un blanc à côté. | Mission accomplished, they say. I wrote "accomplished" and left a blank next to it.
-? {$BOS=4; area 63} On creuse. Encore. Je leur ai dit qu'il n'y avait que des tombes. Le paladin a répondu que c'était une couverture parfaite. Une couverture ! Avec soixante et une personnes dessous ! | We're digging. Again. I told them there were only graves here. The paladin said that was the perfect cover. A cover! With sixty-one people under it!
-? {$BOS=8; area 62} J'ai demandé au paladin dans quelle colonne mettre les quarante-trois. Il a dit : "pertes évitées". J'ai vérifié. La colonne existe. | I asked the paladin which column the forty-three should go in. He said: "losses averted". I checked. There is such a column.
-? {$BOS=3; area 62} J'ai catalogué 58 214 rapports. Personne ne les avait lus. Maintenant, c'est officiel : personne ne les lira. | I catalogued 58,214 reports. Nobody had ever read them. Now it's official: nobody ever will.
+La mission est accomplie, à ce qu'on m'a dit. Dans le rapport, j'ai donc écrit "accomplie", et j'ai laissé un blanc à côté. Je me dis que quelqu'un voudra peut-être ajouter quelque chose, un jour. | Mission accomplished, they say. I wrote "accomplished" and left a blank next to it.
+? {$BOS=4; area 63} On creuse, et on creuse encore. Je leur ai répété qu'il n'y avait que des tombes, ici. Le paladin m'a répondu que des tombes, c'était une couverture parfaite. Une couverture ! Il y a soixante et une personnes, sous sa couverture ! | We're digging. Again. I told them there were only graves here. The paladin said that was the perfect cover. A cover! With sixty-one people under it!
+? {$BOS=8; area 62} J'ai demandé au paladin dans quelle colonne je devais inscrire les quarante-trois personnes de l'abri. Il m'a répondu : "Pertes évitées." J'ai cru qu'il se trompait, alors j'ai vérifié dans le Manuel. La colonne existe bien. | I asked the paladin which column the forty-three should go in. He said: "losses averted". I checked. There is such a column.
+? {$BOS=3; area 62} J'ai catalogué les rapports de l'abri. Il y en a cinquante-huit mille deux cent quatorze, et personne ne les avait jamais lus. Maintenant qu'ils sont sous clé chez nous, c'est officiel : personne ne les lira jamais. | I catalogued 58,214 reports. Nobody had ever read them. Now it's official: nobody ever will.
 - . {} Bonne route, scribe. | Safe travels, scribe.
 = mort
-Durance est mort. Dans mon rapport, j'ai écrit "victime d'un civil", puis j'ai rayé, et j'ai écrit "victime". On m'a demandé de remettre le reste. | Durance is dead. In my report I wrote "victim of a civilian", then I crossed that out and wrote "victim". They asked me to put the rest back.
-- . {} Vous aviez raison la deuxième fois. | You were right the second time.
-- . {} ... | ...
+Durance est mort. Dans le rapport, j'avais d'abord écrit "victime d'un civil". Puis j'ai pensé à tout ce qu'on lui avait appris à croire, j'ai rayé la fin, et j'ai laissé "victime". On m'a demandé de remettre le reste. | Durance is dead. In my report I wrote "victim of a civilian", then I crossed that out and wrote "victim". They asked me to put the rest back.
+- . {} C'était mieux la deuxième fois. | You were right the second time.
+- . {} [Ne rien répondre.] | ...
 = libre
-Je copie. En trois exemplaires ! Un pour nous, un pour le Tribut, un pour qui passe. Mélisande a pleuré au premier. Au troisième, elle corrigeait mes accents. | I'm copying. In triplicate! One for us, one for Tribute, one for whoever comes by. Mélisande cried at the first. By the third she was correcting my spelling.
+Maintenant, je copie, et c'est permis ! Je fais trois exemplaires de tout : un pour nous, un pour le Tribut, et un pour n'importe qui, du moment qu'il passe par ici. Au premier, Mélisande a pleuré. Au troisième, elle corrigeait déjà mes accents. | I'm copying. In triplicate! One for us, one for Tribute, one for whoever comes by. Mélisande cried at the first. By the third she was correcting my spelling.
 - . {} Gardez-m'en un. | Save me one.
 = lire
-On m'a trouvé à sept ans, dans une cuisine, je lisais. C'était une notice de grille-pain. Je ne savais pas que c'était un grille-pain. Je croyais que c'était une histoire : quelqu'un entre, il fait chaud, il attend, et puis il saute. Le paladin a dit : cet enfant sait lire. On m'a donné une robe. J'ai demandé la suite pendant des années. | They found me when I was seven, in a kitchen, reading. It was the manual for a toaster. I didn't know it was a toaster. I thought it was a story: somebody goes in, it's hot, he waits, and then he jumps. The paladin said: this child can read. They gave me a robe. I asked for the sequel for years.
-- q2 {} Et il retombe bien ? | Does he land all right?
-- . {} Bon inventaire. | Good cataloging.
+Quand la Confrérie m'a trouvé, j'avais sept ans, et je lisais dans une cuisine. C'était une notice de grille-pain, mais je croyais que c'était une histoire : quelqu'un entre, il fait très chaud, il attend, et à la fin il saute. Le paladin a dit : "Cet enfant sait lire", et on m'a donné une robe. Pendant des années, j'ai demandé la suite. | They found me when I was seven, in a kitchen, reading. It was the manual for a toaster. I didn't know it was a toaster. I thought it was a story: somebody goes in, it's hot, he waits, and then he jumps. The paladin said: this child can read. They gave me a robe. I asked for the sequel for years.
+- q2 {} Et il retombe bien, à la fin ? | Does he land all right?
+- . {} Je vous laisse à votre inventaire. | Good cataloging.
 = q1
-A ceux qui viendront après. Le Manuel ne précise pas après quoi. | To those who come after. The Codex doesn't say after what.
+A ceux qui viendront après. C'est ce qui est écrit dans le Manuel. J'ai cherché à la page suivante, mais il ne précise pas après quoi. | To those who come after. The Codex doesn't say after what.
 = q2
-J'ai trouvé la page suivante l'an dernier, à Klamath. C'était la garantie. | I found the next page last year, in Klamath. It was the warranty.
+J'ai fini par trouver la page qui manquait, l'an dernier, à Klamath. Je l'ai ouverte avec les mains qui tremblaient. C'était la garantie. | I found the next page last year, in Klamath. It was the warranty.
 + q1,q2
-- retour {} Autre chose. | Something else.
+- retour {} J'avais autre chose à vous demander. | Something else.
 - . {} Je m'en vais. | I'm off.

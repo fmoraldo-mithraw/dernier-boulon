@@ -1,46 +1,46 @@
 @ BOINTER | Interphone de la trappe | Hatch intercom | ... | ... | none | Interphone | Intercom
-! Un interphone Vault-Tec. Quelqu'un a essuyé la poussière, mais seulement sur le bouton. | A Vault-Tec intercom. Someone has wiped off the dust, but only from the button.
+! Un interphone Vault-Tec, fixé à côté de la trappe. Il est couvert de poussière, sauf le bouton : quelqu'un s'en sert encore. | A Vault-Tec intercom. Someone has wiped off the dust, but only from the button.
 * ouvert {$PORTE>=2}
 * accueil
 = accueil
-Un grésillement. "Livraison ? Personne n'a parlé de livraison. Mot de passe ?" | A crackle. "Delivery? Nobody mentioned a delivery. Password?"
-- entre {x((global_var($ONCE) bwand 536870912) != 0); $PORTE:=2; msg Le verrou de la trappe claque.^The lock on the hatch snaps open.} "Cuivre rouge." | "Red copper."
-- entre_r {i%TAG>=1; $PORTE:=2; msg Le verrou de la trappe claque.^The lock on the hatch snaps open.} "Ici R-1. La Grosse est morte. Je rapporte l'étiquette." | "R-1 reporting. Big Mama is dead. I'm returning the ear tag."
-~ entre/non 14 -10 {x(&CUIVRE >= 1 or global_var($FERDI) >= 1)} "C'est pour le cuivre. Le caravanier est malade, il m'envoie." | "It's about the copper. The trader's sick, he sent me."
-~ entre/non 12 -25 {} [Dévisser le boîtier et trouver le bon fil.] | [Unscrew the box and find the right wire.]
-- treize {x(critter_inven_obj(dude_obj, 0) == 0)} "Ici l'Abri 13. Je viens emprunter du sucre." | "Vault 13 here. I've come to borrow some sugar."
-- qui {} "Qui est là ?" | "Who's there?"
+Le haut-parleur grésille, puis une voix méfiante en sort. "Une livraison ? Personne ne m'a prévenu qu'on attendait une livraison. Quel est le mot de passe ?" | A crackle. "Delivery? Nobody mentioned a delivery. Password?"
+- entre {x((global_var($ONCE) bwand 536870912) != 0); $PORTE:=2; msg Le verrou de la trappe claque.^The lock on the hatch snaps open.} "Le mot de passe, c'est : cuivre rouge." | "Red copper."
+- entre_r {i%TAG>=1; $PORTE:=2; msg Le verrou de la trappe claque.^The lock on the hatch snaps open.} "Ici R-1. La Grosse est morte, je vous rapporte son étiquette." | "R-1 reporting. Big Mama is dead. I'm returning the ear tag."
+~ entre/non 14 -10 {x(&CUIVRE >= 1 or global_var($FERDI) >= 1)} "Je viens pour le cuivre. Le caravanier est malade, alors il m'envoie." | "It's about the copper. The trader's sick, he sent me."
+~ entre/non 12 -25 {} [Dévisser le boîtier et chercher le fil qui ouvre la trappe.] | [Unscrew the box and find the right wire.]
+- treize {x(critter_inven_obj(dude_obj, 0) == 0)} "Ici l'Abri 13. On n'a plus de sucre, vous pourriez nous en prêter ?" | "Vault 13 here. I've come to borrow some sugar."
+- qui {} "Qui est à l'appareil ?" | "Who's there?"
 - entre_rat {iq -3; $PORTE:=2; msg Le verrou de la trappe claque.^The lock on the hatch snaps open.} Squik ? | Squeak?
 - . {} [Partir.] | [Leave.]
 = treize
-"Le 13 ? Mais vous êtes fermés jusqu'en 2277 !" Un bruit de clavier. "Et vous n'avez pas de sucre non plus ? On nous disait que c'était seulement nous." | "Thirteen? But you're sealed until 2277!" The sound of typing. "And you're out of sugar too? They told us it was just us."
-~ entre/non 14 0 {} "On a ouvert. Il fait très beau. Laissez-moi entrer." | "We opened up. Lovely weather. Let me in."
-- qui {} "Oubliez le sucre." | "Forget the sugar."
+"L'Abri 13 ? Mais d'après mes papiers, vous êtes fermés jusqu'en 2277 !" Tu l'entends taper sur un clavier. "Et vous n'avez plus de sucre non plus ? On nous avait pourtant juré que la pénurie ne touchait que nous." | "Thirteen? But you're sealed until 2277!" The sound of typing. "And you're out of sugar too? They told us it was just us."
+~ entre/non 14 0 {} "On a ouvert plus tôt que prévu, il fait très beau dehors. Laissez-moi entrer." | "We opened up. Lovely weather. Let me in."
+- qui {} "Oubliez cette histoire de sucre." | "Forget the sugar."
 - . {} [Partir.] | [Leave.]
 = qui
-"Personne. Vous parlez à un mur. Passez votre chemin." | "Nobody. You are talking to a wall. Move along."
-- mefiant {} "Un mur qui demande un mot de passe ?" | "A wall that asks for a password?"
+"Il n'y a personne, ici. Vous êtes en train de parler à un mur, alors passez votre chemin." | "Nobody. You are talking to a wall. Move along."
+- mefiant {} "C'est un drôle de mur, s'il demande un mot de passe." | "A wall that asks for a password?"
 - . {} [Partir.] | [Leave.]
 = mefiant
-"C'est un mur méfiant." Un silence. "Vous êtes encore là ?" | "It's a suspicious wall." A pause. "Are you still there?"
-- accueil {} "Toujours." | "Still here."
+"C'est un mur méfiant, voilà tout." La voix se tait un long moment, puis elle n'y tient plus. "Vous êtes encore là ?" | "It's a suspicious wall." A pause. "Are you still there?"
+- accueil {} "Oui, je suis toujours là." | "Still here."
 - . {} [Partir.] | [Leave.]
 = non
-"Non. Vraiment, non. Et puis, vous respirez trop près du micro." | "No. Really, no. Also, you're breathing too close to the microphone."
+"Non, je ne vous ouvre pas. Et ce n'est pas la peine de toucher à l'appareil ni de respirer si près du micro, je ne changerai pas d'avis." | "No. Really, no. Also, you're breathing too close to the microphone."
 - accueil {} [Insister.] | [Keep trying.]
 - . {} [Partir.] | [Leave.]
 = entre {$PORTE:=2}
-"Ah, enfin. Descendez, prenez le wagonnet et essuyez vos pieds. On sort d'une inspection." | "Finally. Climb down, take the cart, and wipe your feet. We just had an inspection."
+"Ah, tout de même ! La trappe est ouverte. Descendez par l'échelle, prenez le wagonnet jusqu'à l'abri, et surtout essuyez-vous les pieds en arrivant : on sort tout juste d'une inspection." | "Finally. Climb down, take the cart, and wipe your feet. We just had an inspection."
 - . {down} [Descendre par la trappe.] | [Climb down the hatch.]
-- . {} [Plus tard.] | [Later.]
+- . {} [Descendre plus tard.] | [Later.]
 = entre_r {$PORTE:=2}
-"La Grosse ? Mais elle avait encore trois ans de protocole ! ... Descendez. Le docteur va vouloir vous voir. Il pleurera peut-être un peu." | "Big Mama? But she had three years of protocol left! ... Come down. The doctor will want to see you. He may cry a little."
+"La Grosse est morte ? Mais l'expérience devait durer encore trois ans !" La voix se reprend. "Bon, descendez avec l'étiquette. Le docteur Corbin voudra sûrement vous voir. Ne soyez pas surpris<^e> s'il pleure un peu, il l'avait élevée lui-même." | "Big Mama? But she had three years of protocol left! ... Come down. The doctor will want to see you. He may cry a little."
 - . {down} [Descendre par la trappe.] | [Climb down the hatch.]
-- . {} [Plus tard.] | [Later.]
+- . {} [Descendre plus tard.] | [Later.]
 = entre_rat {$PORTE:=2}
-"Docteur ? Le rat parle. ... Non, il dit 'squik'. ... Oui, c'est prévu page douze. J'ouvre." | "Doctor? The rat is talking. ... No, it says 'squeak'. ... Yes, page twelve covers it. Opening."
+"Docteur, j'ai un rat qui parle à l'interphone. ... Non, il dit seulement 'squik'. ... Ah bon, c'est prévu dans le manuel, page douze ? Très bien, alors je lui ouvre." | "Doctor? The rat is talking. ... No, it says 'squeak'. ... Yes, page twelve covers it. Opening."
 - . {down} Squik ! | Squeak!
 = ouvert
-"La trappe est ouverte. Laissez-la comme vous auriez aimé la trouver." | "The hatch is open. Please leave it as you would have liked to find it."
+"La trappe est ouverte. Quand vous aurez fini, merci de la laisser dans l'état où vous auriez aimé la trouver." | "The hatch is open. Please leave it as you would have liked to find it."
 - . {down} [Descendre par la trappe.] | [Climb down the hatch.]
 - . {} [Partir.] | [Leave.]

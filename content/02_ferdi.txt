@@ -1,109 +1,109 @@
 @ BOFERDI | Ferdinand, le caravanier | Ferdinand, the trader | Pas la figure ! C'est mon outil de travail ! | Not the face! I need it for work! | town | Ferdinand | Ferdinand
-! Un marchand ambulant avec un très gros sac et un très petit sourire. | A traveling salesman with a very big bag and a very small smile.
+! Un marchand ambulant. Son sac est énorme et son sourire est tout petit, comme s'il économisait dessus. | A traveling salesman with a very big bag and a very small smile.
 * apres {$FERDI>=3}
 * complice {$FERDI=2}
 * retour {met}
 * accueil
 = accueil {met}
-Approche, approche, marche pas sur la toile, il y a un pot dessous. Ferdinand. J'ai fait Klamath, la Fosse et Redding avec la même brahmine. Enfin, les têtes sont d'origine. Tu as du cuivre à vendre ? Une vieille tante qui tousse ? Je suis l'homme qu'il te faut pour l'un, et pour l'autre aussi. | Come on over, don't step on the tarp, there's a pot under it. Ferdinand. I've done Klamath, the Den and Redding with the same brahmin. Well, the heads are original. Got any copper to sell? An old aunt with a cough? I'm the man you want for the one, and for the other too.
+Approche, approche, mais marche pas sur la toile, il y a un pot dessous ! Moi, c'est Ferdinand, marchand ambulant. J'ai fait Klamath, la Fosse et Redding avec la même brahmine, et elle a encore ses deux têtes d'origine. Dis-moi, tu aurais pas du cuivre à vendre ? Ou alors une vieille tante qui tousse ? J'achète le premier, et j'ai des remèdes pour la seconde. | Come on over, don't step on the tarp, there's a pot under it. Ferdinand. I've done Klamath, the Den and Redding with the same brahmin. Well, the heads are original. Got any copper to sell? An old aunt with a cough? I'm the man you want for the one, and for the other too.
 = retour
-Encore toi ? Le temps, c'est de l'argent, et le mien est en solde. | You again? Time is money, and mine's on sale.
-? {&TOMBE=3} Il y a de la toile bleue à la Fosse. Des combinaisons, avec un numéro dans le dos et de la terre dans les coutures. J'ai pas posé de question. J'ai posé un prix. | There's blue cloth in the Den. Jumpsuits, with a number on the back and dirt in the seams. I asked no questions. I named a price.
-% Quoi d'autre ? Vite, la brahmine s'ennuie, et quand elle s'ennuie, elle mange la marchandise. | What else? Make it quick, the brahmin's getting bored, and when she's bored she eats the merchandise.
+Tiens, te revoilà ! Fais vite, le temps, c'est de l'argent. Remarque, vu comment marchent les affaires, le mien vaut pas grand-chose aujourd'hui. | You again? Time is money, and mine's on sale.
+? {&TOMBE=3} On vend de la toile bleue à la Fosse, en ce moment. C'est des combinaisons d'abri, avec un numéro dans le dos et de la terre plein les coutures. Je vois bien d'où ça peut sortir, de la terre pareille. Alors j'ai pas posé de question, j'ai juste demandé le prix. | There's blue cloth in the Den. Jumpsuits, with a number on the back and dirt in the seams. I asked no questions. I named a price.
+% Il te faut autre chose ? Dépêche-toi, la brahmine s'ennuie, et quand elle s'ennuie, elle mange la marchandise. | What else? Make it quick, the brahmin's getting bored, and when she's bored she eats the merchandise.
 + accueil,retour
-- route {} Quoi de neuf, sur la route ? | What's new on the road?
+- route {} Quelles nouvelles rapportes-tu de la route ? | What's new on the road?
 + accueil
-- cuivre {} Que fais-tu de tout ce cuivre ? | What do you do with all that copper?
+- cuivre {} Qu'est-ce que tu fais de tout ce cuivre que tu achètes ? | What do you do with all that copper?
 + retour
-- cuivre {} Tu parlais de cuivre. Qu'est-ce que tu en fais ? | You mentioned copper. What do you do with it?
+- cuivre {} Tu achètes toujours du cuivre ? Qu'est-ce que tu en fais ? | You mentioned copper. What do you do with it?
 + accueil,retour
-- remede {} D'où viennent tes remèdes ? | Where do your remedies come from?
+- remede {} D'où viennent les remèdes que tu vends ? | Where do your remedies come from?
 - metier {} C'est un bon métier, caravanier ? | Is trading a good living?
 - bete {iq -3} Gah ? | Guh?
-- . {} Au revoir. | Goodbye.
+- . {} Au revoir, Ferdinand. | Goodbye.
 = bete
-Voilà <le client idéal^la cliente idéale>. Il ne lui manque que l'argent. | The perfect customer. All <he's^she's> missing is money.
+Ca dit oui à tout et ça sait pas compter. C'est <le client idéal^la cliente idéale>, il lui manque plus que l'argent. | The perfect customer. All <he's^she's> missing is money.
 - . {} Gah. | Guh.
 = metier
-Excellent. Tu achètes à des gens qui ne savent pas ce que ça vaut, et tu vends à des gens qui n'ont pas le choix. L'honnêteté, c'est quand les deux te disent merci. | Excellent. You buy from people who don't know what it's worth and sell to people who have no choice. Honesty is when both of them thank you.
+C'est le meilleur de tous. Tu achètes à des gens qui savent pas ce que leur marchandise vaut, et tu la revends à d'autres qui peuvent pas s'en passer. Et si tu t'y prends bien, les deux te disent merci. C'est comme ça que je sais que je suis honnête. | Excellent. You buy from people who don't know what it's worth and sell to people who have no choice. Honesty is when both of them thank you.
 = cuivre {&CUIVRE=0?1}
-Je le revends à des gens qui paient pour qu'on ne pose pas la question. D'ailleurs, le silence est compris dans le prix. Le tien aussi, j'espère. | I sell it to people who pay not to be asked. Silence is included in the price. Yours too, I hope.
+Je le revends à des gens qui paient bien, justement pour que personne leur demande ce qu'ils en font. Moi, j'ai pas demandé. J'espère que tu feras pareil, parce que mon silence est déjà compris dans le prix. | I sell it to people who pay not to be asked. Silence is included in the price. Yours too, I hope.
 = remede
-D'un laboratoire. Très propre. Très loin. Tiens, regarde, quel beau temps. | From a laboratory. Very clean. Very far away. Oh look, what lovely weather.
-- aveu {t1>=7; xp 75} L'étiquette dit "Abri 47". La colle est fraîche. | The label says "Vault 47". The glue's still wet.
-- aveu {&BONFER=1; xp 200} [Montrer le bon de livraison.] | [Show him the delivery slip.]
-~ aveu/niet 14 -10 {x(&TOUXJO >= 1 or global_var($JOS) >= 1)} Tu avais le remède avant qu'elle soit malade. | You had the cure before she was sick.
-~ aveu/niet 7 0 {} [Sentir le flacon.] On n'attrape pas ça dehors. | [Sniff the bottle.] You can't catch this outdoors.
-- aveu {t0>=8} [Le soulever par le col.] Où, exactement ? | [Lift him by the collar.] Where, exactly?
+D'un laboratoire. Un laboratoire très propre, et très loin d'ici, tu peux pas connaître. Tiens, tu as vu comme il fait beau, aujourd'hui ? | From a laboratory. Very clean. Very far away. Oh look, what lovely weather.
+- aveu {t1>=7; xp 75} Il y a écrit "Abri 47" sur l'étiquette, et la colle est encore fraîche. | The label says "Vault 47". The glue's still wet.
+- aveu {&BONFER=1; xp 200} [Lui montrer le bon de livraison.] | [Show him the delivery slip.]
+~ aveu/niet 14 -10 {x(&TOUXJO >= 1 or global_var($JOS) >= 1)} Tu avais déjà le remède de Josette avant qu'elle tombe malade. | You had the cure before she was sick.
+~ aveu/niet 7 0 {} [Sentir le flacon.] Cette toux-là, on ne l'attrape pas dehors. | [Sniff the bottle.] You can't catch this outdoors.
+- aveu {t0>=8} [Le soulever par le col.] Où se trouve ce laboratoire, exactement ? | [Lift him by the collar.] Where, exactly?
 + metier,cuivre,remede
-- retour {} Autre chose... | Something else...
-- . {} Au revoir. | Goodbye.
+- retour {} Je voulais te demander autre chose. | Something else...
+- . {} Au revoir, Ferdinand. | Goodbye.
 = niet
-Le hasard fait bien les choses. Surtout les choses chères. | Luck is a wonderful thing. Especially the expensive kind.
-- retour {} Mouais. | Uh-huh.
+Tu te fais des idées. J'ai eu le bon remède au bon moment, voilà tout, c'est ce qu'on appelle la chance. Dans le commerce, faut en avoir un peu. | Luck is a wonderful thing. Especially the expensive kind.
+- retour {} Mouais. Parlons d'autre chose. | Uh-huh.
 = aveu {$FERDI:=2; $JOS=0?1}
-D'accord, d'accord ! Il y a un abri sous la colline. Ils me donnent les remèdes, je rapporte du cuivre et des nouvelles de la vieille. C'est eux qui la font tousser, remarque. On appelle ça soigner la clientèle. | All right, all right! There's a Vault under the hill. They give me the remedies, I bring them copper and news of the old woman. They're the ones making her cough, mind you. It's called taking care of your customers.
-- aveu2 {} Ils te les donnent ? Et toi, tu les vends ? | They GIVE them to you? And you SELL them?
-- aveu3 {} Comment on entre dans cet abri ? | How do I get into this Vault?
+D'accord, d'accord, te fâche pas ! Il y a un abri sous la colline, l'Abri 47. Ils me donnent les remèdes, et en échange je leur apporte du cuivre et des nouvelles de la vieille Josette. C'est eux qui la font tousser, avec un produit. Moi, j'y suis pour rien : je passe derrière et je soigne la clientèle. | All right, all right! There's a Vault under the hill. They give me the remedies, I bring them copper and news of the old woman. They're the ones making her cough, mind you. It's called taking care of your customers.
+- aveu2 {} Ils te donnent les remèdes, et toi, tu les lui fais payer ? | They GIVE them to you? And you SELL them?
+- aveu3 {} Et comment on entre, dans cet abri ? | How do I get into this Vault?
 = aveu2
-Bien sûr. S'ils étaient gratuits, elle se méfierait. | Obviously. If they were free, she'd get suspicious.
-- aveu3 {} Comment on entre dans cet abri ? | How do I get into this Vault?
+Bien obligé ! Si je lui donnais des remèdes gratuits, elle se demanderait d'où ils viennent. C'est pour la tranquilliser que je les fais payer. | Obviously. If they were free, she'd get suspicious.
+- aveu3 {} Et comment on entre, dans cet abri ? | How do I get into this Vault?
 = aveu3 {mark 29}
-Par les galeries sous l'usine, il y a une trappe. Le mot de passe, c'est "cuivre rouge". Et je ne t'ai rien dit. Ou alors, très cher. | Through the tunnels under the factory, there's a hatch. The password is "red copper". And I never told you. Or if I did, it was very expensive.
-- gueri {$JOS=3} Josette est guérie. Remballe tes poudres. | Josette's cured. Pack up your powders.
-- gratuit {$JOS!=3} Désormais, la vieille dame aura ses remèdes pour rien. | From now on, the old lady gets her remedies for free.
-- moitie {$JOS!=3} Moitié-moitié, et je n'ai rien entendu. | Fifty-fifty, and I heard nothing.
+Tu passes par les galeries, sous l'usine. Au bout, il y a une trappe avec un interphone, et le mot de passe, c'est "cuivre rouge". Seulement, si on te demande, c'est pas moi qui te l'ai dit. | Through the tunnels under the factory, there's a hatch. The password is "red copper". And I never told you. Or if I did, it was very expensive.
+- gueri {$JOS=3} Josette est guérie. Tu peux remballer tes poudres. | Josette's cured. Pack up your powders.
+- gratuit {$JOS!=3} A partir d'aujourd'hui, Josette aura ses remèdes pour rien. | From now on, the old lady gets her remedies for free.
+- moitie {$JOS!=3} On partage moitié-moitié, et je n'ai rien entendu. | Fifty-fifty, and I heard nothing.
 - . {} On en reparlera. | We'll talk about this later.
 = complice
-Tu n'as rien dit à personne ? Bien. On va pouvoir s'entendre, toi et moi. | You haven't told anyone? Good. You and I can come to an arrangement.
-- gueri {$JOS=3} Josette est guérie. Remballe tes poudres. | Josette's cured. Pack up your powders.
-- gratuit {$JOS!=3} La vieille dame aura ses remèdes pour rien, maintenant. | The old lady gets her remedies for free now.
-- moitie {$JOS!=3} Moitié-moitié, et je n'ai rien entendu. | Fifty-fifty, and I heard nothing.
+Tu as raconté à personne ce que je t'ai dit sur l'abri ? Bon, ça me rassure. Alors on doit pouvoir trouver un arrangement, toi et moi. | You haven't told anyone? Good. You and I can come to an arrangement.
+- gueri {$JOS=3} Josette est guérie. Tu peux remballer tes poudres. | Josette's cured. Pack up your powders.
+- gratuit {$JOS!=3} Josette aura ses remèdes pour rien, maintenant. | The old lady gets her remedies for free now.
+- moitie {$JOS!=3} On partage moitié-moitié, et je n'ai rien entendu. | Fifty-fifty, and I heard nothing.
 - aveu3 {} Rappelle-moi comment on entre dans l'abri. | Remind me how to get into the Vault.
 - . {} Pas maintenant. | Not now.
 = gueri {$FERDI:=3; xp 250; karma 10}
-Guérie ? Complètement ? Mais on ne guérit pas une cliente, on l'entretient ! ... Bon. Il reste le chien. | Cured? Completely? You don't cure a customer, you maintain her! ... Fine. There's still the dog.
-- . {} Laisse le chien. | Leave the dog alone.
+Comment ça, guérie ? Complètement ? Mais enfin, une cliente, ça se guérit pas, ça s'entretient ! C'était dix ans de revenus, cette toux ! ... Bon, tant pis. Il me reste toujours son chien. | Cured? Completely? You don't cure a customer, you maintain her! ... Fine. There's still the dog.
+- . {} Tu vas laisser ce chien tranquille. | Leave the dog alone.
 = gratuit
-Pour rien ? Mais c'est du vol ! Enfin, je veux dire, c'est le contraire, et c'est bien pire ! | For free? But that's theft! I mean, it's the opposite, which is much worse!
-~ cede/cede_pas 14 20 {} Basile adorerait savoir qui la rend malade. Il a une corde neuve. | Basile would love to know who makes her sick. He's got a brand new rope.
-- cede {i41>=1; c>=100; caps -100} Tiens, cent dollars pour ta peine. Elle, elle ne paie plus rien. | Here, a hundred dollars for your trouble. She doesn't pay a cent anymore.
-- moitie {} Très bien. Alors, moitié-moitié. | Fine. Fifty-fifty, then.
-- . {} J'y réfléchis. | I'll think about it.
+Pour rien ? Mais c'est du vol ! Enfin non, c'est même le contraire du vol, et pour un marchand, je t'assure que c'est bien pire ! | For free? But that's theft! I mean, it's the opposite, which is much worse!
+~ cede/cede_pas 14 20 {} Basile a une corde neuve. Je lui dis qui la rend malade ? | Basile would love to know who makes her sick. He's got a brand new rope.
+- cede {i41>=1; c>=100; caps -100} Voilà cent dollars pour ta peine. Mais elle, elle ne paie plus rien. | Here, a hundred dollars for your trouble. She doesn't pay a cent anymore.
+- moitie {} Très bien, alors on partage moitié-moitié. | Fine. Fifty-fifty, then.
+- . {} Je vais y réfléchir. | I'll think about it.
 = cede {$FERDI:=3; xp 250; karma 20}
-D'accord ! Pour rien ! Ah, ça me fait mal de le dire. Pour... rien. Voilà. Tu es content<^e> ? Tu viens de tuer le commerce. | Fine! For free! Oh, it hurts to say it. For... free. There. Happy? You just killed commerce.
+D'accord, d'accord, elle aura ses remèdes... pour... Ah, ça me fait mal rien que de le dire. Pour rien. Voilà, c'est fait, tu es content<^e> ? Trente ans de métier, et tu me fais donner la marchandise. | Fine! For free! Oh, it hurts to say it. For... free. There. Happy? You just killed commerce.
 = cede_pas
-Basile ne sait pas faire un noeud. Essaie encore, mais avec de l'argent, cette fois. | Basile can't tie a knot. Try again, but with money this time.
+Basile ? Tu me fais pas peur, il a jamais su faire un noeud. Si tu veux me convaincre, essaie plutôt avec de l'argent. | Basile can't tie a knot. Try again, but with money this time.
 = moitie {$FERDI:=4; caps 150; xp 150; karma -20}
-Voilà quelqu'un de raisonnable ! Cent cinquante dollars d'avance. Tu vois, on commence par vouloir sauver une vieille dame, et on finit par espérer qu'elle tousse. | Now there's a reasonable soul! A hundred and fifty dollars up front. See, you set out to save an old lady and you end up hoping she coughs.
+Ah, voilà quelqu'un de raisonnable ! Tiens, cent cinquante dollars d'avance sur ta part. Tu verras, c'est comme ça que ça vient : au début, on veut sauver une vieille dame, et au bout d'un mois, on se surprend à espérer qu'elle tousse. | Now there's a reasonable soul! A hundred and fifty dollars up front. See, you set out to save an old lady and you end up hoping she coughs.
 = apres
-Les affaires vont mal. Merci de demander. | Business is bad. Thanks for asking.
-? {$FERDI=5; $PROG<12} Tu es allé<^e> tout dire à la dirigeante. Elle m'a convoqué. Elle a dit : "Continuez." Tu sais ce que ça fait, à un escroc, d'être approuvé ? On perd le goût. | You went and told the Overseer everything. She sent for me. She said: "Carry on." Do you know what that does to a crook, being approved of? Takes all the fun out of it.
-? {$FERDI=4; $JOS=3} Elle respire, <mon associé^mon associée>. A pleins poumons. Tu nous as ruinés tous les deux, et je ne sais même pas à qui envoyer la facture. | She's breathing, partner. With both lungs. You've ruined us both, and I don't even know who to bill.
-? {$FERDI=4; $PROG<12} <Mon associé^Mon associée> ! La vieille tousse très bien. L'hiver s'annonce superbe. | My partner! The old woman's coughing beautifully. It's going to be a superb winter.
-? {$PROG=17} Tout le monde a tout entendu ! Tu te rends compte ? Un marchand vit de ce que les gens ne savent pas ! | Everybody heard everything! Do you realize? A trader lives off what people don't know!
-? {$PROG=15} La Confrérie a pris l'abri. Ils ne vendent rien, n'achètent rien, et ils ont l'air heureux. Ces gens me font peur. | The Brotherhood took the Vault. They sell nothing, buy nothing, and they look happy. Those people scare me.
-? {$PROG=19} La Confrérie m'a proposé un lot de quarante-trois combinaisons bleues, presque neuves. J'ai compté les trous. J'ai refusé. Même moi. | The Brotherhood offered me a batch of forty-three blue jumpsuits, nearly new. I counted the holes. I said no. Even me.
-? {$PROG=18} L'abri achète toujours. Mais ils ne savent plus rien de nous. Hier, j'ai doublé mes prix : ils m'ont cru ! | The Vault's still buying. But they don't know a thing about us anymore. Yesterday I doubled my prices, and they believed me!
-? {$PROG=13} L'abri paie les gens directement, maintenant. Sans intermédiaire. L'intermédiaire, c'était moi. | The Vault pays people directly now. No middleman. I was the middleman.
-? {$PROG>=12} L'abri a fermé boutique. Un fournisseur de cent soixante ans d'âge ! Il n'y a plus de valeurs sûres. | The Vault went out of business. A supplier a hundred and sixty years old! Nothing's safe anymore.
-- motdepasse {fresh 29} Au fait, comment on entre dans cet abri ? | By the way, how do I get into that Vault?
-- . {} Je n'achète toujours rien. | I'm still not buying anything.
+Les affaires vont mal, mais c'est gentil de demander. T'es bien <le seul^la seule>. | Business is bad. Thanks for asking.
+? {$FERDI=5; $PROG<12} Tu es allé<^e> tout raconter à la dirigeante, hein ? Elle m'a convoqué. Je m'attendais à être jeté dehors, et elle m'a dit : "Continuez." Tu te rends compte de ce que ça fait, à un escroc, quand on l'approuve ? J'y prends plus aucun plaisir. | You went and told the Overseer everything. She sent for me. She said: "Carry on." Do you know what that does to a crook, being approved of? Takes all the fun out of it.
+? {$FERDI=4; $JOS=3} Tu l'as entendue, Josette ? Elle respire à pleins poumons, <mon associé^mon associée>. C'est toi qui l'as guérie, et tu nous as ruinés tous les deux d'un seul coup. Le pire, c'est que je sais même pas à qui envoyer la facture. | She's breathing, partner. With both lungs. You've ruined us both, and I don't even know who to bill.
+? {$FERDI=4; $PROG<12} Ah, <mon associé^mon associée> ! J'ai de bonnes nouvelles : la vieille tousse très bien en ce moment, et le froid arrive. On va faire un hiver superbe. | My partner! The old woman's coughing beautifully. It's going to be a superb winter.
+? {$PROG=17} Tout le village a entendu ce que tu as lu dans les micros ! L'abri, la toux, les remèdes, tout ! Mais un marchand, ça vit justement de ce que les gens savent pas. Si tu leur dis tout, qu'est-ce que tu veux que je leur vende ? | Everybody heard everything! Do you realize? A trader lives off what people don't know!
+? {$PROG=15} La Confrérie a pris l'abri, et j'ai essayé de faire affaire avec eux. Ils vendent rien, ils achètent rien, et ils ont l'air contents comme ça. Je t'assure, ces gens-là me font peur. | The Brotherhood took the Vault. They sell nothing, buy nothing, and they look happy. Those people scare me.
+? {$PROG=19} Depuis qu'ils ont vidé l'abri, les gars de la Confrérie m'ont proposé un lot de combinaisons bleues. Quarante-trois, presque neuves. J'ai regardé les trous, et j'ai compris. J'ai dit non. Pourtant, tu me connais, j'ai jamais dit non à un lot. | The Brotherhood offered me a batch of forty-three blue jumpsuits, nearly new. I counted the holes. I said no. Even me.
+? {$PROG=18} L'abri m'achète toujours du cuivre, mais depuis que leurs écoutes sont en panne, ils savent plus rien de ce qui se passe en haut. Hier, je leur ai dit que les prix avaient doublé partout, et ils m'ont cru ! | The Vault's still buying. But they don't know a thing about us anymore. Yesterday I doubled my prices, and they believed me!
+? {$PROG=13} Maintenant, l'abri paie directement les gens du village, sans passer par un intermédiaire. C'est très bien pour tout le monde, sauf que l'intermédiaire, c'était moi. | The Vault pays people directly now. No middleman. I was the middleman.
+? {$PROG>=12} L'abri a arrêté son programme, alors ils m'achètent plus rien et ils me donnent plus rien. Un fournisseur qui tenait depuis cent soixante ans ! Si même ceux-là ferment boutique, à qui veux-tu qu'on se fie ? | The Vault went out of business. A supplier a hundred and sixty years old! Nothing's safe anymore.
+- motdepasse {fresh 29} Au fait, comment on entre, dans cet abri ? | By the way, how do I get into that Vault?
+- . {} Bon courage, Ferdinand. | I'm still not buying anything.
 = motdepasse {mark 29}
-Je ne te l'ai pas dit ? Par les galeries sous l'usine, il y a une trappe. Le mot de passe, c'est "cuivre rouge". C'est le dernier renseignement gratuit de ma carrière. | Didn't I tell you? Through the tunnels under the factory, there's a hatch. The password is "red copper". That's the last free tip of my career.
-- . {} Mets-le sur ma note. | Put it on my tab.
+Je te l'avais pas dit ? Tu passes par les galeries, sous l'usine, et au bout il y a une trappe avec un interphone. Le mot de passe, c'est "cuivre rouge". Profites-en, c'est le dernier renseignement que je donne gratuitement. | Didn't I tell you? Through the tunnels under the factory, there's a hatch. The password is "red copper". That's the last free tip of my career.
+- . {} Tu n'as qu'à le mettre sur ma note. | Put it on my tab.
 + cede,cede_pas,moitie
-- . {} Au revoir. | Goodbye.
+- . {} Au revoir, Ferdinand. | Goodbye.
 = route
-La routine. A Klamath, ils se battent avec les geckos. A la Fosse, ils se battent avec tout le monde. A Modoc, ils sont gentils, alors je vends rien. | Same old. In Klamath they're fighting the geckos. In the Den they're fighting everybody. In Modoc they're nice, so I don't sell a thing.
-? {x(global_var(370) >= 4)} Il y a des types, à Redding, qui se sont réveillés. Le Jet leur fait plus rien, on leur a donné une potion. Je les ai vus à la mine. Ils regardaient leurs mains. Il y en a un qui m'a demandé en quelle année on était, et quand je lui ai dit, il s'est assis. | There's fellows in Redding who've woken up. The Jet doesn't do anything for them, somebody gave them a potion. I saw them at the mine. They were looking at their hands. One of them asked me what year it was, and when I told him, he sat down.
-? {x(global_var(82) >= 8)} Tu sais quoi ? La Cité de l'Abri et les goules de Gecko se parlent. Enfin, ils s'écrivent. La centrale fuit plus, l'eau est propre, tout le monde est furieux. Ils avaient chacun un ennemi, et maintenant ils ont un voisin. | You know what? Vault City and the Gecko ghouls are on speaking terms. Well, writing terms. The plant's stopped leaking, the water's clean, everybody's furious. They each had an enemy, and now they've got a neighbor.
-? {x(global_var(470) != 0)} La Fosse, c'est plus pareil. Metzger est mort. Le lendemain, il y avait une queue devant l'enclos vide : des gens venus vendre leur cousin. Il a fallu leur expliquer. J'en ai vu un repartir avec son cousin. Ils se parlaient pas. | The Den's not the same. Metzger's dead. Next morning there was a line outside the empty pen: people who'd come to sell their cousin. Somebody had to explain. I saw one of them walk home with his cousin. They weren't talking.
-? {x(global_var(631) >= 6)} A Modoc, il y a des gens tout blancs qui sortent la nuit pour labourer. Ceux de la ferme aux fantômes, tu te rends compte, c'était des paysans ! Les autres leur prêtent des lampes. Il y a un gosse qui est allé vivre chez eux, il est revenu, il a dit que c'était pareil, mais en silence. | In Modoc there's folk white as sheets who come out at night to plow. The ones from the Ghost Farm, can you believe it, they were farmers! The others lend them lamps. There was a kid who went to live with them, he came back, he said it's just the same, only quiet.
-? {x(global_var(390) >= 2)} Il paraît que quelqu'un a tué le dieu des rats, à Klamath. Il y avait un DIEU des rats ! Trente ans que je passe par là, personne me l'avait dit. J'aurais pu vendre des cierges. | They say somebody killed the rat god, in Klamath. There was a rat GOD! Thirty years I've been going through there, and nobody told me. I could have sold candles.
-- q1 {} Et tu en penses quoi ? | And what do you make of it?
-- . {} Bonne route. | Safe travels.
+Oh, toujours la même chose. A Klamath, ils se battent contre les geckos, et à la Fosse, ils se battent contre tout le monde. A Modoc, ils sont très gentils, ils ont besoin de rien, et du coup j'y vends jamais rien. | Same old. In Klamath they're fighting the geckos. In the Den they're fighting everybody. In Modoc they're nice, so I don't sell a thing.
+? {x(global_var(370) >= 4)} A Redding, il y a des mineurs qui prennent plus de Jet. Quelqu'un leur a donné un remède, et ça marche. Je les ai vus devant la mine, ils regardaient leurs mains comme si elles étaient neuves. Il y en a un qui m'a demandé en quelle année on était. Je lui ai dit, et il a fallu qu'il s'assoie. | There's fellows in Redding who've woken up. The Jet doesn't do anything for them, somebody gave them a potion. I saw them at the mine. They were looking at their hands. One of them asked me what year it was, and when I told him, he sat down.
+? {x(global_var(82) >= 8)} Tu sais pas la meilleure ? La Cité de l'Abri et les goules de Gecko se parlent. Enfin, ils s'écrivent. La centrale fuit plus, l'eau est redevenue propre, et tout le monde est furieux : avant, ils avaient chacun un ennemi, et maintenant ils ont un voisin à qui dire bonjour. | You know what? Vault City and the Gecko ghouls are on speaking terms. Well, writing terms. The plant's stopped leaking, the water's clean, everybody's furious. They each had an enemy, and now they've got a neighbor.
+? {x(global_var(470) != 0)} La Fosse, c'est plus pareil depuis que Metzger est mort. Le lendemain, il y avait encore la queue devant son enclos vide, des gens venus vendre un cousin aux esclavagistes. Il a fallu leur expliquer que c'était fini. J'en ai vu un repartir avec son cousin. Ils avaient toute la route à faire ensemble, et ils se parlaient pas. | The Den's not the same. Metzger's dead. Next morning there was a line outside the empty pen: people who'd come to sell their cousin. Somebody had to explain. I saw one of them walk home with his cousin. They weren't talking.
+? {x(global_var(631) >= 6)} A Modoc, il y a des gens tout pâles qui sortent la nuit pour labourer. C'est ceux de la ferme aux fantômes. Des paysans, tu te rends compte ! Ils vivaient sous terre, et maintenant les autres leur prêtent des lampes. Un gosse du village est allé habiter chez eux. Il est revenu en disant que c'était comme chez lui, mais avec moins de bruit. | In Modoc there's folk white as sheets who come out at night to plow. The ones from the Ghost Farm, can you believe it, they were farmers! The others lend them lamps. There was a kid who went to live with them, he came back, he said it's just the same, only quiet.
+? {x(global_var(390) >= 2)} Il paraît que quelqu'un a tué le dieu des rats, à Klamath. Moi, je savais même pas qu'il y en avait un ! Ca fait trente ans que je passe là-bas, et personne m'en avait jamais parlé. Tu imagines tous les cierges que j'aurais pu leur vendre ? | They say somebody killed the rat god, in Klamath. There was a rat GOD! Thirty years I've been going through there, and nobody told me. I could have sold candles.
+- q1 {} Et toi, qu'est-ce que tu en penses ? | And what do you make of it?
+- . {} Bonne route, Ferdinand. | Safe travels.
 = q1
-Les nouvelles, c'est comme le gecko : faut les écouler fraîches. Ce que j'en pense, ça se vend pas. | News is like gecko: you've got to move it fresh. What I think of it doesn't sell.
-- retour {} Autre chose. | Something else.
+Moi, j'en pense rien. Les nouvelles, c'est comme la viande de gecko, faut les vendre pendant qu'elles sont fraîches. Mon avis, il y a jamais eu personne pour l'acheter. | News is like gecko: you've got to move it fresh. What I think of it doesn't sell.
+- retour {} Je voulais te demander autre chose. | Something else.
 - . {} Je m'en vais. | I'm off.
