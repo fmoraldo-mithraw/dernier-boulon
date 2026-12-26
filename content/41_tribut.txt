@@ -6,10 +6,11 @@
 * retour {met}
 * accueil
 = accueil {met}
-Bienvenue au Tribut. On avait un autre nom, avant. La Confrérie nous défend : en trente ans, elle a tiré une fois, sur notre âne. En échange, on la nourrit. Une brahmine par mois, dix geckos, et le sourire. Le sourire, c'est ce qui coûte le plus. | Welcome to Tribute. We had another name, once. The Brotherhood defends us: in thirty years it has fired once, at our donkey. In exchange, we feed it. One brahmin a month, ten geckos, and a smile. The smile costs the most.
+"QUELLE CHANCE NOUS AVONS !" Il a crié ça vers les tourelles. Puis, sans bouger les lèvres : "Le Tribut. On avait un autre nom. Ils nous défendent. En trente ans, ils ont tiré une fois, sur notre âne. On leur doit une brahmine par mois, dix geckos, et le sourire. Le sourire, on finit par avoir des crampes." | "HOW LUCKY WE ARE!" He shouted that at the turrets. Then, without moving his lips: "Tribute. We had another name. They defend us. In thirty years they've fired once, at our donkey. We owe them a brahmin a month, ten geckos, and the smile. The smile gives you cramps."
 = retour
-Le tribut descend jeudi. Jeudi, on sourit tous. Les autres jours, on s'entraîne. | The tribute goes down Thursday. Thursday we all smile. The other days we practice.
-? {&RELAIS=8} Les caravanes repassent. La Confrérie mange à sa faim, donc nous aussi, à peu près. Le Conseil a voté des remerciements. A lui-même. | The caravans are running again. The Brotherhood eats its fill, so we do too, more or less. The Council voted its thanks. To itself.
+"MERCI, LA CONFRERIE !" Plus bas : "Ils ont des micros. Ou pas. On crie depuis trente ans, on n'a jamais osé demander." | "THANK YOU, BROTHERHOOD!" Lower: "They've got microphones. Or not. We've been shouting for thirty years, nobody ever dared to ask."
+? {&RELAIS=8} "VIVE LE CONSEIL !" Plus bas : "Les caravanes repassent. Le Conseil a voté des remerciements. A lui-même. On a applaudi : c'était obligatoire, il y avait une feuille." | "LONG LIVE THE COUNCIL!" Lower: "The caravans are back. The Council voted its thanks. To itself. We clapped: it was mandatory, there was a sheet."
+? {&RELAIS=9} "QUEL CALME !" Plus bas : "Les caravanes repassent. Les Coupe-Route ont un autre client. On a envoyé des fleurs au Péage, sans dire pourquoi." | "SO PEACEFUL!" Lower: "The caravans are back. The Roadcutters have another customer. We sent the Tollhouse flowers. Didn't say why."
 ? {&RAVIT=2} La brahmine est arrivée. Berthe a compté les deux têtes et n'a rien trouvé à redire. Elle avait l'air déçue. | The brahmin arrived. Berthe counted both heads and found nothing to object to. She seemed disappointed.
 ? {&RAVIT=3} Berthe a inscrit "une brahmine, théorique". Le Conseil mange très bien la théorie. Nous, on a gardé tous nos hommes. | Berthe wrote down "one brahmin, theoretical". The Council eats theory just fine. And we kept all our men.
 + accueil,retour
@@ -17,23 +18,31 @@ Le tribut descend jeudi. Jeudi, on sourit tous. Les autres jours, on s'entraîne
 - ravit {&RAVIT=0} Il vous manque quelque chose ? | Are you short of something?
 - ravit {&RAVIT=1} Reparlons du tribut. | About the tribute again.
 - pillards {&RELAIS=0} Et la Confrérie, elle a des soucis ? | And the Brotherhood, any troubles of its own?
-- fait {&RELAIS=2} Carmin est mort. Les Coupe-Route ne couperont plus rien. | Carmin is dead. The Roadcutters won't be cutting anything.
+- fait {&RELAIS=2; &EMBUS=0; &EMBUS:=1} Carmin est mort. Les Coupe-Route ne couperont plus rien. | Carmin's dead. The Roadcutters won't be cutting anything anymore.
+- fait_ok {&RELAIS=2; &EMBUS>=4} Voilà ceux qui restaient. | Those were the last of them.
 - fait3 {&RELAIS=3} Les Coupe-Route sont partis piller ailleurs. | The Roadcutters have gone to rob somewhere else.
-- poison {&RELAIS=4} Carmin vous offre une brahmine, pour le tribut de jeudi. | Carmin is giving you a brahmin, for Thursday's tribute.
-- poison {&RELAIS=5} Carmin vous offre une brahmine, pour le tribut de jeudi. | Carmin is giving you a brahmin, for Thursday's tribute.
+- poison {&RELAIS=4} Carmin vous offre une brahmine, pour le tribut de lundi. | Carmin is giving you a brahmin, for Monday's tribute.
+- poison {&RELAIS=5} Carmin vous offre une brahmine, pour le tribut de lundi. | Carmin is giving you a brahmin, for Monday's tribute.
 - . {} Gardez le sourire. | Keep smiling.
 = vie
-Leurs protégés. La différence, c'est qu'un prisonnier, on le nourrit. | Their wards. The difference is, a prisoner gets fed.
+Protégés. "PROTEGES !" Plus bas : "Un prisonnier, on le nourrit. Nous, c'est l'inverse." | Protected. "PROTECTED!" Lower: "A prisoner gets fed. With us it's the other way round."
 - retour {} Autre chose. | Something else.
 - . {} Gardez le sourire. | Keep smiling.
 = ravit {&RAVIT=0?1}
-Une brahmine. La nôtre est morte de vieillesse : c'est rare, ici, on en était fiers. Si le tribut est court, l'intendante Berthe "ajuste" : elle prend un homme pour les corvées, et on ne le revoit qu'en uniforme. Il y a trois façons. Cent cinquante dollars, et j'en rachète une au Péage. Dix geckos de plus, mais il faut aller les chercher. Ou bien quelqu'un parle à Berthe, en bas. | A brahmin. Ours died of old age: that's rare here, we were proud. If the tribute comes up short, Quartermaster Berthe "adjusts": she takes a man for chores, and we only see him again in uniform. There are three ways. A hundred and fifty dollars, and I buy one back from the Tollhouse. Ten more geckos, but somebody has to go get them. Or somebody talks to Berthe, downstairs.
+"RIEN DU TOUT !" Plus bas : "Une brahmine. La nôtre est morte de vieillesse. Berthe prend un homme à la place, et on le revoit en uniforme. Cent cinquante dollars, et j'en rachète une au Péage. Ou dix peaux de gecko : ça prouve dix geckos, et ils ne comptent jamais les geckos. Ou alors parlez à Berthe, en bas." | "NOTHING AT ALL!" Lower: "A brahmin. Ours died of old age. Berthe takes a man instead, and next time you see him he's in uniform. A hundred and fifty dollars and I buy one at the Tollhouse. Or ten gecko pelts: that proves ten geckos, and they never count the geckos. Or talk to Berthe, downstairs."
 - ravit_ok {c>=150; caps -150} Voilà cent cinquante dollars. | Here's a hundred and fifty dollars.
-~ ravit_ok/chasse_non 17 0 {} Je vous ramène dix geckos. | I'll bring you ten geckos.
+- peaux {i276>=10; take 276 10} Dix peaux de gecko. | Ten gecko pelts.
+~ piege/chasse_non 17 0 {} [Suivre les traces de geckos, au sud.] | [Follow the gecko tracks, south.]
 - . {} Je vais voir Berthe. | I'll go see Berthe.
 = ravit_ok {&RAVIT:=2; xp 300; karma 10}
-Jeudi, on sourira pour de vrai. Enfin, presque : il ne faut pas qu'ils prennent l'habitude. | Thursday we'll smile for real. Well, nearly: we wouldn't want them getting used to it.
+Lundi, on sourira pour de vrai. Enfin, presque : il ne faut pas qu'ils prennent l'habitude. | Monday we'll smile for real. Well, nearly: we wouldn't want them getting used to it.
 - . {} Bon tribut. | Good tribute.
+= peaux {&RAVIT:=2; xp 500; karma 10}
+Il les compte deux fois, à l'ombre, dos aux tourelles. "ILS SONT BIEN GRAS !" Plus bas : "Dedans, on mettra du navet. Ils servent la viande au Conseil dans le noir, pour économiser les ampoules." | He counts them twice, in the shade, his back to the turrets. "NICE AND FAT!" Lower: "We'll stuff them with turnip. They serve the Council its meat in the dark, to save on light bulbs."
+- . {} Bon appétit au Conseil. | My compliments to the Council.
+= piege {&RAVIT:=2; xp 400; karma 5}
+Une nuit entière, sur le ventre, derrière une butte. A l'aube, tu rentres avec dix geckos au bout d'une corde. Onésime sourit pour de vrai. Il se touche la joue, surpris : ce ne sont pas les mêmes muscles. | A whole night, flat on your belly, behind a rise. At dawn you walk back with ten geckos on a rope. Onésime smiles for real. He touches his cheek, surprised: different muscles.
+- . {} Reposez-vous le visage. | Rest your face.
 = chasse_non
 Tu reviens avec deux geckos et une morsure. Onésime compte : "Deux. Il en manque huit, et il vous manque un peu de mollet." | You come back with two geckos and a bite. Onésime counts: "Two. Eight short, and you're short a bit of calf."
 - ravit {} Autre idée. | Another idea.
@@ -42,27 +51,30 @@ Tu reviens avec deux geckos et une morsure. Onésime compte : "Deux. Il en manqu
 Les caravanes des Collines Perdues n'arrivent plus. Des pillards, les Coupe-Route, au Relais : loin au sud-est, plusieurs jours de marche. Quand la Confrérie a faim, elle double le tribut. Elle n'ira pas elle-même : le règlement interdit de sortir pour si peu. Alors c'est nous qui payons, et c'est à vous que je demande. | The caravans from Lost Hills have stopped coming. Raiders, the Roadcutters, at the Relay: far to the southeast, several days' walk. When the Brotherhood goes hungry, it doubles the tribute. It won't go itself: regulations forbid going out over so little. So we pay, and I'm asking you.
 - . {} J'irai voir ce Relais. | I'll go have a look at this Relay.
 - . {} C'est loin. | That's a long way.
-= fait {&RELAIS:=8; caps 300; xp 600; karma 15}
-Mort. Il regarde le bunker. "Ils vont dire que c'est grâce à eux." Il te compte trois cents dollars, en petite monnaie. "C'est le village qui se cotise. Eux, ils ont voté." | Dead. He looks at the bunker. "They'll say it was thanks to them." He counts you out three hundred dollars, in small change. "The village chipped in. They held a vote."
+= fait
+"QUELLE TRISTESSE !" Plus bas : "Mort ? Vraiment ? Et les autres ?" Il regarde par-dessus ton épaule, et son sourire tombe tout entier. "Les autres vous ont suivi<^e>. Ne vous retournez pas trop vite." | "HOW VERY SAD!" Lower: "Dead? Really? What about the others?" He looks over your shoulder, and the whole smile falls off. "The others followed you. Don't turn around too fast."
+- . {} [Te retourner vite.] | [Turn around fast.]
+= fait_ok {&RELAIS:=8; caps 300; xp 600; karma 15}
+Les tourelles n'ont pas tiré. "C'était tout près de l'heure du repas", dit-il, très bas. Trois cents dollars, en petite monnaie. "Le village s'est cotisé. Eux, ils ont regardé. Ils mettront sûrement que c'est eux." | The turrets never fired. "It was nearly lunchtime," he says, very low. Three hundred dollars, in small change. "The village chipped in. They watched. They'll put it down as theirs, no doubt."
 - . {} Merci. | Thanks.
 = fait3 {&RELAIS:=9; caps 150; xp 500}
 Ailleurs. C'est le plus bel endroit du monde, ailleurs. Cent cinquante dollars : c'est moins que pour un mort, mais vous comprenez, on ne peut pas montrer la tête. | Somewhere else. Loveliest place in the world, somewhere else. A hundred and fifty dollars: less than for a dead man, but you understand, there's no head to show.
 - . {} Je comprends. | I understand.
 = poison
-Une brahmine de pillard. Offerte. Il fait le tour de la bête. Elle a l'oeil jaune, et les deux têtes ne sont pas d'accord sur l'heure. "Vous voulez que je serve ça au bunker." | A raider's brahmin. A gift. He walks around the animal. Its eye is yellow, and the two heads disagree about the time. "You want me to serve that to the bunker."
-~ poison_ok/poison_non 14 0 {} Trente ans de sourire. Jeudi, ce sera le dernier. | Thirty years of smiling. Thursday's the last one.
+"QUELLE BELLE BETE !" Elle a l'oeil jaune, et les deux têtes ne sont pas d'accord sur l'heure. Il arrête de sourire. C'est la première fois. "Vous voulez que je serve ça en bas." | "WHAT A FINE ANIMAL!" Her eye is yellow, and the two heads don't agree on the time. He stops smiling. It's the first time. "You want me to serve that downstairs."
+~ poison_ok/poison_non 14 0 {} Trente ans de sourire. Lundi, ce sera le dernier. | Thirty years of smiling. Monday's the last one.
 - poison_ok {&RAVIT>=2} Je vous ai sorti d'affaire pour le tribut. A votre tour. | I got you out of trouble over the tribute. Your turn.
 - poison_ok {c>=200; caps -200} Deux cents dollars, et vous ne l'avez pas regardée de près. | Two hundred dollars, and you never looked at it closely.
 - . {} Oubliez ça. | Forget it.
 = poison_ok {&RELAIS=4?6; &RELAIS=5?7; xp 800; karma -40}
-Il prend la longe. "Je leur dirai que c'est notre meilleure. Ce sera vrai : on n'en a pas d'autre." Jeudi, le tribut descend par l'ascenseur. Vendredi, personne ne remonte chercher le suivant. | He takes the rope. "I'll tell them it's our best. That'll be true: we don't have another." Thursday the tribute goes down in the elevator. Friday nobody comes up for the next one.
-- . {} [Attendre vendredi.] | [Wait for Friday.]
+Il prend la longe. "Je leur dirai que c'est notre meilleure. Ce sera vrai : on n'en a pas d'autre." Lundi, le tribut descend par l'ascenseur. Mardi, personne ne remonte chercher le suivant. | He takes the rope. "I'll tell them it's our best. That'll be true: we don't have another." Monday the tribute goes down in the elevator. Tuesday nobody comes up for the next one.
+- . {} [Attendre mardi.] | [Wait for Tuesday.]
 = poison_non
 Non. Ils sont lents, ils sont sourds, ils nous prennent tout. Mais je sais ce qu'ils nous prennent. Vos amis, je ne sais pas encore. | No. They're slow, they're deaf, they take everything. But I know what they take. Your friends, I don't know yet.
 - poison {} Reparlons-en. | Let's talk it over.
 - . {} Comme vous voudrez. | As you like.
 = tombe
-Les Coupe-Route tiennent le bunker. Même tribut : une brahmine, dix geckos. Ils ne demandent pas le sourire. C'est une économie. Ils ont aussi tué l'âne suivant. C'est une tradition, je suppose. | The Roadcutters hold the bunker. Same tribute: one brahmin, ten geckos. They don't ask for the smile. That's a saving. They also shot the next donkey. A tradition, I suppose.
+Il ne crie plus. Il a gardé l'habitude de regarder les tourelles. "Les Coupe-Route tiennent le bunker. Même tribut. Ils ne demandent pas le sourire. Le matin, je le fais quand même, un peu, pour ne pas perdre." | He doesn't shout anymore. He still looks at the turrets, from habit. "The Roadcutters hold the bunker. Same tribute. They don't ask for the smile. I still do it in the morning, a little, to keep in shape."
 - . {} Bon courage. | Good luck.
 @ BOLEONA | Léonard, à la pompe | Léonard, at the pump | Pas la pompe ! Elle est déjà cassée ! | Not the pump! It's already broken! | town | Léonard | Léonard
 ! Un homme à genoux devant une pompe. Il lui parle doucement. Elle ne répond pas. | A man on his knees in front of a pump. He talks to it gently. It doesn't answer.
@@ -82,7 +94,7 @@ Ca tient. L'eau monte, brune, puis moins brune. Léonard boit, réfléchit. "Ell
 - . {} A votre santé. | Your health.
 = repare_non
 La semelle se déchire. Il te reste une botte et demie. | The sole tears. You've got a boot and a half left.
-- accueil {} [Recommencer avec l'autre.] | [Try again with the other one.]
+- accueil {} [Remettre ta botte.] | [Put your boot back on.]
 - . {} Plus tard. | Later.
 = joint {&PUITS:=3; xp 400}
 Un vrai joint. Avec son étiquette : "Pièce 0077. Ne pas utiliser." Il l'utilise. L'eau monte, claire. "Si on demande, il est toujours sur l'étagère. En esprit." | A real gasket. With its label: "Item 0077. Do not use." He uses it. The water comes up clear. "If anybody asks, it's still on the shelf. In spirit."
@@ -99,12 +111,12 @@ Elle marche. Les geckos font la tête : ils ont perdu notre eau. | It works. The
 * retour {met}
 * accueil
 = accueil {met}
-Carmin. Les Coupe-Route. On coupe la route : c'est dans le nom, c'est honnête. Les caravanes des Collines Perdues passent ici avec des caisses pour un bunker qui ne s'en sert pas. Nous, on s'en sert. Qui vous envoie ? | Carmin. The Roadcutters. We cut the road: it's in the name, it's honest. The Lost Hills caravans come through here with crates for a bunker that never uses them. We use them. Who sent you?
+Carmin. Colonne un, ce qui passe : des caisses, pour un bunker qui ne les ouvre pas. Colonne deux, ce qui manque à l'arrivée. J'aime quand la deux rattrape la une. Vous, je ne sais pas où vous mettre. Qui vous envoie ? | Carmin. Column one, what goes by: crates, for a bunker that never opens them. Column two, what's missing on arrival. I like it when two catches up with one. You, I don't know where to put. Who sent you?
 = retour
-Encore vous. Vous n'êtes ni mort<^e> ni parti<^e>. C'est donc que vous voulez quelque chose. | You again. Not dead and not gone. So you want something.
+Je vous ai mis<^e> au crayon. Ca veut dire que je peux encore gommer. Parlez. | I've got you down in pencil. Means I can still rub you out. Talk.
 + accueil,retour
 - combat {} Le Tribut. Et ça s'arrête ici. | Tribute. And it stops here.
-~ peage/peage_non 14 0 {&RELAIS=1} Il y a mieux, au nord. Un péage : des pillards qui donnent des reçus. | There's better up north. A tollhouse: raiders who hand out receipts.
+~ peage/peage_non 15 0 {&RELAIS=1} Il y a mieux, au nord. Un péage : des pillards qui donnent des reçus. | There's better up north. A tollhouse: raiders who hand out receipts.
 - bunker {&RELAIS=1; &PREUVE=0} Et si vous preniez le bunker lui-même ? | What if you took the bunker itself?
 - bunker2 {&RELAIS=1; &PREUVE=1} Reparlons du bunker. | About the bunker again.
 - pour {&RELAIS=1; &PREUVE=2} Reparlons du bunker. Pour qui travaillez-vous ? | About the bunker again. Who are you working for?
@@ -144,16 +156,16 @@ Pour qui je travaille ? | Who am I working for?
 - . {} Je vous le dirai. | I'll let you know.
 = pacte_abri
 Un abri. Encore des gens sous terre : cette vallée est un gruyère. Soit. Menez la bête au doyen du Tribut. C'est lui qui la donne : de moi, ils n'en voudraient pas. | A Vault. More people underground: this valley's a honeycomb. Fine. Walk the animal to the elder of Tribute. He's the one who gives it: from me, they wouldn't take it.
-- . {} Jeudi. | Thursday.
+- . {} Lundi. | Monday.
 = pacte_moi
 La moitié. C'est moi qui compte, et je compte en premier. Menez la bête au doyen du Tribut. C'est lui qui la donne : de moi, ils n'en voudraient pas. | Half. I do the counting, and I count first. Walk the animal to the elder of Tribute. He's the one who gives it: from me, they wouldn't take it.
-- . {} Jeudi. | Thursday.
+- . {} Lundi. | Monday.
 = pacte
-Jeudi. Le doyen. Ne traînez pas : elle n'ira pas jusqu'à samedi. | Thursday. The elder. Don't dawdle: she won't last till Saturday.
-? {&RELAIS=7} Ils l'ont mangée. Vendredi, on est entrés en marchant, comme prévu. Un ancien dormait encore : on l'a laissé finir. Voilà votre moitié. J'ai compté en premier. | They ate her. Friday we walked in, as planned. An elder was still asleep: we let him finish. Here's your half. I counted first.
+Lundi. Le doyen. Ne traînez pas : elle n'ira pas jusqu'à mercredi. | Monday. The elder. Don't dawdle: she won't last till Wednesday.
+? {&RELAIS=7} Ils l'ont mangée. Mardi, on est entrés en marchant, comme prévu. Un ancien dormait encore : on l'a laissé finir. Voilà votre moitié. J'ai compté en premier. | They ate her. Tuesday we walked in, as planned. An elder was still asleep: we let him finish. Here's your half. I counted first.
 ? {&RELAIS=6} On tient le bunker. Dites à votre chef de la sécurité que la facture est en route. Elle arrive à pied, avec vous. | We hold the bunker. Tell your head of security the bill is on its way. It's coming on foot, with you.
 ? {&RELAIS>=10} On est bien, là-dessous. Il y a de la lumière. Personne n'ose l'éteindre : on ne sait pas si ça se rallume. | It's nice down there. There's light. Nobody dares switch it off: we don't know if it comes back on.
-- part {&RELAIS=7; &RELAIS:=11; caps 700; xp 800} [Prendre ta moitié.] | [Take your half.]
+- part {&RELAIS=7; &RELAIS:=11; caps 700; xp 800; give 23 1; give 36 2} [Prendre ta moitié.] | [Take your half.]
 - . {} A bientôt, Carmin. | See you, Carmin.
 = part
 Sept cents dollars, et un fusil qui n'a jamais tiré. Il sent encore la graisse. Carmin te regarde compter. Il a déjà recompté. | Seven hundred dollars, and a rifle that has never been fired. It still smells of grease. Carmin watches you count. He's already counted again.

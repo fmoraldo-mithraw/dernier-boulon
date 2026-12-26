@@ -1,0 +1,62 @@
+@ BOCASIM | Casimir, la corde des Impairs | Casimir, rope man for the Odds | A la corde ! Attachez tout ! | Rope! Tie up everything! | town | Casimir | Casimir
+! Un homme avec une corde sur l'épaule. Il a l'air de la porter depuis longtemps, et de lui avoir donné un nom. | A man with a rope over his shoulder. He looks like he's carried it a long time, and given it a name.
+* parti {&CORDES>=2}
+* chien {&COMPTE=4}
+* six {&COMPTE=3}
+* retour {met}
+* accueil
+= accueil {met}
+Casimir. Les Impairs. Lui, derrière, c'est les Pairs : on devait venir chacun son jour, mais on n'avait qu'une corde. L'ardoise dit huit, dont une tente vide. Vide, ça compte ou pas ? Selon la réponse, c'est lui ou moi qui les ramène. Dans tous les cas, ils rentrent attachés. | Casimir. Odds. Him behind me, he's Evens: we were meant to take turns, but there's only the one rope. Slate says eight, one tent empty. Does empty count? Depending, it's him or me who takes them home. Either way they're going tied up.
+= retour
+Alors, la tente ? Elle compte ? La corde est longue, mais pas ma patience. Elle, je l'ai mesurée. | So, the tent? Does it count? The rope is long. My patience isn't. I've measured it.
+= six
+Six. C'est pair, c'est propre, c'est pas pour moi. Seulement le vieux Anatole devait trois jours de travail à mon oncle, et je le vois pas. Vous l'avez vu ? Sinon, j'en prends un autre. Ils se ressemblent, vus de la corde. | Six. Even, tidy, none of my business. Only old Anatole owed my uncle three days' work, and I don't see him. Seen him? If not, I'll take another. They look alike, from this end of the rope.
+- anatole {} Il est chez Malor. Dans la cage. | He's at Malor's. In the cage.
+- paye {c>=150; caps -150} Trois jours de travail. Voilà cent cinquante dollars. | Three days' work. Here's a hundred and fifty dollars.
++ accueil,retour
+~ noue/noue_non 14 0 {} Et la corde ? Elle est à lui, ou à vous ? | What about the rope? Is it his, or yours?
+~ lache/lache_non 10 -10 {} [Couper la corde pendant qu'il parle.] | [Cut the rope while he's talking.]
++ accueil,retour,six
+- livre {} Combien, pour regarder ailleurs ? | How much, to look the other way?
+- combat {m4:=1; &CORDES:=3; xp 200} Personne n'attache personne. | Nobody's tying up anybody.
+- . {} Un instant. | One moment.
+= noue {&CORDES:=2; xp 700; karma 15; fade}
+"A moi", dit Casimir. "A moi", dit l'autre. Ils tirent. Il y a une question de longueur, puis une question de milieu. Au soir, ils sont attachés dos à dos, très serrés, chacun sûr d'avoir l'autre. On les remet sur la route. | "Mine," says Casimir. "Mine," says the other. They pull. There's a question of length, then a question of middle. By evening they're tied back to back, very tight, each one sure he's caught the other. Somebody points them down the road.
+- . {} Bon retour. Les deux. | Safe home. Both of you.
+= noue_non
+"A nous deux. On a fait moitié-moitié." Il montre le milieu, marqué au charbon. "On est fâchés, pas bêtes." | "It's ours. We went halves." He shows you the middle, marked in charcoal. "We're enemies, not idiots."
+- retour {} C'est bien coupé. | Fair split.
+- . {} Un instant. | One moment.
+= lache {&CORDES:=2; xp 700; karma 15; fade}
+Un coup de lame, un seul. Casimir lance la corde : elle part, et le bout reste. Il regarde son morceau. "Avec ça, j'attache un enfant. Et encore, un calme." Ils rentrent en chercher une autre. Le marchand de cordes est à Klamath. | One stroke of the blade. Casimir throws the rope: it goes, and the end stays. He looks at his piece. "With that I could tie up a child. A quiet one." They go home for another. The nearest rope seller is in Klamath.
+- . {} C'est loin, Klamath. | Long way, Klamath.
+= lache_non
+Il te prend le poignet sans regarder. "C'est du chanvre d'avant-guerre. Vous n'allez pas l'user avec ça." | He catches your wrist without looking. "That's pre-War hemp. You won't wear it down with that."
+- retour {} Je regardais la qualité. | Just admiring the quality.
+- . {} Un instant. | One moment.
+= anatole {&CORDES:=2; xp 300; karma -10; fade}
+"Dans une cage ? Déjà ?" Il regarde sa corde, un peu vexé. "Alors le travail est fait." Ils s'en vont. En passant devant la cage, il salue Anatole de la tête. Anatole rend le salut : il est bien élevé. | "In a cage? Already?" He looks at his rope, a little hurt. "Then the job's done." They leave. Passing the cage, he nods to Anatole. Anatole nods back: he has manners.
+- . {} [Ne pas saluer.] | [Don't nod.]
+= paye {&CORDES:=2; xp 400; karma 10; fade}
+Il compte. "C'est plus que ce qu'il valait debout." Il te tend un reçu, un noeud dans un bout de ficelle. "Si mon oncle demande, vous montrez le noeud." | He counts it. "More than he was worth standing up." He hands you a receipt: a knot in a bit of string. "If my uncle asks, you show him the knot."
+- . {} Joli noeud. | Nice knot.
+= livre
+Trois cents. On en prend deux, un chacun, et on oublie les autres jusqu'au printemps. Les gens d'ici crieront un peu. C'est normal, c'est de l'attachement. | Three hundred. We take two, one each, and forget the rest till spring. The folks here will yell some. That's natural. They're attached.
+- livre_ok {&CORDES:=4; caps 300; karma -40; fade} Prenez les deux du fond. | Take the two at the back.
+- . {} J'ai mal entendu. | I must have misheard.
+= livre_ok
+Tu regardes les pierres. Elles sont très intéressantes, les pierres. Quand tu relèves la tête, il y a trois cents dollars dans ta main et deux chaises vides près du feu. | You look at the stones. Very interesting, stones. When you raise your head there's three hundred dollars in your hand and two empty chairs by the fire.
+- . {} [Compter les dollars.] | [Count the dollars.]
+= combat
+Personne ? C'est un nombre, ça ? Il déroule la corde, soigneusement. "Zéro. Vous êtes bien d'ici." | Nobody? Is that a number? He uncoils the rope, carefully. "Zero. You're from here, all right."
+- . {} [Se battre.] | [Fight.]
+= chien
+On vient pour l'électeur. Le chien. S'il vote, il compte ; s'il compte, vous êtes huit ; et lui, il rentre chez les Pairs, au bout de la corde. Il tend la corde au chien. Le chien regarde la corde. | We're here for the voter. The dog. If he votes, he counts; if he counts, you're eight; and he goes home to the Evens, on the end of this rope. He holds the rope out to the dog. The dog looks at the rope.
+- mord {} Demandez-lui son avis. | Ask him what he thinks.
+- retour {} Laissez le chien tranquille. | Leave the dog alone.
+= mord {&CORDES:=2; xp 500; karma 10; fade}
+Le chien donne son avis. Il en donne aussi un à celui de derrière. Puis il ramène la corde près du feu et se couche dessus. Casimir part en tenant ce qui lui reste de manche. "Contre", dit-il. "C'était net." | The dog gives his opinion. He gives one to the fellow behind, too. Then he drags the rope back to the fire and lies down on it. Casimir leaves holding what he's got left of a sleeve. "Against," he says. "Couldn't be clearer."
+- . {} La démocratie a des dents. | Democracy has teeth.
+= parti
+On s'en va, on s'en va. | We're going, we're going.
+- . {} Bonne route. | Safe travels.

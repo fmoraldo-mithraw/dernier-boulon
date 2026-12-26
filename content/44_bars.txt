@@ -9,12 +9,39 @@ Le même ? Tu n'as rien pris la dernière fois, c'est facile à retenir. | Same 
 + accueil,retour
 - retour {barter 60} Voyons ce que tu sers. | Let's see what you pour.
 - usine {} On boit beaucoup, ici ? | Much drinking round here?
+- pari {&VERRE=0} Et cette bouteille, là-haut ? | What about that bottle up there?
+- bruits {} Qu'est-ce qu'on raconte ? | What's the talk?
 - . {} Plus tard. | Later.
 = usine
 L'usine paie le vendredi. Le vendredi soir, je suis l'homme le plus aimé de la ville. Le samedi matin, c'est Anselme : il ramasse ceux qui n'ont pas retrouvé leur porte. Le fossoyeur, oui. Le samedi, il fait aussi les vivants. | The factory pays Fridays. Friday night I'm the best-loved man in town. Saturday morning it's Anselme: he picks up the ones who couldn't find their door. The gravedigger, yes. Saturdays he does the living too.
 - retour {} Charmant. | Charming.
 - . {} A vendredi. | See you Friday.
 
+= pari
+Elle est de 2077. Personne n'a jamais su ce qu'il y a dedans : l'étiquette dit "Edition limitée". Je la joue aux dés, contre cent dollars. Je gagne toujours. C'est mes dés. | It's from 2077. Nobody's ever known what's in it: the label says "Limited Edition". I'll play you dice for it, against a hundred dollars. I always win. They're my dice.
+~ pari_ok/pari_non 16 0 {c>=100} Cent dollars. Et on prend les miens. | A hundred dollars. And we use mine.
+~ pari_vol/pari_vu 10 -10 {} [La décrocher pendant qu'il essuie.] | [Lift it while he's wiping.]
+- retour {} Une autre fois. | Some other time.
+= pari_ok {&VERRE:=1; xp 400; give 125 1}
+Tes dés roulent honnêtement. Gaston n'avait jamais vu ça. Il décroche la bouteille, l'ouvre, sent, goûte. "C'est de l'eau." Un silence. "Elle est bonne." Il te sert une bière pour cacher son visage, et remplit la bouteille au robinet. Personne ne saura. | Your dice roll honestly. Gaston has never seen that before. He takes down the bottle, opens it, sniffs, tastes. "It's water." A silence. "It's good." He pours you a beer to hide his face, and refills the bottle from the tap. Nobody will know.
+- . {} Edition limitée. | Limited edition.
+= pari_non {caps -100}
+Il gagne. Il a l'air désolé, il a eu le temps de le travailler. "C'est la bouteille. Elle veut rester." Cent dollars tombent dans un tiroir qui sonne très plein. | He wins. He looks sorry about it; he's had years to practice. "It's the bottle. It wants to stay." A hundred dollars drop into a drawer that sounds very full.
+- . {} Elle a du caractère. | It's got character.
+= pari_vol {&VERRE:=2; xp 300; karma -5; give 125 1}
+Elle est à toi. Dehors, tu l'ouvres : de l'eau. Tu bois. Elle est bonne. Le lendemain, une autre bouteille est accrochée au même clou, avec la même poussière. Il en a une caisse. | It's yours. Outside, you open it: water. You drink. It's good. Next day another bottle hangs from the same nail, with the same dust. He's got a crate of them.
+- . {} [Garder la bière, au moins.] | [Keep the beer, at least.]
+= pari_vu
+Son torchon claque sur ta main, sans qu'il ait tourné la tête. "Quarante ans que j'essuie le même verre. Tu crois que je regarde le verre ?" | His rag snaps across your hand; he never turned his head. "Forty years I've been wiping the same glass. You think I'm watching the glass?"
+- . {} Beau réflexe. | Good reflexes.
+= bruits
+Rien. C'est calme. Quand c'est calme, je rince. | Nothing. It's quiet. When it's quiet, I rinse.
+? {x(global_var(694) == 5)} Le bunker est tombé, il paraît. Une vache. Ici on a levé nos verres. On savait pas à qui, alors on les a levés deux fois. | Bunker's fallen, they say. A cow did it. We raised our glasses. Didn't know who to, so we raised them twice.
+? {&SEAU=2} L'eau est gratuite depuis que t'as réparé la pompe. J'ai perdu trois clients. Ils ont dessaoulé, et ils ont vu l'heure. | Water's been free since you fixed the pump. I lost three customers. They sobered up and saw what time it was.
+? {&CORDES=2} Deux types sont passés, attachés dos à dos. Un bière brune, un bière blonde. J'ai servi au milieu. | Two fellows came by, tied back to back. One dark beer, one light. I served the middle.
+? {&MAIRE=2} Un gars de Providence a voulu payer avec un bouton. Avant, ils payaient pas : ils pardonnaient. | Some fellow from Providence tried to pay with a button. Used to be they didn't pay: they forgave you.
+- retour {} Rince bien. | Rinse well.
+- . {} A plus tard. | Later.
 @ BOGINET | Ginette, patronne du Bicentenaire | Ginette, owner of the Bicentennial | Mes verres de 2076 ! | My 2076 glasses! | town | Ginette | Ginette
 ! Une goule derrière un comptoir ciré. Elle a mis du rouge à lèvres là où elle se souvient d'avoir eu des lèvres. | A ghoul behind a waxed counter. She has put lipstick where she remembers having lips.
 * retour {met}
@@ -23,11 +50,23 @@ L'usine paie le vendredi. Le vendredi soir, je suis l'homme le plus aimé de la 
 Le Bicentenaire. J'ai ouvert en 2076, pour les deux cents ans du pays. Le pays a tenu un an de plus, le bar cent soixante-cinq. Asseyez-vous, Peaudouce : ici on sert tout le monde, on regarde juste un peu plus longtemps. | The Bicentennial. I opened in 2076, for the country's two hundredth. The country lasted one more year, the bar a hundred and sixty-five. Sit down, smoothskin: we serve everybody here, we just stare a little longer.
 = retour
 La même chose ? A mon âge, tout est la même chose. | The usual? At my age everything is the usual.
+? {&PRADEL=1} Cent soixante-cinq dollars, un par an. Monsieur Pradel dit qu'il n'a que des tickets de rationnement. Il les a gardés. Ils sont périmés. Lui aussi, techniquement. | A hundred and sixty-five dollars, one per year. Mister Pradel says all he's got is ration stamps. He kept them. They've expired. So has he, technically.
+? {&PRADEL=2} Il vient encore tous les soirs. Il commande debout, maintenant. | He still comes every night. He orders standing up now.
 + accueil,retour
 - retour {barter 60} Qu'est-ce que vous servez ? | What do you serve?
 - clients {} Vos clients ont l'air d'habitués. | Your customers look like regulars.
+- ardoise {&PRADEL=1; c>=165; caps -165} La tournée de Monsieur Pradel. Avec les intérêts. | Mister Pradel's round. With interest.
+- veille {} C'était comment, la veille ? | What was it like, the day before?
 - . {} Plus tard. | Later.
 = clients
 Les mêmes depuis l'ouverture. Monsieur Pradel me doit une tournée depuis le 22 octobre 2077. Il dit qu'il a eu un empêchement le lendemain. Je note les intérêts. | Same ones since opening night. Mister Pradel has owed me a round since October 22, 2077. Says something came up the next day. I'm keeping track of the interest.
+- retour {&PRADEL=0; &PRADEL:=1} Combien, avec les intérêts ? | How much, with interest?
 - retour {} Ca doit chiffrer. | That must add up.
 - . {} Bonne soirée. | Good evening.
+= veille
+Le 22 ? Complet. On a dansé. Une dame a dit : "Demain, je commence un régime." Je pense à elle tous les jours. Elle est à la table du fond. Elle a tenu. | The 22nd? Full house. We danced. A lady said: "Tomorrow I start my diet." I think of her every day. She's at the back table. She stuck to it.
+- retour {} Quelle volonté. | What willpower.
+- . {} Bonne soirée. | Good evening.
+= ardoise {&PRADEL:=2; xp 400; karma 10}
+Elle pose l'argent sur le comptoir. Elle décroche l'ardoise, crache dessus, frotte. Un siècle et demi s'en va d'un coup de manche. Au fond de la salle, un vieux monsieur se lève. "La même chose pour <monsieur^mademoiselle>", dit-il, et sa voix se casse. "Vous noterez." | She lays the money on the counter. She takes down the slate, spits on it, rubs. A century and a half goes in one swipe of the sleeve. At the back of the room an old gentleman gets to his feet. "The same for the <gentleman^young lady>," he says, and his voice cracks. "Put it on my tab."
+- . {} Sans intérêts. | No interest.

@@ -37,7 +37,8 @@ public static class Dsl {
    else if(w=="join") p.Do.Add(new DialogueAction{Kind=ActionKind.BecomeFollower,Value=DialogueGraph.Middle}); else if(w=="waitf") p.Do.Add(new DialogueAction{Kind=ActionKind.FollowerWaits,Value=1}); else if(w=="leavef") p.Do.Add(new DialogueAction{Kind=ActionKind.FollowerLeaves,Value=1});
    else if(w=="near") p.Do.Add(new DialogueAction{Kind=ActionKind.FollowDistance,Value=DialogueGraph.Near}); else if(w=="far") p.Do.Add(new DialogueAction{Kind=ActionKind.FollowDistance,Value=DialogueGraph.Far});
    else if((m=Regex.Match(w,@"^&([A-Z]+)(=|!=|<)(-?\d+)\?(-?\d+)$")).Success) p.Do.Add(Run("if ("+Sg(m.Groups[1].Value)+" "+(m.Groups[2].Value=="="?"==":m.Groups[2].Value)+" "+m.Groups[3].Value+") then set_sfall_global(\""+Key(m.Groups[1].Value)+"\", "+m.Groups[4].Value+");"));
-   else if((m=Regex.Match(w,@"^&([A-Z]+):=(-?\d+)$")).Success) p.Do.Add(new DialogueAction{Kind=ActionKind.SharedValue,Text=Key(m.Groups[1].Value),Value=int.Parse(m.Groups[2].Value)});
+   else if((m=Regex.Match(w,@"^&([A-Z]+):=(-?\d+)$")).Success){ p.Do.Add(new DialogueAction{Kind=ActionKind.SharedValue,Text=Key(m.Groups[1].Value),Value=int.Parse(m.Groups[2].Value)}); if(m.Groups[0].Value.Contains(":=")&&Follow(m.Groups[1].Value) is string f&&f.Length>0) p.Do.Add(Run(f.Trim())); }
+   else if((m=Regex.Match(w,@"^x&([A-Z]+):=today$")).Success) p.Do.Add(Run("set_sfall_global(\""+Key(m.Groups[1].Value)+"\", game_time / 864000);"));
    else if((m=Regex.Match(w,@"^&([A-Z]+)(>=|<=|!=|=|<|>)(-?\d+)$")).Success) p.If.Add(new DialogueCondition{Kind=CondKind.SharedValue,Text=Key(m.Groups[1].Value),Op=m.Groups[2].Value switch{">="=>CondOp.AtLeast,"<="=>CondOp.AtMost,"!="=>CondOp.NotEqual,"="=>CondOp.Equal,"<"=>CondOp.LessThan,_=>CondOp.MoreThan},Value=int.Parse(m.Groups[3].Value)});
    else if((m=Regex.Match(w,@"^\$([A-Z]+)(=|!=|<)(-?\d+)\?(\d+)$")).Success){ var q=A.Quest(G[m.Groups[1].Value],int.Parse(m.Groups[4].Value)); q.When.Add(C.Quest(G[m.Groups[1].Value],Op(m.Groups[2].Value),int.Parse(m.Groups[3].Value))); p.Do.Add(q); }
    else if((m=Regex.Match(w,@"^(\$[A-Z]+|[ml]\d+):=(-?\d+)$")).Success){ string v=m.Groups[1].Value; int n=int.Parse(m.Groups[2].Value); p.Do.Add(v[0]=='$'?A.Quest(G[v.Substring(1)],n):v[0]=='m'?A.MVar(int.Parse(v.Substring(1)),n):new DialogueAction{Kind=ActionKind.SetLocal,Ref=int.Parse(v.Substring(1)),Value=n}); }
@@ -45,9 +46,22 @@ public static class Dsl {
      if(v[0]=='$'){ c.Kind=CondKind.Quest; c.Ref=G[r]; } else if(v[0]=='c') { c.Kind=CondKind.Caps; } else if(v[0]=='i') { c.Kind=CondKind.Item; c.Ref=Pid(r); } else { c.Kind=v[0]=='m'?CondKind.MapVar:v[0]=='l'?CondKind.LocalVar:v[0]=='s'?CondKind.Skill:CondKind.Stat; c.Ref=int.Parse(r); } p.If.Add(c); }
    else throw new Exception("what is \""+w+"\"?"); }
   return p; }
+ /// A failed roll costs the day: the failure node writes tomorrow's date in a slot of its own, and the rolls that lead to it wait for it. Not for dice, nor where failing only leads on.
+ static readonly HashSet<string> Freely=new HashSet<string>{"BOGASPA.des_perd","BOGASPA.part_non","BOCLEME.verite"};
+ static string Lock(string who,string node){ uint h=2166136261; foreach(char c in who+"."+node) h=(h^c)*16777619; return "br"+(h&0xffffff).ToString("x6"); }
+ /// Some stories live in sfall's globals, which neither the Pip-Boy nor the endings can read: each has a global variable of the game, free in the Restoration Project, that follows it. Set in the talk, and again on entering any map (older saves).
+ public static readonly string[] Followed={"RAVIT","RELAIS","CABINE","DOCTEU","MAIRE","COMPTE","CORDES","SEAU","TROIS"};
+ public static string Follow(string name){ string S(string n)=>Sg(n); string If(string when,int gvar,string to)=>"   if ("+when+") then set_global_var("+gvar+", "+to+");\n"; string r=S("RELAIS"); switch(name){
+   case "RAVIT": return If(S("RAVIT")+" > 0",495,S("RAVIT")); case "MAIRE": return If(S("MAIRE")+" > 0",727,S("MAIRE")); case "SEAU": return If(S("SEAU")+" > 0",515,S("SEAU")); case "TROIS": return If(S("TROIS")+" > 0",297,S("TROIS"));
+   case "CABINE": case "DOCTEU": return If("("+S("CABINE")+" == 1) or ("+S("DOCTEU")+" >= 1)",695,"1")+If(S("CABINE")+" >= 2",695,S("CABINE"));
+   case "COMPTE": case "CORDES": return If(S("COMPTE")+" >= 1",514,"1")+If(S("CORDES")+" >= 2",514,S("CORDES"));
+   // 1 heard of, 2 in league with Carmin, 3 Carmin dead, 4 gone to the Tollhouse, 5 the bunker has fallen (and the toaster with it)
+   case "RELAIS": return If(r+" == 1",694,"1")+If("("+r+" == 4) or ("+r+" == 5)",694,"2")+If("("+r+" == 2) or ("+r+" == 8)",694,"3")+If("("+r+" == 3) or ("+r+" == 9)",694,"4")+If("("+r+" == 6) or ("+r+" == 7) or ("+r+" >= 10)",694,"5")+If("(global_var(694) == 5) and (global_var(645) == 4)",645,"5");
+   default: return ""; } }
+ public static string FollowAll()=>string.Concat(Followed.Where(n=>n!="DOCTEU"&&n!="CORDES").Select(Follow));
  static string To(string t)=>t=="."?null:t;
  public static List<Talker> Load(IDictionary<string,D> old){
-  var all=new List<Talker>(); foreach(string file in Directory.GetFiles("content","??_*.txt").OrderBy(f=>f)){ D d=null; Talker who=null; string node=null,attach=null; bool wants=false; var grown=new Dictionary<(D d,string id),int>(); var added=new HashSet<DialogueNode>(); int line=0;
+  var all=new List<Talker>(); foreach(string file in Directory.GetFiles("content","??_*.txt").OrderBy(f=>f)){ D d=null; Talker who=null; string node=null,attach=null; bool wants=false; HashSet<(D d,string id)> failed=new HashSet<(D d,string id)>(), plain=new HashSet<(D d,string id)>(); var grown=new Dictionary<(D d,string id),int>(); var added=new HashSet<DialogueNode>(); int line=0;
    foreach(string raw in File.ReadAllLines(file)){ line++; string s=raw.TrimEnd(); if(s.Length==0) continue; try {
     if(wants){ d.ids[node].NpcText=Both(s); wants=false; continue; }
     if(s[0]=='@'){ var f=s.Substring(1).Split('|').Select(z=>z.Trim()).ToArray(); d=new D(f[0],f[1],f[3]+"¦"+f[4]); d.Name2=f[2]; who=new Talker{D=d,Kind=f[5],Shown=f[6]+"¦"+f[7]}; d.HostileVar=f[5]=="none"||f[5]=="iris"||f[0]=="BOPOTEA"?-1:f[5]=="bos"||f[5]=="fort"?7:f[5]=="slaver"?5:M.Hostile; all.Add(who); continue; }
@@ -58,9 +72,10 @@ public static class Dsl {
     if(s[0]=='*') d.Start(head,Read(body,true).If.ToArray());
     else if(s[0]=='='){ if(d.ids.ContainsKey(head)) throw new Exception("twice "+head); node=attach=head; var p=Read(body,false); if(p.If.Count>0) throw new Exception("test in a node"); d.N(head,"",p.Do.ToArray()); wants=true; }
     else if(s[0]=='?') { var p=Read(body,true); d.Line(node,Both(text),p.If.ToArray()); }
-    else if(s[0]=='-'){ var p=Read(body,false); d.R(attach,Both(text),To(head),p.All,p.Iq!=int.MinValue?p.Iq:head=="."?0:4); }
-    else if(s[0]=='~'){ var h=head.Split(' '); var t=h[0].Split('/'); var p=Read(body,false); d.Roll(attach,Both(text),int.Parse(h[1]),int.Parse(h[2]),To(t[0]),To(t[1]),p.All); }
+    else if(s[0]=='-'){ var p=Read(body,false); plain.Add((d,head)); d.R(attach,Both(text),To(head),p.All,p.Iq!=int.MinValue?p.Iq:head=="."?0:4); }
+    else if(s[0]=='~'){ var h=head.Split(' '); var t=h[0].Split('/'); var p=Read(body,false); if(!Freely.Contains(d.G.ScriptName+"."+t[1])){ p.If.Add(new DialogueCondition{Kind=CondKind.Script,Text="("+"get_sfall_global_int(\""+Lock(d.G.ScriptName,t[1])+"\") != ((game_time / 864000) + 1))"}); failed.Add((d,t[1])); } d.Roll(attach,Both(text),int.Parse(h[1]),int.Parse(h[2]),To(t[0]),To(t[1]),p.All); }
     else throw new Exception("line?"); } catch(Exception e){ throw new Exception(file+":"+line+": "+e.Message+"\n"+s+"\n"+e.StackTrace); } }
+   foreach(var x in failed){ var n=x.d.ids[x.id]; bool chosen=plain.Contains(x); n.OnEnter.Add(Run("set_sfall_global(\""+Lock(x.d.G.ScriptName,x.id)+"\", (game_time / 864000) + 1);")); if(!chosen) n.OnEnter.Add(A.Msg("Raté. Tu pourras réessayer demain.¦You failed. You can try again tomorrow.")); }
    // Answers added to a node that has its goodbye go above it.
    foreach(var n in added){ var bye=n.Replies.FirstOrDefault(r=>r.Conditions.Count==0&&r.Actions.Count==0&&r.Check==CheckKind.None&&n.Replies.IndexOf(r)<n.Replies.Count-1); var home=all.Select(z=>z.D).First(z=>z.ids.ContainsValue(n)); if(bye!=null) home.Later(()=>{ if(bye.Target==-1){ n.Replies.Remove(bye); n.Replies.Add(bye); } }); }
    // In a talk that already was there the goodbye stays last.

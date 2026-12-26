@@ -4,6 +4,7 @@
 * mode {&MAIRE=2}
 * statue {&MAIRE=3}
 * complice {&MAIRE=4}
+* impair {&MAIRE=5}
 * retour {met}
 * accueil
 = accueil {met; &MAIRE=0?1}
@@ -14,9 +15,18 @@ Toujours pas de bouton. Je salue de profil, pour l'instant. Les gens me trouvent
 - costume {} C'est le costume, le maire ? | So the suit is the mayor?
 - rivaux {} Qui se présente contre vous ? | Who's running against you?
 ~ bouton/bouton_non 14 0 {&MAIRE=1} Dites que vous l'avez donné. | Say you gave it away.
-- habille {&MAIRE=1} Et si on élisait le costume seul ? | Why not elect just the suit?
-~ chantage/chantage_non 14 -10 {&MAIRE=1} Et ce trou, sous la poche ? | And that hole, under the pocket?
+- cousu {&MAIRE=1; &BOUTON=1; &BOUTON:=2} Voilà un bouton. Du cuivre, d'avant-guerre. | Here's a button. Brass, pre-War.
+- piste {&MAIRE=1; &BOUTON=0} Qui en aurait un, de bouton ? | Who'd have a button to spare?
+- habille {&MAIRE=1; &COSTUM=1} Dame Félicité est d'accord : on élit le costume. | Sister Felicity agrees: we elect the suit.
+- chantage {&MAIRE=1; &TROU=1} Lazare m'a parlé de la caisse. Et du trou, sous la poche. | Lazare told me about the crate. And the hole, under the pocket.
 - . {} Bonne campagne. | Good luck with the campaign.
+= piste
+Du même modèle ? Un seul homme, à ma connaissance : Achille, à Vis-à-Vis. Numéro 1. Un manteau d'officier, six boutons. Six ! Il n'en parle jamais. Je me demande pourquoi. Pour le reste, voyez Dame Félicité : c'est elle qui décide à quoi je ressemble. Et ne parlez pas du costume à Lazare. Je n'ai pas dit Lazare. | The same kind? Only one man I know of: Achille, over in Loggerheads. Number 1. An officer's coat, six buttons. Six! He never mentions it. I wonder why. For the rest, see Sister Felicity: she decides what I look like. And don't talk to Lazare about the suit. I didn't say Lazare.
+- retour {} Vous l'avez dit. | You did say it.
+- . {} Je vais demander. | I'll ask around.
+= cousu {&MAIRE:=5; xp 700; karma 5}
+Il le coud lui-même, debout, sans se piquer : c'est la seule chose qu'il sache faire. Réélu, à l'unanimité moins une voix. La sienne : il a voulu paraître modeste. A l'office, quelqu'un remarque que le bouton porte un petit 1 gravé. | He sews it on himself, standing up, without a prick: it's the only thing he knows how to do. Reelected, unanimous but for one vote. His own: he wanted to look modest. At the service, somebody notices a small 1 engraved on the button.
+- . {} Un détail. | A detail.
 = costume
 Vous êtes direct<^e>. Deux autres l'ont essayé avant moi : trop grand pour l'un, trop petit pour l'autre. S'il avait mis du 48, vous parleriez à un autre. C'est ça, le mérite : une question d'épaules. | You're blunt. Two men tried it before me: too big for one, too small for the other. One size up and you'd be talking to somebody else. That's what merit is: a matter of shoulders.
 - retour {} Et le bouton ? | And the button?
@@ -35,13 +45,9 @@ Donner ? Ici ? On me soignerait. Trouvez autre chose, je vous prie : quelque cho
 = habille {&MAIRE:=3; xp 350; karma 5}
 Le costume, seul ? ... Il rit. Il s'arrête. Il fait le compte de ce qu'il dit dans une année. Au matin, la veste est sur la statue et le scrutin est unanime. Fulgence passe voir s'il peut récupérer le pantalon. | The suit, by itself? ... He laughs. He stops. He adds up what he says in a year. By morning the jacket is on the statue and the vote is unanimous. Fulgence drops by to ask about the trousers.
 - . {} Un maire qui se tient droit. | A mayor who stands up straight.
-= chantage {&MAIRE:=4; caps 200; xp 250; karma -10}
-Plus bas. ... Il n'est pas tombé d'une caisse. Il était sur un voyageur, qui n'en avait plus l'usage, vers la fin. Deux cents dollars, et vous avez vu un accroc. Un accroc, c'est l'usure. | Keep it down. ... It didn't fall out of a crate. It was on a traveler, who had no further use for it, toward the end. Two hundred dollars, and what you saw was wear. Just wear.
+= chantage {&MAIRE:=4; caps 400; xp 500; karma -10}
+Lazare. J'ai voté son départ des deux mains. ... Bon. Le costume n'est pas tombé d'une caisse. Il était sur un voyageur, qui n'en avait plus l'usage, vers la fin. Quatre cents dollars, et vous avez vu un accroc. | Lazare. I voted him out with both hands. ... Fine. The suit didn't fall out of a crate. It was on a traveler, who had no further use for it, toward the end. Four hundred dollars, and what you saw was wear.
 - . {} De l'usure, à neuf millimètres. | Nine-millimeter wear.
-= chantage_non
-Des mites. Une seule, très rapide. Autre question ? | Moths. Just the one, moving very fast. Any other questions?
-- retour {} Non, non. | No, no.
-- . {} Belle bête. | Some moth.
 = mode
 Réélu ! Cent pour cent, et trois boutons par habitant dans le fossé. Vous n'imaginez pas ce que coûte la générosité, au mètre. Tout le monde tient son pantalon à deux mains : on ne m'a jamais aussi peu applaudi, mais c'est de bon coeur. | Reelected! A hundred percent, and three buttons per head in the ditch. You can't imagine what generosity costs by the yard. Everybody's holding their trousers up with both hands: I've never had so little applause, but it's heartfelt.
 - . {} Tenez bon. | Hold on tight.
@@ -51,6 +57,9 @@ Le maire est là-bas, sur le socle. Moi, je suis l'ancien. On me demande encore 
 = complice
 Ah, mon ami<^e> ! Il te serre la main un peu trop fort. J'ai fait repriser. On ne voit plus rien, à moins de chercher. Et personne ne cherche, n'est-ce pas ? | Ah, my friend! He shakes your hand a little too hard. I had it darned. You can't see a thing, unless you go looking. And nobody's going looking, are they?
 - . {} Personne. | Nobody.
+= impair
+Réélu ! On m'a demandé ce que voulait dire le 1, sur le bouton. J'ai dit : premier. C'était vrai, d'un certain point de vue. Depuis, un monsieur très maigre me salue de loin, sur la route. Il a l'air ému. | Reelected! They asked me what the 1 on the button meant. I said: first. True, from a certain point of view. Since then a very thin gentleman waves at me from down the road. He looks moved.
+- . {} Il a ses raisons. | He has his reasons.
 = coupe
 Je ne suis plus maire. Un maire sans caisses, c'est un monsieur en costume. Ce matin on m'a demandé de porter de l'eau. J'ai inauguré le seau. Ca ne les a pas fait rire. | I'm not mayor anymore. A mayor without crates is just a man in a suit. This morning they asked me to carry water. I inaugurated the bucket. They didn't laugh.
 - . {} Bon courage. | Good luck.

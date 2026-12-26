@@ -16,6 +16,8 @@ Toujours là. J'ai amélioré l'écriteau. | Still here. I've improved the sign.
 - quoi {} Qu'avez-vous fait ? | What did you do?
 - soin {i%REMEDE>=1; take %REMEDE 1; $LAZ:=3; xp 400; karma 25} Buvez ça. C'est un remède. | Drink this. It's medicine.
 - ausculte {s7>=50; $LAZ=1} Toussez. Encore. [L'ausculter.] | Cough. Again. [Examine him.]
+- trou {&MAIRE=1; &TROU=0} Le costume du maire, il est vraiment tombé d'une caisse ? | Did the mayor's suit really fall out of a crate?
+- nom {&MERITE=1; &TEMOIN=0} On cherche un Mérite du mois. Je pensais à vous. | They need a Merit of the month. I thought of you.
 - remede {} Il existe un remède, vous savez. | There's a cure, you know.
 - . {} Bon courage. | Good luck.
 = ausculte
@@ -48,3 +50,11 @@ Dame Félicité a guéri d'une chose qu'elle n'avait pas. C'est un miracle. Moi,
 = ecriteau
 Quel écriteau ? ... Ah, celui-là. Je l'ai gardé. Il servira à la dame qui a éternué, il est presque neuf. | What sign? ... Oh, that one. I kept it. It'll do for the lady who sneezed, it's nearly new.
 - . {} Rien ne se perd, à Providence. | Nothing goes to waste in Providence.
+= trou
+D'une caisse, oui. Une caisse longue, avec deux poignées, qu'on a refermée après. Il y avait un trou sous la poche et un monsieur autour. J'ai tenu la lanterne. J'ai dit qu'il ne méritait pas, il ne connaissait personne ici. ... Cela m'a rendu service, de le dire. A l'époque. | Out of a crate, yes. A long crate, with two handles, that we shut again afterwards. There was a hole under the pocket and a gentleman around it. I held the lantern. I said he didn't deserve, he didn't know anybody here. ... Saying it did me good. At the time.
+- . {&TROU:=1; xp 200} Merci, Lazare. | Thank you, Lazare.
+- . {} Je préfère ne pas savoir. | I'd rather not know.
+= nom
+Moi ? Avec mon écriteau ? Il regarde ses mains. "Il faut que je signe ? J'ai écrit 'N'A PAS MERITE' moi-même, vous savez. Ils trouvaient que j'avais la plus belle écriture." Il signe. C'est vrai qu'elle est belle. | Me? With my sign? He looks at his hands. "Do I have to sign? I wrote 'DID NOT DESERVE' myself, you know. They said I had the best handwriting." He signs. It really is lovely.
+- . {&TEMOIN:=1; xp 100} Je le porte à Honorine. | I'll take it to Honorine.
+- . {} Gardez votre papier. | Keep your paper.

@@ -1,5 +1,6 @@
 @ BOPALAD | Paladin Durance, Confrérie de l'Acier | Paladin Durance, Brotherhood of Steel | Escouade ! Protégez ce civil contre lui-même ! | Squad! Protect the civilian from the civilian! | bos | Paladin Durance | Paladin Durance
 ! Une super-armure de la Confrérie de l'Acier. Il y a sûrement quelqu'un dedans. | A suit of Brotherhood of Steel power armor. There is probably somebody inside.
+* tombe {x(global_var(694) == 5); $BOS<3; &SILENC=0}
 * prise {$BOS=8; $PLAN=2}
 * site6 {$BOS=9}
 * fini {$BOS>=3}
@@ -127,3 +128,14 @@ La Confrérie n'oublie jamais ses amis. Elle les classe. | The Brotherhood never
 ? {$BOS=8; area 62} L'abri est à nous. Le scribe compte les occupants. Il s'est arrêté à vingt, il dit qu'il a mal à la main. | The Vault is ours. The scribe is counting the occupants. He stopped at twenty. He says his hand hurts.
 ? {$BOS=3; area 62} Tout est en caisses. Dans cent ans, si l'humanité s'est montrée sage, nous envisagerons de lui dire qu'il y avait des caisses. | Everything is in crates. In a hundred years, if mankind has behaved, we will consider telling it there were crates.
 - . {} Rangez-moi à la lettre A, comme "ami<^e>". | File me under F, for "friend".
+= tombe {&SILENC:=1}
+Il ne se retourne pas. "Le bunker ne répond plus. Trois jours. J'ai appelé à chaque relève. J'ai chanté ma partie, et personne n'a pris la suivante." Un temps. "On m'a parlé d'une brahmine. Vous venez du Tribut, civil ?" | He doesn't turn around. "The bunker isn't answering. Three days. I've called at every watch. I sang my part, and nobody picked up the next one." A pause. "Somebody mentioned a brahmin. Do you come from Tribute, civilian?"
+- tombe_vrai {} Oui. C'est moi qui l'ai fait livrer. | Yes. I had it delivered.
+- tombe_faux {karma -5} Jamais mis les pieds. [Mentir.] | Never set foot there. [Lie.]
+- retour {} L'abri d'abord, paladin. | The Vault first, Paladin.
+= tombe_vrai {m7:=1}
+Il pose son casque. Il le remet. "Merci de l'avoir dit. La plupart mentent, et ensuite il faut enquêter. Je déteste enquêter." | He takes off his helmet. He puts it back on. "Thank you for saying so. Most people lie, and then there has to be an inquiry. I hate inquiries."
+- . {fight} [Se battre.] | [Fight.]
+= tombe_faux
+"Bien." Il note. "Nous étions quatorze au bunker et quatre ici. Il y a donc une majorité pour continuer." Il a l'air de recompter. Le compte est bon, et ça ne l'aide pas. | "Good." He writes it down. "There were fourteen of us in the bunker and four here. So there's a majority in favor of carrying on." He seems to be working it out again. The numbers are right, and it doesn't help.
+- . {} Bon courage, paladin. | Good luck, Paladin.

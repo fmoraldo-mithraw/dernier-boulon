@@ -14,6 +14,8 @@ Toujours là. Où veux-tu que j'aille ? Tout le monde est ici. | Still here. Whe
 + accueil,retour
 - quoi {} Que s'est-il passé, ici ? | What happened here?
 - chambre {} Quelle chambre ? | What room?
+- femme {&TOMBE=1; &PELLE=1; &PELLE:=2; karma -5} Parle-moi de ta femme. | Tell me about your wife.
+- alerte {&TOMBE=1; &PELLE<2} L'homme à la pelle en veut à tes morts. | The man with the shovel is after your dead.
 - journal {$LOG=1} Il paraît qu'il y avait un observateur. Avec un journal. | I hear there was an observer. With a log.
 - . {} Je vais jeter un oeil. | I'll have a look around.
 = quoi
@@ -73,3 +75,9 @@ Le soir tombe. Il commence la liste. Au douzième nom, elle prend la suite. Elle
 = creuse {karma -5}
 Moi non plus. Mais quand on envoie quelqu'un, on signe quelque chose. Je reconnaîtrais le papier. | Neither can I. But when you send somebody, you sign something. I'd know the paper.
 - . {} Bonne nuit, Moïse. | Good night, Moses.
+= femme
+Le 3. Elle chantait dans la chorale. Faux. Personne n'osait le dire, alors tout le monde chantait faux avec elle, pour que ça s'entende moins. Il te raconte les chansons. Toutes. Deux heures. Du cimetière vient un bruit de pelle, régulier. Il bat la mesure avec. | Number 3. She sang in the choir. Off key. Nobody dared say so, so everybody sang off key with her, so it wouldn't show. He tells you the songs. All of them. Two hours. From the graveyard comes the sound of a shovel, steady. He taps along to it.
+- . {} ... Merci, Moïse. | ... Thank you, Moses.
+= alerte
+Je sais. Je l'ai entendu compter. Il compte mal : il en a mis soixante et une, il oublie le petit Paul. ... Je ne vais pas me battre, je suis le dernier. Si je tombe, qui m'enterre ? Lui ? Offre-lui un café. Les gens volent moins, le ventre chaud. | I know. I heard him counting. He counts badly: he got sixty-one, he's forgotten little Paul. ... I won't fight, I'm the last one. If I drop, who buries me? Him? Offer him a coffee. People steal less with something warm in them.
+- retour {} Je lui dirai. | I'll tell him.

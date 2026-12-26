@@ -19,6 +19,7 @@ Je n'ai pas bougé. A mon âge, c'est un choix. | I haven't moved. At my age, it
 - demande {$LOG=0} Quelque chose vous tracasse ? | Something on your mind?
 - donne {i%LOG>=1; $LOG<3} J'ai le journal de Bonne-Entente. | I have the log from Harmony.
 - rappel {$LOG=1} Où est Bonne-Entente ? | Where is Harmony?
+- tampon {&RECLAM=1; &TAMPON=0} Vous me prêteriez votre tampon ? | Would you lend me your stamp?
 - cle {i%CLE=0} Il paraît que vous avez la clé des archives. | I hear you have the key to the archives.
 - divorce {$DIVORCE=1} Deux goules de Neuf-Cents veulent divorcer. Il leur faut un tampon. | Two ghouls in Nine Hundred want a divorce. They need a stamp.
 - iris {$IRIS>=1; $IRIS!=7} Vous êtes parent avec Iris ? | Are you related to Iris?
@@ -132,3 +133,7 @@ Inexact. C'est écrit sur la porte. Il coche "échec" avec soin. "Vous pourrez r
 Il n'y a pas de case "urgent". Il y a "non urgent" et "sans objet". Je peux cocher les deux. | There is no "urgent" box. There is "not urgent" and "not applicable". I can check both.
 - audience {} Reprenons. | Let's start over.
 - . {} Je reviendrai. | I'll be back.
+= tampon
+Mon tampon ? Pour les réclamations ? Il le sort d'un étui, comme un violon. "Il dit 'sans objection'. C'est la seule chose qu'il sache dire. Grattez un peu, il dira 'traité'. On peut lui faire dire n'importe quoi. Il m'a bien fait tout dire, à moi." | My stamp? For the complaints? He takes it from a case, like a violin. "It says 'no objection'. It's the only thing it knows how to say. Scrape it a little and it'll say 'handled'. You can make it say anything. It got me to say everything."
+- . {&TAMPON:=1; xp 100} Je vous le rendrai. | I'll bring it back.
+- retour {} Gardez-le, finalement. | Keep it, after all.

@@ -10,11 +10,13 @@ Encore vous. Avez-vous mérité quelque chose, depuis la dernière fois ? | You 
 ? {&MERITE=2} Le Mérite du mois à Lazare. Un homme que j'ai chassé moi-même. Et votre nom dessous, comme témoin. Je ne vous salue plus. Je vous note. | The Merit of the Month to Lazare. A man I drove out myself. And your name underneath, as witness. I no longer greet you. I am taking notes.
 ? {&MERITE=3} La statue du Mérite a reçu le Mérite. C'est très bien. C'est exactement ce que j'aurais décidé, si on m'avait demandé. On ne m'a pas demandé. | The statue of Merit has been awarded Merit. Very good. Exactly what I would have decided, had anyone asked. No one asked.
 ? {&MERITE=4} Cent dollars. A quelqu'un qui a MARCHE. Vous avez donné des idées à tout le village : ce matin, deux personnes se sont levées avant midi. | A hundred dollars. To somebody who WALKED. You've given the whole village ideas: this morning two people got up before noon.
+? {&MAIRE=5} Le maire est réélu, avec un bouton gravé d'un 1. Je trouve cela prétentieux. Un, c'est moi. | The mayor is reelected, with a button marked 1. I find that pretentious. One is me.
 ? {&MAIRE=3} Le maire est une statue, désormais. Je l'ai reçue ce matin. Elle n'a pas contesté une seule de mes décisions. C'est la première réunion que je termine à l'heure. | The mayor is a statue now. I received it this morning. It did not dispute a single one of my decisions. The first meeting I ever finished on time.
 ? {$VIS=3} Encore vous. Vis-à-Vis nous écrit trois fois par semaine, pour nous haïr. Nous ne répondons pas. Etre détesté de si loin, cela se mérite. | You again. Loggerheads writes to us three times a week, to hate us. We do not reply. To be detested from that far away, one has to deserve it.
 + accueil,retour
 - manne {} Qui vous donne tout ça ? | Who gives you all this?
 - autres {} Vous partagez avec les autres villages ? | Do you share with the other villages?
+- vote {&MAIRE=1; &COSTUM=0} Et si on élisait le costume du maire, sans le maire ? | Why not elect the mayor's suit, without the mayor?
 - lazare {$LAZ=1} Pourquoi avez-vous chassé Lazare ? | Why did you drive Lazare out?
 - remede {$LAZ=2; i%REMEDE>=1} J'ai le flacon. | I have the bottle.
 - origine {$MANNE=2} Vos caisses, c'est ce que l'abri vole à Dernier Boulon. | Your crates are what the Vault steals from Last Bolt.
@@ -62,3 +64,7 @@ Un dimanche sans caisse. Un seul ! Les plus pieux accusent déjà les plus gourm
 Par les plus maigres. Ils avaient l'air d'avoir quelque chose à se reprocher. | The thinnest. They looked like they had something on their conscience.
 - coupe {} C'est la faim. | That's hunger.
 - . {} Un gros, c'est toujours innocent. | The fat ones are always innocent.
+= vote
+Sans lui ? Elle ne sourit pas : elle calcule. "Il ne parlerait plus à table. Il ne demanderait plus à lire ce qu'il signe. Il ne tousserait..." Elle s'arrête. "Il faudrait que l'idée vienne de quelqu'un qui n'est rien. Vous êtes tout désigné<^e>. Allez le lui dire." | Without him? She isn't smiling: she's calculating. "He'd stop talking at dinner. He'd stop asking to read what he signs. He wouldn't cough..." She stops. "The idea would have to come from somebody who's nobody. You're the obvious choice. Go and tell him."
+- . {&COSTUM:=1; xp 150} J'y vais. | I'm on my way.
+- . {} Je n'aime pas annoncer ça. | I'd rather not be the messenger.
