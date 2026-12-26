@@ -16,8 +16,8 @@ public static class Quarters {
  /// Furniture against the two walls the player sees: the far one (y0) and the right one (x1).
  static void Fit(Town t,int x0,int y0,int x1,int y1,int kind){
   switch(kind){
-   case 0: t.S(680,x1-3,y0+1); t.S(680,x1-3,y0+3,1); t.S(682,x0+2,y0+1); t.S(4,x0+5,y0+7); t.S(663,x0+4,y0+8); t.S(666,x0+5,y0+5,0,false); t.Put(0,128,x0+6,y0+2); break;       // a couple
-   case 1: t.S(681,x1-3,y0+1); t.S(681,x1-3,y0+3,1); t.S(681,x1-7,y0+1); t.S(681,x1-7,y0+3,1); t.Put(0,188,x0+2,y0+1); t.S(3,x0+4,y0+7); t.S(663,x0+3,y0+8); break;                    // workers
+   case 0: t.S(680,x1-3,y0); t.S(680,x1-3,y0+2,1); t.S(682,x0+2,y0); t.S(4,x0+5,y0+7); t.S(663,x0+4,y0+8); t.S(666,x0+5,y0+5,0,false); t.Put(0,128,x0+6,y0+2); break;       // a couple
+   case 1: t.S(681,x1-3,y0); t.S(681,x1-3,y0+2,1); t.S(681,x1-7,y0); t.S(681,x1-7,y0+2,1); t.Put(0,188,x0+2,y0); t.S(3,x0+4,y0+7); t.S(663,x0+3,y0+8); break;                    // workers
    case 2: t.S(206,x1-3,y0+1); t.S(206,x0+4,y0+1); t.S(220,x1-2,y0+7); t.S(2061,x0+2,y0+6); t.S(5,x0+7,y0+2); break;                                                                 // poor
    case 3: t.S(683,x0+3,y0+2); t.S(494,x0+7,y0+6); t.S(1299,x1-3,y0+2,0,false); t.S(1302,x1-5,y0+3,0,false); t.S(5,x1-2,y0+6); t.S(5,x1-2,y0+8); t.S(2323,x0+8,y0+1); break; } }   // butcher
  static void Fence(Town t,int x0,int x1,int y,int gap0,int gap1){ for(int x=x0;x<=x1;x++) if(x<gap0||x>gap1) t.Put(3,x%2==0?143:142,x,y); }
