@@ -11,6 +11,6 @@ go(174,134,111,2); meet('Vasseur',2); leave(); f=[p for p in folk(2) if p[0]=="L
 print('=== Rancon'); cmd('setg 672 1','setg 685 1','setg 658 4','give 607 1'); cmd('inv'); meet('Vasseur',2); pick("J'ai trouvé votre Coeur par"); leave(); gv(658,5)
 print('=== Trahison'); cmd('setg 658 0'); meet('Vasseur',2); pick('autre chose'); pick("Confrérie de l'Acier"); pick('je vous les amenais'); pick('étudieriez'); pick('chambre'); pick('inviter'); gv(658,3)
 go(182,101,107,2); meet("Durance",2); pick('Rappelez'); pick("Sous l'usine de Dernier Boulon."); pick('Ils ont de belles voix.'); time.sleep(3); vis(2,"Pala","Scribe"); gv(672,9)
-go(174,97,94,1); vis(1,'Pala','Scribe'); cmd(f'tele {h(100,90)} 1'); shot('h1'); meet('Durance',1); pick("l'extérieur"); pick('expérience'); pick('Repos'); meet('Théodule',1); pick('sortir'); pick('Bien'); f=[p for p in folk(1) if p[0]=='Paladin' and not p[4]]; [cmd(f'talk {h(f[0][1],f[0][2])} 1',wait=1) for _ in range(3)]
+go(174,97,94,1); vis(1,'Pala','Scribe'); cmd(f'tele {h(100,90)} 1'); shot('h1'); print('   OK Durance dans sa cellule' if any('Durance' in p[0] and not p[4] and p[2]<94 for p in folk(1)) else '!!! Durance hors de sa cellule'); meet('Durance',1); pick("l'extérieur"); pick('expérience'); pick('Repos'); meet('Théodule',1); pick('sortir'); pick('Bien'); f=[p for p in folk(1) if p[0]=='Paladin' and not p[4]]; [cmd(f'talk {h(f[0][1],f[0][2])} 1',wait=1) for _ in range(3)]
 cmd(f'tele {h(133,111)} 2'); vis(2,'Pala','Scribe'); vis(0,'Pala'); meet('Vasseur',2); pick('Le pain'); leave(); gv(658,6)
 print(FAIL)

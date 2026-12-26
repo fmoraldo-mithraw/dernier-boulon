@@ -137,7 +137,7 @@ def run(name,quiet=False,fix=False):
     OPEN=[0]; D=types.ModuleType('drv')
     class Any_(list):
         def __getattr__(s,n): return lambda *a,**k:None
-    env=dict(cmd=cmd,meet=meet,pick=pick,leave=leave,usex=usex,gv=gv,close=leave,go=go,iris=iris,OPEN=OPEN,FAIL=[],new=lambda:None,shot=lambda *a,**k:None,show=lambda:'',log=lambda:'',key=lambda *a,**k:None,h=lambda x,y:0,folk=lambda e=0:[(Tous(n),0,0,0,0,0,0) for n in ('un','deux','trois')],options=lambda:({},''),talk=lambda *a,**k:False,W='',LOG='',ENV={},time=types.SimpleNamespace(sleep=lambda s:None),os=os,sys=sys,re=re,subprocess=types.SimpleNamespace(run=lambda *a,**k:None))
+    env=dict(cmd=cmd,meet=meet,pick=pick,leave=leave,usex=usex,gv=gv,close=leave,slay=lambda *a,**k:True,go=go,iris=iris,OPEN=OPEN,FAIL=[],new=lambda:None,shot=lambda *a,**k:None,show=lambda:'',log=lambda:'',key=lambda *a,**k:None,h=lambda x,y:0,folk=lambda e=0:[(Tous(n),0,0,0,0,0,0) for n in ('un','deux','trois')],options=lambda:({},''),talk=lambda *a,**k:False,W='',LOG='',ENV={},time=types.SimpleNamespace(sleep=lambda s:None),os=os,sys=sys,re=re,subprocess=types.SimpleNamespace(run=lambda *a,**k:None))
     D.__dict__.update(env); D.__all__=list(env); sys.modules['drv']=D
     src=open(H+f'/parties/{name}.py',encoding='utf-8').read(); import io,contextlib
     n_=[-1]

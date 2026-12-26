@@ -15,8 +15,8 @@ def fight(e,x,y,n):
 fight(0,104,90,14); shot('k2'); fight(0,103,72,10); shot('k3')
 fight(1,95,114,14); shot('k4')
 cmd(f'tele {h(133,111)} 2','heal'); time.sleep(4)
-for p in folk(2):
-    if 'Vasseur' in p[0]: cmd(f'kill {h(p[1],p[2])} 2')
+slay('Vasseur',2)
+print('   OK un seul Durance' if len([1 for e in (0,1,2) for p in folk(e) if 'Durance' in p[0] and not p[4]])<2 else '!!! plusieurs Durance')
 gv(672,8); gv(685,19)
 for i in range(10): key('space',wait=2.5)
 key('Return'); time.sleep(3); shot('k5'); vis(2,*A)

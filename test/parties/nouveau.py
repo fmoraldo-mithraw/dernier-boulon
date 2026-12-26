@@ -21,6 +21,6 @@ for _ in range(4):
     leave()
 gv(658,4); leave(); cmd('inv')
 cmd('setg 658 0','setg 672 5'); meet('Bruno',2); pick("Jardin d'Eden"); pick("Et la mallette, vous l'avez"); leave(); meet('Vasseur',2); pick('De quelles données parlez-vous ?'); pick('Et Arroyo'); pick('sécheresse'); leave()
-print('=== Neuf-Cents'); cmd('setg 685 12'); go(183,96,103,0); meet('Dolor',0); pick('Neuf-Cents'); pick("Et qu'est-ce que vous avez fait, ensuite ?"); pick('de la place'); gv(640,1); leave(); meet('Dolor',0); pick('lits libres'); pick('La porte est ouverte'); gv(640,2); leave(); meet('44',0); leave(); meet('Hubert',0); pick('mois de mars'); leave(); f=[p for p in folk(0) if 'Goule' in p[0]]; [cmd(f'talk {h(p[1],p[2])} 0',wait=1) for p in f[:4]]
+print('=== Neuf-Cents'); cmd('setg 685 12'); go(183,96,103,0); meet('Dolor',0); pick('Neuf-Cents'); pick("Et qu'est-ce que vous avez fait, ensuite ?"); pick('de la place'); gv(640,1); leave(); meet('Dolor',0); pick('lits libres'); pick('La porte est ouverte'); gv(640,2); leave(); meet('44',0); leave(); meet('Hubert',0); leave(); meet('Hubert',0); pick('mois de mars'); leave(); f=[p for p in folk(0) if 'Goule' in p[0]]; [cmd(f'talk {h(p[1],p[2])} 0',wait=1) for p in f[:4]]
 print('=== Providence, sans caisses'); go(177,100,95,0); meet('Félicité',0); leave(); usex(102,115,0,(2<<24)|1820); leave()
 print('ECHECS',FAIL)

@@ -85,3 +85,10 @@ def iris():
     n=len(log()); cmd('talkp 550',wait=1.5); time.sleep(1)
     if '[REPLY]' in log()[n:]: show(); OPEN[0]=1
     else: print('!!! no iris')
+def slay(name,e,tries=10):
+    """tue quelqu'un qui marche : on relit sa case a chaque essai"""
+    for _ in range(tries):
+        f=[p for p in folk(e) if name in p[0] and not p[3] and not p[4]]
+        if not f: return True
+        cmd(f'kill {h(f[0][1],f[0][2])} {e}',wait=0.2)
+    print('!!! toujours en vie :',name); return False
