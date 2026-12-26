@@ -10,11 +10,11 @@ Ah. Vous. Debout, vous tenez debout, bien. J'ai dormi vingt minutes, ne parlez p
 + accueil,retour
 - plasma {$SOLE=1; &BAUME=0} Une brûlure au plasma, la moitié du dos. Il est de la Confrérie. | A plasma burn, half his back. He's Brotherhood.
 - soin {c>=50; caps -50; heal} Soignez-moi. [50 dollars] | Patch me up. [$50]
-- aero {$PROG>=1; $JOS<2} Josette, au village, tousse. C'est vous ? | Josette, in the village, has a cough. Is that you?
+- aero {x(&TOUXJO >= 1 or global_var($JOS) >= 1); $PROG>=1; $JOS<2} Une vieille dame, au village, tousse. C'est vous ? | An old lady in the village has a cough. Is that you?
 - flacon {$JOS>=2; i%REMEDE=0; x(global_var($JOS) == 2 or (global_var($LAZ) >= 1 and global_var($LAZ) != 3 and global_var($LAZ) != 5))} Il me faudrait un autre flacon. | I need another bottle.
 - josette {$JOS=3} Josette est guérie. | Josette's cured.
 - metier {} C'est quoi, votre travail, au juste ? | What exactly is your job?
-- visite {&SANTE=0; &ACCES=0; x(not (global_var($PLAN) == 2 or global_var($BOS) == 3 or global_var($BOS) == 8 or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19 or map_var(4) >= 1))} Brandt veut un certificat de l'infirmerie. | Brandt wants a certificate from the infirmary.
+- visite {&CERTIF=1; &SANTE=0; &ACCES=0; x(not (global_var($PLAN) == 2 or global_var($BOS) == 3 or global_var($BOS) == 8 or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19 or map_var(4) >= 1))} Brandt veut un certificat de l'infirmerie. | Brandt wants a certificate from the infirmary.
 - . {} Je vais bien, merci. | I'm fine, thanks.
 = soin
 Voilà. Vous êtes en meilleur état que la moyenne. La moyenne est morte, mais tout de même. | There. You're in better shape than average. The average is dead, but still.

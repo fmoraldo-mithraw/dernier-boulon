@@ -12,9 +12,9 @@ Toujours rien pour vous. Je peux vous écrire une lettre, si ça vous manque. ..
 ? {$PROG=17; $LETTRES>=2} Ils savent, maintenant, que les premières lettres venaient d'un abri. Ils sont venus me demander lesquelles. J'ai montré les plus mauvaises. On m'a félicité pour les autres. | They know now that the first letters came from a Vault. They came and asked me which ones. I showed them the worst. They congratulated me on the rest.
 + accueil,retour
 - copie {$DOSSIER=1; $LETTRES>=2; &FAUXDO=0; c>=100; caps -100} Il me faudrait un dossier. Un faux, très ennuyeux. [100 $] | I need a file. A fake one, very dull. [$100]
-- copie {$DOSSIER=1; $LETTRES<2; &FAUXDO=0; c>=200; caps -200} On dit que vous avez une belle plume. Un faux dossier, discret. [200 $] | They say you write a fine hand. A fake file, discreetly. [$200]
+- copie {$LETTRES=1; $DOSSIER=1; $LETTRES<2; &FAUXDO=0; c>=200; caps -200} On dit que vous avez une belle plume. Un faux dossier, discret. [200 $] | They say you write a fine hand. A fake file, discreetly. [$200]
 - metier {} Un facteur, pour un si petit village ? | A postman, for such a small village?
-- lettres {$LETTRES<2} Qui écrit les lettres anonymes ? | Who writes the anonymous letters?
+- lettres {$LETTRES=1} Qui écrit les lettres anonymes ? | Who writes the anonymous letters?
 - paix {$LETTRES=2} Et si vous écriviez une lettre gentille ? | What if you wrote a nice letter?
 - rapport {$LETTRES>=2; i%RAPV=0; $BILAN<2} Vous étiez l'observateur de l'abri. | You were the Vault's observer.
 - . {} Bonne tournée. | Enjoy your route.

@@ -13,7 +13,7 @@ Toujours quatrième. C'est stable. On sent que ça se prépare. | Still fourth. 
 ? {&TROIS=2} Le petit est passé devant moi. Huit ans. Il a hérité de la place. Moi, j'ai hérité de ma mère : le numéro 4. C'est vous qui avez parlé ? Je ne vous dis pas merci. Ici, ça ne se fait pas. | The kid went ahead of me. Eight years old. He inherited the spot. I inherited from my mother: number 4. Was it you who talked? I'm not saying thank you. It isn't done here.
 + accueil,retour
 - quoi {} Vous attendez quoi ? | What are you waiting for?
-- trois {&TROIS<2} Le numéro 3 est mort. | Number 3 is dead.
+- trois {&TROIS=1} Le numéro 3 est mort. | Number 3 is dead.
 - cinq {iq -3} Gah ! | Guh!
 - . {} Bonne attente. | Enjoy the wait.
 = cinq
@@ -60,7 +60,7 @@ Je suis passée. Quatrième. Une dame sans gants m'a donné une couverture et el
 * retour {met}
 * accueil
 = accueil {met}
-Ah, <un visiteur^une visiteuse> ! Vous venez pour les pauvres ? C'est le dimanche, après l'office. Ces dames donnent un savon chacune, on pleure un peu, et on rentre avant la chaleur. | Ah, a visitor! Are you here for the poor? That's Sundays, after the service. The ladies each give a bar of soap, we have a little cry, and we're home before it gets hot.
+Ah, <un visiteur^une visiteuse> ! Vous venez pour les pauvres ? C'est le dimanche, après l'office. Ces dames donnent un savon chacune, on pleure un peu, et on rentre avant la chaleur. Enfin, on pleurait. Barnabé, notre meilleur, s'est mis à se laver. | Ah, a visitor! Here for the poor? That's on Sunday, after the service. Each lady gives a bar of soap, we cry a little, and we go home before it gets hot. Well, we used to cry. Barnabé, our best one, has started washing.
 = retour
 Vous avez vu Barnabé ? Mon meilleur. Il avait un regard... Et maintenant, voyez ce gâchis : il est PROPRE. | Have you seen Barnabé? He was my best. The look in his eyes... And now just see the mess: he's CLEAN.
 ? {&TROIS=2} Vous m'avez signalé le numéro 3. C'est bien. La mort ne dispense pas d'attendre, mais elle se déclare. Son fils a la place. Il apprendra. | You reported number 3 to me. Good. Death does not excuse one from waiting, but it must be declared. His son has the place. He'll learn.
@@ -70,7 +70,7 @@ Vous avez vu Barnabé ? Mon meilleur. Il avait un regard... Et maintenant, voyez
 - faim {} Et vous, vous avez déjà manqué ? | Have you ever gone without, yourself?
 - ouvrir {$FILA=2} La Réserve n'est pas fermée. Vous le saviez ? | The storehouse isn't locked. Did you know?
 - gene {$SAVO<2} Un pauvre propre, ça vous gêne ? | A clean poor man bothers you?
-- file {$FILA!=3} Pourquoi ne pas leur ouvrir la Réserve ? | Why not open the storehouse for them?
+- file {$FILA>=1; $FILA!=3} Pourquoi ne pas leur ouvrir la Réserve ? | Why not open the storehouse for them?
 - videe {$FILA=3} La Réserve était ouverte. Ils l'ont vidée. | The storehouse was open. They've emptied it.
 - . {} Un savon. Pour tout le monde. | One bar of soap. For everybody.
 = videe

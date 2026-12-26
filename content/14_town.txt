@@ -256,7 +256,7 @@ Ils ont rendu ma grand-mère malade pour voir si j'allais voler ? ... Et j'ai vo
 - . {} C'est à peu près ça. | That's about it.
 + aveu,attend,promis,sauve
 - caravanier {$FERDI=0} Qui est ce caravanier ? | Who's this trader?
-- abri {$DIT>=1} C'est l'abri qui rendait Josette malade. | It was the Vault that made Josette sick.
+- abri {$JOS>=1; $DIT>=1} C'est l'abri qui rendait Josette malade. | It was the Vault that made Josette sick.
 + sauve
 ? {x(global_var(514) == 4)} Ma grand-mère va mieux. ... Au Zéro, ils ont pris deux personnes, avec une corde. On dit que tu étais payé<^e>. Moi, j'ai volé du cuivre pour elle. Je croyais que c'était grave. | My grandmother's better. ... At the Zero they took two people, with a rope. They say you got paid. Me, I stole copper for her. I thought that was bad.
 ? {x(global_var(515) == 2)} Ma grand-mère boit l'eau des Rivets, maintenant qu'elle est gratuite. Elle dit qu'elle a un goût de boulon. Elle dit ça en souriant. Je crois que c'est le meilleur mois de ma vie. | My grandmother drinks the water from the Rivets, now it's free. She says it tastes of bolts. She smiles when she says it. I think this is the best month of my life.
@@ -279,7 +279,7 @@ Pour voir ? Il leur a fallu un abri entier ? J'ai toussé, Nino a volé, les voi
 - retour {} Ils n'en avaient pas non plus. | They were out of those too.
 - . {} Reposez-vous. | Get some rest.
 + accueil,retour
-- abri {$DIT>=1} C'est l'abri qui vous faisait tousser. Pour voir. | It was the Vault making you cough. To see what would happen.
+- abri {$JOS>=1; $DIT>=1} C'est l'abri qui vous faisait tousser. Pour voir. | It was the Vault making you cough. To see what would happen.
 + retour
 ? {x(global_var(514) == 2)} Assieds-toi. Mon cousin est au Zéro. Il m'a fait dire qu'ils mangeaient tous à la même table. Ca fait quarante ans que je mange en face d'un mur. J'ai envie d'y aller. Tu crois qu'ils ont une chaise qui tient debout ? | Sit down. I've got a cousin at the Zero. He sent word they all eat at one table. I've been eating opposite a wall for forty years. I'd like to go. Do you think they've got a chair that stands up?
 ? {x(global_var(694) == 5)} Assieds-toi. Des gens en armure sont venus, quand j'étais petite. Ils ont pris le poste de radio de mon père. Pour notre bien. On me dit qu'ils sont tous morts, d'un ragoût. J'ai prié pour eux. Pas longtemps, mais j'ai prié. | Sit down. People in armor came when I was little. They took my father's radio. For our own good. I'm told they're all dead, of a stew. I prayed for them. Not for long, but I prayed.

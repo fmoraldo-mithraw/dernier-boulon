@@ -3,9 +3,9 @@
 * fini {$BOTTE>=3}
 * retour {met}
 * accueil
-= accueil {met; $BOTTE=0?1}
+= accueil {&FRERES=0?1; met; $BOTTE=0?1}
 Trois frères, trois bottes. Une chacun. C'est un nombre impair, et c'est la seule chose qu'on ait réussie dans la famille. Le problème, c'est qu'on boite. | Three brothers, three boots. One each. It's an odd number, and it's the only thing this family ever got right. Trouble is, we limp.
-= retour
+= retour {&FRERES=0?1}
 Tu as vu la veuve d'en face ? Elle a la quatrième. Elle la garde sur sa cheminée. Une botte toute seule, chez les Pairs ! Elle doit en souffrir. | Seen the widow across the road? She's got the fourth. Keeps it on her mantel. One boot, all alone, among the Evens! It must be killing her.
 + accueil,retour
 - pourquoi {} Pourquoi ne pas en acheter d'autres ? | Why not buy more?
@@ -13,7 +13,7 @@ Tu as vu la veuve d'en face ? Elle a la quatrième. Elle la garde sur sa chemin�
 - donne {$BOTTE=2; $BOTTE:=3; xp 400} J'ai la quatrième botte. Tenez. | I've got the fourth boot. Here.
 - garde {$BOTTE=2; $BOTTE:=5; xp 200; caps 60} J'ai la quatrième botte. Soixante dollars. | I've got the fourth boot. Sixty dollars.
 - . {} Bonne marche. | Walk well.
-= pourquoi
+= pourquoi {&CINQBO=0?1}
 Quatre bottes, ça fait deux paires. Tu veux qu'on nous pende ? Non : il nous en faudrait cinq. Ou alors qu'un de nous trois perde une jambe. On a tiré à la courte paille. On a tous triché. | Four boots makes two pairs. You want us hanged? No: we'd need five. Or one of us could lose a leg. We drew straws. Everybody cheated.
 - retour {} Autre chose. | Something else.
 - . {} Bonne marche. | Walk well.
@@ -44,7 +44,7 @@ Elle est toujours là. Toute seule. Comme moi, mais mieux cirée. | Still there.
 + accueil,retour
 - achat {$BOTTE=1; c>=80; caps -80; $BOTTE:=2} Je vous l'achète. Quatre-vingts dollars. | I'll buy it. Eighty dollars.
 ~ vol/vol_non 10 0 {$BOTTE=1} [Prendre la botte pendant qu'elle époussette.] | [Take the boot while she's dusting.]
-~ troc/troc_non 14 -10 {$BOTTE=1} Les trois frères d'en face ont trois bottes. Avec la vôtre, ça ferait deux paires. Chez vous. | The three brothers across the road have three boots. With yours, that makes two pairs. In your house.
+~ troc/troc_non 14 -10 {&FRERES=1; $BOTTE=1} Les trois frères d'en face ont trois bottes. Avec la vôtre, ça ferait deux paires. Chez vous. | The three brothers across the road have three boots. With yours, that makes two pairs. In your house.
 - . {} Mes condoléances. | My condolences.
 = achat
 Quatre-vingts ? Un nombre pair. Vous êtes bien élevé<^e>. Prenez. Je dirai qu'elle est partie le rejoindre. | Eighty? An even number. You were raised right. Take it. I'll say it went to join him.

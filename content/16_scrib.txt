@@ -13,7 +13,7 @@ J'ai répertorié trois casseroles, un grille-pain et un homme qui s'appelle Gus
 ? {x(global_var(694) == 5); $BOS<3} Le bunker ne répond plus. J'ai donc le seul exemplaire du chant du soir. Je l'ai mis dans une boîte. J'ai mis la boîte derrière une porte. ... Je crois que je vais laisser la porte ouverte, cette fois. | The bunker isn't answering. So I have the only copy of the evening song. I put it in a box. I put the box behind a door. ... I think I'll leave the door open, this time.
 + accueil,retour
 - lire {} Comment devient-on scribe ? | How does one become a scribe?
-- pourquoi {} Que ferez-vous de l'abri, si vous le trouvez ? | What will you do with the Vault, if you find it?
+- pourquoi {x(global_var($BOS) >= 1 or global_var($BUNK) >= 1)} Que ferez-vous de l'abri, si vous le trouvez ? | What will you do with the Vault, if you find it?
 - serenite {$DOSE>=1} Il y a là-dessous une molécule qui rend tout le monde content. | There's a molecule down there that makes everyone content.
 - doute {} Vous y croyez, à tout ça ? | Do you believe in all this?
 - . {} Bon inventaire. | Happy cataloguing.

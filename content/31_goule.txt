@@ -120,14 +120,15 @@ Hubert, dépannage. Vous avez vu une pompe qui marche, dans cette vallée ? C'es
 Si ça tombe en panne, c'est que je ne l'ai pas encore réparé. Si ça tombe en panne tous les ans au mois de mars, c'est que je l'ai réparé. | If it's broken, it's because I haven't fixed it yet. If it breaks down every year in March, it's because I have.
 ? {&SEAU=2} C'est vous, la pompe des Rivets ? Bien serré. Un peu trop. Je suis repassé la nuit, j'ai desserré d'un quart de tour. Ne le prenez pas mal : je fais ça depuis avant les bombes. | Was that you, the pump in the Rivets? Nice and tight. Bit too tight. I went by at night and backed it off a quarter turn. Don't take it badly: I've been at this since before the bombs.
 ? {&PUITS=2} Une semelle ! Au Tribut ! Je suis descendu voir. J'ai pleuré, ou j'ai fui, à mon âge c'est pareil. Gardez la main. On cherche quelqu'un, pour après nous. | A boot sole! In Tribute! I went down to look. I wept, or leaked, at my age it's the same thing. Keep your hand in. We're looking for somebody, for after us.
++ retour
+- mars {} Toujours en panne au mois de mars ? | It always breaks down in March?
 + accueil,retour
 - porte {} C'était quoi, votre toute première réparation ? | What was your very first repair?
-- depanne {&SEAU=1; &DEPANA=0} La pompe des Rivets est en panne. | The pump in the Rivets is broken.
+- depanne {&SUPOMP=1; &SEAU=1; &DEPANA=0} La pompe des Rivets est en panne. | The pump in the Rivets is broken.
 - depanne2 {&PUITS=1; &DEPANB=0} Au Tribut, un homme s'use les mains sur une pompe. | In Tribute there's a man wearing his hands out on a pump.
 - grille {x(global_var($GPAI) == 1 or global_var($GPAI) == 2); &GRPAIN=0} Vous auriez un grille-pain ? Chromé, deux fentes. | Would you have a toaster? Chrome, two slots.
 - greve {x(global_var($PETI) >= 1 and global_var($PETI) <= 3); &GREVE=0} Toute la vallée signe pour vous chasser. | The whole valley's signing to have you thrown out.
 - comment {} Comment ça, personne ne le dit ? | What do you mean, nobody says it?
-- mars {} Toujours en panne au mois de mars ? | It always breaks down in March?
 - pompe {$POMP=2} Firmin sait, pour la pompe. | Firmin knows about the pump.
 - . {} Bon courage. | Keep at it.
 = mars
@@ -179,12 +180,12 @@ Après vous. ... Non, vraiment, après vous. J'ai l'habitude. | After you. ... N
 ? {$LITS=7} J'ai un lit. J'ai laissé passer tout le monde, et il en restait un. Je me suis couché tout habillé. J'ai peur que ce soit une erreur, et de devoir me relever vite. | I have a bed. I let everybody else go first, and there was one left. I lay down fully dressed. I'm afraid it's a mistake, and that I'll have to get up in a hurry.
 + accueil,retour
 - lait {} Et avant la file, vous alliez où ? | And before the line, where were you going?
-- ticket {} Il y avait quarante-trois lits. | There were forty-three beds.
+- ticket {} Votre ticket ? | Your ticket?
 - dit {$BILL=2} J'ai parlé à la descendante de la dame. | I spoke to the lady's descendant.
 - ment {$BILL=1; $PROG>=11} Au sujet de cette dame... | About that lady...
 - . {} Après vous. | After you.
 = ticket
-Oui. J'étais le quarante-troisième, en fait. La porte se fermait. Une dame est arrivée derrière moi, avec un petit chapeau vert. Je me suis écarté. J'ai dit : "Après vous." Elle s'appelait Vasseur, c'était sur sa valise. | Yes. I was the forty-third, actually. The door was closing. A lady came up behind me, in a little green hat. I stepped aside. I said: "After you." Her name was Vasseur, it was on her suitcase.
+Pour l'Abri 47. Il y avait quarante-trois lits, et j'étais le quarante-troisième, en fait. La porte se fermait. Une dame est arrivée derrière moi, avec un petit chapeau vert. Je me suis écarté. J'ai dit : "Après vous." Elle s'appelait Vasseur, c'était sur sa valise. | Yes. I was the forty-third, actually. The door was closing. A lady came up behind me, in a little green hat. I stepped aside. I said: "After you." Her name was Vasseur, it was on her suitcase.
 - regret {} Et vous le regrettez ? | Do you regret it?
 - retour {} C'était élégant. | That was gallant.
 = regret

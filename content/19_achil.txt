@@ -27,21 +27,21 @@ Achille, numéro 1. Je vous écoute, mais d'une seule oreille. Deux, ça ferait 
 ? {x(global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 17 or global_var($PROG) == 19)} Il paraît qu'un abri nous montait contre les Pairs. L'Abri 47. Quarante-sept ! Impair. J'ai toujours dit que nous avions le droit pour nous. | I hear a Vault was setting us against the Evens. Vault 47. Forty-seven! Odd. I always said we had right on our side.
 + accueil,retour
 - pourquoi {} Qu'est-ce que vous reprochez aux Pairs ? | What have you got against the Evens?
-- hortense {} Hortense dit que vous empoisonnez le puits. | Hortense says you poison the well.
+- hortense {&DITPUI=1} Hortense dit que vous empoisonnez le puits. | Hortense says you poison the well.
 - couple {x(global_var($SEPA) == 1 or global_var($SEPA) == 2)} Zéphyrin quitte sa Paire. Il a besoin d'aide. | Zéphyrin's leaving his Even. He needs help.
 - raid {$CONA=0} Vous auriez besoin d'un service ? | Could you use a favor?
 - idee {$VIS=1} J'ai entendu parler de votre idée. Elle est brillante. | I heard about your idea. It's brilliant.
 - cage {$CAGE>=1} Des Impairs vendent des Pairs à un esclavagiste. | Odds are selling Evens to a slaver.
-- bouton {&MAIRE=1; &BOUTON=0} Il paraît que votre manteau a six boutons. | I hear your coat has six buttons.
+- bouton {&SUBOUT=1; &MAIRE=1; &BOUTON=0} Il paraît que votre manteau a six boutons. | I hear your coat has six buttons.
 - . {} Je m'en vais. | I'm leaving.
 = cage
 Des Impairs, vendre des Pairs ? Calomnie. On en a vendu une. Une seule. En vendre deux, ce serait entrer dans leur jeu. | Odds, selling Evens? Slander. We sold one. Just one. Selling two would be playing their game.
-- rancon {$CAGE=1; &RANCIM=0} Denis, en cage, vaut trois cent un dollars. | Denis, in that cage, is worth three hundred and one.
+- rancon {&VUDENI=1; $CAGE=1; &RANCIM=0} Denis, en cage, vaut trois cent un dollars. | Denis, in that cage, is worth three hundred and one.
 - retour {} Tout est dans la mesure. | Moderation in all things.
 - . {} Je leur dirai. Dans la cage. | I'll tell them. In the cage.
 = pourquoi
 Ils se croient supérieurs parce qu'ils sont divisibles. Un Impair, lui, reste entier. | They think they're better because they're divisible. An Odd stays whole.
-- table {met} Hortense parle d'un repas, et d'un chien. | Hortense mentions a meal, and a dog.
+- table {&SUTABL=1; met} Hortense parle d'un repas, et d'un chien. | Hortense mentions a meal, and a dog.
 - retour {} C'est profond. | That's deep.
 - . {} Au revoir. | Goodbye.
 = hortense

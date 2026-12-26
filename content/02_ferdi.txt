@@ -21,13 +21,13 @@ Voilà <le client idéal^la cliente idéale>. Il ne lui manque que l'argent. | T
 - . {} Gah. | Guh.
 = metier
 Excellent. Tu achètes à des gens qui ne savent pas ce que ça vaut, et tu vends à des gens qui n'ont pas le choix. L'honnêteté, c'est quand les deux te disent merci. | Excellent. You buy from people who don't know what it's worth and sell to people who have no choice. Honesty is when both of them thank you.
-= cuivre
+= cuivre {&CUIVRE=0?1}
 Je le revends à des gens qui paient pour qu'on ne pose pas la question. D'ailleurs, le silence est compris dans le prix. Le tien aussi, j'espère. | I sell it to people who pay not to be asked. Silence is included in the price. Yours too, I hope.
 = remede
 D'un laboratoire. Très propre. Très loin. Tiens, regarde, quel beau temps. | From a laboratory. Very clean. Very far away. Oh look, what lovely weather.
 - aveu {t1>=7; xp 75} L'étiquette dit "Abri 47". La colle est fraîche. | The label says "Vault 47". The glue's still wet.
 - aveu {&BONFER=1; xp 200} [Montrer le bon de livraison.] | [Show him the delivery slip.]
-~ aveu/niet 14 -10 {} Tu avais le remède avant qu'elle soit malade. | You had the cure before she was sick.
+~ aveu/niet 14 -10 {x(&TOUXJO >= 1 or global_var($JOS) >= 1)} Tu avais le remède avant qu'elle soit malade. | You had the cure before she was sick.
 ~ aveu/niet 7 0 {} [Sentir le flacon.] On n'attrape pas ça dehors. | [Sniff the bottle.] You can't catch this outdoors.
 - aveu {t0>=8} [Le soulever par le col.] Où, exactement ? | [Lift him by the collar.] Where, exactly?
 + metier,cuivre,remede
@@ -46,13 +46,13 @@ Bien sûr. S'ils étaient gratuits, elle se méfierait. | Obviously. If they wer
 = aveu3 {mark 29}
 Par les galeries sous l'usine, il y a une trappe. Le mot de passe, c'est "cuivre rouge". Et je ne t'ai rien dit. Ou alors, très cher. | Through the tunnels under the factory, there's a hatch. The password is "red copper". And I never told you. Or if I did, it was very expensive.
 - gueri {$JOS=3} Josette est guérie. Remballe tes poudres. | Josette's cured. Pack up your powders.
-- gratuit {$JOS!=3} Désormais, Josette aura ses remèdes pour rien. | From now on, Josette gets her remedies for free.
+- gratuit {$JOS!=3} Désormais, la vieille dame aura ses remèdes pour rien. | From now on, the old lady gets her remedies for free.
 - moitie {$JOS!=3} Moitié-moitié, et je n'ai rien entendu. | Fifty-fifty, and I heard nothing.
 - . {} On en reparlera. | We'll talk about this later.
 = complice
 Tu n'as rien dit à personne ? Bien. On va pouvoir s'entendre, toi et moi. | You haven't told anyone? Good. You and I can come to an arrangement.
 - gueri {$JOS=3} Josette est guérie. Remballe tes poudres. | Josette's cured. Pack up your powders.
-- gratuit {$JOS!=3} Josette aura ses remèdes pour rien, maintenant. | Josette gets her remedies for free now.
+- gratuit {$JOS!=3} La vieille dame aura ses remèdes pour rien, maintenant. | The old lady gets her remedies for free now.
 - moitie {$JOS!=3} Moitié-moitié, et je n'ai rien entendu. | Fifty-fifty, and I heard nothing.
 - aveu3 {} Rappelle-moi comment on entre dans l'abri. | Remind me how to get into the Vault.
 - . {} Pas maintenant. | Not now.

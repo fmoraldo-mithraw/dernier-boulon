@@ -5,22 +5,22 @@
 * apres {$LOG>=3}
 * retour {met}
 * accueil
-= accueil {met; $PROG=0?1}
+= accueil {&VUAUGU=0?1; met; $PROG=0?1}
 <Un visiteur^Une visiteuse> ! Entrez, je suis le comité d'éthique. Nous étions cinq. Les quatre autres ont démissionné, de mort naturelle. Sauf deux. | A visitor! Come in, I am the Ethics Committee. There were five of us. The other four resigned, of natural causes. Well, two of them.
 = seul19
 J'ai voté contre. Il y avait trop de bruit pour compter les voix. | I voted against it. There was too much noise to count the votes.
 ? {$IRIS=4} J'ai voté contre. Il y avait trop de bruit pour compter les voix. Ensuite, on m'a fait signer l'inventaire, une ligne par personne. A la ligne Delmas, il y avait une case "sans objection". Je l'ai laissée vide. Ils l'ont cochée pour moi. | I voted against it. There was too much noise to count the votes. Afterwards they had me sign the inventory, one line per person. On the Delmas line there was a box marked "no objection". I left it blank. They checked it for me.
 - . {} ... | ...
-= retour
+= retour {&VUAUGU=0?1}
 Je n'ai pas bougé. A mon âge, c'est un choix. | I haven't moved. At my age, it's a choice.
 ? {&RECLAM=2} Mon tampon. Onze mille quatre cents fois. Il est usé jusqu'au bois, et je n'ai coché aucune case. Je vous ai ouvert une réclamation. On me dit que le guichet est fermé. | My stamp. Eleven thousand four hundred times. It's worn down to the wood, and I never checked a single box. I filed a complaint about you. I'm told the window is closed.
 + accueil,retour
-- tampons {} Vous avez toujours votre tampon ? | Do you still have your stamp?
+- tampons {x(global_var($IRIS) == 1 or &ACCRE == 1 or &SUTAMP == 1 or global_var($DIVORCE) == 1)} Vous n'auriez pas un tampon ? | You wouldn't happen to have a stamp?
 - comite {} L'abri a un comité d'éthique ? | This Vault has an Ethics Committee?
 - demande {$LOG=0} Quelque chose vous tracasse ? | Something on your mind?
 - donne {i%LOG>=1; $LOG<3} J'ai le journal de Bonne-Entente. | I have the log from Harmony.
 - rappel {$LOG=1} Où est Bonne-Entente ? | Where is Harmony?
-- cle {i%CLE=0} Il paraît que vous avez la clé des archives. | I hear you have the key to the archives.
+- cle {$DOSSIER>=1; i%CLE=0} Il paraît que vous avez la clé des archives. | I hear you have the key to the archives.
 - iris {$IRIS>=1; $IRIS!=7} Vous êtes parent avec Iris ? | Are you related to Iris?
 - iris_morte {$IRIS=7; fresh 23} Iris est morte. | Iris is dead.
 - audience {&ACCES=1; x(not (global_var($PLAN) == 2 or global_var($BOS) == 3 or global_var($BOS) == 8 or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19 or map_var(4) >= 1))} Il me faut une audience avec la dirigeante. | I need an audience with the Overseer.
@@ -56,7 +56,7 @@ Tenez. Si on vous attrape, dites que je suis sénile. Ca marche depuis des anné
 = cle_non
 Joli, mais non. J'ai entendu Vasseur parler. Vous, vous êtes un<^e> amat<eur^rice>. | Nice, but no. I've heard Vasseur talk. You're an amateur.
 - retour {} Soit. | Very well.
-= iris
+= iris {&PARENT=0?1}
 C'est ma petite-fille. Elle écoute des inconnus toute la journée, et moi une fois par mois. Si vous pouvez la sortir d'ici, faites-le. Je dirai au comité que je n'ai pas d'objection. | She's my granddaughter. She listens to strangers all day, and to me once a month. If you can get her out of here, do it. I'll tell the Committee I have no objection.
 ? {$IRIS=6} Elle est partie sans son casque, il paraît. Et sans vous. C'est le meilleur vote de la famille. | I hear she left without her headset. And without you. It's the best vote this family ever cast.
 ? {$IRIS=3} Alors, elle est morte, il paraît ? C'est la meilleure nouvelle depuis des années. | So I hear she's dead? Best news in years.
@@ -79,7 +79,7 @@ Le comité d'éthique siège tous les jours, maintenant. Hier, j'ai refusé un m
 - bilan {$BILAN=1; x(obj_is_carrying_obj_pid(dude_obj, %RAPV) == 0 or obj_is_carrying_obj_pid(dude_obj, %RAPP) == 0)} Il manque quels rapports ? | Which reports are missing?
 - bilan_ok {$BILAN=1; i%RAPV>=1; i%RAPP>=1; take %RAPV 1; take %RAPP 1} J'ai les deux autres rapports. | I have the other two reports.
 - bilan_tard {$BILAN=2; i%BILAN>=1; $PROG>=12; take %BILAN 1; $BILAN:=5} Le bilan n'a servi à rien. Je vous le rends. | The findings were no use at all. You can have them back.
-- cle {i%CLE=0} J'ai besoin de la clé des archives. | I need the key to the archives.
+- cle {$DOSSIER>=1; i%CLE=0} J'ai besoin de la clé des archives. | I need the key to the archives.
 - iris {$IRIS>=1; $IRIS!=7} Et Iris ? | What about Iris?
 - iris_morte {$IRIS=7; fresh 23} Iris est morte. | Iris is dead.
 - . {} Continuez. | Keep it up.
@@ -150,9 +150,9 @@ Amoureux. D'une fille de la salle d'écoute. Elle avait le canal de Dernier Boul
 - . {} Merci, Auguste. | Thank you, Auguste.
 = tampons
 Toujours. Il est là, dans son étui. Je le sors le dimanche, pour l'encre, elle sèche si on ne s'en sert pas. Vous n'auriez pas quelque chose à tamponner ? N'importe quoi. Même juste. | Always. It's right here, in its case. I take it out on Sundays, for the ink, it dries up if it isn't used. You wouldn't have something to stamp, would you? Anything at all. Even something right.
-- mission {$IRIS=1} Votre petite-fille veut sortir. Vous avez un tampon. | Your granddaughter wants to leave. You have a stamp.
+- mission {&PARENT=1; $IRIS=1} Votre petite-fille veut sortir. Vous avez un tampon. | Your granddaughter wants to leave. You have a stamp.
 - lettre {&ACCRE=1; &LETTRE=0} Vous sauriez tamponner une lettre des Collines Perdues ? | Could you stamp a letter from Lost Hills?
-- tampon {&RECLAM=1; &TAMPON=0} Vous me prêteriez votre tampon ? | Would you lend me your stamp?
+- tampon {&SUTAMP=1; &RECLAM=1; &TAMPON=0} Vous me prêteriez votre tampon ? | Would you lend me your stamp?
 - divorce {$DIVORCE=1} Deux goules de Neuf-Cents veulent divorcer. Il leur faut un tampon. | Two ghouls in Nine Hundred want a divorce. They need a stamp.
 - retour {} Pas aujourd'hui. | Not today.
 - . {} Portez-vous bien. | Take care.

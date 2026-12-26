@@ -6,7 +6,7 @@ new(); cmd(*S)
 def end_talk(): leave(); OPEN[0]=0
 print('=== le joint'); go(182,96,104,0); meet('Léonard',0); pick('regardez souvent'); pick('Je lui dirai'); OPEN[0]=0; cmd(f'tele {h(100,98)} 1'); time.sleep(1); meet('Colas',1); pick("s'assoit devant"); pick('manque un joint'); pick('Pour la pompe'); OPEN[0]=0
 print('=== Horace et le site 7'); go(186,64,118,0); meet('Horace',0); end_talk(); go(174,134,112,2); meet('Vasseur',2); pick('cabine vide'); pick('Donnez'); OPEN[0]=0; go(186,64,118,0); meet('Clémence',0); pick('veut mettre une voix'); pick('Vingt personnes'); gv(374,4); pick('Continuez'); OPEN[0]=0
-print('=== Bruno'); go(174,134,112,2); e=next((e for e in (1,2,0) if any('Bruno' in p[0] for p in folk(e))),1); meet('Bruno',e); pick('validation technique'); pick('joint de Colas'); pick('trop'); OPEN[0]=0
+cmd('sets bovalid_ 1'); print('=== Bruno'); go(174,134,112,2); e=next((e for e in (1,2,0) if any('Bruno' in p[0] for p in folk(e))),1); meet('Bruno',e); pick('validation technique'); pick('joint de Colas'); pick('trop'); OPEN[0]=0
 print('=== la console'); usex(142,110,2,(2<<24)|553); pick('Forcer') ; pick('Validations'); pick('Entrer le code'); pick('231077') ; pick('Retour'); pick('Retour'); pick('Arrêter le programme'); pick('Oui'); gv(685,12); end_talk()
 print('=== apres'); go(182,96,104,0); meet('Onésime',0); end_talk(); meet('Léonard',0); end_talk(); go(173,93,100,0); meet('Basile',0); pick('De quoi vivez'); pick('dans la vallée'); end_talk()
 print("ECHECS",FAIL)

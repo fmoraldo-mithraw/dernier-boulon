@@ -47,7 +47,7 @@ Mille dollars, une armure de combat et la reconnaissance éternelle de la Confr�
 ~ leurre/leurre_non 14 -25 {$LOG>=1} A Bonne-Entente. Creusez profond. [Mentir.] | At Harmony. Dig deep. [Lie.]
 ~ leurre/leurre_non 13 -15 {$LOG>=1} [Dérégler leur détecteur.] Il pointe sur Bonne-Entente. | [Tamper with their detector.] It's pointing at Harmony.
 - caisse {i%CAISSE>=1; take %CAISSE 1} J'ai mieux : une caisse Vault-Tec, sous scellés. | I have something better: a sealed Vault-Tec crate.
-- goules {$PETI>=1} Soixante goules connaissent l'adresse. Vous leur avez demandé ? | Sixty ghouls know the address. Did you ask them?
+- goules {$LITS>=1} Soixante goules connaissent l'adresse. Vous leur avez demandé ? | Sixty ghouls know the address. Did you ask them?
 - rappel {&DOCTR=1; $BOS<3; $BOS:=10; xp 1200; karma 25; vanish} Le Conseil a voté : on ouvre les portes, on ne prend plus celles des autres. | The Council has voted: we open our doors, we don't take other people's.
 - . {} Je vais y réfléchir. | I'll think about it.
 = goules
@@ -124,7 +124,7 @@ Il ouvre la caisse et reste longtemps immobile. "Quatre mille exemplaires. Coniq
 = retour
 Civil. Avez-vous retrouvé la mémoire ? | Civilian. Has your memory come back?
 ? {x(global_var(565) >= 4)} Civil. J'ai reçu un message de San Francisco. Matthew. Il dit que vous lui avez rapporté des plans, et qu'il y a jeté un oeil. Un paladin, qui LIT des plans. Je n'ai pas répondu. J'ai relu le message. | Civilian. I had a message from San Francisco. Matthew. He says you brought him some plans, and that he took a look at them. A paladin, READING plans. I didn't reply. I reread the message.
-- caution {&ACCRE=1; &VALDRI=0; &DURAN=0} Aldric refuse de voter. Un ordre de vous suffirait. | Aldric won't vote. One order from you would do it.
+- caution {&ALDNON=1; &ACCRE=1; &VALDRI=0; &DURAN=0} Aldric refuse de voter. Un ordre de vous suffirait. | Aldric won't vote. One order from you would do it.
 - offre {} Rappelez-moi votre offre. | Remind me of your offer.
 - quelle {} Que cherchez-vous, déjà ? | What are you looking for again?
 - . {} Pas encore. | Not yet.

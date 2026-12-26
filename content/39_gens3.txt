@@ -13,7 +13,7 @@ Tu as réfléchi ? Soixante et un fois quarante. Je sais pas combien ça fait, m
 - chasse {&TOMBE=1; &TOMBE:=2; xp 300; karma 10; vanish1} Pose la pelle et prends la route. | Put the shovel down and hit the road.
 - marche {&TOMBE=1; &PELLE=0; &PELLE:=1} Je distrais le vieux, tu creuses. Moitié-moitié. | I distract the old man, you dig. Fifty-fifty.
 - associe {&TOMBE=1; &PELLE=2; &TOMBE:=3; caps 240; karma -20} Il a parlé deux heures. Tu as fini ? | He talked for two hours. You done?
-~ reste/reste_non 14 -10 {&TOMBE=1} Il fait du café pour soixante-deux tous les matins. Il en reste soixante et un. | He makes coffee for sixty-two every morning. Sixty-one go begging.
+~ reste/reste_non 14 -10 {x(&CAFE >= 1 or global_var($HLOG) >= 1); &TOMBE=1} Il fait du café pour soixante-deux tous les matins. Il en reste soixante et un. | He makes coffee for sixty-two every morning. Sixty-one go begging.
 ~ rebouche/rebouche_non 8 0 {&TOMBE=1} [La nuit, reboucher ce qu'il creuse.] | [Fill in at night what he digs by day.]
 - . {} Je regarde, c'est tout. | Just looking.
 = chasse
@@ -160,7 +160,7 @@ Onze mille quatre cents. Douze, depuis ce matin : quelqu'un se plaint du gris. |
 - brule {&RECLAM=1; &FEU=1; &RECLAM:=3; xp 300} Bruno prend tout, pour le réacteur. Il a dit : en marchant. | Bruno will take the lot, for the reactor. He said: at a walk.
 - repond {&RECLAM=1; &RECLAM:=4; xp 300} Répondez à la première. "Refusé." | Answer the first one. "Denied."
 - . {} Bon courage. | Good luck.
-= outils
+= outils {&SUTAMP=0?1}
 Sans formulaire, il faut un tampon. Il y en a un dans l'abri : celui d'Auguste, au comité d'éthique. Ou alors il faut que les boîtes n'existent plus, et pour ça voyez Bruno : il a une chaudière, et peu de scrupules. Moi, je ne vous ai rien dit. Je vous ai renseigné<^e> : c'est mon travail. | Without the form you need a stamp. There's one in the Vault: Auguste's, at the ethics committee. Or else the boxes have to stop existing, and for that see Bruno: he has a boiler, and few scruples. I didn't tell you anything. I gave you information: that's my job.
 - retour {} Bien sûr. | Of course.
 - . {} Je vais me renseigner. | I'll look into it.

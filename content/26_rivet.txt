@@ -14,7 +14,7 @@ Vous avez bonne mine. C'est dommage. Enfin, je veux dire : tant mieux. | You loo
 ? {$RAID=1} Les Imprévus sont passés. Du travail propre, daté, signé. J'ai enterré deux reçus avec leurs propriétaires. | The Contingencies came through. Clean work, dated and signed. I buried two receipts with their owners.
 + accueil,retour
 - debout {&TROIS=1; &FOSSO=0} Aux Pas-Encore, il y a un mort debout, dans une file. | In the Not-Yets there's a dead man standing in a line.
-- botte {$BOTTE>=1; $BOTTE<3; &BOTIN=0} Il vous resterait une botte ? Une seule ? | Would you have a boot left over? Just one?
+- botte {&CINQBO=1; $BOTTE>=1; $BOTTE<3; &BOTIN=0} Il vous resterait une botte ? Une seule ? | Would you have a boot left over? Just one?
 - affaires {} Les affaires marchent ? | How's business?
 - trouve {$IGUA=2} J'ai retrouvé vos morts. Chez Bertille. Sur un bâton. | I found your dead. At Bertille's. On a stick.
 - . {} Le plus tard possible. | As late as possible.
@@ -94,9 +94,10 @@ Trois pour l'abri ? Des gens qui n'ont jamais vu un iguane ? Mais c'est la clien
 - . {} Ils vont adorer. | They'll love it.
 = iguane
 C'est une bête très discrète. | They're very shy animals.
-- accuse {$IGUA=1} Ceux-là viennent du cimetière. J'ai suivi la brouette. | These ones come from the graveyard. I followed the wheelbarrow.
+- accuse {$IGUA=1; $IGUA:=2; xp 150} Ceux-là viennent du cimetière. Anselme compte ses morts, et il lui en manque. | These ones come from the graveyard. Anselme counts his dead, and he's short.
+- accuse {$IGUA=2} Ceux-là viennent du cimetière. J'ai suivi la brouette. | These ones come from the graveyard. I followed the wheelbarrow.
 - retour {} Surtout sur un bâton. | Especially on a stick.
-= accuse {$IGUA:=2; xp 150}
+= accuse
 Elle retourne une brochette. "Et alors ? Vivants, ils se plaignaient d'avoir faim. Morts, ils nourrissent toute la rue. Raymond avait jamais rendu service à personne. Tu crois que je devrais avoir honte ? Goûte, avant de répondre." | She turns a stick over. "So what? Alive, they complained they were hungry. Dead, they feed the whole street. Raymond never did a soul a good turn in his life. You think I should be ashamed? Taste it before you answer."
 - gecko {&GECKOS=1; $IGUA:=5; xp 700; karma 25} Vingt geckos par mois, livrés du Tribut. Contre des clous et une chaise. | Twenty geckos a month, delivered from Tribute. For nails and a chair.
 - part {$IGUA:=4; caps 300; xp 200; karma -30} Trois cents dollars, et je n'ai rien vu. | Three hundred dollars, and I saw nothing.
@@ -176,7 +177,7 @@ Toujours là. Vous aussi ! Félicitations. Sur ma liste, vous êtes déjà dans 
 + accueil,retour
 - samedi {} Il y a une vente que vous regrettez ? | Is there a sale you regret?
 - registre {$BILL=1} Le ticket 43. Une dame, avec un chapeau vert. | Ticket 43. A lady in a green hat.
-- clients {$GOUL=2; $PETI>=1} Vos clients vivent encore. A Neuf-Cents. | Your customers are still alive. In Nine Hundred.
+- clients {x(global_var($LITS) >= 1 or global_var($BILL) >= 1); $GOUL=2; $PETI>=1} Vos clients vivent encore. A Neuf-Cents. | Your customers are still alive. In Nine Hundred.
 - vendait {} Vous vendiez des abris ? | You sold Vaults?
 - voisins {$GOUL=1} Vos voisins voudraient que vous partiez. | Your neighbors would like you to leave.
 - abri {$PORTE>=2; $PROG!=12; $PROG!=14; $PROG!=15; $PROG!=16; $PROG!=19} L'Abri 47 est sous l'usine. Il est toujours habité. | Vault 47 is under the factory. There are still people in it.
@@ -213,7 +214,7 @@ Cent soixante ans que j'entends ça. D'habitude, j'attends, et c'est eux qui par
 = compris
 Ah. Oui. Mon médecin disait que c'était le foie. Puis le médecin est tombé en poussière. ... Je ne coûte rien, je ne dors pas, et on me voit de loin. Il doit bien y avoir quelqu'un que ça arrange. | Ah. Yes. My doctor said it was the liver. Then my doctor crumbled to dust. ... I cost nothing, I don't sleep, and you can see me for miles. There must be somebody who could use that.
 - . {} Je vais en parler à Simone. | I'll have a word with Simone.
-- clients {$PETI>=1} Vos clients vivent encore. A Neuf-Cents, derrière la montagne. | Your customers are still alive. In Nine Hundred, behind the mountain.
+- clients {x(global_var($LITS) >= 1 or global_var($BILL) >= 1)} Vos clients vivent encore. A Neuf-Cents, derrière la montagne. | Your customers are still alive. In Nine Hundred, behind the mountain.
 = chasse
 Il ferme sa serviette. "Il paraît qu'à Gecko, personne ne fait de remarque sur les oreilles. Voici votre part, ils me l'avaient demandée d'avance." Il te laisse une brochure. Sur la couverture, une famille sourit. | He closes his briefcase. "They say that in Gecko nobody makes remarks about your ears. Here's your share, they had me pay it in advance." He leaves you a brochure. On the cover, a family is smiling.
 - . {} Bonne route. | Safe travels.

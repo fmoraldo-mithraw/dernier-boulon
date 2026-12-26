@@ -21,7 +21,7 @@ Toujours pas de numéro ? Méfiez-vous. Les gens sans opinion finissent toujours
 ? {x(global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)} Il paraît qu'un abri nous montait contre les Impairs, et qu'il a fermé. Dix ans qu'on se débrouille sans lui. Pas même une médaille. | They say a Vault was setting us against the Odds, and it's closed. Ten years we've managed without it. Not so much as a medal.
 ? {$PROG=17} Tout le monde a entendu, dans les poutres : un abri nous montait contre les Impairs. On est venu me demander si c'était vrai. J'ai dit oui, et que les Impairs le savaient depuis le début. Tout est rentré dans l'ordre. | Everybody heard it, in the beams: a Vault was setting us against the Odds. People came and asked me if it was true. I said yes, and that the Odds had known all along. Everything's back to normal.
 + accueil,retour
-- rancon {$CAGE=1; &RANCPA=0} Odette est en cage. C'est vous qui l'avez laissé vendre. | Odette's in a cage. You let her be sold.
+- rancon {&VUODET=1; $CAGE=1; &RANCPA=0} Odette est en cage. C'est vous qui l'avez laissé vendre. | Odette's in a cage. You let her be sold.
 - pourquoi {} Pourquoi cette haine ? | Why all the hatred?
 - lettres {$LETTRES=0} C'est quoi, ce papier que vous serrez ? | What's that paper you're clutching?
 - sait {$LETTRES=2} Les lettres, c'est Célestin qui les écrit. | It's Célestin who writes the letters.
@@ -37,7 +37,7 @@ Un<^e> indécis<^e>. Il y en a partout. | An undecided. They're everywhere.
 Vendre ? Nous ? On les raccompagne. Loin. Si quelqu'un paie le voyage, ça ne nous regarde pas. ... Trois cent UN ? Pour un IMPAIR ? Et la nôtre, trois cents tout rond ? | Sell them? Us? We see them home. A long way from home. If somebody pays for the trip, that's none of our business. ... Three hundred and ONE? For an ODD? And ours only made three hundred?
 - . {} C'est donc ça qui vous choque. | So that's the part that shocks you.
 - retour {} Vous connaissez les tarifs. | You know the going rate.
-= pourquoi
+= pourquoi {&DITPUI=0?1}
 Les Impairs empoisonnent le puits, volent les poules et chantent le dimanche. Avant, on était un seul village. C'était affreux : on n'avait personne à qui en vouloir. | The Odds poison the well, steal chickens and sing on Sundays. We used to be a single village. It was awful: there was nobody to blame.
 - table {} Ca a commencé quel jour, au juste ? | What day did it start, exactly?
 - preuve {} Vous les avez vus faire ? | Have you seen them do it?
@@ -98,7 +98,7 @@ Encore ? Enfin ! La pauvre petite. Voilà cent cinquante dollars. On les gardait
 Odette ? On m'a dit qu'elle était partie chez sa soeur. ... Elle n'a pas de soeur. Hortense s'assoit, puis se relève, pour le pair. "Son beau-frère m'a offert une chaise, la semaine dernière. Je suis assise dessus depuis une semaine." Elle va chercher une boîte sous le lit. "Trois cents. Ramenez-la. Et prenez la chaise." | Odette? They told me she'd gone to her sister's. ... She doesn't have a sister. Hortense sits down, then gets up again, to keep it even. "Her brother-in-law gave me a chair last week. I've been sitting on it for a week." She fetches a box from under the bed. "Three hundred. Bring her back. And take the chair."
 - . {&RANCPA:=1; caps 300; xp 200} Je lui rendrai les deux. | I'll give her both.
 - . {} Plus tard. | Later.
-= table
+= table {&SUTABL=0?1}
 Un dimanche. Un repas, tout le village, une seule table. On était douze de ce côté, je les ai comptés moi-même, et Achille a dit : non, treize. Je lui ai dit : montre. Il a montré le chien. Un CHIEN, à table ! Il avait une serviette, je vous l'accorde. J'ai retiré ma chaise. Il a retiré la sienne. Personne n'a mangé. C'était du ragoût de brahmine, il a fallu le donner au chien. | A Sunday. A meal, the whole village, one table. There were twelve of us on this side, I counted them myself, and Achille said: no, thirteen. I said: show me. He pointed at the dog. A DOG, at table! He did have a napkin, I'll grant you. I took my chair away. He took his. Nobody ate. It was brahmin stew, we had to give it to the dog.
 - retour {} Il était bon ? | Was it good?
 - . {} Je vais demander à Achille. | I'll ask Achille.

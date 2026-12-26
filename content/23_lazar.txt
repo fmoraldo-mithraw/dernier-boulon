@@ -20,7 +20,7 @@ Toujours là. J'ai amélioré l'écriteau. | Still here. I've improved the sign.
 - ausculte {s7>=50; $LAZ=1} Toussez. Encore. [L'ausculter.] | Cough. Again. [Examine him.]
 - trou {&MAIRE=1; &TROU=0} Le costume du maire, il est vraiment tombé d'une caisse ? | Did the mayor's suit really fall out of a crate?
 - nom {&MERITE=1; &TEMOIN=0} On cherche un Mérite du mois. Je pensais à vous. | They need a Merit of the month. I thought of you.
-- remede {} Il existe un remède, vous savez. | There's a cure, you know.
+- remede {x(global_var($JOS) >= 1 or global_var($LAZ) >= 2 or &TOUX >= 1)} Il existe un remède, vous savez. | There's a cure, you know.
 - . {} Bon courage. | Good luck.
 = ausculte
 Ce n'est pas la poussière, ni un péché : c'est dans l'air de la salle. "Tout le monde tousse, pendant l'office", dit-il, étonné que ce soit une question. "C'est pour ça qu'on chante." | It isn't the dust, and it isn't a sin: it's in the air of the hall. "Everybody coughs during the service," he says, surprised that it's a question. "That's what the singing is for."

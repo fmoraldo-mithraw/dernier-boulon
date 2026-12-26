@@ -119,7 +119,7 @@ public static class Content {
   d.R("gen","Je vais chercher cette pièce.","gen_ok",P(A.Quest(Q.Gen,1))); d.R("gen","Je peux sans doute la réparer sans pièce.","gen_ok",P(C.Skill(REPAIR,40),A.Quest(Q.Gen,1))); d.R("gen","Ca ne m'intéresse pas.",null,null,0);
   d.R("vol","Je vais ouvrir l'oeil.","vol_ok",P(A.Quest(Q.Vol,1))); d.R("vol","Je ne fais pas la police.",null,null,0);
   d.R("vol_qui","C'est Nino. Il revend les pièces à un caravanier.","vol_nino");
-  d.Roll("vol_qui","C'est Nino, mais c'est pour soigner Josette. Donne-lui une chance.",SPEECH,20,"vol_pardon","vol_dur");
+  d.Roll("vol_qui","C'est Nino, mais c'est pour soigner sa grand-mère. Donne-lui une chance.",SPEECH,20,"vol_pardon","vol_dur");
   d.Roll("vol_qui","C'étaient les rats. Ils emportent tout ce qui brille.",SPEECH,0,"vol_rats","vol_attend",P(C.Is(M.Nino,1)));
   d.R("vol_qui","Laisse-moi encore un peu de temps.",null,null,0);
   return d.Done(); }
@@ -128,7 +128,7 @@ public static class Content {
   d.N("retour","Salut. Tu voulais quelque chose ?");
   d.N("travail","Tu poses la plaque, tu baisses le levier, tu retires tes doigts. Le plus important, c'est l'ordre.");
   d.N("non","Des pièces ? Quelles pièces ? Non. Rien vu. Demande aux autres.");
-  d.N("aveu","Pas si fort ! ... D'accord, c'est moi. Ma grand-mère est malade des poumons. Un caravanier me donne des remèdes contre du cuivre. J'aurais pu demander à Odile : elle aurait dit non, et j'aurais volé quand même. J'ai gagné du temps.",A.Quest(Q.Vol,2));
+  d.N("aveu","Pas si fort ! ... D'accord, c'est moi. Ma grand-mère est malade des poumons. Un caravanier me donne des remèdes contre du cuivre. J'aurais pu demander à Odile : elle aurait dit non, et j'aurais volé quand même. J'ai gagné du temps.",A.Quest(Q.Vol,2),Dsl.Knows("TOUXJO"));
   d.N("attend","Alors ? Tu... tu as parlé à Odile ?");
   d.N("dire","Je comprends. Laisse-moi au moins prévenir ma grand-mère.");
   d.N("merci","Tu... tu me les donnes ? Je remettrai tout en place cette nuit, jusqu'au dernier boulon. C'est promis. Merci.",A.MVar(M.Nino,1),A.Xp(100),A.Karma(20));
@@ -149,8 +149,8 @@ public static class Content {
   d.R("travail,bete","Bon courage.",null,null,0); d.R("dire,merci,promis,sauve,vire","Au revoir.",null,null,0);
   return d.Done(); }
  public static D Josette(){ var d=new D("BOJOSET","Josette","Au secours !");
-  d.N("accueil","Approche, je n'y vois plus grand-chose. Tu viens d'Arroyo, toi. Ca se sent : la sauge et la fumée. Moi, c'est Josette.",A.Met());
-  d.N("retour","Ah, c'est encore toi. Assieds-toi, si tu trouves une chaise qui tient debout.");
+  d.N("accueil","Approche, je n'y vois plus grand-chose. Tu viens d'Arroyo, toi. Ca se sent : la sauge et la fumée. Moi, c'est Josette.",A.Met(),Dsl.Knows("TOUXJO"));
+  d.N("retour","Ah, c'est encore toi. Assieds-toi, si tu trouves une chaise qui tient debout.",Dsl.Knows("TOUXJO"));
   d.N("sante","Je tousse. A mon âge, c'est presque une occupation. Mon petit-fils Nino me rapporte des remèdes, il est si gentil. Je ne lui demande pas où il les trouve : il serait obligé de me mentir."); d.Line("sante","Beaucoup mieux, et c'est bien le problème. Quand on tousse, les voisins vous apportent la soupe.",C.At(691,3)); d.Line("sante","Beaucoup mieux ! J'ai même grondé Nino ce matin, sans m'arrêter une seule fois pour tousser.",C.At(Q.Vol,4)); d.Line("sante","Mal. Nino est parti, et les remèdes avec. C'est devenu silencieux, ici. Entre deux quintes.",C.At(Q.Vol,3));
   d.N("argent","Avec sa paye de l'usine ? Elle ne couvre même pas ses gants. ... Je n'ai rien dit. Je suis vieille, je tousse, je divague. Tu ne vas pas lui faire d'ennuis, hein ?");
   d.N("vieux","Quand ma mère était petite, des gens sont passés, qui montaient vers le nord. Leur chef portait une combinaison bleue avec un 13 dans le dos. Il lui a demandé de l'eau. Elle disait toujours qu'il avait l'air bien fatigué, pour un héros.");

@@ -51,7 +51,7 @@ def load():
     for path in sorted(glob.glob('content/??_*.txt')):
         f=os.path.basename(path); who=None; attach=[]; cur=None; wants=False
         for n,raw in enumerate(open(path,encoding='utf-8'),1):
-            raw=re.sub(r'&([A-Z]+)(?=[=:!<>+])',lambda m:(G.setdefault('SF'+m.group(1),9000+len(G)),'$SF'+m.group(1))[1],raw)   # &NOM : variable de sfall
+            raw=re.sub(r'&([A-Z]+)(?= ?[=:!<>+])',lambda m:(G.setdefault('SF'+m.group(1),9000+len(G)),'$SF'+m.group(1))[1],raw)   # &NOM : variable de sfall
             s=raw.rstrip('\n').rstrip()
             if not s: continue
             if wants: who.nodes[cur]['text']=two(f,n,s); wants=False; continue
@@ -128,7 +128,7 @@ for m in re.finditer(r'd\.(?:N|Line|R|Roll)\("[^"]*","((?:[^"\\]|\\.)*)"',open('
 # ---- parties au hasard
 OPS={'>=':lambda a,b:a>=b,'<=':lambda a,b:a<=b,'=':lambda a,b:a==b,'!=':lambda a,b:a!=b,'<':lambda a,b:a<b,'>':lambda a,b:a>b}
 def evalx(st,w):
-    e=re.sub(r'\$([A-Z]+)',lambda m:str(G[m.group(1)]),w[1:])
+    e=re.sub(r'\$(SF[A-Z]+)',lambda m:str(st.get('$'+m.group(1),0)),w[1:]); e=re.sub(r'\$([A-Z]+)',lambda m:str(G[m.group(1)]),e)
     e=re.sub(r'global_var\((\d+)\)',lambda m:str(st.get('$'+INV.get(int(m.group(1)),m.group(1)),0)),e)
     e=re.sub(r'obj_is_carrying_obj_pid\(dude_obj, %([A-Z]+)\)',lambda m:str(st.get('i%'+m.group(1),0)),e)
     e=e.replace('(game_time / 864000)',str(st['day'])).replace('party_member_obj(%IRISPID) == self_obj','0').replace('party_member_obj(%IRISPID)',str(st.get('party',0)))
@@ -144,6 +144,10 @@ def cond(st,w,who):
     if w.startswith('area '): return st['area']==int(w.split()[1])
     if w.startswith('x('): return evalx(st,w)
     v,o,x=COND.match(w).groups(); k=v+(who if v[0]=='l' else ''); return OPS[o](st.get(k,{'s':st['skill'],'t':st['stat']}.get(v[0],0)),int(x))
+# ---- une variable d'histoire lue doit etre posee quelque part (dialogue ou code)
+ALL=''.join(open(f,encoding='utf-8').read() for f in glob.glob('content/[0-9]*.txt'))
+for v in sorted({x for x in re.findall(r'&([A-Z]+)(?= ?[=!<>])',ALL)}):
+    if not re.search(r'&%s(:=|\+|[=!<]+-?\d+\?)'%v,ALL) and not re.search(r'(Key|Knows)\("%s"\)'%v,SRC): err('content',0,'variable lue mais jamais posee : &'+v)
 WIDE={}; gain=collections.defaultdict(collections.Counter); states=collections.defaultdict(set)
 def effect(st,w,who,key,got):
     a=w.split(' ')
@@ -186,7 +190,7 @@ def play(seed,steps=400):
     st={'day':50,'c':500,'area':61,'armor':random.choice((0,1)),'skill':random.choice((20,60,120)),'stat':random.choice((4,6,9)),'$RATS':random.choice((0,3)),'683':0,'0':random.choice((0,-400,800))}; st['$'+'683']=random.choice((0,0,3,4)); st['$'+'0']=st['0']; st['$LEO']=random.choice((0,3,3,4)); got=collections.Counter(); st['i81']=random.choice((0,3)); st['i40']=1; st['i125']=1
     for _ in range(steps):
         p=random.choice(list(npcs.values())); world(st)
-        if p.kind=='vault' and st.get('$PROG',0)==14 or p.old or p.name.startswith(('BOASCEN','BOLIFT')): continue
+        if p.kind=='vault' and st.get('$PROG',0)==14 or p.old or p.name.startswith('BOLIFT'): continue
         if p.kind in('vault','iris','none') and p.name not in('BOINTER','BOMANNE') and st.get('$PORTE',0)<2: continue
         if p.name in GONE and st.get(GONE[p.name][0],0) in GONE[p.name][1]: continue
         st['area']=WHERE.get(p.kind,random.choice((61,63,64,65,66,68)))

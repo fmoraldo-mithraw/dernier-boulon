@@ -16,9 +16,9 @@ Vous venez pour le gris ? Il en reste. Il en reste toujours. | Here for the gray
 - livre {$CUISINE=1; $IGUA!=2; $IGUA!=3; $IGUA!=4; i81>=3; take 81 3} Trois iguanes en brochette. Presque chauds. | Three iguanas on a stick. Almost warm.
 - raymond {$CUISINE=1; x(global_var($IGUA) >= 2 and global_var($IGUA) <= 4); i81>=3; take 81 3} Trois brochettes. [Taire que l'iguane s'appelait Raymond.] | Three skewers. [Don't mention that the iguana's name was Raymond.]
 ~ rat/rat_non 14 10 {$CUISINE=1; $RATS>=2} J'ai mieux : de l'iguane des profondeurs. [Lui vendre les rats de la cave.] | I have something better: deep-cave iguana. [Sell him the rats from the cellar.]
-- frites {$PROG<11} On m'a parlé de frites. | Somebody mentioned french fries.
+- frites {$PROG<11; $PROG<11} Vous faites toujours du gris ? | Do you always make gray?
 - gris {} C'est fait avec quoi, le gris ? | What's the gray made of?
-- pause {&SALLE=0; $PROG<12} Il faudrait que la salle d'écoute se vide dix minutes. | I need the listening room empty for ten minutes.
+- pause {&VALID=1; &SALLE=0; $PROG<12} Il faudrait que la salle d'écoute se vide dix minutes. | I need the listening room empty for ten minutes.
 - . {} Je n'ai plus faim. | I've lost my appetite.
 = gris
 Avec du beige. | Beige.

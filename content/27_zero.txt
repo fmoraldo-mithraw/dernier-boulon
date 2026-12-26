@@ -129,7 +129,7 @@ Moi, je les nourris, je les compte et je sais leur nom. Leurs voisins, eux, ont 
 Trois cents la dame, trois cent un le monsieur. Il a insisté pour le un. | Three hundred for the lady, three hundred and one for the gentleman. He insisted on the one.
 - rachat {&RANCPA=1; &RANCIM=1; c>=601; caps -601; $CAGE:=2; xp 900; karma 35; vanish1} Vos fournisseurs s'excusent et rachètent. [601 $] | Your suppliers apologize and buy them back. [$601]
 - achat {c>=601; caps -601; $CAGE:=2; xp 700; karma 30; vanish1} Les deux. Ouvrez la cage. [601 $] | Both. Open the cage. [$601]
-~ peur/peur_non 14 -30 {} La Confrérie patrouille. Elle confisque ce qui brille. | The Brotherhood of Steel patrols around here. They confiscate anything shiny.
+~ peur/peur_non 14 -30 {x(global_var($BOS) >= 1 or global_var($BUNK) >= 1)} La Confrérie patrouille. Elle confisque ce qui brille. | The Brotherhood of Steel patrols around here. They confiscate anything shiny.
 - achat_c {x(global_var(11) == 1); c>=400; caps -400; $CAGE:=2; xp 700; karma 20; vanish1} Et pour un collègue ? [400 $] | And for a colleague? [$400]
 ~ cle/cle_non 10 -20 {} [Prendre la clé pendant qu'il compte ses dents.] | [Take the key while he's counting his teeth.]
 ~ charniere/charniere_non 11 -15 {} [Dévisser la charnière de la cage.] | [Unscrew the hinge at the back of the cage.]
@@ -178,7 +178,7 @@ A la RNC, c'est interdit. Alors j'y vais de nuit. A New Reno, on ne me demande p
 ! Une Paire, assise du côté pair de la cage. | An Even, sitting on the even side of the cage.
 * libre {$CAGE>=2}
 * accueil
-= accueil {met}
+= accueil {&VUODET=0?1; met}
 C'est mon beau-frère. Il voulait ma chaise. Une chaise. J'essaie de me rappeler si je la lui aurais donnée, s'il l'avait demandée. Je crois que oui. ... Ne parlez pas trop fort, l'Impair dort. Il dort mal. | It was my brother-in-law. He wanted my chair. A chair. I keep trying to remember whether I'd have given it to him if he'd asked. I think so. ... Keep your voice down, the Odd one's asleep. He sleeps badly.
 ? {$VIS=3} Dehors, ils se sont réconciliés, il paraît. Personne n'est venu nous chercher : mon beau-frère a gardé la chaise. Et le pire, c'est que je n'ai plus le droit de LE détester. | They've made up out there, I hear. Nobody came for us: my brother-in-law kept the chair. And the worst of it is, I'm not allowed to hate HIM anymore.
 - sortir {} Je vais vous faire sortir. | I'm going to get you out.
@@ -195,7 +195,7 @@ La porte est ouverte, je sais. Dehors, il y a mon beau-frère, assis sur ma chai
 * seul {&CORDES=4}
 * retour {met}
 * accueil
-= accueil {met}
+= accueil {&VUDENI=0?1; met}
 Trois cent un. Elle, trois cents. C'est officiel, il l'a écrit. Vous pouvez le répéter en face ? Fort ? | Three hundred and one. Her, three hundred. It's official, he wrote it down. Could you repeat that across the road? Loudly?
 - qui {} Qui vous a vendu ? | Who sold you?
 - trois {} Il y a trois paillasses, là-dedans. | There are three straw mats in there.
@@ -209,7 +209,7 @@ On était trois. Le dernier ne voulait pas dire s'il était pair ou impair. Malo
 = libre
 Libre ? Moi, je l'étais déjà, dans ma tête. Je sortirai quand elle sera sortie. Et pas une seconde avant. On a une dignité, ou on n'en a pas. | Free? I already was, inside. I'll come out when she's out. And not a second before. Either you have your dignity or you don't.
 - . {} Bonne éternité. | Enjoy eternity.
-= retour
+= retour {&VUDENI=0?1}
 Elle a parlé dans son sommeil. Elle a dit un prénom. Pas le mien. J'ai quand même été content qu'elle dorme. | She talked in her sleep. She said a name. Not mine. I was glad she was sleeping, all the same.
 ? {&COMPTE=3} Il y a un vieux, maintenant, entre nous deux. Anatole. Il tousse. Odette lui a donné sa couverture. Je lui ai donné la mienne aussi, mais plus tard. | There's an old man between us now. Anatole. He coughs. Odette gave him her blanket. I gave him mine too, but later.
 - . {} Tenez bon. | Hang on.

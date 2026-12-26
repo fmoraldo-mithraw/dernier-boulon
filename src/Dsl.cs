@@ -5,7 +5,7 @@ public static class Dsl {
  public static readonly Dictionary<string,int> G=new Dictionary<string,int>{ ["RATS"]=680,["LEO"]=681,["PORTE"]=684,["PROG"]=685,["DOSE"]=686,["DOSSIER"]=687,["IRIS"]=688,["CUISINE"]=689,["LOG"]=690,["JOS"]=691,["FERDI"]=679,["EAU"]=677,["DIT"]=676,["ETHIQUE"]=675,["IRISP"]=674,["PAYE"]=673,["BOS"]=672,["LETTRES"]=666,["VIS"]=667,["LAZ"]=668,["MANNE"]=669,["PRUD"]=665,["RAID"]=664,["BILAN"]=663,["FICHE"]=662,["AVEU"]=661,["CONH"]=660,["CONA"]=659,["HLOG"]=671,["HDOS"]=670,["PLAN"]=658,["MANNEJ"]=657,["RAIDJ"]=656,["ONCE"]=655,["IGUA"]=654,["GOUL"]=653,["SEPA"]=652,["CAGE"]=651,["FILA"]=650,["SAVO"]=649,["APPR"]=648,["SUBT"]=647,["BUNK"]=646,["GPAI"]=645,["RECR"]=644,["PETI"]=643,["POMP"]=642,["BILL"]=641,["BOTTE"]=634,["LISTE"]=635,["DIVORCE"]=636,["LABO"]=637,["LITS"]=640,["TROI"]=639,["SOLE"]=638 };
  public static readonly Dictionary<string,int> Items=new Dictionary<string,int>(), Numbers=new Dictionary<string,int>();
  public static string Both(string s){ int i=s.IndexOf(" | "); if(i<0) throw new Exception("no English: "+s); return s.Substring(0,i).Trim()+"¦"+s.Substring(i+3).Trim(); }
- static string Var(string s)=>Regex.Replace(s,@"\$([A-Z_]+)",m=>G.TryGetValue(m.Groups[1].Value,out int n)?n.ToString():Numbers.TryGetValue(m.Groups[1].Value,out n)?n.ToString():throw new Exception("no variable "+m.Value)).Replace("%","%"); static string Pids(string s)=>Regex.Replace(s,@"%([A-Z]+)",m=>Items[m.Groups[1].Value].ToString());
+ static string Var(string s)=>Regex.Replace(s,@"\$([A-Z_]+)",m=>G.TryGetValue(m.Groups[1].Value,out int n)?n.ToString():Numbers.TryGetValue(m.Groups[1].Value,out n)?n.ToString():throw new Exception("no variable "+m.Value)).Replace("%","%"); static string Shared(string s)=>Regex.Replace(s,@"&([A-Z]+)",m=>Sg(m.Groups[1].Value)); static string Pids(string s)=>Regex.Replace(s,@"%([A-Z]+)",m=>Items[m.Groups[1].Value].ToString());
  static int Pid(string s)=>s[0]=='%'?Items[s.Substring(1)]:int.Parse(s);
  static CondOp Op(string s)=>s==">="?CondOp.AtLeast:s=="<="?CondOp.AtMost:s=="="?CondOp.Equal:s=="!="?CondOp.NotEqual:s=="<"?CondOp.LessThan:CondOp.MoreThan;
  class Parts { public List<DialogueCondition> If=new List<DialogueCondition>(); public List<DialogueAction> Do=new List<DialogueAction>(); public int Iq=int.MinValue; public object[] All=>If.Cast<object>().Concat(Do).ToArray(); }
@@ -21,7 +21,7 @@ public static class Dsl {
    else if(a[0]=="iq") p.Iq=int.Parse(a[1]);
    else if(a[0]=="area"&&a[1][0]=='$') p.Do.Add(new DialogueAction{Kind=ActionKind.MarkArea,Ref=Numbers[a[1].Substring(1)],Value=1});
    else if(a[0]=="area") p.If.Add(new DialogueCondition{Kind=CondKind.InTown,Ref=int.Parse(a[1]),Op=CondOp.Equal,Value=1});
-   else if(w.StartsWith("x(")) p.If.Add(new DialogueCondition{Kind=CondKind.Script,Text=Pids(Var(w.Substring(1)))});
+   else if(w.StartsWith("x(")) p.If.Add(new DialogueCondition{Kind=CondKind.Script,Text=Pids(Shared(Var(w.Substring(1))))});
    else if((m=Regex.Match(w,@"^x\$([A-Z]+):=today$")).Success) p.Do.Add(new DialogueAction{Kind=ActionKind.SetGlobal,Ref=G[m.Groups[1].Value],Script="(game_time / 864000)"});
    // What pays only once: one bit of GVAR 655 for each. once 3 100 = 100 experience, the first time; fresh 3 = not done yet; mark 3 = done.
    else if(a[0]=="once"){ var x=A.Xp(int.Parse(a[2])); x.When.Add(Fresh(a[1])); p.Do.Add(x); p.Do.Add(Mark(a[1])); }
@@ -65,6 +65,7 @@ public static class Dsl {
    case "RELAIS": return If(r+" == 1",694,"1")+If("("+r+" == 4) or ("+r+" == 5)",694,"2")+If("("+r+" == 2) or ("+r+" == 8)",694,"3")+If("("+r+" == 3) or ("+r+" == 9)",694,"4")+If("("+r+" == 6) or ("+r+" == 7) or ("+r+" >= 10)",694,"5")+If("(global_var(694) == 5) and (global_var(645) == 4)",645,"5");
    default: return ""; } }
  public static string FollowAll()=>string.Concat(Followed.Where(n=>n!="DOCTEU"&&n!="CORDES"&&n!="DOCTR").Select(Follow));
+ public static DialogueAction Knows(string name)=>new DialogueAction{Kind=ActionKind.SharedValue,Text=Key(name),Value=1};
  static string To(string t)=>t=="."?null:t;
  public static List<Talker> Load(IDictionary<string,D> old){
   var all=new List<Talker>(); foreach(string file in Directory.GetFiles("content","??_*.txt").OrderBy(f=>f)){ D d=null; Talker who=null; string node=null,attach=null; bool wants=false; HashSet<(D d,string id)> failed=new HashSet<(D d,string id)>(), plain=new HashSet<(D d,string id)>(); var grown=new Dictionary<(D d,string id),int>(); var added=new HashSet<DialogueNode>(); int line=0;

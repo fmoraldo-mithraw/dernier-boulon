@@ -7,7 +7,7 @@ meet('Vasseur',2); pick('autre chose'); pick('technicienne'); pick('deuil'); mee
 go(173,91,99,0); iris(); pick('regardez la boutique'); pick('[Lui donner'); pick('Et maintenant'); pick('Dites-lui'); pick('Allons-y'); gv(661,1); meet('Firmin',0); pick('voudrait te parler'); pick('Sortir'); gv(661,2); meet('Firmin',0); pick('Et Iris'); pick('Je lui dirai'); pick('nouvelles'); pick('villages du coin'); pick('A plus tard')
 iris(); pick('Parlons'); pick('De Firmin'); leave(); cmd('party')
 print('=== Vis-à-Vis'); go(176,93,100,0); shot('g0'); meet('Hortense',0); pick('Pourquoi cette'); pick('vus faire'); pick('Je peux lire'); pick('qui écrit'); pick('renseigner'); gv(666,1); meet('Hortense',0); pick('service'); pick('avenir des'); pick("Donnez-moi l'arg"); pick('Naturel'); gv(660,1)
-meet('Achille',0); pick('Zéro'); pick('Personne'); pick('Hortense dit'); pick('café ensemble'); pick('les gens le savent'); pick('service'); pick('Donnez'); pick('râteau'); gv(659,1)
+cmd('sets boditpui 1'); meet('Achille',0); pick('Zéro'); pick('Personne'); pick('Hortense dit'); pick('café ensemble'); pick('les gens le savent'); pick('service'); pick('Donnez'); pick('râteau'); gv(659,1)
 meet('Célestin',0); pick('petit village'); pick('Je vois lequel'); pick('Qui écrit'); pick('sacoche'); pick('tout seul'); pick('gâchez'); pick('excuse'); pick('gentille'); pick('rien à faire'); pick('Contre qui'); pick("l'observateur"); pick('marges'); gv(666,2)
 iris(); pick('Que disent'); leave(); print([p[:3] for p in folk(0)])
 for n in ('Paire','Impair'):

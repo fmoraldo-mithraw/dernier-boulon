@@ -46,7 +46,7 @@ Soyez br<ef^ève>. J'ai une réunion avec moi-même dans dix minutes. | Be brief
 - ferdi {$FERDI=2} Ferdinand revend les remèdes que vous lui donnez. | Ferdinand sells the remedies you give him.
 - bos {$BOS=1} La Confrérie de l'Acier vous cherche. | The Brotherhood of Steel is looking for you.
 - impayes {$PRUD=2; $PRUD:=3; caps 900} Les Imprévus réclament trois mois de salaire. | The Contingencies want three months' pay.
-- chambre {$LOG>=2; fresh 9} Moïse attend toujours sa chambre. | Moses is still waiting for his room.
+- chambre {&CHAMOI=1; $LOG>=2; fresh 9} Moïse attend toujours sa chambre. | Moses is still waiting for his room.
 - recus {$LITS=1; x(global_var($PROG) == 13 or global_var($PROG) == 17 or global_var($PROG) == 18)} Soixante goules ont un reçu à votre nom. | Sixty ghouls have a receipt with your name on it.
 - noires {$SOLE=1} Des hommes en armure noire ont brûlé un frère de la Confrérie. | Men in black armor burned a Brotherhood man.
 - siege_vu {x(global_var(494) == 8); fresh 25} J'ai trouvé le siège. Il était en mer. | I found headquarters. It was out at sea.
@@ -102,7 +102,7 @@ Notez l'heure. Quelqu'un voudra savoir l'heure. | Write down the time. Someone w
 - . {fight} [Se battre.] | [Fight.]
 = prog
 Le programme Bon Voisin. Depuis 2077, nous observons les communautés voisines. Nous leur retirons une chose : la lumière, un enfant, la santé. Puis nous comptons les jours avant qu'elles commencent à se voler entre elles. | The Good Neighbor Program. Since 2077 we have observed the communities around us. We take one thing away: light, a child, health. Then we count the days until they start stealing from one another.
-- leo {} Un enfant ? Léo, c'était vous ? | A child? Léo was your doing?
+- leo {$LEO>=1} Un enfant ? Léo, c'était vous ? | A child? Léo was your doing?
 - pourquoi {} Pourquoi ? | Why?
 - arroyo {} Et Arroyo ? C'est chez moi. | What about Arroyo? That's my home.
 - vous {} Et si on vous le faisait, à vous ? | What if someone did that to you?

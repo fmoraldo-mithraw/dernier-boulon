@@ -25,7 +25,7 @@ Ne touchez pas au casque. Attendez... Cette voix. Vous êtes l'étrang<er^ère> 
 Vous revoilà. En vrai, vous êtes plus petit<^e> qu'à l'oreille. | You're back. You sounded taller.
 + accueil,retour
 - ecoute {} Vous m'avez écouté<^e> ? | You've been listening to me?
-- leo {} Vous saviez, pour Léo ? | Did you know about Léo?
+- leo {$LEO>=1} Vous saviez, pour Léo ? | Did you know about Léo?
 - viens {$IRIS=0; $FICHE=0} Venez avec moi. | Come with me.
 - viens2 {$IRIS=0; $FICHE=1} Vous ne voulez toujours pas partir ? | Still don't want to leave?
 - fiche {$IRIS=0; $FICHE=2} J'ai vu ce qu'on fait de vos rapports. | I've seen what they do with your reports.
@@ -54,7 +54,7 @@ Partir ? Et qui les écouterait ? Mes rapports les protègent. J'écris le meill
 Tant que j'écris, ils sont à l'abri. Enfin, pas à l'abri. Vous me comprenez. | As long as I'm writing, they're safe as a Vault. Well, not a Vault. You know what I mean.
 - doute {} Qui lit vos rapports, au juste ? | Who exactly reads your reports?
 - . {} Je comprends. | I understand.
-= doute
+= doute {&LECTEU=0?1}
 Le docteur Corbin. Il me les rend avec des passages soulignés. C'est bon signe, non ? | Doctor Corbin. He gives them back with passages underlined. That's a good sign, isn't it?
 - . {} Je vais lui demander. | I'll ask him.
 = fiche
@@ -174,7 +174,7 @@ De quoi ? Je vous préviens, je n'ai pas d'anecdotes. Je n'ai que celles des aut
 - fin {$PROG>=10} De ce que j'ai fait du programme. | What I did about the Program.
 - bos {$BOS>=1} De la Confrérie de l'Acier. | The Brotherhood of Steel.
 - recent {x(global_var(495) >= 2 or global_var(514) >= 2 or global_var(727) >= 2 or global_var(695) >= 2 or global_var(694) >= 3)} De ce qu'on a fait, ces temps-ci. | Of what we've been doing lately.
-- auguste {} D'Auguste. | Auguste.
+- auguste {&VUAUGU=1} D'Auguste. | Auguste.
 - moi {} De ma fiche. | My file.
 - suit {} Une autre fois. | Another time.
 = firmin

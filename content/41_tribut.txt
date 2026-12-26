@@ -18,14 +18,14 @@
 ? {&RAVIT=2} "LE COMPTE EST BON !" Plus bas : "Berthe a vérifié le tribut deux fois. Elle n'a rien trouvé à redire. Elle avait l'air déçue : l'uniforme était déjà repassé." | "ALL PRESENT AND CORRECT!" Lower: "Berthe checked the tribute twice. She couldn't find anything wrong. She looked let down: the uniform was already pressed."
 ? {&RAVIT=3} Berthe a inscrit "une brahmine, théorique". Le Conseil mange très bien la théorie. Nous, on a gardé tous nos hommes. | Berthe wrote down "one brahmin, theoretical". The Council eats theory just fine. And we kept all our men.
 + accueil,retour
-- geckos {x(global_var($IGUA) == 1 or global_var($IGUA) == 2); &GECKOS=0} Il vous reste des geckos ? Une dame des Rivets cherche de la viande. | Any geckos to spare? A lady in the Rivets needs meat.
+- geckos {$IGUA=2; &GECKOS=0} Il vous reste des geckos ? Une dame des Rivets cherche de la viande. | Any geckos to spare? A lady in the Rivets needs meat.
 - vie {} Vous êtes leurs prisonniers ? | Are you their prisoners?
 - ravit {&RAVIT=0} Il vous manque quelque chose ? | Are you short of something?
 - ravit {&RAVIT=1} Reparlons du tribut. | About the tribute again.
-- pillards {&RELAIS=0} Et la Confrérie, elle a des soucis ? | And the Brotherhood, any troubles of its own?
-- fait {&RELAIS=2; &EMBUS=0; &EMBUS:=1} Carmin est mort. Les Coupe-Route ne couperont plus rien. | Carmin's dead. The Roadcutters won't be cutting anything anymore.
+- pillards {&DEMREL=0; &RELAIS<4} Et la Confrérie, elle a des soucis ? | And the Brotherhood, any troubles of its own?
+- fait {&DEMREL=1; &RELAIS=2; &EMBUS=0; &EMBUS:=1} Carmin est mort. Les Coupe-Route ne couperont plus rien. | Carmin's dead. The Roadcutters won't be cutting anything anymore.
 - fait_ok {&RELAIS=2; &EMBUS>=4} Voilà ceux qui restaient. | Those were the last of them.
-- fait3 {&RELAIS=3} Les Coupe-Route sont partis piller ailleurs. | The Roadcutters have gone to rob somewhere else.
+- fait3 {&DEMREL=1; &RELAIS=3} Les Coupe-Route sont partis piller ailleurs. | The Roadcutters have gone to rob somewhere else.
 - poison {&RELAIS=4} Carmin vous offre une brahmine, pour le tribut de lundi. | Carmin is giving you a brahmin, for Monday's tribute.
 - poison {&RELAIS=5} Carmin vous offre une brahmine, pour le tribut de lundi. | Carmin is giving you a brahmin, for Monday's tribute.
 - . {} Gardez le sourire. | Keep smiling.
@@ -52,7 +52,7 @@ Une nuit entière, sur le ventre, derrière une butte. A l'aube, tu rentres avec
 Tu reviens avec deux geckos et une morsure. Onésime compte : "Deux. Il en manque huit, et il vous manque un peu de mollet." | You come back with two geckos and a bite. Onésime counts: "Two. Eight short, and you're short a bit of calf."
 - ravit {} Autre idée. | Another idea.
 - . {} Plus tard. | Later.
-= pillards {&RELAIS=0?1; area $A_RL}
+= pillards {&DEMREL=0?1; &RELAIS=0?1; area $A_RL}
 Les caravanes des Collines Perdues n'arrivent plus. Des pillards, les Coupe-Route, au Relais : loin au sud-est, plusieurs jours de marche. Quand la Confrérie a faim, elle double le tribut. Elle n'ira pas elle-même : le règlement interdit de sortir pour si peu. Alors c'est nous qui payons, et c'est à vous que je demande. | The caravans from Lost Hills have stopped coming. Raiders, the Roadcutters, at the Relay: far to the southeast, several days' walk. When the Brotherhood goes hungry, it doubles the tribute. It won't go itself: regulations forbid going out over so little. So we pay, and I'm asking you.
 - . {} J'irai voir ce Relais. | I'll go have a look at this Relay.
 - . {} C'est loin. | That's a long way.
@@ -151,8 +151,9 @@ Je vous ai mis<^e> au crayon. Ca veut dire que je peux encore gommer. Parlez. | 
 + accueil,retour
 - ecritures {} Où avez-vous appris à tenir des comptes ? | Where did you learn to keep books?
 - dette {$PRUD=2; &RELAIS=1} Les Imprévus ont neuf cents dollars d'impayés. Vous rachetez les dettes ? | The Contingencies are owed nine hundred dollars. Do you buy debts?
-- combat {} Le Tribut. Et ça s'arrête ici. | Tribute. And it stops here.
-~ peage/peage_non 15 0 {&RELAIS=1} Il y a mieux, au nord. Un péage : des pillards qui donnent des reçus. | There's better up north. A tollhouse: raiders who hand out receipts.
+- combat {&DEMREL=1} Le Tribut. Et ça s'arrête ici. | Tribute. And it stops here.
+- combat {&DEMREL=0} Personne. Et ça s'arrête ici. | Nobody. And it stops here.
+~ peage/peage_non 15 0 {$PRUD>=1; &RELAIS=1} Il y a mieux, au nord. Un péage : des pillards qui donnent des reçus. | There's better up north. A tollhouse: raiders who hand out receipts.
 - bunker {&RELAIS=1; &PREUVE=0} Et si vous preniez le bunker lui-même ? | What if you took the bunker itself?
 - bunker2 {&RELAIS=1; &PREUVE=1} Reparlons du bunker. | About the bunker again.
 - pour {&RELAIS=1; &PREUVE=2} Reparlons du bunker. Pour qui travaillez-vous ? | About the bunker again. Who are you working for?

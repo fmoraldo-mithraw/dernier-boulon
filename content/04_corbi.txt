@@ -14,14 +14,14 @@ Vite, je suis sur le point de découvrir quelque chose. Ou d'éternuer. | Quickl
 ? {$PROG=13} Des volontaires ! Ils lisent l'étiquette. Ils demandent ce qu'il y a dedans. Comment voulez-vous faire de la science avec des gens prévenus ? | Volunteers! They read the label. They ask what's in it. How is one supposed to do science on people who've been told?
 ? {$PROG=17} Vous avez lu mes résultats à trois villages. Mon premier public ! Pas une question sur la méthode. Ils voulaient seulement savoir qui. | You read my results out to three villages. My first audience! Not one question about the method. All they wanted to know was who.
 + accueil,retour
-- grosse {} La Grosse, c'était vous ? | Was Big Mama one of yours?
+- grosse {$RATS>=1} La Grosse, c'était vous ? | Was Big Mama one of yours?
 - serenite {} Sur quoi travaillez-vous ? | What are you working on?
 - dose {$DOSE=0; $PROG<11} Vous avez du travail pour moi ? | Got any work for me?
 - fait {$DOSE=2} La fiole est dans le puits. | The vial's in the well.
 ~ menti/capteur 14 -20 {$DOSE=1; take %FIOLE 1} La fiole est dans le puits. [Mentir.] | The vial's in the well. [Lie.]
 ~ menti/capteur 13 -10 {$DOSE=1; take %FIOLE 1} C'est fait. [Bricoler le capteur du puits.] | It's done. [Rig the sensor in the well.]
 - science {s12>=65; $DOSE<4} J'ai lu vos courbes. Il y a un problème. | I've read your charts. There's a problem.
-- delmas {$FICHE=1} Que faites-vous des rapports d'Iris Delmas ? | What do you do with Iris Delmas's reports?
+- delmas {&LECTEU=1; $FICHE=1} Que faites-vous des rapports d'Iris Delmas ? | What do you do with Iris Delmas's reports?
 - gouter {iq -3} Glou ? | Glug?
 - . {} Je vous laisse chercher. | I'll let you get on with it.
 = gouter
@@ -72,7 +72,7 @@ Il regarde la courbe. Puis le puits. Puis la courbe. "... Quarante-deux articles
 - . {} C'est votre première. | That's your first one.
 = fini
 Ne me parlez pas. J'écris un quarante-troisième article. Il s'appelle "Oups". | Don't talk to me. I'm writing a forty-third paper. It's called "Oops".
-- delmas {$FICHE=1} Une dernière chose. Les rapports d'Iris Delmas ? | One last thing. Iris Delmas's reports?
+- delmas {&LECTEU=1; $FICHE=1} Une dernière chose. Les rapports d'Iris Delmas ? | One last thing. Iris Delmas's reports?
 - . {} J'attends le résumé. | I look forward to the abstract.
 + accueil
 - ton_dents {} [Le laisser regarder tes dents.] | [Let him look at your teeth.]

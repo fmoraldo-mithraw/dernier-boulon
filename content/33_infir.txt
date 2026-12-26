@@ -54,11 +54,11 @@ Vous n'avez rien entendu, dehors ? Un bruit de moteur, en l'air ? | You didn't h
 ? {&ENTRA=2} On m'a amené une recrue. Elle a pris un vrai coup. Elle souriait. Je lui ai raconté le mien, la machine, les hommes en noir. Elle ne souriait plus. Il fallait bien que quelqu'un le lui dise. | They brought me a recruit. She'd taken a real punch. She was smiling. I told her about mine, the machine, the men in black. She stopped smiling. Somebody had to tell her.
 ? {&GRILLE=3} Ca sent le pain grillé. Pendant une minute, j'ai cru que c'était encore moi. | It smells of toast. For a minute I thought it was me again.
 + accueil,retour
-- aldric {&JOSSE=0; $SOLE>=1} Aldric était avec vous, cette nuit-là ? | Was Aldric with you, that night?
+- aldric {&QUIJOS=1; &JOSSE=0; $SOLE>=1} Aldric était avec vous, cette nuit-là ? | Was Aldric with you, that night?
 - qui {} Qui vous a fait ça ? | Who did this to you?
 - pourquoi {} Et pourquoi vous ? | And why you?
 - . {} Restez à l'ombre. | Stay in the shade.
-= qui {$SOLE=0?1}
+= qui {&QUIJOS=0?1; $SOLE=0?1}
 Six hommes, dans des armures noires. Neuves. NEUVES, vous comprenez ? Sans une rayure. Ils sont descendus d'une machine qui tenait en l'air. Aldric a voulu la leur confisquer. | Six men, in black armor. New. NEW, do you understand? Not a scratch on it. They came down out of a machine that was hanging in the air. Aldric tried to confiscate it.
 - pourquoi {} Et qu'est-ce qu'ils voulaient ? | And what did they want?
 - . {} Vous avez eu de la chance. | You were lucky.
@@ -71,5 +71,6 @@ Ils cherchaient des gens en bonne santé. Ils ont passé un appareil devant chac
 - . {} Ils avaient l'air pressés ? | Did they seem in a hurry?
 = gueri
 Je peux m'asseoir ! On m'a promis une médaille, si je reste d'accord pour le coup de soleil. La nuit, je dors sous le lit. C'est plus prudent. | I can sit down! They've promised me a medal, as long as I still agree it was sunburn. At night I sleep under the bed. It's safer.
-- aldric {&JOSSE=0} Aldric était avec vous, cette nuit-là ? | Was Aldric with you, that night?
+- qui {&QUIJOS=0} Qui vous avait fait ça ? | Who did that to you?
+- aldric {&QUIJOS=1; &JOSSE=0} Aldric était avec vous, cette nuit-là ? | Was Aldric with you, that night?
 - . {} Sous un lit, au moins, c'est noir et vieux. | Under a bed, at least, it's black and old.

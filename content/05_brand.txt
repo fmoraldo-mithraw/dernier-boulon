@@ -13,13 +13,13 @@ Oui ? Je surveille. C'est un travail qui se voit peu. | Yes? I'm guarding. It's 
 - donne_faux {$DOSSIER=1; &FAUXDO=1; &FAUXDO:=2; $DOSSIER:=3; caps 400; xp 450} Voilà le dossier de Vasseur. [Le faux.] | Here's Vasseur's file. [The fake.]
 - dossier {$DOSSIER=0} Vous avez l'air d'un homme ambitieux. | You look like an ambitious man.
 - rappel {$DOSSIER=1; i%DOSSIER=0} Rappelez-moi, pour le dossier ? | Remind me about that file?
-- donne {i%DOSSIER>=1; $DOSSIER<3; take %DOSSIER 1; $DOSSIER:=3; caps 400; xp 300} Voilà le dossier de Vasseur. | Here's Vasseur's file.
+- donne {$DOSSIER=1; i%DOSSIER>=1; $DOSSIER<3; take %DOSSIER 1; $DOSSIER:=3; caps 400; xp 300} Voilà le dossier de Vasseur. | Here's Vasseur's file.
 - trop_tard {$DOSSIER=4} Vasseur a récupéré son dossier. | Vasseur got her file back.
 - coup {$DOSSIER=3; $PROG<10} Et maintenant, chef ? | What now, chief?
 - iris {$IRIS=1; $DOSSIER=3} Vous tenez le registre. Il y a une Iris Delmas en trop. | You keep the register. There's one Iris Delmas too many.
 - iris_non {$IRIS=1; $DOSSIER<3} Iris Delmas peut-elle sortir ? | Can Iris Delmas go outside?
 - bos {$BOS=1} Il y a des paladins en super-armure, là-haut. | There are paladins in power armor up there.
-- fiche {&ACCES=0; x(not (global_var($PLAN) == 2 or global_var($BOS) == 3 or global_var($BOS) == 8 or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19 or map_var(4) >= 1))} Il me faut un badge pour l'ascenseur. | I need a badge for the elevator.
+- fiche {&PASSE=1; &ACCES=0; x(not (global_var($PLAN) == 2 or global_var($BOS) == 3 or global_var($BOS) == 8 or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19 or map_var(4) >= 1))} Il me faut un badge pour l'ascenseur. | I need a badge for the elevator.
 - relais {&RELAIS=6} Le bunker de la Confrérie est tombé. Pour le compte de l'abri. | The Brotherhood bunker has fallen. On the Vault's account.
 - . {} Bonne surveillance. | Happy guarding.
 = dossier
@@ -93,7 +93,7 @@ Il n'y a plus rien à surveiller. Je surveille quand même. C'est une question d
 = tard
 Maintenant ? ... C'est m'apporter un parapluie après l'inondation. Voilà cinquante dollars. Je le lirai à la retraite : j'aime les romans dont je connais la fin. | Now? ... That's bringing me an umbrella after the flood. Here's fifty dollars. I'll read it when I retire: I like novels when I know how they end.
 - . {} Bonne lecture. | Enjoy the read.
-= fiche
+= fiche {&CERTIF=0?1}
 Un badge. Fiche d'entrée, trois cases. Un : un certificat de l'infirmerie, parce que vous venez de dehors et que dehors, ça s'attrape. Deux : un motif. Trois : quelqu'un pour répondre de vous. La case trois, c'est moi, et je ne réponds de personne gratuitement. | A badge. Entry form, three boxes. One: a certificate from the infirmary, because you come from outside and outside is catching. Two: a reason. Three: somebody to vouch for you. Box three is me, and I vouch for nobody free of charge.
 - fiche_non {&SANTE=0} Je n'ai pas de certificat. | I have no certificate.
 - badge {&SANTE>=1; $DOSSIER>=1} Votre dossier est aux archives. Niveau 2. Vous voyez le problème. | Your file is in the archives. Level 2. You see the problem.

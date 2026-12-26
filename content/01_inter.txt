@@ -6,7 +6,7 @@
 Un grésillement. "Livraison ? Personne n'a parlé de livraison. Mot de passe ?" | A crackle. "Delivery? Nobody mentioned a delivery. Password?"
 - entre {x((global_var($ONCE) bwand 536870912) != 0); $PORTE:=2; msg Le verrou de la trappe claque.^The lock on the hatch snaps open.} "Cuivre rouge." | "Red copper."
 - entre_r {i%TAG>=1; $PORTE:=2; msg Le verrou de la trappe claque.^The lock on the hatch snaps open.} "Ici R-1. La Grosse est morte. Je rapporte l'étiquette." | "R-1 reporting. Big Mama is dead. I'm returning the ear tag."
-~ entre/non 14 -10 {} "C'est pour le cuivre. Le caravanier est malade, il m'envoie." | "It's about the copper. The trader's sick, he sent me."
+~ entre/non 14 -10 {x(&CUIVRE >= 1 or global_var($FERDI) >= 1)} "C'est pour le cuivre. Le caravanier est malade, il m'envoie." | "It's about the copper. The trader's sick, he sent me."
 ~ entre/non 12 -25 {} [Dévisser le boîtier et trouver le bon fil.] | [Unscrew the box and find the right wire.]
 - treize {x(critter_inven_obj(dude_obj, 0) == 0)} "Ici l'Abri 13. Je viens emprunter du sucre." | "Vault 13 here. I've come to borrow some sugar."
 - qui {} "Qui est là ?" | "Who's there?"
