@@ -11,7 +11,7 @@ public static class Villages {
  static void House(Town t,string fam,int x0,int y0,int x1,int y1,int doorX,int doorY){ t.Clear(x0-1,y0-1,x1+2,y1+2); t.House(fam,x0,y0,x1,y1); if(doorY==y0&&fam=="brickworn") t.DoorAcross(doorX,y1,y0); else t.Door(doorX,doorY); if(doorY==y0||doorX==x0) t.Ways.Add((doorX,doorY,x0,y0,x1,y1)); }
  static void Fence(Town t,int x0,int x1,int y,int gap0,int gap1){ for(int x=x0;x<=x1;x++) if(x<gap0||x>gap1) t.Put(3,x%2==0?143:142,x,y); }
 
- public static Town VisAVis(){ var t=Ground("VISAVIS.MAP",21,58,103,new[]{(84,62,3),(84,144,3),(112,64,2),(112,142,2)},new[]{("Garden, DESRT11",100,70),("Garden, DESRT11",100,134),("Corral, DESRT11",138,80),("Corral, DESRT11",58,124)},true);   // the same woods and the same garden on each side of the road: they would hate to know
+ public static Town VisAVis(){ var t=Ground("VISAVIS.MAP",21,58,103,new[]{(84,62,3),(84,144,3),(112,64,2),(112,142,2)},new[]{("Garden, DESRT11",100,70),("Garden, DESRT11",100,134),("Corral, DESRT11",138,80),("Corral, DESRT11",58,124),("Shed, DESRT11 1",124,74),("Shed, DESRT11 1",126,134)},true);   // the same woods and the same garden on each side of the road: they would hate to know
   // even numbers to the north, odd numbers to the south, with the same three houses on both sides
   House(t,"brickworn",70,84,82,96,76,96); House(t,"patched",90,84,102,96,96,96); House(t,"shack",110,84,122,96,116,96);
   House(t,"brickworn",70,113,82,125,76,113); House(t,"patched",90,113,102,125,96,113); House(t,"shack",110,113,122,125,116,113);   // doors on the road side
@@ -27,14 +27,14 @@ public static class Villages {
   // the hall of merit
   House(t,"plaster",92,68,118,88,105,88); t.S(198,105,71); t.S(199,101,73); foreach(int y in new[]{77,80,83}) foreach(int x in new[]{97,101,109,113}) t.S(200,x,y); foreach(var (x,y) in new[]{(99,71),(111,71)}) t.S(141,x,y,0,false);
   House(t,"adobe",70,84,84,98,77,98); t.CopyBox("MODINN.MAP",0,96,94,102,98,74,90,o=>(o.Pid>>24)==3&&new[]{467,468,469,471,472,473,474,475,476,622}.Contains(o.Pid&0xffffff)); t.Put(0,151,79,86); t.Put(0,151,75,86); t.S(2323,82,90); t.S(222,71,86);
-  House(t,"adobe",124,86,138,98,131,98); t.S(684,134,87); t.S(684,134,89,1); t.S(4,128,92); t.S(666,129,91); t.Put(0,128,132,88);
+  House(t,"adobe",124,86,138,98,131,98); t.S(684,134,87); t.S(684,134,89,1); t.S(616,136,93); t.S(619,136,95); t.S(4,128,92); t.S(666,129,91); t.Put(0,128,132,88);
   House(t,"adobe",72,112,86,124,79,124); t.S(681,82,113); t.S(681,82,115,1); t.S(681,77,113); t.S(681,77,115,1); t.S(4,79,119); t.S(663,78,120);
   t.S(1416,112,95); House(t,"adobe",110,113,122,125,116,125); t.S(680,119,114); t.S(680,119,116,1); t.S(682,112,115); t.S(4,115,120); t.S(666,116,119); foreach(var (id,x,y) in new[]{(292,90,96),(292,121,111),(292,68,96),(3,99,94),(200,108,93)}) t.S(id,x,y);  // the avenue of Merit
   Bounty=t.S(1820,102,115); foreach(var (id,x,y) in new[]{(401,98,115),(402,99,117),(178,106,115),(222,105,117),(403,107,114)}) t.S(id,x,y); foreach(var (id,x,y) in new[]{(117,100,118),(118,103,119)}) t.S(id,x,y,0,false); t.S(141,102,116,0,false); t.S(450,95,94);
   t.S(286,60,113); t.S(206,55,116,0,false); t.S(612,58,117,0,false); t.S(298,104,60);
   return t; }
 
- public static Town Tollhouse(){ var t=Ground("PEAGE.MAP",47,56,103,new[]{(70,60,3),(140,70,3),(150,130,3),(62,132,2)},new[]{("Tent, DESERT7 2",90,80),("Tent, DESERT5",78,76),("Junk, DESERT7",126,86),("Corral, DESERT6",96,140),("Tent, DESRT10 1",104,66),("Tent, DESERT4",118,62),("Tent, DESRT10 4",94,60),("Junk, COAST9",136,78)},true);
+ public static Town Tollhouse(){ var t=Ground("PEAGE.MAP",47,56,103,new[]{(70,60,3),(140,70,3),(150,130,3),(62,132,2)},new[]{("Tent, DESERT7 2",90,80),("Tent, DESERT5",78,76),("Junk, DESERT7",126,86),("Corral, DESERT6",96,140),("Tent, DESRT10 1",104,66),("Tent, DESERT4",118,62),("Tent, DESRT10 4",94,60),("Junk, COAST9",136,78),("Shed, DESERT6",126,120)},true);
   House(t,"ware",96,112,112,126,102,112); t.S(2313,104,115); t.S(39,104,117); t.S(5,99,114); t.S(222,109,114); t.S(396,98,122); t.Put(0,188,110,118); t.Put(0,197,107,113); t.S(4,102,121); t.S(663,101,122);
   // the barrier across the road
   for(int y=92;y<=113;y++) if(y<101||y>104) t.Put(3,y%2==0?144:145,84,y); t.S(1,85,100); t.S(1,85,106); t.S(398,83,99); t.S(396,83,107); t.S(286,82,98); t.S(323,72,92); t.S(326,120,100);

@@ -32,7 +32,7 @@ public static class Quarters {
   Many(t,true,(383,118,116)); return t; }
 
  // ---- Loggerheads: the dead end where the road stops
- public static Town Zero(){ var t=Ground("ZERO.MAP",61,48,107,new[]{(70,64,3),(136,84,3),(130,132,3),(60,140,2),(112,70,2)},new[]{("Junk, DESERT7",120,122),("Rocks and bones, DESERT5",76,136),("2 tents, DESERT5",100,72),("2 tents, COAST12",96,140),("Junk, COAST9",58,126)},(40,103,104,103));   // no side, no house: tents
+ public static Town Zero(){ var t=Ground("ZERO.MAP",61,48,107,new[]{(70,64,3),(136,84,3),(130,132,3),(60,140,2),(112,70,2)},new[]{("Junk, DESERT7",120,122),("Rocks and bones, DESERT5",76,136),("2 tents, DESERT5",100,72),("2 tents, COAST12",96,140),("Junk, COAST9",58,126),("Shed, DESERT6",126,72)},(40,103,104,103));   // no side, no house: tents
   House(t,"brickworn",60,84,72,96,66,96); Fit(t,60,84,72,96,1); House(t,"patched",80,84,92,96,86,96); Fit(t,80,84,92,96,2); House(t,"brickworn",60,113,72,125,66,113); Fit(t,60,113,72,125,1); House(t,"patched",80,113,92,125,86,113); Fit(t,80,113,92,125,2);
   House(t,"plaster",112,92,126,106,112,99); Fit(t,112,92,126,106,0);   // number zero, right across the road
   Fence(t,42,94,103,60,64); Pen(t,98,114,110,124,104);                 // the fence stops, and so does the quarrel; the slaver's pen
@@ -52,6 +52,7 @@ public static class Quarters {
   // Narrow old streets in a ring, as in a suburb: an arched adobe door only fits a front wall, so every row of houses has its own street.
   var t=Ground("NEUFCENT.MAP",91,48,98,new[]{(70,56,2),(140,72,3),(152,118,3),(56,150,2)},new[]{("Garden, DESRT11",140,74),("Garden, COAST8",80,108),("Garden, MOUNTN6",104,108),("2 tents, DESERT5",100,64)},(28,98,158,98),(42,134,126,134),(42,98,42,134),(126,98,126,134)); Kind=null;   // the sidewalk starts at the doors
   int n=0; foreach(var (x,y) in new[]{(64,80),(84,80),(104,80),(124,80),(48,116),(68,116),(88,116),(108,116)}){ bool north=y<100; House(t,new[]{"brickworn","patched","brickworn","shack","patched","brickworn","shack","brickworn"}[n],x,y,x+12,y+12,x+6,y+12); Fit(t,x,y,x+12,y+12,n%4==3?1:0);
+   if(n%3==0){ t.S(309,x+10,y+6); t.S(325,x+9,y+9); }
    n++; }
   Many(t,true,(292,81,93),(292,101,93),(292,121,93),(292,65,129),(292,85,129),(292,105,129),(2310,80,86),(2311,104,122),(450,140,107),(604,138,120),(1,142,122)); Many(t,false,(666,137,118),(666,139,118),(663,137,122),(663,139,122));
   return t; }
@@ -59,7 +60,7 @@ public static class Quarters {
  // ---- the Brotherhood's bunker: a hut on the surface, two levels below, after the one of the Lost Hills
  public static readonly int[] Lift={H(100,93),H(101,89),H(101,89)}; public static List<MapObject> Lifts=new List<MapObject>(); public static MapObject Toaster;
  static void Wall(Town t,int x0,int y0,int x1,int y1){ var w=BuildingTemplates.DrawWall(t.M,t.E,T.Db,t.Styles.First(z=>z.Family=="base"),H(x0,y0),H(x1,y1),t.Styles); t.Log.Add("wall "+w.Done+" "+w.Message); }
- public static Town Bunker(){ var t=Ground("BUNKER.MAP",81,60,120,new[]{(66,70,3),(146,100,3),(120,146,3),(56,96,2)},new[]{("2 tents, DESERT5",128,94),("Tent, DESERT7 1",84,64),("Corral, DESERT6",104,138),("Junk, DESERT7",112,128)});
+ public static Town Bunker(){ var t=Ground("BUNKER.MAP",81,60,120,new[]{(66,70,3),(146,100,3),(120,146,3),(56,96,2)},new[]{("2 tents, DESERT5",128,94),("Tent, DESERT7 1",84,64),("Corral, DESERT6",104,138),("Junk, DESERT7",112,128),("Shed, MOUNTN6",104,68)});
   House(t,"base",92,82,108,96,100,96); Many(t,false,(141,100,90)); Lifts.Add(t.S(38,101,87)); t.S(286,87,116); Many(t,true,(292,88,100),(292,112,100),(401,111,90),(402,112,92),(396,90,92));
   // Tribute: the village that grew in the shade of the bunker and feeds it. Patched shacks, two small houses of worn brick, a pump, the gecko pen.
   House(t,"patched",116,104,128,116,122,116); Fit(t,116,104,128,116,2); House(t,"patched",70,78,82,90,76,90); Fit(t,70,78,82,90,2);
@@ -73,7 +74,7 @@ public static class Quarters {
   foreach(var (box,x,y,loot) in new[]{(188,114,74,new[]{(3,2),(39,60)}),(128,118,86,new[]{(17,2),(23,2),(36,200)}),(188,128,74,new[]{(15,2),(28,1),(39,60)}),(128,115,84,new[]{(12,2),(36,400)}),(128,117,80,new[]{(16,2),(24,2),(38,120)}),(128,122,79,new[]{(13,1),(14,8),(25,8),(26,6)}),(128,124,85,new[]{(40,10),(144,4),(17,1),(3,1)})}){ var o=t.Put(0,box,x,y); foreach(var (pid,n) in loot) t.Item(o,pid,n); Chests.Add(o); }
   Many(t,false,(533,78,80),(534,84,80)); Many(t,true,(542,74,75),(542,79,75),(543,87,80),(540,74,87));
   Many(t,true,(2321,118,74),(2321,124,74),(2323,127,80),(2323,127,86),(604,120,82),(401,114,88),(402,115,86),(178,114,76));
-  foreach(int x in new[]{76,82,88}) t.S(190,x-1,105); t.Put(0,188,73,120); t.Put(0,188,76,121); t.S(4,84,120); t.S(663,82,121);
+  foreach(int x in new[]{76,82,88}) t.S(190,x-1,105); Many(t,true,(616,87,110),(616,87,113),(619,87,116)); t.Put(0,188,73,120); t.Put(0,188,76,121); t.S(4,84,120); t.S(663,82,121);
   foreach(int x in new[]{96,102,108}) { t.S(604,x,113); foreach(int k in new[]{-1,1}){ t.S(666,x+k,111,0,false); t.S(663,x+k,115,0,false); } } Many(t,true,(682,93,107),(2320,98,106),(194,110,107),(5,92,121));
   Many(t,true,(591,118,109),(591,118,115),(15,126,109),(2323,127,117),(11,122,106)); t.Put(0,128,115,106);
   foreach(var (x,y) in new[]{(80,84),(101,84),(121,84),(80,114),(101,114),(121,114),(76,98),(90,98),(104,98),(118,98),(128,98)}) t.S(141,x,y,0,false);
@@ -90,11 +91,11 @@ public static class Quarters {
  static void Reach(Town t,params (int e,int from)[] levels){ foreach(var (e,from) in levels){ var b=CaveCheck.Blocked(t.M,e,T.Db); foreach(var o in t.M.Objects[e].Where(o=>BuildingTemplate.IsDoor(T.Db,o.Pid))) b.Remove(o.Tile); var w=new HashSet<int>(CaveCheck.Walk(from,b)); Console.WriteLine(t.M.Name+" e"+e+": "+w.Count+" hexes"); for(int y=50;y<146;y+=2){ var s=new System.Text.StringBuilder(y.ToString().PadLeft(4)+" "); for(int x=56;x<136;x+=1) s.Append(b.Contains(H(x,y))?'#':w.Contains(H(x,y))?'.':'?'); Console.WriteLine(s); } } }
  static void Shots(Town t,int e,string name,int x,int y){ Grid.Shot(t.M,e,"shots/"+name+".png",1900,1200,H(x,y),0.75f,false,10); }
  /// The Relay: an old station on the road from Lost Hills, where the Roadcutters open the Brotherhood's crates. Far from the valley.
- public static Town Relay(){ var t=Ground("RELAIS.MAP",97,60,110,new[]{(70,64,3),(140,80,3),(130,136,3),(60,140,2)},new[]{("Tent, DESRT10 4",98,90),("Tent, DESERT7 4",110,84),("Tent, DESRT10 1",100,76),("Junk, COAST9",124,112),("Junk, DESERT7",92,118),("Rocks and bones, DESERT8",72,96)});
+ public static Town Relay(){ var t=Ground("RELAIS.MAP",97,60,110,new[]{(70,64,3),(140,80,3),(130,136,3),(60,140,2)},new[]{("Tent, DESRT10 4",98,90),("Tent, DESERT7 4",110,84),("Tent, DESRT10 1",100,76),("Junk, COAST9",124,112),("Junk, DESERT7",92,118),("Shed, MOUNTN6",128,92),("Rocks and bones, DESERT8",72,96)});
   House(t,"patched",112,96,124,108,112,102); Fit(t,112,96,124,108,2); Pen(t,80,106,92,118,86); Many(t,true,(383,100,110));
   return t; }
  /// The forward post: two tents, crates, a fence across the caravan road.
- public static Town Outpost(){ var t=Ground("AVANT.MAP",103,60,110,new[]{(70,64,2),(140,84,3),(128,138,2)},new[]{("Tent, DESERT5",98,88),("Tent, COAST10 1",112,88),("Junk, DESERT7",118,112)},(40,106,150,106));
+ public static Town Outpost(){ var t=Ground("AVANT.MAP",103,60,110,new[]{(70,64,2),(140,84,3),(128,138,2)},new[]{("Tent, DESERT5",98,88),("Tent, COAST10 1",112,88),("Shed, MOUNTN6",124,96),("Junk, DESERT7",118,112)},(40,106,150,106));
   Many(t,true,(401,108,96),(402,110,97),(396,94,96),(612,102,95),(4,98,93),(234,96,94),(234,99,91),(401,109,94),(402,112,95),(403,106,92),(398,92,93),(383,86,95),(157,104,97));
   return t; }
  public static void Run(){ Prog.Learn(); TownBuild.Street=Prog.Kit.Streets.Kinds().FirstOrDefault(k=>Prog.Kit.Streets.Best(k,0).Worn); var all=new[]{Rivets(),Zero(),NotYets(),Bunker(),NineHundred()}; for(int i=0;i<4;i++){ foreach(var l in all[i].Log.Where(l=>l.Contains("False")||l.StartsWith("door")||l.StartsWith("wall"))) Console.WriteLine(l); Shots(all[i],0,"q"+i,98,102); } Shots(all[4],0,"q6",98,102); Shots(all[3],1,"q4",100,98); Shots(all[3],2,"q5",100,98); Reach(all[4],(0,all[4].M.EnteringTile)); for(int i=0;i<3;i++) Reach(all[i],(0,all[i].M.EnteringTile)); Reach(all[3],(0,all[3].M.EnteringTile),(1,Lift[1]),(2,Lift[2])); }
