@@ -4,8 +4,11 @@ public static class Quarters {
  static int H(int x,int y)=>Town.H(x,y); static int Sq(int x,int y)=>BuildingGeometry.SquareOf(x,y);
  /// The kind of street of the next Ground, among those of ./build.sh streets; null for the old road of the valley. A place gets the ways it can afford: the highway for the towns along it, narrow worn streets for the ghouls' suburb, the paved lanes of Vault City (Town.Paths) for Providence, bare ground for the Not-Yets.
  static string Kind=null;
+ /// Trodden earth for the poorest places: lanes of bare sand between rough ground (hexes x0,y0,x1,y1). Set before Ground, which uses it once.
+ static (int x0,int y0,int x1,int y1)[] Trail=null;
+ public static HashSet<int> Trails((int x0,int y0,int x1,int y1)[] lanes){ var set=new HashSet<int>(); foreach(var l in lanes) for(int y=l.y0;y<=l.y1;y++) for(int x=l.x0;x<=l.x1;x++) set.Add(Sq(x,y)); return set; }
  static Town Ground(string map,int seed,int sx,int sy,(int x,int y,int r)[] woods,(string label,int x,int y)[] lots,params (int x0,int y0,int x1,int y1)[] streets){
-  var kit=Prog.Kit; var plan=EncounterPlanner.Make(kit,new EncounterWish{Terrain="Desert",Map="DESERT3",Seed=seed,Lots=0,Small=0,Woods=0,Rough=28}); plan.Start=H(sx,sy); foreach(var w in woods) plan.PaintWoods(Sq(w.x,w.y),w.r,true);
+  var kit=Prog.Kit; var plan=EncounterPlanner.Make(kit,new EncounterWish{Terrain="Desert",Map="DESERT3",Seed=seed,Lots=0,Small=0,Woods=0,Rough=Trail!=null?46:28}); plan.Start=H(sx,sy); if(Trail!=null){ plan.Trails=Trails(Trail); Trail=null; } foreach(var w in woods) plan.PaintWoods(Sq(w.x,w.y),w.r,true);
   foreach(var (label,x,y) in lots){ int s=Sq(x,y); var l=kit.Lots.Concat(kit.Small).First(z=>z.Label==label); string why=plan.Problem(l,s%100,s/100); if(why!=null) Console.WriteLine("LOT "+map+" "+label+": "+why); plan.Lots.Add(new EncounterPlan.Spot{Lot=l,X=s%100,Y=s/100}); }
   foreach(var s in streets) plan.Streets.Add((Kind??TownBuild.Street,Sq(s.x0,s.y0),Sq(s.x1,s.y1)));
   var m=EncounterBuilder.Build(kit,plan,map,out string rep); m.Name=map; var t=new Town{M=m}; t.Log.Add(rep); m.GlobalVars.Clear(); m.GlobalVars.AddRange(new int[8]); return t; }
@@ -41,7 +44,7 @@ public static class Quarters {
 
  // ---- Providence: behind the hill
  public static MapObject Bones, Hatch, ArmoryDoor; public static List<MapObject> Chests=new List<MapObject>();
- public static Town NotYets(){ var t=Ground("PASENC.MAP",71,88,142,new[]{(60,100,3),(146,92,3),(120,140,2),(80,58,2)},new[]{("2 tents, DESERT5",68,112),("Rocks and bones, DESERT8",112,124),("2 tents, COAST12",86,128),("Shed, DESRT11 1",80,70),("Junk, DESERT7",104,146)});   // nothing grows behind the hill
+ public static Town NotYets(){ Trail=new[]{(60,92,132,95),(100,85,103,91),(96,96,99,112),(96,104,117,107)}; var t=Ground("PASENC.MAP",71,88,142,new[]{(60,100,3),(146,92,3),(120,140,2),(80,58,2)},new[]{("2 tents, DESERT5",68,112),("Rocks and bones, DESERT8",112,124),("2 tents, COAST12",86,128),("Shed, DESRT11 1",80,70),("Junk, DESERT7",104,146)});   // nothing grows behind the hill
   House(t,"ware",94,70,110,84,102,84); Many(t,true,(222,97,73),(401,100,72),(402,103,72),(178,106,73),(403,107,77),(220,97,78));   // the reserve, shut for eleven years
   House(t,"shack",70,78,82,90,76,90); Fit(t,70,78,82,90,2); House(t,"shack",118,78,130,90,124,90); Fit(t,118,78,130,90,2); House(t,"patched",118,100,130,112,118,106); Fit(t,118,100,130,112,2);
   Bones=t.S(890,102,94,0,false); Many(t,true,(298,92,140),(450,86,112),(5,99,88),(398,107,88),(326,94,118)); Many(t,false,(612,96,104),(82,110,100),(84,84,100),(105,90,96));
@@ -60,7 +63,7 @@ public static class Quarters {
  // ---- the Brotherhood's bunker: a hut on the surface, two levels below, after the one of the Lost Hills
  public static readonly int[] Lift={H(100,93),H(101,89),H(101,89)}; public static List<MapObject> Lifts=new List<MapObject>(); public static MapObject Toaster;
  static void Wall(Town t,int x0,int y0,int x1,int y1){ var w=BuildingTemplates.DrawWall(t.M,t.E,T.Db,t.Styles.First(z=>z.Family=="base"),H(x0,y0),H(x1,y1),t.Styles); t.Log.Add("wall "+w.Done+" "+w.Message); }
- public static Town Bunker(){ var t=Ground("BUNKER.MAP",81,60,120,new[]{(66,70,3),(146,100,3),(120,146,3),(56,96,2)},new[]{("2 tents, DESERT5",128,94),("Tent, DESERT7 1",84,64),("Corral, DESERT6",104,138),("Junk, DESERT7",112,128),("Shed, DESRT11 1",104,68),("Garden, DESRT11",140,72),("Garden, COAST8",62,112)});
+ public static Town Bunker(){ Trail=new[]{(60,118,101,121),(98,97,101,121),(86,97,112,100),(74,91,77,100),(74,97,98,100),(102,118,123,121),(120,117,123,121)}; var t=Ground("BUNKER.MAP",81,60,120,new[]{(66,70,3),(146,100,3),(120,146,3),(56,96,2)},new[]{("2 tents, DESERT5",128,94),("Tent, DESERT7 1",84,64),("Corral, DESERT6",104,138),("Junk, DESERT7",112,128),("Shed, DESRT11 1",104,68),("Garden, DESRT11",140,72),("Garden, COAST8",62,112)});
   House(t,"base",92,82,108,96,100,96); Many(t,false,(141,100,90)); Lifts.Add(t.S(38,101,87)); t.S(286,87,116); Many(t,true,(292,88,100),(292,112,100),(401,111,90),(402,112,92),(396,90,92));
   // Tribute: the village that grew in the shade of the bunker and feeds it. Patched shacks, two small houses of worn brick, a pump, the gecko pen.
   House(t,"patched",116,104,128,116,122,116); t.S(612,132,102,0,false); Many(t,true,(234,130,103),(234,134,104),(398,136,100)); Fit(t,116,104,128,116,2); House(t,"patched",70,78,82,90,76,90); Fit(t,70,78,82,90,2);
