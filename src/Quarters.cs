@@ -8,7 +8,7 @@ public static class Quarters {
  static (int x0,int y0,int x1,int y1)[] Trail=null;
  public static HashSet<int> Trails((int x0,int y0,int x1,int y1)[] lanes){ var set=new HashSet<int>(); foreach(var l in lanes) for(int y=l.y0;y<=l.y1;y++) for(int x=l.x0;x<=l.x1;x++) set.Add(Sq(x,y)); return set; }
  static Town Ground(string map,int seed,int sx,int sy,(int x,int y,int r)[] woods,(string label,int x,int y)[] lots,params (int x0,int y0,int x1,int y1)[] streets){
-  var kit=Prog.Kit; var plan=EncounterPlanner.Make(kit,new EncounterWish{Terrain="Desert",Map="DESERT3",Seed=seed,Lots=0,Small=0,Woods=0,Rough=Trail!=null?46:28}); plan.Start=H(sx,sy); if(Trail!=null){ plan.Trails=Trails(Trail); Trail=null; } foreach(var w in woods) plan.PaintWoods(Sq(w.x,w.y),w.r,true);
+  var kit=Prog.Kit; var plan=EncounterPlanner.Make(kit,new EncounterWish{Terrain="Desert",Map="DESERT3",Seed=seed,Lots=0,Small=0,Woods=0,Rough=Trail!=null?35:28}); plan.Start=H(sx,sy); if(Trail!=null){ plan.Trails=Trails(Trail); Trail=null; } foreach(var w in woods) plan.PaintWoods(Sq(w.x,w.y),w.r,true);
   foreach(var (label,x,y) in lots){ int s=Sq(x,y); var l=kit.Lots.Concat(kit.Small).First(z=>z.Label==label); string why=plan.Problem(l,s%100,s/100); if(why!=null) Console.WriteLine("LOT "+map+" "+label+": "+why); plan.Lots.Add(new EncounterPlan.Spot{Lot=l,X=s%100,Y=s/100}); }
   foreach(var s in streets) plan.Streets.Add((Kind??TownBuild.Street,Sq(s.x0,s.y0),Sq(s.x1,s.y1)));
   var m=EncounterBuilder.Build(kit,plan,map,out string rep); m.Name=map; var t=new Town{M=m}; t.Log.Add(rep); m.GlobalVars.Clear(); m.GlobalVars.AddRange(new int[8]); return t; }

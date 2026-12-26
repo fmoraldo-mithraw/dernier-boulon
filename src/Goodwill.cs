@@ -4,7 +4,7 @@ public static class Goodwill {
  static int H(int x,int y)=>Town.H(x,y); static int Sq(int x,int y)=>BuildingGeometry.SquareOf(x,y);
  public static List<MapObject> Crosses=new List<MapObject>(), Mounds=new List<MapObject>();
  public static Town Build(){
-  var kit=Prog.Kit; var plan=EncounterPlanner.Make(kit,new EncounterWish{Terrain="Desert",Map="DESERT3",Seed=11,Lots=0,Small=0,Woods=0,Rough=46}); plan.Start=H(60,104); plan.Trails=Quarters.Trails(new[]{(58,89,112,91),(58,89,61,106),(98,83,101,88),(94,89,97,108),(94,102,121,105)});
+  var kit=Prog.Kit; var plan=EncounterPlanner.Make(kit,new EncounterWish{Terrain="Desert",Map="DESERT3",Seed=11,Lots=0,Small=0,Woods=0,Rough=35}); plan.Start=H(60,104); plan.Trails=Quarters.Trails(new[]{(58,89,112,91),(58,89,61,106),(98,83,101,88),(94,89,97,108),(94,102,121,105)});
   void Wood(int x,int y,int r)=>plan.PaintWoods(Sq(x,y),r,true); Wood(70,56,3); Wood(150,96,3); Wood(144,120,3); Wood(66,142,2); Wood(96,48,3); Wood(100,152,3);
   EncounterPlan.Spot Lot(string label,int x,int y){ int s=Sq(x,y); var l=Prog.Kit.Lots.Concat(Prog.Kit.Small).First(z=>z.Label==label); return new EncounterPlan.Spot{Lot=l,X=s%100,Y=s/100}; }
   foreach(var (l,x,y) in new[]{("Garden, DESRT11",128,72),("Garden, COAST9 3",56,118),("Shed, DESRT11 1",70,132)}){ var sp=Lot(l,x,y); string why=plan.Problem(sp.Lot,sp.X,sp.Y); if(why!=null) Console.WriteLine("LOT "+why); plan.Lots.Add(sp); }
