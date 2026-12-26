@@ -11,7 +11,9 @@ public class Town {
    var doors=M.Objects[e].Where(d=>d.Tile>=0&&BuildingTemplate.IsDoor(Db,d.Pid)&&BuildingGeometry.Hy(d.Tile)==y0).Select(d=>BuildingGeometry.Hx(d.Tile)).Where(dx=>dx>x0&&dx<x1).ToList(); if(doors.Count>0||Ways.Any(w=>w.y==y0&&w.x>x0&&w.x<x1&&w.y0==y0&&w.x0==x0)) continue;   // a house entered through its far wall keeps its furniture where it was: moving it shut Josette in
    foreach(var o in M.Objects[e].ToList()){ int type=o.Pid>>24; if((type!=2&&type!=0)||o.Tile<0||BuildingTemplate.IsDoor(Db,o.Pid)) continue;
    int x=BuildingGeometry.Hx(o.Tile),y=BuildingGeometry.Hy(o.Tile),id=o.Pid&0xffffff; if(x<=x0||x>=x1) continue;
-         if(y==y0+1||(y==y0+3&&type==2&&(id==680||id==681))){ o.Tile=H(x,y-1); n++; } } }
+         // Only what was seen to sit right on the wall row: beds, mattresses, stoves, lockers and chests. Shelves and bookcases are deeper: on that row they sink into the wall.
+   bool flat=type==2?(id==680||id==681||id==682||id==683||id==206):(id==188||id==128); if(!flat) continue;
+   if(y==y0+1||(y==y0+3&&type==2&&(id==680||id==681))){ o.Tile=H(x,y-1); n++; } } }
   Log.Add("snug "+n); return n; }
  public BuildingEdit House(string fam,int x0,int y0,int x1,int y1){ Rooms.Add((E,x0,y0,x1,y1,fam)); var s=Styles.First(z=>z.Family==fam); var r=s.Stamp(M,E,Db,x0,y0,x1,y1); Log.Add($"{fam} at {r.X0},{r.Y0} {r.W}x{r.H}: {r.Message}"); return r; }
  /// Paved lanes as in Vault City, three squares wide, with their kerbs and corners. The tiles are those of VCTYDWTN.MAP (./build.sh tiles VCTYDWTN.MAP 0): lane 2274, kerbs 2263 to 2265 and 2268, outer corners 2262, 2266, 2267, 2269, inner corners 2270 to 2273.
