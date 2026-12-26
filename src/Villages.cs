@@ -18,7 +18,7 @@ public static class Villages {
   foreach(int y in new[]{0,29}){ t.S(680,79,85+y); t.S(4,74,89+y); t.S(663,72,90+y); t.Put(0,128,75,85+y); t.S(681,97,85+y); t.S(681,97,87+y,1); t.S(683,100,85+y); t.S(3,97,91+y); t.S(681,119,85+y); t.S(4,113,91+y); t.S(666,114,90+y); t.Put(0,188,116,85+y); }
   Fence(t,64,128,103,93,98);
   foreach(var (id,x,y) in new[]{(98,0,0)}) {} foreach(var (id,x,y) in new[]{(82,72,102),(84,80,105),(278,88,102),(280,104,105),(85,112,102),(86,120,105),(279,100,102)}) t.S(id,x,y,0,false);
-  t.S(398,86,105); t.S(396,107,101); t.S(298,136,97); t.S(292,86,98); t.S(292,106,109); Letters1=t.S(596,92,99); Letters2=t.S(596,92,108); t.S(383,136,103);
+  t.S(398,86,105); t.S(396,107,101); t.S(298,136,97); t.S(292,86,98); t.S(292,106,109); Letters1=t.S(596,92,99); Letters2=t.S(596,92,108); t.S(383,132,103);
   return t; }
 
  public static Town Providence(){ var t=Ground("PROVID.MAP",33,50,103,new[]{(66,60,3),(150,100,4),(50,120,2),(100,158,3)},new[]{("Garden, DESRT11",76,70),("Garden, COAST9 3",98,118),("Garden, DESERT9",90,142),("Garden, COAST9 1",118,140)},false);   // gardens everywhere: nobody here has ever had to eat them

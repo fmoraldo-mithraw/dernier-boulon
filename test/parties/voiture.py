@@ -6,7 +6,7 @@ CAR,TRUNK=33555441,455
 def cars(pid=CAR):
     t=cmd(f'find {pid}',wait=.3); return [(int(a),int(b)) for a,b in re.findall(r'tile (\d+) elev (\d+)',t)]
 def world(): cmd('monde',wait=.3); m=re.findall(r'monde (\d) en voiture (\d) voiture a (-?\d+)',log()); return tuple(map(int,m[-1]))
-def enter(no): cmd(f'entre {no}',wait=3.5)
+def enter(no): cmd(f'entre {no}',wait=3.5); where()
 if __name__=='__main__':
     new(); cmd('setg 680 3','setg 684 2','stat 6 9','setg 18 1','setg 633 -1'); cmd('coffre'); cmd('car',wait=3); test(world()[:2]==(1,1),'sur la carte du monde, en voiture')
     for name,no,start,car,outs in PART:

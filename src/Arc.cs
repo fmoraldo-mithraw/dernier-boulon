@@ -858,7 +858,7 @@ public static partial class Make {
   // The Rivets: three men to a shack, a family next door, and the last house on the left empty: its tenant is in the graveyard, or on a skewer.
   Man(q[0],"BORIVE",TEAM,(82,62,"nmbrlp"),(84,65,"nmpeas"),(80,79,"nmpeas"),(106,75,"nmbrlp"),(107,78,"nmpeas"),(98,104,"nmoldd")); Woman(q[0],"BORIVF",TEAM,(82,81,"nfpeas"),(108,74,"nfbrlp")); Kids(q[0],TEAM,(84,82),(97,90),(99,92)); P(q[0],65,72,100,"BOCLOVI","nmbpea",TEAM); P(q[0],66,117,134,"BOROSAL","nfbrlp",TEAM); Beasts(q[0],DOG,(110,75));
   // Loggerheads: the same on both sides. A family, then an empty house (Odette's, Denis's: they are in the slaver's pen), then somebody alone.
-  Woman(v[0],"BOPAIR",VILLAGE,(75,90,"nfpeas"),(77,92,"nfbrlp"),(100,75,"nfpeas"),(108,99,"nfbrlp")); Man(v[0],"BOIMPA",VILLAGE,(75,119,"nmpeas"),(77,121,"nmbrlp"),(100,138,"nmpeas"),(104,109,"nmoldd")); P(v[0],65,78,120,"BOANICE","nmbpea"); P(v[0],66,116,91,"BOLEONI","nfbrlp"); P(v[0],64,138,103,"BOPERPE","nfpeas"); Kids(v[0],VILLAGE,(78,90),(78,118),(96,103),(95,105)); Beasts(v[0],DOG,(100,104));
+  Woman(v[0],"BOPAIR",VILLAGE,(75,90,"nfpeas"),(77,92,"nfbrlp"),(100,75,"nfpeas"),(108,99,"nfbrlp")); Man(v[0],"BOIMPA",VILLAGE,(75,119,"nmpeas"),(77,121,"nmbrlp"),(100,138,"nmpeas"),(104,109,"nmoldd")); P(v[0],65,78,120,"BOANICE","nmbpea"); P(v[0],66,116,91,"BOLEONI","nfbrlp"); P(v[0],64,133,105,"BOPERPE","nfpeas"); Kids(v[0],VILLAGE,(78,90),(78,118),(96,103),(95,105)); Beasts(v[0],DOG,(100,104));
   // The Zero: a couple, a family of three, two houses nobody wanted.
   Man(q[1],"BOZERO",VILLAGE,(85,91,"nmpeas"),(65,119,"nmbpea")); Woman(q[1],"BOZERO",VILLAGE,(87,92,"nfpeas"),(67,121,"nfbrlp")); Kids(q[1],VILLAGE,(68,118)); P(q[1],63,84,94,"BOGEDEO","nmoldd"); foreach(var (x,y,a,who) in new[]{(92,99,"nmbrlp","BOCASIM"),(95,100,"nmpeas","BOCORDE"),(94,97,"nmlthr","BOCORDE")}){ var o=Person(q[1],0,q[1].M.EnteringTile,65,x,y,4,236,who); Look(o,a); Hold(q[1],o,5); } Beasts(q[1],DOG,(76,107));
   // Providence: the hall is full, three men share a house, and the house of Lazare, who was driven out, stays empty.
@@ -919,9 +919,9 @@ public static partial class Make {
   Sign(home,203,56,97); Set(home,(1,61,96),(7,54,97),(323,55,90));                                   // the guard's fire, the factory's truck
   Sign(be,202,58,100); Set(be,(410,54,110),(257,62,100));                                              // a car nobody came back for
   Sign(v[0],203,62,98); Sign(v[0],204,62,108); Who(v[0],66,64,99,"BOPAIR","nfpeas",VILLAGE); Who(v[0],65,64,107,"BOIMPA","nmpeas",VILLAGE);   // one welcome on each side of the fence
-  Sign(v[1],202,54,97); Set(v[1],(250,51,98),(250,51,107)); Who(v[1],65,52,101,"BOPROVH","nmfatt",VILLAGE);   // two lamps for a gate
+  Sign(v[1],202,54,97); Set(v[1],(250,51,98),(250,51,107)); Who(v[1],65,58,99,"BOPROVH","nmfatt",VILLAGE);   // two lamps for a gate
   Sign(v[2],201,58,110); Set(v[2],(228,52,114),(224,66,116),(7,60,113)); { var o=Person(v[2],0,v[2].M.EnteringTile,71,61,110,3,RAIDER,"BOPARK"); Look(o,"hmlthr"); Dress(v[2],o); Hold(v[2],o,7); } Who(v[2],66,82,106,"BOURSUL","nfbrlp",VILLAGE);   // the car park of the Tollhouse
-  Sign(q[0],203,94,48); Sign(q[0],203,91,144); Set(q[0],(1,106,50),(7,107,52),(368,92,52));
+  Sign(q[0],203,94,48); Sign(q[0],203,94,137); Set(q[0],(1,106,50),(7,107,52),(368,92,52));
   Sign(q[1],205,52,110); Set(q[1],(101,50,112),(101,55,111),(368,57,113));
   Sign(q[2],205,92,138); Sign(q[2],205,62,89); Who(q[2],65,64,97,"BOPASE","nmoldd",VILLAGE); Set(q[2],(1,84,138)); Who(q[2],65,95,136,"BOPASE","nmpeas",VILLAGE); Who(q[2],66,97,133,"BOPASE","nfbrlp",VILLAGE);   // the end of the line
   Sign(q[3],201,50,113); foreach(var (x,y,r) in new[]{(88,78,5),(112,78,1),(88,100,4),(112,100,2)}){ q[3].E=0; var o=q[3].Put(1,470,x,y,r,false); o.Data[6]=236; q[3].M.AttachObjectScript(o,Index["BOTOUR"]); }   // the turrets of the Brotherhood, on its side in a fight
