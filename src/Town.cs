@@ -3,7 +3,15 @@ public class Town {
  public FalloutMap M; public int E=0; public ProtoDatabase Db=T.Db; public List<BuildingTemplate> Styles=Prog.Styles; public EncounterKit Kit=Prog.Kit; public HashSet<MapObject> Mine=new HashSet<MapObject>();
  public static int H(int x,int y)=>BuildingGeometry.Tile(x,y);
  public List<string> Log=new List<string>();
- public BuildingEdit House(string fam,int x0,int y0,int x1,int y1){ var s=Styles.First(z=>z.Family==fam); var r=s.Stamp(M,E,Db,x0,y0,x1,y1); Log.Add($"{fam} at {r.X0},{r.Y0} {r.W}x{r.H}: {r.Message}"); return r; }
+ /// Every house stamped, with its level: Snug uses them.
+ public List<(int e,int x0,int y0,int x1,int y1)> Rooms=new List<(int,int,int,int,int)>();
+ /// Furniture meant for the far wall stands on the row of that wall itself. One row in front (y0+1) a strip of floor shows behind it:
+ /// Fabien's "a square is always missing". So whatever was put at y0+1 moves back one row, and the foot of a two-part bed follows.
+ public int Snug(){ int n=0; foreach(var (e,x0,y0,x1,y1) in Rooms) foreach(var o in M.Objects[e].ToList()){ int type=o.Pid>>24; if((type!=2&&type!=0)||o.Tile<0||BuildingTemplate.IsDoor(Db,o.Pid)) continue;
+   int x=BuildingGeometry.Hx(o.Tile),y=BuildingGeometry.Hy(o.Tile),id=o.Pid&0xffffff; if(x<=x0||x>=x1) continue;
+   if(y==y0+1||(y==y0+3&&type==2&&(id==680||id==681))){ o.Tile=H(x,y-1); n++; } }
+  Log.Add("snug "+n); return n; }
+ public BuildingEdit House(string fam,int x0,int y0,int x1,int y1){ Rooms.Add((E,x0,y0,x1,y1)); var s=Styles.First(z=>z.Family==fam); var r=s.Stamp(M,E,Db,x0,y0,x1,y1); Log.Add($"{fam} at {r.X0},{r.Y0} {r.W}x{r.H}: {r.Message}"); return r; }
  /// Paved lanes as in Vault City, three squares wide, with their kerbs and corners. The tiles are those of VCTYDWTN.MAP (./build.sh tiles VCTYDWTN.MAP 0): lane 2274, kerbs 2263 to 2265 and 2268, outer corners 2262, 2266, 2267, 2269, inner corners 2270 to 2273.
  public void Paths(params (int x0,int y0,int x1,int y1)[] lanes){ var p=new HashSet<(int,int)>(); foreach(var l in lanes) for(int sy=l.y0/2;sy<=l.y1/2;sy++) for(int sx=l.x0/2;sx<=l.x1/2;sx++) if(sx>=0&&sx<100&&sy>=0&&sy<100) p.Add((sx,sy));
   void Set(int sx,int sy,int tile){ if(sx<0||sx>=100||sy<0||sy>=100) return; int q=sy*100+(99-sx); M.Tiles[E][q]=(M.Tiles[E][q]&0xFFFF0000u)|(uint)tile; }
