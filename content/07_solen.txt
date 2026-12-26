@@ -12,7 +12,8 @@ Ah, c'est vous. Vous tenez encore debout, c'est très bien, je n'en demande pas 
 + accueil,retour
 - plasma {$SOLE=1; &BAUME=0} Un homme a eu le dos brûlé par un tir de plasma, et personne n'arrive à le soigner. | A man's back was burned by a plasma shot, and nobody can heal it.
 - soin {c>=50; caps -50; heal} Soignez-moi, s'il vous plaît. [50 dollars] | Patch me up, please. [$50]
-- aero {x(&TOUXJO >= 1 or global_var($JOS) >= 1); $PROG>=1; $JOS<2; &SOLAVO=0} Au village, une vieille dame n'arrête pas de tousser. C'est vous ? | In the village, there's an old lady who never stops coughing. Is that you?
+- aero {&AEROS>=1; $JOS<2; &SOLAVO=0} Josette tousse à cause d'un produit que l'abri diffuse chez elle. Vous le saviez ? | Josette is coughing because of something the Vault releases in her house. Did you know?
+- quinte {&TOUXJO>=1; &AEROS=0; $JOS<2; &SOLAVO=0} Au village, une vieille dame tousse sans arrêt. Qu'est-ce que ça peut être ? | In the village, there's an old lady who never stops coughing. What could it be?
 - aero2 {$JOS<2; &SOLAVO=1} Le remède contre la toux de Josette, vous l'avez toujours ? | The remedy for Josette's cough, do you still have it?
 - flacon {$JOS>=2; i%REMEDE=0; x(global_var($JOS) == 2 or (global_var($LAZ) >= 1 and global_var($LAZ) != 3 and global_var($LAZ) != 5))} Il me faudrait un autre flacon de remède. | I need another bottle of the remedy.
 - josette {$JOS=3} Josette est guérie. | Josette is cured.
@@ -31,6 +32,15 @@ Je soigne les gens d'en bas, et je compte les malades d'en haut, sans avoir le d
 Elle ouvre la bouche, puis la referme, et elle regarde la chaise vide en face d'elle. "On ne me l'avait jamais demandé. Je crois que j'ai mal au dos depuis l'hiver 2235. Je vais noter ça quelque part. Merci. Excusez-moi, je ne sais pas très bien quoi répondre à cette question." | She opens her mouth, closes it again, and looks at the empty chair across from her. "Nobody has ever asked me that. I think my back has been hurting since the winter of 2235. I'm going to write that down somewhere. Thank you. I'm sorry, I don't really know how to answer that question."
 - retour {} Asseyez-vous cinq minutes. Je surveille la porte. | Sit down for five minutes. I'll watch the door.
 - . {} Je vous laisse vous reposer, alors. | Then I'll let you get some rest.
+= quinte
+"Une toux sèche, plus forte le soir, avec à peu près quatre cents quintes par jour ? Il lui faudrait du repos et de l'eau chaude." Elle a répondu très vite, sans lever les yeux. Puis elle tire une compresse sur le cahier ouvert devant elle, mais la compresse est trop petite. | "A dry cough, worse in the evening, about four hundred fits a day? She'd need rest and hot water." She answered very quickly, without looking up. Then she pulls a gauze pad over the notebook that's open in front of her, but the pad is too small.
+- aero {&AEROS=0?1} Je ne vous ai pas dit combien de fois elle toussait. | I never told you how many times she coughs.
+- cahier {} [Soulever la compresse et lire le cahier.] | [Lift the gauze pad and read the notebook.]
+- retour {} Du repos et de l'eau chaude. Je lui dirai. | Rest and hot water. I'll tell her.
+= cahier {&AEROS=0?1}
+La page est couverte de bâtons, rangés par cinq, un jour par ligne, depuis le 3 mars. En haut, d'une écriture soignée : "Aérosol 12. Sujet : Josette, Dernier Boulon. Témoin : son chien." Solène te laisse lire jusqu'au bout. Elle n'essaie pas de reprendre le cahier. | The page is covered with tally marks, in groups of five, one line per day, since March 3. At the top, in neat handwriting: "Aerosol 12. Subject: Josette, Last Bolt. Control: her dog." Solène lets you read to the end. She doesn't try to take the notebook back.
+- aero {} C'est donc l'abri qui la fait tousser. | So it's the Vault that's making her cough.
+- . {} [Reposer la compresse et sortir.] | [Put the gauze pad back and leave.]
 = aero {$JOS=0?1; &SOLAVO=0?1}
 C'est l'aérosol 12. On le diffuse chez elle, et elle tousse depuis le 3 mars, à peu près quatre cents fois par jour. C'est moi qui compte. Le soir, j'ai mal à la gorge pour elle. On compare avec son chien, qui n'y est pas sensible, et lui se porte très bien. Vous vouliez savoir si c'était nous. Eh bien oui, c'est nous. | Aerosol 12. We release it in her house, and she's been coughing since March 3, about four hundred times a day. I'm the one who counts. By evening my own throat hurts for her. We compare her with her dog, who isn't sensitive to it, and he's doing just fine. You wanted to know if it was us. Well, yes, it's us.
 ? {x(global_var($PROG) == 12 or global_var($PROG) == 16)} C'était l'aérosol 12. On le diffusait chez elle depuis le 3 mars, et c'est moi qui comptais ses quintes, quatre cents par jour. On a tout coupé en même temps que le programme, mais ce produit reste dans les poumons. Vous vouliez savoir si c'était nous. Eh bien oui, c'était nous. | It was Aerosol 12. We'd been releasing it in her house since March 3, and I was the one who counted, four hundred fits a day. We shut it all off along with the Program, but that stuff stays in the lungs. You wanted to know if it was us. Well, yes, it was us.
