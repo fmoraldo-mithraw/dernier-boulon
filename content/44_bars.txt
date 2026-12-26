@@ -6,6 +6,7 @@
 Bienvenue au Dernier Verre. On l'appelle comme ça parce que le premier est offert par personne. J'ai de la bière, de la gnôle, et une bouteille d'avant-guerre que je ne vends pas : je la montre. C'est mon enseigne. | Welcome to the Last Glass. Called that because nobody buys the first. I've got beer, rotgut, and one pre-War bottle I don't sell: I show it. It's my sign.
 = retour
 Le même ? Tu n'as rien pris la dernière fois, c'est facile à retenir. | Same again? You had nothing last time; easy to remember.
+% Et avec ça ? | What'll it be with that?
 + accueil,retour
 - becky {} Tu la prends où, ta gnôle ? | Where do you get your rotgut?
 - retour {barter 60} Voyons ce que tu sers. | Let's see what you pour.
@@ -58,15 +59,16 @@ Le Bicentenaire. J'ai ouvert en 2076, pour les deux cents ans du pays. Le pays a
 La même chose ? A mon âge, tout est la même chose. | The usual? At my age everything is the usual.
 ? {&PRADEL=1} Cent soixante-cinq dollars, un par an. Monsieur Pradel dit qu'il n'a que des tickets de rationnement. Il les a gardés. Ils sont périmés. Lui aussi, techniquement. | A hundred and sixty-five dollars, one per year. Mister Pradel says all he's got is ration stamps. He kept them. They've expired. So has he, technically.
 ? {&PRADEL=2} Il vient encore tous les soirs. Il commande debout, maintenant. | He still comes every night. He orders standing up now.
+% Quoi d'autre, Peaudouce ? On ne ferme pas. | What else, smoothskin? We don't close.
 + accueil,retour
 - retour {barter 60} Qu'est-ce que vous servez ? | What do you serve?
 - clients {} Vos clients ont l'air d'habitués. | Your customers look like regulars.
 - ardoise {&PRADEL=1; c>=165; caps -165} La tournée de Monsieur Pradel. Avec les intérêts. | Mister Pradel's round. With interest.
-- veille {} C'était comment, la veille ? | What was it like, the day before?
+- veille {} C'était comment, la veille de la guerre ? | What was it like, the day before the war?
 - . {} Plus tard. | Later.
 = clients
 Les mêmes depuis l'ouverture. Monsieur Pradel me doit une tournée depuis le 22 octobre 2077. Il dit qu'il a eu un empêchement le lendemain. Je note les intérêts. | Same ones since opening night. Mister Pradel has owed me a round since October 22, 2077. Says something came up the next day. I'm keeping track of the interest.
-- retour {&PRADEL=0; &PRADEL:=1} Combien, avec les intérêts ? | How much, with interest?
+- q1 {&PRADEL=0; &PRADEL:=1} Combien, avec les intérêts ? | How much, with interest?
 - retour {} Ca doit chiffrer. | That must add up.
 - . {} Bonne soirée. | Good evening.
 = veille
@@ -76,3 +78,7 @@ Le 22 ? Complet. On a dansé. Une dame a dit : "Demain, je commence un régime."
 = ardoise {&PRADEL:=2; xp 400; karma 10}
 Elle pose l'argent sur le comptoir. Elle décroche l'ardoise, crache dessus, frotte. Un siècle et demi s'en va d'un coup de manche. Au fond de la salle, un vieux monsieur se lève. "La même chose pour <monsieur^mademoiselle>", dit-il, et sa voix se casse. "Vous noterez." | She lays the money on the counter. She takes down the slate, spits on it, rubs. A century and a half goes in one swipe of the sleeve. At the back of the room an old gentleman gets to his feet. "The same for the <gentleman^young lady>," he says, and his voice cracks. "Put it on my tab."
 - . {} Sans intérêts. | No interest.
+= q1
+Cent soixante-cinq dollars, un par an. Monsieur Pradel dit qu'il n'a que des tickets de rationnement. Il les a gardés. Ils sont périmés. Lui aussi, techniquement. | A hundred and sixty-five dollars, one per year. Mister Pradel says all he's got is ration stamps. He kept them. They've expired. So has he, technically.
+- retour {} Autre chose. | Something else.
+- . {} Je m'en vais. | I'm off.

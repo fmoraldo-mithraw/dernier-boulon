@@ -20,6 +20,7 @@ Toujours pas de numéro ? Méfiez-vous. Les gens sans opinion finissent toujours
 ? {$CONH=2} C'est fait ! J'ai vu passer les plumes. Et le reçu ? Il me le faut, pour l'école : c'est la leçon de calcul. | It's done! I saw the feathers go by. And the receipt? I need it for the school: it's their arithmetic lesson.
 ? {x(global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)} Il paraît qu'un abri nous montait contre les Impairs, et qu'il a fermé. Dix ans qu'on se débrouille sans lui. Pas même une médaille. | They say a Vault was setting us against the Odds, and it's closed. Ten years we've managed without it. Not so much as a medal.
 ? {$PROG=17} Tout le monde a entendu, dans les poutres : un abri nous montait contre les Impairs. On est venu me demander si c'était vrai. J'ai dit oui, et que les Impairs le savaient depuis le début. Tout est rentré dans l'ordre. | Everybody heard it, in the beams: a Vault was setting us against the Odds. People came and asked me if it was true. I said yes, and that the Odds had known all along. Everything's back to normal.
+% Quoi encore ? Et restez au milieu. | What now? And stay in the middle.
 + accueil,retour
 - rancon {&VUODET=1; $CAGE=1; &RANCPA=0} Odette est en cage. C'est vous qui l'avez laissé vendre. | Odette's in a cage. You let her be sold.
 - pourquoi {} Pourquoi cette haine ? | Why all the hatred?
@@ -56,7 +57,7 @@ Un ami. C'est marqué. Si vous le trouvez, remerciez-le. | A friend. It says so.
 = sait
 Elle regarde par-dessus son épaule. "Vous croyez que je ne reconnais pas son écriture ? Mais les semaines sans lettre, les gens viennent me demander pourquoi le toit fuit." | She glances over her shoulder. "You think I don't recognize his handwriting? But on weeks without a letter, people come and ask me why the roof leaks."
 - sait2 {} Alors vous saviez ? | So you knew?
-- . {} Et pourquoi il fuit ? | And why does it leak?
+- . {} Réparez le toit. | Fix the roof.
 = sait2
 Ecoutez. Sans les Impairs, je suis une dame qui crie sur une route. Avec les Impairs, je suis un rempart. Alors, taisez-vous, ou trouvez-moi un meilleur ennemi. | Listen. Without the Odds, I'm a lady shouting on a road. With the Odds, I'm a bulwark. So keep quiet, or find me a better enemy.
 - ennemi {$MANNE>=1; $VIS=0} J'en ai un : Providence. Ils vous revendent tout au triple. | I've got one: Providence. They sell you everything at triple the price.
@@ -89,7 +90,7 @@ Vous saviez qu'à Providence, ils numérotent leurs maisons en chiffres romains 
 - . {} Pourvu que Providence tienne bon. | Let's hope Providence holds out.
 = serein
 Les Impairs ? Des gens charmants. Ils ont pris mes poules. Elles avaient l'air contentes. ... Vous avez vu ma clôture ? Quelqu'un l'a prise aussi. C'est très bien. On voit plus loin. | The Odds? Charming people. They took my chickens. The chickens looked pleased. ... Have you seen my fence? Somebody took that too. It's very nice. You can see further.
-- . {} Vous reprendrez du café ? | More coffee?
+- . {} Reprenez du café. | Have some more coffee.
 = couple {$SEPA=3?4; $SEPA=1?2; caps 150; xp 150}
 Encore ? Enfin ! La pauvre petite. Voilà cent cinquante dollars. On les gardait pour l'école, mais une Paire qui revient, c'est plus instructif. Il y a eu des casseroles ? | Again? At last! Poor little thing. Here's a hundred and fifty dollars. We were keeping it for the school, but an Even coming home is more educational. Were there saucepans?
 - . {} Deux. | Two.
@@ -100,10 +101,14 @@ Odette ? On m'a dit qu'elle était partie chez sa soeur. ... Elle n'a pas de soe
 - . {} Plus tard. | Later.
 = table {&SUTABL=0?1}
 Un dimanche. Un repas, tout le village, une seule table. On était douze de ce côté, je les ai comptés moi-même, et Achille a dit : non, treize. Je lui ai dit : montre. Il a montré le chien. Un CHIEN, à table ! Il avait une serviette, je vous l'accorde. J'ai retiré ma chaise. Il a retiré la sienne. Personne n'a mangé. C'était du ragoût de brahmine, il a fallu le donner au chien. | A Sunday. A meal, the whole village, one table. There were twelve of us on this side, I counted them myself, and Achille said: no, thirteen. I said: show me. He pointed at the dog. A DOG, at table! He did have a napkin, I'll grant you. I took my chair away. He took his. Nobody ate. It was brahmin stew, we had to give it to the dog.
-- retour {} Il était bon ? | Was it good?
+- q1 {} Il était bon ? | Was it good?
 - . {} Je vais demander à Achille. | I'll ask Achille.
 + accueil
 - ton_milieu {} [T'asseoir au milieu de la route.] | [Sit down in the middle of the road.]
 = ton_milieu
 Elle te regarde faire. En face, un rideau bouge. Une minute passe, puis deux. "On ne s'assied pas au milieu", dit-elle, moins sûre. "Il n'y a rien, au milieu." Tu dis que la vue est bonne. Elle regarde la route, dans la longueur, comme si c'était la première fois. "On voit jusqu'aux collines", dit-elle. Et elle rentre, vite. | She watches you do it. Across the way a curtain moves. A minute goes by, then two. "People don't sit in the middle," she says, less certain. "There's nothing in the middle." You say the view is good. She looks down the length of the road, as if for the first time. "You can see all the way to the hills," she says. And she goes indoors, quickly.
 - retour {} [Te relever.] | [Get up.]
+= q1
+D'après le chien, oui. C'est le seul qui ait mangé à sa faim, ce jour-là. | According to the dog, yes. He's the only one who got a full meal that day.
+- retour {} Autre chose. | Something else.
+- . {} Je m'en vais. | I'm off.

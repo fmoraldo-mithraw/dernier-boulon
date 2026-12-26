@@ -25,6 +25,7 @@ Achille, numéro 1. Je vous écoute, mais d'une seule oreille. Deux, ça ferait 
 ? {$CONA=1} Toujours pas de raid chez les Pairs. J'avais déjà envoyé mes condoléances. Ils m'ont remercié. C'est très humiliant. | Still no raid on the Evens. I'd already sent my condolences. They thanked me. It's very humiliating.
 ? {$CONA=2} Un raid très propre. J'ai envoyé mes condoléances à Hortense, en cinq lignes. Un nombre impair. Elle m'a répondu en six. | A very clean raid. I sent Hortense my condolences, in five lines. An odd number. She wrote back in six.
 ? {x(global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 17 or global_var($PROG) == 19)} Il paraît qu'un abri nous montait contre les Pairs. L'Abri 47. Quarante-sept ! Impair. J'ai toujours dit que nous avions le droit pour nous. | I hear a Vault was setting us against the Evens. Vault 47. Forty-seven! Odd. I always said we had right on our side.
+% Une question à la fois. Une. | One question at a time. One.
 + accueil,retour
 - pourquoi {} Qu'est-ce que vous reprochez aux Pairs ? | What have you got against the Evens?
 - hortense {&DITPUI=1} Hortense dit que vous empoisonnez le puits. | Hortense says you poison the well.
@@ -51,7 +52,7 @@ C'est faux. C'est elle. On en a encore parlé jeudi, autour d'un café, et on n'
 = cafe
 Tous les jeudis, à la cave. Il faut bien coordonner. Si on criait tous les deux le même jour, les gens ne sauraient plus qui écouter. | Every Thursday, in the cellar. Somebody has to coordinate. If we both shouted on the same day, people wouldn't know whom to listen to.
 - serein_ok {i%FIOLE>=1; $VIS<3; take %FIOLE 1; $VIS:=4; $DOSE!=5?7; $LETTRES=1?3; $LETTRES=2?3; xp 700; karma -30} Jeudi, c'est moi qui fais le café. [Y verser la Sérénité-7.] | Thursday, I'll make the coffee. [Pour in the Serenity-7.]
-- retour {} Et les gens le savent ? | Do people know?
+- q1 {} Et les gens le savent ? | Do people know?
 - . {} J'en ai assez entendu. | I've heard enough.
 = serein_ok
 Vous ? C'est aimable. Un sucre, jamais deux. ... Le jeudi, on rit dans la cave. Le vendredi, il y en a pour tout le village. Le samedi, Achille retire le numéro 1 de sa porte, le regarde, et se demande ce que c'était. | You? How kind. One sugar, never two. ... On Thursday there's laughter in the cellar. On Friday there's enough for the whole village. On Saturday Achille takes the number 1 off his door, looks at it, and wonders what it was for.
@@ -100,3 +101,7 @@ Un coup de lame, pendant qu'il regarde du côté pair. Il se retourne, il pâlit
 Il s'appelait Caporal. Il avait ramené la petite de la mine, l'hiver d'avant, en la tirant par la manche, sur deux kilomètres. J'avais dit : tant que je vivrai, il aura une assiette. Alors oui, je l'ai compté. Elle ne vous a pas dit, pour la petite ? ... Non. Elle ne le dit jamais. C'était sa fille. | His name was Corporal. The winter before, he'd brought the little girl back from the mine, pulling her by the sleeve, more than a mile. I'd said: as long as I live, he gets a plate. So yes, I counted him. She didn't tell you about the girl? ... No. She never does. It was her daughter.
 - retour {} Vous devriez lui en reparler. | You should bring it up with her.
 - . {} Treize, alors. | Thirteen, then.
+= q1
+Que nous buvons du café ? Jamais ! Ils croient que nous négocions. | That we drink coffee? Never! They think we're negotiating.
+- retour {} Autre chose. | Something else.
+- . {} Je m'en vais. | I'm off.

@@ -14,9 +14,14 @@ J'ai voté contre. Il y avait trop de bruit pour compter les voix. | I voted aga
 = retour {&VUAUGU=0?1}
 Je n'ai pas bougé. A mon âge, c'est un choix. | I haven't moved. At my age, it's a choice.
 ? {&RECLAM=2} Mon tampon. Onze mille quatre cents fois. Il est usé jusqu'au bois, et je n'ai coché aucune case. Je vous ai ouvert une réclamation. On me dit que le guichet est fermé. | My stamp. Eleven thousand four hundred times. It's worn down to the wood, and I never checked a single box. I filed a complaint about you. I'm told the window is closed.
+% Autre chose ? Prenez votre temps. J'ai fini d'en avoir, alors je le prête. | Anything else? Take your time. I'm nearly out of mine, so I lend it.
 + accueil,retour
 - tampons {x(global_var($IRIS) == 1 or &ACCRE == 1 or &SUTAMP == 1 or global_var($DIVORCE) == 1)} Vous n'auriez pas un tampon ? | You wouldn't happen to have a stamp?
++ accueil
 - comite {} L'abri a un comité d'éthique ? | This Vault has an Ethics Committee?
++ retour
+- comite {} Et ce comité d'éthique, il sert à quoi ? | So what does this ethics committee do?
++ accueil,retour
 - demande {$LOG=0} Quelque chose vous tracasse ? | Something on your mind?
 - donne {i%LOG>=1; $LOG<3} J'ai le journal de Bonne-Entente. | I have the log from Harmony.
 - rappel {$LOG=1} Où est Bonne-Entente ? | Where is Harmony?
@@ -28,7 +33,7 @@ Je n'ai pas bougé. A mon âge, c'est un choix. | I haven't moved. At my age, it
 = comite
 C'est dans le règlement. "Toute expérience doit être approuvée par le comité." Il y a une case "sans objection". Je l'ai cochée quatre cents fois. J'avais un très joli stylo. | It's in the rules. "All experiments must be approved by the Committee." There's a box marked "no objection". I checked it four hundred times. I had a very nice pen.
 - avant {} Vous étiez comment, à mon âge ? | What were you like, at my age?
-- retour {} Et l'autre case ? | And the other box?
+- q1 {} Et l'autre case ? | And the other box?
 - . {} Au moins, le stylo a servi. | At least the pen got some use.
 = demande
 Il y a vingt-quatre ans, on m'a fait approuver le Protocole 9 pour un village, Bonne-Entente. On m'a dit qu'il avait déménagé. Depuis, je me demande où. C'est long, vingt-quatre ans, pour un déménagement. | Twenty-four years ago they had me approve Protocol 9 for a village called Harmony. They told me it had moved. I've been wondering where to. Twenty-four years is a long time for a move.
@@ -146,7 +151,7 @@ Une lettre de la Confrérie ? Je n'ai jamais vu leur papier. Personne ici non pl
 - . {} Gardez-la. | Keep it.
 = avant
 Amoureux. D'une fille de la salle d'écoute. Elle avait le canal de Dernier Boulon, et elle me chantait les chansons qu'ils chantaient là-haut, un peu en retard, parce qu'elle les entendait en même temps. On a dansé sur des gens qui ne savaient pas. J'y pense souvent. Un soir, elle n'a pas chanté. Elle m'a dit : ils ont arrêté, il y a quelqu'un qui pleure. Et j'ai dit, moi, j'ai dit : change de canal. | In love. With a girl from the listening room. She had the Last Bolt channel, and she used to sing me the songs they sang up there, a little late, because she was hearing them at the same time. We danced to people who didn't know. I think about it often. One night she didn't sing. She said: they've stopped, somebody's crying. And I said, me, I said: change the channel.
-- retour {} Et elle l'a fait ? | Did she?
+- q2 {} Et elle l'a fait ? | Did she?
 - . {} Merci, Auguste. | Thank you, Auguste.
 = tampons
 Toujours. Il est là, dans son étui. Je le sors le dimanche, pour l'encre, elle sèche si on ne s'en sert pas. Vous n'auriez pas quelque chose à tamponner ? N'importe quoi. Même juste. | Always. It's right here, in its case. I take it out on Sundays, for the ink, it dries up if it isn't used. You wouldn't have something to stamp, would you? Anything at all. Even something right.
@@ -156,3 +161,10 @@ Toujours. Il est là, dans son étui. Je le sors le dimanche, pour l'encre, elle
 - divorce {$DIVORCE=1} Deux goules de Neuf-Cents veulent divorcer. Il leur faut un tampon. | Two ghouls in Nine Hundred want a divorce. They need a stamp.
 - retour {} Pas aujourd'hui. | Not today.
 - . {} Portez-vous bien. | Take care.
+= q1
+"Objection." Elle demande un motif, en trois exemplaires. On ne m'a jamais livré le troisième. | "Objection." It requires a reason, in triplicate. They never sent me the third copy.
+= q2
+Oui. En quarante ans de mariage, c'est la seule fois où elle m'a écouté. J'aurais aimé que ce soit pour autre chose. | Yes. In forty years of marriage, it's the only time she listened to me. I'd have liked it to be about something else.
++ q1,q2
+- retour {} Autre chose. | Something else.
+- . {} Je m'en vais. | I'm off.

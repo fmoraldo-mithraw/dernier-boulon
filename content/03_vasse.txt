@@ -20,8 +20,13 @@ Je vous écoute. Je vous ai toujours écouté<^e>, d'ailleurs. | I'm listening. 
 ? {&RECLAM=2} Onze mille quatre cents réclamations traitées en une après-midi. Mon abri n'a officiellement plus aucun problème. Je mesure : c'est le pire qui pouvait m'arriver. Un abri sans problème n'a pas besoin de dirigeante. | Eleven thousand four hundred complaints processed in one afternoon. My Vault officially has no problems left. I measure: that is the worst thing that could happen to me. A Vault with no problems has no need of an Overseer.
 ? {&RECLAM=4} Quelqu'un a pris une décision dans mon abri. "Refusé." Sans moi. Je mesure le précédent : un par jour pendant trente et un ans. C'est vous. Je le note. | Somebody made a decision in my Vault. "Denied." Without me. I measure the precedent: one a day for thirty-one years. That was you. I'm writing it down.
 ? {x(global_var($PAYE) > 0 and global_var($DIT) >= 1 and global_var($PROG) < 10)} Basile a crié dans son puits : "Vous avez l'eau chaude, là-dessous ?" J'ai perdu une oreille et un agent. Je ne regrette que l'oreille. | Basile shouted down his well: "Do you have hot water down there?" I lost an ear and an agent. The ear is the only one I miss.
+% Continuez. Je vous écoute. | Go on. I'm listening.
 + accueil,retour
++ accueil
 - prog {} Quelles données ? | What data?
++ retour
+- prog {} Depuis quand vous écoutez les gens ? | How long have you been listening to people?
++ accueil,retour
 - idiot {iq -3} Gah ! | Guh!
 - agent {$PROG<10; $DIT<2} Vous n'auriez pas besoin de quelqu'un, dehors ? | Could you use an agent outside?
 - pacte {$DIT=2; $PROG<10} Dernier Boulon veut bien continuer. Mais payé. | Last Bolt is willing to go on. For pay.
@@ -61,7 +66,7 @@ Nous lui avons bien gardé une chambre. La même que pour les trois autres obser
 - . {} Pour l'attente, elles ont l'habitude. | They're used to waiting.
 = noires {$SOLE:=4; caps 600; xp 400; karma -10}
 Son stylo s'arrête. "Noires. Neuves. Et la machine, elle portait un sigle ?" Elle te paie six cents dollars sans discuter, ce qui est mauvais signe. "Cinquante-huit mille rapports, et ils passaient au-dessus de nous." | Her pen stops. "Black. New. And the machine, did it carry a logo?" She pays you six hundred dollars without haggling, which is a bad sign. "Fifty-eight thousand reports, and they were flying right over us."
-- retour {} Vous voulez que je leur fasse signe ? | Want me to wave at them?
+- q1 {} Vous voulez que je leur fasse signe ? | Want me to wave at them?
 - . {} Fermez bien la trappe. | Keep that hatch shut.
 = siege_vu {mark 25; xp 500}
 Elle remet son stylo bien droit. "Ont-ils reçu nos rapports ?" | She sets her pen very straight. "Did they get our reports?"
@@ -126,7 +131,7 @@ Parce que le monde a brûlé, et que personne n'avait mesuré à partir de quel 
 - retour {} C'est presque convaincant. | That's almost convincing.
 = vous
 Mais on nous le fait. Vous croyez que Vault-Tec construisait des abris par bonté ? Nous sommes la première expérience. Nous avons seulement obtenu une promotion. | But someone does. Did you think Vault-Tec built Vaults out of kindness? We are the first experiment. We merely got promoted.
-- retour {} Et vos rapports à vous, qui les lit ? | And the reports on you, who reads them?
+- q2 {} Et vos rapports à vous, qui les lit ? | And the reports on you, who reads them?
 = agent
 Ferdinand boit. Vous, vous marchez, vous tuez et vous revenez. Cinq cents dollars tout de suite, cent par semaine. En échange, le village ne sait rien, et le programme continue. | Ferdinand drinks. You walk, you kill and you come back. Five hundred dollars now, a hundred a week. In exchange, the village knows nothing and the Program goes on.
 - contrat {$DIT=0; $PROG:=10; caps 500; xp 700; karma -50; x$PAYE:=today} D'accord. Où est-ce que je signe ? | Deal. Where do I sign?
@@ -175,12 +180,12 @@ Elle tape du doigt sur son casque. "Je n'entends plus rien. Le puits, l'autel, l
 - . {} Reposez-vous un peu. | Get some rest.
 = rancon
 Vous me volez mes oreilles et vous me les revendez. Mademoiselle Delmas avait raison à votre sujet : page six, "ne perd jamais un sou". | You steal my ears and sell them back to me. Miss Delmas was right about you: page six, "never lets a dollar go to waste".
-- retour {} Vous m'entendez mieux ? | Hearing me better now?
+- q3 {} Vous m'entendez mieux ? | Hearing me better now?
 - . {} Au plaisir. | A pleasure.
 = fin18
 Les rapports continuent. Je les invente. Hier, Basile est tombé amoureux et Gus a fait un discours. Auguste a pleuré. Personne, avant lui, n'avait lu un rapport jusqu'au bout. | The reports go on. I make them up. Yesterday Basile fell in love and Gus gave a speech. Auguste cried. Nobody before him had ever read a report to the end.
 - iris {$IRIS=1} Cédez-moi une technicienne. Iris Delmas. | Let me have one of your technicians. Iris Delmas.
-- . {} Et ça finit comment ? | How does it end?
+- . {} Vous avez enfin trouvé votre métier. | You've finally found your calling.
 = pareil
 Tout le monde le dit. La différence, c'est que moi, j'ai des chiffres. Et eux, un hymne. | Everybody says so. The difference is, I have figures. They have an anthem.
 - retour {} L'hymne se retient mieux. | The anthem's easier to remember.
@@ -203,7 +208,7 @@ Vos volontaires répondent "plutôt satisfait" à tout. Même à la question sur
 - . {} C'est ça, la paix. | That's what peace is like.
 = fin12
 Quarante-trois personnes se sont levées ce matin sans rien à faire. Vous appelez ça les libérer. J'ai déjà vu cette courbe : elle descend. | Forty-three people got up this morning with nothing to do. You call that setting them free. I've seen that curve before: it goes down.
-- vous {} Vous vouliez savoir comment les gens réagissent. | You wanted to know how people react.
+- vous {} Et si on vous le faisait, à vous ? | And if somebody did it to you?
 - . {} Bonne chance. | Good luck.
 = siege
 Elle ferme la porte. "Cinquante-huit mille rapports, aucun accusé de réception. Que fallait-il faire ? Dire à quarante-trois personnes que leur vie ne sert à rien ? Elles ont l'eau chaude et un but. J'ai gardé les deux. Rendez-moi ce dossier." | She shuts the door. "Fifty-eight thousand reports, not one acknowledged. What was I to do? Tell forty-three people their lives serve no purpose? They have hot water and a goal. I kept both. Give me back that file."
@@ -222,7 +227,7 @@ Quarante-trois personnes vous remercieraient, si on pouvait leur dire de quoi. |
 Protocole 9 : clôture de site. Ils avaient trouvé les micros. Soixante et une personnes. J'ai signé le matin, et j'ai déjeuné à midi. C'est ce que vous vouliez entendre ? | Protocol 9: site closure. They had found the microphones. Sixty-one people. I signed in the morning and had lunch at noon. Is that what you wanted to hear?
 - be_vend {take %LOG 1; $LOG:=4; caps 700; karma -30; xp 300} J'ai le journal de l'observateur. Sept cents dollars. | I have the observer's log. Seven hundred dollars.
 - combat {} C'est ce que je voulais entendre avant de tirer. | It's what I wanted to hear before I shoot.
-- retour {} Et vous avez bien mangé ? | And did you enjoy your lunch?
+- q4 {} Et vous avez bien mangé ? | And did you enjoy your lunch?
 = be_vend
 Sept cents. Onze dollars par personne, environ. Ne faites pas cette tête, c'est vous qui avez fixé le prix. | Seven hundred. About eleven dollars a head. Don't make that face, you're the one who set the price.
 - . {} J'aurais dû demander plus. | I should have asked for more.
@@ -242,3 +247,14 @@ Vide ? Elle pose son stylo. "Depuis cent soixante-quatre ans, je retire des chos
 = sept_ok {&SEPT:=3; caps 800; xp 600; karma -25}
 Elle appuie sur un bouton. Elle hésite : c'est la première fois que quelqu'un l'écoutera. "Bonjour", dit-elle. Dans l'écouteur, loin, dix personnes tombent à genoux. Elle coupe le micro. Elle a l'air d'avoir touché quelque chose de chaud. "Voilà votre argent. Partez, maintenant." | She presses a button. She hesitates: it's the first time anyone will be listening to her. "Hello," she says. In the earpiece, far away, ten people drop to their knees. She cuts the mike. She looks as if she'd touched something hot. "Here's your money. Leave now."
 - . {} Que leur direz-vous, demain ? | What will you tell them tomorrow?
+= q1
+Non. On ne fait pas signe à un siège. On attend d'être convoqué<^e>. | No. One does not wave at Headquarters. One waits to be summoned.
+= q2
+"Le siège." Elle a répondu trop vite. "Les délais sont normaux." | "Headquarters." She answered too fast. "The delays are normal."
+= q3
+Elle remet son casque, elle écoute. "Très nettement. Vous respirez par la bouche." | She puts her headset back on and listens. "Perfectly. You breathe through your mouth."
+= q4
+Du gris. Je n'ai pas fini mon assiette. Je l'ai noté aussi. | Gray. I didn't finish my plate. I wrote that down too.
++ q1,q2,q3,q4
+- retour {} Autre chose. | Something else.
+- . {} Je m'en vais. | I'm off.

@@ -67,9 +67,19 @@ public static class Dsl {
  public static string FollowAll()=>string.Concat(Followed.Where(n=>n!="DOCTEU"&&n!="CORDES"&&n!="DOCTR").Select(Follow));
  public static DialogueAction Knows(string name)=>new DialogueAction{Kind=ActionKind.SharedValue,Text=Key(name),Value=1};
  static string To(string t)=>t=="."?null:t;
+ /// "% phrase" sous "= retour" : ce que dit le personnage quand on revient au menu pendant la conversation (noeud "suite"). "%" seul : le noeud existe deja dans Content.cs. "retour!" designe le seul retour.
+ static List<(int n,string s)> Suites(string[] raw){ var o=new List<(int,string)>(); int a=0; while(a<raw.Length){ int b=a+1; while(b<raw.Length&&!(raw[b].StartsWith("@")||raw[b].Length>1&&raw[b][0]=='+'&&char.IsUpper(raw[b][1]))) b++;
+   bool has=raw.Skip(a).Take(b-a).Any(s=>s.StartsWith("%"));
+   for(int i=a;i<b;i++){ string s=raw[i].TrimEnd(); if(!has){ o.Add((i+1,s)); continue; }
+    if(s=="%") continue;
+    if(s.StartsWith("%")){ o.Add((i+1,"= suite")); o.Add((i+1,s.Substring(1).Trim())); o.Add((i+1,"+ retour,suite")); continue; }
+    if(s.StartsWith("+ ")){ var z=s.Substring(2).Split(',').Select(q=>q.Trim()).ToList(); if(z.Contains("retour")&&!z.Contains("suite")) z.Add("suite"); o.Add((i+1,"+ "+string.Join(",",z.Select(q=>q=="retour!"?"retour":q)))); continue; }
+    if(s.StartsWith("- ")||s.StartsWith("~ ")) s=Regex.Replace(s,@"^([-~] )(\w+/)?retour(?=[ /])",m=>m.Groups[1].Value+m.Groups[2].Value+"suite");
+    o.Add((i+1,s)); }
+   a=b; } return o; }
  public static List<Talker> Load(IDictionary<string,D> old){
   var all=new List<Talker>(); foreach(string file in Directory.GetFiles("content","??_*.txt").OrderBy(f=>f)){ D d=null; Talker who=null; string node=null,attach=null; bool wants=false; HashSet<(D d,string id)> failed=new HashSet<(D d,string id)>(), plain=new HashSet<(D d,string id)>(); var grown=new Dictionary<(D d,string id),int>(); var added=new HashSet<DialogueNode>(); int line=0;
-   foreach(string raw in File.ReadAllLines(file)){ line++; string s=raw.TrimEnd(); if(s.Length==0) continue; try {
+   foreach(var (n0,raw) in Suites(File.ReadAllLines(file))){ line=n0; string s=raw; if(s.Length==0) continue; try {
     if(wants){ d.ids[node].NpcText=Both(s); wants=false; continue; }
     if(s[0]=='@'){ var f=s.Substring(1).Split('|').Select(z=>z.Trim()).ToArray(); d=new D(f[0],f[1],f[3]+"¦"+f[4]); d.Name2=f[2]; who=new Talker{D=d,Kind=f[5],Shown=f[6]+"¦"+f[7]}; d.HostileVar=f[5]=="none"||f[5]=="iris"||f[0]=="BOPOTEA"?-1:f[5]=="bos"||f[5]=="fort"?7:f[5]=="slaver"?5:M.Hostile; all.Add(who); continue; }
     if(s[0]=='!'){ who.Look=Both(s.Substring(1)); continue; }

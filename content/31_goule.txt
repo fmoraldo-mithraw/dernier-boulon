@@ -15,10 +15,15 @@ Ne restez pas au soleil, vous allez finir comme nous. ... Je plaisante. Il faut 
 ? {$DIVORCE=5} C'est vous qui avez dit à Hector qu'il était mort ? Depuis, ils veulent tous leur certificat. J'en ai signé quarante. Je n'ai aucun droit de le faire. Ils sont ravis. | Was it you who told Hector he was dead? Now they all want their certificate. I've signed forty. I have no authority to. They're delighted.
 ? {$DIVORCE=3} Hector et Hermine ont divorcé avec un tampon de l'Abri 47. L'abri qui nous a laissés dehors. Il divorce les gens, mais il ne les loge pas. Chacun son métier. | Hector and Hermine got divorced with a stamp from Vault 47. The Vault that left us outside. It'll divorce people, but it won't house them. To each his trade.
 ? {$LITS=6} Des messieurs en armure dorment dans nos lits. On est retournés faire la file devant la porte, avec les chaises. Ils ont confisqué les chaises. On a attendu debout, puis on est rentrés. On a l'habitude. | Gentlemen in armor are sleeping in our beds. We went back and lined up at the door, with the chairs. They confiscated the chairs. We waited standing up, then we came home. We're used to it.
+% Quoi d'autre, <mon petit^ma petite> ? Asseyez-vous, voyons, vous me fatiguez. | What else, dear? Do sit down, you're making me tired.
 + accueil,retour
 - portes {} Il y a eu d'autres gens comme vous, ailleurs ? | Were there others like you, elsewhere?
 - chambres {$LITS=1; &CHAMBR=1} J'ai soixante et un lits, avec les draps. A Bonne-Entente. | I have sixty-one beds, with sheets. In Harmony.
++ accueil
 - nom {} Neuf-Cents ? | Nine Hundred?
++ retour
+- nom {} Pourquoi ce nom, Neuf-Cents ? | Where does the name Nine Hundred come from?
++ accueil,retour
 - voisins {} Et les autres villages ? | What about the other villages?
 - petition {$PETI=1} J'ai une lettre pour vous. De toute la vallée. | I have a letter for you. From the whole valley.
 - lits {$LITS=1; x(global_var($PROG) == 12 or global_var($PROG) == 16)} L'Abri 47 a quarante-trois lits libres. | Vault 47 has forty-three beds free.
@@ -47,7 +52,7 @@ On ne sait jamais, non. ... Vous direz à Basile qu'on ne fera pas de bruit. On 
 - . {} Il entendra la tondeuse. | He'll hear the lawnmower.
 = lits_vend
 Elle va chercher une boîte en fer. "Six cents. C'est tout ce qu'il y a : la dernière fois, ça nous avait coûté la maison." Elle te regarde bien. "Vous me rappelez quelqu'un. Il avait une plus jolie cravate." | She goes and gets a tin box. "Six hundred. That's all there is: last time it cost us the house." She takes a good look at you. "You remind me of somebody. He had a nicer tie."
-- . {} Vous voulez un reçu ? | Would you like a receipt?
+- . {} Gardez le reçu. | Keep the receipt.
 = lits_morts {$LITS:=4; xp 700}
 Libres ? Et les gens ? ... Tous ? Elle compte sur ses doigts, et il en manque. "Alors, il faut quarante-trois tartes. On n'entre pas chez les gens les mains vides." | Free? And the people? ... All of them? She counts on her fingers, and runs out of fingers. "Then that's forty-three pies. You don't walk into people's homes empty-handed."
 - lits_morts2 {} Vous ne demandez pas comment ils sont morts ? | Aren't you going to ask how they died?
@@ -98,7 +103,7 @@ Des lits où des gens sont... Elle ne finit pas. Elle s'assoit. "On sait ce que 
 - . {} Il y aura même un lit de trop. | There'll even be a bed to spare.
 = portes
 Vers Bakersfield. L'Abri 12. Ceux-là, on les avait laissés entrer, et c'est la porte qui n'a pas fermé. La nôtre n'a pas ouvert. On s'est écrit pendant des années, par les caravanes. Chacun se plaignait de sa porte. A la fin, on ne savait plus très bien qui avait eu de la chance. ... Puis ils ont cessé de répondre. J'ai gardé une lettre. Elle finit par "à bientôt". | Down Bakersfield way. Vault 12. That lot got let in, and it was the door that didn't close. Ours didn't open. We wrote to each other for years, by the caravans. Each of us complaining about our door. By the end nobody was very sure who'd been lucky. ... Then they stopped answering. I kept one letter. It ends with "see you soon".
-- retour {} Et vous lui avez répondu ? | Did you write back?
+- q1 {} Et vous lui avez répondu ? | Did you write back?
 - . {} Bonne journée, madame. | Good day, ma'am.
 + accueil
 - ton_tarte {} [Regarder la tarte. La manger quand même.] | [Look at the pie. Eat it anyway.]
@@ -108,7 +113,14 @@ Elle est froide, un peu grise, et il y a quelque chose dedans qui croque. Tu ava
 - retour {} C'est... consistant. | It's... substantial.
 = ton_tarte2 {karma 5}
 Quelqu'un se met à applaudir, au fond, et un doigt tombe. On rit. On te garde une chaise. Il paraît que dans les autres villages, on se demande encore comment les goules ont su, avant tout le monde, qu'on pouvait compter sur toi. | Somebody starts clapping at the back, and a finger comes off. People laugh. They save you a chair. They say that in the other villages they still wonder how the ghouls knew, before anyone else, that you could be counted on.
-- retour {} Qu'est-ce qui croque ? | What's the crunchy part?
+- q2 {} Qu'est-ce qui croque ? | What's the crunchy part?
+= q1
+Toutes les semaines. Puis tous les mois. Maintenant, c'est à Noël. Le courrier a peut-être du retard. | Every week. Then every month. These days it's at Christmas. The mail may be running late.
+= q2
+Des noix ! ... Enfin, en 2077, c'étaient des noix. Reprenez-en. | Walnuts! ... Well, in 2077 they were walnuts. Have some more.
++ q1,q2
+- retour {} Autre chose. | Something else.
+- . {} Je m'en vais. | I'm off.
 @ BOHUBER | Hubert, réparateur | Hubert, repairman | Attention, je suis fragile ! | Careful, I come apart! | town | Hubert | Hubert
 ! Une goule en bleu de travail. Il a plus d'outils que de doigts. | A ghoul in overalls. He has more tools than fingers.
 * fini {$POMP=3}
@@ -120,15 +132,20 @@ Hubert, dépannage. Vous avez vu une pompe qui marche, dans cette vallée ? C'es
 Si ça tombe en panne, c'est que je ne l'ai pas encore réparé. Si ça tombe en panne tous les ans au mois de mars, c'est que je l'ai réparé. | If it's broken, it's because I haven't fixed it yet. If it breaks down every year in March, it's because I have.
 ? {&SEAU=2} C'est vous, la pompe des Rivets ? Bien serré. Un peu trop. Je suis repassé la nuit, j'ai desserré d'un quart de tour. Ne le prenez pas mal : je fais ça depuis avant les bombes. | Was that you, the pump in the Rivets? Nice and tight. Bit too tight. I went by at night and backed it off a quarter turn. Don't take it badly: I've been at this since before the bombs.
 ? {&PUITS=2} Une semelle ! Au Tribut ! Je suis descendu voir. J'ai pleuré, ou j'ai fui, à mon âge c'est pareil. Gardez la main. On cherche quelqu'un, pour après nous. | A boot sole! In Tribute! I went down to look. I wept, or leaked, at my age it's the same thing. Keep your hand in. We're looking for somebody, for after us.
-+ retour
-- mars {} Toujours en panne au mois de mars ? | It always breaks down in March?
+% Quoi d'autre ? Parlez, j'ai les mains occupées, pas les oreilles. Enfin, l'oreille. | What else? Talk, my hands are busy, not my ears. Well, my ear.
++ retour!
+- mars {&SEAU!=2; &PUITS!=2} Toujours en panne au mois de mars ? | It always breaks down in March?
 + accueil,retour
 - porte {} C'était quoi, votre toute première réparation ? | What was your very first repair?
 - depanne {&SUPOMP=1; &SEAU=1; &DEPANA=0} La pompe des Rivets est en panne. | The pump in the Rivets is broken.
 - depanne2 {&PUITS=1; &DEPANB=0} Au Tribut, un homme s'use les mains sur une pompe. | In Tribute there's a man wearing his hands out on a pump.
 - grille {x(global_var($GPAI) == 1 or global_var($GPAI) == 2); &GRPAIN=0} Vous auriez un grille-pain ? Chromé, deux fentes. | Would you have a toaster? Chrome, two slots.
 - greve {x(global_var($PETI) >= 1 and global_var($PETI) <= 3); &GREVE=0} Toute la vallée signe pour vous chasser. | The whole valley's signing to have you thrown out.
++ accueil
 - comment {} Comment ça, personne ne le dit ? | What do you mean, nobody says it?
++ retour
+- comment {} Et personne ne dit que c'est vous ? | And nobody says it's you?
++ accueil,retour
 - pompe {$POMP=2} Firmin sait, pour la pompe. | Firmin knows about the pump.
 - . {} Bon courage. | Keep at it.
 = mars
@@ -154,7 +171,7 @@ Les Rivets ? C'est moi qui l'ai posée, celle-là, en 2193. Il y va la nuit, ave
 - . {} Bon, c'est moi. | Fine, it was me.
 = depanne2 {&DEPANB:=1; &PUITS:=2; xp 400; karma 10}
 Des mains usées, je connais, j'en suis à ma troisième paire. ... Il revient au bout de deux jours, tout droit. "Il m'a regardé en face. Il a vu ce que je suis. Il a dit : vous boirez bien quelque chose. Ca faisait soixante et onze ans." | Worn-out hands, I know about that, I'm on my third pair. ... He's back in two days, walking tall. "He looked me in the face. He saw what I am. He said: you'll have something to drink. It's been seventy-one years."
-- . {} Et c'était bon ? | Was it any good?
+- . {} Il était temps. | About time.
 = grille {&GRPAIN:=1; give %PAIN 1; $GPAI=1?2; xp 200}
 Lequel ? J'en ai onze. Le chromé, c'est un cadeau de mariage, mais pas du mien. Prenez-le. Si votre scribe compte les fentes, qu'elle compte aussi la rayure : c'est ma femme, avec une fourchette, en 2071. | Which one? I've got eleven. The chrome one was a wedding present, though not for my wedding. Take it. If your scribe counts the slots, have her count the scratch too: that was my wife, with a fork, in 2071.
 - . {} Il sera bien gardé. | It'll be well looked after.
@@ -178,6 +195,7 @@ Bonjour. Ne me dites pas votre nom, je m'attache. Moi, on m'appelle Quarante-Qua
 = retour
 Après vous. ... Non, vraiment, après vous. J'ai l'habitude. | After you. ... No, really, after you. I'm used to it.
 ? {$LITS=7} J'ai un lit. J'ai laissé passer tout le monde, et il en restait un. Je me suis couché tout habillé. J'ai peur que ce soit une erreur, et de devoir me relever vite. | I have a bed. I let everybody else go first, and there was one left. I lay down fully dressed. I'm afraid it's a mistake, and that I'll have to get up in a hurry.
+% Je vous en prie, continuez. C'est votre tour. | Please, do go on. It's your turn.
 + accueil,retour
 - lait {} Et avant la file, vous alliez où ? | And before the line, where were you going?
 - ticket {} Votre ticket ? | Your ticket?

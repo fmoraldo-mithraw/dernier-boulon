@@ -4,6 +4,25 @@ Usage : python3 test/verifie.py [nombre de parties]      (rien n'est ecrit ; cod
 import re,glob,random,sys,os,collections
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 SRC=''.join(open(f,encoding='utf-8').read() for f in ('src/Dsl.cs','src/Arc.cs','src/Make.cs','src/Content.cs'))
+def suites(raw):   # comme Dsl.Suites : "% phrase" donne le noeud "suite", ou menent les retours en cours de conversation
+    o=[]; a=0
+    while a<len(raw):
+        b=a+1
+        while b<len(raw) and not re.match(r'@|\+[A-Z]',raw[b]): b+=1
+        has=any(s.startswith('%') for s in raw[a:b])
+        for i in range(a,b):
+            s=raw[i].rstrip()
+            if not has: o.append((i+1,s)); continue
+            if s=='%': continue
+            if s.startswith('%'): o+=[(i+1,'= suite'),(i+1,s[1:].strip()),(i+1,'+ retour,suite')]; continue
+            if s.startswith('+ '):
+                z=[q.strip() for q in s[2:].split(',')]
+                if 'retour' in z and 'suite' not in z: z.append('suite')
+                s='+ '+','.join('retour' if q=='retour!' else q for q in z)
+            elif s[:2] in('- ','~ '): s=re.sub(r'^([-~] )(\w+/)?retour(?=[ /])',lambda m:m[1]+(m[2] or '')+'suite',s)
+            o.append((i+1,s))
+        a=b
+    return o
 G={k:int(v) for k,v in re.findall(r'\["([A-Z]+)"\]=(\d+)',open('src/Dsl.cs',encoding='utf-8').read())}; INV={v:k for k,v in G.items()}
 ITEMS=set(re.findall(r'^\s*Item\("([A-Z]+)"',open('src/Arc.cs',encoding='utf-8').read(),re.M))|{'IRISPID'}
 AREAS={'A_DB':61,'A_AB':62,'A_BE':63,'A_VV':64,'A_PR':65,'A_PE':66,'A_BK':67,'A_NC':68,'A_RL':69,'A_AV':70,'A_EG':71}
@@ -50,7 +69,7 @@ old_nodes()
 def load():
     for path in sorted(glob.glob('content/??_*.txt')):
         f=os.path.basename(path); who=None; attach=[]; cur=None; wants=False
-        for n,raw in enumerate(open(path,encoding='utf-8'),1):
+        for n,raw in suites(open(path,encoding='utf-8').read().split('\n')):
             raw=re.sub(r'&([A-Z]+)(?= ?[=:!<>+])',lambda m:(G.setdefault('SF'+m.group(1),9000+len(G)),'$SF'+m.group(1))[1],raw)   # &NOM : variable de sfall
             s=raw.rstrip('\n').rstrip()
             if not s: continue
@@ -144,6 +163,11 @@ def cond(st,w,who):
     if w.startswith('area '): return st['area']==int(w.split()[1])
     if w.startswith('x('): return evalx(st,w)
     v,o,x=COND.match(w).groups(); k=v+(who if v[0]=='l' else ''); return OPS[o](st.get(k,{'s':st['skill'],'t':st['stat']}.get(v[0],0)),int(x))
+# ---- une question ne doit pas retomber sur le menu : il faut une reponse
+for p in npcs.values():
+    for k,nd in p.nodes.items():
+        for r in nd['rep']:
+            if r['to'] in('suite','retour') and '?' in r['t'][0] and not any(w.startswith('barter') for w in r['b']): warn(r['file'],r['line'],f'question sans reponse, elle ramene au menu : {p.name}.{k}')
 # ---- une variable d'histoire lue doit etre posee quelque part (dialogue ou code)
 ALL=''.join(open(f,encoding='utf-8').read() for f in glob.glob('content/[0-9]*.txt'))
 for v in sorted({x for x in re.findall(r'&([A-Z]+)(?= ?[=!<>])',ALL)}):

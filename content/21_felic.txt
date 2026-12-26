@@ -13,8 +13,13 @@ Encore vous. Avez-vous mérité quelque chose, depuis la dernière fois ? | You 
 ? {&MAIRE=5} Le maire est réélu, avec un bouton gravé d'un 1. Je trouve cela prétentieux. Un, c'est moi. | The mayor is reelected, with a button marked 1. I find that pretentious. One is me.
 ? {&MAIRE=3} Le maire est une statue, désormais. Je l'ai reçue ce matin. Elle n'a pas contesté une seule de mes décisions. C'est la première réunion que je termine à l'heure. | The mayor is a statue now. I received it this morning. It did not dispute a single one of my decisions. The first meeting I ever finished on time.
 ? {$VIS=3} Encore vous. Vis-à-Vis nous écrit trois fois par semaine, pour nous haïr. Nous ne répondons pas. Etre détesté de si loin, cela se mérite. | You again. Loggerheads writes to us three times a week, to hate us. We do not reply. To be detested from that far away, one has to deserve it.
+% Vous désirez encore quelque chose ? C'est une façon de parler. | Do you want something more? That's only an expression.
 + accueil,retour
++ accueil
 - manne {} Qui vous donne tout ça ? | Who gives you all this?
++ retour
+- manne {} Toutes ces choses, qui vous les donne ? | All these things, who gives them to you?
++ accueil,retour
 - autres {} Vous partagez avec les autres villages ? | Do you share with the other villages?
 - vote {&SUBOUT=1; &MAIRE=1; &COSTUM=0} Et si on élisait le costume du maire, sans le maire ? | Why not elect the mayor's suit, without the mayor?
 - lazare {$LAZ=1} Pourquoi avez-vous chassé Lazare ? | Why did you drive Lazare out?
@@ -47,7 +52,7 @@ Vous ne feriez pas ça. Vous êtes beaucoup trop bien élevé<^e> pour quelqu'un
 - remede {} Réfléchissez encore. | Think again.
 = vendu
 Elle boit, et respire. "Vous voyez ? La foi guérit. Il faudra le dire à Lazare." Elle cache le flacon vide sous l'autel, avec les autres. | She drinks, and breathes. "You see? Faith heals. Somebody should tell Lazare." She hides the empty bottle under the altar, with the others.
-- . {} Les autres ? | The others?
+- . {} Il y en avait donc d'autres. | So there were others.
 = rentre {take %REMEDE 1; $LAZ:=5; xp 700; karma 25}
 Soit. Nous dirons qu'il a fini par mériter. C'est toujours possible, avec un peu de pression. Partagez le flacon en deux, il en reste bien assez pour lui. | Very well. We'll say he finally deserved it. It's always possible, with a little pressure. Split the bottle in two, there's more than enough left for him.
 - . {} Vous êtes trop bonne. | You're too kind.
@@ -60,7 +65,7 @@ Un dimanche sans caisse. Un seul ! Les plus pieux accusent déjà les plus gourm
 - lazare {$LAZ=1} Et Lazare, pourquoi l'avoir chassé ? | And Lazare, why did you drive him out?
 - remede {$LAZ=2; i%REMEDE>=1} J'ai votre flacon. | I have your bottle.
 - chasses {} Et vous avez commencé par qui ? | And who did you start with?
-- . {} Et si vous travailliez ? | What if you worked?
+- . {} Vous pourriez travailler. | You could work.
 = chasses
 Par les plus maigres. Ils avaient l'air d'avoir quelque chose à se reprocher. | The thinnest. They looked like they had something on their conscience.
 - coupe {} C'est la faim. | That's hunger.

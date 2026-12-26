@@ -70,6 +70,7 @@ Ca chauffe, ça chauffe ! Vingt dollars le bâton. D'où ça vient ? Et toi, tu 
 ? {&SEAU=2} L'eau est gratuite, à ce qu'il paraît. J'ai failli baisser mes brochettes d'un cent. J'ai bu un verre d'eau à la place, ça m'est passé. | Water's free, I hear. I nearly took a cent off my skewers. Had a glass of water instead, and it passed.
 ? {&SEAU=6} Trois dollars le seau. Je fais plus bouillir : je sers l'iguane "à la sèche". C'est grâce à toi, il paraît. | Three dollars a bucket. I've quit boiling: I serve the iguana "dry style". Thanks to you, I'm told.
 ? {$LISTE=2} C'est toi qui as mis Clovis dans la baraque à Raymond ? Il a trouvé une facture dans une botte. Il dit rien. Il me regarde, et il mange plus chez moi. Tu me coûtes un client. | You the one who put Clovis in Raymond's shack? He found a bill in a boot. Says nothing. He looks at me, and he's quit eating here. You're costing me a customer.
+% Quoi d'autre ? Ca refroidit. | What else? It's getting cold.
 = fini
 Vingt dollars ? Non, dix. Depuis qu'ils savent, ils demandent des morceaux précis. | Twenty dollars? No, ten. Now that they know, they ask for particular cuts.
 = complice
@@ -138,6 +139,7 @@ Venez par là, qu'il ne nous voie pas. Au bout de la rue. Une GOULE. Moi, je n'a
 ? {x(party_member_obj(16777323) != 0)} Une DEUXIEME ? Et vous la promenez ? ... Il est docteur ? Je n'ai rien contre ces gens-là, notez. Il consulte la nuit ? Par derrière ? | A SECOND one? And you're walking it around? ... He's a doctor? I've got nothing against those people, mind you. Does he see patients at night? Around back?
 = retour
 Il luit encore. Toute la nuit. On ne ferme plus l'oeil, et surtout, on ne peut plus rien prendre chez les autres sans se faire voir. | He's still glowing. All night long. Nobody gets a wink of sleep, and worse, you can't borrow a thing from the neighbors without being seen.
+% Parlez plus bas. Et vous disiez ? | Keep your voice down. You were saying?
 + accueil,retour
 - plainte {$GOUL=0; $GOUL:=1} Et vous voulez qu'il s'en aille ? | And you want him gone?
 - loyer {$GOUL>=1} Il vous a fait du mal ? | Has he done you any harm?
@@ -174,6 +176,7 @@ Bonjour ! Avez-vous pensé à votre avenir ? ... Pardon. C'est un réflexe. Blai
 Toujours là. Vous aussi ! Félicitations. Sur ma liste, vous êtes déjà dans les premiers. | Still here. And so are you! Congratulations. That puts you near the top of my list.
 ? {$LITS=2} On m'a dit que la porte était ouverte. L'Abri 47. Après cent soixante-quatre ans, mon produit est livré. Je vais envoyer un petit mot aux clients. Certains l'attendent depuis longtemps. | They tell me the door is open. Vault 47. After a hundred and sixty-four years, my product's been delivered. I'll send the customers a note. Some have been waiting quite a while.
 ? {$PROG=14} L'abri est vide. On me l'a dit doucement. Je leur avais promis qu'on y serait en sécurité. C'était écrit sur la brochure. C'est moi qui l'avais relue. | The Vault's empty. They told me gently. I'd promised them they'd be safe in there. It said so in the brochure. I was the one who proofread it.
+% Avez-vous d'autres questions ? Toutes les questions sont bonnes. On nous l'apprenait le premier jour. | Do you have any other questions? There are no bad questions. They taught us that on day one.
 + accueil,retour
 - samedi {} Il y a une vente que vous regrettez ? | Is there a sale you regret?
 - registre {$BILL=1} Le ticket 43. Une dame, avec un chapeau vert. | Ticket 43. A lady in a green hat.
@@ -191,7 +194,7 @@ Des places. L'Abri 47, ici même, sous la colline ! J'en ai vendu neuf cents. Un
 = jourj
 Je suis arrivé en courant, avec mon badge. Le garde m'a demandé mon numéro. J'étais le 901. Il m'a dit : "Si vous n'êtes pas entièrement satisfait, écrivez-nous." Puis il a refermé. Une très belle porte. Treize tonnes. J'en vantais les mérites depuis deux ans. | I came running, with my badge. The guard asked for my number. I was number 901. He said: "If you're not completely satisfied, write to us." Then he shut it. A beautiful door. Thirteen tons. I'd been singing its praises for two years.
 - ecrit {} Et vous avez écrit ? | And did you write?
-- retour {} Et vous n'êtes pas en colère ? | And you're not angry?
+- q1 {} Et vous n'êtes pas en colère ? | And you're not angry?
 = ecrit
 Toutes les semaines. Au début, on me répondait "votre satisfaction nous importe". Maintenant, il me reste deux doigts à cette main, et je fais court. | Every week. In the early days they'd reply "your satisfaction matters to us". These days I've got two fingers left on this hand, so I keep it brief.
 - retour {} L'essentiel, c'est de garder le contact. | The main thing is to stay in touch.
@@ -232,3 +235,7 @@ Madame Vasseur ! Contrat familial, payé d'avance. Il sort un carnet, il tourne 
 Une seule. Une famille très bien, avec un jardin. Quatre enfants. Le père avait le stylo en main, et la mère a dit : on devrait y réfléchir, c'est une somme. J'aurais dû insister, on nous apprenait à insister. Mais ils venaient de m'offrir un café. Alors j'ai dit : prenez votre temps, l'offre court jusqu'à samedi. ... C'était le bon samedi, vous savez. Celui-là. | Just one. Lovely family, with a yard. Four children. The father had the pen in his hand, and the mother said: we ought to think it over, it's a lot of money. I should have pushed, they taught us to push. But they'd just given me a cup of coffee. So I said: take your time, the offer's good till Saturday. ... It was the right Saturday, you know. That one.
 - retour {} Vous ne pouviez pas savoir. | You couldn't have known.
 - . {} Bonne continuation, Blaise. | Take care, Blaise.
+= q1
+Contre qui ? C'était une excellente porte. J'en avais garanti l'étanchéité moi-même. | At whom? It was an excellent door. I had personally guaranteed the seal.
+- retour {} Autre chose. | Something else.
+- . {} Je m'en vais. | I'm off.

@@ -1,4 +1,5 @@
 +Basile
+%
 = trappe
 Presque. En bouchant les galeries, les ouvriers ont trouvé une trappe en acier, peinte en bleu et jaune. Elle bourdonne. Il faudrait que quelqu'un aille voir. Quelqu'un qui ne soit pas d'ici, de préférence. | Almost. While filling in the tunnels, the workers found a steel hatch, painted blue and yellow. It hums. Somebody should take a look. Somebody who isn't from here, preferably.
 - trappe2 {} Pourquoi pas quelqu'un d'ici ? | Why not somebody from here?
@@ -167,6 +168,7 @@ Parties ! Enfin ! On va fêter ça ! ... Dis, tu ne sais pas qui répare les pom
 + ville
 - vallee {x(global_var(495) >= 1 or global_var(514) >= 1 or global_var(727) >= 1 or global_var(695) >= 1 or global_var(694) >= 1 or global_var(515) >= 2)} Et plus loin, dans la vallée ? | And further out, in the valley?
 +Firmin
+%
 = abri
 Des gens enfermés depuis cent soixante ans, qui n'ont jamais rien acheté ? Quarante-trois clients neufs ? Dis-moi... ils font quelle pointure ? | People locked up for a hundred and sixty years who've never bought anything? Forty-three brand new customers? Tell me... what shoe size are they?
 ? {x(global_var($PROG) == 14 or global_var($PROG) == 19)} Quarante-trois clients, et pas un seul n'aura acheté quoi que ce soit. J'avais commandé des chaussettes. | Forty-three customers, and not one of them ever bought a thing. I'd ordered socks.
@@ -226,6 +228,7 @@ Cent cinquante ? Il ouvre la caisse, il la referme. "Je ne le connais pas." Il l
 - . {&AVANCE:=1; caps 150; xp 200} T'es un type bien, Firmin. | You're a good man, Firmin.
 - . {} Laisse, je vais trouver autre chose. | Never mind, I'll think of something.
 +Odile
+%
 = abri
 Ils ont grillé mon régulateur exprès ? Pour voir ? ... Je vais leur envoyer la facture. Et mes ouvriers. Et combien ils le paient, le cuivre ? | They blew my regulator on purpose? Just to see? ... I'll send them the bill. And my workers. And how much do they pay for copper?
 ? {x(global_var($PROG) == 14 or global_var($PROG) == 19)} Ils ont grillé mon régulateur exprès ? ... Et maintenant, à qui j'envoie la facture ? | They blew my regulator on purpose? ... And who do I send the bill to now?
@@ -255,7 +258,7 @@ Ils ont rendu ma grand-mère malade pour voir si j'allais voler ? ... Et j'ai vo
 - . {} Ils avaient parié sur toi. Tu as fait des heureux. | They'd bet on you. You made some people very happy.
 - . {} C'est à peu près ça. | That's about it.
 + aveu,attend,promis,sauve
-- caravanier {$FERDI=0} Qui est ce caravanier ? | Who's this trader?
+- caravanier {$FERDI=0} Ton caravanier, c'est qui ? | This trader of yours, who is he?
 - abri {$JOS>=1; $DIT>=1} C'est l'abri qui rendait Josette malade. | It was the Vault that made Josette sick.
 + sauve
 ? {x(global_var(514) == 4)} Ma grand-mère va mieux. ... Au Zéro, ils ont pris deux personnes, avec une corde. On dit que tu étais payé<^e>. Moi, j'ai volé du cuivre pour elle. Je croyais que c'était grave. | My grandmother's better. ... At the Zero they took two people, with a rope. They say you got paid. Me, I stole copper for her. I thought that was bad.
@@ -263,6 +266,7 @@ Ils ont rendu ma grand-mère malade pour voir si j'allais voler ? ... Et j'ai vo
 + retour
 ? {x(global_var(515) == 4)} Salut. L'eau est à deux dollars. Je gagne trois dollars par jour. J'essaie de tousser moins fort que ma grand-mère, pour pas lui donner soif. | Hey. Water's two dollars. I make three a day. I try to cough quieter than my grandmother, so I don't make her thirsty.
 +Josette
+%
 = remede {take %REMEDE 1; $JOS:=3; xp 350; karma 25}
 Elle boit d'un trait. "Oh ! On dirait de la menthe... et un peu de honte." Elle respire à fond, une fois, deux fois. "Tiens. J'avais oublié que ça allait jusqu'en bas." | She drinks it in one go. "Oh! It tastes of mint... and a little shame." She takes a deep breath, then another. "Well now. I'd forgotten it goes all the way down."
 - . {} Respirez, Josette. | Just breathe, Josette.
@@ -285,9 +289,14 @@ Pour voir ? Il leur a fallu un abri entier ? J'ai toussé, Nino a volé, les voi
 ? {x(global_var(694) == 5)} Assieds-toi. Des gens en armure sont venus, quand j'étais petite. Ils ont pris le poste de radio de mon père. Pour notre bien. On me dit qu'ils sont tous morts, d'un ragoût. J'ai prié pour eux. Pas longtemps, mais j'ai prié. | Sit down. People in armor came when I was little. They took my father's radio. For our own good. I'm told they're all dead, of a stew. I prayed for them. Not for long, but I prayed.
 ? {x(global_var($JOS) == 3)} Assieds-toi, il y a une chaise neuve. J'ai dormi toute la nuit. Je n'avais plus l'habitude du silence. J'ai toussé un peu, exprès, pour voir si c'était toujours moi. | Sit down, there's a new chair. I slept all night. I'd got out of the way of silence. I coughed a little, on purpose, to see if it was still me.
 +Leo
+%
 = jouet
 Il était au pied de l'échelle, tout neuf, avec une étiquette bleue. Je suis descendu voir s'il y en avait d'autres. | It was at the foot of the ladder, brand new, with a blue tag on it. I went down to see if there were any more.
-- retour {} Et il y en avait ? | And were there?
+- q1 {} Et il y en avait ? | And were there?
 - . {} Garde-le bien. | Hang on to it.
 + accueil,retour
 - jouet {} D'où sort ce jouet ? | Where did that toy come from?
+= q1
+Non. J'ai regardé partout, pourtant. C'est comme ça que je me suis perdu. ... Que j'ai exploré. | No. And I looked everywhere. That's how I got lost. ... How I went exploring.
+- retour {} Autre chose. | Something else.
+- . {} Je m'en vais. | I'm off.

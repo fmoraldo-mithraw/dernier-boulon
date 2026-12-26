@@ -7,8 +7,9 @@
 Trois frères, trois bottes. Une chacun. C'est un nombre impair, et c'est la seule chose qu'on ait réussie dans la famille. Le problème, c'est qu'on boite. | Three brothers, three boots. One each. It's an odd number, and it's the only thing this family ever got right. Trouble is, we limp.
 = retour {&FRERES=0?1}
 Tu as vu la veuve d'en face ? Elle a la quatrième. Elle la garde sur sa cheminée. Une botte toute seule, chez les Pairs ! Elle doit en souffrir. | Seen the widow across the road? She's got the fourth. Keeps it on her mantel. One boot, all alone, among the Evens! It must be killing her.
+% Quoi d'autre ? Parle, on est debout, on n'a pas de chaises non plus. | What else? Talk, we're standing, we don't have chairs either.
 + accueil,retour
-- pourquoi {} Pourquoi ne pas en acheter d'autres ? | Why not buy more?
+- pourquoi {} Pourquoi ne pas acheter d'autres bottes ? | Why not buy more boots?
 - cinq {$BOTTE=2; &BOTIN=1; $BOTTE:=6; xp 700; karma 15} Celle de la veuve, et celle de Tobias. Avec les vôtres, ça fait cinq. | The widow's, and Tobias's. With yours that makes five.
 - donne {$BOTTE=2; $BOTTE:=3; xp 400} J'ai la quatrième botte. Tenez. | I've got the fourth boot. Here.
 - garde {$BOTTE=2; $BOTTE:=5; xp 200; caps 60} J'ai la quatrième botte. Soixante dollars. | I've got the fourth boot. Sixty dollars.
@@ -75,9 +76,14 @@ La cheminée est vide. On m'a réinvitée jeudi. J'ai apporté deux gâteaux. | 
 J'attends un lit. A l'usine. Il s'en libère un quand la presse... enfin, quand quelqu'un s'en va. Je suis quatrième. Non, premier, les trois autres sont... Je souhaite de mal à personne, hein. Je veux que tu le saches. Je demande juste, le matin. | I'm waiting for a bed. At the factory. One comes free when the press... I mean, when somebody leaves. I'm fourth. No, first, the other three are... I don't wish anybody harm, all right? I want you to know that. I just ask, in the mornings.
 = retour
 Personne a... non, laisse. J'allais demander si quelqu'un avait crié. C'est moche, comme question. Je me l'étais promis, hier, de plus la poser. | Did anybody... no, forget it. I was going to ask if somebody had screamed. It's an ugly question. I promised myself yesterday I'd stop asking it.
+% Oui ? Vas-y. J'écoute l'usine en même temps, fais pas attention. | Yeah? Go on. I'm listening to the factory at the same time, don't mind me.
 + accueil,retour
 - recrue {$RECR=1; $LISTE=1} Je connais des lits vides, et personne n'y crie. | I know some empty beds, and nobody screams there.
-- liste {} C'est quoi, cette liste ? | What's that list?
++ accueil
+- liste {} Quatrième sur quelle liste ? | Fourth on what list?
++ retour
+- liste {} Et cette liste, vous la tenez toujours ? | And that list, do you still keep it?
++ accueil,retour
 - vide {$LISTE=1; $LISTE:=2; xp 300} La dernière baraque à gauche est vide. | The last shack on the left is empty.
 ~ odile/odile_non 14 10 {$LISTE=1} Je peux parler de vous à Odile. | I can put in a word with Odile.
 ~ presse/presse_non 13 -5 {$LISTE=1} [Réparer la sécurité de la presse.] | [Fix the guard on the press.]
@@ -124,6 +130,7 @@ Cent soixante-quatre ans de mariage. "Jusqu'à ce que la mort nous sépare." On 
 = retour
 Vous avez trouvé un juge ? Un tampon ? N'importe quoi d'officiel. Même un facteur. | Did you find a judge? A stamp? Anything official. Even a mailman.
 ? {&PRADEL=2} Pradel a réglé son ardoise. Hermine dit que tout finit par se régler, si on y met du sien. Elle me regardait en le disant. | Pradel settled his tab. Hermine says everything gets settled in the end, if people make an effort. She was looking at me when she said it.
+% Autre chose ? Parlez fort, qu'elle entende que j'ai de la visite. | Anything else? Speak up, so she hears I have company.
 + accueil,retour
 - quoi {} Pourquoi divorcer maintenant ? | Why divorce now?
 - ruban {$DIVORCE=1; &RUBAN=1; $DIVORCE:=3; xp 600; karma 10} [Tendre un bout du ruban à chacun.] Je déclare fermé. | [Hand each of them an end of the ribbon.] I declare this closed.

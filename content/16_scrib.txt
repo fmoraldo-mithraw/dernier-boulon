@@ -11,6 +11,7 @@ Ne marchez pas là, c'est peut-être une relique ! ... Ah non, c'est une cassero
 = retour
 J'ai répertorié trois casseroles, un grille-pain et un homme qui s'appelle Gus. | I have catalogued three saucepans, a toaster and a man named Gus.
 ? {x(global_var(694) == 5); $BOS<3} Le bunker ne répond plus. J'ai donc le seul exemplaire du chant du soir. Je l'ai mis dans une boîte. J'ai mis la boîte derrière une porte. ... Je crois que je vais laisser la porte ouverte, cette fois. | The bunker isn't answering. So I have the only copy of the evening song. I put it in a box. I put the box behind a door. ... I think I'll leave the door open, this time.
+% Oui ? J'ai encore une page, je peux tout noter. | Yes? I still have a page left, I can write it all down.
 + accueil,retour
 - lire {} Comment devient-on scribe ? | How does one become a scribe?
 - pourquoi {x(global_var($BOS) >= 1 or global_var($BUNK) >= 1)} Que ferez-vous de l'abri, si vous le trouvez ? | What will you do with the Vault, if you find it?
@@ -19,7 +20,7 @@ J'ai répertorié trois casseroles, un grille-pain et un homme qui s'appelle Gus
 - . {} Bon inventaire. | Happy cataloguing.
 = pourquoi
 L'étudier, le copier, le ranger dans une boîte, et ranger la boîte derrière une porte. Ensuite, nous oublions où est la porte. C'est la partie la plus sacrée. | Study it, copy it, put it in a box, and put the box behind a door. Then we forget where the door is. That's the most sacred part.
-- retour {} Et ça sert à qui ? | Who does that help?
+- q1 {} Et ça sert à qui ? | Who does that help?
 = serenite
 Une arme qui supprime l'envie de se battre ? C'est la plus dangereuse de toutes ! Qui voudrait encore d'une armure ? ... Ne dites rien au paladin. Il adore son armure. | A weapon that removes the urge to fight? That's the most dangerous one of all! Who would still want a suit of armor? ... Don't tell the paladin. He loves his armor.
 - retour {} Votre secret est bien gardé. | Your secret's safe.
@@ -52,5 +53,12 @@ Je copie. En trois exemplaires ! Un pour nous, un pour le Tribut, un pour qui pa
 - . {} Gardez-m'en un. | Save me one.
 = lire
 On m'a trouvé à sept ans, dans une cuisine, je lisais. C'était une notice de grille-pain. Je ne savais pas que c'était un grille-pain. Je croyais que c'était une histoire : quelqu'un entre, il fait chaud, il attend, et puis il saute. Le paladin a dit : cet enfant sait lire. On m'a donné une robe. J'ai demandé la suite pendant des années. | They found me when I was seven, in a kitchen, reading. It was the manual for a toaster. I didn't know it was a toaster. I thought it was a story: somebody goes in, it's hot, he waits, and then he jumps. The paladin said: this child can read. They gave me a robe. I asked for the sequel for years.
-- retour {} Et il retombe bien ? | Does he land all right?
+- q2 {} Et il retombe bien ? | Does he land all right?
 - . {} Bon inventaire. | Good cataloging.
+= q1
+A ceux qui viendront après. Le Manuel ne précise pas après quoi. | To those who come after. The Codex doesn't say after what.
+= q2
+J'ai trouvé la page suivante l'an dernier, à Klamath. C'était la garantie. | I found the next page last year, in Klamath. It was the warranty.
++ q1,q2
+- retour {} Autre chose. | Something else.
+- . {} Je m'en vais. | I'm off.

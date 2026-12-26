@@ -7,8 +7,13 @@
 Marchez jusqu'au mur et revenez, s'il vous plaît. ... Vous traînez la gauche. Je l'aurais parié. Je l'avais parié. Gaspard, statistiques appliquées. Il y a trois semaines, on vous donnait à douze contre un, à cause des rats. J'ai mis ma montre sur les rats. Ne vous excusez pas, c'est la science. Quelle heure est-il ? | Walk to the wall and back, please. ... You drag the left one. I'd have bet on it. I did bet on it. Gaspard, applied statistics. Three weeks ago you were twelve to one, on account of the rats. I put my watch on the rats. Don't apologize, that's science. What time is it?
 = retour
 Les jeux sont faits, sauf si vous avez de l'argent. | No more bets. Unless you have money.
+% Vous avez une autre question. J'avais misé là-dessus. | You have another question. I had money on that.
 + accueil,retour
++ accueil
 - mort {} Vous avez parié sur ma mort ? | You bet on my death?
++ retour
+- mort {} Vous avez vraiment parié sur ma mort ? | Did you really bet on my death?
++ accueil,retour
 - quoi {} On parie sur quoi, ici ? | What do people bet on here?
 - circuit {x(global_var($MANNE) >= 1 or global_var($PRUD) >= 1)} Qui paie tout ça, au bout du compte ? | Who pays for all this, in the end?
 - panne {$PLAN=1; m10=0; c>=300} Combien, pour une panne de courant ? | How much for a blackout?
@@ -29,7 +34,7 @@ Sur la date. On n'est pas des monstres. | On the date. We're not monsters.
 = quoi
 Sur le village. Qui va pleurer, qui va voler, qui va tomber dans le puits. Le jeune Nino a rapporté gros. Sa grand-mère est à trois contre un, mais personne n'ose le dire tout haut. | On the village. Who'll cry, who'll steal, who'll fall in the well. Young Nino paid out big. His grandmother's at three to one, but nobody dares say it out loud.
 - retour {} Vous êtes répugnant. | You're disgusting.
-- retour {} Et c'est rentable ? | Does it pay?
+- q1 {} Et c'est rentable ? | Does it pay?
 = circuit
 Alors. On prend le cuivre à Dernier Boulon, on l'offre à Providence, qui le revend à Vis-à-Vis, qui paie le Péage, que nous payons déjà, pour piller Dernier Boulon. A chaque tour, il en disparaît un peu. Ca, c'est moi. | Right. We take copper from Last Bolt and give it to Providence, who sells it to Loggerheads, who pays the Tollhouse, whom we're already paying, to raid Last Bolt. A little disappears on every lap. That's me.
 - retour {} Tout le monde y gagne. | Everybody wins.
@@ -67,3 +72,7 @@ Cent dollars de l'étrang<er^ère>. C'est presque du vol. J'aime ce moment. | A 
 Mille dollars. Voilà. C'était mes économies, celles de ma femme et la caisse du personnel. Vous saviez, hein ? C'est du délit d'initié ! | A thousand dollars. There. That was my savings, my wife's and the staff fund. You knew, didn't you? That's insider trading!
 ? {x(global_var($PROG) == 13 or global_var($PROG) == 18)} Il n'est ni arrêté ni vendu, votre programme : je sais lire un ticket. J'ai contesté. L'arbitre des paris, c'est la dirigeante. Elle a regardé le ticket, puis moi, et elle a dit : "Payez." Mille dollars. Vous saviez, hein ? | It hasn't stopped and it hasn't been sold, your Program: I can read a betting slip. I appealed. The Overseer referees the bets. She looked at the slip, then at me, and she said: "Pay." A thousand dollars. You knew, didn't you?
 - . {} Non. C'est du travail. | No. It's hard work.
+= q1
+Pour celui qui tient les paris, toujours. En trente ans je n'ai perdu qu'une montre. C'était à cause de vous. | For the man who holds the bets, always. In thirty years all I've lost is a watch. That was your doing.
+- retour {} Autre chose. | Something else.
+- . {} Je m'en vais. | I'm off.

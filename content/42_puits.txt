@@ -7,6 +7,7 @@
 Un dollar le seau. C'est mon puits : c'est moi qui l'ai trouvé, sous une plaque. L'eau de l'usine a un goût de boulon. La mienne a goût de rien. Le rien, ça se paie. | A dollar a bucket. It's my well: I found it, under a plate. Factory water tastes of bolts. Mine tastes of nothing. Nothing costs money.
 = retour
 Un dollar. C'est pas plus cher qu'hier, c'est juste que t'as plus soif. | A dollar. It's no dearer than yesterday, you're just thirstier.
+% Quoi d'autre ? Les questions, c'est gratuit. Pour l'instant. | What else? Questions are free. For now.
 + accueil,retour
 - cle {} Elle vient d'où, cette clé à molette ? | Where's that wrench from?
 - pourquoi {} Il n'y avait pas une pompe, dans la rue ? | Wasn't there a pump in the street?
@@ -63,10 +64,15 @@ De ma mère. Elle réparait les pompes, de la Fosse à Modoc, elle demandait jam
 Ah, vous tombez bien, enfin non, vous tombez mal, mais asseyez-vous. Pas là. Le puits est sur la ligne, vous comprenez, alors seau pair côté pair, seau impair côté impair, je compte depuis dix-neuf ans, ma mère comptait déjà mais elle s'aidait de cailloux, et celui-ci c'est le millième, ou le suivant, parce que vers six cent quarante j'ai éternué, et ils attendent tous, et j'ai le bras qui fatigue. | Oh, good timing, well no, it's bad timing, but sit down. Not there. The well's on the line, you see, so even bucket Even side, odd bucket Odd side, I've been counting nineteen years, my mother counted before me but she used pebbles, and this one's the thousandth, or the one after, because around six hundred and forty I sneezed, and they're all waiting, and my arm's getting tired.
 = retour
 Je le tiens toujours, regardez, je change de main, c'est un truc de ma mère, elle avait de ces bras. Dites un chiffre. N'importe lequel. Non, pas n'importe lequel. De quoi on parlait ? | I'm still holding it, look, I switch hands, that's a trick of my mother's, she had such arms. Say a number. Any number. No, not any number. What were we talking about?
+% Oui, non, allez-y, je vous écoute, je compte dans ma tête, ça ne se voit pas, si ? | Yes, no, go on, I'm listening, I'm counting in my head, it doesn't show, does it?
 + accueil,retour
 - pair {&MILLE=1} C'est le millième. Pair. | It's the thousandth. Even.
 - impair {&MILLE=1} Mille et un. Impair. | A thousand and one. Odd.
++ accueil
 - secret {t1>=6; &AVOUE=0} Vous n'avez pas éternué, à six cent quarante. | You didn't sneeze at six hundred and forty.
++ retour
+- secret {t1>=6; &AVOUE=0} Cet éternuement, à six cent quarante : il n'a jamais eu lieu. | That sneeze, at six hundred and forty: it never happened.
++ accueil,retour
 - bois {&MILLE=1} [Boire le seau.] | [Drink the bucket.]
 ~ renverse/renverse_non 12 0 {&MILLE=1} Reversez-le dans le puits. Un seau qui y retourne ne compte pas. | Pour it back in the well. A bucket that goes back doesn't count.
 - . {} Tenez bon. | Hold on.

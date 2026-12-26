@@ -9,6 +9,7 @@ Halte. ... Bon. Vous êtes déjà dedans. Brandt, chef de la sécurité. J'ai si
 = retour
 Oui ? Je surveille. C'est un travail qui se voit peu. | Yes? I'm guarding. It's a job that doesn't show much.
 ? {&ALERTE=1} Quelqu'un a tripoté le lecteur de mon ascenseur. Trois sur dix. Je ne dis pas que c'est vous : je dis que le lecteur, lui, le dit. | Somebody's been fiddling with my elevator's reader. Three out of ten. I'm not saying it was you: I'm saying the reader is.
+% Autre chose ? Je suis en service. | Anything else? I'm on duty.
 + accueil,retour
 - donne_faux {$DOSSIER=1; &FAUXDO=1; &FAUXDO:=2; $DOSSIER:=3; caps 400; xp 450} Voilà le dossier de Vasseur. [Le faux.] | Here's Vasseur's file. [The fake.]
 - dossier {$DOSSIER=0} Vous avez l'air d'un homme ambitieux. | You look like an ambitious man.
@@ -60,7 +61,7 @@ Delmas... Delmas... Rayée. Chute dans l'escalier. C'est ce que je mets toujours
 - . {} Il n'y a pas d'escalier, ici. | There are no stairs here.
 = iris_non
 Le registre dit que personne ne sort. Ferdinand sort, mais lui, il n'est pas dans le registre. Voyez la dirigeante. Ou rendez-moi service, d'abord. | The register says nobody leaves. Ferdinand leaves, but he's not in the register. See the Overseer. Or do me a favor first.
-- retour {} Quel genre de service ? | What sort of favor?
+- q1 {} Quel genre de service ? | What sort of favor?
 - . {} Il a bon dos, le registre. | That register gets blamed for a lot.
 = bos
 En super-armure ? Combien ? ... Quatre ? Mes hommes ont des pistolets et un sifflet. S'ils trouvent la porte, je la leur tiendrai ouverte. C'est ce qu'on appelle un repli stratégique. | In power armor? How many? ... Four? My men have pistols and a whistle. If they find the door, I'll hold it open for them. That's what's called a strategic withdrawal.
@@ -125,7 +126,16 @@ Il lit vite, puis lentement. "Un chat ? Elle avait un chat ?" Il referme la chem
 - ton_non {} Quatre pistolets pour six hommes ? | Four pistols for six men?
 = ton_oui
 Ah ! Plus fort. ... Non, pas à moi, vers le plafond. Merci. Il baisse la voix. "Vous venez de me faire gagner un rapport. Le dernier visiteur a dit : c'est tout ? Il était cinq ans, c'était une sortie scolaire." | Ah! Louder. ... No, not at me, at the ceiling. Thank you. He lowers his voice. "You've just earned me a good report. The last visitor said: is that all? He was five, it was a school outing."
-- retour {} On sort les écoliers jusqu'ici ? | They bring schoolchildren here?
+- q2 {} On sort les écoliers jusqu'ici ? | They bring schoolchildren here?
 = ton_non
 Les deux autres ont un sifflet. On tourne. Celui qui a le sifflet le lundi a le pistolet le mercredi. Il y a eu un accident, une fois, quelqu'un a soufflé dans le mauvais. Bon, il l'a pris du bon côté. | The other two have a whistle. We rotate. Whoever has the whistle Monday has the pistol Wednesday. There was an accident once, somebody blew into the wrong one. Well, he got the right end of it.
-- retour {} Il va bien ? | Is he all right?
+- q3 {} Il va bien ? | Is he all right?
+= q1
+Un service de papier. Il y a un dossier, aux archives, et je suis un homme ambitieux. Reparlez-moi d'ambition, quand vous aurez une minute. | A paper kind of favor. There's a file in the archives, and I'm an ambitious man. Bring up ambition again when you have a minute.
+= q2
+Une fois par an. Ils touchent la grande porte, ils ont peur, ils rentrent. C'est au programme. | Once a year. They touch the big door, they get scared, they go home. It's on the curriculum.
+= q3
+Il siffle encore un peu, quand il parle. On l'a mis au poste du lundi. | He still whistles a little when he talks. We gave him the Monday shift.
++ q1,q2,q3
+- retour {} Autre chose. | Something else.
+- . {} Je m'en vais. | I'm off.

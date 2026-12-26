@@ -8,6 +8,7 @@ T'as pas soif ? Moi si. Marcel. Trente ans aux presses. J'y ai laissé six doigt
 Ah, c'est toi. Ou l'autre. Asseyez-vous tous les deux. | Oh, it's you. Or the other one. Sit down, both of you.
 ? {&VERRE=2} On a volé la bouteille à Gaston. Vingt ans que je lève mon verre à cette bouteille. J'ai levé quand même. J'ai levé au clou. | Somebody stole Gaston's bottle. Twenty years I've been raising my glass to that bottle. I raised it anyhow. I raised it to the nail.
 ? {&VERRE=1} Gaston m'a servi de l'eau, hier. Exprès. Il a dit : goûte, elle est bonne. Je sais pas ce que tu lui as fait. Arrête. | Gaston served me water yesterday. On purpose. He said: taste it, it's good. I don't know what you did to him. Stop.
+% Quoi d'autre ? Je t'écoute. Je bouge plus, c'est la pièce qui tourne. | What else? I'm listening. I've stopped moving, it's the room that's spinning.
 + accueil,retour
 - goutte {c>=5; caps -5} Qu'est-ce que tu bois ? [Lui payer un verre, 5 $] | What are you drinking? [Buy him one, $5]
 - achat {c>=20; caps -20; give 125 1} Vends-moi une bouteille. [20 $] | Sell me a bottle. [$20]
@@ -37,9 +38,16 @@ Tiens. Bois assis. Et si tu vois quelqu'un que t'as pas vu depuis longtemps, lui
 - . {} Merci, Marcel. | Thanks, Marcel.
 = jet
 Mon frère y a touché, à Redding. La première semaine, il faisait le travail de trois hommes. La deuxième, il a vendu ses bottes. La troisième, il a vendu les miennes. Non, moi, je bois. C'est plus lent, on profite. | My brother tried it, down in Redding. The first week he did the work of three men. The second, he sold his boots. The third, he sold mine. No, I drink. It's slower, you get to enjoy it.
-- retour {} Et ton frère ? | And your brother?
+- q1 {} Et ton frère ? | And your brother?
 - . {} A ta santé. | Your health.
 = odile
 Que je bois ma paye. C'est faux ! Elle me paie pas assez pour ça. | That I drink my wages. That's a lie! She doesn't pay me enough for that.
-- retour {} Et qui paie, alors ? | So who does pay?
+- q2 {} Et qui paie, alors ? | So who does pay?
 - . {} Au revoir, Marcel. | Goodbye, Marcel.
+= q1
+A Redding. Sous Redding. On l'a enterré avec des bottes neuves. Les miennes, je les ai jamais revues. | In Redding. Under Redding. They buried him in new boots. Mine, I never saw again.
+= q2
+Toi. T'avais pas remarqué ? | You do. Hadn't you noticed?
++ q1,q2
+- retour {} Autre chose. | Something else.
+- . {} Je m'en vais. | I'm off.

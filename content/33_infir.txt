@@ -8,9 +8,10 @@
 Ne vous asseyez pas là, c'est réservé. Frère Lambert. Je soigne les entorses, les engelures et les coups de soleil. Surtout les coups de soleil. | Don't sit there, it's taken. Brother Lambert. I treat sprains, frostbite and sunburn. Mostly sunburn.
 = retour
 Il dort. Debout. Il dit que quand il ferme les yeux, c'est noir et neuf. | He's asleep. Standing up. He says that when he shuts his eyes, it's black and new.
+% Autre chose ? Vous n'auriez pas mal quelque part, par hasard ? | Anything else? You wouldn't happen to hurt somewhere, would you?
 + accueil,retour
 - baume {$SOLE=1; &BAUME=1; $SOLE:=3; xp 700; karma 15} Une couche fine, matin et soir. De la part d'une infirmière d'abri. | A thin layer, morning and night. From a Vault nurse.
-- soleil {} Des coups de soleil, sous terre ? | Sunburn, underground?
+- soleil {} Les coups de soleil, sous terre, ça s'attrape comment ? | How do you catch a sunburn underground?
 - soigne {$SOLE=1; s7>=60} C'est du plasma. Donnez-moi une lame propre et de l'eau. [Le soigner.] | That's plasma. Give me a clean blade and some water. [Treat him.]
 - stim {$SOLE=1; i144>=1; take 144 1} [Donner un super stimpak.] | [Give a super stimpak.]
 - . {} Mettez-lui un chapeau. | Put a hat on him.
@@ -53,10 +54,11 @@ C'est un coup de soleil. Je l'ai signé. ... Il faisait nuit. | It's sunburn. I 
 Vous n'avez rien entendu, dehors ? Un bruit de moteur, en l'air ? | You didn't hear anything outside? An engine noise, up in the air?
 ? {&ENTRA=2} On m'a amené une recrue. Elle a pris un vrai coup. Elle souriait. Je lui ai raconté le mien, la machine, les hommes en noir. Elle ne souriait plus. Il fallait bien que quelqu'un le lui dise. | They brought me a recruit. She'd taken a real punch. She was smiling. I told her about mine, the machine, the men in black. She stopped smiling. Somebody had to tell her.
 ? {&GRILLE=3} Ca sent le pain grillé. Pendant une minute, j'ai cru que c'était encore moi. | It smells of toast. For a minute I thought it was me again.
+% Vous pouvez rester. Parlez, même. Ca couvre le bruit. | You can stay. Talk, even. It covers the noise.
 + accueil,retour
 - aldric {&QUIJOS=1; &JOSSE=0; $SOLE>=1} Aldric était avec vous, cette nuit-là ? | Was Aldric with you, that night?
 - qui {} Qui vous a fait ça ? | Who did this to you?
-- pourquoi {} Et pourquoi vous ? | And why you?
+- pourquoi {&QUIJOS=1} Pourquoi s'en sont-ils pris à vous ? | Why did they go after you?
 - . {} Restez à l'ombre. | Stay in the shade.
 = qui {&QUIJOS=0?1; $SOLE=0?1}
 Six hommes, dans des armures noires. Neuves. NEUVES, vous comprenez ? Sans une rayure. Ils sont descendus d'une machine qui tenait en l'air. Aldric a voulu la leur confisquer. | Six men, in black armor. New. NEW, do you understand? Not a scratch on it. They came down out of a machine that was hanging in the air. Aldric tried to confiscate it.
@@ -67,10 +69,14 @@ C'est lui qui a dit d'avancer. Six hommes en armure neuve, et lui : "Confisquez-
 - retour {} Je lui dirai. | I'll tell him.
 = pourquoi
 Ils cherchaient des gens en bonne santé. Ils ont passé un appareil devant chacun de nous, et l'appareil a fait non. Alors ils nous ont regardés comme on regarde du vieux pain, et ils ont tiré. | They were looking for healthy people. They ran a device over each of us, and the device said no. So they looked at us the way you look at stale bread, and they opened fire.
-- retour {} Et s'il avait fait oui ? | And if it had said yes?
-- . {} Ils avaient l'air pressés ? | Did they seem in a hurry?
+- q1 {} Et s'il avait fait oui ? | And if it had said yes?
+- . {} Reposez-vous. | Get some rest.
 = gueri
 Je peux m'asseoir ! On m'a promis une médaille, si je reste d'accord pour le coup de soleil. La nuit, je dors sous le lit. C'est plus prudent. | I can sit down! They've promised me a medal, as long as I still agree it was sunburn. At night I sleep under the bed. It's safer.
 - qui {&QUIJOS=0} Qui vous avait fait ça ? | Who did that to you?
 - aldric {&QUIJOS=1; &JOSSE=0} Aldric était avec vous, cette nuit-là ? | Was Aldric with you, that night?
 - . {} Sous un lit, au moins, c'est noir et vieux. | Under a bed, at least, it's black and old.
+= q1
+Ils nous auraient emmenés. J'y pense, la nuit. Je ne sais pas laquelle des deux réponses m'empêche de dormir. | They'd have taken us with them. I think about it at night. I don't know which of the two answers keeps me awake.
+- retour {} Autre chose. | Something else.
+- . {} Je m'en vais. | I'm off.

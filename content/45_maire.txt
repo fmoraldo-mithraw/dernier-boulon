@@ -11,9 +11,14 @@
 Fulgence, maire. Enchanté, c'est mon métier. Je coupe les rubans, je félicite, j'inaugure. Dame Félicité décide du reste. Le costume est tombé d'une caisse il y a dix-neuf ans : il m'allait. On a voté dans la foulée. Vous tombez mal : on revote demain, et il me manque un bouton. | Fulgence, mayor. Delighted, that's my job. I cut ribbons, I congratulate, I inaugurate. Sister Felicity decides the rest. The suit fell out of a crate nineteen years ago: it fit me. We voted on the spot. You've come at a bad time: there's another vote tomorrow, and I'm missing a button.
 = retour
 Toujours pas de bouton. Je salue de profil, pour l'instant. Les gens me trouvent distant. | Still no button. I've been waving in profile, for now. People find me distant.
+% Autre chose ? Je peux aussi couper un ruban, si ça vous fait plaisir. | Anything else? I could cut a ribbon, if you like.
 + accueil,retour
 - divorce {$DIVORCE=1; &RUBAN=0} Un maire marie les gens. Il peut aussi faire l'inverse ? | A mayor marries people. Can he do the reverse?
++ accueil
 - costume {} C'est le costume, le maire ? | So the suit is the mayor?
++ retour
+- costume {} On vous a élu pour le costume ? | Did they elect you for the suit?
++ accueil,retour
 - rivaux {} Qui se présente contre vous ? | Who's running against you?
 ~ bouton/bouton_non 14 -20 {&MAIRE=1} Dites que vous l'avez donné. | Say you gave it away.
 - cousu {&MAIRE=1; &BOUTON=1; &BOUTON:=2} Voilà un bouton. Du cuivre, d'avant-guerre. | Here's a button. Brass, pre-War.
@@ -30,7 +35,7 @@ Il le coud lui-même, debout, sans se piquer : c'est la seule chose qu'il sache 
 - . {} Un détail. | A detail.
 = costume
 Vous êtes direct<^e>. Deux autres l'ont essayé avant moi : trop grand pour l'un, trop petit pour l'autre. S'il avait mis du 48, vous parleriez à un autre. C'est ça, le mérite : une question d'épaules. | You're blunt. Two men tried it before me: too big for one, too small for the other. One size up and you'd be talking to somebody else. That's what merit is: a matter of shoulders.
-- retour {} Et le bouton ? | And the button?
+- q1 {} Et le bouton ? | And the button?
 - . {} Je vous laisse régner. | I'll leave you to reign.
 = rivaux
 Personne. On a eu un rival, une fois. Il avait des idées. On l'a applaudi très fort, puis on l'a raccompagné à la route. Il doit y être encore, par endroits. | Nobody. We had a rival once. He had ideas. We gave him a big hand, then walked him out to the road. He must still be there, here and there.
@@ -70,3 +75,7 @@ Je ne suis plus maire. Un maire sans caisses, c'est un monsieur en costume. Ce m
 = divorce {&RUBAN:=1; xp 200}
 L'inverse ? Je n'ai jamais que commencé des choses. J'ai inauguré un pont qui n'a pas été construit. Il cherche ses ciseaux dans sa poche, il en caresse le fil. "Tenez, un ruban. Qu'ils prennent chacun un bout. Vous coupez au milieu, vous dites : 'Je déclare fermé.' C'est très beau, une chose qu'on ferme bien. On n'y pense jamais." | The reverse? All I've ever done is start things. I inaugurated a bridge that was never built. He feels for the scissors in his pocket, and strokes the edge. "Here, a ribbon. Have them each take an end. You cut in the middle, and you say: 'I declare this closed.' It's a beautiful thing, closing something properly. Nobody ever thinks of it."
 - . {} Merci, monsieur le maire. | Thank you, Mister Mayor.
+= q1
+Il en manque un, au milieu. On ne voit que lui. Enfin, que son absence. | There's one missing, in the middle. It's all anyone sees. Well, all anyone doesn't.
+- retour {} Autre chose. | Something else.
+- . {} Je m'en vais. | I'm off.

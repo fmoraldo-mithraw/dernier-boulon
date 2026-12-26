@@ -23,6 +23,7 @@ Je vous écoute. Vite, j'ai un inventaire. | I'm listening. Quickly, I've got an
 ? {&URSULE=2} Vous avez pillé une cliente. Dans MA file. Sans reçu. C'est de la concurrence déloyale : cinquante dollars d'amende, et je vous fais un reçu pour l'amende. | You robbed a customer. In MY line. With no receipt. That's unfair competition: fifty-dollar fine, and I'll write you a receipt for the fine.
 ? {&URSULE=4} "Contournez la barrière." Deux ans de clientèle. Partie par le désert. Mes hommes regardent la barrière comme s'ils la voyaient pour la première fois. Ne me parlez plus de géométrie. | "Walk around the barrier." Two years of customers. Gone across the desert. My men are looking at the barrier as if they'd never seen it before. Don't talk geometry to me again.
 ? {$APPR=3} On m'a pris le petit Colin. Pas volé : engagé. Son père a fait l'attaque de la caravane de Redding, et le fils range des grille-pain. Le vieux ne mange plus. | They took young Colin from me. Not stolen: hired. His father was in on the Redding caravan job, and the son tidies toasters. The old man's stopped eating.
+% Article suivant. Vite, j'ai un inventaire. | Next item. Quickly, I have an inventory.
 + retour
 - metier {} Du pillage sur commande ? | Custom raiding?
 - idiot {iq -3} Gah ? | Guh?
@@ -36,7 +37,7 @@ Je vous écoute. Vite, j'ai un inventaire. | I'm listening. Quickly, I've got an
 - . {} Je passe. | Just passing through.
 = metier
 L'abri commande, nous livrons. Un raid ici, un incendie là, selon le planning. Avant, on pillait au hasard, comme des bêtes. Maintenant, on a des tampons. On ne tue que ce qui est écrit, et on n'a jamais eu de réclamation d'un mort. | The Vault orders, we deliver. A raid here, a fire there, according to schedule. We used to raid at random, like animals. Now we've got rubber stamps. We only kill what's written down, and no dead man has ever complained.
-- retour {} Et les victimes ? | And the victims?
+- q1 {} Et les victimes ? | And the victims?
 - . {} Impressionnant. | Impressive.
 = salaire {$PRUD:=2}
 Trois mois de retard. Neuf cents dollars. Mes hommes parlent de faire grève, et des pillards en grève, c'est très mauvais pour la région : on ne sait plus à quoi s'attendre. Allez voir la dirigeante. | Three months overdue. Nine hundred dollars. My men are talking about a strike, and raiders on strike are very bad for the region: nobody knows what to expect anymore. Go see the Overseer.
@@ -118,7 +119,7 @@ Mes hommes ont bu leur salaire. Hier, ils ont rendu une poule. ILS L'ONT RENDUE.
 - . {} Le jaune est très gai. | Yellow's a cheerful color.
 = bos
 On a essayé de les attaquer, mardi. On était neuf. Ils ont cru qu'on venait s'engager. Le temps de s'expliquer, on était six. Il y en a deux qui ont gardé la brochure. | We tried to attack them on Tuesday. There were nine of us. They thought we'd come to enlist. By the time we'd cleared that up, there were six of us. Two of them kept the brochure.
-- retour {} Et alors ? | And?
+- q2 {} Et alors ? | And?
 = apres
 Catastrophe livrée, à l'heure et à la bonne adresse. Signez là. L'abri y tient. Moi, je ne sais pas lire, mais j'aime bien le bruit du tampon. | Disaster delivered, on time and at the right address. Sign here. The Vault insists. I can't read, myself, but I do like the sound of the stamp.
 ? {$RAID!=5; x(global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)} Plus de planning, plus de salaire. Hier, mes hommes ont pillé au hasard. Ils se sont pillés entre eux. Personne n'a su remplir le reçu. | No schedule, no pay. Yesterday my men raided at random. They raided each other. Nobody knew how to fill out the receipt.
@@ -136,7 +137,7 @@ Catastrophe livrée, à l'heure et à la bonne adresse. Signez là. L'abri y tie
 - cible {$PRUD>=4; fresh 2; $RAID!=5} Et la prochaine catastrophe ? | What about the next disaster?
 = poteau_embauche
 Un EMPLOYE ? Elle feuillette le règlement, une fois, deux fois. "On ne peut pas exécuter un salarié pendant les heures de travail. Et s'il commence à l'aube..." Elle range son fusil. "Détachez-le, il va être en retard !" Fulbert pleure. Il demande si c'est loin. On lui dit que oui. Il part en courant. | An EMPLOYEE? She leafs through the rules, once, twice. "You can't execute a salaried man during working hours. And if he starts at dawn..." She puts her rifle away. "Untie him, he'll be late!" Fulbert's crying. He asks if it's far. They tell him yes. He leaves at a run.
-- . {} Il y a une pointeuse ? | Is there a time clock?
+- . {} Il pointera en arrivant. | He can clock in when he gets there.
 + retour
 - khans {} On devient pillarde comment ? | How does a person become a raider?
 = khans
@@ -146,3 +147,10 @@ C'est de famille. Mon oncle était chez les Khans, au sud. Les vrais, ceux d'ava
 = khans2
 Elle regarde le 13. Elle le regarde très longtemps. Puis elle prend une hache, et elle dit, d'une voix tout à fait normale : "Colin, tu tiens la caisse. Je vais chercher du bois." | She looks at the 13. She looks at it for a very long time. Then she picks up an axe and says, in a perfectly ordinary voice: "Colin, mind the till. I'm going to get some firewood."
 - . {} C'est de l'histoire ancienne. | It's ancient history.
+= q1
+Elles ont un double. Le rose. On leur conseille de le garder. | They get a copy. The pink one. We advise them to hang on to it.
+= q2
+Alors on ne les attaque plus. C'est au planning : "Confrérie : non." Souligné trois fois. Une fois par homme. | So we don't attack them anymore. It's on the schedule: "Brotherhood: no." Underlined three times. Once per man.
++ q1,q2
+- retour {} Autre chose. | Something else.
+- . {} Je m'en vais. | I'm off.

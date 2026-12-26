@@ -11,7 +11,7 @@ print('=== Peage'); go(178,92,106,0); shot('n_poteau'); meet('Fulbert',0); pick(
 meet('Prudence',0); pick('je ne paie pas'); pick('risque'); pick('au poteau'); pick('Morel'); pick('justice'); gv(639,3); meet('Fulbert',0); leave(); f=[p for p in folk(0) if p[0]=='Voyageur']; print(len(f),'dans la file'); [cmd(f'talk {h(p[1],p[2])} 0',wait=1) for p in f]
 go(173,72,103,0); go(178,92,106,0); print('Fulbert parti :',[p for p in folk(0) if 'Fulbert' in p[0]])
 cmd('setg 639 1'); go(173,72,103,0); go(178,92,106,0); meet('Prudence',0); pick('au poteau'); pick('Une place assise'); time.sleep(2); gv(639,4); leave(); time.sleep(3); print('Fulbert mort :',[p for p in folk(0) if 'Fulbert' in p[0]])
-print('=== Bunker'); go(182,118,108,1); shot('n_infirmerie'); meet('Lambert',1); pick('Des coups de soleil'); pick('la crème marche'); pick('parler au Conseil'); gv(638,1); meet('Josse',1); pick('Qui vous a'); leave()
+print('=== Bunker'); go(182,118,108,1); shot('n_infirmerie'); meet('Lambert',1); pick('coups de soleil'); pick('la crème marche'); pick('parler au Conseil'); gv(638,1); meet('Josse',1); pick('Qui vous a'); leave()
 go(182,120,84,2); meet('Hautmont',2); pick('Ce brûlé'); pick('fauteuil de Taillefer'); gv(638,2); pick('démocratie'); go(182,118,108,1); meet('Lambert',1); leave(); meet('Josse',1); leave()
 print('=== Abri : le Coeur, a la main'); cmd('setg 685 1','setg 672 1','setg 658 1'); go(174,133,111,2)
 for _ in range(4):

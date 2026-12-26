@@ -10,6 +10,7 @@ Courrier ! ... Non, rien. Je crie quand même, ça rassure les gens. Mon père �
 = retour
 Toujours rien pour vous. Je peux vous écrire une lettre, si ça vous manque. ... Je plaisante. | Still nothing for you. I can write you a letter, if you're feeling left out. ... Just kidding.
 ? {$PROG=17; $LETTRES>=2} Ils savent, maintenant, que les premières lettres venaient d'un abri. Ils sont venus me demander lesquelles. J'ai montré les plus mauvaises. On m'a félicité pour les autres. | They know now that the first letters came from a Vault. They came and asked me which ones. I showed them the worst. They congratulated me on the rest.
+% Autre chose ? J'ai le temps, la tournée fait quarante mètres. | Anything else? I've got time, my route is forty yards long.
 + accueil,retour
 - copie {$DOSSIER=1; $LETTRES>=2; &FAUXDO=0; c>=100; caps -100} Il me faudrait un dossier. Un faux, très ennuyeux. [100 $] | I need a file. A fake one, very dull. [$100]
 - copie {$LETTRES=1; $DOSSIER=1; $LETTRES<2; &FAUXDO=0; c>=200; caps -200} On dit que vous avez une belle plume. Un faux dossier, discret. [200 $] | They say you write a fine hand. A fake file, discreetly. [$200]
@@ -42,7 +43,7 @@ La première semaine sans lettre, ils ont failli se réconcilier. Le lundi, un P
 - retour {} Il faut bien vivre. | A man has to make a living.
 = aveu3
 J'ai trois enfants. Et je soigne mon style : en dix ans, personne ne s'est plaint de l'orthographe. | I've got three children. And I take care over my style: in ten years, nobody's ever complained about the spelling.
-- retour {} C'est une excuse, ça ? | Is that an excuse?
+- q1 {} C'est une excuse, ça ? | Is that an excuse?
 - . {} Je vous laisse à votre art. | I'll leave you to your art.
 = paix
 J'ai essayé. "Un ami vous informe que vos voisins vous trouvent sympathiques." Ils ont cru à une menace. Il y a eu deux blessés. | I tried. "A friend informs you that your neighbors find you pleasant." They took it as a threat. Two people got hurt.
@@ -50,7 +51,7 @@ J'ai essayé. "Un ami vous informe que vos voisins vous trouvent sympathiques." 
 - retour {} Oublions. | Forget it.
 = paix2
 Les gens ne s'aiment jamais tout seuls. Ils s'aiment contre quelqu'un. Trouvez-leur quelqu'un, et vous verrez, ce sera très émouvant. | People never love each other just like that. They love each other against somebody. Find them somebody, and you'll see, it'll be very moving.
-- retour {} Contre qui ? | Against whom?
+- q2 {} Contre qui ? | Against whom?
 - . {} J'y penserai. | I'll think about it.
 = rapport {give %RAPV 1; once 7 200}
 Un rapport par mois, pendant quatorze ans. Ils ne m'ont répondu qu'une fois, pour me rappeler la taille des marges. Tenez, mon double. Vous êtes <le premier^la première> à vouloir le lire. | One report a month, for fourteen years. They only wrote back once, to remind me about the margins. Here, my copy. You're the first person who's ever wanted to read it.
@@ -75,3 +76,10 @@ Une Vasseur ? Jamais rencontrée. C'est plus facile. Il écrit toute la nuit, il
 = ton_lettre {karma 3}
 Pour... moi ? Il retourne la feuille. Il cherche le timbre. Il la met dans la sacoche, il fait le tour de la maison, il revient, il frappe à sa propre porte, et il se la remet. Il lit. "Il fait beau, bon courage." Il la plie en huit. "C'est tout à fait ça", dit-il. "C'est tout à fait le temps qu'il fait." | For... me? He turns the sheet over. He looks for the stamp. He puts it in the bag, walks around the house, comes back, knocks on his own door, and delivers it. He reads. "Nice weather, good luck." He folds it in eight. "That's exactly it," he says. "That's exactly what the weather's like."
 - retour {} De rien. | You're welcome.
+= q1
+Non, c'est une raison. Une excuse, c'est quand on regrette. | No, it's a reason. An excuse is when you're sorry.
+= q2
+Quelqu'un de loin, de riche, et qui sent le savon. Je ne donne pas de nom : j'ai des clients là-bas. | Somebody far away, rich, and smelling of soap. I won't name names: I have customers there.
++ q1,q2
+- retour {} Autre chose. | Something else.
+- . {} Je m'en vais. | I'm off.

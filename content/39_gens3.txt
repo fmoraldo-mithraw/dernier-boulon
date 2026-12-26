@@ -7,6 +7,7 @@
 Soixante et une tombes, toutes en combinaison bleue. De la toile d'avant-guerre, qui ne s'use pas. A la Fosse, ça part à quarante dollars pièce, lavée. Le vieux veut pas vendre. Il dit qu'ils dorment. Moi je dis : ils dorment habillés pour rien. | Sixty-one graves, every one in a blue jumpsuit. Pre-War cloth, never wears out. In the Den that's forty dollars apiece, washed. The old man won't sell. Says they're sleeping. I say: they're sleeping dressed up for nothing.
 = retour
 Tu as réfléchi ? Soixante et un fois quarante. Je sais pas combien ça fait, mais ça fait beaucoup. | Thought it over? Sixty-one times forty. I don't know what that makes, but it makes a lot.
+% Quoi d'autre ? Parle, je creuse mieux quand on cause. | What else? Talk, I dig better with conversation.
 + accueil,retour
 - bottes {} On commence comment, dans ce métier ? | How does a person start in your line of work?
 - journal {$LOG=1; c>=60; caps -60; $HLOG:=1; $LOG:=2; give %LOG 1; m3:=1; xp 250} Tu n'aurais pas trouvé un holodisque, en creusant ? [60 $] | You didn't turn up a holodisk, digging? [$60]
@@ -46,8 +47,12 @@ Un disque ? Ouais. Sous la planche du vieux, dans la maison du puits. Ca se vend
 - . {} Mets-la bien à plat. | Lay it nice and flat.
 = bottes
 Par mon père. Il est mort l'hiver, avec mes bottes aux pieds, il me les avait empruntées. J'avais onze ans. J'ai attendu trois jours, pour être poli. Après, j'ai creusé. Et tu sais quoi ? J'ai eu chaud, et il a rien dit. Depuis, chaque fois que quelqu'un me parle du respect des morts, je regarde ses pieds. | With my father. He died in winter, wearing my boots, he'd borrowed them. I was eleven. I waited three days, to be polite. Then I dug. And you know what? I was warm, and he never said a word. Ever since, when somebody talks to me about respect for the dead, I look at his feet.
-- retour {} Et tu les as rendues, depuis ? | Did you ever give them back?
+- q1 {} Et tu les as rendues, depuis ? | Did you ever give them back?
 - . {} Je regarde, c'est tout. | I'm just looking.
+= q1
+Elles me vont plus. Je les ai vendues à un type qui parlait beaucoup du respect des morts. | They don't fit me anymore. I sold them to a fellow who talked a lot about respect for the dead.
+- retour {} Autre chose. | Something else.
+- . {} Je m'en vais. | I'm off.
 @ BOGEDEO | Gédéon, qui compte | Gédéon, who counts | Huit ! Non, sept ! A l'aide ! | Eight! No, seven! Help! | town | Gédéon | Gédéon
 ! Un vieil homme avec une ardoise. Il compte les gens du Zéro tous les matins, et tous les matins ça tombe mal. | An old man with a slate. He counts the people of the Zero every morning, and every morning it comes out wrong.
 * noue {&CORDES=2}
@@ -153,10 +158,11 @@ L'objet fait un bruit, puis une odeur. Elle note : "Pièce 3877. Détruite en se
 Bureau des réclamations. Ouvert depuis 2077. Aucune n'a été traitée : le formulaire de traitement devait arriver avec les pièces de rechange. Nous avons reçu des chapeaux. La première est du jour de la fermeture : "Il n'y a pas de fenêtre." Cent soixante-quatre ans que ce monsieur attend. Il est mort, mais sa réclamation court toujours. | Complaints office. Open since 2077. Not one has been processed: the processing form was due with the spare parts. We got hats. The first is dated the day the door closed: "There is no window." A hundred and sixty-four years that gentleman has been waiting. He's dead, but his complaint is still pending.
 = retour
 Onze mille quatre cents. Douze, depuis ce matin : quelqu'un se plaint du gris. | Eleven thousand four hundred. Twelve, as of this morning: somebody's complaining about the gray.
+% Autre chose ? Le guichet est ouvert. Il l'a toujours été. | Anything else? The window is open. It always has been.
 + accueil,retour
 - oiseau {} Il y en a une que vous aimez bien ? | Is there one you're fond of?
 - tampon {&RECLAM=1; &TAMPON=1; &RECLAM:=2; xp 400} Voilà le tampon d'Auguste. Tamponnez tout "traité". | Here's Auguste's stamp. Mark them all "handled".
-- outils {&RECLAM=1; &TAMPON=0} Et sans formulaire de traitement ? | What about without the processing form?
+- outils {&RECLAM=1; &TAMPON=0} Vraiment aucun moyen de les traiter ? | Is there really no way to process them?
 - brule {&RECLAM=1; &FEU=1; &RECLAM:=3; xp 300} Bruno prend tout, pour le réacteur. Il a dit : en marchant. | Bruno will take the lot, for the reactor. He said: at a walk.
 - repond {&RECLAM=1; &RECLAM:=4; xp 300} Répondez à la première. "Refusé." | Answer the first one. "Denied."
 - . {} Bon courage. | Good luck.

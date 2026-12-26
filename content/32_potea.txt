@@ -7,6 +7,7 @@
 Ne me parlez pas. On ne sait jamais, ça compte peut-être comme un rappel. | Don't talk to me. You never know, it might count as a reminder.
 = retour
 Il est quelle heure ? ... Non. Ne me le dites pas. | What time is it? ... No. Don't tell me.
+% Oui ? Je n'ai nulle part où aller. | Yes? I have nowhere to go.
 + accueil,retour
 - qui {} Qu'est-ce que vous avez fait ? | What did you do?
 - demain {} Et maintenant ? | What happens now?
@@ -24,7 +25,7 @@ La capitaine ? Elle les tient à l'envers. Je n'ai pas osé le lui dire. Elle av
 = demain
 C'est pour demain matin. Le petit est venu me voir. Il était très gêné. Il m'a demandé si je préférais de face ou de dos. J'ai dit : jeudi. | It's tomorrow morning. The kid came to see me. He was very embarrassed. He asked me if I'd rather have it from the front or the back. I said: Thursday.
 ? {$APPR=3} C'est pour demain matin. Le petit devait le faire. Il est parti, alors c'est son père. Le petit m'avait demandé si je préférais de face ou de dos. Le père n'a rien demandé. Il a pris mes mesures. | It's tomorrow morning. The kid was supposed to do it. He left, so it's his father. The kid had asked me if I'd rather have it from the front or the back. The father didn't ask anything. He took my measurements.
-- retour {} On est quel jour ? | What day is it?
+- q1 {} On est quel jour ? | What day is it?
 - . {$APPR!=3} Il tire très mal, vous savez. | He's a terrible shot, you know.
 - . {$APPR=3} Il doit avoir du métier. | Sounds like he knows his trade.
 = corde {$TROI:=6; xp 600; karma 15; vanish1}
@@ -38,3 +39,7 @@ Le premier de la file se retourne. "Hé ! Il n'a pas de ticket, celui-là !" Un 
 On m'a détaché. Je reste un peu. La file est longue, et j'ai déjà un ticket : ce serait dommage. | They untied me. I'm staying a while. It's a long line, and I've already got a number: it'd be a shame.
 ? {$TROI=3} On m'a détaché. Ils sont montés chercher Morel. Je leur ai redit, pour la clé : sous le pot. Je reste un peu. Je voudrais voir sa tête quand il lira le formulaire. | They untied me. They've gone up to fetch Morel. I reminded them about the key: under the flowerpot. I'm staying a while. I'd like to see his face when he reads the form.
 - . {} Vous l'avez bien mérité. | You've earned it.
+= q1
+Je n'ai pas demandé. Si c'est mercredi, j'aime mieux l'apprendre vendredi. | I haven't asked. If it's Wednesday, I'd rather find out on Friday.
+- retour {} Autre chose. | Something else.
+- . {} Je m'en vais. | I'm off.

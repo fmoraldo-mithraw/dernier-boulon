@@ -9,9 +9,14 @@ Approche, approche, marche pas sur la toile, il y a un pot dessous. Ferdinand. J
 = retour
 Encore toi ? Le temps, c'est de l'argent, et le mien est en solde. | You again? Time is money, and mine's on sale.
 ? {&TOMBE=3} Il y a de la toile bleue à la Fosse. Des combinaisons, avec un numéro dans le dos et de la terre dans les coutures. J'ai pas posé de question. J'ai posé un prix. | There's blue cloth in the Den. Jumpsuits, with a number on the back and dirt in the seams. I asked no questions. I named a price.
+% Quoi d'autre ? Vite, la brahmine s'ennuie, et quand elle s'ennuie, elle mange la marchandise. | What else? Make it quick, the brahmin's getting bored, and when she's bored she eats the merchandise.
 + accueil,retour
 - route {} Quoi de neuf, sur la route ? | What's new on the road?
++ accueil
 - cuivre {} Que fais-tu de tout ce cuivre ? | What do you do with all that copper?
++ retour
+- cuivre {} Tu parlais de cuivre. Qu'est-ce que tu en fais ? | You mentioned copper. What do you do with it?
++ accueil,retour
 - remede {} D'où viennent tes remèdes ? | Where do your remedies come from?
 - metier {} C'est un bon métier, caravanier ? | Is trading a good living?
 - bete {iq -3} Gah ? | Guh?
@@ -62,7 +67,7 @@ Guérie ? Complètement ? Mais on ne guérit pas une cliente, on l'entretient ! 
 = gratuit
 Pour rien ? Mais c'est du vol ! Enfin, je veux dire, c'est le contraire, et c'est bien pire ! | For free? But that's theft! I mean, it's the opposite, which is much worse!
 ~ cede/cede_pas 14 20 {} Basile adorerait savoir qui la rend malade. Il a une corde neuve. | Basile would love to know who makes her sick. He's got a brand new rope.
-- cede {i41>=1; c>=100; caps -100} Tiens, cent dollars pour ta peine. | Here, a hundred dollars for your trouble.
+- cede {i41>=1; c>=100; caps -100} Tiens, cent dollars pour ta peine. Elle, elle ne paie plus rien. | Here, a hundred dollars for your trouble. She doesn't pay a cent anymore.
 - moitie {} Très bien. Alors, moitié-moitié. | Fine. Fifty-fifty, then.
 - . {} J'y réfléchis. | I'll think about it.
 = cede {$FERDI:=3; xp 250; karma 20}
@@ -96,5 +101,9 @@ La routine. A Klamath, ils se battent avec les geckos. A la Fosse, ils se batten
 ? {x(global_var(470) != 0)} La Fosse, c'est plus pareil. Metzger est mort. Le lendemain, il y avait une queue devant l'enclos vide : des gens venus vendre leur cousin. Il a fallu leur expliquer. J'en ai vu un repartir avec son cousin. Ils se parlaient pas. | The Den's not the same. Metzger's dead. Next morning there was a line outside the empty pen: people who'd come to sell their cousin. Somebody had to explain. I saw one of them walk home with his cousin. They weren't talking.
 ? {x(global_var(631) >= 6)} A Modoc, il y a des gens tout blancs qui sortent la nuit pour labourer. Ceux de la ferme aux fantômes, tu te rends compte, c'était des paysans ! Les autres leur prêtent des lampes. Il y a un gosse qui est allé vivre chez eux, il est revenu, il a dit que c'était pareil, mais en silence. | In Modoc there's folk white as sheets who come out at night to plow. The ones from the Ghost Farm, can you believe it, they were farmers! The others lend them lamps. There was a kid who went to live with them, he came back, he said it's just the same, only quiet.
 ? {x(global_var(390) >= 2)} Il paraît que quelqu'un a tué le dieu des rats, à Klamath. Il y avait un DIEU des rats ! Trente ans que je passe par là, personne me l'avait dit. J'aurais pu vendre des cierges. | They say somebody killed the rat god, in Klamath. There was a rat GOD! Thirty years I've been going through there, and nobody told me. I could have sold candles.
-- retour {} Et tu en penses quoi ? | And what do you make of it?
+- q1 {} Et tu en penses quoi ? | And what do you make of it?
 - . {} Bonne route. | Safe travels.
+= q1
+Les nouvelles, c'est comme le gecko : faut les écouler fraîches. Ce que j'en pense, ça se vend pas. | News is like gecko: you've got to move it fresh. What I think of it doesn't sell.
+- retour {} Autre chose. | Something else.
+- . {} Je m'en vais. | I'm off.

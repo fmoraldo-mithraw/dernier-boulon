@@ -17,6 +17,7 @@
 ? {&RELAIS=9} "QUEL CALME !" Plus bas : "Les caravanes repassent. Les Coupe-Route ont un autre client. On a envoyé des fleurs au Péage, sans dire pourquoi." | "SO PEACEFUL!" Lower: "The caravans are back. The Roadcutters have another customer. We sent the Tollhouse flowers. Didn't say why."
 ? {&RAVIT=2} "LE COMPTE EST BON !" Plus bas : "Berthe a vérifié le tribut deux fois. Elle n'a rien trouvé à redire. Elle avait l'air déçue : l'uniforme était déjà repassé." | "ALL PRESENT AND CORRECT!" Lower: "Berthe checked the tribute twice. She couldn't find anything wrong. She looked let down: the uniform was already pressed."
 ? {&RAVIT=3} Berthe a inscrit "une brahmine, théorique". Le Conseil mange très bien la théorie. Nous, on a gardé tous nos hommes. | Berthe wrote down "one brahmin, theoretical". The Council eats theory just fine. And we kept all our men.
+% "MAIS BIEN SUR !" Plus bas : "Quoi d'autre ? Souriez en parlant." | "BUT OF COURSE!" Lower: "What else? Smile while you talk."
 + accueil,retour
 - geckos {$IGUA=2; &GECKOS=0} Il vous reste des geckos ? Une dame des Rivets cherche de la viande. | Any geckos to spare? A lady in the Rivets needs meat.
 - vie {} Vous êtes leurs prisonniers ? | Are you their prisoners?
@@ -148,11 +149,12 @@ Il le tourne entre ses doigts. Il y a une étiquette, écrite à la main. Il ne 
 Carmin. Colonne un, ce qui passe : des caisses, pour un bunker qui ne les ouvre pas. Colonne deux, ce qui manque à l'arrivée. J'aime quand la deux rattrape la une. Vous, je ne sais pas où vous mettre. Qui vous envoie ? | Carmin. Column one, what goes by: crates, for a bunker that never opens them. Column two, what's missing on arrival. I like it when two catches up with one. You, I don't know where to put. Who sent you?
 = retour
 Je vous ai mis<^e> au crayon. Ca veut dire que je peux encore gommer. Parlez. | I've got you down in pencil. Means I can still rub you out. Talk.
+% Ligne suivante. | Next line.
 + accueil,retour
 - ecritures {} Où avez-vous appris à tenir des comptes ? | Where did you learn to keep books?
 - dette {$PRUD=2; &RELAIS=1} Les Imprévus ont neuf cents dollars d'impayés. Vous rachetez les dettes ? | The Contingencies are owed nine hundred dollars. Do you buy debts?
-- combat {&DEMREL=1} Le Tribut. Et ça s'arrête ici. | Tribute. And it stops here.
-- combat {&DEMREL=0} Personne. Et ça s'arrête ici. | Nobody. And it stops here.
+- combat {&DEMREL=1} C'est le Tribut qui m'envoie. Et ça s'arrête ici. | Tribute sent me. And it stops here.
+- combat {&DEMREL=0} Personne ne m'envoie. Et ça s'arrête ici. | Nobody sent me. And it stops here.
 ~ peage/peage_non 15 0 {$PRUD>=1; &RELAIS=1} Il y a mieux, au nord. Un péage : des pillards qui donnent des reçus. | There's better up north. A tollhouse: raiders who hand out receipts.
 - bunker {&RELAIS=1; &PREUVE=0} Et si vous preniez le bunker lui-même ? | What if you took the bunker itself?
 - bunker2 {&RELAIS=1; &PREUVE=1} Reparlons du bunker. | About the bunker again.

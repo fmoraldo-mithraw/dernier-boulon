@@ -16,7 +16,11 @@ Encore vous. Le réveil n'a rien avoué. Son propriétaire a avoué pour deux. |
 + accueil,retour
 - voix {&ACCRE=1; &VALDRI=0} Il paraît que vous votez contre moi. | I hear you're voting against me.
 - qui {} Et si quelqu'un savait quelque chose ? | What if somebody knew something?
++ accueil
 - radio {} Pourquoi ici ? | Why here?
++ retour
+- radio {} Pourquoi cherchez-vous ici ? | Why are you searching here?
++ accueil,retour
 ~ reveil/reveil_non 10 0 {&REVEIL=0} [Reprendre le réveil.] | [Take back the alarm clock.]
 - . {} Je circule. | Moving along.
 = radio
@@ -63,6 +67,7 @@ Entrez, entrez. L'ascenseur est au milieu. Ne lui parlez pas, il est sacré. | G
 ? {&TOUR=1; &EMBUS>=4} Elles ont tiré. J'ai tourné la clé et elles ont tiré. J'ai vomi dans la notice. Un monsieur du village m'a serré la main, un vrai sourire, avec les yeux. Je vais dire que c'était un orage. | They fired. I turned the key and they fired. I threw up in the manual. A man from the village shook my hand, with a real smile, eyes and all. I'm going to say it was a thunderstorm.
 ? {&TOUR=0; &EMBUS>=4} J'ai tout vu, de la porte. J'avais la clé des tourelles dans la main. Le règlement dit qu'il faut deux signatures. Je n'en ai trouvé qu'une. J'ai continué à chercher jusqu'à ce que ça s'arrête. | I saw it all from the door. I had the key to the turrets in my hand. The rules say it takes two signatures. I only found one. I went on looking until it stopped.
 ? {$RECR>=2} Entrez, entrez. Le nouveau a gardé mon fusil. On m'a laissé la notice. Je monte la garde à la page quatre. | Go on in. The new boy kept my rifle. They let me keep the manual. I'm standing guard on page four.
+% Autre chose ? Je peux répondre à presque tout. Enfin, je peux essayer. | Anything else? I can answer almost anything. Well, I can try.
 + accueil,retour
 - vocation {} Et toi, pourquoi la Confrérie ? | What about you, why the Brotherhood?
 - tourelle {&RELAIS=2; &EMBUS=0; &TOUR=0} Les Coupe-Route vont venir se venger. Vos tourelles tirent, parfois ? | The Roadcutters will come for revenge. Do your turrets ever fire?
@@ -113,6 +118,7 @@ Le Conseil a débattu de votre cas. L'Ancien Taillefer s'est tu, ce qui, chez lu
 ? {$BOS=5} Le Conseil a examiné les quatre mille casques. L'Ancien Rouvre porte le sien de travers. Personne n'ose le redresser. | The Council has examined the four thousand helmets. Elder Rouvre wears his crooked. Nobody dares straighten it.
 ? {$BOS=4} Durance creuse toujours. Il demande une pelle plus longue. Le Conseil a voté la pelle. | Durance is still digging. He has asked for a longer shovel. The Council has approved the shovel.
 ? {$BOS=6} Le paladin Durance a été tué ici même, dans notre bunker. Le Conseil cherche le coupable à l'extérieur. C'est plus grand. | Paladin Durance was killed right here, in our own bunker. The Council is looking for the culprit outside. There's more room.
+% Le Conseil vous accorde encore une question. A l'unanimité. | The Council grants you one more question. Unanimously.
 + accueil,retour
 - habitant {} La Confrérie a connu l'Habitant de l'Abri ? | Did the Brotherhood know the Vault Dweller?
 - vote {&ACCRE=1} Je demande à être accrédité<^e>. | I'm asking to be accredited.
@@ -140,7 +146,7 @@ Un coup de soleil. Le Conseil l'a examiné, de loin. L'Ancien Rouvre dit qu'il a
 = but
 L'humanité a eu le feu, et elle s'est brûlée. Alors nous gardons les allumettes. Un jour, elle sera assez sage pour qu'on les lui rende. Nous le saurons à un signe : elle ne les demandera plus. | Mankind had fire, and got burned. So we keep the matches. One day it will be wise enough to have them back. We'll know by a sign: it will have stopped asking for them.
 - grandouest {} On dit que d'autres ont de meilleures armures que vous. | They say others have better armor than you.
-- retour {} Et s'il fait froid ? | What if it's cold?
+- q1 {} Et s'il fait froid ? | What if it's cold?
 = grandouest
 Il ferme les yeux. "On les a vus voler. Dans des machines. Des armures noires, plus neuves que les nôtres. Le Conseil a voté : ils n'existent pas." Il écoute le fauteuil de gauche. "L'Ancien Rouvre maintient son vote." | He closes his eyes. "They have been seen flying. In machines. Black armor, newer than ours. The Council has voted: they do not exist." He listens to the chair on his left. "Elder Rouvre stands by his vote."
 - retour {} Quelle sérénité. | Such serenity.
@@ -201,6 +207,10 @@ Il ne dit rien. Il se redresse, il tire sur sa robe, et pendant une seconde il e
 = ton_morts
 "Je sais compter jusqu'à trois." C'est dit sans élever la voix, et tu remarques qu'il y a un pistolet sous l'accoudoir, très bien entretenu. "Quand ils respiraient, on nous écoutait. Le jour où je serai seul dans cette salle, il y aura quelqu'un d'autre à ma place avant le souper. Alors ils siègent." | "I can count to three." He says it without raising his voice, and you notice there's a pistol under the armrest, very well kept. "When they were breathing, people listened to us. The day I'm alone in this room, there'll be somebody else in my chair by supper. So they're in session."
 - retour {} Je n'ai rien dit. | I didn't say anything.
+= q1
+Alors nous votons une couverture. L'Ancien Taillefer s'abstient : il ne sent plus le froid. | Then we vote for a blanket. Elder Taillefer abstains: he no longer feels the cold.
+- retour {} Autre chose. | Something else.
+- . {} Je m'en vais. | I'm off.
 @ BOARMUR | Chevalière Berthe, intendante | Knight Berthe, quartermaster | Pas dans l'armurerie ! C'est chargé ! | Not in the armory! It's loaded! | fort | Chevalière Berthe | Knight Berthe
 ! Une chevalière de la Confrérie. Elle compte des cartouches comme d'autres comptent des moutons, et ça l'endort aussi. | A Brotherhood knight. She counts cartridges the way other people count sheep, and it puts her to sleep too.
 * retour {met}
@@ -212,6 +222,7 @@ Mm ? Je ne dormais pas. Je comptais les yeux fermés, ça repose les... Vous vou
 ? {&RAVIT=3} La brahmine théorique a mis bas. Deux veaux. J'ai dû leur ouvrir une ligne, et le Conseil demande à les voir. J'ai répondu qu'ils dormaient. | The theoretical brahmin has calved. Twins. I had to open a line for them, and the Council wants to see them. I said they were asleep.
 ? {&AVANT>=3} Le poste avancé ne rend plus ses bons de graisse. Trois hommes. J'ai gardé leurs portions sur l'étagère. Je sais bien. Je les garde quand même. | The forward post has stopped sending in its grease vouchers. Three men. I've kept their rations on the shelf. I know. I'm keeping them anyway.
 ? {$BOS=6} On m'a rendu la super-armure de Durance. Elle est à l'envers, sur le cintre. Personne ne veut la retourner. | They brought me back Durance's power armor. It's inside out on the hanger. Nobody wants to turn it.
+% Mm ? Oui. Je vous écoute. Je peux compter en même temps. | Mm? Yes. I'm listening. I can count at the same time.
 + accueil,retour
 - voix {&ACCRE=1; &VBERTH=0} Votre voix, pour mon accréditation ? | Your vote, for my accreditation?
 - retour {barter 60} Voyons ce que je pourrais vous donner. | Let's see what I could donate.
@@ -252,9 +263,14 @@ Ne touchez à rien ! ... Vous avez touché à l'air. Bon. Scribe Mélisande. Je 
 Deux cent douze. J'ai recompté. Il y en a toujours deux cent douze. | Two hundred and twelve. I counted again. There are still two hundred and twelve.
 ? {&GRILLE=4} Vous avez enterré la pièce 4012. J'avais trois cents pages sur elle. Je les ai relues, ce soir. C'était bien une bombe : tout le monde en parle. | You buried item 4012. I had three hundred pages on it. I reread them tonight. It really was a bomb: everybody's talking about it.
 ? {&PUITS=3} Il me manque un joint dans l'inventaire et il y a de l'eau à la surface. J'ai mis les deux faits dans deux dossiers différents. Dans deux salles différentes. | I'm one gasket short, and there's water on the surface. I put the two facts in two separate folders. In two separate rooms.
+% Oui ? Parlez doucement, la poussière est classée. | Yes? Speak softly, the dust has been filed.
 + accueil,retour
 - voix {&ACCRE=1; &VMELIS=0} Votre voix, pour mon accréditation ? | Your vote, for my accreditation?
++ accueil,suite
+- quoi {$GPAI=0} On vous a volé quelque chose ? | Has somebody stolen something from you?
++ retour!
 - quoi {$GPAI=0} Deux cent douze quoi ? | Two hundred and twelve what?
++ accueil,retour
 - rend {$GPAI=2; i%PAIN>=1; take %PAIN 1; $GPAI:=3; caps 250; xp 500} Voici le numéro 213. | Here's number 213.
 - lire {} Et si quelqu'un les lisait, ces pages ? | What if somebody read those pages?
 - . {} Je respire ailleurs. | I'll breathe somewhere else.
