@@ -7,7 +7,7 @@ public class Town {
  public List<(int e,int x0,int y0,int x1,int y1,string fam)> Rooms=new List<(int,int,int,int,int,string)>();
  /// Furniture meant for the far wall stands on the row of that wall itself. One row in front (y0+1) a strip of floor shows behind it:
  /// Fabien's "a square is always missing". So whatever was put at y0+1 moves back one row, and the foot of a two-part bed follows.
- public int Snug(){ int n=0; foreach(var (e,x0,y0,x1,y1,fam) in Rooms){ var doors=M.Objects[e].Where(d=>d.Tile>=0&&BuildingTemplate.IsDoor(Db,d.Pid)&&BuildingGeometry.Hy(d.Tile)==y0).Select(d=>BuildingGeometry.Hx(d.Tile)).Where(dx=>dx>x0&&dx<x1).ToList(); if(doors.Count>0) continue;   // a house entered through its far wall keeps its furniture where it was: moving it shut Josette in
+ public int Snug(){ int n=0; foreach(var (e,x0,y0,x1,y1,fam) in Rooms){ var doors=M.Objects[e].Where(d=>d.Tile>=0&&BuildingTemplate.IsDoor(Db,d.Pid)&&BuildingGeometry.Hy(d.Tile)==y0).Select(d=>BuildingGeometry.Hx(d.Tile)).Where(dx=>dx>x0&&dx<x1).ToList(); if(doors.Count>0||Ways.Any(w=>w.y==y0&&w.x>x0&&w.x<x1&&w.y0==y0&&w.x0==x0)) continue;   // a house entered through its far wall keeps its furniture where it was: moving it shut Josette in
    foreach(var o in M.Objects[e].ToList()){ int type=o.Pid>>24; if((type!=2&&type!=0)||o.Tile<0||BuildingTemplate.IsDoor(Db,o.Pid)) continue;
    int x=BuildingGeometry.Hx(o.Tile),y=BuildingGeometry.Hy(o.Tile),id=o.Pid&0xffffff; if(x<=x0||x>=x1) continue;
       if(fam=="adobe"&&type==2&&id==680) continue;   // an adobe wall is thick: the wooden bed would go under it (Providence)
