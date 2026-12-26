@@ -10,7 +10,7 @@ public static class Goodwill {
   foreach(var (l,x,y) in new[]{("Garden, DESRT11",128,72),("Garden, COAST9 3",56,118),("Shed, MOUNTN6",70,132)}){ var sp=Lot(l,x,y); string why=plan.Problem(sp.Lot,sp.X,sp.Y); if(why!=null) Console.WriteLine("LOT "+why); plan.Lots.Add(sp); }
   var m=EncounterBuilder.Build(kit,plan,"BONENT.MAP",out string rep); var t=new Town{M=m}; t.Log.Add(rep); m.Name="BONENT.MAP";
   t.Clear(69,75,86,92); t.House("patched",70,76,82,88); t.Door(76,88); t.Door(82,82,false); t.S(680,79,77); t.S(680,79,79,1); t.S(4,74,82); t.S(663,72,83); t.Put(0,128,76,77);
-  t.Clear(93,69,111,86); t.House("shack",94,70,106,82); t.Door(100,82); t.Door(94,76,false); t.S(681,97,71); t.S(681,97,73,1); t.S(681,103,71); t.S(627,103,76,0); t.Put(0,188,100,71); t.S(4,99,78); t.S(666,101,77);
+  t.Clear(93,69,111,86); t.House("shack",94,70,106,82); t.Door(100,82); t.Door(94,76,false); t.S(681,98,71); t.S(681,98,73,1); t.S(681,103,71); t.S(681,103,73,1); t.S(627,103,77,0); t.Put(0,188,105,80); t.S(4,99,78); t.S(666,101,77);
   t.Clear(112,88,130,105); t.House("patched",113,89,125,101); t.Door(119,101); t.Door(113,95,false); t.S(680,121,90); t.S(680,121,92,1); t.S(683,115,90); t.S(3,117,97); t.S(663,115,98); t.Put(0,188,118,90);
   t.S(450,99,100); t.S(612,95,107,0,false);  // the well and the fire
   Hall(t);
