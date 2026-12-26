@@ -124,7 +124,7 @@ public static class Quarters {
   t.S(658,114,83); Many(t,true,(383,86,120));
   return t; }
  public static Town Outpost(){ var t=Ground("AVANT.MAP",103,60,110,new[]{(70,64,2),(140,84,3),(128,138,2)},new[]{("Tent, DESERT5",98,88),("Tent, COAST10 1",112,88),("Shed, DESRT11 1",124,96),("Junk, DESERT7",118,112)},(40,106,150,106));
-  Many(t,true,(401,108,96),(402,110,97),(396,94,96),(612,102,95),(4,98,93),(234,96,94),(234,99,91),(401,109,94),(402,112,95),(403,106,92),(398,92,93),(383,86,95),(157,104,97));
+  Many(t,true,(401,108,96),(402,110,97),(396,94,96),(612,102,95),(4,98,93),(234,96,94),(234,99,91),(401,109,94),(402,112,95),(402,106,92),(398,92,93),(157,104,97),(398,91,97),(397,93,98),(401,114,97),(402,112,98));   // a checkpoint, not a village: water in barrels, no well, and a load of crates by the road, ready to move on
   return t; }
  public static void Run(){ Prog.Learn(); TownBuild.Street=Prog.Kit.Streets.Kinds().FirstOrDefault(k=>Prog.Kit.Streets.Best(k,0).Worn); var all=new[]{Rivets(),Zero(),NotYets(),Bunker(),NineHundred()}; for(int i=0;i<4;i++){ foreach(var l in all[i].Log.Where(l=>l.Contains("False")||l.StartsWith("door")||l.StartsWith("wall"))) Console.WriteLine(l); Shots(all[i],0,"q"+i,98,102); } Shots(all[4],0,"q6",98,102); Shots(all[3],1,"q4",100,98); Shots(all[3],2,"q5",100,98); Reach(all[4],(0,all[4].M.EnteringTile)); for(int i=0;i<3;i++) Reach(all[i],(0,all[i].M.EnteringTile)); Reach(all[3],(0,all[3].M.EnteringTile),(1,Lift[1]),(2,Lift[2])); }
 }
