@@ -8,7 +8,8 @@ public class D {
  public void Start(string id,params DialogueCondition[] when){ var s=new DialogueStart(); if(HostileVar>=0) s.Conditions.Add(C.MVar(HostileVar,CondOp.Equal,0)); s.Conditions.AddRange(when); G.Starts.Add(s); late.Add(()=>s.Node=ids[id].Id); }
  public DialogueReply R(string from,string text,string to,object[] parts=null,int iq=4){ var r=new DialogueReply{Text=text,MinIq=iq}; foreach(var p in parts??new object[0]) if(p is DialogueCondition c) r.Conditions.Add(c); else if(p is DialogueAction a) r.Actions.Add(a); else throw new Exception(); foreach(var f in from.Split(',')) { var q=f==from?r:Clone(r); ids[f].Replies.Add(q); late.Add(()=>q.Target=to==null?-1:ids[to].Id);} return r; }
  static DialogueReply Clone(DialogueReply r){ var q=new DialogueReply{Text=r.Text,MinIq=r.MinIq,Reaction=r.Reaction}; q.Conditions.AddRange(r.Conditions.Select(c=>c.Copy())); q.Actions.AddRange(r.Actions.Select(a=>a.Copy())); return q; }
- public void Roll(string from,string text,int skill,int mod,string ok,string fail,object[] parts=null,int iq=4){ var r=R(from,text,ok,parts,iq); r.Check=CheckKind.SkillRoll; r.CheckRef=skill; r.CheckMod=mod; late.Add(()=>r.FailTarget=fail==null?-1:ids[fail].Id); }
+ public void Roll(string from,string text,int skill,int mod,string ok,string fail,object[] parts=null,int iq=4){ foreach(var one in from.Split(',')){ // node by node: R copies the reply for each node, and a copy made there would never get its roll (it always succeeded)
+   var r=R(one,text,ok,parts,iq); r.Check=CheckKind.SkillRoll; r.CheckRef=skill; r.CheckMod=mod; late.Add(()=>r.FailTarget=fail==null?-1:ids[fail].Id); } }
  public D Done(){ foreach(var l in late) l(); late.Clear(); return this; }
  public void Later(Action a)=>late.Add(a);
 }

@@ -12,6 +12,10 @@ print('=== Les Rivets'); go(179,100,60,0); meet('Gaston',0); pick('raconte'); pi
 print('=== Un echec coute la journee'); cmd('sk 13 -200'); go(182,96,104,0); meet('Léonard',0); pick('Tailler un joint'); o,_=options(); print('   ',o); leave(); OPEN[0]=0; meet('Léonard',0); print('!!! le jet est encore la' if any('Tailler' in v for v in options()[0].values()) else '   OK plus de jet aujourd hui'); leave(); OPEN[0]=0; cmd('days 1'); meet('Léonard',0); print('   OK le jet est revenu' if any('Tailler' in v for v in options()[0].values()) else '!!! le jet n est pas revenu'); leave(); OPEN[0]=0
 print('=== Deux jours plus tard, la corde'); cmd('days 2'); go(180,98,105,0); print([p for p in folk(0) if 'orde' in p[0] or 'Casimir' in p[0]]); shot('n3'); meet('Casimir',0); pick('son avis'); gv(514,2); pick('dents'); time.sleep(3); print([p for p in folk(0) if 'orde' in p[0] or 'Casimir' in p[0]]); meet('Gédéon',0); leave(); OPEN[0]=0
 print('=== Carmin mort, ses hommes suivent'); go(184,96,104,0); f=[p for p in folk(0) if 'Carmin' in p[0]]; print(f); f and cmd(f'kill {h(f[0][1],f[0][2])} 0',wait=2); gv(694,3); go(182,96,104,0); print([p for p in folk(0) if 'Coupe' in p[0]]); meet('Onésime',0); pick('ne couperont plus'); pick('Te retourner'); OPEN[0]=0; time.sleep(4); print([p for p in folk(0) if 'Coupe' in p[0]]); shot('n4')
-for p in [p for p in folk(0) if 'Coupe' in p[0] and not p[3] and not p[4]]: cmd(f'kill {h(p[1],p[2])} 0')
-cmd('endcombat','heal'); time.sleep(2); meet('Onésime',0); pick('derniers') or pick('ceux qui restaient'); pick('Merci'); gv(694,3)
+for _ in range(8):   # ils bougent : on relit leur place a chaque coup
+    cmd('endcombat','heal'); f=[p for p in folk(0) if 'Coupe' in p[0] and not p[3] and not p[4]]
+    if not f: break
+    cmd(f'kill {h(f[0][1],f[0][2])} 0')
+print('   OK embuscade finie' if not f else '!!! il en reste %d'%len(f)); OPEN[0]=0
+cmd('endcombat','heal'); time.sleep(2); meet('Onésime',0); pick('ceux qui restaient'); pick('Merci'); gv(694,3)
 print("ECHECS",FAIL)
