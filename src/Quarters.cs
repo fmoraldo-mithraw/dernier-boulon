@@ -32,7 +32,7 @@ public static class Quarters {
   Many(t,true,(383,118,116)); return t; }
 
  // ---- Loggerheads: the dead end where the road stops
- public static Town Zero(){ var t=Ground("ZERO.MAP",61,48,107,new[]{(70,64,3),(136,84,3),(130,132,3),(60,140,2),(112,70,2)},new[]{("Junk, DESERT7",120,122),("Rocks and bones, DESERT5",76,136),("2 tents, DESERT5",100,72),("2 tents, COAST12",96,140),("Junk, COAST9",58,126),("Shed, DESERT6",126,72)},(40,103,104,103));   // no side, no house: tents
+ public static Town Zero(){ var t=Ground("ZERO.MAP",61,48,107,new[]{(70,64,3),(136,84,3),(130,132,3),(60,140,2),(112,70,2)},new[]{("Junk, DESERT7",120,122),("Rocks and bones, DESERT5",76,136),("2 tents, DESERT5",100,72),("2 tents, COAST12",96,140),("Junk, COAST9",58,126),("Shed, DESRT11 1",126,72)},(40,103,104,103));   // no side, no house: tents
   House(t,"brickworn",60,84,72,96,66,96); Fit(t,60,84,72,96,1); House(t,"patched",80,84,92,96,86,96); Fit(t,80,84,92,96,2); House(t,"brickworn",60,113,72,125,66,113); Fit(t,60,113,72,125,1); House(t,"patched",80,113,92,125,86,113); Fit(t,80,113,92,125,2);
   House(t,"plaster",112,92,126,106,112,99); Fit(t,112,92,126,106,0);   // number zero, right across the road
   Fence(t,42,94,103,60,64); Pen(t,98,114,110,124,104);                 // the fence stops, and so does the quarrel; the slaver's pen
