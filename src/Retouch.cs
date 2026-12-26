@@ -18,6 +18,15 @@ public static class Retouch {
    if(p.Length<8){ Console.WriteLine("RETOUCHE illisible "+map+": "+raw); continue; }
    o.Tile=BuildingGeometry.Tile(int.Parse(p[6]),int.Parse(p[7])); if(p.Length>8) o.Rotation=int.Parse(p[8]); n++; }
   Console.WriteLine("retouches "+map+": "+n+(lost>0?" appliquees, "+lost+" perdues":" appliquees")); return n; }
+ /// Everything that differs between two map files, also what Collect does not keep: floor and roof, shifts in pixels, flags, pictures,
+ /// objects added or deleted, inventories. For finding out what a save of the editor really wrote.
+ public static void Diff(string fa,string fb){ FalloutMap a=FalloutMapIO.ReadBytes(File.ReadAllBytes(fa),T.Db.SubtypeOf), b=FalloutMapIO.ReadBytes(File.ReadAllBytes(fb),T.Db.SubtypeOf);
+  Console.WriteLine("octets : "+new FileInfo(fa).Length+" / "+new FileInfo(fb).Length+(File.ReadAllBytes(fa).AsSpan().SequenceEqual(File.ReadAllBytes(fb))?" (identiques)":" (differents)"));
+  for(int e=0;e<3;e++){ int fl=0,ro=0; if(a.Tiles[e]!=null&&b.Tiles[e]!=null) for(int s=0;s<a.Tiles[e].Length&&s<b.Tiles[e].Length;s++){ if((a.Tiles[e][s]&0xFFFF)!=(b.Tiles[e][s]&0xFFFF)) fl++; if((a.Tiles[e][s]>>16)!=(b.Tiles[e][s]>>16)) ro++; }
+   string Key(MapObject o)=>$"{o.Pid>>24}:{o.Pid&0xffffff} case {BuildingGeometry.Hx(o.Tile)},{BuildingGeometry.Hy(o.Tile)} cote {o.Rotation} decalage {o.X},{o.Y} image {o.Fid:X} vue {o.Frame} drapeaux {o.Flags:X} script {o.ScriptIndex} contenu {o.Inventory.Count}";
+   var ka=a.Objects[e].Select(Key).ToList(); var kb=b.Objects[e].Select(Key).ToList(); foreach(string k in ka.ToList()) if(kb.Remove(k)) ka.Remove(k);
+   Console.WriteLine($"niveau {e} : {a.Objects[e].Count} / {b.Objects[e].Count} objets, sol different sur {fl} carres, toit sur {ro}, {ka.Count} objet(s) seulement dans le premier, {kb.Count} seulement dans le second");
+   foreach(string k in ka.Take(30)) Console.WriteLine("  - "+k); foreach(string k in kb.Take(30)) Console.WriteLine("  + "+k); } }
  static long Dist(int a,int b){ long dx=BuildingGeometry.Hx(a)-BuildingGeometry.Hx(b),dy=BuildingGeometry.Hy(a)-BuildingGeometry.Hy(b); return dx*dx+dy*dy; }
  /// Reads what moved. Only moves are kept: an object added or deleted in the editor is reported, not recorded.
  public static void Collect(string editedDir,string builtDir){ builtDir=builtDir??Paths.Full("work/installe");
