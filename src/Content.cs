@@ -52,16 +52,19 @@ public static class Content {
   d.N("rats_info","Tu descends par l'échelle, au milieu de l'usine. Les petits rats mordent, mais ça se soigne. Ce qui m'inquiète, c'est que les ouvriers ont entendu quelque chose de beaucoup plus gros au fond des galeries. A ta place, j'emporterais des stimpaks.");
   d.N("rats_ok","Merci, tu nous enlèves une épine du pied. L'échelle est au milieu de l'usine, tu ne peux pas la rater. Reviens me voir quand il n'en restera plus un seul. Et si ce sont eux qui gagnent, ne t'en fais pas, on comprendra tout seuls.");
   d.N("rats_reste","Il en reste, oui, je les entends encore gratter sous le plancher quand je me couche. Tu as bien cherché partout ? Il y a la cave, mais il y a aussi les galeries, juste en dessous.");
+  d.N("rats_seul","Tous les rats ? Mais personne ne te l'avait demandé ! D'habitude, les gens discutent le prix d'abord. ... Bon, j'avais dit que je donnerais cent dollars à celui qui le ferait, parce que j'étais sûr que personne ne le ferait jamais. Les voilà. Et la prochaine fois que tu rends service, préviens-moi avant, que je puisse dire non.",A.Quest(Q.Rats,3),A.Caps(100),A.Xp(200),A.Karma(10));
   d.N("rats_fini","Plus un seul ? Vraiment ? ... Quand je pense que je t'ai promis cent dollars en étant sûr de ne jamais les payer ! Enfin, une promesse est une promesse, les voilà. Et si tu repasses par ici, il y aura toujours une assiette pour toi à ma table. Je ne te garantis pas ce qu'il y aura dedans, mais l'assiette, tu peux compter dessus.",A.Quest(Q.Rats,3),A.Caps(100),A.Xp(200),A.Karma(10));
   d.N("bete","Hum, je vois. Dis-moi, est-ce que tu sais dessiner une croix ? Oui ? Alors reviens donc nous voir le jour du vote.");
   d.Start("retour",C.Met(true)); d.Start("accueil");
+  d.R("accueil,ville","D'où vient ce nom, Dernier Boulon ?","nom");
   foreach(var n in new[]{"accueil","retour","suite"}){
-   d.R(n,"J'ai nettoyé la cave et les galeries. Il n'y a plus un seul rat vivant.","rats_fini",P(C.Quest(Q.Rats,CondOp.LessThan,3),C.Is(M.RatsCellar,0),C.Is(M.RatsGallery,0)));
+   d.R(n,"J'ai nettoyé la cave et les galeries. Il n'y a plus un seul rat vivant.","rats_fini",P(C.Quest(Q.Rats,CondOp.AtLeast,1),C.Quest(Q.Rats,CondOp.LessThan,3),C.Is(M.RatsCellar,0),C.Is(M.RatsGallery,0)));
+   d.R(n,"Les rats de l'usine sont morts, tous. Je suis passé<^e> par la cave.","rats_seul",P(C.At(Q.Rats,0),C.Is(M.RatsCellar,0),C.Is(M.RatsGallery,0)));
    d.R(n,"Est-ce que je peux vous aider à quelque chose ?","rats",P(C.At(Q.Rats,0),C.Or(C.MVar(M.RatsCellar,CondOp.AtLeast,1)),C.MVar(M.RatsGallery,CondOp.AtLeast,1)));
    d.R(n,"Tu crois qu'il reste encore beaucoup de rats ?","rats_reste",P(C.At(Q.Rats,1),C.Or(C.MVar(M.RatsCellar,CondOp.AtLeast,1)),C.MVar(M.RatsGallery,CondOp.AtLeast,1)));
-   d.R(n,"D'où vient ce nom, Dernier Boulon ?","nom"); d.R(n,"De quoi est-ce que vous vivez, ici ?","ville"); d.R(n,"Je viens d'Arroyo, au nord d'ici.","arroyo");
+   d.R(n,"De quoi est-ce que vous vivez, ici ?","ville"); d.R(n,"Je viens d'Arroyo, au nord d'ici.","arroyo");
    d.R(n,"Gah ?","bete",null,-3); d.R(n,"Au revoir.",null,null,0); }
-  d.R("nom,ville,arroyo,rats_reste,rats_ok,rats_fini","J'ai encore une question.","suite"); d.R("nom,ville,arroyo,rats_reste,rats_fini,bete,rats_ok","Au revoir.",null,null,0);
+  d.R("nom,ville,arroyo,rats_reste,rats_ok,rats_fini,rats_seul","J'ai encore une question.","suite"); d.R("nom,ville,arroyo,rats_reste,rats_fini,rats_seul,bete,rats_ok","Au revoir.",null,null,0);
   d.R("rats","D'accord, je m'occupe de vos rats.","rats_ok",P(A.Quest(Q.Rats,1))); d.R("rats","Qu'est-ce qu'il faut savoir avant de descendre ?","rats_info"); d.R("rats","Pas maintenant.",null,null,0);
   d.R("rats_info","Très bien, j'y vais.",null,P(A.Quest(Q.Rats,1))); d.R("rats_info","Non merci, les rats, très peu pour moi.",null,null,0);
   return d.Done(); }
@@ -153,7 +156,7 @@ public static class Content {
   d.R("travail,sauve,promis","J'ai encore une question.","suite"); d.R("travail,bete","Bon courage, alors.",null,null,0); d.R("dire,merci,promis,sauve,vire","Au revoir.",null,null,0);
   return d.Done(); }
  public static D Josette(){ var d=new D("BOJOSET","Josette","Au secours !");
-  d.N("accueil","Approche un peu, mes yeux ne valent plus grand-chose. Oh, mais toi, tu viens d'Arroyo ! Ne dis pas le contraire, je le sens d'ici : tu sens la sauge et la fumée, comme les chasseurs que je voyais passer quand j'étais petite. Moi, je m'appelle Josette.",A.Met(),Dsl.Knows("TOUXJO"));
+  d.N("accueil","Une longue quinte de toux la plie en deux. Elle lève un doigt pour te faire patienter, puis elle s'essuie la bouche. \"Voilà, c'est passé. Approche un peu, mes yeux ne valent plus grand-chose. Oh, mais toi, tu viens d'Arroyo ! Ne dis pas le contraire, je le sens d'ici : tu sens la sauge et la fumée, comme les chasseurs que je voyais passer quand j'étais petite. Moi, je m'appelle Josette.\"",A.Met(),Dsl.Knows("TOUXJO"));
   d.N("retour","Ah, c'est encore toi ! Assieds-toi donc, si tu arrives à trouver une chaise qui tient debout.",Dsl.Knows("TOUXJO"));
   d.N("suite","Vas-y, demande-moi ce que tu veux. D'habitude, on ne me pose jamais de question, à part pour savoir si j'ai froid.");
   d.N("sante","Comme tu l'entends, je tousse, et ça ne me laisse pas beaucoup de temps pour autre chose. Heureusement, mon petit-fils Nino me rapporte des remèdes, il est si gentil. Je ne lui demande pas où il les trouve, parce que ça l'obligerait à me mentir, et il ment très mal."); d.Line("sante","Je vais beaucoup mieux, et c'est bien dommage. Du temps où je toussais, tous les voisins m'apportaient de la soupe. Maintenant, ils me demandent si je peux garder leurs enfants.",C.At(691,3)); d.Line("sante","Je vais beaucoup mieux ! J'ai même réussi à gronder Nino ce matin, du début à la fin, sans m'arrêter une seule fois pour tousser.",C.At(Q.Vol,4)); d.Line("sante","Je vais mal, pour être honnête. Nino est parti, et il n'y a plus personne pour me rapporter des remèdes. La maison est devenue très silencieuse, entre deux quintes de toux.",C.At(Q.Vol,3));
@@ -162,7 +165,7 @@ public static class Content {
   d.N("bete","Oh, pauvre petite chose. Attends, je vais te donner un biscuit. ... Ah non, je n'en ai plus.");
   d.Start("retour",C.Met(true)); d.Start("accueil");
   foreach(var n in new[]{"accueil","retour","suite"}){ d.R(n,"Comment est-ce que vous vous sentez ?","sante"); d.R(n,"Racontez-moi comment c'était, dans le temps.","vieux"); d.R(n,"Gah ?","bete",null,-3); d.R(n,"Reposez-vous.",null,null,0); }
-  d.R("sante","Comment est-ce que Nino paie tous ces remèdes ?","argent",P(C.At(Q.Vol,1))); d.R("sante,vieux,argent","J'ai encore une question.","suite"); d.R("sante,vieux,argent,bete","Reposez-vous.",null,null,0);
+  d.R("sante","Comment est-ce que Nino paie tous ces remèdes ?","argent",P(C.At(Q.Vol,1),C.Quest(691,CondOp.LessThan,3))); d.R("sante,vieux,argent","J'ai encore une question.","suite"); d.R("sante,vieux,argent,bete","Reposez-vous.",null,null,0);
   return d.Done(); }
  public static D Leo(){ var d=new D("BOLEO","Léo, dans les galeries","Papa !");
   d.N("accueil","Chut ! Tu vas réveiller la Grosse ! ... C'est papa qui t'envoie ? Tu peux lui dire que je suis pas perdu du tout. J'explore.",A.Met());

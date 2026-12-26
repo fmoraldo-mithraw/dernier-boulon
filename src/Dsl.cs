@@ -84,7 +84,8 @@ public static class Dsl {
     if(s[0]=='@'){ var f=s.Substring(1).Split('|').Select(z=>z.Trim()).ToArray(); d=new D(f[0],f[1],f[3]+"¦"+f[4]); d.Name2=f[2]; who=new Talker{D=d,Kind=f[5],Shown=f[6]+"¦"+f[7]}; d.HostileVar=f[5]=="none"||f[5]=="iris"||f[0]=="BOPOTEA"?-1:f[5]=="bos"||f[5]=="fort"?7:f[5]=="slaver"?5:M.Hostile; all.Add(who); continue; }
     if(s[0]=='!'){ who.Look=Both(s.Substring(1)); continue; }
     if(s[0]=='+'&&char.IsUpper(s[1])){ d=old[s.Substring(1).Trim()]; foreach(var k in d.ids) grown[(d,k.Key)]=k.Value.Replies.Count; continue; }
-    string rest=s.Substring(1).Trim(); if(s[0]=='+'){ attach=rest; if(!rest.Contains(',')) node=rest; foreach(string z in rest.Split(',')){ if(!d.ids.ContainsKey(z)) throw new Exception("no node "+z); if(who!=null&&who.D==d) added.Add(d.ids[z]); } continue; }
+    string rest=s.Substring(1).Trim(); if(s[0]=='+'){ attach=rest; if(!rest.Contains(',')) node=rest; else if(rest=="retour,suite") node="retour";   // "+ retour" of a file with a "%": the "?" that follow are greetings
+     foreach(string z in rest.Split(',')){ if(!d.ids.ContainsKey(z)) throw new Exception("no node "+z); if(who!=null&&who.D==d) added.Add(d.ids[z]); } continue; }
     int open=rest.IndexOf('{'),shut=rest.IndexOf('}'); string head=open<0?rest:rest.Substring(0,open).Trim(), body=open<0?"":rest.Substring(open+1,shut-open-1), text=open<0?"":rest.Substring(shut+1).Trim();
     if(s[0]=='*') d.Start(head,Read(body,true).If.ToArray());
     else if(s[0]=='='){ if(d.ids.ContainsKey(head)) throw new Exception("twice "+head); node=attach=head; var p=Read(body,false); if(p.If.Count>0) throw new Exception("test in a node"); d.N(head,"",p.Do.ToArray()); wants=true; }

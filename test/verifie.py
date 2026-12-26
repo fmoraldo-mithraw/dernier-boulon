@@ -40,10 +40,10 @@ def two(f,n,s):
     a,b=s.split(' | ',1); letters(f,n,a.strip(),'fr'); letters(f,n,b.strip(),'en')
     if ' | ' in b: err(f,n,'trois langues ?')
     return a.strip(),b.strip()
-COND=re.compile(r'^(\$[A-Z]+|[mlst]\d+|i%?\w+|c)(>=|<=|!=|=|<|>)(-?\d+)$')
-SETQ=re.compile(r'^\$([A-Z]+)(=|!=|<)(-?\d+)\?(\d+)$'); SET=re.compile(r'^(\$[A-Z]+|[ml]\d+):=(-?\d+)$')
+COND=re.compile(r'^(\$[A-Z0-9]+|[mlst]\d+|i%?\w+|c)(>=|<=|!=|=|<|>)(-?\d+)$')
+SETQ=re.compile(r'^\$([A-Z]+)(=|!=|<)(-?\d+)\?(\d+)$'); SET=re.compile(r'^(\$[A-Z0-9]+|[ml]\d+):=(-?\d+)$')
 WORDS={'hostile','fight','heal','healher','fade','vanish','vanish1','embuscade','charge','down','gate','join','waitf','leavef','near','far','barter'}
-def is_cond(w): return w.startswith('x(') or w in('met','room','room=0') or w.startswith('fresh ') or re.match(r'^area \d',w) or COND.match(w)
+def is_cond(w): return w.startswith('x(') or w.startswith('ou(') or re.match(r'^b\d+(>=|<=|!=|=|<|>)\d+$',w) or w in('met','room','room=0') or w.startswith('fresh ') or re.match(r'^area \d',w) or COND.match(w)
 def known(f,n,w):
     for v in re.findall(r'\$([A-Z_]+)',w):
         if v not in G and v not in AREAS and not v.startswith('M_'): err(f,n,'variable inconnue $'+v)
@@ -62,9 +62,101 @@ class Npc:
     def __init__(s,name,kind,f): s.name,s.kind,s.file=name,kind,f; s.starts=[]; s.nodes={}; s.old=kind=='old'
 npcs={}; OLD={}
 def node(f,n,eff): return dict(eff=eff,lines=[],rep=[],text=('',''),line=n,file=f)
+# ---- les habitants ecrits dans src/Content.cs (Basile, Firmin, Odile, Nino, Josette, Leo), lus comme les autres
+CQ=dict(re.findall(r'(\w+)=(\d+)',re.search(r'class Q \{(.*?)\}',open('src/Content.cs',encoding='utf-8').read()).group(1))); CM=dict(re.findall(r'(\w+)=(\d+)',re.search(r'class M \{(.*?)\}',open('src/Content.cs',encoding='utf-8').read()).group(1)))
+OPN={'AtLeast':'>=','AtMost':'<=','Equal':'=','NotEqual':'!=','MoreThan':'>','LessThan':'<'}
+def split_args(s):
+    out=[]; d=0; q=False; cur=''; k=0
+    while k<len(s):
+        c=s[k]
+        if q:
+            cur+=c
+            if c=='\\': cur+=s[k+1]; k+=1
+            elif c=='"': q=False
+        elif c=='"': q=True; cur+=c
+        elif c in '([{': d+=1; cur+=c
+        elif c in ')]}': d-=1; cur+=c
+        elif c==',' and d==0: out.append(cur.strip()); cur=''
+        else: cur+=c
+        k+=1
+    if cur.strip(): out.append(cur.strip())
+    return out
+def calls(s):   # d.X(...) avec les parentheses equilibrees, et les boucles foreach deroulees
+    out=[]; k=0
+    while True:
+        m=re.compile(r'd\.(N|Line|Start|R|Roll)\(|foreach\(var n in new\[\]\{([^}]*)\}\)').search(s,k)
+        if not m: return out
+        if m.group(2) is not None:
+            names=re.findall(r'"(\w+)"',m.group(2)); e=m.end()
+            while s[e].isspace(): e+=1
+            if s[e]=='{': f=close(s,e); body=s[e+1:f]; k=f+1
+            else: f=s.index(';',close(s,s.index('(',e))); body=s[e:f+1]; k=f+1
+            for z in names: out+=calls(re.sub(r'\b(d\.(?:R|Roll)\()n,',lambda q:q.group(1)+'"'+z+'",',body))
+            continue
+        f=close(s,m.end()-1); out.append((m.group(1),split_args(s[m.end():f]))); k=f+1
+def close(s,k):
+    d=0; q=False
+    while True:
+        c=s[k]
+        if q:
+            if c=='\\': k+=1
+            elif c=='"': q=False
+        elif c=='"': q=True
+        elif c in '([{': d+=1
+        elif c in ')]}':
+            d-=1
+            if d==0: return k
+        k+=1
+CONST=dict(SPEECH='14',REPAIR='13',PER='1',CHA='3',STIM='40',POWDER='273',PART='229',JACKET='74',CKNIFE='236')
+def one(a):   # une condition ou un effet de Content.cs, dans la langue des dialogues ; None : sans effet pour le simulateur
+    m=re.match(r'(C|A|Dsl)\.(\w+)\((.*)\)$',a,re.S)
+    if not m: return None
+    k,z=m.group(2),split_args(m.group(3)); z=[CONST.get(v,v) for v in z]
+    q=lambda v:'$'+INV.get(int(CQ.get(v[2:],v) if v.startswith('Q.') else v),v if v[0]!='Q' else CQ[v[2:]])
+    b=lambda v:'b'+CM[v[2:]]
+    if m.group(1)=='Dsl': return '$SF%s:=1'%z[0].strip('"') if k=='Knows' else None
+    if m.group(1)=='C':
+        if k=='At': return q(z[0])+'='+z[1]
+        if k=='Quest': return q(z[0])+OPN[z[1].split('.')[1]]+z[2]
+        if k=='Is': return b(z[0])+'='+z[1]
+        if k=='MVar': return b(z[0])+OPN[z[1].split('.')[1]]+z[2]
+        if k=='Item': return 'i%s>=%s'%(z[0],z[1])
+        if k=='Skill': return 's%s>=%s'%(z[0],z[1])
+        if k=='Stat': return 't%s>=%s'%(z[0],z[1])
+        if k=='Met': return 'met' if z[0]=='true' else 'l0=0'
+        if k=='Or': return 'or '+one(z[0])
+    if k=='Quest': return q(z[0])+':='+z[1]
+    if k=='MVar': return b(z[0])+':='+z[1]
+    if k=='Xp': return 'xp '+z[0]
+    if k=='Caps': return 'caps '+z[0]
+    if k=='Karma': return 'karma '+z[0]
+    if k=='Give': return 'give %s %s'%(z[0],z[1])
+    if k=='Take': return 'take %s %s'%(z[0],z[1])
+    if k=='Met': return 'met'
+    if k=='Barter': return 'barter'
+    return None
+def parts(l):   # P(...) ; C.Or(a),b : l'une ou l'autre
+    z=[one(a) for a in l]; out=[]
+    for w in [w for w in z if w]:
+        if out and out[-1].startswith('or '): out[-1]='ou('+out[-1][3:]+'|'+w+')'
+        else: out.append(w)
+    return out
 def old_nodes():
-    t=open('src/Content.cs',encoding='utf-8').read()
-    for m in re.finditer(r'public static D (\w+)\(\)\{ var d=new D\("(\w+)"(.*?)return d\.Done\(\);',t,re.S): OLD[m.group(1)]=set(re.findall(r'd\.N\("(\w+)"',m.group(3)))
+    t=open('src/Content.cs',encoding='utf-8').read(); s1=lambda v:re.sub(r'\\(.)',r'\1',v[1:-1])
+    for m in re.finditer(r'public static D (\w+)\(\)\{ var d=new D\("(\w+)"(.*?)return d\.Done\(\);',t,re.S):
+        who=OLD[m.group(1)]=dict(nodes={},starts=[]); f='Content.cs'
+        for k,z in calls(m.group(3)):
+            z=[re.sub(r'^\w+:','',a) if not a.startswith('"') else a for a in z]
+            if k=='N': who['nodes'][s1(z[0])]=dict(node(f,0,parts(z[2:])),old=1,text=(s1(z[1]),s1(z[1])))
+            elif k=='Line': who['nodes'][s1(z[0])]['lines'].append((parts(z[2:]),(s1(z[1]),)*2,0))
+            elif k=='Start': who['starts'].append((parts(z[1:]),s1(z[0]),0))
+            else:
+                roll=(int(CONST.get(z[2],z[2])),int(CONST.get(z[3],z[3]))) if k=='Roll' else None; to=z[4] if roll else z[2]; no=z[5] if roll else None; rest=z[6:] if roll else z[3:]
+                p=next((a for a in rest if a.startswith('P(')),None); iq=next((a for a in rest if re.match(r'-?\d+$',a)),'4'); b=parts(split_args(p[2:-1])) if p else []
+                for x in s1(z[0]).split(','):
+                    r=dict(b=b+['iq '+iq],t=(s1(z[1]),)*2,line=0,file=f+' '+m.group(1),roll=roll,to='.' if to=='null' else s1(to))
+                    if roll: r['no']='.' if no=='null' else s1(no)
+                    who['nodes'][x]['rep'].append(r)
 old_nodes()
 def load():
     for path in sorted(glob.glob('content/??_*.txt')):
@@ -84,12 +176,13 @@ def load():
                 name=s[1:].strip()
                 if name not in OLD: err(f,n,'inconnu '+name); continue
                 who=npcs.setdefault(name,Npc(name,'old',f))
-                for z in OLD[name]: who.nodes.setdefault(z,dict(node(f,0,[]),old=1))
+                for z,nd in OLD[name]['nodes'].items(): who.nodes.setdefault(z,nd)
+                who.starts=who.starts or list(OLD[name]['starts']); who.old=False; who.kind='town'
                 continue
             rest=s[1:].strip()
             if s[0]=='+':
                 attach=[z.strip() for z in rest.split(',')]
-                if len(attach)==1: cur=attach[0]
+                if len(attach)==1 or attach==['retour','suite']: cur=attach[0]
                 for z in attach:
                     if z not in who.nodes: err(f,n,'pas de noeud '+z)
                 continue
@@ -146,7 +239,9 @@ for m in re.finditer(r'd\.(?:N|Line|R|Roll)\("[^"]*","((?:[^"\\]|\\.)*)"',open('
     if m.group(1).replace('\\"','"') not in TR: err('Content.cs',0,'pas d\'anglais : '+m.group(1)[:70])
 # ---- parties au hasard
 OPS={'>=':lambda a,b:a>=b,'<=':lambda a,b:a<=b,'=':lambda a,b:a==b,'!=':lambda a,b:a!=b,'<':lambda a,b:a<b,'>':lambda a,b:a>b}
+MAPS={'M_DB':170,'M_AB':171,'M_BE':172,'M_VV':173,'M_PR':174,'M_PE':175,'M_RI':176,'M_ZE':177,'M_PA':178,'M_BK':179,'M_NC':180,'M_RL':181,'M_AV':182,'M_EG':183}; HERE={61:170,62:171,63:172,64:173,65:174,66:175,67:179,68:180,69:181,70:182,71:183}
 def evalx(st,w):
+    w=re.sub(r'\$(M_[A-Z]+)',lambda m:str(MAPS[m.group(1)]),w).replace('cur_map_index',str(HERE.get(st['area'],0)))
     e=re.sub(r'\$(SF[A-Z]+)',lambda m:str(st.get('$'+m.group(1),0)),w[1:]); e=re.sub(r'\$([A-Z]+)',lambda m:str(G[m.group(1)]),e)
     e=re.sub(r'global_var\((\d+)\)',lambda m:str(st.get('$'+INV.get(int(m.group(1)),m.group(1)),0)),e)
     e=re.sub(r'obj_is_carrying_obj_pid\(dude_obj, %([A-Z]+)\)',lambda m:str(st.get('i%'+m.group(1),0)),e)
@@ -162,6 +257,8 @@ def cond(st,w,who):
     if w.startswith('fresh '): return not st.get('$ONCE',0)>>int(w.split()[1])&1
     if w.startswith('area '): return st['area']==int(w.split()[1])
     if w.startswith('x('): return evalx(st,w)
+    if w.startswith('ou('): return any(cond(st,z,who) for z in w[3:-1].split('|'))
+    if re.match(r'^b\d',w): v,o,x=re.match(r'^(b\d+)(>=|<=|!=|=|<|>)(\d+)$',w).groups(); return OPS[o](st.get(v,0),int(x))
     v,o,x=COND.match(w).groups(); k=v+(who if v[0]=='l' else ''); return OPS[o](st.get(k,{'s':st['skill'],'t':st['stat']}.get(v[0],0)),int(x))
 # ---- une question ne doit pas retomber sur le menu : il faut une reponse
 for p in npcs.values():
@@ -197,6 +294,7 @@ def effect(st,w,who,key,got):
     elif SETQ.match(w):
         v,o,x,y=SETQ.match(w).groups()
         if OPS[o](st.get('$'+v,0),int(x)): st['$'+v]=int(y); states[v].add(int(y))
+    elif re.match(r'^b\d+:=\d+$',w): v,y=w.split(':='); st[v]=int(y)
     elif SET.match(w):
         v,y=SET.match(w).groups(); st[v+(who if v[0]=='l' else '')]=int(y)
         if v[0]=='$': states[v[1:]].add(int(y))
@@ -206,18 +304,38 @@ def world(st):
     st['c']=st.get('c',0)+random.choice((0,0,200)); st['day']+=random.choice((0,0,1,3))
     if st.get('$DOSE',0)==1 and random.random()<.1 and st.get('i%FIOLE',0): st['$DOSE']=2; st['$EAU']=1; st['i%FIOLE']-=1
     if st.get('$PORTE',0)==0 and st.get('$RATS',0)==3: st['$PORTE']=1
+    def now(p): return random.random()<p
+    if st.get('$RATS',0)<3 and now(.15): st['b0']=0; st['b1']=0; st['i%TAG']=1
+    if now(.05): st['b3']=1                                                        # la caisse cachee chez Nino
+    if st.get('$682',0)<3 and now(.05): st['b2']=1                    # la generatrice reparee
+    if st.get('$LEO',0) in(1,2) and now(.1): st['$LEO']=random.choice((2,3))
+    if now(.05): k=random.choice(('40','144','41','273','276','81','3','213','75','77')); st['i'+k]=st.get('i'+k,0)+random.choice((1,3,10))
+    if st.get('$PORTE',0)>=2 and st.get('i%CLE',0) and now(.3) and not st.get('dos'): st['i%DOSSIER']=1; st['dos']=1
+    if 1<=st.get('$PROG',0)<10 and now(.0006): st['$PROG']=16                        # Vasseur tuee
+    if st.get('$BOS',0) in(1,2) and now(.0006): st['$BOS']=6                         # Durance tue
+    if st.get('$SFRELAIS',0)==1 and now(.01): st['$SFRELAIS']=2                     # Carmin tue
+    if 1<=st.get('$SFEMBUS',0)<4 and now(.3): st['$SFEMBUS']+=1
+    if now(.004): st['$SFAVANT']=min(3,st.get('$SFAVANT',0)+1)
+    if now(.004): st['m6']=1
+    if st.get('party',0) and now(.002): st['party']=0; st['$IRIS']=7; st['$AVEU']=7 if st.get('$AVEU',0) in(1,2,5) else 8
+    for g,v in ((82,8),(101,3),(370,4),(390,2),(470,1),(474,2),(502,2),(565,4),(631,6),(494,8),(11,1)):
+        if now(.002): st['$'+INV.get(g,str(g))]=v
+    for v,g in (('$SFRAVIT',495),('$SFCOMPTE',514),('$SFSEAU',515),('$SFMAIRE',727),('$SFTROIS',297),('$SFSEPT',374)):    # Dsl.Follow, en gros
+        if st.get(v,0): st['$'+INV.get(g,str(g))]=st[v]
+    r=st.get('$SFRELAIS',0); st['$'+INV.get(694,'694')]=5 if r in(6,7) else 3 if r in(2,8) else 4 if r in(3,9) else 2 if r in(4,5,10,11) else 1 if r else 0
+    if st.get('$SFCORDES',0)==4: st['$'+INV.get(514,'514')]=4
 # ceux qui s'en vont pour de bon
-GONE=dict(BOMALOR=('$CAGE',(2,3)),BOCOLIN=('$APPR',(3,)),BOBLAIS=('$GOUL',(3,5)),BOPOTEA=('$TROI',(2,3,4,6)),BOBRULE=('$SOLE',(4,)))
+GONE=dict(Leo=('$LEO',(2,3,4)),BOMALOR=('$CAGE',(2,3)),BOCOLIN=('$APPR',(3,)),BOBLAIS=('$GOUL',(3,5)),BOPOTEA=('$TROI',(2,3,4,6)),BOBRULE=('$SOLE',(4,)))
 WHERE=dict(vault=62,fort=67,iris=62,none=62)
 def play(seed,steps=400):
     random.seed(seed); smart=random.random()>.12
-    st={'day':50,'c':500,'area':61,'armor':random.choice((0,1)),'skill':random.choice((20,60,120)),'stat':random.choice((4,6,9)),'$RATS':random.choice((0,3)),'683':0,'0':random.choice((0,-400,800))}; st['$'+'683']=random.choice((0,0,3,4)); st['$'+'0']=st['0']; st['$LEO']=random.choice((0,3,3,4)); got=collections.Counter(); st['i81']=random.choice((0,3)); st['i40']=1; st['i125']=1
+    st={'b0':6,'b1':9,'day':50,'c':500,'area':61,'armor':random.choice((0,1)),'skill':random.choice((20,60,120)),'stat':random.choice((4,6,9)),'$RATS':random.choice((0,3)),'683':0,'0':random.choice((0,-400,800))}; st['$'+'683']=random.choice((0,0,3,4)); st['$'+'0']=st['0']; st['$LEO']=random.choice((0,3,3,4)); got=collections.Counter(); st['i81']=random.choice((0,3)); st['i40']=1; st['i125']=1
     for _ in range(steps):
         p=random.choice(list(npcs.values())); world(st)
-        if p.kind=='vault' and st.get('$PROG',0)==14 or p.old or p.name.startswith('BOLIFT'): continue
+        if p.kind=='vault' and st.get('$PROG',0)==14 or p.name.startswith('BOLIFT'): continue
         if p.kind in('vault','iris','none') and p.name not in('BOINTER','BOMANNE') and st.get('$PORTE',0)<2: continue
         if p.name in GONE and st.get(GONE[p.name][0],0) in GONE[p.name][1]: continue
-        st['area']=WHERE.get(p.kind,random.choice((61,63,64,65,66,68)))
+        st['area']=random.choice((61,61,62,63,64,65,66,67,68,69,70,71)) if p.name=='BOIRIS' and st.get('party') else WHERE.get(p.kind,random.choice((61,63,64,65,66,68)))
         if p.name=='BOIRIS' and st.get('party'): cur='suit'
         else: cur=next((n for cs,n,l in p.starts if all(cond(st,c,p.name) for c in cs)),None)
         for depth in range(15):
