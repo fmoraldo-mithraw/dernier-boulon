@@ -26,6 +26,8 @@ public static class Dsl {
    // What pays only once: one bit of GVAR 655 for each. once 3 100 = 100 experience, the first time; fresh 3 = not done yet; mark 3 = done.
    else if(a[0]=="once"){ var x=A.Xp(int.Parse(a[2])); x.When.Add(Fresh(a[1])); p.Do.Add(x); p.Do.Add(Mark(a[1])); }
    else if(a[0]=="fresh") p.If.Add(Fresh(a[1])); else if(a[0]=="mark") p.Do.Add(Mark(a[1]));
+   // Is any of the ambush still standing? Read once, when somebody asks: deaths that never reached destroy_p_proc (caravan, turrets) do not block the reward.
+   else if(w=="embuscade") p.Do.Add(Run("variable all; variable n; variable o; variable left;\n   if ((get_sfall_global_int(\""+Key("EMBUS")+"\") >= 1) and (get_sfall_global_int(\""+Key("EMBUS")+"\") < 4)) then begin\n      left := 0; n := 0; all := list_as_array(0);\n      while (n < len_array(all)) do begin\n         o := all[n]; n := n + 1;\n         if ((has_trait(1, o, 6) == 237) and ((critter_state(o) bwand 1) == 0)) then left := left + 1;\n      end\n      if (left == 0) then set_sfall_global(\""+Key("EMBUS")+"\", 4);\n   end"));
    else if(w=="vanish1") p.Do.Add(Run("add_timer_event(self_obj, 1, 52);"));
    else if(a[0]=="xp") p.Do.Add(A.Xp(int.Parse(a[1]))); else if(a[0]=="caps") p.Do.Add(A.Caps(int.Parse(a[1]))); else if(a[0]=="karma") p.Do.Add(A.Karma(int.Parse(a[1])));
    else if(a[0]=="give") p.Do.Add(A.Give(Pid(a[1]),int.Parse(a[2]))); else if(a[0]=="take") p.Do.Add(A.Take(Pid(a[1]),int.Parse(a[2])));
