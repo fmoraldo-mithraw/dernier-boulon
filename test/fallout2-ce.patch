@@ -333,10 +333,10 @@ index af0122d..9033680 100644
      interpreterRegisterOpcode(0x8212, opGetVersionPatch);
 diff --git a/src/testhook.cc b/src/testhook.cc
 new file mode 100644
-index 0000000..c1d5f62
+index 0000000..57cc040
 --- /dev/null
 +++ b/src/testhook.cc
-@@ -0,0 +1,74 @@
+@@ -0,0 +1,78 @@
 +#include <stdio.h>
 +#include <string.h>
 +#include <unistd.h>
@@ -362,7 +362,7 @@ index 0000000..c1d5f62
 +#include "worldmap.h"
 +#include "skill.h"
 +namespace fallout {
-+extern int gTestClick; extern int gTestBtn; void _mouse_set_position(int x, int y); int lsgSaveGame(int mode); int lsgLoadGame(int mode);
++extern int gTestEnter; extern int gTestWorld; bool wmTestInCar(); extern int gTestClick; extern int gTestBtn; void _mouse_set_position(int x, int y); int lsgSaveGame(int mode); int lsgLoadGame(int mode);
 +static Object* at(int tile, int elev, int type, int pid = 0) { for (Object* o = objectFindFirstAtElevation(elev); o; o = objectFindNextAtElevation()) if (o->tile == tile && o != gDude && (type < 0 || PID_TYPE(o->pid) == type) && (!pid || o->pid == pid)) return o; return nullptr; }
 +void testHookPoll() {
 +    static bool busy = false; if (busy) return;
@@ -403,6 +403,10 @@ index 0000000..c1d5f62
 +        else if (!strcmp(c, "look")) { Object* o = at(a, b, d >> 24, d); if (o) _obj_examine(gDude, o); else fprintf(stderr, "[T] look nothing\n"); }
 +        else if (!strcmp(c, "party")) { for (int k = 1; k < 9000; k++) { Object* o = partyMemberFindByPid(0x1000000 | k); if (o) fprintf(stderr, "[T] party %s pid %d tile %d,%d e%d hp %d/%d sg %d dead %d\n", critterGetName(o), k, 199 - o->tile % 200, o->tile / 200, o->elevation, critterGetHitPoints(o), critterGetStat(o, STAT_MAXIMUM_HIT_POINTS), skillGetValue(o, 0), critterIsDead(o)); } }
 +        else if (!strcmp(c, "world")) { scriptsRequestWorldMap(); }
++        else if (!strcmp(c, "monde")) { fprintf(stderr, "[T] monde %d en voiture %d voiture a %d\n", gTestWorld, wmTestInCar() ? 1 : 0, wmCarCurrentArea()); }
++        else if (!strcmp(c, "coffre")) { Object* o; if (objectCreateWithPid(&o, 455) == 0) { _obj_new_sid_inst(o, SCRIPT_TYPE_ITEM, 919); fprintf(stderr, "[T] coffre rc %d\n", partyMemberAdd(o)); objectHide(o, nullptr); } }
++        else if (!strcmp(c, "entre")) { gTestEnter = a; }
++        else if (!strcmp(c, "find")) { int n = 0; for (int e = 0; e < 3; e++) for (Object* o = objectFindFirstAtElevation(e); o; o = objectFindNextAtElevation()) if (o->pid == a && !(o->flags & OBJECT_HIDDEN)) { n++; fprintf(stderr, "[T] find %d tile %d elev %d\n", a, o->tile, e); } fprintf(stderr, "[T] find %d total %d\n", a, n); }
 +        else if (!strcmp(c, "slides")) { fprintf(stderr, "[T] slides\n"); endgamePlaySlideshow(); fprintf(stderr, "[T] slides end\n"); }
 +        else if (!strcmp(c, "sets")) { char k[16] = ""; int v = 0; sscanf(lines[i], "%*s %15s %d", k, &v); fprintf(stderr, "[T] sets %s = %d %d\n", k, v, sfall_gl_vars_store(k, v)); }
 +        else if (!strcmp(c, "days")) { gameTimeAddTicks(a * 864000); fprintf(stderr, "[T] days +%d\n", a); }
@@ -411,8 +415,25 @@ index 0000000..c1d5f62
 +    }
 +    fflush(stderr); busy = false; }
 +}
+diff --git a/src/window_manager.cc b/src/window_manager.cc
+index 9381222..59ec3f7 100644
+--- a/src/window_manager.cc
++++ b/src/window_manager.cc
+@@ -1,3 +1,4 @@
++#include <stdio.h>
+ #include "window_manager.h"
+ 
+ #include <string.h>
+@@ -1336,6 +1337,7 @@ void programWindowSetTitle(const char* title)
+ // 0x4D8200
+ bool showMesageBox(const char* text)
+ {
++    fprintf(stderr, "[T] BOITE %s\n", text); fflush(stderr);
+     SDL_Cursor* prev = SDL_GetCursor();
+     SDL_Cursor* cursor = SDL_CreateSystemCursor(SDL_SYSTEM_CURSOR_ARROW);
+     SDL_SetCursor(cursor);
 diff --git a/src/worldmap.cc b/src/worldmap.cc
-index 2929cc0..dd010f4 100644
+index 2929cc0..871d4e3 100644
 --- a/src/worldmap.cc
 +++ b/src/worldmap.cc
 @@ -2535,7 +2535,7 @@ static int wmAreaInit()
@@ -424,3 +445,29 @@ index 2929cc0..dd010f4 100644
          showMesageBox("\nwmAreaInit::Error loading Cities!");
          exit(1);
      }
+@@ -2972,9 +2972,12 @@ void wmWorldMap()
+ }
+ 
+ // 0x4BFE10
++int gTestEnter = 0; int gTestWorld = 0; // test bench: a map to enter from the world map, and whether it is open
++bool wmTestInCar() { return wmGenData.isInCar; }
+ static int wmWorldMapFunc(int a1)
+ {
+     ScopedGameMode gm(GameMode::kWorldmap);
++    struct Open { Open() { gTestWorld = 1; } ~Open() { gTestWorld = 0; } } open;
+ 
+     wmFadeOut();
+ 
+@@ -3000,6 +3003,12 @@ static int wmWorldMapFunc(int a1)
+         // SFALL: WorldmapLoopHook.
+         sfall_gl_scr_process_worldmap();
+ 
++        if (gTestEnter > 0) { // as a click on a place does
++            map = gTestEnter; gTestEnter = 0; int city; wmMatchAreaContainingMapIdx(map, &city); wmTeleportToArea(city);
++            if (wmGenData.isInCar) { wmGenData.isInCar = false; wmGenData.currentCarAreaId = city; }
++            wmFadeOut(); mapLoadById(map); break;
++        }
++
+         unsigned int now = getTicks();
+ 
+         int mouseX;

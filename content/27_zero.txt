@@ -126,7 +126,7 @@ Une fois. Zoé a dit qu'elle venait du numéro 5, et les Impairs l'ont gardée q
 A tour de rôle. Celui qui veille tousse de temps en temps, parce que Malor n'achète pas les malades. Zoé tousse très bien. Seulement, hier, il est venu nous apporter du sirop, et ça, ça m'a fait vraiment peur. | We take turns. Whoever's awake coughs now and then, because Malor doesn't buy sick people. Zoé does a very good cough. Only yesterday he came by with some syrup for us, and that really did scare me.
 - retour {iq 0} Continuez de tousser. | Keep coughing.
 @ BOMALOR | Malor, esclavagiste | Malor, slaver | Tu abîmes la marchandise ! | You're damaging the merchandise! | slaver | Malor | Malor
-! Un esclavagiste de la Fosse. Il a le tatouage de la Guilde sur le front, et des dents en or qui ne sont pas toutes de la même taille. Derrière lui, il y a une cage. | A slaver from the Den. He has the Guild tattoo on his forehead, and gold teeth. They're not all the same size.
+! Un esclavagiste de la Fosse. Il a le tatouage de la Guilde sur le front, et des dents en or qui ne sont pas toutes de la même taille. Derrière lui, il y a une cage. | A slaver from the Den. He has the Guild tattoo on his forehead, and gold teeth that aren't all the same size. Behind him there's a cage.
 * retour {met}
 * accueil
 = accueil {met; $CAGE=0?1}
@@ -270,7 +270,7 @@ Rien. Mon père l'a faite l'année où on a perdu nos brahmines, parce qu'il fal
 = accueil {&VUDENI=0?1; met}
 Trois cent un dollars. C'est ce que je vaux, et elle, elle n'en vaut que trois cents. C'est officiel, le marchand l'a écrit. Vous pourriez aller le répéter en face, chez les Pairs ? En parlant assez fort ? | Three hundred and one dollars. That's what I'm worth, and her, she's only worth three hundred. It's official, the dealer wrote it down. Could you go and repeat that across the road, at the Evens'? In a good loud voice?
 - qui {} Et qui est-ce qui vous a vendu ? | And who was it that sold you?
-- trois {} Il y a trois paillasses dans cette cage, et vous êtes deux. | There are three straw mats in there, and two of you.
+- trois {&COMPTE!=3} Il y a trois paillasses dans cette cage, et vous êtes deux. | There are three straw mats in there, and two of you.
 - . {} Toutes mes félicitations. | Congratulations.
 = qui
 Les Pairs, évidemment ! Enfin... C'est mon cousin qui tenait le sac, et mon cousin est un Impair, comme moi. Mais le sac avait été cousu par une Paire ! | The Evens, of course! Well... It was my cousin who was holding the sack, and my cousin's an Odd, like me. But the sack had been sewn by an Even!
@@ -282,7 +282,7 @@ On était trois, au début. Le dernier refusait de dire s'il était pair ou impa
 - trois2 {} Et vous n'avez rien dit ? | And you didn't say anything?
 = libre
 Libre ? Dans ma tête, je l'ai toujours été. Je sortirai quand elle sera sortie, et pas une seconde avant. Je ne vais tout de même pas laisser une Paire dire qu'un Impair est parti le premier. | Free? In my head I always was. I'll come out when she's out, and not one second before. I'm certainly not going to let an Even say that an Odd was the first to leave.
-? {&RANCIM=1} Il paraît que c'est Achille qui a payé pour moi, trois cent un dollars, et qu'il n'a même pas marchandé. Je devrais rentrer le remercier. J'attends seulement qu'Odette se lève. Sa chaise est lourde, je lui ai dit que je la porterais jusqu'au milieu de la route. | They tell me it was Achille who paid for me, three hundred and one dollars, and he didn't even haggle. I ought to go home and thank him. I'm only waiting for Odette to get up. That chair's heavy, and I told her I'd carry it as far as the middle of the road.
+? {&RANCIM=1; &RANCPA=1; $CAGE=2} Il paraît que c'est Achille qui a payé pour moi, trois cent un dollars, et qu'il n'a même pas marchandé. Je devrais rentrer le remercier. J'attends seulement qu'Odette se lève. Sa chaise est lourde, je lui ai dit que je la porterais jusqu'au milieu de la route. | They tell me it was Achille who paid for me, three hundred and one dollars, and he didn't even haggle. I ought to go home and thank him. I'm only waiting for Odette to get up. That chair's heavy, and I told her I'd carry it as far as the middle of the road.
 - . {} Je vous laisse en décider tous les deux. | I'll let the two of you decide.
 - . {} Sortez en même temps, si ça vous arrange. | Come out at the same time, if that helps.
 = retour {&VUDENI=0?1}

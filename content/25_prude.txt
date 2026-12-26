@@ -9,6 +9,7 @@
 Halte, ceci est une attaque ! Enfin, c'est un péage. Je suis la capitaine Prudence, et voici les Imprévus. Nous faisons du pillage sur commande depuis quatorze ans. Pour vous, ce sera cinquante dollars, et je vous fais un reçu. | Freeze, this is a stickup! Well, it's a toll, really. I'm Captain Prudence, and these are the Contingencies. We've been doing custom raiding for fourteen years. For you that'll be fifty dollars, and I'll write you a receipt.
 - paie {c>=50; caps -50; xp 50} Voilà vos cinquante dollars. | Here's fifty dollars.
 - gratuit {} Et si je ne veux pas payer ? | And if I don't pay?
+- . {} Je repasserai quand j'aurai cinquante dollars. | I'll come back when I have fifty dollars.
 = paie
 Je vous remercie. Gardez bien ce reçu : il vous évite d'être pillé<^e> une deuxième fois dans la même journée. Nous sommes des gens sérieux, vous savez. Plus à l'est, il y a les hommes que Bishop paie, et eux ne laissent ni reçu ni témoins. | Thank you. Hang on to that receipt: it keeps you from being robbed twice in the same day. We're serious people, you know. Further east there are the men Bishop pays, and they leave neither receipts nor witnesses.
 - retour {} C'est très professionnel. | Very professional.
@@ -127,9 +128,14 @@ Le petit tremble tellement qu'il manque son coup trois fois. A chaque fois il de
 ? {$APPR=3} Le père de Colin ne tremble pas. Il ne tire qu'une fois, puis il cherche des yeux quelqu'un à qui expliquer comment on s'y prend. Il n'y a que toi. Prudence donne un coup de tampon sur le formulaire. "Reçu", dit-elle. | Colin's father doesn't shake. He fires once, then looks around for somebody to explain it to. There's only you. Prudence brings down the stamp. "Passed," she says.
 - retour {iq 0} J'étais mal assis<^e>. | It wasn't a good seat.
 - . {} [Te lever et partir sans rien dire.] | [Get up and leave without a word.]
+= annule
+Un raid ? Mes hommes ne sont plus en état de piller qui que ce soit. Gardez l'argent, ou rendez-le, c'est entre votre conscience et vous. Moi, je raye la ligne. | A raid? My men are in no state to raid anybody anymore. Keep the money, or give it back, that's between you and your conscience. I'm crossing out the line.
+? {$RAID=5} Un raid ? Nous sommes des gardes, maintenant. Gardez l'argent, ou rendez-le, c'est entre votre conscience et vous. Moi, je raye la ligne. | A raid? We're guards now. Keep the money, or give it back, that's between you and your conscience. I'm crossing out the line.
+- . {iq 0} C'est noté. | Got it.
 = bouteilles
 Mes hommes ont bu leur salaire. Vous savez ce qu'ils ont fait, hier ? Ils ont rendu une poule. ILS L'ONT RENDUE ! Et il y en a un qui repeint la barrière en jaune, parce que c'est plus gai. Mais qu'est-ce que vous avez mis dans ces bouteilles ? | My men drank their wages. Do you know what they did yesterday? They gave back a chicken. THEY GAVE IT BACK! And there's one repainting the barrier yellow, because it's more cheerful. What on earth did you put in those bottles?
 - poteau {$TROI=1} Et l'homme du poteau, qu'est-ce que vous en faites ? | And the man at the post, what are you doing with him?
+- annule {x(global_var($CONH) == 1 or global_var($CONA) == 1); $CONH=1?3; $CONA=1?3} J'avais une commande de Vis-à-Vis. Je suppose que c'est trop tard ? | I had an order from Loggerheads. I suppose it's too late?
 - . {} Regardez-les, ils ont l'air heureux. | They look happy.
 - . {} C'est vrai que le jaune est très gai. | Yellow's a cheerful color.
 = bos
@@ -148,6 +154,7 @@ La catastrophe a été livrée à l'heure et à la bonne adresse, et j'ai tampon
 - rendre {$PRUD=3; c>=900} Voilà les neuf cents dollars qu'on vous devait. | Here's the nine hundred dollars you were owed.
 - garder {$PRUD=3; $PRUD:=5; xp 200; karma -10} L'abri refuse de payer. [Garder l'argent.] | The Vault refuses to pay. [Keep the money.]
 - garder {$PRUD=2; x(global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19); $PRUD:=5; xp 200} Vous ne serez jamais payés. L'abri a fermé pour de bon. | You'll never be paid. The Vault has closed for good.
+- annule {$RAID=5; x(global_var($CONH) == 1 or global_var($CONA) == 1); $CONH=1?3; $CONA=1?3} J'avais une commande de Vis-à-Vis. Je suppose que c'est trop tard ? | I had an order from Loggerheads. I suppose it's too late?
 - commande {$RAID!=5; x(global_var($CONH) == 1 or global_var($CONA) == 1)} J'ai une autre commande de Vis-à-Vis. | I've got another order from Loggerheads.
 - poteau {$TROI=1} Je voulais vous parler de l'homme du poteau. | I wanted to talk to you about the man tied to the post.
 - cible {$PRUD>=4; fresh 2; $RAID!=5} Et la prochaine catastrophe, ce sera où ? | What about the next disaster?

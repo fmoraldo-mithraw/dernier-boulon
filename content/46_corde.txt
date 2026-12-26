@@ -1,6 +1,7 @@
 @ BOCASIM | Casimir, la corde des Impairs | Casimir, rope man for the Odds | A la corde ! Attachez tout ! | Rope! Tie up everything! | town | Casimir | Casimir
 ! Un homme avec une corde sur l'épaule. On dirait qu'il la porte depuis très longtemps, et qu'il a fini par lui donner un nom. | A man with a rope over his shoulder. He looks as if he's been carrying it for a very long time, and has ended up giving it a name.
 * parti {&CORDES>=2}
+* retour {met; &COMPTE=4}
 * chien {&COMPTE=4}
 * six {&COMPTE=3}
 * retour {met}
@@ -54,7 +55,7 @@ Tu regardes les pierres. Tu les regardes très attentivement, l'une après l'aut
 "Personne ? C'est un nombre, ça ?" Il fait glisser la corde de son épaule et il la déroule avec soin. "Zéro, alors. Pas de doute, vous êtes bien d'ici. Vous êtes tout<^e> seul<^e>, et nous, on est plusieurs. Vous voulez recompter avant de commencer ?" | "Nobody? Is that a number?" He slides the rope off his shoulder and uncoils it carefully. "Zero, then. No doubt about it, you're from here all right. You're all alone, and there are several of us. Do you want to count again before we start?"
 - . {m4:=1; &CORDES:=3; xp 200} C'est tout compté. [Se battre.] | I've already counted. [Fight.]
 - retour {iq 0} Vous avez raison, parlons encore un peu. | You're right, let's talk a little more.
-= chien
+= chien {met}
 "Je suis Casimir, des Impairs, et on vient à cause de l'électeur. Le chien. S'il vote, c'est qu'il compte. S'il compte, vous êtes huit. Et si vous êtes huit, vous êtes aux Pairs, et le monsieur derrière moi va tous vous ramener, en commençant par lui." Il tend la corde au chien. Le chien regarde la corde, puis il regarde la main. | "I'm Casimir, of the Odds, and we've come about the voter. The dog. If he votes, that means he counts. If he counts, there are eight of you. And if there are eight of you, you belong to the Evens, and the gentleman behind me will take you all home, starting with him." He holds out the rope to the dog. The dog looks at the rope, then he looks at the hand.
 - mord {} Demandez-lui donc ce qu'il en pense. | Why don't you ask him what he thinks?
 - retour {} Laissez ce chien tranquille. | Leave the dog alone.

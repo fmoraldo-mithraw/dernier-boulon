@@ -26,7 +26,7 @@ Oui, je suis toujours là. Où veux-tu que j'aille ? Tous les gens que je connai
 - journal {$LOG=1} Il paraît qu'un observateur tenait un journal, ici. | I hear an observer was keeping a log here.
 + retour
 - clef {x((global_var($ONCE) bwand 512) != 0); fresh 21} La dirigeante m'a donné la clé de ta chambre. | The Overseer gave me the key to your room.
-- croise {&MOICHA=1; x(party_member_obj(%IRISPID) != 0); fresh 22} Iris écrivait des rapports, elle aussi. [La présenter.] | Iris used to write reports too.
+- croise {&MOICHA=1; x(party_member_obj(%IRISPID) != 0); fresh 22} Iris écrivait des rapports, elle aussi. [La présenter.] | Iris used to write reports too. [Introduce her.]
 + accueil,retour
 - . {} Je vais jeter un oeil dans le village. | I'm going to have a look around the village.
 = quoi {&CAFE=0?1}
@@ -48,12 +48,13 @@ Tout ça vient des gens de l'abri. J'étais leur observateur. Ils ne nous faisai
 - journal {$LOG=1} Alors l'observateur, c'était toi. Et ton journal ? | So the observer was you. What about your log?
 - retour {x((global_var($ONCE) bwand 2097152) == 0)} Ils ne viendront pas, Moïse. | They're not going to come, Moses.
 - retour {} [Ne pas savoir quoi répondre.] | [Not know what to say.]
-= journal
+= journal {&CHAMOI=0?1}
 Oui, je l'ai encore, mon journal. C'est la seule preuve que j'ai fait mon travail. Si je le donne, on dira que je n'ai rien fait, et je n'aurai jamais ma chambre. Je veux bien te l'échanger contre la clé. Ou alors contre trois cents dollars. A mon âge, je suis devenu raisonnable. | Yes, I still have my log. It's the only proof that I did my work. If I give it away, they'll say I did nothing, and I'll never have my room. I'm willing to trade it to you for the key. Or else for three hundred dollars. At my age, I've become reasonable.
 ? {x((global_var($ONCE) bwand 2097152) != 0)} Oui, je l'ai encore, mon journal. C'est la seule preuve que j'ai fait mon travail. Maintenant que j'ai la clé, plus personne ne me la demandera, mais je n'arrive pas à le donner comme ça. Trois cents dollars, c'est la somme que j'avais écrite sur la première page, le jour où j'ai commencé. | Yes, I still have my log. It's the only proof that I did my work. Now that I have the key, nobody will ever ask me for it, but I can't bring myself to just give it away. Three hundred dollars is the sum I'd written on the first page, the day I started.
 = journal2
 Il est sous une planche, chez moi, enveloppé dans une nappe. C'est toujours trois cents dollars, si tu le veux. Je n'aime pas vendre ces choses-là, mais je n'aime pas non plus les donner. | It's under a floorboard, at my place, wrapped in a tablecloth. It's still three hundred dollars, if you want it. I don't like selling that kind of thing, but I don't like giving it away either.
 + journal,journal2
+- troc {x((global_var($ONCE) bwand 512) != 0); fresh 21} La dirigeante m'a donné ta clé. Je te l'échange contre le journal. | The Overseer gave me your key. I'll trade it to you for the log.
 - donne {c>=300; caps -300} Voilà trois cents dollars. | Here's three hundred dollars.
 - promis {karma -10; x((global_var($ONCE) bwand 2097152) == 0)} La dirigeante m'a dit que ta chambre était prête. [Mentir.] | The Overseer told me your room was ready. [Lie.]
 ~ verite/refus_noms 14 10 {&MOICHA=1} Ils t'ont utilisé, puis oublié. Laisse au moins quelqu'un lire leurs noms. | They used you, then forgot you. At least let somebody read their names.
@@ -73,7 +74,9 @@ Trois cents dollars pour vingt-quatre ans. Bon. Tiens, le voilà. Tout est écri
 Et il y a l'eau chaude ? Il pleure un peu, puis il se recoiffe avec soin. "Alors prends le journal, je n'en ai plus besoin. Je vais les attendre ici, sur le banc. Ils sont déjà en route, non ? J'entends des bottes." | And there's hot water? He weeps a little, then combs his hair with care. "Then take the log, I don't need it anymore. I'll wait for them here, on the bench. They're already on their way, aren't they? I hear boots."
 = verite {$HLOG:=1; $LOG:=2; give %LOG 1; xp 400; karma 10; m3:=1}
 Leurs noms, oui... Je les ai tous écrits, à la fin. Le soir, je leur lis la liste à voix haute, pour qu'ils sachent que je suis encore là. Prends le journal. Quelqu'un d'autre pourra les lire, comme ça. Et maintenant, va-t'en vite, j'entends des bottes sur la route. | Their names, yes... I wrote them all down, at the end. In the evening I read them the list out loud, so they know I'm still here. Take the log. That way, somebody else will be able to read them. And now go, quickly, I hear boots on the road.
-+ donne,promis,verite
+= troc {mark 21; $HLOG:=1; $LOG:=2; give %LOG 1; m3:=1; xp 800; karma 10}
+Il la prend à deux mains, et il te tend le journal sans le regarder. "C'est un échange honnête. Je crois que c'est le premier." Il pose la clé sur une petite tombe, celle du petit Paul. "Va-t'en vite, maintenant. J'entends des bottes sur la route." | He takes it in both hands, and holds out the log without looking at it. "It's an honest trade. I think it's the first one." He lays the key on a small grave, little Paul's. "Go quickly, now. I hear boots on the road."
++ donne,promis,verite,troc
 - . {} Des bottes ? Quelles bottes ? | Boots? What boots?
 = apres {&CHAMOI=0?1}
 L'abri a envoyé des hommes armés, le jour où je t'ai donné le journal, mais aucun d'eux n'avait ma clé. Ce n'est pas grave. Ils me l'apporteront peut-être demain. | The Vault sent armed men, the day I gave you the log, but none of them had my key. It doesn't matter. Maybe they'll bring it to me tomorrow.
@@ -89,8 +92,8 @@ L'abri a envoyé des hommes armés, le jour où je t'ai donné le journal, mais 
 - femme {&TOMBE=1; &PELLE=1; &PELLE:=2; karma -5} Parle-moi de ta femme. [L'occuper pendant que Narcisse creuse.] | Tell me about your wife. [Keep him busy while Narcisse digs.]
 - alerte {&TOMBE=1; &PELLE<2} L'homme à la pelle veut déterrer tes morts. | The man with the shovel is after your dead.
 - clef {x((global_var($ONCE) bwand 512) != 0); fresh 21} La dirigeante m'a donné la clé de ta chambre. | The Overseer gave me the key to your room.
-- croise {x(party_member_obj(%IRISPID) != 0); fresh 22} Iris écrivait des rapports, elle aussi. [La présenter.] | Iris used to write reports too.
-- creuse {$BOS=4; &CREUSE=0} Je me demande bien qui a envoyé ces hommes. [Mentir.] | I really wonder who sent those men. [Lie.]
+- croise {x(party_member_obj(%IRISPID) != 0); fresh 22} Iris écrivait des rapports, elle aussi. [La présenter.] | Iris used to write reports too. [Introduce her.]
+- creuse {$BOS=4; &CREUSE=0} Je me demande bien qui a envoyé ces gens en armure creuser ici. [Mentir.] | I really wonder who sent those people in armor to dig here. [Lie.]
 - viens {fresh 1; $LITS!=7} Viens vivre à Dernier Boulon. Il y a du monde, là-bas. | Come and live in Last Bolt. There are people over there.
 - . {} A bientôt, Moïse. | See you soon, Moses.
 = viens {mark 1; karma 5}
@@ -119,7 +122,7 @@ Moi non plus, je ne sais pas. Mais quand on envoie des gens quelque part, il y a
 C'est le numéro 3. Elle chantait dans la chorale du village, et elle chantait faux. Personne n'osait le lui dire, alors les autres chantaient faux aussi, pour qu'on ne l'entende pas. Il te raconte toutes les chansons, l'une après l'autre, pendant deux heures. Du cimetière vient un bruit de pelle, régulier. Sans s'en rendre compte, il bat la mesure avec. | She's number 3. She used to sing in the village choir, and she sang off key. Nobody dared tell her, so the others sang off key too, so that she wouldn't stand out. He tells you all the songs, one after another, for two hours. From the graveyard comes the sound of a shovel, steady. Without noticing, he taps along to it.
 - retour {iq 0} [Avoir un peu honte.] Merci, Moïse. | [Feel a little ashamed.] Thank you, Moses.
 = alerte {&CAFE=0?1}
-Je le sais, je l'ai entendu compter les tombes. Il en a compté soixante et une, et il n'a pas vu qu'il y en avait une toute petite : c'est le petit Paul. Je ne vais pas me battre avec lui. Je suis le dernier, et si je meurs, plus personne ne pourra m'enterrer. Propose-lui plutôt de venir boire un café. Je crois que les gens volent moins quand ils ont le ventre chaud. | I know. I heard him counting the graves. He got sixty-one, and he didn't see that there's a very small one: that's little Paul. I'm not going to fight him. I'm the last one, and if I die, there'll be nobody left to bury me. Offer him a coffee instead. I think people steal less when they've got something warm in them.
+Je le sais, je l'ai entendu compter les tombes. Il en a compté soixante et une, et le compte est bon, mais il n'a pas vu que l'une d'elles était toute petite : c'est le petit Paul. Je ne vais pas me battre avec lui. Je suis le dernier, et si je meurs, plus personne ne pourra m'enterrer. Propose-lui plutôt de venir boire un café. Je crois que les gens volent moins quand ils ont le ventre chaud. | I know. I heard him counting the graves. He got sixty-one, and that's the right number, but he didn't notice that one of them is very small: that's little Paul. I'm not going to fight him. I'm the last one, and if I die, there'll be nobody left to bury me. Offer him a coffee instead. I think people steal less when they've got something warm in them.
 - retour {} Je le lui dirai. | I'll tell him.
 - . {} Du café, plutôt qu'un fusil. J'y vais. | Coffee rather than a gun. I'm going.
 = lits

@@ -38,7 +38,10 @@ public static class Quarters {
   // the graveyard, at the end of the street: many holes, and nobody in them
   Pen(t,72,128,90,142,81); foreach(var (x,y) in new[]{(75,131),(79,131),(83,131),(87,131),(77,136),(81,136),(85,136)}){ Holes.Add(t.Put(0,344+(x+y)%4,x,y+1,0,false)); t.S(1013+(x+y)%4,x,y); }
   Many(t,true,(298,94,48),(292,92,52),(292,108,84),(292,92,108),(292,108,118),(1,108,72),(396,91,90),(401,127,72),(402,128,74),(399,110,92),(5,111,71)); Many(t,false,(612,107,72),(105,70,90),(102,72,108),(108,110,130));
-  Many(t,true,(383,118,132)); return t; }
+  Many(t,true,(383,118,132));
+  // The lot of two tents is wider than the ground left of the houses: the pale one, half off the map, goes down to the empty corner.
+  foreach(var o in t.M.Objects[0].Where(o=>o.Tile>=0&&((o.Pid>>24)==2||(o.Pid>>24)==3||(o.Pid>>24)==0)&&(o.Pid&0xffffff)!=344&&!Town.Art(o).StartsWith("black")).ToList()){ int x=BuildingGeometry.Hx(o.Tile),y=BuildingGeometry.Hy(o.Tile); if(x>=44&&x<=59&&y>=78&&y<=97) o.Tile=H(x-2,y+32); }
+  return t; }
 
  // ---- Loggerheads: the dead end where the road stops
  public static Town Zero(){ var t=Ground("ZERO.MAP",61,48,107,new[]{(70,64,3),(136,84,3),(130,132,3),(60,140,2),(112,70,2)},new[]{("Junk, DESERT7",120,122),("Rocks and bones, DESERT5",76,136),("2 tents, DESERT5",100,72),("2 tents, COAST12",96,140),("Junk, COAST9",58,126),("Shed, DESRT11 1",126,72)},(40,103,110,103));   // no side, no house: tents
@@ -67,7 +70,7 @@ public static class Quarters {
    House(t,new[]{"brickworn","patched","brickworn","shack","patched","brickworn","shack","brickworn"}[n],x,y,x+12,y+12,x+6,y+12); Fit(t,x,y,x+12,y+12,n%4==3?1:0);
    if(n%3==0){ t.S(309,x+10,y+6); t.S(325,x+9,y+9); }
    n++; }
-  Many(t,true,(292,81,93),(292,101,93),(292,121,93),(292,65,129),(292,85,129),(292,105,129),(2310,80,86),(2311,104,122),(450,140,107),(604,138,120),(1,142,122)); Many(t,false,(666,137,118),(666,139,118),(663,137,122),(663,139,122));
+  Many(t,true,(292,81,93),(292,101,93),(292,121,93),(292,65,129),(292,85,129),(292,105,129),(2310,80,86),(2311,104,122),(450,134,106),(604,102,144),(1,106,146)); Many(t,false,(666,101,142),(666,103,142),(663,101,146),(663,103,146));   // the well and the barbecue: the first ones stood beyond the edge of the map
   return t; }
 
  // ---- the Brotherhood's bunker: a hut on the surface, two levels below, after the one of the Lost Hills
@@ -105,7 +108,7 @@ public static class Quarters {
  static void Reach(Town t,params (int e,int from)[] levels){ foreach(var (e,from) in levels){ var b=CaveCheck.Blocked(t.M,e,T.Db); foreach(var o in t.M.Objects[e].Where(o=>BuildingTemplate.IsDoor(T.Db,o.Pid))) b.Remove(o.Tile); var w=new HashSet<int>(CaveCheck.Walk(from,b)); Console.WriteLine(t.M.Name+" e"+e+": "+w.Count+" hexes"); for(int y=50;y<146;y+=2){ var s=new System.Text.StringBuilder(y.ToString().PadLeft(4)+" "); for(int x=56;x<136;x+=1) s.Append(b.Contains(H(x,y))?'#':w.Contains(H(x,y))?'.':'?'); Console.WriteLine(s); } } }
  static void Shots(Town t,int e,string name,int x,int y){ Grid.Shot(t.M,e,"shots/"+name+".png",1900,1200,H(x,y),0.75f,false,10); }
  /// The Relay: an old station on the road from Lost Hills, where the Roadcutters open the Brotherhood's crates. Far from the valley.
- public static Town Relay(){ Kind=null; var t=Ground("RELAIS.MAP",97,60,110,new[]{(70,64,3),(140,80,3),(130,136,3),(60,140,2)},new[]{("Tent, DESRT10 4",98,90),("Tent, DESERT7 4",110,84),("Tent, DESRT10 1",100,76),("Junk, COAST9",124,112),("Junk, DESERT7",70,114),("Shed, DESRT11 1",136,98),("Rocks and bones, DESERT8",72,96)},(40,124,150,124));   // the old road they cut
+ public static Town Relay(){ Kind=null; var t=Ground("RELAIS.MAP",97,60,110,new[]{(70,64,3),(140,80,3),(130,136,3),(60,140,2)},new[]{("Tent, DESRT10 4",98,90),("Tent, DESERT7 4",124,78),("Tent, DESRT10 1",100,76),("Junk, COAST9",124,112),("Junk, DESERT7",70,114),("Shed, DESRT11 1",136,98),("Rocks and bones, DESERT8",72,96)},(40,124,150,124));   // the old road they cut
   House(t,"patched",112,96,124,108,112,102); Fit(t,112,96,124,108,2); Pen(t,80,106,92,118,86); Many(t,true,(383,100,110));
   return t; }
  /// The forward post: two tents, crates, a fence across the caravan road.

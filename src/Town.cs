@@ -22,7 +22,8 @@ public class Town {
  public BuildingEdit House(string fam,int x0,int y0,int x1,int y1){ Rooms.Add((E,x0,y0,x1,y1,fam)); var s=Styles.First(z=>z.Family==fam); var r=s.Stamp(M,E,Db,x0,y0,x1,y1); Log.Add($"{fam} at {r.X0},{r.Y0} {r.W}x{r.H}: {r.Message}"); return r; }
  /// Paved lanes as in Vault City, three squares wide, with their kerbs and corners. The tiles are those of VCTYDWTN.MAP (./build.sh tiles VCTYDWTN.MAP 0): lane 2274, kerbs 2263 to 2265 and 2268, outer corners 2262, 2266, 2267, 2269, inner corners 2270 to 2273.
  public void Paths(params (int x0,int y0,int x1,int y1)[] lanes){ var p=new HashSet<(int,int)>(); foreach(var l in lanes) for(int sy=l.y0/2;sy<=l.y1/2;sy++) for(int sx=l.x0/2;sx<=l.x1/2;sx++) if(sx>=0&&sx<100&&sy>=0&&sy<100) p.Add((sx,sy));
-  void Set(int sx,int sy,int tile){ if(sx<0||sx>=100||sy<0||sy>=100) return; int q=sy*100+(99-sx); M.Tiles[E][q]=(M.Tiles[E][q]&0xFFFF0000u)|(uint)tile; }
+  uint black=M.Tiles[E][BuildingGeometry.SquareOf(20,40)]&0xFFFF;   // beyond the painted ground of the map: nothing is paved there
+  void Set(int sx,int sy,int tile){ if(sx<0||sx>=100||sy<0||sy>=100) return; int q=sy*100+(99-sx); if((M.Tiles[E][q]&0xFFFF)==black) return; M.Tiles[E][q]=(M.Tiles[E][q]&0xFFFF0000u)|(uint)tile; }
   bool P(int sx,int sy)=>p.Contains((sx,sy));
   foreach(var (sx,sy) in p) Set(sx,sy,2274);
   var rim=new HashSet<(int,int)>(); foreach(var (sx,sy) in p) for(int dy=-1;dy<=1;dy++) for(int dx=-1;dx<=1;dx++) if(!P(sx+dx,sy+dy)) rim.Add((sx+dx,sy+dy));

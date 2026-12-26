@@ -35,7 +35,7 @@ Je vous écoute. A vrai dire, je vous écoute depuis votre arrivée au village, 
 - sept {&DOCTEU>=1; &SEPT=0; $PROG<11} A l'est, il y a un village qui prie devant une cabine vide. | Out east, there's a village that prays in front of an empty box.
 - sept_ok {&SEPT=2} Le haut-parleur est en place, à Church-City. | The speaker is in place at Church-City.
 - papiers {x(((obj_is_carrying_obj_pid(dude_obj, %DOSSIER) > 0 or obj_is_carrying_obj_pid(dude_obj, %BILAN) > 0) and global_var($PROG) < 10) or obj_is_carrying_obj_pid(dude_obj, %LOG) > 0)} J'ai lu certains de vos papiers. | I've read some of your papers.
-- divers {x(global_var($PRUD) == 2 or (global_var($IRIS) == 1 and global_var($PROG) < 10) or global_var($FERDI) == 2 or (global_var($BOS) == 1 and &CHERCH == 1) or global_var($BILL) == 1 or (global_var($SOLE) == 1 and &NOIRES == 1) or (global_var($LITS) == 1 and (global_var($PROG) == 13 or global_var($PROG) == 17 or global_var($PROG) == 18)) or (global_var(494) == 8 and (global_var($ONCE) bwand 33554432) == 0) or (global_var($LOG) >= 2 and &CHAMOI == 1 and (global_var($ONCE) bwand 512) == 0))} Il y a autre chose dont je voudrais vous parler. | There's something else I'd like to talk to you about.
+- divers {x(global_var($PRUD) == 2 or (global_var($IRIS) == 1 and global_var($PROG) < 10) or global_var($FERDI) == 2 or (global_var($BOS) == 1 and &CHERCH == 1) or global_var($BILL) == 1 or (global_var($SOLE) == 1 and &NOIRES == 1) or (global_var($LITS) == 1 and (global_var($PROG) == 13 or global_var($PROG) == 17 or global_var($PROG) == 18)) or (global_var(494) == 8 and (global_var($ONCE) bwand 33554432) == 0) or (&CHAMOI == 1 and (global_var($ONCE) bwand 512) == 0))} Il y a autre chose dont je voudrais vous parler. | There's something else I'd like to talk to you about.
 - combat {$PROG!=12} Tout ça s'arrête aujourd'hui, et vous avec. | All this ends today, and so do you.
 - . {} Je m'en vais. | I'm leaving.
 = idiot
@@ -50,14 +50,14 @@ Elle regarde les papiers que tu tiens comme d'autres regardent une arme. "Posez 
 = divers
 Alors soyez br<ef^ève>, j'ai une réunion dans dix minutes. J'y serai seule, mais je tiens à être à l'heure. | Then be brief, I have a meeting in ten minutes. I'll be the only one there, but I like to be on time.
 = divers2
-Ensuite ? Vous aviez parlé de plusieurs choses, et il me reste quelques minutes. | And then? You mentioned several things, and I have a few minutes left.
+Ensuite ? Il me reste quelques minutes, si vous avez autre chose. | And then? I have a few minutes left, if there's anything else.
 + divers,divers2
 - iris {$IRIS=1; $PROG<10} Je voudrais qu'une de vos techniciennes parte avec moi : Iris Delmas. | I'd like one of your technicians to leave with me: Iris Delmas.
 - ferdi {$FERDI=2} Ferdinand revend les remèdes que vous lui donnez. | Ferdinand is selling the remedies you give him.
 - bos {$BOS=1; &CHERCH=1; $PLAN!=3} La Confrérie de l'Acier vous cherche. | The Brotherhood of Steel is looking for you.
 - piege_ok {$BOS=1; $PLAN=3} Rappelez-moi comment je dois m'y prendre avec la Confrérie. | Remind me how I'm supposed to handle the Brotherhood.
 - impayes {$PRUD=2; $PRUD:=3; caps 900} Les Imprévus réclament leurs trois mois de salaire. | The Contingencies want their three months' back pay.
-- chambre {&CHAMOI=1; $LOG>=2; fresh 9} A Bonne-Entente, Moïse attend toujours la chambre promise. | In Harmony, Moses is still waiting for the room he was promised.
+- chambre {&CHAMOI=1; fresh 9} A Bonne-Entente, Moïse attend toujours la chambre promise. | In Harmony, Moses is still waiting for the room he was promised.
 - recus {$LITS=1; x(global_var($PROG) == 13 or global_var($PROG) == 17 or global_var($PROG) == 18)} Soixante goules ont un reçu de Vault-Tec pour une place ici. | Sixty ghouls have a Vault-Tec receipt for a place in here.
 - noires {$SOLE=1; &NOIRES=1} Des hommes en armure noire ont brûlé un frère de la Confrérie. | Men in black armor burned a brother from the Brotherhood.
 - siege_vu {x(global_var(494) == 8); fresh 25} J'ai trouvé votre siège. C'était une plate-forme, en pleine mer. | I found your headquarters. It was a platform, out at sea.
@@ -308,7 +308,7 @@ Je suis au courant, et cela nous arrange : nous n'avons pas besoin de le payer. 
 - divers2 {} La vieille dame, elle, elle paie deux fois. | The old lady is the one who pays twice.
 + fin10,fin13,fin17,fin18
 - papiers {i%LOG>=1} J'ai lu certains de vos papiers. | I've read some of your papers.
-- divers {x(global_var($PRUD) == 2 or global_var($FERDI) == 2 or (global_var($BOS) == 1 and &CHERCH == 1) or global_var($BILL) == 1 or (global_var($SOLE) == 1 and &NOIRES == 1) or (global_var($LITS) == 1 and global_var($PROG) != 10) or (global_var(494) == 8 and (global_var($ONCE) bwand 33554432) == 0) or (global_var($LOG) >= 2 and &CHAMOI == 1 and (global_var($ONCE) bwand 512) == 0))} Il y a autre chose dont je voudrais vous parler. | There's something else I'd like to talk to you about.
+- divers {x(global_var($PRUD) == 2 or global_var($FERDI) == 2 or (global_var($BOS) == 1 and &CHERCH == 1) or global_var($BILL) == 1 or (global_var($SOLE) == 1 and &NOIRES == 1) or (global_var($LITS) == 1 and global_var($PROG) != 10) or (global_var(494) == 8 and (global_var($ONCE) bwand 33554432) == 0) or (&CHAMOI == 1 and (global_var($ONCE) bwand 512) == 0))} Il y a autre chose dont je voudrais vous parler. | There's something else I'd like to talk to you about.
 + fin10,fin13,fin17
 - sept_ok {&SEPT=2} Le haut-parleur est en place, à Church-City. | The speaker is in place at Church-City.
 = sept

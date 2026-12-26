@@ -3,7 +3,7 @@ from drv import *
 S=('sk 14 280','sk 15 250','sk 0 200','stat 4 9','stat 3 9','stat 0 9','give 41 5000','setg 680 3','setg 684 2','setg 672 1','setg 685 1','setg 688 2')
 def vis(e,*names): print('  vis',e,[(p[0],p[1:3],'mort' if p[3] else 'cache' if p[4] else 'la') for p in folk(e) if any(n in p[0] for n in names)])
 A=('Pala','Garde','Locataire','Vasseur','Brandt','Corbin','Auguste','Iris','Scribe')
-new(); cmd(*S); cmd('sets boaccre_ 2'); go(174,64,100,2); meet('Iris',2); pick('êtes morte'); pick("Vous êtes tombée dans l'escalier."); pick("C'est bien pour ça que personne"); pick('commence bien'); [vis(e,'Locataire') for e in (0,1,2)]
+new(); cmd(*S); cmd('sets boaccre_ 2','sets bomoicha 1'); go(174,64,100,2); meet('Iris',2); pick('êtes morte'); pick("Vous êtes tombée dans l'escalier."); pick("C'est bien pour ça que personne"); pick('commence bien'); [vis(e,'Locataire') for e in (0,1,2)]
 for i,(x,y,e) in enumerate(((104,72,0),(90,90,1),(95,118,1),(72,98,2),(100,105,2),(128,122,2))): cmd(f'tele {h(x,y)} {e}'); shot(f'r{i}')
 go(182,101,107,2); meet("Durance",2); pick('De quelle technologie dangereuse parlez-vous ?'); pick("l'adresse"); pick("Sous l'usine"); pick('qui vivent là-dedans'); pick('assaut'); pick("Donner l'assaut"); time.sleep(8)
 show(); pick('Bonne-Entente'); pick('La laisser partir'); time.sleep(2); vis(0,*A); shot('k1'); gv(688,6); cmd('party')
@@ -19,7 +19,7 @@ slay('Vasseur',2)
 print('   OK un seul Durance' if len([1 for e in (0,1,2) for p in folk(e) if 'Durance' in p[0] and not p[4]])<2 else '!!! plusieurs Durance')
 gv(672,8); gv(685,19)
 for i in range(10): key('space',wait=2.5)
-key('Return'); time.sleep(3); shot('k5'); vis(2,*A)
+key('Return'); time.sleep(3); shot('k5'); vis(2,*A); cmd('endcombat','heal'); time.sleep(2)
 meet('Durance',2); pick('Comment connaissiez-vous ma'); pick("[Prendre l'armure"); cmd('inv'); gv(658,7); shot('k7')
 go(173,72,103,0); vis(0,'Pala','Scribe','fugi'); meet('Basile',0); pick('Quoi de neuf'); pick('Comment va'); leave(); meet('Ferdinand',0); leave()
 go(174,100,109,0); [vis(e,*A) for e in (0,1,2)]; cmd(f'tele {h(134,114)} 2'); shot('k6'); meet('Durance',2); leave(); meet('Théodule',2); leave()

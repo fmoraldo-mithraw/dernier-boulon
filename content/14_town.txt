@@ -166,7 +166,7 @@ Mon grand-père a trouvé le boulon. Elles, elles ont construit tout ce qu'il y 
 - retour {} C'est vrai que c'est un beau boulon. | It's true, it is a fine bolt.
 = peaux
 Au début, on en demandait dix. Seulement, tes chasseurs ont dit oui tout de suite, sans discuter, alors on s'est dit qu'on n'avait pas demandé assez. L'année d'après, c'était vingt. | At first, we were asking for ten. Only, your hunters said yes right away, without haggling, so we figured we hadn't asked for enough. The next year, it was twenty.
-~ peaux_ok/peaux_non 15 0 {mark 26} A partir d'aujourd'hui, ce sera de nouveau dix. Moi, je sais compter. | Starting today, it's going to be ten again. Me, I can count.
+~ peaux_ok/peaux_non 15 0 {} A partir d'aujourd'hui, ce sera de nouveau dix. Moi, je sais compter. | Starting today, it's going to be ten again. Me, I can count.
 - peaux_tais {mark 26; caps 100; karma -15} Donne-moi cent dollars, et je n'en parlerai pas aux chasseurs. | Give me a hundred dollars, and I won't mention it to the hunters.
 - peaux_faim {} On meurt de faim, là-haut. | We're starving, up there.
 = peaux_faim
@@ -175,9 +175,9 @@ Ca, tes chasseurs ne me l'ont pas dit. Ils se tenaient bien droits, alors je n'a
 - . {} Ils ne se plaindront pas. Moi non plus. | They won't complain. Neither will I.
 = peaux2
 Je t'écoute. Mais doucement, hein, j'ai une usine à faire tourner. | I'm listening. But go easy, I've got a plant to run.
-~ peaux_ok/peaux_non 15 0 {mark 26} A partir d'aujourd'hui, ce sera de nouveau dix. Moi, je sais compter. | Starting today, it's going to be ten again. Me, I can count.
+~ peaux_ok/peaux_non 15 0 {} A partir d'aujourd'hui, ce sera de nouveau dix. Moi, je sais compter. | Starting today, it's going to be ten again. Me, I can count.
 - retour {} Laisse. Ca ne remplira pas leurs assiettes. | Never mind. It won't fill their plates.
-= peaux_ok {xp 300; karma 15}
+= peaux_ok {mark 26; xp 300; karma 15}
 Dix ! ... Alors voilà, il y a maintenant à Arroyo quelqu'un qui sait compter. Tu te rends compte que c'est la fin du commerce ? Bon, d'accord, dix peaux. Mais surtout, ne leur apprends pas à lire. | Ten! ... So now there's somebody in Arroyo who can count. Do you realize that's the end of trade? Oh, all right, ten hides. But whatever you do, don't teach them to read.
 - retour {iq 0} C'est trop tard pour ça aussi. | It's too late for that too.
 = peaux_non
@@ -219,7 +219,8 @@ C'est le village le plus proche, tout droit vers le sud. Des gens charmants. Ils
 = l_vv {area $A_VV}
 C'est au sud-ouest, des deux côtés d'une route. D'un côté, ce sont les Pairs, de l'autre, les Impairs, et ils se détestent. J'y suis allé une fois pour les réconcilier. J'ai dormi une nuit chez les uns et une nuit chez les autres, pour être juste, et le lendemain ils se sont battus pour savoir où j'avais le mieux dormi. | It's southwest, on both sides of a road. One side is the Evens, the other's the Odds, and they hate each other. I went there once to make peace. I slept one night with one lot and one night with the other, to be fair, and the next day they fought over where I'd slept best.
 ? {$VIS=3} C'est au sud-ouest, des deux côtés d'une route. Avant, les Pairs et les Impairs se détestaient. Maintenant, ils détestent Providence, et tu ne peux pas savoir comme ça les a rapprochés. | It's southwest, on both sides of a road. The Evens and the Odds used to hate each other. Now they hate Providence, and you wouldn't believe how close it's brought them.
-- lieux2 {iq 0} Je ne dormirai pas là-bas, alors. | I won't be sleeping there, then.
+- lieux2 {iq 0; $VIS!=3} Je ne dormirai pas là-bas, alors. | I won't be sleeping there, then.
+- lieux2 {iq 0; $VIS=3} Rien de tel qu'un ennemi commun. | Nothing like a common enemy.
 = l_pr {area $A_PR}
 C'est au sud, derrière un beau mur blanc. Ils ont des jardins, de l'eau chaude, et un maire qui a un costume. Ils disent qu'ils ont mérité tout ça. Je leur ai demandé ce qu'ils avaient fait pour le mériter, et ils m'ont montré les jardins. | It's south, behind a nice white wall. They've got gardens, hot water, and a mayor with a suit. They say they deserved it all. I asked them what they'd done to deserve it, and they showed me the gardens.
 - lieux2 {iq 0} Un costume, ça t'irait bien. | You'd look good in a suit.
@@ -232,7 +233,8 @@ Une cabine bleue, fermée à clé. C'est au sud-est. J'y suis allé leur vendre 
 = l_bk {area $A_BK}
 Tout au sud, de l'autre côté des montagnes. C'est tellement secret qu'ils ont demandé à tous les villages de ne pas le dire, un par un, en montrant l'endroit sur la carte. Au-dessus, il y a un village, le Tribut, qui leur donne à manger. Si on te demande qui t'a renseigné<^e>, tu diras que c'est Firmin. | All the way south, on the far side of the mountains. It's so secret that they went and asked every village not to tell, one by one, pointing to the spot on the map. There's a village on top of it, Tribute, that feeds them. If anybody asks who told you, say it was Firmin.
 ? {x(global_var(694) == 5)} Tout au sud, de l'autre côté des montagnes, sous un village qui s'appelle le Tribut. Il paraît que plus personne ne répond, en bas. Je peux donc te le montrer, je ne vois pas à qui ça pourrait encore faire du tort. | All the way south, on the far side of the mountains, under a village called Tribute. I hear nobody answers down there anymore. So I can show you: I don't see who it could still hurt.
-- lieux2 {iq 0} Firmin. C'est noté. | Firmin. Got it.
+- lieux2 {iq 0; x(global_var(694) != 5)} Firmin. C'est noté. | Firmin. Got it.
+- lieux2 {iq 0; x(global_var(694) == 5)} A personne, en effet. | Nobody, indeed.
 + accueil,retour
 - lieux {} Qu'est-ce qu'il y a à voir, autour de Dernier Boulon ? | What's there to see around Last Bolt?
 +Firmin

@@ -1,5 +1,5 @@
 @ BOBRAND | Brandt, chef de la sécurité | Brandt, head of security | Tirez ! Mais pas sur les écrans ! | Fire! But not at the screens! | vault | Brandt | Brandt
-! Le chef de la sécurité de l'abri. Il a poli son insigne et, dans son élan, le bouton d'à côté. | The head of security. He has polished his badge, then the button next to it, just in case.
+! Le chef de la sécurité de l'abri. Il a poli son insigne et, dans son élan, le bouton d'à côté. | The head of security. He has polished his badge and, while he was at it, the button next to it.
 * chef {$PROG=11}
 * chomage {$PROG>=12}
 * retour {met}
@@ -13,14 +13,14 @@ Ah, c'est encore vous. Ne vous occupez pas de moi, je suis en train de surveille
 ? {$BOS=6} On me dit que les paladins de là-haut ne bougent plus du tout. J'ai fait inscrire ça dans le bilan de la sécurité, au chapitre des succès. Si on vous pose la question, j'y étais, et j'ai été très calme. | I'm told the paladins up top aren't moving anymore. Not at all. I've had it entered in the security report, under successes. If anybody asks, I was there, and I was very calm.
 % Il y a autre chose ? Faites vite, je suis de service. | Was there something else? Make it quick, I'm on duty.
 + accueil,retour
-- donne_faux {$DOSSIER=1; &FAUXDO=1; &FAUXDO:=2; $DOSSIER:=3; caps 400; xp 450} Voilà le dossier de Vasseur que vous vouliez. [Lui donner le faux.] | Here's that file on Vasseur you wanted. [Give him the fake.]
+- donne_faux {$PROG<11; $DOSSIER=1; &FAUXDO=1; &FAUXDO:=2; $DOSSIER:=3; caps 400; xp 450} Voilà le dossier de Vasseur que vous vouliez. [Lui donner le faux.] | Here's that file on Vasseur you wanted. [Give him the fake.]
 - dossier {$PROG<11; $DOSSIER=0} Vous m'avez l'air d'un homme ambitieux, Brandt. | You strike me as an ambitious man, Brandt.
-- rappel {$DOSSIER=1; i%DOSSIER=0} Vous pouvez me rappeler où se trouve ce dossier ? | Can you remind me where that file is?
-- donne {$DOSSIER=1; i%DOSSIER>=1; $DOSSIER<3; take %DOSSIER 1; $DOSSIER:=3; caps 400; xp 300} Voilà le dossier de Vasseur que vous vouliez. | Here's that file on Vasseur you wanted.
+- rappel {$PROG<11; $DOSSIER=1; i%DOSSIER=0} Vous pouvez me rappeler où se trouve ce dossier ? | Can you remind me where that file is?
+- donne {$PROG<11; $DOSSIER=1; i%DOSSIER>=1; $DOSSIER<3; take %DOSSIER 1; $DOSSIER:=3; caps 400; xp 300} Voilà le dossier de Vasseur que vous vouliez. | Here's that file on Vasseur you wanted.
 - trop_tard {$DOSSIER=4; $BOS!=3; $BOS!=8; &DOSDEM=1; &DOSDEM:=2} Pour le dossier, c'est trop tard : Vasseur l'a récupéré. | About that file, it's too late: Vasseur got it back.
 - coup {$DOSSIER=3; $PROG<=10} Et maintenant que vous avez le dossier, que va-t-il se passer ? | Now that you've got the file, what happens next?
 - iris {$IRIS=1; $DOSSIER=3} C'est vous qui tenez le registre ? Il faudrait en rayer Iris Delmas. | You keep the register, don't you? Iris Delmas needs to come off it.
-- iris_non {$IRIS=1; $DOSSIER<3} Est-ce qu'Iris Delmas a le droit de sortir de l'abri ? | Is Iris Delmas allowed to leave the Vault?
+- iris_non {$PROG<11; $IRIS=1; $DOSSIER<3} Est-ce qu'Iris Delmas a le droit de sortir de l'abri ? | Is Iris Delmas allowed to leave the Vault?
 - bos {$BOS=1} Je dois vous prévenir : il y a des paladins en super-armure, là-haut. | I should warn you: there are paladins in power armor up there.
 - arrivant {&ACCUEI=1; &PASSE=0; &ACCES=0; x(not (global_var($PLAN) == 2 or global_var($BOS) == 3 or global_var($BOS) == 8 or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19 or map_var(4) >= 1))} Régis dit que c'est vous qui vous occupez des nouveaux arrivants. | Regis says you're the one who takes care of new arrivals.
 - fiche {&PASSE=1; &ACCES=0; x(not (global_var($PLAN) == 2 or global_var($BOS) == 3 or global_var($BOS) == 8 or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19 or map_var(4) >= 1))} J'aurais besoin d'un badge pour prendre l'ascenseur. | I need a badge for the elevator.
@@ -55,7 +55,7 @@ Il lit la première page en remuant les lèvres, puis il la relit. "Le siège ne
 - . {} Je crois que je préfère ne pas le savoir. | I think I'd rather not know.
 = coup
 Dès demain, la dirigeante prend sa retraite. Elle la prendra dans sa chambre, avec la porte fermée de l'extérieur. Ensuite, le programme devient une entreprise. Nous avons une molécule qui rend les gens contents de leur sort : imaginez un peu ce que les casinos de New Reno paieraient pour des clients heureux de perdre ! | Tomorrow, the Overseer retires. She'll do it in her room, with the door locked from the outside. After that, the Program becomes a business. We have a molecule that makes people happy with their lot: just imagine what the New Reno casinos would pay for customers who enjoy losing!
-- coup_ok {$PROG:=11; m11:=1; caps 800; give 242 1; xp 1000; karma -40} Allez-y, mais n'oubliez pas ma part. | Go ahead, but don't forget my cut.
+- coup_ok {$PROG<11; $PROG:=11; m11:=1; caps 800; give 242 1; xp 1000; karma -40} Allez-y, mais n'oubliez pas ma part. | Go ahead, but don't forget my cut.
 - coup_non {} Finalement, vous êtes pire qu'elle. | When you get down to it, you're worse than she is.
 - . {} Laissez-moi le temps d'y réfléchir. | Give me time to think it over.
 = coup_ok
