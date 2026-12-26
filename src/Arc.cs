@@ -750,8 +750,8 @@ public static partial class Make {
   // Nine Hundred: couples of a hundred and sixty-four years, three who share, and the houses of those still waiting in line.
   foreach(var (x,y,pid) in new[]{(136,121,159),(141,120,179),(109,87,179),(111,88,159),(110,86,258),(73,123,179),(75,124,159),(114,124,179),(132,104,159)}) P(q[4],pid,x,y,"BONEUF",null); P(q[4],159,69,87,"BOHECTO",null); P(q[4],258,71,89,"BOHERMI",null);
   // The two bars: the Last Glass in the Rivets (Last Bolt), the Bicentennial at Nine Hundred. Each keeper has a stock, and two regulars.
-  { var o=Person(q[0],0,q[0].M.EnteringTile,65,122,115,3,TEAM,"BOGASTO"); Look(o,"nmbrlp"); q[0].Item(o,124,8); q[0].Item(o,125,5); q[0].Item(o,106,4); Man(q[0],"BORIVE",TEAM,(116,119,"nmpeas"),(118,121,"nmbpea"));
-    o=Person(q[4],0,q[4].M.EnteringTile,258,134,79,3,VILLAGE,"BOGINET"); q[4].Item(o,124,6); q[4].Item(o,125,6); q[4].Item(o,106,6); P(q[4],159,124,84,"BONEUF",null); P(q[4],179,127,86,"BONEUF",null); }
+  { var o=Person(q[0],0,q[0].M.EnteringTile,65,122,115,3,TEAM,"BOGASTO"); Look(o,"nmbrlp"); q[0].Item(o,124,8); q[0].Item(o,125,5); q[0].Item(o,106,4); Man(q[0],"BORIVE",TEAM,(115,120,"nmpeas"),(117,121,"nmbpea"),(119,122,"nmoldd"),(115,116,"nmbrlp")); Woman(q[0],"BORIVF",TEAM,(120,121,"nfpeas"));
+    o=Person(q[4],0,q[4].M.EnteringTile,258,134,79,3,VILLAGE,"BOGINET"); q[4].Item(o,124,6); q[4].Item(o,125,6); q[4].Item(o,106,6); foreach(var (x,y,pid) in new[]{(124,84,159),(127,86,179),(131,87,159),(123,80,258),(128,88,179),(134,86,159)}) P(q[4],pid,x,y,"BONEUF",null); }
   // forty-three people live in the Vault: three more at the tables and the screens
   int k=0; foreach(var (x,y) in new[]{(108,89)}){ var o=Person(vault,2,VaultBuild.Lift[2],66,x,y,(x+y)%6,ABRI,"BORECLA"); Look(o,"nfvalt"); k++; }
  }
