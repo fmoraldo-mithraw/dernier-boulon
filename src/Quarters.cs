@@ -34,7 +34,7 @@ public static class Quarters {
   // the graveyard, at the end of the street: many holes, and nobody in them
   Pen(t,72,128,90,142,81); foreach(var (x,y) in new[]{(75,131),(79,131),(83,131),(87,131),(77,136),(81,136),(85,136)}){ Holes.Add(t.Put(0,344+(x+y)%4,x,y+1,0,false)); t.S(1013+(x+y)%4,x,y); }
   Many(t,true,(298,94,48),(292,92,52),(292,108,84),(292,92,108),(292,108,118),(1,108,72),(396,91,90),(401,127,72),(402,128,74),(399,110,92),(5,111,71)); Many(t,false,(612,107,72),(105,70,90),(102,72,108),(108,110,130));
-  Many(t,true,(383,118,132));   // the edge of the map slants: nothing is built where 2x+y passes 380 return t; }
+  Many(t,true,(383,118,132)); return t; }
 
  // ---- Loggerheads: the dead end where the road stops
  public static Town Zero(){ var t=Ground("ZERO.MAP",61,48,107,new[]{(70,64,3),(136,84,3),(130,132,3),(60,140,2),(112,70,2)},new[]{("Junk, DESERT7",120,122),("Rocks and bones, DESERT5",76,136),("2 tents, DESERT5",100,72),("2 tents, COAST12",96,140),("Junk, COAST9",58,126),("Shed, DESRT11 1",126,72)},(40,103,110,103));   // no side, no house: tents
