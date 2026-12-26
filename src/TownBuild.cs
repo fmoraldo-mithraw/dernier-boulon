@@ -20,8 +20,6 @@ public static partial class TownBuild {
   t.Clear(63,84,78,99); t.House("patched",64,85,76,97); t.Door(70,97); t.Door(73,97,false); Mayor(t);
   t.Clear(80,115,98,128); t.House("shack",82,116,96,126); t.Door(89,116); t.Ways.Add((89,116,82,116,96,126)); t.Door(85,126,false); Dorm(t);
   t.Clear(106,111,120,124); t.House("patched",108,112,118,122); t.Door(112,112); t.Ways.Add((112,112,108,112,118,122)); t.Door(111,111,false); NinoHouse(t); Yard(t);
-  // The Last Glass: a shack on the south kerb, its door on the street, furnished like the Harp of Gecko (counter, shelves, tables: GECKSETL.MAP).
-  t.Clear(120,111,142,130); t.House("shack",121,112,139,128); t.Door(130,112); t.Ways.Add((130,112,121,112,139,128)); t.CopyBox("GECKSETL.MAP",0,114,94,128,108,124,114,o=>(o.Pid>>24)==2);   // no further east: the edge of the map is at 145
   return t; }
  static bool Block(MapObject o)=>o.Pid==(2<<24|67)||o.Pid==(2<<24|344)||o.Pid==(2<<24|128); static bool Is(MapObject o,int type,params int[] ids)=>(o.Pid>>24)==type&&ids.Contains(o.Pid&0xffffff);
  public static MapObject LadderDown;
