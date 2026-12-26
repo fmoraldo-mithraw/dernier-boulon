@@ -22,7 +22,13 @@ for p in npcs.values():
     for nd in p.nodes.values():
         for t in [nd['text'][0]]+[l[1][0] for l in nd['lines']]+[r['t'][0] for r in nd['rep']]:
             for w in words_of(t): use[w].add(p.name)
-KEEP={w for w,u in use.items() if len(u)<=int(os.environ.get('MAX','14'))}; W={}
+# seulement les noms : un mot qui suit le plus souvent un article ou un possessif
+noun=collections.Counter(); seen_w=collections.Counter()
+for p in npcs.values():
+    for nd in p.nodes.values():
+        for x in [nd['text'][0]]+[l[1][0] for l in nd['lines']]+[r['t'][0] for r in nd['rep']]:
+            for a,w in re.findall(r"(?:(\b(?:le|la|les|un|une|des|du|au|aux|de|ce|cet|cette|ces|mon|ma|mes|ton|ta|tes|son|sa|ses|notre|nos|votre|vos|leur|leurs|quel|quelle|deux|trois)\s+|\b[ld]'))?([A-Za-zÀ-ÿ]{5,})",x,re.I): seen_w[stem(w)]+=1; noun[stem(w)]+=1 if a else 0
+KEEP={w for w,u in use.items() if len(u)<=int(os.environ.get('MAX','18')) and noun[w]*2>=seen_w[w]}; W={}
 def judge(p,cur,q):
     k=(q['file'],q['line'],p.name,q['t'][0]); shown[k]+=1
     if k not in W: W[k]=words_of(q['t'][0])&KEEP
