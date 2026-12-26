@@ -101,5 +101,8 @@ public static class Dsl {
   // Someone who hardly speaks can leave every talk too.
   foreach(var g in all.Select(z=>z.D).Concat(old.Values)) foreach(var n in g.ids.Values) if(n.Replies.Count>0&&!n.Replies.Any(r=>r.MinIq<=0&&r.Conditions.Count==0)&&n.Replies.LastOrDefault(r=>r.Conditions.Count==0&&r.Check==CheckKind.None) is DialogueReply r0) r0.MinIq=0;
   foreach(var t in all){ t.D.Done(); if(t.D.ids.TryGetValue("suit",out var n)) t.D.G.FollowNode=n.Id; if(t.D.ids.TryGetValue("attente",out n)) t.D.G.WaitNode=n.Id; } foreach(var d in old.Values) d.Done();
+  // The goodbye closes every menu: when the last answer leads somewhere, the plain goodbye goes under it.
+  foreach(var n in all.Select(z=>z.D).Concat(old.Values).Distinct().SelectMany(z=>z.ids.Values)){ bool Bye(DialogueReply r)=>r.Target==-1&&r.Conditions.Count==0&&r.Actions.Count==0&&r.Check==CheckKind.None; if(n.Replies.Count<2||Bye(n.Replies[n.Replies.Count-1])) continue;
+   var bye=n.Replies.FirstOrDefault(Bye); if(bye!=null){ n.Replies.Remove(bye); n.Replies.Add(bye); } }
   return all; }
 }
