@@ -85,6 +85,16 @@ save(322,lean(l,LEFT,.8))
 save(559,posts(lean(board(['REPAIRS','ANYTHING'],10,(196,206,214),(64,78,92),(120,130,138),R,4),FRONT),20))
 for id,t,ink in ((582,'CLINIC',(170,40,32)),(851,'SUPPLY',(30,44,84))):   # enamel plates of the Vault, a blue edge and a yellow line
     q=board([t],11,ink,(206,212,206),(44,64,120),random.Random(id),6); d=ImageDraw.Draw(q); d.rectangle((1,1,q.width-2,q.height-2),outline=(44,64,120,255)); d.line((3,q.height-4,q.width-4,q.height-4),fill=(214,176,40,255)); save(id,lean(q,FRONT),dy=-54)
+# the post of the Tollhouse, and the rope that goes over whoever is tied to it (drawn one hex in front of him, lifted to the height of his chest)
+q=Image.new('RGBA',(16,86)); d=ImageDraw.Draw(q)
+for y in range(82):
+    for x in range(4,12):
+        k=R.uniform(.8,1.08)*(1.15 if x<6 else .72 if x>9 else 1)*(.75 if (y*7+x*3)%23==0 else 1); q.putpixel((x,y),tuple(min(255,int(v*k)) for v in (112,82,52))+(255,))
+d.polygon([(3,0),(8,-3),(12,0)],fill=(140,106,70,255)); d.ellipse((1,78,14,85),fill=(70,56,42,255)); d.rectangle((4,74,11,81),fill=(92,68,44,255)); save(896,q,dx=15,dy=9)
+q=Image.new('RGBA',(30,34)); d=ImageDraw.Draw(q)
+for y in (4,8,18):
+    for t in range(2): d.arc((5,y-3+t,22,y+3+t),15,165,fill=((186,162,112),(112,90,58))[t]+(255,))
+d.line((20,18,22,27),fill=(150,126,84,255)); save(897,q,dx=-16,dy=-28)
 # the boot of the widow's husband
 b=Image.new('RGBA',(22,24)); d=ImageDraw.Draw(b); d.polygon([(4,1),(12,1),(12,12),(19,15),(20,20),(3,20),(4,12)],fill=(84,54,32,255)); d.rectangle((3,20,20,22),fill=(34,26,20,255)); d.line((4,1,12,1),fill=(140,98,62,255)); d.line((5,3,5,18),fill=(116,78,48,255)); d.line((12,3,12,12),fill=(54,34,22,255))
 for y in (4,7,10): d.line((8,y,12,y),fill=(178,150,108,255))
