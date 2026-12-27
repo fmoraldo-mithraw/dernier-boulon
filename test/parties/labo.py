@@ -27,7 +27,8 @@ def again(f,*a,**k):
         if '[REPLY]' in log()[n:] or '[MSG]' in log()[n:] and 'pas utilisable' not in log()[n:] and f is _usex and a[3] in (33554432+161,33554432+421): return
         cmd('endcombat','heal'); time.sleep(1)
 def usex(*a,**k): again(_usex,*a,**k)
-def meet(*a,**k): again(_meet,*a,**k)
+def meet(*a,**k):
+    n=len(log()); _meet(*a,**k); attend(n,15)
 def lift(x,y,e,text,wait=5):      # l'ascenseur : on clique, on choisit
     usex(x,y,e,S+1293); shot('l%d%d'%(x,e)); r=pick(text); time.sleep(wait); OPEN[0]=0; return r
 F3=194
@@ -41,7 +42,7 @@ print('=== l arrivee par l ascenseur du niveau 5'); go(188,77,74,1); wipe(241,1)
 cmd('heal'); print('gens',[q[0] for q in folk(0)]); check(not any('Griffe' in q[0] or 'ecko' in q[0] for q in folk(0)),'ni griffemort ni gecko'); cmd('who 0',wait=1)
 for i,(x,y) in enumerate(((84,100),(76,79),(99,80),(118,80),(116,98),(125,99),(101,100),(80,120),(102,120),(121,120))): up(x,y,0); shot('v%d'%i)
 wipe(241,0); time.sleep(1)
-print('=== la cabine refuse'); usex(75,97,0,S+421); shot('b0'); pick('Niveau 7'); check('EN REUNION' in log()[-1500:],'il faut la cle'); shot('b1'); bye(); usex(78,98,0,S+55); shot('b2'); check(OPEN[0]==1,'le panneau repond aussi'); bye()
+print('=== la cabine refuse'); usex(75,97,0,S+421); shot('b0'); pick('Niveau 7'); check('EN REUNION' in log()[-1500:],'il faut la cle'); shot('b1'); bye(); up(75,103,0); time.sleep(2); n=len(log()); up(75,98,0); check(attend(n,12),'on marche jusqu a la porte : le panneau s ouvre'); bye(); usex(78,98,0,S+55); shot('b2'); check(OPEN[0]==1,'le panneau repond aussi'); bye()
 print('=== la reunion, sans savoir'); n=len(log()); up(106,99,0); check(attend(n),'il parle le premier'); shot('c0'); pick("arrivé"); shot('c1'); pick('quitté'); shot('c2'); pick('Je vais voir'); pick('clé'); pick('lever'); check(not pick('Paul Vernier') if False else 'Paul Vernier' not in str(options()),'le nom n est pas donne'); pick('je viens voter'); shot('c3'); check('Paul Vernier' not in str(options()),'pas de Paul sans l avoir lu'); pick('En mon nom'); shot('c4'); bye()
 meet('service',0); shot('c5'); check('suspendue' in log()[-900:],'suspendue jusqu a demain'); bye()
 print('=== les terminaux'); usex(109,76,0,S+12); shot('d0'); pick('Réunion'); shot('d1'); pick('Revenir'); pick('But'); pick('Revenir'); pick('Cuve'); pick('Revenir'); bye(); usex(132,76,0,S+633); shot('d2'); pick('suite'); shot('d3'); bye()
