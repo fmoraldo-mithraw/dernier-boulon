@@ -12,7 +12,7 @@ print('=== puits'); go(173,82,97,0); time.sleep(4); cmd('sk 13 250'); cmd(f'skil
 print('=== apres'); go(174,64,100,2); meet('Corbin',2); show(); check(seen('Demandez donc'),'le capteur bricole'); check(not seen('Mentir'),'plus besoin de mentir'); pick('Demandez donc'); shot('apres'); gv(686,4)
 print('=== machines a cliquer'); leave(); OPEN[0]=0; usex(142,110,2,(2<<24)|553); check(OPEN[0]==1,'la console de l abri'); shot('console'); leave(); OPEN[0]=0
 usex(99,101,0,(2<<24)|171); check(OPEN[0]==1,'le terminal de la grande porte'); leave(); OPEN[0]=0
-go(182,96,104,0); usex(101,87,0,(2<<24)|38); check(OPEN[0]==1,'l ascenseur du bunker'); leave(); OPEN[0]=0
+# l'ascenseur du bunker ouvre maintenant le panneau du jeu : voir la partie ascenseur
 print('=== Iris et le registre'); cmd('setg 687 1','setg 688 1'); go(174,103,94,0); time.sleep(4); OPEN[0]=1; leave(); OPEN[0]=0
 meet('Brandt',0); check(pick('rayer Iris'),'on peut demander sans le dossier'); shot('rayer'); check(not seen('Justement'),'pas de dossier en poche'); leave(); OPEN[0]=0; gv(688,1)
 cmd('setg 687 4'); meet('Brandt',0); pick('rayer Iris'); shot('refus'); check(not seen('dossier'),'il refuse apres Vasseur'); leave(); OPEN[0]=0; gv(688,1)

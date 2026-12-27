@@ -358,6 +358,7 @@ def play(seed,steps=400):
                 iq=next((int(w.split()[1]) for w in r['b'] if w.startswith('iq ')),4 if r['to']!='.' else 0)
                 if (iq<0)==smart and iq!=0: continue
                 if all(cond(st,w,p.name) for w in r['b'] if is_cond(w)): opts.append(r)
+            if cur in('suite','retour') and len(opts)>1 and not any('.' in (r['to'],r.get('no')) for r in opts): STUCK[(p.name,cur)]=STUCK.get((p.name,cur),0)+1      # un menu qui revient doit toujours laisser partir
             n=sum(max(1,-(-len(r['t'][0])//62)) for r in opts); w=WIDE.setdefault((p.name,cur),[0,0,0]); w[0]+=1; w[1]+=n>8; w[2]=max(w[2],n)   # une fenetre montre huit lignes de reponses
             if not opts:
                 if smart and nd['rep']: warn(nd['file'],nd['line'],'plus aucune reponse dans '+cur)
@@ -367,6 +368,7 @@ def play(seed,steps=400):
                 if not is_cond(w): effect(st,w,p.name,(r['file'],r['line'],r['to']),got)
             cur=r['to'] if r['roll'] is None or random.random()<.5 else r['no']
     return got
+STUCK={}
 FREE={('03_vasse.txt','paye'),('09_gaspa.txt','des_gagne')}   # la paye de la semaine, et les des
 N=int(sys.argv[1]) if len(sys.argv)>1 else 1500; worst={}
 for s in range(N):
@@ -375,6 +377,7 @@ for s in range(N):
 for k,c in sorted(worst.items(),key=lambda z:-z[1]): err(k[1],k[2],f'{k[0]} donne {c} fois dans une partie ({k[3]})')
 for (w,n),(tot,big,top) in sorted(WIDE.items()):
     if big*50>tot: warn(npcs[w].file,npcs[w].nodes[n]['line'],f'menu trop long {100*big//tot} fois sur cent, {top} lignes : {w}.{n}')
+for (w,n),k in sorted(STUCK.items()): err(npcs[w].file,npcs[w].nodes[n]['line'],f'pas d au revoir dans un menu ({k} fois) : {w}.{n}')
 words_=sum(len((nd['text'][0]+' '.join(l[1][0] for l in nd['lines'])+' '.join(r['t'][0] for r in nd['rep'])).split()) for p in npcs.values() for nd in p.nodes.values())
 for w in sorted(set(warns)): print('  ',w)
 for e in errors: print('!!!',e)

@@ -1,40 +1,35 @@
 using System; using System.Linq; using System.Text; using System.Collections.Generic; using OFFalloutEditor;
-/// The Addressee: a beast made of a hundred and sixty-four years of reports. The game's largest crawling thing, twice as big, in yellowed paper with typed lines. Preview: tools/papier.py.
-static class Paper{
- public const string Name="mapapr", From="maquen"; static int[] r=new int[256],g=new int[256],b=new int[256]; static int[] sheet;
- static uint Noise(int a,int c){ uint n=unchecked((uint)(a*374761393L+c*668265263L)); n=unchecked((n^(n>>13))*1274126177u); return (n^(n>>16))&255; }
- static double Lum(int c)=>(r[c]*3+g[c]*5+b[c]*2)/10.0; static bool Flesh(int c)=>c>0&&c<229&&Lum(c)>=14; static byte Tone(double t)=>(byte)sheet[Math.Max(0,Math.Min(sheet.Length-1,(int)(Math.Max(0,Math.Min(255,t))/256*sheet.Length)))];
- /// One picture of the model, twice as large, buried under loose sheets of paper laid askew: a sheet lies where its middle is on the beast, and its corners stick out.
- const int CX=11,CY=9,PAD=8;
- static byte[] Cover(byte[] d,int at,int w,int h){ int W=w*2+PAD*2,H=h*2+PAD; var o=new byte[W*H]; int src(int x,int y){ if(x<PAD||y<PAD) return 0; x=(x-PAD)/2; y=(y-PAD)/2; return x<w&&y<h?d[at+y*w+x]:0; }
-  var all=new List<(int n,int x,int y,int k,int sw,int sh,double l)>();
-  for(int j=-1;j<H/CY+2;j++) for(int i=-1;i<W/CX+2;i++){ int n=(int)(Noise(i*7+3,j*13+5)*256+Noise(i*31+11,j*17+7)); int x=i*CX+(n&7),y=j*CY+(n>>3&7),c=src(x,H-1-y); if(Flesh(c)) all.Add((n,x,y,((n>>6)%11-5)*2,(8+(n>>4)%4)*16,(9+(n>>9)%4)*16,Lum(c))); }
-  for(int y=0;y<H;y++) for(int x=0;x<W;x++){ int c=src(x,y); if(c>0) o[y*W+x]=Flesh(c)?Tone(Lum(c)*.5+20):(byte)c; }
-  foreach(var (n,cx,cy,k,SW,SH,L) in all.OrderBy(z=>z.n)) for(int yy=cy-14;yy<cy+15;yy++) for(int x=cx-14;x<cx+15;x++){ int y=H-1-yy; if(x<0||x>=W||y<0||y>=H) continue; int dx=x-cx,dy=yy-cy,u=dx*16+dy*k,v=dy*16-dx*k; if(Math.Abs(u)>=SW||Math.Abs(v)>=SH) continue;
-   int c=src(x,y); double t=112+(Flesh(c)?Lum(c):L*.8)*.6+(n%5-2)*13; // each sheet has its age
-   if(u>SW-20||v<20-SH) t-=74; else if(v>SH-18||u<18-SW) t+=20; // its shadow, and the light on its other edges
-   else if(n%3==0&&(SH-v)%56<16&&Math.Abs(u)<SW-40&&Noise((u+SW)/34+n,(SH-v)/56)>80) t-=58; // a few words, on one sheet out of three
-   o[y*W+x]=Tone(t); }
+/// The Addressee: the thing with several bodies of the game, larger, and as pale as somebody who has not seen daylight for a hundred and sixty-four years. Preview: tools/destinataire.py.
+static class Addressee{
+ public const string Name="madest", From="mathng"; const double K=1.6; static readonly double[] r=new double[256],g=new double[256],b=new double[256]; static readonly Dictionary<int,byte> known=new Dictionary<int,byte>();
+ static byte Near(double R,double G,double B){ int key=((int)R>>2)<<16|((int)G>>2)<<8|(int)B>>2; if(known.TryGetValue(key,out byte have)) return have; int best=1; double least=1e9; for(int i=1;i<229;i++){ double d=3*(r[i]-R)*(r[i]-R)+5*(g[i]-G)*(g[i]-G)+2*(b[i]-B)*(b[i]-B); if(d<least){ least=d; best=i; } } return known[key]=(byte)best; }
+ /// Hardly any color left, except the red of the wounds.
+ static (double,double,double) Pale(int c){ double l=(r[c]*3+g[c]*5+b[c]*2)/10; if(l<16) return (r[c],g[c],b[c]); double red=Math.Max(0,Math.Min(1,(r[c]-g[c]-55)/70))*.75,v=Math.Min(255,l*1.28+22); return (v*(1-red)+r[c]*red,v*.955*(1-red)+g[c]*red,v*.87*(1-red)+b[c]*red); }
+ static byte[] Grow(byte[] d,int at,int w,int h){ int W=Size(w),H=Size(h); var o=new byte[W*H];
+  for(int y=0;y<H;y++) for(int x=0;x<W;x++){ double sx=(x+.5)/K-.5,sy=(y+.5)/K-.5; int x0=(int)Math.Floor(sx),y0=(int)Math.Floor(sy); double fx=sx-x0,fy=sy-y0,all=0,R=0,G=0,B=0;
+   for(int q=0;q<4;q++){ int X=x0+(q&1),Y=y0+(q>>1); if(X<0||Y<0||X>=w||Y>=h) continue; int c=d[at+Y*w+X]; if(c==0) continue; double part=((q&1)==1?fx:1-fx)*((q>>1)==1?fy:1-fy); var (pr,pg,pb)=Pale(c); all+=part; R+=pr*part; G+=pg*part; B+=pb*part; }
+   if(all>=.5) o[y*W+x]=Near(R/all,G/all,B/all); }
   return o; }
+ static int Size(int v)=>(int)Math.Round(v*K);
  static byte[] Turn(byte[] d){ int U16(int p)=>d[p]<<8|d[p+1]; int S16(int p)=>(short)U16(p); int I32(int p)=>d[p]<<24|d[p+1]<<16|d[p+2]<<8|d[p+3]; int frames=U16(8);
   var body=new List<byte>(); var at=new Dictionary<int,int>(); var starts=new int[6];
-  for(int dir=0;dir<6;dir++){ int off=I32(34+dir*4); if(at.TryGetValue(off,out int have)){ starts[dir]=have; continue; } starts[dir]=at[off]=body.Count; int p=62+off;
-   for(int f=0;f<frames;f++){ int w=U16(p),h=U16(p+2); int W=w*2+PAD*2,H=h*2+PAD; void P16(int v){ body.Add((byte)(v>>8)); body.Add((byte)v); } P16(W); P16(H); int size=W*H; body.Add((byte)(size>>24)); body.Add((byte)(size>>16)); body.Add((byte)(size>>8)); body.Add((byte)size); P16(S16(p+8)*2); P16(S16(p+10)*2);
-    body.AddRange(Cover(d,p+12,w,h)); p+=12+w*h; } }
+  for(int dir=0;dir<6;dir++){ int off=I32(34+dir*4); if(at.TryGetValue(off,out int have)){ starts[dir]=have; continue; } starts[dir]=at[off]=body.Count; int p=62+off,sumX=0,sumY=0;
+   for(int f=0;f<frames;f++){ int w=U16(p),h=U16(p+2),size=Size(w)*Size(h); void P16(int v){ body.Add((byte)(v>>8)); body.Add((byte)v); } P16(Size(w)); P16(Size(h)); body.Add((byte)(size>>24)); body.Add((byte)(size>>16)); body.Add((byte)(size>>8)); body.Add((byte)size);
+    // the steps are rounded on their sum, so that a walk ends where it should
+    int nx=sumX+S16(p+8),ny=sumY+S16(p+10); P16(Size(nx)-Size(sumX)); P16(Size(ny)-Size(sumY)); sumX=nx; sumY=ny; body.AddRange(Grow(d,p+12,w,h)); p+=12+w*h; } }
   var o=new byte[62+body.Count]; Array.Copy(d,o,62); void Q16(int p,int v){ o[p]=(byte)(v>>8); o[p+1]=(byte)v; } void Q32(int p,int v){ o[p]=(byte)(v>>24); o[p+1]=(byte)(v>>16); o[p+2]=(byte)(v>>8); o[p+3]=(byte)v; }
-  for(int i=0;i<6;i++){ Q16(10+i*2,S16(10+i*2)*2); Q16(22+i*2,S16(22+i*2)*2); Q32(34+i*4,starts[i]); } Q32(58,body.Count); body.CopyTo(o,62); return o; }
+  for(int i=0;i<6;i++){ Q16(10+i*2,Size(S16(10+i*2))); Q16(22+i*2,Size(S16(22+i*2))); Q32(34+i*4,starts[i]); } Q32(58,body.Count); body.CopyTo(o,62); return o; }
  public static void Draw(){ var pal=T.Vfs.ReadFile("color.pal"); for(int i=0;i<256;i++){ r[i]=Math.Min(255,pal[i*3]*4); g[i]=Math.Min(255,pal[i*3+1]*4); b[i]=Math.Min(255,pal[i*3+2]*4); }
-  sheet=Enumerable.Range(1,228).Where(i=>r[i]>=g[i]&&g[i]>b[i]&&r[i]-g[i]>=4&&r[i]-g[i]<=26&&g[i]-b[i]>=8&&g[i]-b[i]<=44&&r[i]>56).OrderBy(i=>r[i]+g[i]+b[i]).ToArray();
   const string list="art/critters/critters.lst"; string text=Encoding.Latin1.GetString(T.Vfs.ReadFile(list)); if(text.Contains(Name)) return; int n=0;
-  foreach(char a in "abcdefghijklmr") for(char c='a';c<='z';c++){ var d=T.Vfs.ReadFile("art/critters/"+From+a+c+".frm"); if(d==null) continue; GameList.Write(T.Vfs,"art/critters/"+Name+a+c+".frm",Turn(d),false,true); n++; }
-  if(n<20) throw new Exception("addressee : "+n+" pictures"); int self=Array.FindIndex(ProtoDatabase.SplitLines(T.Vfs.ReadFile(list)),x=>x.StartsWith(From,StringComparison.OrdinalIgnoreCase));
-  GameList.Write(T.Vfs,list,Encoding.Latin1.GetBytes(text.TrimEnd('\r','\n')+"\r\n"+Name+","+self+"\r\n"),false,true); }
+  foreach(char a in "abcdefghijklmr") for(char c='a';c<='z';c++) foreach(string end in new[]{".frm",".fr0",".fr1",".fr2",".fr3",".fr4",".fr5"}){ var d=T.Vfs.ReadFile("art/critters/"+From+a+c+end); if(d==null) continue; GameList.Write(T.Vfs,"art/critters/"+Name+a+c+end,Turn(d),false,true); n++; } // the falls are kept one direction to a file
+  if(n<60) throw new Exception("addressee : "+n+" pictures"); int self=Array.FindIndex(ProtoDatabase.SplitLines(T.Vfs.ReadFile(list)),x=>x.StartsWith(From,StringComparison.OrdinalIgnoreCase));
+  GameList.Write(T.Vfs,list,Encoding.Latin1.GetBytes(text.TrimEnd('\r','\n')+"\r\n"+Name+","+self+"\r\n"),false,true); Console.WriteLine("destinataire : "+n+" dessins"); }
 }
 /// The five levels under the vault: the dormitories, the archives, the breeding pens (FOND1), the copy of Last Bolt and the seat (FOND2).
 static class Depths{
  static string V(string n)=>Dsl.Sg(n); static string Set(string n,int v)=>"set_sfall_global(\""+Dsl.Key(n)+"\", "+v+");"; static int H(int x,int y)=>BuildingGeometry.Tile(x,y);
  /// Where one arrives and where one leaves, level by level.
- public static readonly (int x,int y)[] In={(68,96),(70,98),(0,0),(60,102),(100,118)}, Out={(133,96),(131,98),(0,0),(123,83),(0,0)};
+ public static readonly (int x,int y)[] In={(68,94),(70,98),(0,0),(60,102),(100,118)}, Out={(133,94),(131,98),(0,0),(123,83),(0,0)};
  public static readonly string[] Gate={"FONDA","FONDB","FONDC","FONDD"};
  /// The round platform down: it opens as soon as one steps on it, when the level has given what it asks for.
  public static string Down(){ int f1=Dsl.Numbers["M_F1"], f2=Dsl.Numbers["M_F2"]; var sb=new StringBuilder("\nprocedure start;\nprocedure use_p_proc;\nprocedure map_enter_p_proc;\nprocedure timed_event_p_proc;\nprocedure description_p_proc;\nvariable bo_on := 1;\n\nprocedure bo_level begin\n   if (cur_map_index == "+f1+") then return elevation(self_obj);\n   return elevation(self_obj) + 3;\nend\n\nprocedure bo_open begin\n   variable n;\n   n := bo_level();\n");
@@ -56,6 +51,8 @@ static class Depths{
  public static string Valves(){ string rep(string c)=>"get_sfall_global_int(\"borep"+c.ToLowerInvariant()+"_\")"; string ban(string c)=>"get_sfall_global_int(\"boban"+c.ToLowerInvariant()+"_\")";
   return "if (("+rep("DB")+" < 15) or ("+ban("DB")+" == 1)) then "+Set("MORTDB",1)+"\n   if (("+rep("BE")+" < 5) or ("+ban("BE")+" == 1)) then "+Set("MORTBE",1)+"\n   if ((("+rep("PA")+" < 5) or ("+ban("PA")+" == 1)) or (("+rep("IM")+" < 5) or ("+ban("IM")+" == 1))) then "+Set("MORTVV",1)+"\n   if (("+rep("PR")+" < 10) or ("+ban("PR")+" == 1)) then "+Set("MORTPR",1); }
  static readonly Dictionary<string,(string dead,string fr,string en)> Silent=new(){ ["BOULON2"]=("MORTDB","Il n'y a pas un bruit à Dernier Boulon. Les portes sont ouvertes, les gens sont couchés là où ils se trouvaient, et un chien va de l'un à l'autre.","There isn't a sound in Last Bolt. The doors are open, the people are lying where they were, and a dog goes from one to the next."), ["RIVETS"]=("MORTDB","Aux Rivets, la grillade a brûlé jusqu'au bout. Personne n'est venu retourner les brochettes.","At the Rivets, the grill burned itself out. Nobody came to turn the skewers."), ["BONENT"]=("MORTBE","A Bonne-Entente, il y a une odeur de menthe, et soixante-deux tasses pleines.","In Harmony there's a smell of mint, and sixty-two full cups."), ["VISAVIS"]=("MORTVV","A Vis-à-Vis, la clôture est couchée. Ils se sont retrouvés au milieu de la route.","At Loggerheads the fence is down. They ended up in the middle of the road, together."), ["ZERO"]=("MORTVV","Au Zéro, on ne jette plus de pierres. Il n'y a plus personne pour les lancer, ni pour les recevoir.","At the Zero no more stones are thrown. There's nobody left to throw them, or to be hit."), ["PROVID"]=("MORTPR","Providence est très propre. Ils sont devant la Manne, bien alignés, en habits du dimanche.","Providence is very clean. They're in front of the Manna, neatly lined up, in their Sunday best."), ["PASENC"]=("MORTPR","Sur la colline, la file est toujours là. Elle est couchée.","On the hill the line is still there. It's lying down.") };
+ /// Seen for the first time when everybody is dead: what the village used to look like is not said.
+ public static string Hush(string map,string body)=>Silent.TryGetValue(map,out var s)?body.Replace("if (map_first_run) then display_msg(mstr(100));","if ((map_first_run) and ("+V(s.dead)+" != 1)) then display_msg(mstr(100));"):body;
  public static string[] SilentText(string map)=>Silent.TryGetValue(map,out var s)?new[]{s.fr+"¦"+s.en}:new string[0];
  public static string SilentEnter(string map,int line){ if(!Silent.TryGetValue(map,out var s)) return ""; string done="bosil"+map.Substring(0,3).ToLowerInvariant(); return "   if (("+V(s.dead)+" == 1) and (get_sfall_global_int(\""+done+"\") == 0)) then begin\n      set_sfall_global(\""+done+"\", 1);\n      display_msg(mstr("+line+"));\n      call bo_silence;\n   end\n"; }
  public const string Silence="procedure bo_silence begin\n   variable all; variable n; variable o; variable p;\n   all := list_as_array(0); n := 0;\n   while (n < len_array(all)) do begin\n      o := get_array(all, n);\n      p := obj_pid(o);\n      if ((o != dude_obj) and (p != 16777225) and (p != 16777226) and ((critter_state(o) bwand 1) == 0)) then begin\n         if (party_member_obj(p) != o) then kill_critter(o, 48 + (n % 2));\n      end\n      n := n + 1;\n   end\nend\n";

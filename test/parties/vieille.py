@@ -16,7 +16,7 @@ print('=== Zero'); go(180,72,138,0); usex(76,136,0,(2<<24)|450); check(said('man
 print('=== Bunker'); go(182,96,108,0); check(has(0,'onard',101,116),'Leonard au puits')
 for e in (1,2): cmd('tele %d %d'%(h(101,86),e),wait=1.5); shot('v_hall%d'%e); check(has(e,'Garde',97,92) and has(e,'Garde',103,92),'gardes a l ascenseur, niveau %d'%e); check(has(e,'Scribe'),'scribe, niveau %d'%e)
 cmd('tele %d 2'%h(120,109),wait=1.5); shot('v_machines'); cmd('tele %d 1'%h(120,109),wait=1.5); shot('v_infirmerie'); cmd('tele %d 1'%h(103,109),wait=1.5); shot('v_refectoire'); cmd('tele %d 2'%h(80,109),wait=1.5); shot('v_reliques')
-check(has(1,'Berthe',107,79),'Berthe a sa table'); usex(101,82,1,(2<<24)|38); check(OPEN[0]==1,'l ascenseur repond'); leave(); OPEN[0]=0
+check(has(1,'Berthe',107,79),'Berthe a sa table'); 
 def there(pid,x,y,e): n=len(log()); cmd(f'use {h(x,y)} {e} {(2<<24)|pid}',wait=.6); return 'nothing' not in log()[n:]
 check(there(604,106,81,1) and there(184,101,73,1) and there(11,95,72,1) and there(39,110,80,2) and there(184,101,73,2),'les salles d ascenseur sont meublees'); check(not there(160,93,74,1) and not there(585,118,116,2),'les vieux meubles sont partis')
 print("ECHECS",FAIL)

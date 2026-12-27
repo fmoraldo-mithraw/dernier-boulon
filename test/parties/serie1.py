@@ -8,7 +8,7 @@ def bye(): leave(); close(); OPEN[0]=0
 GX,GY=104,124
 new(); cmd('days 1'); cmd('sk 9 280'); cmd('sk 8 280')
 go(176,79,102,0); meet('Hortense',0); pick('ce papier que vous'); pick('qui'); pick('me renseigner'); OPEN[0]=0
-meet('Achille',0); pick('Et vous'); pick('traverser'); bye()
+meet('Achille',0); pick('Vous aussi, vous rec'); pick('traverser'); bye()
 meet('Perp',0); pick('toujours'); pick('grand monde'); bye()
 meet('Hortense',0); pick("J'ai un nom"); shot('accuse'); pick('de quoi le prouver'); shot('accuse2'); bye(); gv(666,2)
 print('=== la cage'); go(180,104,128,0)
