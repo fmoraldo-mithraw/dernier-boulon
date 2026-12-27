@@ -29,7 +29,7 @@ def suites(raw):   # comme Dsl.Suites : "% phrase" donne le noeud "suite", ou me
     return o
 G={k:int(v) for k,v in re.findall(r'\["([A-Z]+)"\]=(\d+)',open('src/Dsl.cs',encoding='utf-8').read())}; INV={v:k for k,v in G.items()}
 ITEMS=set(re.findall(r'^\s*Item\("([A-Z]+)"',open('src/Arc.cs',encoding='utf-8').read(),re.M))|{'IRISPID','SIDOPID','CLASPID','BLANPID'}
-AREAS={'A_DB':61,'A_AB':62,'A_BE':63,'A_VV':64,'A_PR':65,'A_PE':66,'A_BK':67,'A_NC':68,'A_RL':69,'A_AV':70,'A_EG':71}
+AREAS={'A_DB':61,'A_AB':62,'A_BE':63,'A_VV':64,'A_PR':65,'A_PE':66,'A_BK':67,'A_NC':68,'A_RL':69,'A_AV':70,'A_EG':71,'A_KE':72,'A_PA':73,'A_PB':74,'A_PC':75}
 errors=[]; warns=[]
 def err(f,n,t): errors.append(f'{f}:{n}: {t}')
 def warn(f,n,t): warns.append(f'{f}:{n}: {t}')
@@ -278,7 +278,7 @@ for p in npcs.values():
 ALL=''.join(open(f,encoding='utf-8').read() for f in glob.glob('content/[0-9]*.txt'))
 for v in sorted({x for x in re.findall(r'&([A-Z]+)(?= ?[=!<>])',ALL)}):
     if re.match(r'(BAN|REP)[A-Z]{2}$|EC[A-Z]{4}$|FOND[AC]$',v): continue   # posees par gl_boulon (src/Fame.cs), ou par les cartes (src/Echo.cs)
-    if v not in("CLARAN","BLASOI") and not re.search(r'&%s(:=|\+|[=!<]+-?\d+\?)'%v,ALL) and not re.search(r'(Key|Knows)\("%s"\)|set_sfall_global\(""bo%s_*""'%(v,v.lower()),SRC): err('content',0,'variable lue mais jamais posee : &'+v)
+    if v not in("CLARAN","BLASOI","RASPOA","RASPOB","RASPOC") and not re.search(r'&%s(:=|\+|[=!<]+-?\d+\?)'%v,ALL) and not re.search(r'(Key|Knows)\("%s"\)|set_sfall_global\(""bo%s_*""'%(v,v.lower()),SRC): err('content',0,'variable lue mais jamais posee : &'+v)
 WIDE={}; gain=collections.defaultdict(collections.Counter); states=collections.defaultdict(set)
 def effect(st,w,who,key,got):
     a=w.split(' ')

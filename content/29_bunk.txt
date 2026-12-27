@@ -80,31 +80,58 @@ Il ne répond pas tout de suite. Dans le casque, on l'entend respirer. Puis il s
 * retour {met}
 * accueil
 = accueil {met}
-Halte ! Donnez le mot de passe ! ... Vous ne le connaissez pas ? Moi non plus, je l'ai oublié depuis des mois. Avant, ça m'arrangeait, je laissais entrer tout le monde. Et puis la scribe Mélisande a compté les gens au réfectoire, et il y en avait neuf de trop, dont un qui vendait des tapis. Alors maintenant, pour les étrangers, c'est l'épreuve du disque, ou rien. | Halt! Give me the password! ... You don't know it? Neither do I, I forgot it months ago. It used to suit me, I let everybody in. Then Scribe Mélisande counted the people in the mess hall, and there were nine too many, including one who was selling rugs. So now, for outsiders, it's the trial of the disk or nothing.
-- epreuve {&EPREUV=0} C'est quoi, l'épreuve du disque ? | What is the trial of the disk?
+Halte ! Donnez le mot de passe ! ... Vous ne le connaissez pas ? Moi non plus, je l'ai oublié depuis des mois. Avant, ça m'arrangeait, je laissais entrer tout le monde. Et puis un soir, des pillards sont entrés comme tout le monde. Trois bandes, trois choses de volées, et ils m'ont dit bonsoir en partant. Alors maintenant, pour les étrangers, la porte reste fermée. Sauf à celui qui réparerait ça. | Halt! Give me the password! ... You don't know it? Neither do I, I forgot it months ago. It used to suit me, I let everybody in. And then one evening some raiders came in like everybody else. Three gangs, three things stolen, and they said good night to me on their way out. So now, for outsiders, the door stays shut. Except for somebody who'd put that right.
+- voleurs {&POSTES<1} Qu'est-ce qu'ils vous ont pris, ces pillards ? | What did those raiders take from you?
 = porte
-Halte ! ... Ah, c'est vous. Je suis désolé, la porte reste fermée tant que vous n'avez pas réussi l'épreuve. J'ai la clé dans la main, et elle a l'air de trouver ça triste, elle aussi. | Halt! ... Oh, it's you. I'm sorry, the door stays shut until you've passed the trial. I have the key right here in my hand, and it seems sad about it too.
+Halte ! ... Ah, c'est vous. Je suis désolé, la porte reste fermée. J'ai la clé dans la main, et elle a l'air de trouver ça triste, elle aussi. | Halt! ... Oh, it's you. I'm sorry, the door stays shut. I have the key right here in my hand, and it seems sad about it too.
+? {&POSTES>=1; &TECHNO=2} Halte ! ... Deux sur trois. J'ai préparé la clé. Je l'ai même graissée. | Halt! ... Two out of three. I got the key ready. I even oiled it.
+? {&POSTES>=1; &TECHNO=1} Halte ! ... Ah, c'est vous. Un sur trois ! Je l'ai dit au réfectoire, et quelqu'un a posé sa cuillère. | Halt! ... Oh, it's you. One out of three! I told them in the mess hall, and somebody put down his spoon.
 ? {&EPREUV=2; &EPRDIT=1} Halte ! ... Ah, c'est vous. Trois bières. J'y ai pensé toute la nuit. Vous avez retrouvé le disque ? | Halt! ... Oh, it's you. Three beers. I thought about it all night. Did you find the disk?
-? {&EPREUV=1} Halte ! ... Vous n'avez pas le disque. Ca se voit, ceux qui l'ont marchent autrement. Il est à Bonne-Entente, dans la dernière maison de la rue. | Halt! ... You don't have the disk. I can tell, the ones who have it walk differently. It's in Harmony, in the last house on the street.
+? {&EPREUV=1; &POSTES<1} Halte ! ... Vous n'avez pas le disque. Ca se voit, ceux qui l'ont marchent autrement. Il est à Bonne-Entente, dans la dernière maison de la rue. | Halt! ... You don't have the disk. I can tell, the ones who have it walk differently. It's in Harmony, in the last house on the street.
 ? {&EPREUV=3} Vous marchez autrement. ... Vous l'avez ? | You're walking differently. ... Do you have it?
-+ porte
-- epreuve {&EPREUV=0} En quoi elle consiste, ton épreuve ? | What does this trial consist of?
-+ accueil,porte
+= retour_p
+Oui ? La porte ne bouge pas. Je la surveille, maintenant. | Yes? The door isn't going anywhere. I keep an eye on it now.
++ porte,retour_p
+- voleurs {&POSTES<1} Ces voleurs. Dis-moi ce qu'ils ont pris, et où ils sont. | Those thieves. Tell me what they took, and where they are.
++ accueil,porte,retour_p
+- ouvre_p {&TECHNO>=3; &EPREUV<4} Tout est revenu à sa place. Les trois. | Everything is back where it belongs. All three.
 - epr_vide {&EPREUV=2; &EPRDIT=0} Le coffre de Bonne-Entente est vide. Quelqu'un a échangé ton disque contre trois bières. | The chest in Harmony is empty. Somebody swapped your disk for three beers.
 - epr_rend {&EPREUV=3} Voilà ton disque. | Here is your disk.
-- epr_carmin {&RELAIS=2} J'ai tué Carmin, le chef des Coupe-Route. Ca vaut bien un disque. | I killed Carmin, the boss of the Roadcutters. That has to be worth a disk.
+- rend_a {i%CALCUL>=1; &RENDUA<1; &RASPOA>=1; take %CALCUL 1} Voilà votre calculateur de tir. La station-service est fermée. | Here's your targeting computer. The filling station is closed.
+- rend_b {i%FRIGOR>=1; &RENDUB<1; &RASPOB>=1; take %FRIGOR 1} Voilà votre régulateur. Il n'y a plus personne à la casse. | Here's your regulator. There's nobody left at the scrapyard.
+- rend_c {i%EMETTE>=1; &RENDUC<1; &RASPOC>=1; take %EMETTE 1} Voilà votre émetteur. La ferme est vide, pour de bon cette fois. | Here's your transmitter. The farm is empty, for good this time.
+- encore {x((obj_is_carrying_obj_pid(dude_obj, %CALCUL) > 0 and &RASPOA < 1) or (obj_is_carrying_obj_pid(dude_obj, %FRIGOR) > 0 and &RASPOB < 1) or (obj_is_carrying_obj_pid(dude_obj, %EMETTE) > 0 and &RASPOC < 1))} J'ai repris une de vos pièces sans qu'ils me voient. | I took back one of your parts without them seeing me.
+- epr_carmin {&RELAIS=2; &CARMOK<1} J'ai tué Carmin, le chef des Coupe-Route. Ca doit bien compter. | I killed Carmin, the boss of the Roadcutters. That has to count for something.
 - epr_durance {x(global_var($BOS) == 3 or global_var($BOS) == 7)} Le paladin Durance a fait affaire avec moi. Demande-lui. | Paladin Durance did business with me. Ask him.
-+ porte
++ porte,retour_p
+- ou {&POSTES>=1; &TECHNO<3} Rappelle-moi où sont ces trois postes. | Remind me where those three posts are.
 - lieu_p {} C'est quoi, cet endroit ? | What is this place?
 - . {} Je reviendrai. | I'll be back.
 = lieu_p
 Un avant-poste de la Confrérie de l'Acier. Je ne peux pas vous dire ce qu'il y a en bas, c'est secret. Je peux seulement vous dire que ça se compte, et que c'est long. | An outpost of the Brotherhood of Steel. I can't tell you what's down there, it's a secret. I can only tell you that it can be counted, and that it takes a long time.
-- epreuve {&EPREUV=0} Et pour descendre, il faut passer ton épreuve ? | And to go down, I have to pass your trial?
+- voleurs {&POSTES<1} Et pour descendre, qu'est-ce qu'il faut faire ? | And what does it take to go down?
 - . {} Merci pour la précision. | Thanks for the details.
-= epreuve {&EPREUV=0?1; area $A_BE}
-Avant, quand un étranger voulait entrer, on l'envoyait chercher un disque au fond du Rayon, un cratère radioactif d'où personne ne revient. C'était une plaisanterie. Et puis il y en a un qui est revenu avec. Les Anciens ont gardé l'épreuve, parce qu'elle est dans le règlement, mais le Rayon est à quinze jours de marche, alors ils ont choisi un autre endroit d'où personne n'est revenu : Bonne-Entente. Le disque est dans un coffre, dans la dernière maison de la rue. | It used to be that when an outsider wanted in, we sent him to fetch a disk from the bottom of the Glow, a radioactive crater nobody comes back from. It was a joke. Then one of them came back with it. The Elders kept the trial, because it's in the rules, but the Glow is a fifteen-day walk, so they picked another place nobody ever came back from: Harmony. The disk is in a chest, in the last house on the street.
-- epr_quoi {} Et qu'est-ce qui leur est arrivé, à ceux de Bonne-Entente ? | And what happened to the people of Harmony?
+= voleurs {&POSTES:=1; &EPREUV=0?1; area $A_PA; area $A_PB; area $A_PC}
+Un calculateur de tir, un régulateur de froid et un émetteur. Trois merveilles de l'ancien monde, et ils les ont emportées sous leur veste. Ils ont monté trois petits postes, pas très loin : une station-service, à l'est, une casse, au sud-ouest, et une ferme, au sud. Le Conseil a voté : celui qui les rase et qui rapporte nos affaires, on lui ouvre. | A targeting computer, a cryo regulator and a transmitter. Three wonders of the old world, and they walked out with them under their coats. They've set up three little posts, not very far away: a filling station to the east, a scrapyard to the southwest, and a farm to the south. The Council voted: whoever razes them and brings our things back, we open the door.
+- combien {} Ils sont nombreux ? | How many of them are there?
+- pourquoi {} Vous avez des armures qui arrêtent les obus. Pourquoi ne pas y aller vous-mêmes ? | You have armor that stops shells. Why don't you go yourselves?
+- vieux {} Il n'y a pas un autre moyen d'entrer ? | Is there no other way in?
 - . {} J'y vais. | I'm on my way.
+= ou
+La station-service est à l'est, au bord d'une vieille route : ils se font appeler les Sans-Plomb. La casse est au sud-ouest. La ferme est au sud, et ne vous fiez pas aux chapeaux de paille. Dans chaque poste, il y a un coffre, et c'est toujours le dernier debout qui a la clé. | The filling station is to the east, on an old road: they call themselves the Unleaded. The scrapyard is to the southwest. The farm is to the south, and don't let the straw hats fool you. There's a chest at each post, and it's always the last one standing who has the key.
+- retour_p {iq 0} C'est noté. | Got it.
+= combien
+Six ou sept par poste. Ils crient, d'abord. Si on recule, ils laissent partir, parce que ça les fait rire. Si on avance, ils tirent. C'est ce que m'a dit le frère qu'on avait envoyé. Il avait reculé très bien. | Six or seven at each post. They shout first. If you back off, they let you go, because it makes them laugh. If you come closer, they shoot. That's what the brother we sent told me. He was very good at backing off.
+- vieux {} Il n'y a pas un autre moyen d'entrer ? | Is there no other way in?
+- . {} J'avancerai. | I'll come closer.
+= pourquoi
+On a voté pour envoyer trois paladins. Ensuite, on a voté sur l'ordre dans lequel ils partiraient. Puis quelqu'un a fait remarquer que, pendant ce temps, il n'y aurait plus que onze personnes pour garder les grille-pain. | We voted to send three paladins. Then we voted on the order they'd leave in. Then somebody pointed out that in the meantime there'd only be eleven people left to guard the toasters.
+- vieux {} Il n'y a pas un autre moyen d'entrer ? | Is there no other way in?
+- . {} Je comprends. J'irai. | I understand. I'll go.
+= vieux {area $A_BE}
+Il y a l'ancienne épreuve. Elle est toujours dans le règlement. Quand un étranger voulait entrer, on l'envoyait chercher un disque au fond du Rayon, un cratère radioactif d'où personne ne revient. C'était une plaisanterie. Et puis il y en a un qui est revenu avec. Les Anciens ont gardé l'épreuve, parce qu'elle est dans le règlement, mais le Rayon est à quinze jours de marche, alors ils ont choisi un autre endroit d'où personne n'est revenu : Bonne-Entente. Le disque est dans un coffre, dans la dernière maison de la rue. | There's the old trial. It's still in the rules. When an outsider wanted in, we sent him to fetch a disk from the bottom of the Glow, a radioactive crater nobody comes back from. It was a joke. Then one of them came back with it. The Elders kept the trial, because it's in the rules, but the Glow is a fifteen-day walk, so they picked another place nobody ever came back from: Harmony. The disk is in a chest, in the last house on the street.
+- epr_quoi {} Et qu'est-ce qui leur est arrivé, à ceux de Bonne-Entente ? | And what happened to the people of Harmony?
+- . {} Je verrai. Les pillards, au moins, on sait où ils sont. | We'll see. At least with raiders, you know where they are.
 = epr_quoi
 On ne sait pas. Le Conseil a dit que c'était justement ce qui rendait l'épreuve intéressante. Ah, et le coffre pose une question. Il ne faut pas répondre au hasard. Le dernier qui a répondu au hasard écrit tout à la craie, maintenant, parce qu'il n'a plus de voix. | We don't know. The Council said that was exactly what made the trial interesting. Oh, and the chest asks a question. You mustn't guess. The last one who guessed writes everything in chalk now, because he has no voice left.
 - . {} Je compterai deux fois. | I'll count twice.
@@ -114,9 +141,29 @@ Trois bières ? ... Alors il avait réussi l'épreuve, et il n'est pas venu. J'y
 = epr_rend {&EPREUV:=4; xp 800; rep CO 15}
 Il ne le regarde même pas : il le porte à son oreille, comme un coquillage. "C'est bien lui." Il le range dans sa robe, contre lui. "Ce sont les voix des chevaliers qui sont restés au fond. Je vais le garder un peu, avant d'aller le remettre dans le coffre." Puis il tourne la clé. "Entrez. L'ascenseur est au milieu de la salle." | He doesn't even look at it: he holds it to his ear, like a seashell. "That's the one." He puts it away inside his robe, close to him. "Those are the voices of the knights who stayed at the bottom. I'm going to keep it for a while before I put it back in the chest." Then he turns the key. "Go in. The lift is in the middle of the room."
 - retour {iq 0} Garde-le aussi longtemps que tu veux. | Keep it as long as you like.
-= epr_carmin {&EPREUV:=4; xp 300; rep CO 5}
-Carmin ? C'était VOUS ? ... Le règlement ne parle que du disque. Mais le paladin Aldric a dit que celui qui ferait ça aurait droit à un bol de soupe, et la soupe est en bas. Alors il faut bien que vous descendiez. | Carmin? That was YOU? ... The rules only mention the disk. But Paladin Aldric said that whoever did it had earned a bowl of soup, and the soup is downstairs. So you'll have to go down.
-- retour {iq 0} J'espère qu'elle est chaude. | I hope it's hot.
+= epr_carmin {&CARMOK:=1; &TECHNO+1; xp 300; rep CO 5}
+Carmin ? C'était VOUS ? ... Attendez. Il ne nous avait rien volé de précis. Enfin si, onze caravanes. Le règlement ne dit rien sur les caravanes, mais le paladin Aldric a dit que ça valait bien un poste. Alors je le compte pour un. | Carmin? That was YOU? ... Hold on. He hadn't stolen anything of ours in particular. Well, yes, eleven caravans. The rules don't say anything about caravans, but Paladin Aldric said it was worth a post. So I'm counting it as one.
+- ouvre_p {&TECHNO>=3} Alors ça fait trois. | Then that makes three.
+- retour_p {iq 0} Ca m'en fait un de moins. | That's one less for me.
+= rend_a {&RENDUA:=1; &TECHNO+1; caps 300; xp 1000; rep CO 10; give 34 2}
+Il le tient à deux mains, et il lit l'écran. "Il est réglé sur 'capsules de bière'. Il prédit qu'elle tombera dans l'évier." Il réfléchit. "On ne va pas le dérégler tout de suite. Au réfectoire, ça intéressera du monde." Il te compte trois cents dollars, et deux boîtes de munitions. | He holds it in both hands and reads the screen. "It's set to 'beer caps.' It predicts that this one will land in the sink." He thinks it over. "We won't reset it right away. They'll be interested in that in the mess hall." He counts you out three hundred dollars, and two boxes of ammunition.
+- ouvre_p {&TECHNO>=3} C'était le dernier. | That was the last one.
+- retour_p {iq 0} Restent les autres. | That leaves the others.
+= rend_b {&RENDUB:=1; &TECHNO+1; caps 300; xp 1000; rep CO 10; give 144 1}
+Il souffle dessus, et son souffle gèle. "Il sent la bière. C'est la pièce qui empêche le réacteur du niveau 2 de fondre. Depuis qu'elle a disparu, on mettait des couvertures mouillées." Il te donne trois cents dollars et un super-stimulant, avec des moufles. | He breathes on it, and his breath freezes. "It smells of beer. This is the part that keeps the reactor on level 2 from melting. Ever since it went missing, we've been using wet blankets." He hands you three hundred dollars and a super stimpak, wearing mittens.
+- ouvre_p {&TECHNO>=3} C'était le dernier. | That was the last one.
+- retour_p {iq 0} Restent les autres. | That leaves the others.
+= rend_c {&RENDUC:=1; &TECHNO+1; caps 300; xp 1000; rep CO 10; give 39 2}
+Bip, fait l'émetteur. Dans la tourelle la plus proche, quelque chose répond : bip. Gontran devient tout pâle. "Elles l'attendaient. Elles bipaient toutes seules, la nuit, et je croyais que c'était moi." Il te donne trois cents dollars, et deux cellules à fusion. | Beep, goes the transmitter. Inside the nearest turret, something answers: beep. Gontran goes quite pale. "They were waiting for it. They've been beeping on their own at night, and I thought it was me." He gives you three hundred dollars, and two fusion cells.
+- ouvre_p {&TECHNO>=3} C'était le dernier. | That was the last one.
+- retour_p {iq 0} Restent les autres. | That leaves the others.
+= encore
+Sans qu'ils vous voient ? C'est très fort. Seulement, ils sont toujours là-bas, et moi, je suis toujours ici, avec une porte que j'oublie une fois sur deux. Ils reviendront la chercher. Le Conseil a dit "rasés". Gardez la pièce sur vous, et revenez me la donner quand il n'y aura plus personne pour me la reprendre. | Without them seeing you? That's impressive. The trouble is, they're still out there, and I'm still here, with a door I forget to shut half the time. They'll come back for it. The Council said "razed." Hold on to the part, and come give it to me when there's nobody left to take it back.
+- retour_p {iq 0} Je vais finir le travail. | I'll finish the job.
+= ouvre_p {&EPREUV:=4; xp 1500; rep CO 15}
+Il compte sur ses doigts, il recommence, et il devient tout rouge. "Trois. Ca fait trois !" Il tourne la clé, si vite qu'elle lui échappe. "Entrez. L'ascenseur est au milieu de la salle, il suffit de monter dessus. Et... merci. C'était ma faute, vous savez. Personne ne me l'a dit, mais ils ont tous changé de table." | He counts on his fingers, starts over, and turns bright red. "Three. That makes three!" He turns the key, so fast that it slips out of his hand. "Go in. The elevator's in the middle of the room, you just step on it. And... thank you. It was my fault, you know. Nobody ever said so, but they all moved to another table."
+- retour {iq 0} Ils reviendront s'asseoir. | They'll come back and sit down.
+- . {} [Lui rendre la clé, et entrer.] | [Hand him back the key, and go in.]
 = epr_durance {&EPREUV:=4; xp 100}
 Le paladin Durance ? Il a appelé ce matin. Il a dit : "Laissez passer, et ne posez pas de questions." J'en avais trois. Entrez, je vous les poserai une autre fois. | Paladin Durance? He called this morning. He said: "Let them through, and don't ask questions." I had three. Go in, I'll ask them some other time.
 - retour {iq 0} Une autre fois. | Some other time.

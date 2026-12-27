@@ -23,6 +23,9 @@ public static class Gates {
   {"RELAIS",P(50,122,1,58,126,World('L',37,115),World('R',130,119))},
   {"AVANT",P(56,107,1,62,110,World('L',42,107),World('R',140,104))},
   {"EGLISE",P(52,113,1,56,118,World('L',40,110))},
+  {"POSTE1",P(56,107,1,62,110,World('L',42,107),World('R',140,104))},
+  {"POSTE2",P(52,113,1,56,118,World('L',40,110))},
+  {"POSTE3",P(52,113,1,56,118,World('L',40,110))},
   {"KERMES2",P(50,118,1,55,123,World('L',37,114))}};
  public static int Car(string map){ var p=Of[map]; return Town.H(p.CX,p.CY); }
  static string Key(string map)=>Path.GetFileNameWithoutExtension(map).ToUpperInvariant();

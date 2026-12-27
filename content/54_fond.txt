@@ -345,19 +345,47 @@ La cabine est là, lumière allumée, comme si on l'avait appelée pour toi. | T
 - . {x(cur_map_index == $M_FA and elevation(self_obj) > 0); etage 4} [Niveau 4 : quartiers.] | [Level 4: living quarters.]
 - . {etage 47} [Remonter à l'Abri 47.] | [Go back up to Vault 47.]
 - . {} [Rester à cet étage.] | [Stay on this floor.]
+= force5 {&FONDA:=1; xp 800}
+Un clapet saute, une ampoule grille, et la cabine réfléchit. "ACCES EXCEPTIONNEL", dit-elle enfin. "MOTIF : LE PORTEUR AVAIT L'AIR DE SAVOIR CE QU'IL FAISAIT." Le bouton s'allume. | A relay pops, a bulb burns out, and the cabin thinks it over. "EXCEPTIONAL ACCESS," it says at last. "REASON: THE BEARER LOOKED LIKE HE KNEW WHAT HE WAS DOING." The button lights up.
+- . {iq 0; etage 5} [Appuyer.] | [Press it.]
+- accueil {iq 0} [Regarder les autres boutons.] | [Look at the other buttons.]
+= force6 {&FONDB:=1; xp 800}
+Un clapet saute, une ampoule grille, et la cabine réfléchit. "ACCES EXCEPTIONNEL", dit-elle enfin. "MOTIF : LE PORTEUR AVAIT L'AIR DE SAVOIR CE QU'IL FAISAIT." Le bouton s'allume. | A relay pops, a bulb burns out, and the cabin thinks it over. "EXCEPTIONAL ACCESS," it says at last. "REASON: THE BEARER LOOKED LIKE HE KNEW WHAT HE WAS DOING." The button lights up.
+- . {iq 0; etage 6} [Appuyer.] | [Press it.]
+- accueil {iq 0} [Regarder les autres boutons.] | [Look at the other buttons.]
+= force7 {&FONDC:=1; xp 800}
+Un clapet saute, une ampoule grille, et la cabine réfléchit. "ACCES EXCEPTIONNEL", dit-elle enfin. "MOTIF : LE PORTEUR AVAIT L'AIR DE SAVOIR CE QU'IL FAISAIT." Le bouton s'allume. | A relay pops, a bulb burns out, and the cabin thinks it over. "EXCEPTIONAL ACCESS," it says at last. "REASON: THE BEARER LOOKED LIKE HE KNEW WHAT HE WAS DOING." The button lights up.
+- . {iq 0; etage 7} [Appuyer.] | [Press it.]
+- accueil {iq 0} [Regarder les autres boutons.] | [Look at the other buttons.]
+= force8 {&FONDD:=1; xp 800}
+Un clapet saute, une ampoule grille, et la cabine réfléchit. "ACCES EXCEPTIONNEL", dit-elle enfin. "MOTIF : LE PORTEUR AVAIT L'AIR DE SAVOIR CE QU'IL FAISAIT." Le bouton s'allume. | A relay pops, a bulb burns out, and the cabin thinks it over. "EXCEPTIONAL ACCESS," it says at last. "REASON: THE BEARER LOOKED LIKE HE KNEW WHAT HE WAS DOING." The button lights up.
+- . {iq 0; etage 8} [Appuyer.] | [Press it.]
+- accueil {iq 0} [Regarder les autres boutons.] | [Look at the other buttons.]
+= force_non {hurt 10}
+Une étincelle te saute aux doigts. "TENTATIVE CONSIGNEE", dit la cabine, d'une voix aimable. "UN COURRIER VOUS SERA ADRESSE." | A spark jumps to your fingers. "ATTEMPT RECORDED," says the cabin pleasantly. "A LETTER WILL BE SENT TO YOU."
+- accueil {iq 0} [Secouer ta main.] | [Shake your hand.]
+- . {} [Reculer.] | [Step back.]
 = refus4
 "CLE D'ETAGE DEMANDEE", dit la cabine. "S'ADRESSER AU CHEF DE DORTOIR." | "FLOOR KEY REQUIRED," says the car. "SEE THE DORMITORY CHIEF."
+~ force5/force_non 13 -40 {} [Ouvrir le tableau et te passer de clé.] | [Open the panel and do without a key.]
+~ force5/force_non 12 -50 {} [Convaincre la cabine que tu es son technicien.] | [Convince the cabin that you're its technician.]
 - accueil {iq 0} [Regarder les autres boutons.] | [Look at the other buttons.]
 - . {iq 0} [Aller le chercher.] | [Go and find him.]
 = refus5
 "VEUILLEZ D'ABORD RESTITUER UN RAPPORT AUX ARCHIVES", dit la cabine. "DERRIERE LA VITRE, AU BOUT DU COULOIR." | "PLEASE RETURN A REPORT TO THE ARCHIVES FIRST," says the car. "BEHIND THE WINDOW, AT THE END OF THE CORRIDOR."
+~ force6/force_non 13 -50 {} [Ouvrir le tableau et te passer de clé.] | [Open the panel and do without a key.]
+~ force6/force_non 12 -60 {} [Convaincre la cabine que tu es son technicien.] | [Convince the cabin that you're its technician.]
 - accueil {iq 0} [Regarder les autres boutons.] | [Look at the other buttons.]
 - . {iq 0} [Aller aux archives.] | [Go to the archives.]
 = refus6
 "CLE D'ETAGE DEMANDEE", dit la cabine. "DERNIER PORTEUR : AVALE." | "FLOOR KEY REQUIRED," says the car. "LAST HOLDER: SWALLOWED."
+~ force7/force_non 13 -50 {} [Ouvrir le tableau et te passer de clé.] | [Open the panel and do without a key.]
+~ force7/force_non 12 -60 {} [Convaincre la cabine que tu es son technicien.] | [Convince the cabin that you're its technician.]
 - accueil {iq 0} [Regarder les autres boutons.] | [Look at the other buttons.]
 - . {iq 0} [Chercher ce qui l'a avalé.] | [Look for whatever swallowed them.]
 = refus7
 "CLE D'ETAGE DEMANDEE", dit la cabine. "ELLE EST EN SCENE." | "FLOOR KEY REQUIRED," says the car. "IT IS ON STAGE."
+~ force8/force_non 13 -60 {} [Ouvrir le tableau et te passer de clé.] | [Open the panel and do without a key.]
+~ force8/force_non 12 -70 {} [Convaincre la cabine que tu es son technicien.] | [Convince the cabin that you're its technician.]
 - accueil {iq 0} [Regarder les autres boutons.] | [Look at the other buttons.]
 - . {iq 0} [Aller voir la scène.] | [Go and see the scene.]

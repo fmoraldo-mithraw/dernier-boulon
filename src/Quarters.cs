@@ -145,7 +145,7 @@ public static class Quarters {
  public static Town Church(){ Kind=null; Trail=new[]{(52,112,132,115)};
   var t=Ground("EGLISE.MAP",113,60,113,new[]{(64,62,3),(146,96,3),(136,140,3),(48,144,2)},new[]{("Tent, DESERT7 1",58,92),("Tent, DESRT10 2",92,58),("Tent, DESERT5",116,58),("Tent, DESRT10 3",72,126),("Tent, MOUNTN4",96,130),("Tent, DESERT7 2",118,126),("Shed, DESRT11 1",56,134)});
   const int X0=66,Y0=64,X1=118,Y1=102,DX=8,DY=8; t.Clear(X0+DX-1,Y0+DY-1,X1+DX+1,Y1+DY+1);
-  bool Stairs(MapObject o){ string a=Town.Art(o); return a.Contains("stair")||a.Contains("ladd")||a.Contains("ldr")||a.Contains("manh")||a.Contains("trap"); }
+  bool Stairs(MapObject o){ string a=Town.Art(o); return a.Contains("stway")||a.Contains("hole")||a.Contains("stair")||a.Contains("ladd")||a.Contains("ldr")||a.Contains("manh")||a.Contains("trap"); }
   t.CopyBox("ABBEY.MAP",0,X0,Y0,X1,Y1,X0+DX,Y0+DY,o=>((o.Pid>>24)==3||(o.Pid>>24)==2)&&!Stairs(o)&&o.Pid!=(2<<24|484));
   var abbey=T.Map("ABBEY.MAP"); for(int y=Y0&~1;y<=Y1;y+=2) for(int x=X0&~1;x<=114;x+=2) t.M.Tiles[0][Sq(x+DX,y+DY)]=abbey.Tiles[0][Sq(x,y)];   // floor and roof, up to the east wall: beyond it the Abbey's ground is in shadow
   t.S(658,114,83); Many(t,true,(383,86,120));
@@ -207,7 +207,7 @@ public static class Quarters {
   // level 4: the quarters. The same plan as Vault 15
   Take(t,0,"VAULT15",1); Gone(t,0,(803,74,124)); t.E=0; DeepRegister=t.S(803,74,124,0,false); DeepLogs.Add((There(t,0,814,69,111),"BOTERMA")); int start=LiftOf(t,0,4,95,114);
   // level 5: the barracks, and the control room where the reports were filed
-  Take(t,1,"MBASE12",1); DeepLecterns.Clear(); foreach(var (p,x,y) in new[]{(806,140,79),(805,141,80),(805,141,82)}) DeepLecterns.Add(There(t,1,p,x,y)); t.E=1; DeepLogs.Add((t.S(632,81,100),"BOTERMB")); LiftOf(t,1,5,77,72);
+  Take(t,1,"MBASE12",1); DeepLecterns.Clear(); foreach(var (p,x,y) in new[]{(806,140,79),(805,141,80),(805,141,82)}) { var o=There(t,1,p,x,y); if(y==80){ T.Db.TryGet(2<<24|815,out var lit); o.Fid=lit.Fid; DeepLecterns.Insert(0,o); } else DeepLecterns.Add(o); } t.E=1; DeepLogs.Add((t.S(632,81,100),"BOTERMB")); LiftOf(t,1,5,77,72);
   // level 6: the vats, the tunnel dug to flee them, and the laboratories on the other side of the fall
   Take(t,2,"MBASE34",1); t.E=2; DeepLogs.Add((t.S(632,70,136),"BOTERMC")); DeepLogs.Add((t.S(632,101,112),"BOTERMD")); LiftOf(t,2,6,81,124); { var lab=t.M.Objects[2].First(o=>o.Pid==(2<<24|469)&&o.Tile==H(111,123)); var stub=t.S(1293,109,124,0,false); LiftOf(t,2,9,109,124); }
   t.E=0; t.M.EnteringTile=start; t.M.EnteringElevation=0; return t; }
@@ -226,6 +226,23 @@ public static class Quarters {
   void near(string n,MapObject o,int k){ int d=DeepRoom[k].Min(z=>Away(z,o.Tile)); Console.WriteLine($"{(d>1?"!!! ":"")}{n} @{Hx(o.Tile)},{Hy(o.Tile)} a {d}"); } near("registre",DeepRegister,4); foreach(var o in DeepLecterns) near("archives",o,5); foreach(var (o,n) in DeepLogs) near(n,o,n=="BOTERMA"?4:n=="BOTERMB"?5:n=="BOTERMC"?6:n=="BOTERMD"?9:n=="BOTERME"?7:8); foreach(var o in DeepTubes) near("tube",o,8); near("siege",DeepSeat,8); }
  public static Town Outpost(){ var t=Ground("AVANT.MAP",103,60,110,new[]{(70,64,2),(140,84,3),(128,138,2)},new[]{("Tent, DESERT5",98,88),("Tent, COAST10 1",112,88),("Shed, DESRT11 1",124,96),("Junk, DESERT7",118,112)},(40,106,150,106));
   Many(t,true,(401,108,96),(402,110,97),(396,94,96),(612,102,95),(4,98,93),(234,96,94),(234,99,91),(401,109,94),(402,112,95),(402,106,92),(398,92,93),(157,104,97),(398,91,97),(397,93,98),(401,114,97),(402,112,98));   // a checkpoint, not a village: water in barrels, no well, and a load of crates by the road, ready to move on
+  return t; }
+ // ---- the three small posts of the raiders who robbed the Brotherhood (Posts.cs): the trial of the bunker
+ public static MapObject[] PostChest=new MapObject[3]; static readonly (int x,int y)[] postChest={(101,86),(104,97),(103,89)}; public static int PostTile(int k)=>H(postChest[k].x,postChest[k].y);
+ static void Chest(Town t,int k){ PostChest[k]=t.Put(0,128,postChest[k].x,postChest[k].y); }
+ /// The Unleaded: an old filling station across the road, cars pulled over it to make a gate.
+ public static Town PostA(){ Kind=null; var t=Ground("POSTE1.MAP",211,60,110,new[]{(66,72,3),(134,84,3),(128,136,3),(70,138,2)},new[]{("Tent, DESERT7 1",112,84),("Shed, DESRT11 1",124,92),("Junk, DESERT7",76,92),("Junk, CITY5",110,118)},(40,106,150,106));
+  House(t,"ware",90,86,104,97,97,97); Chest(t,0); t.Put(0,188,93,86); t.S(4,95,91); t.S(666,97,92,0,false); t.S(94,99,87);
+  Many(t,true,(1243,91,101),(1294,95,101),(1244,99,101),(1246,86,102),(227,84,104),(225,83,110),(7,86,108),(7,81,106),(224,112,111),(1,88,113),(1,103,102),(396,105,99),(398,107,100)); Many(t,false,(101,90,112),(101,80,113),(1326,85,114));
+  return t; }
+ /// The scrapyard: no house, only what fell off everything else, piled in a ring.
+ public static Town PostB(){ Kind=null; Trail=new[]{(46,108,92,112),(86,98,108,114)}; var t=Ground("POSTE2.MAP",223,60,110,new[]{(64,78,3),(140,90,3),(118,140,3),(60,136,2)},new[]{("Tent, DESRT10 2",96,80),("Wreck, CITY6",80,92),("Wreck, CITY7",112,92),("Junk, CITY2",112,106),("Junk, CITY8",98,120),("Junk, COAST9",80,120),("Shed, DESRT11 1",124,112)});
+  Chest(t,1); Many(t,true,(323,90,94),(225,82,104),(226,82,114),(228,106,118),(7,90,117),(7,88,104),(7,108,99),(401,102,96),(403,100,95),(331,110,112),(1,94,102),(612,97,108)); Many(t,false,(101,92,112),(101,101,104),(1326,96,114));
+  return t; }
+ /// The dead farm: a house, a field nobody weeds, a pen with nothing in it, and the owners, in a row behind the well.
+ public static Town PostC(){ Kind=null; Trail=new[]{(46,108,100,112)}; var t=Ground("POSTE3.MAP",239,60,110,new[]{(68,70,3),(138,96,3),(110,140,3),(58,138,2)},new[]{("Garden, DESERT8",78,92),("Garden, COAST7",112,112),("Graves, DESERT6",116,88),("Shed, DESRT11 1",122,104),("Tent, DESERT4",84,122)});
+  House(t,"patched",92,88,106,100,99,100); Chest(t,2); t.S(680,102,88); t.S(682,94,88); t.S(4,97,94); t.S(666,99,95,0,false); Pen(t,104,106,114,116,109);
+  Many(t,true,(77,92,116),(896,82,98),(1,96,105),(401,89,104),(383,88,108),(397,107,102)); Many(t,false,(1326,98,114),(1327,101,117));
   return t; }
  public static void Run(){ Prog.Learn(); TownBuild.Street=Prog.Kit.Streets.Kinds().FirstOrDefault(k=>Prog.Kit.Streets.Best(k,0).Worn); var all=new[]{Rivets(),Zero(),NotYets(),Bunker(),NineHundred()}; for(int i=0;i<4;i++){ foreach(var l in all[i].Log.Where(l=>l.Contains("False")||l.StartsWith("door")||l.StartsWith("wall"))) Console.WriteLine(l); Shots(all[i],0,"q"+i,98,102); } Shots(all[4],0,"q6",98,102); Shots(all[3],1,"q4",100,98); Shots(all[3],2,"q5",100,98); Reach(all[4],(0,all[4].M.EnteringTile)); for(int i=0;i<3;i++) Reach(all[i],(0,all[i].M.EnteringTile)); Reach(all[3],(0,all[3].M.EnteringTile),(1,Lift[1]),(2,Lift[2])); }
 }

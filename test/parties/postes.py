@@ -1,27 +1,21 @@
-import sys,os,re; HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,os.path.join(HERE,'..'))
+# L'epreuve de Gontran : trois avant-postes a raser, un coffre dans chacun, et la porte du bunker qui s'ouvre au troisieme.
+import sys,os,re; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 from drv import *
-# Chacun est a son poste (postes.txt), sur chaque carte. Se joue aussi avec les cartes deja installees (test/anciens_postes.sh) : les scripts doivent y ramener les gens.
-MAPS={'BOULON2':(173,72,104),'ABRI47':(174,104,88),'BONENT':(175,92,106),'VISAVIS':(176,86,107),'PROVID':(177,120,103),'PEAGE':(178,72,103),'RIVETS':(179,100,96),'ZERO':(180,92,104),'PASENC':(181,96,104),'BUNKER':(182,96,108),'NEUFCENT':(183,80,99),'RELAIS':(184,92,106),'EGLISE':(186,104,112)}
-want={}; m=e=None
-for l in open(os.path.join(HERE,'../../postes.txt'),encoding='utf-8'):
-    l=l.split('#')[0].strip()
-    if not l: continue
-    if l[0]=='[': m,e=l.strip('[]').split(); continue
-    p=l.split()
-    if p[0] in '+-~_x>' or p[3]=='=': continue
-    want.setdefault((m,int(e)),[]).append((p[0],int(p[4]),int(p[5]),int(p[1]),int(p[2])))
-new()
-# personnes que l'histoire cache au debut : leur absence n'est pas une faute
-last=None
-for (m,e),l in want.items():
-    n,x,y=MAPS[m]
-    if m!=last: go(n,x,y,0); last=m
-    cmd('tele %d %d'%(h(x,y),e),wait=1.5) if e else None
-    got=[(p[1],p[2]) for p in folk(e)]; old=[z for z in l if (z[1],z[2]) not in got and (z[3],z[4]) in got]; far=[z for z in l if (z[1],z[2]) not in got and (z[3],z[4]) not in got]
-    print(('   OK ' if not old and got and len(far)*2<len(l) else '!!! ')+m,e,'%d/%d a leur poste'%(len(l)-len(old)-len(far),len(l)),'restes en arriere :',old,'| absents ou en marche :',far)
-    if old or not got or len(far)*2>=len(l): FAIL.append(m)
-    shot('poste_%s%d'%(m,e))
-for m,x,y,n in ((179,113,118,'bar_rivets'),(183,128,87,'bar_neufcent')): go(m,x,y,0); time.sleep(1); shot(n)
-n=len(log()); go(174,104,88,0); cmd('tele %d 1'%h(89,92),wait=1.5); shot('auguste'); meet('Auguste',1); shot('auguste2'); leave()
-go(177,131,96,0); time.sleep(2); shot('mairie'); meet('Fulgence',0); shot('maire'); leave()
-print("ECHECS",FAIL)
+def check(ok,what):
+    print(('   OK ' if ok else '!!! ')+what)
+    if not ok: FAIL.append(what)
+def sg(n): k=len(log()); cmd('gets '+n,wait=.6); m=re.findall(r'gets \S+ = (-?\d+)',log()[k:]); return int(m[-1]) if m else None
+def fermee(): n=len(log()); usex(99,95,0,33554450); return 'ferm' in log()[n:]
+new(); go(182,93,104,0); check(fermee(),'la porte est fermee'); meet('Gontran',0); shot('p0'); pick("Qu'est-ce qu'ils vous ont pris"); shot('p1'); pick('Ils sont nombreux'); pick("J'avancerai"); close(); gv(376,1)
+who={0:('Sans-Plomb',(101,86),'CALCUL'),1:('Ferrailleur',(104,97),'FRIGOR'),2:('Faux fermier',(103,89),'EMETTE')}
+for k in range(3):
+    n=len(log()); go(191+k,56,112,0); cmd('porte 0 348','heal'); f=[p for p in folk(0) if who[k][0] in p[0]]; print(who[k][0],len(f)); check(len(f) in(6,7),'%d pillards'%len(f)); shot('m%d'%k); cmd('tele %d 0'%h(97,104),wait=.4); shot('n%d'%k); cmd('tele %d 0'%h(56,112),wait=.4)
+    x,y=who[k][1]; cmd('tele %d 0'%h(x-1,y+2),wait=.3); cmd('endcombat'); usex(x,y,0,128); 
+    for p in f: cmd('kill %d 0'%h(p[1],p[2]),wait=.2)
+    for _ in range(3):
+        for p in [p for p in folk(0) if who[k][0] in p[0] and not p[3]]: cmd('kill %d 0'%h(p[1],p[2]),wait=.2)
+    time.sleep(1); cmd('endcombat'); check('autour du cou' in log()[n:],'le poste est rase, et on le dit'); n=len(log()); usex(x,y,0,128); check('verrouill' not in log()[n:],'le coffre s ouvre'); key('Escape',wait=1); n=len(log()); cmd('loot %d 0'%h(x,y),wait=1); print(log()[n:][:220].strip()); shot('c%d'%k); key('Escape',wait=1.5); OPEN[0]=0; cmd('endcombat','heal')
+IT=[int(v) for v in re.findall(r'item (?:CALCUL|FRIGOR|EMETTE) (\d+)',open(os.path.expanduser('~/boulon-banc/b.log'),encoding='latin-1').read())][:3]; print('objets',IT)
+for i in IT: cmd('give %d 1'%i)
+go(182,93,104,0); meet('Gontran',0); shot('g0'); pick('calculateur de tir'); pick('Restent'); pick('votre r'); pick('Restent'); pick('votre '); shot('g1'); pick('dernier'); shot('g2'); pick('Ils reviendront'); close(); gv(376,4); check(not fermee(),'la porte est ouverte'); shot('g3')
+print('ECHECS',FAIL)

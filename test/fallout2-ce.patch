@@ -359,7 +359,7 @@ index af0122d..9033680 100644
      interpreterRegisterOpcode(0x8212, opGetVersionPatch);
 diff --git a/src/testhook.cc b/src/testhook.cc
 new file mode 100644
-index 0000000..701de79
+index 0000000..fb54b87
 --- /dev/null
 +++ b/src/testhook.cc
 @@ -0,0 +1,83 @@
@@ -418,7 +418,7 @@ index 0000000..701de79
 +        else if (!strcmp(c, "see")) { for (Object* o = objectFindFirstAtElevation(a); o; o = objectFindNextAtElevation()) if (PID_TYPE(o->pid) == OBJ_TYPE_CRITTER && o != gDude) { Object* ob = nullptr; _make_straight_path(o, o->tile, gDude->tile, nullptr, &ob, 16); Script* sc = nullptr; scriptGetScript(o->sid, &sc); fprintf(stderr, "[T] see %s (%d,%d) dist %d within %d obst %s %x sid %x scr %d combat %d\n", critterGetName(o), 199 - o->tile % 200, o->tile / 200, objectGetDistanceBetween(o, gDude), isWithinPerception(o, gDude), ob ? objectGetName(ob) : "-", ob ? ob->pid : 0, o->sid, sc ? sc->index : -1, isInCombat()); } }
 +        else if (!strcmp(c, "boom")) { actionDamage(a, b, 90, 100, DAMAGE_TYPE_NORMAL, true, false); }
 +        else if (!strcmp(c, "loot")) { Object* o = at(a, b, -1, d); if (!o) { fprintf(stderr, "[T] loot nothing\n"); continue; } Inventory* v = &o->data.inventory; fprintf(stderr, "[T] loot %s:", objectGetName(o)); for (int k = 0; k < v->length; k++) fprintf(stderr, " %s(%d) x%d;", objectGetName(v->items[k].item), v->items[k].item->pid, v->items[k].quantity); fprintf(stderr, "\n"); scriptsRequestLooting(gDude, o); }
-+        else if (!strcmp(c, "endcombat")) { _combat_over_from_load(); }
++        else if (!strcmp(c, "endcombat")) { if (!isInCombat()) continue; _combat_over_from_load(); }
 +        else if (!strcmp(c, "car")) { fprintf(stderr, "[T] car rc %d\n", wmCarGiveToParty()); }
 +        else if (!strcmp(c, "xp")) { pcAddExperience(a); }
 +        else if (!strcmp(c, "sk")) { Proto* p; protoGetProto(gDude->pid, &p); p->critter.data.skills[a] = b; fprintf(stderr, "[T] skill %d = %d\n", a, skillGetValue(gDude, a)); }
