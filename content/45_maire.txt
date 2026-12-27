@@ -13,13 +13,19 @@ Enchanté ! Je suis Fulgence, le maire de Providence. Je coupe les rubans, je f�
 Je n'ai toujours pas retrouvé de bouton, et on a repoussé le vote pour me laisser chercher. En attendant, je salue les gens de profil, pour que ça ne se voie pas. Mais maintenant, ils me trouvent distant. | I still haven't found a button, and they've put off the vote to let me look. In the meantime I greet people in profile, so it won't show. But now they find me distant.
 % Il y a autre chose que je puisse faire pour vous ? Je peux aussi couper un ruban, si ça vous fait plaisir. | Is there anything else I can do for you? I can also cut a ribbon, if you'd enjoy that.
 + accueil,retour
+- quete_m {&OFFICE=1; &QUEMAI=0} L'offrande, pour Dame Félicité. 60 $. | The offering, for Sister Felicity. $60.
+- mur {&MURPRO=0} Et si quelqu'un vous attaquait ? | What if somebody attacked you?
+- mur_ou {&MURPRO=1} Qu'est-ce qu'il reste à préparer, pour l'attaque ? | What's left to prepare for the attack?
+- mur_ok {&MURPRO=3} C'est fini. Ils ne reviendront pas. | It's over. They won't be back.
 - divorce {$DIVORCE=1; &RUBAN=0} Un maire marie les gens. Est-ce qu'il peut aussi les séparer ? | A mayor marries people. Can he separate them too?
 + accueil
 - costume {} Alors, en fait, c'est le costume qui est maire ? | So really, it's the suit that's mayor?
 + retour
-- costume {&MAIRE<2} C'est pour votre costume qu'on vous a élu ? | Is it because of your suit that they elected you?
+- costume {&MAIRE<2; &MURPRO=0; &OFFICE!=1} C'est pour votre costume qu'on vous a élu ? | Is it because of your suit that they elected you?
 + accueil,retour
-- rivaux {&MAIRE<2} Et qui se présente contre vous ? | And who's running against you?
++ retour
+- rivaux {&MAIRE<2; &SURIVA=0} Et qui se présente contre vous ? | And who's running against you?
++ accueil,retour
 ~ bouton/bouton_non 14 -20 {&MAIRE=1} Dites donc que ce bouton, vous l'avez donné à un pauvre. | Just say you gave that button to a poor man.
 - cousu {&MAIRE=1; &BOUTON=1; &BOUTON:=2} Je vous ai trouvé un bouton en cuivre, d'avant-guerre. | I found you a brass button, from before the War.
 - piste {&MAIRE=1; &BOUTON=0} Et qui pourrait vous donner un bouton comme celui-là ? | And who could give you a button like that?
@@ -38,7 +44,7 @@ Il le coud lui-même, debout, sans se piquer une seule fois. C'est la seule chos
 Vous êtes direct<^e>, vous. Avant moi, deux autres l'avaient essayé : il était trop grand pour le premier, et trop petit pour le second. A une taille près, vous seriez en train de parler à quelqu'un d'autre. On croit que le mérite est une affaire de courage, mais c'est surtout une affaire d'épaules. | You're direct, aren't you. Two others had tried it on before me: it was too big for the first and too small for the second. One size different, and you'd be talking to somebody else. People think merit is a matter of courage, but it's mostly a matter of shoulders.
 - q1 {&MAIRE<2} Et ce bouton qui manque, on le voit tant que ça ? | And that missing button, does it show that much?
 - . {} Je vous laisse gouverner. | I'll leave you to govern.
-= rivaux
+= rivaux {&SURIVA:=1}
 Personne. Une fois, il y a quelques années, quelqu'un s'est présenté contre moi. Il avait des idées. On l'a applaudi très fort, tout le village était debout, et puis on l'a raccompagné jusqu'à la route, la nuit, sans lui rendre ses chaussures. Je crois qu'il y est encore. | Nobody. Once, a few years ago, somebody ran against me. He had ideas. We applauded him very loudly, the whole village was on its feet, and then we walked him out to the road, at night, without giving him back his shoes. I believe he's still there.
 - retour {} Je comprends. | I understand.
 - . {} C'est une bien belle démocratie. | What a very fine democracy.
@@ -90,3 +96,68 @@ Je m'appelle Fulgence, et j'étais le maire de Providence. Mais un maire qui n'a
 Il manque juste au milieu, à la hauteur du ventre. Quand je parle, je vois bien que les gens ne me regardent plus dans les yeux. Ils regardent le fil. Hier, j'ai inauguré une clôture, et personne n'a regardé la clôture. | The missing one is right in the middle, at stomach height. When I speak, I can see that people no longer look me in the eye. They look at the thread. Yesterday I inaugurated a fence, and nobody looked at the fence.
 - retour {} J'irai la regarder, votre clôture. | I'll go and look at that fence of yours.
 - . {} Je vais y aller. | I'll be going.
+= quete_m
+"L'offrande ? Bien sûr !" Il tâte ses poches, et son visage se décompose. "Le costume n'a pas de poches. Elles sont cousues, c'est pour la ligne. Je n'ai jamais eu d'argent sur moi en dix-neuf ans. Personne ne me l'avait demandé." | "The offering? Of course!" He pats his pockets, and his face falls. "The suit has no pockets. They're sewn shut, it's better for the cut. I haven't had any money on me in nineteen years. Nobody ever asked."
+- quete_m_ok {} Et dans ce tiroir, sous le grand bureau ? | What about that drawer, under the big desk?
+~ quete_m_ok2/quete_m_non 10 -30 {} [Regarder toi-même dans le tiroir pendant qu'il cherche une poche.] | [Look in the drawer yourself while he hunts for a pocket.]
+- . {} Cousez-vous une poche. | Sew yourself a pocket.
+= quete_m_ok {&QUEMAI:=1; &QUETES+1; caps 60; xp 150}
+Le tiroir est plein de rubans coupés, et sous les rubans, il y a une boîte. Il l'ouvre avec toi, aussi curieux que toi. "Pour les mauvais jours", lit-il. Il réfléchit. "Est-ce que c'est un mauvais jour ?" Il compte soixante dollars, et il paraît soulagé que ça n'en soit pas un pire. | The drawer is full of cut ribbons, and under the ribbons there's a box. He opens it with you, as curious as you are. "For bad days," he reads. He thinks about it. "Is this a bad day?" He counts out sixty dollars, and seems relieved that it isn't a worse one.
+- retour {iq 0} C'est un jour moyen. | It's an average day.
+= quete_m_ok2 {&QUEMAI:=1; &QUETES+1; caps 110; xp 200; karma -2}
+Sous les rubans coupés, il y a une boîte marquée "Pour les mauvais jours". Quand il se retourne, tu as l'offrande, un petit supplément, et l'air de quelqu'un qui passe une bonne journée. | Under the cut ribbons there's a box marked "For bad days." By the time he turns around, you have the offering, a little extra, and the look of somebody who's having a good day.
+- retour {iq 0} Tout est arrangé, monsieur le maire. | It's all settled, Mister Mayor.
+= quete_m_non
+Il pose la main sur le tiroir en même temps que toi. Vous vous serrez la main. Il la serre longtemps, parce qu'il croit que c'était l'idée. | He puts his hand on the drawer at the same time as you do. You shake hands. He shakes for a long while, because he thinks that was the idea.
+- retour {iq 0} Enchanté. | Pleased to meet you.
+= mur
+Il va fermer le rideau. "Justement, j'ai reçu une lettre. Très bien écrite. Des gens nous proposent d'être pillés la semaine prochaine, et ils demandent si le mardi nous convient. J'ai répondu que je préférais jeudi, j'ai une inauguration." Il s'assoit, et sa voix tombe d'un étage. "Nous n'avons pas de mur. Nous avons trois policiers, et des fleurs." | He goes and closes the curtain. "As a matter of fact, I got a letter. Very well written. Some people are offering to raid us next week, and they ask whether Tuesday suits us. I answered that I'd prefer Thursday, I have a ribbon to cut." He sits down, and his voice drops a floor. "We have no wall. We have three policemen, and flowers."
+- mur_oui {&MURPRO:=1} Je m'occupe de la défense. | I'll take care of the defense.
+- . {} Mettez des fleurs plus hautes. | Plant taller flowers.
+= mur_oui
+"Vous feriez ça ? Et... c'est comment, une défense ? Il faut un ruban ?" | "You'd do that? And... what's a defense like? Does it need a ribbon?"
+- mur_ou {} Il faut trois choses : des pièges, des hommes, et du bruit. | It takes three things: traps, men, and noise.
+= mur_ou
+Il a fait une liste, avec des petites cases. "Des pièges sur la route, à l'ouest. Mes policiers, qui n'ont jamais tiré. Et la cloche de l'office, si Dame Félicité est d'accord, mais elle ne l'est jamais. Plus on en fait, moins il en arrivera jusqu'à mon bureau, si j'ai bien compris." | He has made a list, with little boxes. "Traps on the road, to the west. My policemen, who have never fired a shot. And the service bell, if Sister Felicity agrees, but she never does. The more we do, the fewer of them will reach my desk, if I understand correctly."
+~ mur_piege/mur_rate 11 -30 {&MURPIE=0} [Poser les pièges sur la route.] | [Lay the traps on the road.]
+~ mur_police/mur_rate2 14 -20 {&MURPOL=0} [Apprendre aux policiers par quel bout ça se tient.] | [Teach the policemen which end to hold.]
+- mur_cloche {&MURCLO=0; x(&OFFICE >= 3)} En tant que lect<eur^rice> de l'office, je prends la cloche. | As reader of the service, I'm taking the bell.
+- mur_paie {c>=400; caps -400; &MURCLO=0} Et si on leur envoyait quatre cents dollars, plutôt que des balles ? | What if we sent them four hundred dollars instead of bullets?
+- mur_pret {&MURPRO=1; &MURPRE>=1} Providence est prête. On attend qui vous savez. | Providence is ready. We're waiting for you know who.
+- . {} Je reviens. | I'll be back.
+= mur_piege {&MURPIE:=1; &MURPRE+1; xp 400}
+Tu passes la nuit à creuser entre les pavés. Au matin, un des policiers a planté un petit écriteau à côté de chaque piège, pour que personne ne se blesse. Tu refais le tour. | You spend the night digging between the paving stones. In the morning, one of the policemen has put up a little sign next to every trap, so that nobody gets hurt. You make the rounds again.
+- mur_ou {iq 0} [Rapporter les écriteaux.] | [Bring back the signs.]
+= mur_rate {hurt 15}
+Le premier piège marche très bien. C'est toi qui l'essaies. Le maire applaudit, il croit que c'était la démonstration. | The first trap works very well. You're the one who tests it. The mayor applauds, he thinks that was the demonstration.
+- . {iq 0} [Saluer.] | [Take a bow.]
+= mur_police {&MURPOL:=1; &MURPRE+1; xp 400}
+A midi, ils savent recharger. A six heures, ils touchent la grange. Le plus vieux garde sa douille dans son mouchoir. "C'est la première", dit-il, et tu comprends que ce ne sera pas la dernière. | By noon they know how to reload. By six they can hit the barn. The oldest one keeps his shell casing in his handkerchief. "It's my first," he says, and you realize it won't be his last.
+- mur_ou {iq 0} Rendez-vous sur la route. | See you on the road.
+= mur_rate2
+Ils t'écoutent très attentivement, et ils te demandent si on ne pourrait pas simplement faire les gros yeux. Le plus jeune te montre. C'est vrai qu'il les fait bien. | They listen very attentively, and ask whether they couldn't simply glare. The youngest one shows you. It's true that he's good at it.
+- . {iq 0} On reprendra demain. | We'll pick it up tomorrow.
+= mur_cloche {&MURCLO:=1; &MURPRE+1; xp 300}
+Dame Félicité te donne la corde, du bout des doigts. "Trois coups pour l'office, un pour les barbares. Ne vous trompez pas, les gens viendraient bien habillés." | Sister Felicity hands you the rope with the tips of her fingers. "Three strokes for the service, one for barbarians. Don't get it wrong, people would come dressed up."
+- mur_ou {iq 0} Un coup. | One stroke.
+= mur_paie {&MURPRO:=5; &MURCLO:=2; xp 500; rep PR 5; rep PE 10}
+L'argent part le soir même. La réponse arrive le lendemain, sur du beau papier : un reçu, une carte de fidélité, et la date du prochain versement. Le maire la fait encadrer. "Des gens charmants", dit-il. | The money leaves that very evening. The answer arrives the next day, on fine paper: a receipt, a loyalty card, and the date of the next payment. The mayor has it framed. "Charming people," he says.
+- . {iq 0} Pour cette année, oui. | For this year, yes.
+= mur_pret {&MURPRO:=2}
+"Alors on attend ? C'est tout ?" Il s'assoit derrière son grand bureau, puis dessous. "Prévenez-moi quand ce sera fini. Je couperai quelque chose." Un des hommes de garde court déjà sur la route : il y a de la poussière, à l'ouest. | "So we wait? That's all?" He sits down behind his big desk, then under it. "Let me know when it's over. I'll cut something." One of the men on guard is already running up the road: there's dust, to the west.
+- . {iq 0; &MURATT:=1} [Sortir.] | [Go outside.]
+= mur_ok {&MURPRO:=4; caps 500; xp 900; karma 10; rep PR 25}
+Il sort de sous le bureau, il époussette le costume, et il regarde par la fenêtre. "Il y a des gens couchés sur la route." Il cherche ses ciseaux. "Un mur. Il nous faut un mur. Ceux de la colline cherchent du travail, je crois ? On leur donnera une soupe, et ils pourront rester du bon côté. Enfin, de l'autre." | He comes out from under the desk, dusts off the suit, and looks out of the window. "There are people lying on the road." He looks for his scissors. "A wall. We need a wall. The people on the hill are looking for work, I believe? We'll give them soup, and they can stay on the right side of it. Well, the other one."
+- mur_juste {} Payez-les, et mettez la colline à l'intérieur. | Pay them, and put the hill on the inside.
+- . {iq 0; &MURFIN:=1} C'est votre village. | It's your village.
+= mur_juste {&MURFIN:=2; karma 10; rep NY 20}
+"A l'intérieur ? Avec nous ?" Il regarde la carte, il déplace le trait de crayon de trois centimètres, et il est tout surpris que ce soit si facile. | "On the inside? With us?" He looks at the map, moves the pencil line an inch, and is quite surprised that it's so easy.
+- . {iq 0} Voilà un beau ruban à couper. | Now there's a fine ribbon to cut.
++ mode,statue,complice,impair
+- quete_m {&OFFICE=1; &QUEMAI=0} L'offrande, pour Dame Félicité. 60 $. | The offering, for Sister Felicity. $60.
+- mur {&MURPRO=0} Et si quelqu'un vous attaquait ? | What if somebody attacked you?
+- mur_ou {&MURPRO=1} Qu'est-ce qu'il reste à préparer, pour l'attaque ? | What's left to prepare for the attack?
+- mur_ok {&MURPRO=3} C'est fini. Ils ne reviendront pas. | It's over. They won't be back.
++ coupe
+- mur_ou {&MURPRO=1} Qu'est-ce qu'il reste à préparer, pour l'attaque ? | What's left to prepare for the attack?
+- mur_ok {&MURPRO=3} C'est fini. Ils ne reviendront pas. | It's over. They won't be back.

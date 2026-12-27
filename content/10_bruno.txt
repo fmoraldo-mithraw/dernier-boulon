@@ -7,15 +7,26 @@
 Ne touchez pas à la barre verte ! Ni à la jaune, elle était verte aussi, avant. Moi, c'est Bruno, je m'occupe du réacteur. Vous entendez ce bourdonnement ? Tant qu'il est là, tout va bien. S'il s'arrête, j'ai onze secondes pour sortir, et la porte est à treize secondes d'ici. J'ai demandé qu'on la rapproche. Ils m'ont envoyé quelqu'un, et il a changé l'heure de la pendule. | Don't touch the green rod! Or the yellow one, it used to be green too. I'm Bruno, I look after the reactor. You hear that humming? As long as it's there, everything's fine. If it stops, I have eleven seconds to get out, and the door is thirteen seconds away. I asked them to move it closer. They sent somebody down, and he changed the time on the clock.
 = retour
 Vous voyez, je marche, donc tout va bien. Si un jour vous me voyez courir, ne posez pas de questions et courez avec moi. | You see, I'm walking, so everything's fine. If you ever see me running, don't ask any questions, just run with me.
+? {&GRISAI=2} Les murs sont gris, les gens sont calmes, et le lundi, on repasse une couche. J'ai demandé d'où venait la poudre, et puis j'ai regardé votre tête, et j'ai dit que ça n'avait pas d'importance. | The walls are gray, the people are calm, and on Mondays we put on another coat. I asked where the powder came from, then I looked at your face, and I said it didn't matter.
+? {&GRISAI=3} Du jaune ! Il y en a un qui a pleuré, au niveau 2. Il croyait qu'on avait ouvert une fenêtre. Il est resté devant le mur toute la nuit, avec sa valise, à attendre qu'il fasse jour. | Yellow! One of them cried, on level 2. He thought somebody had opened a window. He stayed in front of the wall all night long, with his suitcase, waiting for the sun to come up.
+? {&GRISAI=4} On ne peint plus. Le lundi, les gens viennent lire. Ils ont retrouvé une recette de tarte, trois demandes en mariage, et une phrase qui dit "ils nous mentent", avec la date : le 25 octobre 2077. Quelqu'un avait déjà compris le deuxième jour. | We've stopped painting. On Mondays, people come and read. They've found a recipe for pie, three marriage proposals, and a sentence that says "they're lying to us," with the date: October 25, 2077. Somebody had already figured it out by the second day.
 ? {&RECLAM=3} On a brûlé cent soixante-quatre ans de réclamations dans la chaudière, et ça chauffe bien mieux que les chapeaux. J'ai quand même lu la dernière avant de la jeter au feu. C'était la mienne, celle où je demandais qu'on rapproche la porte. | We burned a hundred and sixty-four years of complaints in the boiler, and they heat much better than the hats. I did read the last one before I threw it in. It was mine, the one where I asked them to move the door closer.
 % Oui ? Allez-y, je vous écoute d'une oreille. L'autre, je la garde pour le réacteur. | Yes? Go ahead, I'm listening with one ear. I keep the other one for the reactor.
 + accueil,retour
+- insp_reac {&INSPEC=1; &INSBRU=0; &INSERR<2} Inspection générale. Montrez-moi votre réacteur. | General inspection. Show me your reactor.
+- gris {&GRISAI=0; $PROG<12} Il vous manque quelque chose, ici ? | Are you short of anything here?
+- gris_rend {&GRISAI=1; &PIGMEN>=1} J'ai trouvé de quoi peindre. | I've found something to paint with.
+- gris_nu {&GRISAI=1; &PIGMEN=0} Et si on ne repeignait pas ? | What if we didn't repaint?
 - console {m9=0; $PROG<12} Et pour tout arrêter, ici, il y aurait un bouton ? | And to stop everything down here, would there be a button?
 - rappel {m9=1; $PROG<12} C'était quoi, déjà, le mot de passe de la console ? | What was the console password again?
 - chapeaux {} Qu'est-ce qu'il y a dans toutes ces caisses ? | What's in all these crates?
 - appat {$BOS=1; &APPAT=1; i%CAISSE=0} Il me faudrait quelque chose qui brille, pour des chevaliers. | I need something shiny, for some knights.
-- jek {} Vault-Tec vous a laissé un Jardin d'Eden en Kit ? | Did Vault-Tec leave you a Garden of Eden Creation Kit?
++ retour
+- jek {&SUJEKB=0} Vault-Tec vous a laissé un Jardin d'Eden en Kit ? | Did Vault-Tec leave you a Garden of Eden Creation Kit?
++ accueil,retour
++ retour
 - generatrice {x(global_var(682) >= 1 and (global_var($DIT) >= 1 or global_var($MANNE) == 2 or &LUMIER >= 1))} La génératrice du village, c'est d'ici qu'on l'a grillée ? | The village generator, was it fried from down here?
++ accueil,retour
 - feu {&SUTAMP=1; &RECLAM=1; &FEU=0} Ghislaine a sept boîtes de vieux papiers à brûler. | Ghislaine has seven boxes of old paper to burn.
 - veille {&VALID=1; &TECH=0; $PROG<12} La console demande votre validation technique. | The console is asking for your technical validation.
 - . {} Je vous laisse travailler. | I'll let you get back to work.
@@ -36,7 +47,7 @@ Avec plaisir, ça m'en fera une de moins à enjamber ! Attendez, si c'est pour i
 Quelque chose qui brille ? Ici, à part le réacteur, je ne vois pas... Ah si ! J'ai des caisses de Vault-Tec encore scellées. De l'extérieur, on dirait du matériel militaire. A l'intérieur, ce sont des chapeaux de fête, quatre mille par caisse, on nous les a livrés à la place des pièces de rechange. Il suffit que vos chevaliers ne les ouvrent pas trop tôt. | Something shiny? Apart from the reactor, I don't see what... Oh, wait! I've got Vault-Tec crates that are still sealed. From the outside they look like military hardware. On the inside they're party hats, four thousand to a crate, we got them instead of our spare parts. Just make sure your knights don't open them too soon.
 - caisse {} C'est parfait. Donnez-m'en une. | That's perfect. Give me one.
 - retour {} Je vais essayer de trouver mieux. | I'll try to find something better.
-= jek
+= jek {&SUJEKB:=1}
 Un J.E.K. ? Oui, on a eu le numéro 47, et il y avait dedans de quoi faire reverdir un désert. On a voté pour savoir quoi en faire, et ils ont choisi un champ de patates. Il est derrière les chapeaux. Il nous donne une récolte par an, juste de quoi faire des frites le jour du vote sur le programme. | A GECK? Yes, we got number 47, and there was enough in it to turn a desert green. We held a vote on what to do with it, and they chose a potato patch. It's behind the hats. It gives us one harvest a year, just enough to make french fries on the day we vote on the Program.
 ? {x(global_var($PROG) == 12 or global_var($PROG) == 16)} Un J.E.K. ? On en avait eu un, et on en a fait un champ de patates, derrière les chapeaux. Il est mort la semaine où le programme s'est arrêté. Les frites, c'était pour le jour du vote, et comme il n'y a plus rien à voter, personne n'a pensé à arroser. | A GECK? We had one once, and we made a potato patch out of it, behind the hats. It died the week the Program was shut down. The french fries were for voting day, and since there's nothing left to vote on, nobody thought of watering it.
 - jek2 {} Et la mallette, vous l'avez encore ? | What about the case? Do you still have it?
@@ -108,3 +119,45 @@ Les réclamations ? Du papier qui sèche depuis cent soixante-quatre ans ? Il re
 = tech_joint
 Il le prend du bout des doigts, comme un oeuf. "On attend ce joint depuis cent soixante-quatre ans." Il le met en place. Le réacteur ronronne, baisse, puis s'endort, et pour la première fois, Bruno ne regarde pas la porte. "La console a ma validation. Et moi, je crois que je n'aurai plus jamais à courir." Il te demande où tu l'as trouvé. Tu penses à la pompe qui l'attendait. | He takes it with his fingertips, like an egg. "We've been waiting for this gasket for a hundred and sixty-four years." He fits it. The reactor purrs, sinks, then falls asleep, and for the first time Bruno doesn't look at the door. "The console has my validation. And I don't think I'll ever have to run again." He asks you where you found it. You think of the pump that was waiting for it.
 - retour {iq 0} Quelqu'un en avait un de trop. | Somebody had one too many.
+= insp_reac {&INSBRU:=1}
+Bruno se met au garde-à-vous, la clé à molette sur l'épaule. "Réacteur en service depuis 164 ans, monsi... madame... inspecteur !" Il plisse les yeux. "Dites, c'est quoi, la distance de sécurité réglementaire, entre la barre et l'opérateur ? C'est pour vérifier que mes repères sont bons." | Bruno snaps to attention, his wrench on his shoulder. "Reactor in service for 164 years, sir... ma'am... inspector!" He narrows his eyes. "Say, what's the regulation safety distance between the rod and the operator? Just to check that my marks are right."
+- insp_faux {} Deux mètres. | Six feet.
+- insp_juste {} Quatre centimètres. | Four centimeters.
+- insp_faux {} Vous devriez le savoir, Bruno. | You should know that, Bruno.
+= insp_juste {xp 200}
+"Quatre centimètres..." Il regarde ses sourcils dans le reflet du cadran. "C'est bien ce que je faisais. Alors ils savaient. Ils ont vraiment écrit quatre centimètres, avec un vrai stylo, en pensant à quelqu'un debout ici." Il salue. Il a l'air un peu plus vieux qu'en arrivant. | "Four centimeters..." He looks at his eyebrows in the reflection of the dial. "That's just what I was doing. So they knew. They really wrote down four centimeters, with a real pen, thinking of somebody standing right here." He salutes. He looks a little older than when he came in.
+- . {iq 0} C'est noté. | Noted.
+= insp_faux {&INSERR+1}
+"Ah." Il baisse la clé à molette. "C'est une réponse intelligente, ça. Eux, ils n'auraient jamais dit une chose intelligente." Il te tourne le dos et il vérifie l'interphone, comme s'il n'avait pas servi depuis longtemps. | "Ah." He lowers the wrench. "That's a sensible answer, that is. They would never have said anything sensible." He turns his back on you and checks the intercom, as if it hadn't been used in a long time.
+- . {iq 0} [Ne pas insister.] | [Don't push it.]
+= gris {&GRISAI:=1}
+De la peinture. Grise. Le règlement dit une couche tous les lundis, on en est à huit mille cinq cents, et les couloirs ont rétréci de vingt centimètres. Mais là, on n'en a plus. Et quand on ne peint pas, ça s'écaille, et les gens lisent ce qu'il y a dessous. Les premiers habitants écrivaient sur les murs. Trouvez-moi du pigment, n'importe lequel. Il devait y en avoir dans l'ancienne station, sous Bonne-Entente. Ou chez un marchand. | Paint. Gray. The regulations say one coat every Monday, we're up to eight thousand five hundred, and the corridors have shrunk by eight inches. But now we're out. And when we don't paint, it flakes, and people read what's underneath. The first residents used to write on the walls. Find me some pigment, any kind. There should have been some in the old station, under Harmony. Or at a trader's.
+- . {} Je vais voir ce que je trouve. | I'll see what I can find.
+- gris_quoi {} Et qu'est-ce qu'ils écrivaient, les premiers ? | And what did they write, the first ones?
+= gris_quoi
+Je n'en sais rien, je n'ai pas le droit de lire. J'ai juste vu "ne buvez pas le". Il manquait la fin. Depuis, je ne bois plus rien le lundi. | No idea, I'm not allowed to read it. I just saw "don't drink the." The end was missing. Ever since, I don't drink anything on Mondays.
+- retour {iq 0} Sage précaution. | A wise precaution.
+= gris_rend
+Faites voir ! Il ouvre le sac et il y plonge le doigt. | Let me see! He opens the bag and dips a finger in.
+- gris_cendre {&PIGMEN=1; &GRISAI:=2; &PIGMEN:=9} C'est de la poudre grise. Ne demandez pas d'où elle vient. | It's gray powder. Don't ask where it comes from.
+- gris_jaune {&PIGMEN=2; &GRISAI:=3; &PIGMEN:=9} C'est jaune. C'est tout ce qu'il y avait. | It's yellow. It's all they had.
+- retour {} Attendez, je le garde encore un peu. | Wait, I'll hang on to it a little longer.
+= gris_cendre {caps 200; xp 900; karma -5; rep AB 20}
+Très fin, très doux... C'est du beau gris. On dirait qu'il a déjà servi. Il en met partout avant midi, et le soir, l'abri sent un peu le feu de bois. Personne ne lit plus rien. | Very fine, very soft... That's a beautiful gray. You'd think it had been used before. By noon he has put it everywhere, and in the evening the Vault smells faintly of wood smoke. Nobody reads anything anymore.
+- retour {iq 0} [Ne rien dire.] | [Say nothing.]
+= gris_jaune {caps 100; xp 1100; karma 5; rep AB 10}
+Jaune ? Il en étale une bande sur le mur, il recule, et il enlève son casque. "C'est la couleur de quoi, ça ?" Tu lui réponds : du soleil. Il réfléchit. "On va avoir des problèmes", dit-il, et il continue à peindre. | Yellow? He spreads a strip of it on the wall, steps back, and takes off his helmet. "What's that the color of?" You tell him: the sun. He thinks about it. "We're going to have problems," he says, and goes on painting.
+- retour {iq 0} Surveillez-les un peu. | Keep an eye on them.
+= gris_nu
+Ne pas repeindre ? Mais la peinture, elle tient les tuyaux ! Sous huit mille couches, il y a un joint qui a lâché en 2140, et c'est la peinture qui fait le joint. Si ça s'écaille là, on a onze secondes. Enfin, vous. Moi, j'en ai toujours onze. | Not repaint? But the paint is holding the pipes together! Under eight thousand coats there's a seal that gave out in 2140, and the paint is the seal. If it flakes there, we've got eleven seconds. Well, you do. I've always got eleven.
+~ gris_mur/gris_fuite 13 -40 {} Laissez-moi refaire ce joint pour de bon. | Let me fix that seal properly.
+- retour {} Alors je vais vous chercher de la peinture. | Then I'll go get you some paint.
+= gris_mur {&GRISAI:=4; xp 1400; karma 10; rep AB 10}
+Tu grattes pendant trois heures. Sous la peinture, le joint n'est pas un joint : c'est un gant, encore bien serré, de quelqu'un qui avait bouché le trou avec la main. Vous n'en parlez pas. Quand c'est fini, Bruno pose la main sur le tuyau froid. "Il tient", dit-il. "On peut arrêter de peindre." | You scrape for three hours. Under the paint, the seal isn't a seal: it's a glove, still gripping, that belonged to somebody who had plugged the hole by hand. Neither of you mentions it. When it's done, Bruno puts his hand on the cold pipe. "It's holding," he says. "We can stop painting."
+- retour {iq 0} [Remettre le gant à sa place.] | [Put the glove back where it was.]
+= gris_fuite {hurt 20}
+Le tuyau crache un jet blanc, et Bruno te tire par le col. Dix secondes plus tard, vous êtes dans le couloir, tous les deux, et il regarde sa montre avec émotion. "Dix", dit-il. "Vous m'avez fait gagner une seconde." | The pipe spits out a white jet, and Bruno yanks you back by the collar. Ten seconds later the two of you are out in the corridor, and he's looking at his watch, moved. "Ten," he says. "You've saved me a second."
+- . {iq 0} On réessaiera demain. | We'll try again tomorrow.
++ fin
+- gris_rend {&GRISAI=1; &PIGMEN>=1} J'ai trouvé de quoi peindre. | I've found something to paint with.
+- gris_nu {&GRISAI=1; &PIGMEN=0} Et si on ne repeignait pas ? | What if we didn't repaint?

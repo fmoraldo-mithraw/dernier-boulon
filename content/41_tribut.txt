@@ -42,16 +42,20 @@ Il est accroupi derrière une caisse, et il ne crie pas le moindre compliment. "
 - retour {} Si j'en trouve un, je vous le dirai. | If I find one, I'll let you know.
 - . {} Je vous laisse. Gardez le sourire. | I'll leave you to it. Keep smiling.
 = ravit {&RAVIT=0?1}
-"RIEN DU TOUT, ON A TOUT CE QU'IL FAUT !" Puis, plus bas : "Notre brahmine est morte de vieillesse. Lundi, Berthe va prendre un homme à la place, et on ne le reverra qu'en uniforme. Avec 150 $, j'en rachète une au Péage. Ou alors, trouvez-moi dix peaux de gecko : une fois bourrées, ça fait dix geckos, et ceux-là, ils ne les comptent jamais. Vous pouvez aussi essayer de convaincre Berthe, à l'armurerie." | "NOTHING AT ALL, WE HAVE EVERYTHING WE NEED!" Then, lower: "Our brahmin died of old age. On Monday Berthe will take a man instead, and the next time we see him he'll be in uniform. With $150, I can buy another at the Tollhouse. Or find me ten gecko pelts: once they're stuffed, that makes ten geckos, and those they never count. You could also try talking Berthe around, in the armory."
+"RIEN DU TOUT, ON A TOUT CE QU'IL FAUT !" Puis, plus bas : "Notre brahmine est morte de vieillesse. Lundi, Berthe va prendre un homme à la place, et on ne le reverra qu'en uniforme. On en vend une au Péage, 150 $. Ou alors, trouvez-moi dix peaux de gecko : une fois bourrées, ça fait dix geckos, et ceux-là, ils ne les comptent jamais. Vous pouvez aussi essayer de convaincre Berthe, à l'armurerie." | "NOTHING AT ALL, WE HAVE EVERYTHING WE NEED!" Then, lower: "Our brahmin died of old age. On Monday Berthe will take a man instead, and the next time we see him he'll be in uniform. With $150, I can buy another at the Tollhouse. Or find me ten gecko pelts: once they're stuffed, that makes ten geckos, and those they never count. You could also try talking Berthe around, in the armory."
 = ravit2
-"LE TRIBUT ? ON NE PENSE QU'A CA !" Puis, plus bas : "Il manque toujours la brahmine, et Berthe prendra un homme lundi. Il me faut 150 $ pour en racheter une au Péage, ou dix peaux de gecko à bourrer, puisqu'ils ne comptent jamais les geckos. Ou alors, il faut convaincre Berthe, à l'armurerie. Je n'ai rien trouvé d'autre." | "THE TRIBUTE? IT'S ALL WE THINK ABOUT!" Then, lower: "We're still short a brahmin, and Berthe takes a man on Monday. I need a hundred and fifty dollars to buy one at the Tollhouse, or ten gecko pelts to stuff, since they never count the geckos. Or somebody has to talk Berthe around, in the armory. I haven't thought of anything else."
+"LE TRIBUT ? ON NE PENSE QU'A CA !" Puis, plus bas : "Il manque toujours la brahmine, et Berthe prendra un homme lundi. On en vend une au Péage, 150 $, ou alors il me faut dix peaux de gecko à bourrer, puisqu'ils ne comptent jamais les geckos. Ou alors, il faut convaincre Berthe, à l'armurerie. Je n'ai rien trouvé d'autre." | "THE TRIBUTE? IT'S ALL WE THINK ABOUT!" Then, lower: "We're still short a brahmin, and Berthe takes a man on Monday. I need a hundred and fifty dollars to buy one at the Tollhouse, or ten gecko pelts to stuff, since they never count the geckos. Or somebody has to talk Berthe around, in the armory. I haven't thought of anything else."
 + ravit,ravit2
-- ravit_ok {c>=150; caps -150} Voilà cent cinquante dollars. Achetez votre brahmine. | Here's a hundred and fifty dollars. Buy your brahmin.
+- vache_va {&BRAHMI=0} Je vais vous chercher une brahmine au Péage. | I'll go get you a brahmin at the Tollhouse.
+- ravit_ok {&BRAHMI=3; &BRAHMI:=4} La voilà. Elle a marché tout le long sans se plaindre. | Here she is. She walked the whole way without complaining.
 - peaux {i276>=10; take 276 10} J'ai justement dix peaux de gecko. Les voilà. | As it happens I've got ten gecko pelts. Here they are.
 - . {i276<10} Dix peaux de gecko, c'est entendu. Je vais les chercher. | Ten gecko pelts, understood. I'll go and find them.
 - . {} Je vais voir ce que je peux faire. | I'll see what I can do.
-= ravit_ok {&RAVIT:=2; xp 300; karma 10; rep TR 10}
-Il ne crie rien du tout. Il compte les billets, et il les plie en quatre. "Lundi, quand la brahmine descendra, on sourira pour de vrai. Enfin, pas trop. Il ne faudrait pas qu'ils voient la différence, ils seraient capables de réclamer le même tous les mois." | He doesn't shout anything at all. He counts the bills and folds them in four. "On Monday, when the brahmin goes down, we'll smile for real. Well, not too much. They mustn't see the difference, or they might start demanding the same every month."
+= vache_va {&BRAHMI:=1; area $A_PE}
+"QUELLE GENTILLESSE !" Puis, plus bas : "Elle est attachée près de la barrière, avec une étiquette à l'oreille. Cent cinquante dollars. Je n'y vais plus moi-même : les deux dernières fois, des chiens sauvages m'attendaient au retour, juste avant le village. Marchez devant elle, et ne courez pas. Quand vous courez, elle s'arrête pour regarder." | "HOW VERY KIND!" Then, lower: "She's tied up near the barrier, with a tag on her ear. A hundred and fifty dollars. I don't go myself anymore: the last two times, wild dogs were waiting for me on the way back, just before the village. Walk in front of her, and don't run. When you run, she stops to watch."
+- . {} Je la ramènerai entière. | I'll bring her back in one piece.
+= ravit_ok {&RAVIT:=2; xp 900; karma 10; rep TR 15}
+Il ne crie rien du tout. Il pose une main sur chacune des deux têtes. "Lundi, quand elle descendra, on sourira pour de vrai. Enfin, pas trop. Il ne faudrait pas qu'ils voient la différence, ils seraient capables de réclamer le même tous les mois." | He doesn't shout anything at all. He lays a hand on each of the two heads. "On Monday, when she goes down, we'll smile for real. Well, not too much. We wouldn't want them to notice the difference, they'd be capable of demanding the same one every month."
 - retour {iq 0} J'espère que ça se passera bien. | I hope it goes well.
 = peaux {&RAVIT:=2; &NAVETS:=1; xp 500; karma 10; rep TR 10}
 "COMME ILS SONT GRAS !" Il a compté les peaux deux fois, à l'ombre, le dos tourné aux tourelles. Puis, plus bas : "On va les bourrer avec du navet et les recoudre. Personne ne verra rien. Le Conseil prend ses repas dans le noir, pour économiser les ampoules." | "NICE AND FAT!" He counted the pelts twice, in the shade, with his back to the turrets. Then, lower: "We'll stuff them with turnip and sew them back up. Nobody will notice a thing. The Council takes its meals in the dark, to save on light bulbs."
@@ -172,14 +176,20 @@ Il me dépassait déjà d'une tête, quand ils l'ont emmené. Il se tait un mome
 Je suis Carmin, et c'est moi qui commande ici. Dans la première colonne, j'écris ce qui passe sur cette route : des caisses, pour un bunker qui ne les ouvre même pas. Dans la deuxième, j'écris ce qui n'arrive jamais. Quand les deux colonnes sont égales, je suis content. Vous, je ne sais pas encore où vous mettre. Qui vous envoie ? | I'm Carmin, and I'm in charge here. In the first column I write what goes by on this road: crates, for a bunker that doesn't even open them. In the second I write what never arrives. When the two columns are equal, I'm happy. You, I don't know yet where to put you. Who sent you?
 = retour
 Je vous ai noté<^e> au crayon, dans mon carnet. Ca veut dire que je peux encore vous effacer. Alors, qu'est-ce que vous vouliez me dire ? | I've got you down in pencil, in my notebook. That means I can still rub you out. So, what did you want to tell me?
+? {&COLONN=3} La troisième colonne est remplie. Tout ce qui devait passer est passé, par ici. Vous êtes à l'encre, maintenant. L'encre, ça ne se gomme pas, vous savez. Dans les deux sens. | The third column is full. Everything that was due to pass has passed, this way. You're in ink now. Ink doesn't rub out, you know. That goes both ways.
+? {&COLONN=4} J'ai envoyé trois hommes attendre une caravane, mardi, au bon endroit. Il y avait des armures. Trois lignes que j'ai dû barrer. Je refais mes calculs depuis ce matin, et je tombe toujours sur la même réponse : c'était de la malchance. Je n'aime pas cette réponse. | I sent three men to wait for a caravan, on Tuesday, in the right place. There were suits of armor. Three lines I had to cross out. I've been redoing my sums since this morning, and I keep getting the same answer: bad luck. I don't like that answer.
 % C'est noté. Quoi d'autre ? | It's written down. What else?
 + accueil,retour
+- colonne {&COLONN=0; &RELAIS=1} Vos deux colonnes, elles tombent toujours juste ? | Do your two columns always add up?
+- colonne_rend {&COLONN=2} J'ai l'itinéraire de Théobald. | I've got Théobald's route.
+- otage {&RANCON=1; &COLONN!=3} Vous gardez un jeune homme, Rémi. | You're holding a young man, Rémi.
+- orphelin {&RANCON=1; &COLONN=3} Le père de Rémi est mort. Qui paie, maintenant ? | Rémi's father is dead. Who pays now?
 - ecritures {} Où est-ce que vous avez appris à tenir des comptes ? | Where did you learn to keep books?
 - dette {$PRUD=2; &RELAIS=1} Les Imprévus ont 900 $ d'impayés. Vous rachetez les dettes ? | The Contingencies are owed nine hundred dollars. Do you buy debts?
 - combat {&DEMREL=1} C'est le Tribut qui m'envoie. C'était votre dernière caravane. | It's Tribute that sent me. That was your last caravan.
 - combat {&DEMREL=0} Vous avez pillé votre dernière caravane. | You've robbed your last caravan.
 ~ peage/peage_non 15 0 {$PRUD>=1; &RELAIS=1} Au nord, des pillards tiennent un péage, et donnent des reçus. | Up north some raiders run a tollhouse, and they hand out receipts.
-- bunker {&RELAIS=1; &PREUVE=0} Vous guettez les caisses. Et le bunker où elles vont, vous n'y avez jamais pensé ? | You watch for the crates. And the bunker they're going to, you never thought about that?
+- bunker {&RELAIS=1; &PREUVE=0} Et le bunker où vont ces caisses, vous y avez pensé ? | And the bunker those crates are going to, have you thought about it?
 - bunker2 {&RELAIS=1; &PREUVE=1} Reparlons de votre idée, pour le bunker. | About that idea of yours, for the bunker.
 - pour {&RELAIS=1; &PREUVE=2} Reparlons du bunker. Vous vouliez savoir pour qui vous travaillez. | About the bunker. You wanted to know who you'd be working for.
 + accueil
@@ -257,3 +267,55 @@ A la Cité de l'Abri. J'étais né du mauvais côté du mur, mais j'avais une be
 = vivants {area $A_AV}
 Dedans, personne. J'ai pointé tout le monde, et il en manquait deux sur leur liste : un paladin et son scribe, partis en patrouille le lundi, avant le repas. Des gens qui ne mangent pas à l'heure, c'est toujours mauvais pour les comptes. Ils se sont repliés sur leur poste avancé, au bord de la route. S'ils reviennent, je les inscrirai au crayon. | Inside, nobody. I checked off everyone, and two were missing from their list: a paladin and his scribe, who left on patrol that Monday, before the meal. People who don't eat on time are always bad for the books. They've fallen back to their forward post, by the road. If they come back, I'll put them down in pencil.
 - . {iq 0} Je passerai peut-être les voir. | I may pay them a visit.
+= colonne
+"Toujours. Mais elles arrivent trop tard. J'écris ce qui est passé, et ce qui n'est pas arrivé. Il m'en faudrait une troisième : ce qui va passer." Il taille son crayon. "J'avais quelqu'un au Tribut pour ça. Il a cessé de m'écrire, parce qu'on lui avait coupé la main. C'est ma faute, j'ai mal relu. Théobald, le caravanier, porte son itinéraire sur lui. Apportez-le-moi, et je vous passe à l'encre. Avec six cents dollars." | "Always. But they come too late. I write down what has passed, and what never arrived. I need a third one: what is going to pass." He sharpens his pencil. "I used to have somebody in Tribute for that. He stopped writing to me, because his hand had been cut off. That's my fault, I didn't proofread. Théobald, the caravaneer, carries his route on him. Bring it to me, and I'll go over your name in ink. With six hundred dollars."
+- colonne_oui {} Je vais voir Théobald. | I'll go see Théobald.
+- retour {} Restez à deux colonnes. | Stick to two columns.
+= colonne_oui {&COLONN:=1}
+"Au Tribut, près des chariots. Ne le tuez pas. Un caravanier mort, ça ne passe plus." | "In Tribute, by the wagons. Don't kill him. A dead caravaneer stops passing."
+- . {iq 0} C'est de la bonne gestion. | That's sound management.
+= colonne_rend
+Il pose la feuille bien à plat, et il la compare à son carnet. "Mardi, par le nord. Deux chariots, de l'eau, des peaux." Il lève le crayon. "Dites-moi une chose. Par le nord, où est-ce qu'il fait boire les bêtes ?" | He lays the sheet out flat, and compares it with his notebook. "Tuesday, by the north road. Two wagons, water, hides." He raises his pencil. "Tell me something. On the north road, where does he water the animals?"
+- colonne_faux {} Au puits du rocher. | At the rock well.
+- colonne_bon {} Nulle part. Le puits du rocher est sec, alors il emporte l'eau. | Nowhere. The rock well is dry, so he carries the water with him.
+- colonne_faux {} Ce n'est pas écrit. | It doesn't say.
+= colonne_bon
+"Sec, oui. Depuis l'an dernier." Il fait un petit signe devant la ligne. "Vous avez lu ce que vous m'apportez. C'est rare." | "Dry, yes. Since last year." He puts a little tick next to the line. "You've read what you're bringing me. That's rare."
+- colonne_vrai {&FAUXIT=0} C'est la vraie feuille. | It's the real sheet.
+- colonne_piege {&FAUXIT=1} C'est la vraie feuille. [Mentir.] | It's the real sheet. [Lie.]
+= colonne_vrai {&COLONN:=3; caps 600; xp 700; karma -25; rep RE 25; rep TR -30}
+Il repasse ton nom à l'encre, lettre par lettre, en tirant un peu la langue. Le mardi, les Coupe-Route partent avant l'aube. Ils reviennent le soir avec deux chariots, et sans se presser. | He goes over your name in ink, letter by letter, the tip of his tongue sticking out. On Tuesday the Roadcutters leave before dawn. They come back in the evening with two wagons, in no hurry.
+- . {iq 0} [Prendre l'argent.] | [Take the money.]
+= colonne_piege {&COLONN:=4; caps 600; xp 1400; karma 15; rep TR 20; rep CO 10}
+Il repasse ton nom à l'encre. Le mardi, trois de ses hommes attendent une caravane sur la route du nord, à l'endroit exact où la Confrérie change la garde. Théobald, lui, passe par le sud en sifflant. | He goes over your name in ink. On Tuesday three of his men wait for a caravan on the north road, at the exact spot where the Brotherhood changes the guard. Théobald, meanwhile, goes by the south road, whistling.
+- . {iq 0} [Prendre l'argent, sans sourire.] | [Take the money without smiling.]
+= colonne_faux {&COLONN:=5; rep RE -15}
+Il ne dit rien. Il gomme ton nom, il souffle sur les miettes de gomme, et il te rend la feuille. "Vous ne l'avez pas lue. Ou alors, vous l'avez écrite. Dans les deux cas, je ne peux pas m'en servir." Deux de ses hommes se sont rapprochés. "Partez pendant que c'est encore une question de papier." | He says nothing. He rubs out your name, blows on the eraser crumbs, and hands you back the sheet. "You didn't read it. Or else you wrote it. Either way, I can't use it." Two of his men have moved closer. "Go, while it's still a matter of paper."
+- . {iq 0} [Partir.] | [Leave.]
+= otage
+"Rémi. Page neuf." Il trouve la page. "Six cents dollars, quatre jours. Son père a signé d'une croix, il pleurait trop pour signer autrement. Vous venez payer ?" | "Rémi. Page nine." He finds the page. "Six hundred dollars, four days. His father signed with a cross, he was crying too much to sign any other way. Have you come to pay?"
+- otage_paie {c>=600; &RANPRI=0; caps -600} Voilà six cents dollars. | Here's six hundred dollars.
+- otage_paie {c>=300; &RANPRI=1; caps -300} Voilà trois cents dollars, comme convenu. | Here's three hundred dollars, as agreed.
+- otage_compte {&RANPRI=0; x((game_time / 864000) != &RANJOU)} Refaisons vos comptes. Il mange, ce garçon ? | Let's go over your sums. Does the boy eat?
+- retour {} Pas aujourd'hui. | Not today.
+= otage_compte
+Il fronce les sourcils, il tourne trois pages. "Il mange. Trois dollars par jour. Il est là depuis vingt jours. Et je l'ai gardé pour quatre de plus." Il te tend le crayon, ce qu'il ne fait jamais. "Allez-y. Sur six cents, il me reste combien ?" | He frowns, and turns three pages. "He eats. Three dollars a day. He's been here twenty days. And I'm keeping him for four more." He holds out the pencil to you, which he never does. "Go ahead. Out of six hundred, how much do I have left?"
+- otage_non {} Cinq cent quarante. | Five hundred and forty.
+- otage_oui {} Cinq cent vingt-huit. | Five hundred and twenty-eight.
+- otage_non {} Cinq cent quatre-vingt-huit. | Five hundred and eighty-eight.
+= otage_oui {&RANPRI:=1; xp 500}
+Il refait le calcul, deux fois. "Cinq cent vingt-huit. Et si le père ne paie pas, moins soixante-douze. Je suis en train de perdre de l'argent sur un enfant de caravanier." Il barre, il réécrit. "Trois cents, tout de suite, et vous l'emmenez avant le repas." | He redoes the sum, twice. "Five hundred and twenty-eight. And if the father doesn't pay, minus seventy-two. I'm losing money on a caravaneer's boy." He crosses out, and writes again. "Three hundred, right now, and you take him away before supper."
+- otage_paie {c>=300; caps -300} Marché conclu. | It's a deal.
+- . {iq 0} Je reviens avec l'argent. | I'll be back with the money.
+= otage_non {x&RANJOU:=today}
+Il reprend le crayon, très doucement. "Non", dit-il, avec une vraie tristesse. "Revenez demain. Je ne discute pas avec des gens qui arrondissent." | He takes back the pencil, very gently. "No," he says, with genuine sadness. "Come back tomorrow. I don't discuss business with people who round off."
+- . {iq 0} [Recompter en silence.] | [Count again in silence.]
+= otage_paie {&RANCON:=3; xp 900; karma 15; rep TR 10; rep RE 10}
+Il compte, il tamponne, et il siffle. On t'amène un grand garçon maigre, avec un trait de crayon sur le front : 600. Carmin humecte son pouce et l'efface. "Page neuf, soldée." | He counts, stamps, and whistles. They bring you a tall, skinny boy with pencil marks on his forehead: 600. Carmin wets his thumb and rubs it out. "Page nine, settled."
+- . {iq 0} Rentrez au Tribut, Rémi. | Go back to Tribute, Rémi.
+= orphelin {&RANCON:=6; xp 400}
+Il tourne la page neuf, il la relit, et il pose son crayon. "Personne. Colonne une : un fils. Colonne deux : rien." Il réfléchit. "Il mange trois dollars par jour. Prenez-le. Je ne fais pas de cadeau, c'est une dépense que j'arrête." | He turns to page nine, reads it over, and puts down his pencil. "Nobody. Column one: a son. Column two: nothing." He thinks about it. "He eats three dollars a day. Take him. It's not a gift, it's an expense I'm cutting."
+- . {iq 0} [Aller le lui dire.] | [Go and tell him.]
++ part3,part9,pacte
+- otage {&RANCON=1; &COLONN!=3} Vous gardez un jeune homme, Rémi. | You're holding a young man, Rémi.
+- orphelin {&RANCON=1; &COLONN=3} Le père de Rémi est mort. Qui paie, maintenant ? | Rémi's father is dead. Who pays now?

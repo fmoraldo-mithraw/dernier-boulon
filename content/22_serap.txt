@@ -9,6 +9,8 @@ Vous revoilà. J'ai augmenté tous les prix depuis votre dernier passage, pour v
 ? {$RAID=4; x((game_time / 864000) - global_var($RAIDJ) >= 1)} Vous revoilà. Les pillards du Péage sont passés, et ils m'ont laissé un reçu. C'est le premier papier de ma vie qu'on me donne sans me le faire payer. Je l'ai mis en vitrine. Il est à cent dollars, si ça vous intéresse. | Here you are again. The Tollhouse raiders came through, and they left me a receipt. It's the first piece of paper in my life that anybody gave me without making me pay for it. I put it in the window. It's a hundred dollars, if you're interested.
 % Et avec ceci ? | Will there be anything else?
 + accueil,retour
+- quete_s {&OFFICE=1; &QUESER=0} L'offrande, pour Dame Félicité. 60 $. | The offering, for Sister Felicity. $60.
+- caisse_s {&CAISSV=1; &INDSER=0} Une caisse est arrivée ouverte, dimanche. Vous vendez du sucre, vous. | A crate arrived open on Sunday. You sell sugar.
 - flacons {$FERDI=1; &BONFER=0} Un certain Ferdinand vous livre des remèdes, à vous aussi ? | Does a certain Ferdinand supply you with remedies too?
 - retour {barter 60} Montrez-moi ce que vous avez à vendre. | Show me what you've got for sale.
 - poincon {} Il y a un poinçon sur ce cuivre : "Dernier Boulon". | There's a hallmark on this copper: "Last Bolt".
@@ -30,8 +32,8 @@ Ca vient d'un abri, le 47. Une fois par mois, je leur écris un rapport : "Grati
 = rapport
 Vous voulez mon double ? Ce sera trois cents dollars. C'est un document historique, vous savez : il couvre vingt ans, et on n'y trouve pas un seul merci. | You want my copy? That'll be three hundred dollars. It's a historical document, you know: it covers twenty years, and there isn't a single thank you in it.
 - rapport_ok {c>=300; caps -300; give %RAPP 1; once 5 200} Voilà vos trois cents dollars. | Here's your three hundred dollars.
-~ rapport_ok2/rapport_non 14 -10 {} Donnez-le-moi, ou je dis merci. Très fort, et devant témoins. | Hand it over, or I'll say thank you. Very loudly. In front of witnesses.
-~ rapport_vol/vol_non 10 -15 {} [Le prendre discrètement sous le comptoir.] | [Slip it out from under the counter.]
+~ rapport_ok2/rapport_non 14 -30 {} Donnez-le-moi, ou je dis merci. Très fort, et devant témoins. | Hand it over, or I'll say thank you. Very loudly. In front of witnesses.
+~ rapport_vol/vol_non 10 -40 {} [Le prendre discrètement sous le comptoir.] | [Slip it out from under the counter.]
 - . {} Plus tard, peut-être. | Later.
 = rapport_ok
 C'est un plaisir de faire des affaires avec vous. Ne le prêtez à personne : ça se vend. | It's a pleasure doing business with you. Don't lend it to anybody: this sort of thing sells.
@@ -67,3 +69,17 @@ Ce monsieur ? Il est passé au printemps, pour nous vendre un remède contre la 
 = flacons2
 A qui voulez-vous que j'en parle ? Une semaine après, ces dames se battaient pour mon miel. Je l'ai passé de trois à onze dollars. Il replie le bon et le pousse vers toi. "Gardez-le. Il me gênait un peu, dans ce tiroir." | Who would I have told? A week later the ladies were fighting over my honey. I raised it from three dollars to eleven. He folds the slip and pushes it toward you. "Keep it. It was bothering me a little, in that drawer."
 - retour {iq 0} Il vous reste donc une conscience. | So you do have a conscience left.
+= quete_s
+"Mais je l'ai déjà donnée ! En nature. J'ai baissé le prix de l'encens." Il ouvre des mains de saint. Derrière lui, l'étiquette dit : "Encens, prix ancien 4 $, prix nouveau 9 $." | "But I already gave it! In kind. I lowered the price of incense." He opens his hands like a saint. Behind him, the label says: "Incense, old price $4, new price $9."
+- quete_s_ok {t1>=6} L'étiquette, derrière vous, dit le contraire. | The label behind you says the opposite.
+~ quete_s_ok/quete_s_non 15 -30 {} Alors j'emporte l'encens. Tout l'encens. | Then I'll take the incense. All of it.
+- . {} Je repasserai. | I'll be back.
+= quete_s_ok {&QUESER:=1; &QUETES+1; caps 60; xp 150}
+Il se retourne, il lit, et il a la politesse d'avoir l'air étonné. Les soixante dollars sortent de sa manche, déjà comptés. | He turns around, reads it, and has the courtesy to look surprised. The sixty dollars come out of his sleeve, already counted.
+- retour {iq 0} Le Ciel n'a rien vu. | Heaven didn't see a thing.
+= quete_s_non
+"Emportez, emportez !" Il t'aide même à charger. Au troisième carton, tu t'aperçois qu'ils sont vides. | "Take it, take it!" He even helps you load up. By the third box you notice that they're empty.
+- retour {iq 0} [Reposer les cartons.] | [Put the boxes back.]
+= caisse_s {&INDSER:=1}
+"Moi, voler une caisse ? Mais j'ai la clé ! Pourquoi j'irais forcer ce que je peux ouvrir ?" C'est vexant, mais c'est logique. "Je vais vous dire : dimanche, il manquait vingt kilos de sucre, et j'ai trouvé une marque de botte dans la farine. Avec des clous. Vous connaissez quelqu'un qui porte des clous, ici ? On marche sur du pavé, nous." | "Me, steal a crate? But I've got the key! Why would I force what I can open?" It's annoying, but it's logical. "I'll tell you this: on Sunday forty pounds of sugar were missing, and I found a boot print in the flour. With hobnails. Do you know anybody who wears hobnails, here? We walk on paving stones."
+- retour {iq 0} Des clous. C'est noté. | Hobnails. Noted.

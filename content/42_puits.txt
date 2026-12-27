@@ -68,12 +68,12 @@ Je le tiens toujours, vous voyez, et je change de main quand j'en peux plus, c'e
 - pair {&MILLE=1} C'est le millième. Donc il est pair. | It's the thousandth. So it's even.
 - impair {&MILLE=1} C'est le mille et unième. Donc il est impair. | It's the thousand and first. So it's odd.
 + accueil
-- secret {t1>=6; &AVOUE=0} Je crois que vous n'avez jamais éternué, à six cent quarante. | I don't think you ever sneezed, at six hundred and forty.
+- secret {t1>=6; &AVOUE=0} Je crois que vous n'avez jamais éternué. | I don't think you ever sneezed.
 + retour
-- secret {t1>=6; &AVOUE=0} Je repense à cet éternuement. Je crois qu'il n'a jamais eu lieu. | I've been thinking about that sneeze. I don't think it ever happened.
+- secret {t1>=6; &AVOUE=0} Cet éternuement, il a vraiment eu lieu ? | That sneeze, did it really happen?
 + accueil,retour
 - bois {&MILLE=1} [Lui prendre le seau et le boire.] | [Take the bucket from her and drink it.]
-~ renverse/renverse_non 12 0 {&MILLE=1} Reversez-le dans le puits. Un seau qu'on rend, ça ne compte pas. | Pour it back in the well. A bucket that goes back doesn't count.
+~ renverse/renverse_non 12 0 {&MILLE=1} Reversez-le. Un seau rendu, ça ne compte pas. | Pour it back in the well. A bucket that goes back doesn't count.
 - . {} Tenez bon. | Hang in there.
 = pair {&MILLE:=2; xp 200}
 "Pair !" Elle tend le seau par-dessus la clôture, à droite. A gauche, dix-neuf pierres se lèvent, puis elles redescendent, parce que le prochain seau sera pour eux. "Mille. Dix-neuf ans, et ça tombe sur un chiffre rond. Maintenant, je peux mourir." Elle attend un peu. Comme il ne se passe rien, elle remonte un autre seau. | "Even!" She holds the bucket out over the fence, to the right. On the left nineteen stones go up, then come down again, because the next bucket will be for them. "A thousand. Nineteen years, and it comes out to a round number. I can die now." She waits a little. Since nothing happens, she hauls up another bucket.
@@ -94,7 +94,7 @@ Le reverser ? De l'eau déjà tirée ? Mais elle a vu le jour, cette eau, on ne 
 = fini
 Je compte, je compte, ne me parlez pas, enfin si, parlez-moi, ça me tient compagnie, mais ne me dites surtout pas de chiffre, parce que la dernière fois que j'ai eu un doute, ça a duré dix-neuf ans. Dites donc, votre veste est mal boutonnée. | I'm counting, I'm counting, don't talk to me, well yes, do talk to me, it keeps me company, but whatever you do don't tell me any numbers, because the last time I had a doubt, it lasted nineteen years. Say, your jacket's buttoned wrong.
 ? {&MILLE=4} Vous avez bu le millième, ou le mille et unième, on ne le saura jamais, puisque vous l'avez bu. Alors j'ai tout repris à partir de vous. Vous êtes le zéro. Ne le prenez pas mal, il en faut un, mais ne revenez pas trop souvent, vous allez me fausser tout le reste. | You drank the thousandth, or the thousand and first, we'll never know, since you drank it. So I started all over again from you. You're the zero. Don't take it badly, there has to be one, but don't come back too often, you'll throw off all the rest.
-- secret {t1>=6; &AVOUE=0} Je repense à cet éternuement. Je crois qu'il n'a jamais eu lieu. | I've been thinking about that sneeze. I don't think it ever happened.
+- secret {t1>=6; &AVOUE=0} Cet éternuement, il a vraiment eu lieu ? | That sneeze, did it really happen?
 - . {} Continuez à bien compter. | Keep up the good counting.
 = secret {&AVOUE:=1; xp 300}
 Elle s'arrête de parler. Tu n'aurais pas cru que c'était possible. "Il y avait un petit, chez les Impairs, qui avait la fièvre. C'était le tour d'un seau pair, et je l'ai porté en face quand même. Deux fois. Après, il a bien fallu que j'aie éternué, sinon les comptes ne tombaient plus juste." Elle change de bras. "Il a dix-neuf ans, maintenant. Il me jette des pierres, et il vise très bien." | She stops talking. You wouldn't have thought it was possible. "There was a little boy, on the Odd side, who had a fever. It was an even bucket's turn, and I carried it across anyway. Twice. Afterward, I had to have sneezed, or else the count wouldn't have come out right." She switches arms. "He's nineteen now. He throws stones at me, and he aims very well."

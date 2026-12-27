@@ -38,8 +38,15 @@ Passer devant un mort ? Et l'ordre, qu'est-ce que vous en faites ? Nous n'avons 
 La poignée ? Essayer la POIGNEE ? Mais voyons, c'est exactement ce que ferait quelqu'un qui ne mérite pas ! | The handle? Try the HANDLE? But that's exactly what somebody who isn't deserving would do!
 - ouvre {$FILA:=2; xp 300} [Aller tourner la poignée devant elle.] | [Walk over and turn the handle in front of her.]
 - retour {} Faites comme si je n'avais rien dit. | Pretend I didn't say anything.
+= etiquette {&SUCOUV:=1; xp 300}
+Il y a une étiquette cousue dans l'ourlet : "Bonne-Entente. Lot 2. Ne pas laver." Ca sent la menthe, et, en dessous, autre chose, qui te pique les yeux. Dame Charité devrait savoir d'où viennent ses cadeaux. | There's a label sewn into the hem: "Harmony. Batch 2. Do not wash." It smells of mint and, underneath, of something else that stings your eyes. Sister Charity ought to know where her gifts come from.
+- . {iq 0} [Reposer la couverture, du bout des doigts.] | [Put the blanket back, with your fingertips.]
+= etiq_non
+Elle est douce, elle est épaisse, elle sent la menthe. C'est une couverture. | It's soft, it's thick, it smells of mint. It's a blanket.
+- . {iq 0} [La reposer.] | [Put it back.]
 = ouvre
 La porte s'ouvre. Elle n'a jamais été fermée à clé. Agathe regarde les caisses empilées, puis la file, et tu la vois compter ses onze ans. "Refermez cette porte, vite ! S'ils voient qu'elle était ouverte, ils vont comprendre qu'on aurait pu entrer dès le premier jour." | The door opens. It was never locked. Agathe looks at the stacked crates, then at the line, and you see her counting up her eleven years. "Shut that door, quick! If they see it was open, they'll realize we could have walked in on the very first day."
+~ etiquette/etiq_non 6 0 {&SUCOUV=0} [Retourner une couverture et sentir l'étiquette avant d'appeler les autres.] | [Turn over a blanket and smell the label before calling the others.]
 - cri {$FILA:=3; xp 400; karma 15; rep NY 20; rep PR -10} [Crier à toute la file que c'est ouvert.] | [Shout to the whole line that it's open.]
 - silence {$FILA:=4; xp 200; karma -5; rep NY -25; caps 60} Et si je me tais, ça vaut combien ? | And if I keep quiet, what's it worth?
 - . {} [Refermer la porte, sans rien dire.] | [Shut the door and say nothing.]
@@ -159,11 +166,13 @@ Elle enlève ses gants, elle regarde ses mains, et elle les remet. "Le monsieur 
 Je m'appelle Barnabé. Ca fait trois ans que les dames de Providence me donnent un savon par semaine. Je les ai tous gardés, et j'en ai fait un mur, contre le vent. Et puis un matin, j'en ai essayé un. Personne ne m'avait prévenu que c'était seulement symbolique. | My name's Barnabé. For three years the ladies of Providence have been giving me one bar of soap a week. I kept them all, and I made a wall out of them, against the wind. And then one morning I tried one. Nobody had warned me that it was only symbolic.
 = retour
 Les dames ne viennent plus me voir, depuis que je suis propre. On m'a expliqué que ça me donnait l'air ingrat. | The ladies don't come to see me anymore, since I've been clean. They explained to me that it makes me look ungrateful.
+? {&CAISSV=5} Ils m'ont repris la couverture, et puis les bottes, pour le sucre. J'ai demandé si je pouvais au moins goûter, vu que j'avais payé. | They took back my blanket, and then my boots, over the sugar. I asked if I could at least have a taste, seeing as I'd paid for it.
 ? {x((global_var($MANNE) >= 3 and ((game_time / 864000) - global_var($MANNEJ)) >= 2) or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)} Il n'y a plus de savon à Providence, et moi, j'en ai tout un mur. Hier, Dame Charité est venue m'en demander un, très poliment. Je lui ai répondu : pas encore. | There's no soap left in Providence, and me, I've got a whole wall of it. Yesterday Sister Charity came and asked me for a bar, very politely. I told her: not yet.
 ? {$SAVO=2} Je me mets une couche de boue le samedi soir, et je fais une retouche avant l'office. Ces dames pleurent très bien. J'ai quand même gardé un savon neuf sous ma paillasse. Le dimanche soir, quand elles sont parties, je le sors et je le sens. | I put on one coat of mud on Saturday night, and I touch it up before the service. The ladies cry beautifully. All the same, I've kept one new bar of soap under my mattress. On Sunday night, when they're gone, I take it out and smell it.
 ? {$FILA=3} Depuis qu'ils ont vidé la Réserve, tout le monde a du savon, et personne ne sait quoi en faire. Il y en a un qui a mordu dedans. Alors le matin, je leur montre comment on s'en sert. C'est la première fois que c'est moi qui donne quelque chose. | Since they emptied the storehouse, everybody's got soap, and nobody knows what to do with it. One of them took a bite out of his. So in the mornings I show them how it's used. It's the first time I'm the one giving something.
 % Oui ? Allez-y, c'est l'heure creuse. | Yes? Go on, it's the slow part of the day.
 + accueil,retour
+- caisse_b {&CAISSV=1; &INDBAR=0} On vous accuse d'avoir pris du sucre. | You're being accused of taking some sugar.
 - charite {$SAVO=1} Dame Charité voudrait que vous vous salissiez un peu. | Sister Charity would like you to get a little dirty.
 - . {} Je vous laisse à vos savons. | I'll leave you to your soap.
 = charite
@@ -186,10 +195,12 @@ Travailler ? Parce qu'on a le droit ? ... Personne ne m'en avait jamais parlé. 
 - travail2 {} N'en parlez pas à Dame Charité. | Don't tell Sister Charity about it.
 = affaire
 La prochaine séance est à midi. Mais ne restez pas au premier rang, s'il vous plaît, sauf si vous avez payé le premier rang. | The next show's at noon. But don't stand in the front row, please, unless you've paid for the front row.
+? {&CAISSV=5} Ils m'ont repris la couverture, et puis les bottes, pour le sucre. J'ai demandé si je pouvais au moins goûter, vu que j'avais payé. | They took back my blanket, and then my boots, over the sugar. I asked if I could at least have a taste, seeing as I'd paid for it.
 - . {} Bravo, maître. | Bravo, maestro.
 - affaire2 {} Et vos deux figurants, ils s'en sortent ? | And your two extras, how are they doing?
 = parti
 Je fais mes adieux à tout le monde, et demain, je commence à l'usine. Il paraît que de temps en temps, on y perd un doigt. Un doigt, vous vous rendez compte ? Jamais ces dames ne m'auraient laissé perdre quelque chose tout seul. | I'm saying goodbye to everybody, and tomorrow I start at the factory. They say people lose a finger there now and then. A finger, can you imagine? Those ladies would never have let me lose anything all by myself.
+? {&CAISSV=5} Ils m'ont repris la couverture, et puis les bottes, pour le sucre. J'ai demandé si je pouvais au moins goûter, vu que j'avais payé. | They took back my blanket, and then my boots, over the sugar. I asked if I could at least have a taste, seeing as I'd paid for it.
 - . {} Bonne chance, Barnabé. | Good luck, Barnabé.
 - . {} Gardez vos dix doigts, si vous pouvez. | Keep all ten of them, if you can.
 + accueil
@@ -216,3 +227,8 @@ Le petit est très bon, il pleure pour de vrai, il a perdu ses parents. L'autre 
 = moi2
 Il le répète deux fois tout bas, pour ne pas l'abîmer. "Une dame m'a dit le sien, un jour. Mais elle parlait à quelqu'un derrière moi." | He repeats it twice under his breath, so as not to damage it. "One of the ladies told me hers, once. But she was talking to somebody behind me."
 - retour {iq 0} Enchanté<^e>, Barnabé. | Pleased to meet you, Barnabé.
+= caisse_b {&INDBAR:=1}
+"Du sucre ? J'ai pas de dents !" Il te les montre, enfin, il te montre l'endroit. "Par contre, je dors dehors, moi, alors je vois. Le dimanche, avant l'aube, il y a un chariot sans lanterne qui part vers le Péage. Et celui qui le pousse, il dit bonsoir aux policiers. Et ils lui répondent : bonsoir, brigadier." | "Sugar? I've got no teeth!" He shows you, or rather he shows you where they used to be. "But I sleep outside, so I see things. On Sundays, before dawn, there's a cart with no lantern that leaves for the Tollhouse. And the one pushing it says good evening to the policemen. And they answer: good evening, Sergeant."
+- retour {iq 0} Gardez cette couverture au chaud. | Keep that blanket warm.
++ affaire,parti
+- caisse_b {&CAISSV=1; &INDBAR=0} On vous accuse d'avoir pris du sucre. | You're being accused of taking some sugar.

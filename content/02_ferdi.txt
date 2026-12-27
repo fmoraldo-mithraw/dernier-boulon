@@ -32,17 +32,17 @@ Je le revends à des gens qui paient bien, justement pour que personne leur dema
 ? {x(global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)} J'en achète encore, par habitude, mais mes meilleurs clients ont fermé boutique. Ils payaient bien, justement pour que personne leur demande ce qu'ils en faisaient. Moi, j'ai jamais demandé, et maintenant, j'ai trois sacs de cuivre sur les bras. | I still buy it, out of habit, but my best customers have closed up shop. They paid well, precisely so nobody would ask what they did with it. I never asked, and now I'm stuck with three sacks of copper.
 = remede
 D'un laboratoire. Un laboratoire très propre, et très loin d'ici, tu peux pas connaître. Tiens, tu as vu comme il fait beau, aujourd'hui ? | From a laboratory. A very clean laboratory, and very far from here, you wouldn't know it. Say, have you seen what lovely weather we're having today?
-- aveu {t1>=7; xp 75} Il y a écrit "Abri 47" sur l'étiquette, et la colle est encore fraîche. | It says "Vault 47" on the label, and the glue is still wet.
+- aveu {t1>=7; xp 75} L'étiquette dit "Abri 47", et la colle est fraîche. | It says "Vault 47" on the label, and the glue is still wet.
 - aveu {&BONFER=1; xp 200} [Lui montrer le bon de livraison.] | [Show him the delivery slip.]
-~ aveu/niet 14 -10 {x(&TOUXJO >= 1 or global_var($JOS) >= 1)} Josette tousse, et tu as justement le remède qu'il lui faut. | Josette coughs, and you just happen to have the cure.
-~ aveu/niet 7 0 {} [Sentir le flacon.] Ce remède soigne une toux qu'on n'attrape pas dehors. | [Sniff the bottle.] This remedy treats a cough nobody catches outdoors.
-- aveu {t0>=8} [Le soulever par le col.] Où se trouve ce laboratoire, exactement ? | [Lift him up by the collar.] Where is this laboratory, exactly?
+~ aveu/niet 14 -10 {x(&TOUXJO >= 1 or global_var($JOS) >= 1)} Josette tousse, et tu as justement son remède. | Josette coughs, and you just happen to have the cure.
+~ aveu/niet 7 0 {} [Sentir le flacon.] Cette toux-là ne s'attrape pas dehors. | [Sniff the bottle.] This remedy treats a cough nobody catches outdoors.
+- aveu {t0>=8} [Le soulever par le col.] Où est ce laboratoire ? | [Lift him up by the collar.] Where is this laboratory, exactly?
 + metier
 - retour {} Je recompterai mes dollars en partant. | I'll count my dollars again on the way out.
 + cuivre
 - retour {} Alors je n'ai rien demandé. | Then I didn't ask.
 + remede
-- retour {} Très beau, oui. Tu transpires, d'ailleurs. | Lovely, yes. You're sweating, by the way.
+- retour {} Très beau, oui. Tu transpires. | Lovely, yes. You're sweating, by the way.
 + metier,cuivre,remede
 - . {} Au revoir, Ferdinand. | Goodbye.
 = niet

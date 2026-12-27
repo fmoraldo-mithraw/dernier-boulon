@@ -11,17 +11,22 @@ Vous venez pour le gris ? Il en reste, servez-vous. De toute façon, il en reste
 ? {x(global_var($PROG) == 12 or global_var($PROG) == 16)} Vous venez pour le gris ? Il en reste. Il n'y a plus de vote, alors il n'y a plus de frites non plus. Hier, quelqu'un a retrouvé un vieux bulletin, et il a lu la question pour la première fois. Il est resté longtemps devant son assiette. | Here for the gray? There's some left. There's no more vote, so there are no more french fries either. Yesterday somebody found an old ballot, and he read the question for the first time. He sat in front of his plate for a long time.
 % Hein ? Attendez, il faut que je remue, sinon ça durcit. ... Voilà, allez-y, je vous écoute. | Hm? Hang on, I have to stir, otherwise it sets. ... There, go ahead, I'm listening.
 + accueil,retour
+- insp_plat {&INSPEC=1; &INSPAU=0; &INSERR<2} Inspection générale. Servez-moi le plat du jour. | General inspection. Serve me today's special.
 - contrat {$CUISINE=1; &LIVRAI=1; $CUISINE:=2; caps 250; xp 450} J'ai mieux que trois brochettes : quelqu'un qui en cuisine. | I've got better than three skewers: somebody who makes them.
 - demande {$CUISINE=0} Vous n'avez jamais servi de la vraie nourriture ? | You've never served any real food?
 - rappel {$CUISINE=1} Qu'est-ce que vous m'aviez commandé, déjà ? | What was it you ordered from me again?
 - livre {$CUISINE=1; $IGUA!=2; $IGUA!=3; $IGUA!=4; i81>=3; take 81 3} Voilà trois iguanes en brochette. Ils sont encore tièdes. | Here are three iguanas on a stick. They're still warm.
 - raymond {$CUISINE=1; x(global_var($IGUA) >= 2 and global_var($IGUA) <= 4); i81>=3; take 81 3} Voilà trois brochettes. [Ne pas lui dire qui il y a dedans.] | Here are three skewers. [Don't tell him who's in them.]
 ~ rat/rat_non 14 10 {$CUISINE=1; $RATS>=2} J'ai de l'iguane des profondeurs. [Lui vendre des rats de la cave.] | I have deep-cave iguana. [Sell him the rats from the cellar.]
-- frites {$PROG<11} Vous faites du gris tous les jours de l'année ? | You make gray every day of the year?
-- gris {} Il y a quoi, dans le gris ? | What's in the gray?
++ retour
+- frites {$PROG<11; &SUFRIT=0} Vous faites du gris tous les jours de l'année ? | You make gray every day of the year?
++ accueil,retour
++ retour
+- gris {&SUGRIS=0} Il y a quoi, dans le gris ? | What's in the gray?
++ accueil,retour
 - pause {&VALID=1; &SALLE=0; $PROG<12} Il faudrait que la salle d'écoute se vide dix minutes. | I need the listening room to empty out for ten minutes.
 - . {} Je crois que je n'ai plus faim. | I don't think I'm hungry anymore.
-= gris
+= gris {&SUGRIS:=1}
 Du beige, surtout. Pour le reste, la recette était dans la moitié du livre qu'ils ont mangée. | Beige, mostly. As for the rest, the recipe was in the half of the book they ate.
 - retour {} Je ne poserai plus de questions sur le gris. | I won't ask any more questions about the gray.
 - gris_beige {} Et le beige, il vient d'où ? | And where does the beige come from?
@@ -38,7 +43,7 @@ Il regarde à gauche, puis à droite. "De la viande, vous voulez dire ? Je n'en 
 Pour tout l'abri, évidemment ! Mais avec trois brochettes pour quarante-trois personnes, il faudra bien choisir, alors je servirai les plus méritants. J'ai fixé le mérite à cinquante dollars la bouchée. | For the whole Vault, naturally! But with three skewers for forty-three people, choices will have to be made, so I'll serve the most deserving. I've set the price of merit at fifty dollars a bite.
 - . {$CUISINE:=1} Je vais vous trouver ça. | I'll find you some.
 - retour {iq 0} Ce sera sans moi. | Count me out.
-= frites
+= frites {&SUFRIT:=1}
 Tous, sauf un. Une fois par an, on vote pour savoir si on continue le programme, et ce jour-là, la dirigeante me fait servir des frites. Les gens votent oui sans réfléchir, la bouche pleine. Une année, je suis tombé en panne d'huile, et ils ont failli lire la question. | Every day but one. Once a year we vote on whether to continue the Program, and that day the Overseer has me serve french fries. People vote yes without thinking, with their mouths full. One year I ran out of oil, and they nearly read the question.
 - q1 {} Et le reste de l'année ? | And the rest of the year?
 - frites_q {} Et cette question, elle dit quoi ? | And what does the question say?
@@ -115,3 +120,16 @@ Il a déjà la réponse, un doigt dans la sauce. "A réchauffer. C'est un métie
 Du gris. Le lundi, je le fais un peu plus foncé, pour que les gens sachent quel jour on est. Sinon, ils perdent le compte. | Gray. On Mondays I make it a little darker, so people know what day it is. Otherwise they lose count.
 - retour {} Donc aujourd'hui, on n'est pas lundi. | So today isn't Monday.
 - . {} Je reviendrai un lundi, pour voir. | I'll come back on a Monday, to see.
+= insp_plat {&INSPAU:=1}
+Il laisse tomber sa louche. "L'ins... Le jour même ? Mais j'ai rien mis de côté !" Il te sert une assiette de gris en faisant une petite fleur avec le bord de la cuillère, et il attend, les mains jointes. | He drops his ladle. "The ins... Today of all days? But I haven't kept anything aside!" He serves you a plate of gray, making a little flower with the edge of the spoon, and waits, hands clasped.
+- insp_bon {} [Goûter, et ne rien montrer.] C'est noté. | [Taste it, and show nothing.] Noted.
+- insp_mal {} Merci, c'est très gentil. | Thank you, that's very kind.
+- insp_mal {} Ca manque de sel. | It needs salt.
+= insp_bon {xp 200}
+"C'est noté", répète-t-il, blanc comme un linge. "Mon maître m'en avait parlé. Il disait : le jour où il viendra, il ne dira rien, et c'est comme ça que tu sauras." Il efface la petite fleur avec le doigt, au cas où elle ne serait pas réglementaire. | "Noted," he repeats, white as a sheet. "My master told me about it. He used to say: the day he comes, he won't say a word, and that's how you'll know." He rubs out the little flower with his finger, in case it's against regulations.
+- . {iq 0} [Sortir sans un mot.] | [Leave without a word.]
+= insp_mal {&INSERR+1}
+Il te regarde avec un bon sourire, et quelque chose s'éteint dans ses yeux. "Vous êtes pas inspecteur, vous. Vous êtes bien trop aimable." Il reprend l'assiette, et il regarde vers le couloir, là où se trouve l'interphone. | He looks at you with a kind smile, and something goes out in his eyes. "You're no inspector. You talk to people." He takes the plate back, and glances toward the corridor, where the intercom is.
+- . {iq 0} [Partir avant qu'il décroche.] | [Leave before he picks it up.]
++ bouton,apres
+- insp_plat {&INSPEC=1; &INSPAU=0; &INSERR<2} Inspection générale. Servez-moi le plat du jour. | General inspection. Serve me today's special.

@@ -18,6 +18,10 @@ Vous voyez, je n'ai pas bougé depuis la dernière fois. A mon âge, on appelle 
 ? {$LITS=5} Soixante goules m'ont remis leur formulaire d'admission, et je n'y ai pas trouvé une seule faute. Quand je leur ai fait des compliments, on m'a expliqué qu'elles avaient commencé à le remplir en 2077, dans la file d'attente. | Sixty ghouls handed me their admission forms, and I couldn't find a single mistake. When I complimented them, I was told they'd started filling them in back in 2077, while waiting in line.
 % Vous vouliez autre chose ? Prenez tout votre temps. Il ne m'en reste plus beaucoup, mais je n'en fais rien, alors autant vous le prêter. | Did you want something else? Take all the time you like. I don't have much left, but I'm not using it, so I may as well lend it to you.
 + accueil,retour
+- insp {&INSPEC=0; $PROG<12} Et le siège, il ne contrôle jamais ce que vous faites ici ? | And headquarters, don't they ever check on what you do here?
+- insp_lire {&INSPEC=1} Relisez-moi ce que doit savoir un inspecteur. | Read me again what an inspector has to know.
+- insp_bilan {&INSPEC=1; &INSPAU=1; &INSBRU=1; &INSCOR=1} L'inspection est terminée. | The inspection is over.
+- insp_rate {&INSPEC=1; &INSERR>=2} Je crois qu'on m'a reconnu<^e>. | I think they saw through me.
 - tampons {x((global_var($IRIS) == 1 and &PARENT == 1) or (&ACCRE == 1 and &LETTRE == 0 and &ORDREC >= 1) or (&SUTAMP == 1 and &RECLAM == 1 and &TAMPON == 0) or global_var($DIVORCE) == 1)} Vous avez bien un tampon officiel, ici ? | You do have an official stamp here, don't you?
 + accueil
 - comite {} Il y a un comité d'éthique, dans cet abri ? | There's an ethics committee in this Vault?
@@ -250,3 +254,44 @@ J'aurais pu, oui. Il y a cinquante ans que je dis que c'est à cause des feuille
 "On m'a fait signer la circulaire : il est interdit de vous adresser la parole. J'ai signé, bien sûr, je signe tout." Il sort un formulaire du tiroir et il le remplit de mémoire. "Seulement, le comité d'éthique peut demander un arrêt technique du réacteur, pour inspection. En cent soixante ans, personne ne l'a jamais fait. Bruno ne vous parlera pas, mais il obéira au papier." | "They had me sign the memo: nobody is allowed to speak to you. I signed it, of course, I sign everything." He takes a form out of the drawer and fills it in from memory. "However, the Ethics Committee may request a technical shutdown of the reactor, for inspection. In a hundred and sixty years, nobody ever has. Bruno won't talk to you, but he'll obey the paper."
 - retour {} Vous risquez gros, Auguste. | You're taking a big risk, Auguste.
 - . {iq 0} Merci. Je ferai vite. | Thank you. I'll be quick.
+= insp
+Une inspection générale est inscrite au calendrier : le 24 octobre 2077, à neuf heures. L'inspecteur a du retard. Et tant qu'elle n'a pas eu lieu, le règlement nous interdit de changer quoi que ce soit au niveau 3, même une ampoule. Il y en a trente et une de grillées. Il te regarde par-dessus ses lunettes. "Personne n'a jamais vu cet inspecteur. Vous non plus, personne ne vous a jamais vu<^e>." | A general inspection is on the calendar: October 24, 2077, at nine o'clock. The inspector is running late. And until it has taken place, the regulations forbid us to change anything on level 3, not even a light bulb. Thirty-one of them have burned out. He looks at you over his glasses. "Nobody has ever seen this inspector. Nobody has ever seen you either."
+- insp_oui {} J'ai cent soixante-quatre ans de retard. Par quoi je commence ? | I'm a hundred and sixty-four years late. Where do I start?
+- insp_non {} Vous voulez que je me fasse passer pour quelqu'un de Vault-Tec ? | You want me to pass myself off as somebody from Vault-Tec?
+= insp_non
+Je ne vous demande rien, je suis le comité d'éthique. Je constate seulement que l'inspecteur est attendu, que vous êtes là, et que le règlement ne prévoit pas de comparer les deux. | I'm not asking you for anything, I'm the ethics committee. I merely observe that the inspector is expected, that you are here, and that the regulations make no provision for comparing the two.
+- insp_oui {} Alors apprenez-moi mon métier. | Then teach me my job.
+- . {} Trouvez quelqu'un d'autre. | Find somebody else.
+= insp_oui {&INSPEC:=1}
+Il ouvre un manuel qui craque comme du pain. "Retenez bien, je ne vous accompagnerai pas. Un : la marge réglementaire est de quatre centimètres, en tout, pour tout. Deux : un inspecteur ne remercie jamais, il note. Trois : si l'on vous parle du formulaire 12-C, c'est un piège, il n'existe pas. Voyez Paulin aux cuisines, Bruno au réacteur, et le docteur Corbin. Deux erreurs, et ils préviendront la dirigeante." | He opens a manual that crackles like bread. "Remember this, I won't be coming with you. One: the regulation margin is four centimeters, for everything, everywhere. Two: an inspector never says thank you, he makes a note. Three: if anybody mentions form 12-C, it's a trap, it doesn't exist. See Paulin in the kitchens, Bruno at the reactor, and Doctor Corbin. Two mistakes, and they'll warn the Overseer."
+- retour {iq 0} C'est noté. | Noted.
+= insp_lire
+"Quatre centimètres de marge. On ne remercie pas, on note. Et le 12-C n'existe pas." Il referme le manuel. "Paulin, Bruno, Corbin. Et tenez-vous plus droit que ça, vous venez de loin." | "Four centimeters of margin. You don't say thank you, you make a note. And 12-C doesn't exist." He closes the manual. "Paulin, Bruno, Corbin. And stand up straighter than that, you've come a long way."
+- retour {iq 0} [Se redresser.] | [Straighten up.]
+= insp_rate {&INSPEC:=9; rep AB -15}
+Oui, on me l'a dit. La dirigeante a fait afficher votre portrait, avec la mention "faux", et l'inspection est repoussée à une date ultérieure. Ne soyez pas triste. L'autre inspecteur, le vrai, n'aurait sans doute pas fait mieux : il n'avait pas de manuel non plus. | Yes, so I was told. The Overseer has had your picture put up, marked "fake," and the inspection is postponed to a later date. Don't be sad. The other inspector, the real one, probably wouldn't have done any better: he didn't have a manual either.
+- retour {iq 0} Tant pis pour les ampoules. | Too bad about the light bulbs.
+= insp_bilan
+Il sort un tampon neuf de sa boîte d'origine. "Il me faut votre conclusion. Conforme, et l'abri continue comme avant, avec des ampoules. Ou alors, vous signalez des postes inutiles, et le règlement les reclasse en surface. C'est une case à cocher. Je n'ai jamais su ce que ça voulait dire, reclasser en surface." | He takes a brand-new stamp out of its original box. "I need your conclusion. Compliant, and the Vault goes on as before, with light bulbs. Or else you report redundant positions, and the regulations reassign them to the surface. It's a box to check. I've never known what that meant, reassign to the surface."
+- insp_ok {&INSPEC:=3} Conforme. Changez vos ampoules. | Compliant. Change your light bulbs.
+- insp_dur {&INSPEC:=4} Trois postes sont inutiles. Je coche la case. | Three positions are redundant. I'm checking the box.
+- insp_vrai {&INSPEC:=5} Ecrivez que l'inspecteur n'est jamais venu, et que personne ne viendra. | Write that the inspector never came, and that nobody is coming.
+= insp_ok {xp 1500; rep AB 25}
+Il tamponne, il souffle sur l'encre, et on entend quelqu'un courir dans le couloir avec un escabeau. "Conforme... Le docteur Corbin sera soulagé. Il attendait cette signature pour prolonger tous ses protocoles. Ils sont renouvelés d'office jusqu'à la prochaine inspection, dans cent soixante-quatre ans." | He stamps it, blows on the ink, and somebody can be heard running down the corridor with a stepladder. "Compliant... Doctor Corbin will be relieved. He was waiting for this signature to extend all his protocols. They're renewed automatically until the next inspection, in a hundred and sixty-four years."
+- retour {iq 0} Vous auriez pu me le dire avant. | You could have told me before.
+= insp_dur {xp 1200; rep AB -10; karma -10}
+Il coche la case avec application. "Trois postes... Je vais chercher les noms. Ils auront une valise, une gourde, et une lettre de remerciement." Il hésite. "Ils ne sont jamais sortis, vous savez. Est-ce qu'il faut leur dire, pour le soleil ?" | He checks the box with great care. "Three positions... I'll go and find the names. They'll each get a suitcase, a canteen, and a letter of thanks." He hesitates. "They've never been outside, you know. Should somebody tell them about the sun?"
+- insp_soleil {} Dites-leur de sortir la nuit, et d'aller aux Rivets. Demandez Bertille. | Tell them to go out at night, and head for the Rivets. Ask for Bertille.
+- . {iq 0} C'est écrit dans le règlement ? | Is it in the regulations?
+= insp_soleil {&INSOLE:=1; karma 10; xp 300}
+"La nuit, les Rivets, Bertille." Il l'écrit trois fois, sur trois papiers, et il ajoute à la main, sous la lettre de remerciement : "Mettez un chapeau." C'est la première phrase utile que ce comité ait produite. | "At night, the Rivets, Bertille." He writes it three times, on three pieces of paper, and adds by hand, under the letter of thanks: "Wear a hat." It's the first useful sentence this committee has ever produced.
+- retour {iq 0} Le comité a du coeur. | The committee has a heart.
+= insp_vrai {xp 1500; karma 10; rep AB 5}
+Il écrit la phrase, il la relit, et il reste longtemps la plume en l'air. "Personne ne viendra. Alors... on peut changer les ampoules nous-mêmes ?" Il se lève. Dans le couloir, tu l'entends arrêter les gens un par un pour le leur dire tout bas, comme on annonce une grossesse. | He writes the sentence, reads it over, and sits for a long time with his pen in the air. "Nobody is coming. So... we can change the light bulbs ourselves?" He gets up. In the corridor you can hear him stopping people one by one to tell them in a whisper, the way you announce a pregnancy.
+- . {iq 0} [Le laisser l'annoncer.] | [Let him break the news.]
++ apres
+- insp {&INSPEC=0; $PROG<12} Et le siège, il ne contrôle jamais ce que vous faites ici ? | And headquarters, don't they ever check on what you do here?
+- insp_lire {&INSPEC=1} Relisez-moi ce que doit savoir un inspecteur. | Read me again what an inspector has to know.
+- insp_bilan {&INSPEC=1; &INSPAU=1; &INSBRU=1; &INSCOR=1} L'inspection est terminée. | The inspection is over.
+- insp_rate {&INSPEC=1; &INSERR>=2} Je crois qu'on m'a reconnu<^e>. | I think they saw through me.
+- reacteur {&BANAB=1; &TECH=0; $PROG<12} Plus personne ne me parle, dans cet abri. Il me faudrait le réacteur en veille. | Nobody in this Vault will talk to me anymore. I need the reactor on standby.

@@ -13,6 +13,8 @@ Zéro est un nombre pair... Dites-moi, qui vous envoie, au juste ? | Zero is an 
 - . {} Zéro personne. | Zero people.
 = retour
 Vous revoilà. Je veux bien vous écouter, mais d'une seule oreille. Avec les deux, ça ferait un nombre pair. | You again. I'm willing to listen to you, but with one ear only. With both, that would make an even number.
+? {&ECMAIT=1} Le maître a brûlé. C'est un accident, tout le monde te le dira, des deux côtés, avec les mêmes mots. Il avait appris aux petits que un et un, ça fait deux. Un impair, plus un impair. Tu comprends ? Ils sont rentrés le raconter à table. | The teacher burned down. It was an accident, everybody will tell you so, on both sides, in the very same words. It had taught the little ones that one and one make two. An odd, plus an odd. You see? They came home and told it over dinner.
+? {&RELIQU=3} On a un maître d'école ! C'est un écran, il n'est ni pair ni impair, j'ai vérifié, il y a une prise mais on ne sait pas combien de trous. Les petits l'adorent. Ils comptent tout, maintenant. C'est fatigant. | We've got a schoolteacher! It's a screen, it's neither even nor odd, I checked, there's a plug but nobody knows how many prongs. The little ones love it. They count everything now. It's exhausting.
 ? {&CORDES=3} Casimir avait sept enfants. C'est un nombre impair, et il en était très fier. Je suis allé leur porter un gâteau, et une fois devant la porte, je n'ai pas su quoi leur dire. C'est très désagréable, de ne pas savoir quoi dire. | Casimir had seven children. That's an odd number, and he was very proud of it. I went to take them a cake, and once I was at the door, I didn't know what to say to them. It's very unpleasant, not knowing what to say.
 ? {&CORDES=2; &COMPTE=4} Un CHIEN a voté contre nous, au Zéro, et mes hommes sont rentrés sans personne. J'ai fait vérifier : il a quatre pattes. C'est donc un agent des Pairs. | A DOG voted against us at the Zero, and my men came home empty-handed. I had it checked: he has four legs. So he's an agent of the Evens.
 ? {&CORDES=4} On nous a ramené un homme du Zéro. Il ne dit rien et il ne compte rien. Nous lui avons donné un numéro, comme à tout le monde, et il l'a posé par terre. Je ne suis plus très sûr que nous ayons gagné quelque chose. | They brought us back a man from the Zero. He doesn't say anything and he doesn't count anything. We gave him a number, like everybody else, and he put it down on the ground. I'm no longer so sure we gained anything.
@@ -28,22 +30,23 @@ Vous revoilà. Je veux bien vous écouter, mais d'une seule oreille. Avec les de
 ? {x(global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 17 or global_var($PROG) == 19)} Il paraît qu'un abri nous montait contre les Pairs. C'était l'Abri 47. Quarante-sept, vous vous rendez compte ? Un nombre impair ! J'ai toujours dit que nous étions du bon côté. | I hear a Vault was setting us against the Evens. It was Vault 47. Forty-seven, can you imagine? An odd number! I always said we were on the right side.
 % Posez-moi vos questions, mais une seule à la fois. | Ask me your questions, but only one at a time.
 + accueil,retour
-- lettre_i {$LETTRES=1; &INDACH=0} En face, ils reçoivent des lettres anonymes. Et vous ? | Across the road they get anonymous letters. Do you?
-- pourquoi {$VIS<3} Qu'est-ce que vous reprochez aux Pairs, au juste ? | What do you have against the Evens, exactly?
+- lettre_i {$LETTRES=1; &INDACH=0} Vous aussi, vous recevez des lettres ? | Do you get letters too?
++ retour
+- pourquoi {$VIS<3; &SUPAIR=0} Qu'est-ce que vous reprochez aux Pairs, au juste ? | What do you have against the Evens, exactly?
++ accueil,retour
 - hortense {$VIS<3; &DITPUI=1} Hortense dit que c'est vous qui empoisonnez le puits. | Hortense says you're the ones who poison the well.
 - couple {$VIS<3; x(global_var($SEPA) == 1 or global_var($SEPA) == 2)} Zéphyrin quitte sa Paire, et il a besoin d'argent. | Zéphyrin is leaving his Even, and he needs money.
 - raid {$VIS<3; $CONA=0; $RAID!=5; $PRUD!=6} Est-ce que je peux vous rendre un service ? | Is there anything I can do for you?
 - idee {$VIS=1} On m'a parlé de votre idée. Elle est brillante. | I've been told about your idea. It's brilliant.
 - cage {$VIS<3; $CAGE=1} Des Impairs vendent des Pairs à un esclavagiste. | Some Odds are selling Evens to a slaver.
 - bouton {&SUBOUT=1; &MAIRE=1; &BOUTON=0} Il paraît que votre manteau a six boutons. | I hear your coat has six buttons.
-~ bouton_vol/bouton_pris 10 0 {&SUBOUT=1; &MAIRE=1; &BOUTON=0} [Lui couper un bouton sans rien dire.] | [Cut off one of his buttons without a word.]
 - . {} Je vais y aller. | I'll be going.
 = cage
 Des Impairs qui vendraient des Pairs ? C'est une calomnie. Nous en avons vendu une, et une seule. En vendre deux, ç'aurait été entrer dans leur jeu. | Odds selling Evens? That's slander. We sold one, and only one. Selling two would have been playing their game.
 - rancon {&VUDENI=1; $CAGE=1; &RANCIM=0} Il y a aussi un Impair dans la cage : Denis, à trois cent un dollars. | There's an Odd in that cage too: Denis, at three hundred and one dollars.
 - retour {} Il suffit donc de ne pas exagérer. | So the trick is not to overdo it.
 - . {} Je le dirai à celle qui est dans la cage. | I'll tell that to the woman in the cage.
-= pourquoi
+= pourquoi {&SUPAIR:=1}
 Ils se croient supérieurs à nous parce qu'ils sont divisibles. Coupez un Pair en deux, il vous dira merci. Un Impair, lui, reste toujours entier. | They think they're better than us because they're divisible. Cut an Even in half, and he'll thank you. An Odd always stays whole.
 - table {&SUTABL=1; &QAFILL<2} Hortense m'a parlé d'un repas, et d'un chien que vous aviez compté. | Hortense told me about a meal, and a dog you'd counted.
 - place {&QAFILL=2} Hortense dit qu'il restait une place à table. | Hortense says there was an empty place at that table.
@@ -83,7 +86,6 @@ Tous ensemble... Une haine beaucoup plus grande que nous ! Oui, c'est bien de mo
 = union
 Nous avons gardé la barrière entre les deux côtés, au cas où. Mais nous y avons mis des fleurs, autant chez les Pairs que chez les Impairs. Enfin, presque autant. Il y en a une de plus chez nous. | We kept the fence between the two sides, just in case. But we put flowers on it, as many on the Even side as on the Odd side. Well, almost as many. There's one more on ours.
 - bouton {&SUBOUT=1; &MAIRE=1; &BOUTON=0} Il paraît que votre manteau a six boutons. | I hear your coat has six buttons.
-~ bouton_vol/bouton_pris 10 0 {&SUBOUT=1; &MAIRE=1; &BOUTON=0} [Lui couper un bouton sans rien dire.] | [Cut off one of his buttons without a word.]
 - . {} C'est très touchant. | That's very touching.
 - . {} Hortense a compté les fleurs, vous savez. | Hortense has counted those flowers, you know.
 = serein
@@ -94,6 +96,7 @@ Je l'avais dit ! Un et un, ça fait deux, et c'est comme ça qu'un honnête Impa
 - retour {iq 0} Il vous remercie. | He thanks you.
 = bouton
 Il ferme la porte, puis le volet. "Qui vous l'a dit ? Oui, il y en a six. SIX ! Voilà dix-neuf ans que je porte ce manteau, et que je dors en gilet pour que personne ne les compte. Une fois, Hortense a failli, et j'ai dû faire semblant de m'évanouir." Il sort des ciseaux. "Prenez-en un, vite. Et deux dollars pour votre silence. Non, trois !" | He shuts the door, then the shutter. "Who told you? Yes, there are six. SIX! I've worn this coat for nineteen years, and I sleep in my vest so nobody can count them. Hortense nearly did once, and I had to pretend to faint." He takes out some scissors. "Take one, quickly. And two dollars for your silence. No, three!"
+~ bouton_vol/bouton_pris 10 0 {&BOUTON=0} [Lui couper un bouton sans rien dire.] | [Cut off one of his buttons without a word.]
 - bouton_ok {&BOUTON:=1; caps 3; xp 200} Marché conclu. Il vous en reste cinq. | It's a deal. That leaves you five.
 - retour {} Gardez vos boutons. | Keep your buttons.
 = bouton_ok
@@ -120,3 +123,4 @@ Que nous buvons du café ? Jamais de la vie ! Ils croient que nous négocions. |
 = lettre_i {&INDACH:=1; xp 150}
 Bien sûr que non, ces choses-là n'arrivent que chez eux ! Il tire de sa poche un papier plié. "Ca, c'est différent, c'est un renseignement. 'Un ami vous prévient : les Pairs comptent vos poules.' Il a une très belle écriture, notre ami. Les P sont bouclés." | Of course not, that sort of thing only happens over there! He takes a folded piece of paper out of his pocket. "This is different, this is intelligence. 'A friend warns you: the Evens are counting your hens.' He has very fine handwriting, our friend. The P's have loops."
 - retour {iq 0} Le même ami a donc le droit de traverser la route. | So the same friend is allowed to cross the road.
+

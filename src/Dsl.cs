@@ -57,7 +57,7 @@ public static class Dsl {
  static readonly HashSet<string> Freely=new HashSet<string>{"BOGASPA.des_perd","BOGASPA.part_non","BOCLEME.verite"};
  static string Lock(string who,string node){ uint h=2166136261; foreach(char c in who+"."+node) h=(h^c)*16777619; return "br"+(h&0xffffff).ToString("x6"); }
  /// Some stories live in sfall's globals, which neither the Pip-Boy nor the endings can read: each has a global variable of the game, free in the Restoration Project, that follows it. Set in the talk, and again on entering any map (older saves).
- public static readonly string[] Followed={"RAVIT","RELAIS","CABINE","DOCTEU","MAIRE","COMPTE","CORDES","SEAU","TROIS","SEPT","ACCRE","DOCTR","EPREUV"};
+ public static readonly string[] Followed={"RAVIT","RELAIS","CABINE","DOCTEU","MAIRE","COMPTE","CORDES","SEAU","TROIS","SEPT","ACCRE","DOCTR","EPREUV","INSPEC","ARTICL","GRISAI","PATROU","RELIQU","OFFICE","MURPRO","CAISSV","COLONN","RANCON"};
  public static string Follow(string name){ string S(string n)=>Sg(n); string If(string when,int gvar,string to)=>"   if ("+when+") then set_global_var("+gvar+", "+to+");\n"; string r=S("RELAIS"); switch(name){
    case "RAVIT": return If(S("RAVIT")+" > 0",495,S("RAVIT")); case "MAIRE": return If(S("MAIRE")+" > 0",727,S("MAIRE")); case "SEAU": return If(S("SEAU")+" > 0",515,S("SEAU")); case "TROIS": return If(S("TROIS")+" > 0",297,S("TROIS"));
    // 1 told to be voted in, 2 accredited, 3 the Windows won, 4 the Doors won; a fallen bunker has no more politics
@@ -68,6 +68,9 @@ public static class Dsl {
    // 1 heard of, 2 in league with Carmin, 3 Carmin dead, 4 gone to the Tollhouse, 5 the bunker has fallen (and the toaster with it)
    case "RELAIS": return If(r+" == 1",694,"1")+If("("+r+" == 4) or ("+r+" == 5)",694,"2")+If("("+r+" == 2) or ("+r+" == 8)",694,"3")+If("("+r+" == 3) or ("+r+" == 9)",694,"4")+If("("+r+" == 6) or ("+r+" == 7) or ("+r+" >= 10)",694,"5")+If("(global_var(694) == 5) and (global_var(645) == 4)",645,"5");
    case "EPREUV": return If(S("EPREUV")+" > 0",376,S("EPREUV"));
+   case "INSPEC": return If(S("INSPEC")+" > 0",93,S("INSPEC")); case "ARTICL": return If(S("ARTICL")+" > 0",96,S("ARTICL")); case "GRISAI": return If(S("GRISAI")+" > 0",98,S("GRISAI"));
+   case "PATROU": return If("("+S("PATROU")+" > 0) and ("+S("PATROU")+" != 5)",171,S("PATROU"))+If(S("PATROU")+" == 5",171,"3"); case "RELIQU": return If(S("RELIQU")+" > 0",239,S("RELIQU")); case "OFFICE": return If(S("OFFICE")+" > 0",378,S("OFFICE"));
+   case "MURPRO": return If(S("MURPRO")+" > 0",94,S("MURPRO")); case "CAISSV": return If(S("CAISSV")+" > 0",95,S("CAISSV")); case "COLONN": return If(S("COLONN")+" > 0",97,S("COLONN")); case "RANCON": return If(S("RANCON")+" > 0",91,S("RANCON"));
    default: return ""; } }
  public static string FollowAll()=>string.Concat(Followed.Where(n=>n!="DOCTEU"&&n!="CORDES"&&n!="DOCTR").Select(Follow));
  public static DialogueAction Knows(string name)=>new DialogueAction{Kind=ActionKind.SharedValue,Text=Key(name),Value=1};

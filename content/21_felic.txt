@@ -7,6 +7,8 @@
 Soyez <le bienvenu^la bienvenue> à Providence. Je suis Dame Félicité. N'ayez pas honte de vos bottes : on voit que vous avez beaucoup marché, et c'est très courageux. Nous, nous marchons peu. Ce n'est pas de la paresse, notez bien. Nous avons remarqué que les choses viennent d'elles-mêmes à ceux qui les méritent, et beaucoup moins vite à ceux qui leur courent après. Vous devez courir énormément. | Welcome to Providence. I am Sister Felicity. Don't be ashamed of your boots: one can see that you've walked a great deal, and it's very brave. We walk very little ourselves. It isn't laziness, mind you. We've noticed that things come of their own accord to those who deserve them, and a good deal slower to those who run after them. You must run an enormous amount.
 = retour
 Encore vous. Dites-moi, avez-vous mérité quelque chose, depuis la dernière fois ? | You again. Tell me, have you deserved anything since last time?
+? {&OFFICE=4} Notre plus jeune marguilli<er^ère> ! Vous avez bien dormi ? La chaise de Evariste vous va à ravir. On ne sent presque plus qu'il y avait quelqu'un dessus. | Our newest churchwarden! Did you sleep well? Evariste's chair suits you perfectly. One can hardly tell that anybody used to sit on it.
+? {&OFFICE=5} Vous avez refusé une chaise, devant tout le monde. Depuis, les gens regardent la leur d'un drôle d'air. Il y en a un qui a mangé debout, hier soir. Je vous tiens pour responsable. | You turned down a chair, in front of everybody. Ever since, people have been giving their own funny looks. One of them ate standing up last night. I hold you responsible.
 ? {&MERITE=2} Honorine a donné le Mérite du mois à Lazare, un homme que j'ai chassé moi-même, et votre nom figure en dessous, comme témoin. A partir d'aujourd'hui, je ne vous salue plus. Je me contente de noter que vous êtes passé<^e>. | Honorine gave the Merit of the Month to Lazare, a man I drove out myself, and your name appears underneath, as witness. From today on, I no longer greet you. I merely note that you came by.
 ? {&MERITE=3} La statue du Mérite a reçu le Mérite du mois. C'est très bien, c'est exactement ce que j'aurais décidé si on m'avait demandé mon avis. Je remarque simplement qu'on ne me l'a pas demandé. | The statue of Merit has received the Merit of the Month. That's very good, it's exactly what I would have decided if anyone had asked my opinion. I simply observe that nobody asked it.
 ? {&MERITE=4} On a donné les cent dollars du Mérite à quelqu'un qui a MARCHE jusqu'ici. Vous vous rendez compte des idées que vous mettez dans la tête des gens ? Ce matin, deux personnes se sont levées avant midi. | They gave the hundred dollars of the Merit to somebody who WALKED here. Do you realize what ideas you're putting in people's heads? This morning two people got up before noon.
@@ -15,6 +17,11 @@ Encore vous. Dites-moi, avez-vous mérité quelque chose, depuis la dernière fo
 ? {$VIS=3} Vous tombez bien, vous pourrez me servir de témoin. Vis-à-Vis nous écrit trois fois par semaine pour nous dire que tout le village nous déteste. Nous ne répondons pas, bien entendu. Mais entre nous, être détesté d'aussi loin, cela se mérite. | You've come at a good time, you can be my witness. Loggerheads writes to us three times a week to tell us that the whole village hates us. We don't reply, naturally. But between you and me, to be hated from that far away, one has to deserve it.
 % Vous désirez encore quelque chose ? Je demande cela par politesse. | Is there something else you want? I'm asking out of politeness.
 + accueil,retour
+- office {&OFFICE=0} Comment devient-on quelqu'un, à Providence ? | How does one become somebody, in Providence?
+- office_dime {&OFFICE=1; &QUETES>=3; c>=180} Voilà les trois offrandes. Le compte y est. | Here are the three offerings. It's all there.
+- office_rappel {&OFFICE=1; &QUETES<3} Chez qui est-ce que je dois passer, déjà ? | Whose doors was I supposed to knock on, again?
+- office_sermon {&OFFICE=2; x((game_time / 864000) != &SERJOU)} Je suis prêt<^e> pour l'office. | I'm ready for the service.
+- office_table {&OFFICE=3} Je viens prendre ma place à la table du Mérite. | I've come to take my seat at the table of Merit.
 + accueil
 - manne {$MANNE<2} Mais qui vous donne toutes ces belles choses ? | But who gives you all these beautiful things?
 + retour
@@ -88,3 +95,53 @@ Elle regarde ses pieds avec un intérêt sincère. "Il me semble que oui. C'éta
 = ton_humble
 "N'est-ce pas ?" Elle te prend le bras pour te montrer la place, la salle et la statue. A chaque chose, elle te dit d'où elle vient, et c'est toujours du Ciel. A la fin, elle te lâche, elle regarde sa main, et elle la tient un peu à l'écart de sa robe jusqu'à ce qu'on lui apporte une serviette. "Revenez quand vous voudrez", dit-elle. | "Isn't it?" She takes your arm to show you the square, the hall and the statue. For each thing she tells you where it comes from, and it's always from Heaven. At the end she lets go of you, looks at her hand, and holds it a little away from her dress until somebody brings her a towel. "Come back whenever you like," she says.
 - retour {} [Faire semblant de n'avoir rien vu.] | [Pretend you didn't notice a thing.]
+= office {&OFFICE:=1}
+Dame Félicité te regarde des bottes au chapeau. "On ne le devient pas, on le mérite. Mais on peut commencer par la quête. Trois personnes sont en retard d'une offrande : Séraphin, au magasin, notre maire, et Honorine, devant l'église. Soixante dollars chacun. Ils ont tous une excellente raison. Ne l'écoutez pas." | Sister Felicity looks you over from boots to hat. "One does not become somebody, one deserves it. But you may start with the collection. Three people are behind on an offering: Séraphin, at the store, our mayor, and Honorine, in front of the church. Sixty dollars each. They all have an excellent reason. Don't listen to it."
+- . {} Trois offrandes. J'y vais. | Three offerings. I'm on my way.
+- retour {} Je préfère rester personne. | I'd rather stay nobody.
+= office_rappel
+Séraphin, le maire, Honorine. Soixante dollars chacun. S'ils vous attendrissent, pensez à ceux qui dorment dehors : eux aussi, ils nous attendrissaient, au début. | Séraphin, the mayor, Honorine. Sixty dollars each. If they move you to pity, think of the ones who sleep outside: they moved us too, at first.
+- retour {iq 0} J'y pense. | I'll think of them.
+= office_dime {&OFFICE:=2; caps -180; xp 600; rep PR 10}
+Elle compte sans toucher, du bout des yeux. "Parfait. Dimanche, vous ferez la lecture. Il y a trois règles, et je ne les répète pas : on ne remercie jamais le Ciel, ce serait avouer qu'on doutait. On ne parle pas des pauvres, cela gêne ceux qui en ont vu. Et on finit toujours par nous." | She counts without touching, with the tips of her eyes. "Perfect. On Sunday you'll do the reading. There are three rules, and I won't repeat them: we never thank Heaven, that would be admitting we doubted. We don't mention the poor, it embarrasses those who have seen one. And we always end with ourselves."
+- retour {iq 0} Finir par nous. C'est noté. | End with ourselves. Noted.
+= office_sermon
+Ils sont tous là, assis bien droit. Séraphin dort les yeux ouverts. Dame Félicité te fait signe de commencer. | They're all there, sitting up very straight. Séraphin is asleep with his eyes open. Sister Felicity motions for you to begin.
+- serm_non {} "Rendons grâce au Ciel pour tout ce qu'il nous envoie." | "Let us give thanks to Heaven for all that it sends us."
+- serm2 {} "Dimanche, les caisses étaient à l'heure. Nous aussi." | "On Sunday the crates were on time. So were we."
+- serm_non {} "Mes amis, nous avons beaucoup de chance." | "My friends, we are very lucky."
+= serm2
+Un murmure d'approbation passe dans les rangs. Quelqu'un se redresse encore un peu. | A murmur of approval goes through the rows. Somebody sits up even straighter.
+- serm_non {} "Pensons à ceux qui attendent devant la Réserve." | "Let us think of those who wait outside the storehouse."
+- serm3 {} "Il y a des gens qui se lèvent tôt. C'est qu'ils ont quelque chose à se reprocher." | "Some people get up early. It means they have something to feel guilty about."
+- serm_non {} "Aimons nos voisins, même de loin." | "Let us love our neighbors, even from afar."
+= serm3
+Le maire essuie une larme. Il ne reste plus qu'à conclure. | The mayor wipes away a tear. All that's left is the ending.
+- serm_non {} "Que le Ciel nous garde." | "May Heaven keep us."
+- serm_ok {} "Et si tout cela était parfait, c'est que nous étions là." | "And if all of this was perfect, it is because we were here."
+- serm_non {} "Allez en paix, et bonne route." | "Go in peace, and safe travels."
+= serm_ok {&OFFICE:=3; xp 1200; rep PR 15}
+Personne n'applaudit, ce serait vulgaire. Mais on te laisse sortir en premier. Dame Félicité te prend le bras. "La semaine prochaine, vous viendrez choisir votre chaise." | Nobody applauds, that would be vulgar. But they let you walk out first. Sister Felicity takes your arm. "Next week you'll come and choose your chair."
+- . {iq 0} [Sortir en premier.] | [Walk out first.]
+= serm_non {x&SERJOU:=today; rep PR -3}
+Il y a un silence, puis une toux gênée. Dame Félicité se lève et termine à ta place, en regardant le plafond. "Nous dirons que vous étiez <souffrant^souffrante>", te glisse-t-elle à la sortie. "Revenez demain. Et relisez-vous." | There's a silence, then an embarrassed cough. Sister Felicity stands up and finishes in your place, looking at the ceiling. "We'll say you were unwell," she whispers to you on the way out. "Come back tomorrow. And think it over."
+- . {iq 0} [Chercher ce qui n'allait pas.] | [Work out what was wrong.]
+= office_table
+La table du Mérite a douze chaises, et elles sont toutes occupées. "C'est très simple", dit Dame Félicité. "Pour qu'une personne s'assoie, il faut qu'une autre se lève. Evariste a repris deux fois du dessert, le mois dernier, et il a dit merci. Il n'a pas été très surpris. Il a déjà mis ses bottes." | The table of Merit has twelve chairs, and they're all taken. "It's quite simple," says Sister Felicity. "For one person to sit down, another has to stand up. Evariste took dessert twice last month, and said thank you. He wasn't very surprised. He already has his boots on."
+- table_oui {} [S'asseoir.] | [Sit down.]
+- table_non {} Gardez votre chaise, Evariste. | Keep your chair, Evariste.
+- table_tous {t3>=8} Et si on ajoutait une treizième chaise ? | What if we added a thirteenth chair?
+= table_oui {&OFFICE:=4; xp 1200; karma -20; rep PR 25; rep NY -15; give 144 3}
+Evariste te tient la chaise, par habitude. Puis il sort, et par la fenêtre, tu le vois hésiter au bout de l'allée, tourner vers la colline, et prendre la queue, derrière le dernier. Il a gardé sa serviette autour du cou. | Evariste holds the chair for you, out of habit. Then he leaves, and through the window you see him hesitate at the end of the path, turn toward the hill, and join the line, behind the last one. He still has his napkin around his neck.
+- . {iq 0} [Prendre du dessert.] | [Have some dessert.]
+= table_non {&OFFICE:=5; xp 1000; karma 20; rep PR -10; rep NY 15}
+"Vous... ne vous asseyez pas ?" Douze visages se tournent vers toi, puis chacun regarde sa propre chaise. Evariste se rassoit si doucement qu'on ne l'entend pas. Il ne dit pas merci. Il a compris la leçon. | "You're... not sitting down?" Twelve faces turn to you, then each one looks at their own chair. Evariste sits back down so softly that nobody hears it. He doesn't say thank you. He has learned his lesson.
+- . {iq 0} [Sortir debout.] | [Leave on your feet.]
+= table_tous {&OFFICE:=5; xp 1300; karma 15; rep PR 5}
+"Une treizième ? Mais si on peut en ajouter une, on aurait pu..." Le maire s'arrête, la fourchette en l'air. On sent que toute la salle est sur le point de comprendre quelque chose. Dame Félicité se lève d'un bond et propose le café. | "A thirteenth? But if you can add one, then we could have..." The mayor stops, his fork in the air. You can feel the whole room on the verge of understanding something. Sister Felicity leaps to her feet and offers coffee.
+- . {iq 0} Avec deux sucres. | Two sugars.
++ coupe
+- office_fin {&OFFICE>=1; &OFFICE<4; &OFFICE:=6} Et ma place, à la table du Mérite ? | What about my seat at the table of Merit?
+= office_fin
+"Il n'y a plus de dessert", dit-elle d'une voix blanche. "On a servi la table, hier. Il y a eu des volontaires pour se lever." | "There's no more dessert," she says in a flat voice. "We served the table, yesterday. There were volunteers to stand up."
+- . {iq 0} Gardez les chaises. Ca brûle bien. | Keep the chairs. They burn well.

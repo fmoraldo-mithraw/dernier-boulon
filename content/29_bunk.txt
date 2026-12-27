@@ -186,6 +186,10 @@ Ah, vous revoilà. Le Conseil a longuement débattu de votre cas. L'Ancien Taill
 ? {&GRILLE=4} Vous avez reconnu une bombe dans un objet que nous gardions au réfectoire depuis trente ans. Le Conseil vous remercie. Il se demande aussi ce que contiennent les deux autres étagères, mais si vous le savez, soyez gentil<^le> : ne nous le dites pas. | You recognized a bomb in an object we'd been keeping in the mess hall for thirty years. The Council thanks you. It also wonders what's on the other two shelves, but if you know, be kind: don't tell us.
 % Le Conseil vous accorde encore une question. Il vient de le voter à l'unanimité. | The Council grants you one more question. It has just voted on it, unanimously.
 + accueil,retour
+- patrou {&PATROU<3; &PATHAU=0; x(global_var($BOS) != 8)} Tout le monde est rentré, chez vous ? | Is everybody back home, down here?
+- patrou_ou {&PATROU<3; &PATHAU=1} Où est-ce qu'elle a disparu, déjà, votre patrouille ? | Where did your patrol disappear, again?
+- patrou_ok {&PATROU=3} J'ai ramené un de vos frères. | I brought back one of your brothers.
+- patrou_mort {&PATROU=5} Votre patrouille est morte. Tous les trois. | Your patrol is dead. All three of them.
 - habitant {} Est-ce que la Confrérie a connu l'Habitant de l'Abri ? | Did the Brotherhood know the Vault Dweller?
 - vote {&ACCRE=1; &VOIX>=1} Où en est le vote sur mon accréditation ? | How does the vote on my accreditation stand?
 - vote {&ACCRE=1; &VOIX=0} Durance m'envoie. Je voudrais être accrédité<^e>. | Durance sent me. I'd like to be accredited.
@@ -325,6 +329,22 @@ Il ouvre un tiroir et en sort une boîte de conserve sans étiquette, polie par 
 = morts2
 Rouvre, le plus souvent. Il était plus intelligent que moi. Je me demande ce qu'il aurait dit, et je le dis. Quand je me trompe, c'est que je l'ai mal imité. | Rouvre, most of the time. He was smarter than I am. I ask myself what he would have said, and I say it. When I'm wrong, it's because I did a poor impression of him.
 - retour {iq 0} Il a eu de la chance de vous avoir. | He was lucky to have you.
+= patrou {&PATHAU:=1; &PATROU=0?1; area $A_BE}
+Hautmont se penche vers le fauteuil de gauche, puis vers celui de droite. "Il en manque trois. Le Conseil avait voté que non, mais les assiettes, elles, sont têtues. Le frère Anselin et deux autres sont partis suivre les notes de notre scribe, à Bonne-Entente, sous une trappe, près du puits. Leur dernier message disait : 'Nous descendons. Ca sent la menthe.' C'était il y a onze jours. Un message plus long aurait été réglementaire." | Hautmont leans toward the armchair on his left, then the one on his right. "Three are missing. The Council had voted that they weren't, but the plates are stubborn. Brother Anselin and two others left to follow up our scribe's notes, at Harmony, under a hatch, by the well. Their last message said: 'We're going down. It smells of mint.' That was eleven days ago. A longer message would have been regulation."
+- . {} Je vais aller sentir la menthe. | I'll go and smell the mint.
+- patrou_env {} Et vous n'avez envoyé personne d'autre ? | And you didn't send anybody else?
+= patrou_env
+Nous avons envoyé un blâme, pour le retard. Personne n'est revenu l'accuser réception. | We sent a reprimand, for lateness. Nobody has come back to acknowledge receipt.
+- retour {iq 0} J'irai le leur lire. | I'll go and read it to them.
+= patrou_ou
+A Bonne-Entente. Une trappe, dans l'herbe, près du puits. Le scribe avait noté : "Ne pas ouvrir." Le frère Anselin a pensé que c'était le début d'une phrase. | At Harmony. A hatch, in the grass, by the well. The scribe had written: "Do not open." Brother Anselin thought it was the beginning of a sentence.
+- retour {iq 0} J'y vais. | I'm on my way.
+= patrou_ok {&PATROU:=4; caps 500; give 144 2; xp 900; karma 10; rep CO 25}
+Le vieil homme se lève, et ça n'arrive jamais. Il va jusqu'au réfectoire, il compte les assiettes, et il en retire deux. "Deux de moins, un de plus", dit-il. "Le Conseil ne sait pas s'il faut se réjouir. Moi, si. Mais ne le leur dites pas." | The old man gets to his feet, which never happens. He walks to the mess hall, counts the plates, and takes two away. "Two fewer, one more," he says. "The Council doesn't know whether to rejoice. I do. But don't tell them."
+- retour {iq 0} Je n'ai rien vu. | I didn't see a thing.
+= patrou_mort {&PATROU:=6; caps 200; xp 500; rep CO 10}
+Il hoche la tête vers la gauche, puis vers la droite. "L'Ancien Rouvre dit qu'ils seront bien reçus." Il range trois assiettes dans l'armoire, et il ferme à clé, comme si quelqu'un risquait de les reprendre. | He nods to his left, then to his right. "Elder Rouvre says they'll be made welcome." He puts three plates away in the cupboard and locks it, as if somebody might take them back.
+- retour {iq 0} Je suis désolé<^e>. | I'm sorry.
 @ BOARMUR | Chevalière Berthe, intendante | Knight Berthe, quartermaster | Pas dans l'armurerie ! C'est chargé ! | Not in the armory! It's loaded! | fort | Chevalière Berthe | Knight Berthe
 ! Une chevalière de la Confrérie. Elle compte ses cartouches comme d'autres comptent les moutons, et ça l'endort aussi. | A Brotherhood knight. She counts cartridges the way other people count sheep, and it puts her to sleep too.
 * retour {met}
@@ -404,10 +424,14 @@ Oui, dans la même colonne que les bêtes, il n'y en a pas d'autre. Le dernier s
 Ne touchez à rien ! ... Je sais que vous n'avez touché à rien, mais vous avez déplacé de l'air, et ça fait bouger la poussière. Bon. Je suis la scribe Mélisande. Je veille ici sur nos reliques, et sur soixante mille pages que personne n'a le droit de lire. | Don't touch anything! ... I know you didn't touch anything, but you moved some air, and that stirs up the dust. Fine. I'm Scribe Mélisande. I watch over our relics here, and over sixty thousand pages that nobody has the right to read.
 = retour
 Deux cent douze. J'ai recompté toute la nuit, et je tombe toujours sur deux cent douze. | Two hundred and twelve. I counted all night long, and I still come out at two hundred and twelve.
+? {&RELIQU=3} Il fait calme, ici, depuis que la 214 est partie. Hier soir, j'ai récité la table de sept, tout haut, pour voir. Personne ne m'a corrigée. J'ai pleuré sur le dossier 1988. | It's quiet in here since 214 left. Last night I recited the seven times table out loud, just to see. Nobody corrected me. I cried on file 1988.
+? {&RELIQU=4} La 214 donne ses cours la nuit, porte fermée, pour les initiés. Officiellement, je fais l'inventaire de la salle pendant ce temps-là. Officiellement, je ne sais toujours pas ce que c'est qu'un participe passé. | 214 gives its lessons at night, behind closed doors, for the initiates. Officially, I take inventory of the room in the meantime. Officially, I still don't know what a past participle is.
 ? {&GRILLE=4} Alors, comme ça, vous avez fait enterrer la pièce 4012. J'avais trois cents pages sur elle, et je les ai relues hier soir. Pas une seule fois on n'y parle de bombe, on y parle surtout de miettes. Mais puisque tout le monde dit que c'en était une, je vais corriger. | So, you had item 4012 buried. I had three hundred pages on it, and I reread them last night. Not once do they mention a bomb, mostly they mention crumbs. But since everybody says it was one, I'm going to correct them.
 ? {&PUITS=3} Il manque un joint dans mon inventaire, et il y a de nouveau de l'eau au village. J'ai rangé ces deux informations dans deux dossiers différents, et les dossiers dans deux salles différentes. Comme ça, personne ne fera le rapprochement. | There's a gasket missing from my inventory, and there's water in the village again. I filed those two facts in two different folders, and the folders in two different rooms. That way nobody will make the connection.
 % Oui ? Parlez doucement, s'il vous plaît, toute cette poussière est classée par date. | Yes? Speak softly, please, all this dust is filed by date.
 + accueil,retour
+- relique {&RELIQU=0} Il y a une voix qui vient de vos étagères. | There's a voice coming from your shelves.
+- relique_sort {&RELIQU=2} Votre relique 214 veut des élèves. Laissez-moi l'emmener. | Your relic 214 wants pupils. Let me take it away.
 - voix {&ACCRE=1; &VMELIS=0} Le Conseil vote sur mon cas. Est-ce que j'ai votre voix ? | The Council is voting on whether to accept me. Do I have your vote?
 - camp {&CAMPS=1; &ACCRE=2; &DOCTR=0; &VMELIS=0} Hautmont dit que vous êtes du côté des Fenêtres. Pourquoi ? | Hautmont says you're with the Windows. Why?
 + accueil,suite
@@ -438,6 +462,8 @@ Elle le prend avec des pinces. Une miette s'en échappe et tombe sur la table. E
 - rend2 {} Vous ne me demandez pas où il était ? | You're not asking me where it was?
 = rendu
 Deux cent treize grille-pain, et une miette. Le compte est bon, et je dors de nouveau la nuit. C'est à vous que je le dois. | Two hundred and thirteen toasters, and one crumb. The count is right, and I sleep at night again. I owe it to you.
+? {&RELIQU=3} Il fait calme, ici, depuis que la 214 est partie. Hier soir, j'ai récité la table de sept, tout haut, pour voir. Personne ne m'a corrigée. J'ai pleuré sur le dossier 1988. | It's quiet in here since 214 left. Last night I recited the seven times table out loud, just to see. Nobody corrected me. I cried on file 1988.
+? {&RELIQU=4} La 214 donne ses cours la nuit, porte fermée, pour les initiés. Officiellement, je fais l'inventaire de la salle pendant ce temps-là. Officiellement, je ne sais toujours pas ce que c'est qu'un participe passé. | 214 gives its lessons at night, behind closed doors, for the initiates. Officially, I take inventory of the room in the meantime. Officially, I still don't know what a past participle is.
 ? {&DOCTR=1} Un meunier est descendu hier, avec de la farine sur ses bottes. Il a étalé un de mes plans par terre et il a dit : "Ah, c'est bête, j'y avais pas pensé." Et il l'a emporté sous son bras. J'en ai à peine dormi, et je crois bien que c'était de joie. | A miller came down yesterday, with flour on his boots. He spread one of my blueprints on the floor and said: "Well, that's silly, I never thought of that." And he took it away under his arm. I hardly slept, and I do believe it was from joy.
 ? {&DOCTR=2} On m'a fait mettre les plans de moulins dans une caisse, et Aldric a soudé la caisse. Il m'a demandé d'écrire l'étiquette. J'ai mis "farine". C'est la seule erreur volontaire de tout mon inventaire, et elle m'empêche un peu de dormir. | They had me put the windmill blueprints in a crate, and Aldric welded the crate shut. He asked me to write the label. I put "flour". It's the only deliberate mistake in my whole inventory, and it keeps me up a little at night.
 - voix {&ACCRE=1; &VMELIS=0} Le Conseil vote sur mon cas. Est-ce que j'ai votre voix ? | The Council is voting on whether to accept me. Do I have your vote?
@@ -445,6 +471,8 @@ Deux cent treize grille-pain, et une miette. Le compte est bon, et je dors de no
 - . {} Alors dormez bien, scribe. | Then sleep well, scribe.
 = cache
 Il y a deux cent douze grille-pain. J'ai corrigé l'inventaire, et il apparaît qu'il y en a toujours eu deux cent douze. A propos, est-ce que vous sentez cette odeur de pain grillé, dans le couloir ? Non ? Moi non plus. | There are two hundred and twelve toasters. I've corrected the inventory, and it turns out there were always two hundred and twelve. By the way, do you smell that odor of toast, in the corridor? No? Neither do I.
+? {&RELIQU=3} Il fait calme, ici, depuis que la 214 est partie. Hier soir, j'ai récité la table de sept, tout haut, pour voir. Personne ne m'a corrigée. J'ai pleuré sur le dossier 1988. | It's quiet in here since 214 left. Last night I recited the seven times table out loud, just to see. Nobody corrected me. I cried on file 1988.
+? {&RELIQU=4} La 214 donne ses cours la nuit, porte fermée, pour les initiés. Officiellement, je fais l'inventaire de la salle pendant ce temps-là. Officiellement, je ne sais toujours pas ce que c'est qu'un participe passé. | 214 gives its lessons at night, behind closed doors, for the initiates. Officially, I take inventory of the room in the meantime. Officially, I still don't know what a past participle is.
 - voix {&ACCRE=1; &VMELIS=0} Le Conseil vote sur mon cas. Est-ce que j'ai votre voix ? | The Council is voting on whether to accept me. Do I have your vote?
 - camp {&CAMPS=1; &ACCRE=2; &DOCTR=0; &VMELIS=0} Hautmont dit que vous êtes du côté des Fenêtres. Pourquoi ? | Hautmont says you're with the Windows. Why?
 - . {} Je ne sens rien du tout. | I don't smell a thing.
@@ -475,6 +503,28 @@ Un moulin. Il voulait en construire un, à la surface, pour les gens d'en haut. 
 = rend2
 Non. Si vous me le dites, il faudra que je l'écrive, et si je l'écris, il y aura un procès. Elle range ses pinces. "Il y avait des miettes sur une robe, lundi soir, au réfectoire. Je sais lire, vous savez. C'est même mon métier." | No. If you tell me, I'll have to write it down, and if I write it down, there'll be a trial. She puts away her tongs. "There were crumbs on somebody's robe, Monday night, in the mess hall. I can read, you know. It's my profession, in fact."
 - retour {iq 0} Vous êtes quelqu'un de bien, scribe. | You're a good person, scribe.
+= relique {&RELIQU:=1}
+"Vous l'entendez aussi ? Tant mieux. Tant pis." Elle baisse encore la voix. "C'est la relique 214. Un écran sur pattes, là, contre le mur. Personne ne l'a branchée, elle s'est réveillée toute seule le jour où j'ai fait une addition fausse. Elle m'a dit : 'Recommencez.' Le Manuel est formel : une relique qui parle, on ne lui répond pas. Mais elle attend, vous comprenez ? Elle attend une réponse." | "You can hear it too? Good. Oh dear." She lowers her voice even more. "It's relic 214. A screen on legs, over there, against the wall. Nobody plugged it in, it woke up all by itself the day I got a sum wrong. It told me: 'Do it again.' The Manual is formal: if a relic speaks, you do not answer. But it's waiting, you see? It's waiting for an answer."
+- . {} Je vais lui répondre, moi. | I'll answer it myself.
+- retour {} Moi, je n'ai rien entendu. | I didn't hear a thing.
+= relique_sort
+"Des élèves ?" Elle regarde ses soixante mille pages. "Nous avons un registre pour ce qui entre. Nous n'en avons pas pour ce qui sort." | "Pupils?" She looks at her sixty thousand pages. "We have a register for what comes in. We don't have one for what goes out."
+~ relique_oui/relique_non 14 -20 {} Alors écrivez-la dans le registre des naissances. | Then write it down in the register of births.
+- relique_oui {&DOCTR=1} Le Conseil a ouvert la fenêtre. Laissez passer quelque chose. | The Council opened the window. Let something through.
+- relique_reste {} Et si les élèves venaient ici, la nuit ? | What if the pupils came here, at night?
+- retour {} Je reviendrai avec une meilleure idée. | I'll come back with a better idea.
+= relique_non
+Elle ouvre la bouche pour dire oui, tu le vois, et elle dit : "Il faudrait un formulaire de sortie." Elle a l'air de se détester un peu. "Et il faudrait d'abord que je l'invente." | She opens her mouth to say yes, you can see it, and she says: "There would have to be an exit form." She seems to hate herself a little. "And I'd have to invent it first."
+- retour {iq 0} Inventez-le pour demain. | Invent it for tomorrow.
+= relique_oui {&RELIQU:=3; xp 1200; karma 10; rep CO 10; rep IM 10; rep PA 10; area $A_VV}
+Vous la portez à deux jusqu'au chariot du Tribut. L'écran s'allume une dernière fois : "AU REVOIR, MELISANDE. SEPT FOIS HUIT ?" Elle réfléchit très longtemps. "Cinquante-six", dit-elle. "BIEN." La caravane la déposera à Vis-à-Vis, où l'on cherche un maître qui ne soit d'aucun côté. | The two of you carry it to the Tribute wagon. The screen lights up one last time: "GOODBYE, MELISANDE. SEVEN TIMES EIGHT?" She thinks for a very long time. "Fifty-six," she says. "GOOD." The caravan will drop it off at Loggerheads, where they're looking for a teacher who belongs to neither side.
+- . {iq 0} Vous étiez une bonne élève. | You were a good pupil.
+= relique_reste {&RELIQU:=4; xp 900; rep CO 15}
+"Ici ? La nuit ? Des initiés qui... apprendraient ?" Elle regarde la porte, elle regarde l'écran, et elle va chercher une chaise. Puis une deuxième. "Ce serait contraire à tout", dit-elle, en les alignant. | "Here? At night? Initiates who would... learn?" She looks at the door, she looks at the screen, and she goes to fetch a chair. Then another. "It would go against everything," she says, lining them up.
+- . {iq 0} Il en faudra une troisième. | You'll need a third one.
++ rendu,cache
+- relique {&RELIQU=0} Il y a une voix qui vient de vos étagères. | There's a voice coming from your shelves.
+- relique_sort {&RELIQU=2} Votre relique 214 veut des élèves. Laissez-moi l'emmener. | Your relic 214 wants pupils. Let me take it away.
 @ BOCOLAS | Initié Colas | Initiate Colas | Ce n'est pas ce que vous croyez ! | It's not what you think! | fort | Initié Colas | Initiate Colas
 ! Un initié de la Confrérie. Il a des miettes plein la robe et de la peur plein les yeux. | An initiate. He has crumbs on his robe and fear in his eyes.
 * fini {$GPAI=3}

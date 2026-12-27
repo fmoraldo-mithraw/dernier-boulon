@@ -13,7 +13,7 @@ go(175,106,116,0); shot('trappe'); usex(106,111,0,S+197); check('verrouill' in l
 cmd('sets bosouche 1'); usex(106,111,0,S+197); time.sleep(1); usex(106,111,0,S+197); time.sleep(5); p=at(); print(p); check(p and p[0]==187,'on descend'); shot('entree')
 cmd('tele %d 0'%h(117,81),wait=1.5); shot('machine'); usex(117,78,0,S+632); shot('machine2'); pick('ambiance'); pick('noms du registre'); pick('coute'); OPEN[0]=0
 usex(117,78,0,S+632); pick('Taper 1'); shot('machine3'); pick('Laisser la'); OPEN[0]=0
-cmd('tele %d 0'%h(101,96),wait=1.5); shot('couloir'); n=len(log()); usex(101,92,0,S+18,wait=2); check('gaz' in log()[n:],'le gaz'); shot('cuves'); cmd('heal')
+cmd('tele %d 0'%h(101,96),wait=1.5); shot('couloir'); n=len(log()); usex(101,91,0,S+18,wait=2); check('gaz' in log()[n:],'le gaz'); shot('cuves'); cmd('heal')
 cmd('tele %d 0'%h(82,86),wait=1.5); shot('dortoir'); usex(79,85,0,S+604); shot('cahier'); bye()
 cmd('tele %d 0'%h(86,111),wait=1.5); shot('puits'); usex(84,112,0,S+584,wait=4); p=at(); print(p); check(p and p[1]==1,'galerie'); shot('galerie')
 for who in ('Plante','Mante','Radsc','La M'): 

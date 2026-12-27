@@ -15,9 +15,12 @@ Dites-moi vite ce que vous voulez. Je suis sur le point de découvrir quelque ch
 ? {&SANTE=2} Ah, le sujet 44 ! Le premier qui soit arrivé ici à pied ! Alors, ce vaccin ? Est-ce que vous mangez bien ? Est-ce que vous rêvez en couleurs ? Notez-moi tout. Et si jamais vous mourez, notez aussi l'heure exacte, parce que mes assistants ont la mauvaise habitude d'arrondir. | Ah, subject 44! The first one ever to get here on foot! So, how's that vaccine? Are you eating well? Do you dream in color? Write everything down for me. And if you should die, write down the exact time as well, because my assistants have a bad habit of rounding off.
 % Oui, oui, et ensuite ? Parlez, ça ne me dérange pas, je prends des notes. | Yes, yes, and then what? Do talk, it doesn't bother me, I'm taking notes.
 + accueil,retour
+- insp_form {&INSPEC=1; &INSCOR=0; &INSERR<2} Inspection générale. Vos papiers sont en ordre ? | General inspection. Are your papers in order?
 - grosse {i%TAG>=1} Le rat géant de la cave, la Grosse, c'était à vous ? | The giant rat in the cellar, Big Mama, was she yours?
 - grosse {i%TAG=0; x(global_var($RATS) >= 3)} Le rat géant, sous l'usine, il venait d'où ? | That giant rat under the factory, where did it come from?
++ retour
 - serenite {$DOSE!=5} Sur quoi travaillez-vous, en ce moment ? | What are you working on at the moment?
++ accueil,retour
 - dose {$DOSE=0; $PROG<11} Vous n'auriez pas du travail pour moi ? | You wouldn't have any work for me, would you?
 - fait {$DOSE=2} C'est fait, j'ai versé la fiole dans le puits. | It's done, I poured the vial into the well.
 ~ menti/capteur 14 -20 {$DOSE=1; &CAPTEU=0; i%FIOLE>=1; take %FIOLE 1} C'est fait, j'ai versé la fiole dans le puits. [Mentir.] | It's done, I poured the vial into the well. [Lie.]
@@ -110,3 +113,16 @@ Une ligne entière dans mon prochain article ! Il réfléchit, puis il sort de s
 = ton_mordu
 Le ressort casse net, et l'aiguille sort du cadran. Il ramasse les morceaux avec une joie d'enfant. "C'est la première fois qu'un appareil de cette maison mesure vraiment quelque chose !" | The spring snaps clean, and the needle jumps off the dial. He gathers up the pieces with childlike joy. "It's the first time an instrument in this place has actually measured something!"
 - retour {} [Recracher une vis.] | [Spit out a screw.]
+= insp_form {&INSCOR:=1}
+Il ne lève pas les yeux de son cahier. "Enfin. J'ai tout préparé. Protocoles, courbes, consentements signés par moi. Il me manque seulement le 12-C. Vous le voulez en combien d'exemplaires ?" | He doesn't look up from his notebook. "At last. I've prepared everything. Protocols, curves, consent forms signed by me. I'm only missing the 12-C. How many copies would you like?"
+- insp_c_faux {} Trois exemplaires. | Three copies.
+- insp_c_juste {} Il n'y a pas de 12-C. | There is no 12-C.
+- insp_c_faux {} Un seul suffira, je suis pressé<^e>. | One will do, I'm in a hurry.
+= insp_c_juste {xp 200}
+Il pose son stylo, et il te regarde pour la première fois. "Exact. J'ai posé la question à onze personnes, en vingt ans. Vous êtes <le seul^la seule> à ne pas avoir voulu me faire plaisir." Il a l'air de le regretter un peu. | He puts down his pen, and looks at you for the first time. "Correct. I've asked eleven people that question in twenty years. You're the only one who didn't want to please me." He seems to regret it a little.
+- . {iq 0} C'est noté. | Noted.
+= insp_c_faux {&INSERR+1}
+"Bien sûr", dit-il, et il écrit quelque chose. En partant, tu lis à l'envers : "Sujet 12. S'invente un inspecteur. Coopératif<^ve>. Prévenir la dirigeante après le déjeuner." | "Of course," he says, and writes something down. On your way out you read it upside down: "Subject 12. Poses as an inspector. Cooperative. Inform the Overseer after lunch."
+- . {iq 0} [Faire semblant de ne pas avoir lu.] | [Pretend you didn't read it.]
++ fini
+- insp_form {&INSPEC=1; &INSCOR=0; &INSERR<2} Inspection générale. Vos papiers sont en ordre ? | General inspection. Are your papers in order?

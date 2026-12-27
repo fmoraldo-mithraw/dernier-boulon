@@ -15,6 +15,7 @@ Asseyez-vous. Vous êtes donc l'étrang<er^ère> dont tous mes rapports parlent.
 ? {$RATS=3} Asseyez-vous. Vous êtes donc l'étrang<er^ère> dont tous mes rapports parlent. Nous observons ce village depuis cent soixante ans, et vous êtes la première variable que je n'avais pas prévue. Depuis votre arrivée, nous avons perdu tous nos rats et gâché deux ans de données. Je tenais à vous féliciter en personne. | Do sit down. So you're the outsider all my reports talk about. We have been observing this village for a hundred and sixty years, and you are the first variable I hadn't planned for. Since you arrived, we've lost all our rats and wasted two years of data. I wanted to congratulate you in person.
 = retour {&VASCON=0?1}
 Je vous écoute. A vrai dire, je vous écoute depuis votre arrivée au village, mais c'est plus agréable de vous avoir en face. | I'm listening. To tell the truth, I've been listening to you since you arrived in the village, but it's pleasanter to have you across the table.
+? {&ARTICL=6} Le vérificateur est mort de sa belle mort, et je vous en remercie. Il laisse un fils de onze ans. J'ai appris ce matin qu'il savait compter, lui aussi. Il est venu me demander, très poliment, combien il y avait d'articles dans le règlement. Je lui ai donné un bonbon. | The auditor died a peaceful death, and I thank you for it. He leaves an eleven-year-old son. I learned this morning that he can count too. He came and asked me, very politely, how many articles there were in the regulations. I gave him a candy.
 ? {&SEPT=4} Il se passe quelque chose à Church-City. Leur prêcheur a trouvé le moyen d'émettre vers nous, et mes vingt opérateurs l'écoutent, le casque sur les genoux. Il leur répète que quelqu'un va revenir pour eux. Personne ne leur avait jamais rien dit de tel, dans cet abri. Depuis ce matin, plus aucun ne travaille. | Something is happening at Church-City. Their preacher has found a way to broadcast to us, and my twenty operators are listening to him with their headsets in their laps. He keeps telling them that somebody is coming back for them. Nobody in this Vault had ever told them anything of the kind. Since this morning, not one of them has done any work.
 ? {&SEPT=3} Le site 7 obéit parfaitement. Hier, par le haut-parleur, je leur ai demandé de se taire pendant une journée, et ils se sont tus pendant deux jours pour me faire plaisir. Depuis, je ne leur ai rien demandé. Je m'aperçois que je n'ai aucune idée de ce que je pourrais leur demander. | Site 7 obeys perfectly. Yesterday, through the speaker, I asked them to keep silent for a day, and they kept silent for two, to please me. I haven't asked them for anything since. I find I have no idea what I could ask them for.
 ? {x(global_var(694) == 5)} Le bunker de la Confrérie n'émet plus. Pendant trente ans, je les ai écoutés chanter à tour de rôle, et l'on me dit qu'ils sont morts à cause d'une vache. Je n'aimais pas leurs chants. Pourtant, j'ai laissé la fréquence ouverte, et je constate que ce silence me gêne davantage. | The Brotherhood bunker has stopped transmitting. For thirty years I listened to them sing in shifts, and I'm told they died because of a cow. I did not care for their singing. And yet I've left the frequency open, and I find the silence bothers me more.
@@ -23,6 +24,9 @@ Je vous écoute. A vrai dire, je vous écoute depuis votre arrivée au village, 
 ? {x(global_var($PAYE) > 0 and global_var($DIT) >= 1 and global_var($PROG) < 10)} Basile s'est penché sur son puits, et il a crié : "Vous avez l'eau chaude, là-dessous ?" J'en déduis que vous lui avez parlé de nous. Mon opérateur y a perdu une oreille, et moi un agent. Je ne regrette que l'oreille. | Basile leaned over his well and shouted: "You got hot water down there?" I conclude that you've told him about us. My operator lost an ear, and I lost an agent. I only miss the ear.
 % Je vous écoute. Continuez. | Go on. I'm listening.
 + accueil,retour
+- compte {&ARTICL=0; &ACCES>=2; $PROG<11} Quelqu'un vous inquiète, ici ? A part moi. | Does anybody here worry you? Besides me.
+- compte_paie {&ARTICL=2} Odilon s'est éteint. Naturellement. | Odilon has passed away. Naturally.
+- compte_faux {&ARTICL=4} Odilon ne vous embêtera plus. | Odilon won't trouble you anymore.
 + accueil
 - prog {} De quelles données parlez-vous ? | What data are you talking about?
 + retour
@@ -193,6 +197,7 @@ En bas de chaque page. Et ici, pour certifier que personne ne vous a forcé<^e>.
 - . {} [Partir plus riche.] | [Leave richer.]
 = fin10
 Dernier Boulon se porte comme prévu, c'est-à-dire mal, mais avec une régularité remarquable. Vous n'y êtes pas pour rien : vous vous taisez très bien. | Last Bolt is doing as expected. That is to say badly, but with remarkable regularity. You deserve some of the credit: you keep quiet very well.
+? {&ARTICL=6} Le vérificateur est mort de sa belle mort, et je vous en remercie. Il laisse un fils de onze ans. J'ai appris ce matin qu'il savait compter, lui aussi. Il est venu me demander, très poliment, combien il y avait d'articles dans le règlement. Je lui ai donné un bonbon. | The auditor died a peaceful death, and I thank you for it. He leaves an eleven-year-old son. I learned this morning that he can count too. He came and asked me, very politely, how many articles there were in the regulations. I gave him a candy.
 - paye {x(((game_time / 864000) - global_var($PAYE)) >= 7)} Je viens chercher ma paie de la semaine. | I'm here for my week's pay.
 - iris {$IRIS=1} Je voudrais qu'une de vos techniciennes parte avec moi : Iris Delmas. | I'd like one of your technicians to leave with me: Iris Delmas.
 - prog {} Rappelez-moi à quoi servent toutes ces données ? | Remind me what all this data is for?
@@ -339,3 +344,28 @@ C'était du gris, comme tous les jours. Je n'ai pas réussi à finir mon assiett
 - retour {} Il y a des jours où vous me faites peur. | Some days you scare me.
 + q1,q2,q3,q4
 - . {} J'en ai assez entendu. | I've heard enough.
+= compte {&ARTICL:=1}
+Elle ferme la porte. "Odilon, notre vérificateur. Il compte tout, c'est sa fonction. La semaine dernière, il a compté les articles du règlement. Il y en a quarante-trois. Nous en appliquons quarante-deux." Elle redresse un crayon déjà droit. "Le quarante-troisième dit que la dirigeante est élue tous les dix ans. Odilon est au niveau 2, il compte les portes. Il a le coeur fragile. J'apprécierais beaucoup qu'il le reste jusqu'au bout. Huit cents dollars. Et aucun de mes employés ne doit rien remarquer." | She closes the door. "Odilon, our auditor. He counts everything, it's his job. Last week he counted the articles in the regulations. There are forty-three. We apply forty-two." She straightens a pencil that was already straight. "The forty-third says that the Overseer is elected every ten years. Odilon is on level 2, counting the doors. He has a weak heart. I would very much appreciate it if it stayed weak to the end. Eight hundred dollars. And none of my staff must notice a thing."
+- . {} Je vais aller compter les portes avec lui. | I'll go count the doors with him.
+- compte_non {} Vous me demandez de tuer un homme parce qu'il sait lire. | You're asking me to kill a man because he can read.
+= compte_non
+Pas du tout. Je vous demande de constater que les gens meurent, et que certains le font au bon moment. Si cela vous gêne, n'y pensez plus. Il continuera de compter, et un jour, il arrivera à vous. | Not at all. I'm asking you to observe that people die, and that some of them do it at the right time. If that bothers you, think no more about it. He'll go on counting, and one day he'll get to you.
+- retour {iq 0} J'y penserai quand même. | I'll think about it all the same.
+= compte_paie {&ARTICL:=6; caps 800; xp 500; rep AB 15; karma -20}
+On vient de me l'apprendre. Le coeur, dit Solène. J'ai signé l'avis moi-même, et j'ai fait observer une minute de silence. Quelqu'un l'a chronométrée : cinquante-huit secondes. Il aurait été furieux. | I've just been told. His heart, Solène says. I signed the notice myself, and had a minute's silence observed. Somebody timed it: fifty-eight seconds. He would have been furious.
+- retour {iq 0} [Prendre l'enveloppe.] | [Take the envelope.]
+= compte_faux
+Vous m'apportez une nouvelle, ou une formule de politesse ? Solène a signé son avis de décès, mais elle a rougi en me le donnant, et elle ne rougit jamais. | Are you bringing me news, or a figure of speech? Solène signed his death notice, but she blushed when she handed it to me, and she never blushes.
+~ compte_cru/compte_su 14 -40 {} Elle l'aimait bien. Tout l'abri l'aimait bien. | She was fond of him. The whole Vault was fond of him.
+- compte_su {} Prenez-le comme vous voulez. | Take it however you like.
+= compte_cru {&ARTICL:=7; caps 800; xp 800; rep AB 10}
+"Oui. Il me disait bonjour en comptant jusqu'à un." Elle ouvre le tiroir et te donne l'enveloppe. Puis elle reste debout devant la porte trente-huit, et tu la vois, très vite, la toucher du doigt. | "Yes. He used to say good morning to me by counting to one." She opens the drawer and gives you the envelope. Then she stands in front of door thirty-eight, and you see her, very quickly, touch it with one finger.
+- retour {iq 0} [Prendre l'enveloppe.] | [Take the envelope.]
+= compte_su {&ARTICL:=7; xp 300; rep AB -5}
+"Je vois." Elle déchire l'avis en quatre, puis elle recolle les morceaux avec soin. "Officiellement, il est mort. Je m'en contenterai, puisque c'est l'officiel qui compte. Mais je ne paie pas pour un homme qui respire." | "I see." She tears the notice in four, then carefully tapes the pieces back together. "Officially, he is dead. I'll make do with that, since what's official is what counts. But I don't pay for a man who is breathing."
+- retour {iq 0} C'est de bonne guerre. | Fair enough.
++ fin10
+- compte {&ARTICL=0; &ACCES>=2; $PROG<11} Quelqu'un vous inquiète, ici ? A part moi. | Does anybody here worry you? Besides me.
++ fin10,fin13,fin17
+- compte_paie {&ARTICL=2} Odilon s'est éteint. Naturellement. | Odilon has passed away. Naturally.
+- compte_faux {&ARTICL=4} Odilon ne vous embêtera plus. | Odilon won't trouble you anymore.

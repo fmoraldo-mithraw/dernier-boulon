@@ -9,6 +9,9 @@ Bonjour. Je suis Honorine, et je tiens le registre du Mérite. Tous les mois, il
 Alors, vous avez un nom pour le Mérite du mois ? N'importe lequel fera l'affaire. Enfin non, justement, pas n'importe lequel. C'est tout le problème. | Well, do you have a name for the Merit of the Month? Any name will do. Well, no, actually, not just any name. That's the whole trouble.
 % Vous avez autre chose à me dire ? Je peux tout noter, il me reste beaucoup de pages. | Do you have anything else to tell me? I can write it all down, I have plenty of pages left.
 + accueil,retour
+- quete_h {&OFFICE=1; &QUEHON=0} L'offrande, pour Dame Félicité. 60 $. | The offering, for Sister Felicity. $60.
+- caisse {&CAISSV=0} Vous surveillez les caisses, vous aussi ? | Do you keep an eye on the crates too?
+- caisse_nom {&CAISSV=1} Je sais qui ouvre les caisses. | I know who's opening the crates.
 - lazare {&MERITE=1; &TEMOIN=1; &MERITE:=2; xp 400; karma 5; rep PR 10} Mettez Lazare. Voilà sa signature. | Put down Lazare. Here's his signature.
 - signe {$LAZ>=1; $LAZ!=3; $LAZ!=5; &MERITE=1; &TEMOIN=0} Et Lazare ? Il est à l'entrée, et il dit encore qu'il l'a mérité. | What about Lazare? He's by the entrance, and he still says he deserved it.
 - statue {&MERITE=1; &MERITE:=3; xp 200} Et la statue ? Elle est debout depuis vingt ans sans rien demander. | What about the statue? It's been standing there for twenty years without asking for a thing.
@@ -34,6 +37,43 @@ Il y a enfin un nom dans le registre, et je ne sais plus quoi faire de mes journ
 ? {&MERITE=2} Le nom de Lazare est gravé sur la statue, et lui, il est toujours dehors. Nous lui avons porté sa plaque. Il nous a dit merci, il a toussé, et il l'a clouée sur son écriteau. | Lazare's name is engraved on the statue, and he himself is still outside. We took him his plaque. He said thank you, he coughed, and he nailed it to his sign.
 ? {&MERITE=4} Ils ont recompté la caisse. Il manque cent dollars, et à la page du mois, il y a votre nom. Je vous en prie, ne revenez pas le mois prochain, vous seriez capable de le mériter encore une fois. | They counted the crate again. There's a hundred dollars missing, and on this month's page there's your name. I beg you, don't come back next month, you'd be quite capable of deserving it again.
 - . {} Je vous laisse à votre registre. | I'll leave you to your ledger.
+= quete_h
+Elle serre son sac contre elle. "J'ai eu une dépense. Un cadeau. Pour quelqu'un qui n'est plus... qui n'est pas d'ici." Elle rougit jusqu'aux oreilles : à Providence, donner, ça ne se dit pas. | She clutches her handbag. "I had an expense. A gift. For somebody who's no longer... who isn't from here." She blushes to the tips of her ears: in Providence, giving isn't something you admit to.
+- quete_h_ok {karma -5; caps 60} Alors videz votre sac. | Then empty your bag.
+- quete_h_paie {c>=60} [Mettre soixante dollars de ta poche, et ne rien dire.] | [Put in sixty dollars of your own, and say nothing.]
+- . {} Je repasserai. | I'll be back.
+= quete_h_ok {&QUEHON:=1; &QUETES+1; xp 100}
+Elle vide son sac. Il y a soixante-deux dollars, un mouchoir, et une paire de petits gants d'homme, neufs. Elle garde les gants, et elle te laisse les deux dollars, parce que sa main tremble. | She empties her bag. There are sixty-two dollars, a handkerchief, and a pair of small men's gloves, brand new. She keeps the gloves, and leaves you the two dollars, because her hand is shaking.
+- retour {iq 0} [Rendre les deux dollars.] | [Give back the two dollars.]
+= quete_h_paie {&QUEHON:=1; &QUETES+1; karma 5; xp 200; rep PR 3}
+Elle ouvre la bouche, et tu vois le mot lui monter aux lèvres, celui qu'on ne dit pas ici. Elle le retient à deux mains. "Il fait beau", dit-elle enfin, avec une intensité extraordinaire. | She opens her mouth, and you see the word rise to her lips, the one nobody says here. She holds it back with both hands. "Lovely weather," she says at last, with extraordinary intensity.
+- retour {iq 0} Très beau. | Lovely.
+= caisse {&CAISSV:=1}
+"Je les compte, je ne les surveille pas, ce serait soupçonner quelqu'un." Elle regarde autour d'elle. "Mais dimanche, il y en avait une d'ouverte. Du sucre en moins, vingt kilos. Tout le monde accuse déjà Barnabé, le pauvre de Dame Charité, parce que c'est le plus commode. On doit lui reprendre sa couverture ce soir. Si vous trouviez quelqu'un d'autre, ce serait très gênant pour nous tous. Trouvez-le quand même." | "I count them, I don't keep an eye on them, that would mean suspecting somebody." She looks around. "But on Sunday one of them was open. Sugar missing, forty pounds. Everybody is already accusing Barnabé, Sister Charity's poor man, because it's the most convenient. They're supposed to take back his blanket tonight. If you found somebody else, it would be very awkward for all of us. Find them anyway."
+- . {} Je vais ouvrir l'oeil. | I'll keep my eyes open.
+- caisse_ou {} Qui s'approche des caisses, le dimanche ? | Who goes near the crates on Sundays?
+= caisse_ou {&SUCAIS:=1}
+Séraphin, qui a la clé. Barnabé, qui a faim. Et le brigadier Hilaire, qui monte la garde, alors lui, forcément, il est au-dessus de tout soupçon. | Séraphin, who has the key. Barnabé, who is hungry. And Sergeant Hilaire, who stands guard, so he, naturally, is above suspicion.
+- retour {iq 0} Forcément. | Naturally.
+= caisse_nom
+Elle sort un tout petit carnet. "Dites-moi le nom tout bas. Ce que j'écris ici, on l'applique avant le dîner." | She takes out a very small notebook. "Tell me the name, quietly. Whatever I write in here is carried out before dinner."
+- caisse_bar {} Barnabé. | Barnabé.
+- caisse_ser {x(&SUCAIS == 1 or &INDSER == 1)} Séraphin. | Séraphin.
+- caisse_hil {x(&SUCAIS + &INDHIL + &INDBAR >= 1 and (&INDSER + &INDBAR + &INDHIL) >= 2)} Le brigadier Hilaire. Des bottes à clous, du sucre, et le Péage. | Sergeant Hilaire. Hobnailed boots, sugar, and the Tollhouse.
+- caisse_flou {x(&SUCAIS + &INDHIL + &INDBAR >= 1 and (&INDSER + &INDBAR + &INDHIL) < 2)} Le brigadier Hilaire. Il a une tête à ça. | Sergeant Hilaire. He's got the face for it.
+- retour {} Pas encore. | Not yet.
+= caisse_flou
+"Une tête ? Mais il a un uniforme !" Elle referme le carnet. "Pour accuser un uniforme, il faut des preuves. Deux, au moins. Pour les autres, une tête suffit." | "A face? But he has a uniform!" She closes the notebook. "To accuse a uniform you need proof. Two pieces, at least. For the others, a face is enough."
+- retour {iq 0} Je vais en trouver. | I'll find some.
+= caisse_bar {&CAISSV:=5; karma -25; xp 100; rep NY -20; rep PR 5}
+Elle écrit le nom, et tout le monde respire. On reprend à Barnabé sa couverture, puis ses bottes. Le dimanche suivant, une caisse arrive ouverte. "Il est très fort", dit quelqu'un. | She writes down the name, and everybody breathes easier. They take back Barnabé's blanket, then his boots. The following Sunday a crate arrives open. "He's very good," somebody says.
+- . {iq 0} [Ne pas regarder vers la colline.] | [Don't look toward the hill.]
+= caisse_ser {&CAISSV:=6; xp 100; rep PR -15; karma -5}
+On ferme le magasin pendant une journée entière. Le soir, Dame Félicité s'aperçoit qu'il n'y a plus d'encens, ni de bougies, ni de café. Séraphin est reconnu innocent avant le dessert, et le prix du café a doublé. | The store is closed for an entire day. By evening Sister Felicity notices that there's no more incense, no more candles, and no more coffee. Séraphin is found innocent before dessert, and the price of coffee has doubled.
+- . {iq 0} Au temps pour moi. | My mistake.
+= caisse_hil {&CAISSV:=3; xp 1400; karma 15; rep PR 15; rep NY 10; rep PE -10}
+Elle écrit le nom, elle le regarde longtemps, et elle le souligne. Avant le dîner, Hilaire rend sa casquette. On lui laisse ses bottes, parce que personne ne veut les toucher. Et on rend sa couverture à Barnabé, sans s'excuser, mais pliée. | She writes down the name, looks at it for a long time, and underlines it. Before dinner, Hilaire hands in his cap. They let him keep his boots, because nobody wants to touch them. And they give Barnabé back his blanket, without an apology, but folded.
+- . {iq 0} Pliée, c'est déjà beaucoup. | Folded is quite something.
 @ BOURSUL | Ursule, pressée | Ursule, in a hurry | Mais j'ai un ticket ! | But I've got a number! | goes | Ursule | Ursule
 ! Une voyageuse qui attend dans la file. Elle tient sa bourse à bout de bras, déjà ouverte, et elle surveille le soleil. | A traveler in the line. She holds her purse out at arm's length, already open, and keeps checking the sun.
 * fini {&URSULE>=2}

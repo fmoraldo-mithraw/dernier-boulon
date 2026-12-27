@@ -1,0 +1,266 @@
+@ BODILON | Odilon, vérificateur | Odilon, auditor | Une ! Une agression ! | One! One assault! | goes | Odilon | Odilon
+! Un petit homme en combinaison, avec un carnet attaché au poignet par une ficelle. Il touche chaque porte du doigt, et ses lèvres bougent. | A small man in a jumpsuit, with a notebook tied to his wrist by a string. He touches each door with one finger, and his lips move.
+* retour {met}
+* accueil
+= accueil {met}
+Trente-huit. Pardon, je ne pouvais pas m'arrêter à trente-sept. Odilon, vérificateur. Je compte ce qu'il y a dans l'abri, pour qu'on soit sûr que c'est là. Les portes, c'est le mardi. | Thirty-eight. Sorry, I couldn't stop at thirty-seven. Odilon, auditor. I count what's in the Vault, so that we can be sure it's there. Doors are on Tuesdays.
+= retour
+Vous revoilà. Vous êtes toujours <un^une>, je le note. | There you are again. Still just the one of you, I'll make a note of it.
+% Oui ? Allez-y, je garde mon doigt sur la porte. | Yes? Go ahead, I'm keeping my finger on the door.
++ accueil,retour
+- article {} Et le règlement, vous l'avez compté aussi ? | Did you count the regulations too?
+- habitudes {&ARTICL=1} Vous faites la même chose tous les jours ? | Do you do the same thing every day?
+- prevenir {&ARTICL=1; &ODIFAU=0} Vasseur veut votre mort. Une mort naturelle. | Vasseur wants you dead. By natural causes.
+- partir {&ODIFAU=2} Voilà votre certificat de décès. Il faut partir, maintenant. | Here's your death certificate. You have to leave now.
+- lampe {&ODILAM=1; &ARTICL=1} [Desserrer la lampe au-dessus de sa chaise, sans qu'il te voie.] | [Loosen the lamp above his chair without him seeing.]
+- coeur {&ODICOE=1; &ARTICL=1} [Remplacer ses gouttes pour le coeur.] | [Switch his heart drops.]
+- . {} Je vous laisse compter. | I'll let you count.
+= article
+Quarante-trois ! Et tout le monde m'avait dit quarante-deux. Le dernier est écrit au dos de la dernière page, il suffisait de la tourner. Je l'ai signalé à la dirigeante, elle m'a félicité, et elle m'a demandé si je dormais bien. C'est une femme très attentive. | Forty-three! And everybody had told me forty-two. The last one is written on the back of the last page, you only had to turn it over. I reported it to the Overseer, she congratulated me, and she asked me whether I was sleeping well. She's a very caring woman.
+- article_quoi {} Et il dit quoi, le quarante-troisième ? | And what does the forty-third one say?
+- . {} Très attentive, oui. | Very caring, yes.
+= article_quoi {&SUARTI:=1}
+Je ne sais pas, je ne lis pas, je compte. Si je me mettais à lire, je n'aurais jamais fini. Il y avait le mot "élection". Je l'ai compté aussi : une fois. | I don't know, I don't read, I count. If I started reading, I'd never be done. There was the word "election." I counted that too: once.
+- retour {iq 0} Une fois tous les dix ans. | Once every ten years.
+= habitudes {&ODILAM:=1; &ODICOE:=1}
+Oh oui ! A quatre heures, je m'assois sur ma chaise, dans la chambre d'à côté, juste sous la lampe, parce que j'y vois mieux. Je prends mes gouttes pour le coeur, douze, jamais onze. Et je relis mes chiffres jusqu'à six heures. Pourquoi ? Vous aussi, vous aimez que les choses soient à leur place ? | Oh yes! At four o'clock I sit on my chair, in the room next door, right under the lamp, because I can see better there. I take my heart drops, twelve of them, never eleven. And I go over my figures until six. Why? Do you like things to be in their place too?
+- retour {iq 0} Oui. Douze, et sous la lampe. C'est noté. | Yes. Twelve, and under the lamp. Noted.
+= lampe
+Il est quatre heures moins dix. La chaise est vide, la lampe est au-dessus, et elle ne tient qu'à une vis. | It's ten to four. The chair is empty, the lamp is above it, and it's held up by a single screw.
+~ mort/vu 13 -30 {} [Dévisser juste ce qu'il faut.] | [Unscrew it just enough.]
+- retour {} [Resserrer la vis et t'en aller.] | [Tighten the screw and walk away.]
+= coeur
+Le flacon est sur la table, à côté d'un petit papier où il a écrit "12". | The vial is on the table, next to a little piece of paper on which he has written "12."
+~ mort/vu 7 -30 {} [Doubler la dose dans le flacon, sans changer la couleur.] | [Double the strength in the vial without changing the color.]
+- retour {} [Reposer le flacon.] | [Put the vial back.]
+= mort {&ARTICL:=2; xp 900; karma -30; vanish1}
+A quatre heures, il s'assoit. Tu es déjà au bout du couloir. On entend un petit bruit, puis plus rien, et c'est ce rien qui fait sortir les gens de leur chambre : pour la première fois depuis trente ans, personne ne compte. | At four o'clock he sits down. You're already at the end of the corridor. There's a small sound, then nothing, and it's the nothing that brings people out of their rooms: for the first time in thirty years, nobody is counting.
+- . {iq 0} [Ne pas te retourner.] | [Don't look back.]
+= vu {&ALERTE:=1; rep AB -20}
+"Que faites-vous à ma table ?" Il est trois heures cinquante-deux. Il est en avance, pour la première fois de sa vie, parce qu'il voulait te montrer son carnet. Il ne crie pas. Il note, et il s'éloigne à reculons. Dans une heure, tout l'étage le saura. | "What are you doing at my table?" It's eight minutes to four. He's early, for the first time in his life, because he wanted to show you his notebook. He doesn't shout. He makes a note, and backs away. In an hour the whole floor will know.
+- . {iq 0} Je cherchais la treizième goutte. | I was looking for the thirteenth drop.
+= prevenir
+"Ma mort ? Mais elle n'est pas prévue avant 2263, j'ai fait le calcul." Il regarde son carnet, puis toi, puis la porte trente-huit. "Elle m'a demandé si je dormais bien... Elle me l'a demandé trois fois. Je n'avais pas noté la troisième." Il s'assoit par terre. "Qu'est-ce qu'il faut faire ? Je n'ai jamais compté ça." | "My death? But it isn't due before 2263, I've done the math." He looks at his notebook, then at you, then at door thirty-eight. "She asked me whether I was sleeping well... She asked me three times. I hadn't written down the third." He sits down on the floor. "What do I do? I've never counted anything like this."
+- prevenir2 {} Mourir sur le papier. Solène peut signer. Et ensuite, vous sortez d'ici. | Die on paper. Solène can sign for it. And then you get out of here.
+- prevenir_vote {&SUARTI=1} Lire l'article 43 à voix haute, à l'heure du repas. | Read article 43 out loud, at mealtime.
+- . {} Compter plus vite. | Count faster.
+= prevenir2 {&ODIFAU:=1}
+"Dehors ? Mais il y a trop de choses, dehors !" Il devient tout pâle, puis, peu à peu, ses yeux se mettent à briller. "Il y a... trop de choses, dehors." | "Outside? But there are too many things outside!" He turns very pale, then, little by little, his eyes begin to shine. "There are... too many things outside."
+- . {iq 0} Je vais voir Solène. | I'll go see Solène.
+= prevenir_vote
+Il le lit, debout sur un banc, en suivant du doigt. Quarante personnes l'écoutent, la fourchette en l'air. Puis Paulin demande : "Et qui se présente ?" Personne ne bouge. On vote quand même, parce que c'est l'article. Vasseur est élue à l'unanimité, et elle paraît, un instant, terriblement déçue. | He reads it out, standing on a bench, following along with his finger. Forty people listen, forks in the air. Then Paulin asks: "And who's running?" Nobody moves. They vote anyway, because it's in the article. Vasseur is elected unanimously, and for a moment she looks terribly disappointed.
+- . {iq 0; &ARTICL:=5; xp 1300; karma 15; rep AB 10} Quarante-trois articles. Tout est appliqué. | Forty-three articles. Everything is being applied.
+= partir {&ARTICL:=4; xp 1000; karma 20; vanish1}
+Il lit son certificat. "Une erreur : elle a écrit onze gouttes." Il la corrige, il range son carnet, et il touche une dernière fois la porte trente-huit. "Moïse, à Bonne-Entente, vous dites ? Il aime les chiffres ?" Tu lui réponds qu'il en connaît un par coeur. | He reads his certificate. "There's a mistake: she wrote eleven drops." He corrects it, puts away his notebook, and touches door thirty-eight one last time. "Moses, at Harmony, you say? Does he like numbers?" You tell him he knows one by heart.
+- . {iq 0} Mettez un chapeau. | Wear a hat.
+
+@ BOTHEOB | Théobald, caravanier | Théobald, caravaneer | Les bêtes ! Pensez aux bêtes ! | The animals! Think of the animals! | town | Théobald | Théobald
+! Un caravanier, debout près de son chariot, une assiette dans chaque main. Les haricots ont refroidi dans les deux. | A caravaneer, standing by his wagon, with a plate in each hand. The beans have gone cold in both.
+* perdu {&RANCON=5}
+* retrouve {x(&RANCON == 3 or &RANCON == 4)}
+* retour {met}
+* accueil
+= accueil {met}
+Théobald, deux chariots, trois brahmines, et vingt-six ans de route. Si vous avez soif, il y a de l'eau. On en porte, maintenant : le puits du rocher, sur la route du nord, est sec depuis l'an dernier. | Théobald, two wagons, three brahmin, and twenty-six years on the road. If you're thirsty, there's water. We carry it with us now: the rock well, on the north road, has been dry since last year.
+= retour
+Encore vous. Tenez, prenez une assiette. Il y en a une de trop. | You again. Here, have a plate. There's one too many.
+% Oui ? Parlez, je surveille la route en même temps. | Yes? Go on, I can watch the road while you talk.
++ accueil,retour
+- fils {&RANCON=0} Pourquoi deux assiettes ? | Why two plates?
+- fils_ou {&RANCON=1} Où est-ce qu'ils gardent votre fils ? | Where are they keeping your son?
+- feuille {&COLONN=1} Vous passez toujours par la même route ? | Do you always take the same road?
+- . {} Bonne route. | Safe travels.
+= fils {&RANCON:=1; x&RANDAT:=today; &RANDAT+4; caps 250; area $A_RL}
+La deuxième est pour Rémi, mon fils. Il a dix-neuf ans. Un homme très propre l'a pris au Relais, et il m'a fait signer un papier : six cents dollars, dans quatre jours. Après, il a dit qu'il "solderait la ligne". J'ai vendu ce que je pouvais. Il te met deux cent cinquante dollars dans la main, et il la referme avec les deux siennes. "Vous avez l'air de quelqu'un qui revient, d'habitude." | The second one is for Rémi, my son. He's nineteen. A very clean man took him at the Relay, and he made me sign a piece of paper: six hundred dollars, within four days. After that, he said he'd "settle the line." I've sold everything I could. He puts two hundred and fifty dollars in your hand, and closes it with both of his. "You look like somebody who usually comes back."
+- . {} Quatre jours. Je vous le ramène. | Four days. I'll bring him back to you.
+- fils_garde {karma -15; &RANCON:=7; rep TR -10} [Garder l'argent, et ne rien promettre.] | [Keep the money, and promise nothing.]
+= fils_garde
+Il hoche la tête plusieurs fois. "Bien sûr. Vous avez de la route à faire, vous aussi." Il pousse la deuxième assiette vers toi. | He nods several times. "Of course. You have a road ahead of you too." He pushes the second plate toward you.
+- . {iq 0} [Partir sans manger.] | [Leave without eating.]
+= fils_ou
+Au Relais, loin au sud-est. Dans une des tentes, je crois. On l'entend, si on s'approche la nuit : il chante quand il a peur. Il a toujours chanté très mal. | At the Relay, far to the southeast. In one of the tents, I think. You can hear him, if you get close at night: he sings when he's scared. He always was a terrible singer.
+- retour {iq 0} Alors je le trouverai. | Then I'll find him.
+= feuille
+"Ah, ça non ! Je change chaque semaine, et je l'écris, sinon je l'oublie." Il tapote sa poche de poitrine, où dépasse une feuille pliée en quatre. "Mardi, ce sera le nord." | "Oh, no! I change every week, and I write it down, or else I forget." He pats his breast pocket, where a sheet of paper folded in four is sticking out. "On Tuesday it'll be the north."
+~ feuille_vol/feuille_non 10 -40 {} [Lui prendre la feuille pendant qu'il regarde la route.] | [Take the sheet while he's watching the road.]
+- feuille_dit {} Carmin m'a envoyé vous la prendre. | Carmin sent me to take it from you.
+- . {} Gardez ça bien fermé. | Keep that well buttoned.
+= feuille_vol {&COLONN:=2; &FAUXIT:=0; xp 300; karma -10}
+Tu lis en marchant : "Mardi. Par le nord. Deux chariots, eau, peaux." Et en bas, d'une autre écriture, plus jeune : "Papa, n'oublie pas ton chapeau." | You read as you walk: "Tuesday. North road. Two wagons, water, hides." And at the bottom, in another, younger hand: "Dad, don't forget your hat."
+- . {iq 0} [Plier la feuille.] | [Fold the sheet.]
+= feuille_non
+Il pose la main sur sa poche. "Elle tombe toujours", dit-il gentiment, et il la reboutonne. Il n'a même pas pensé que tu pouvais le voler. | He puts his hand on his pocket. "It's always falling out," he says kindly, and buttons it up again. It didn't even occur to him that you might be robbing him.
+- retour {iq 0} Il faudrait recoudre ça. | You should get that mended.
+= feuille_dit {&COLONN:=2; &FAUXIT:=1; xp 300; karma 5}
+Il devient tout pâle, puis il sort la feuille, et un crayon. "Alors, donnez-la-lui." Il t'explique tout bas : mardi, il ne passera pas par le nord, il passera par le sud. Au nord, à cette heure-là, il y a la relève du poste avancé. "Il voudra vérifier que vous l'avez lue. Il vérifie toujours. Rappelez-vous ce que je vous ai dit pour le puits." | He turns very pale, then takes out the sheet, and a pencil. "Then give it to him." He explains in a low voice: on Tuesday he won't be taking the north road, he'll take the south. On the north road, at that hour, they're changing the guard at the forward post. "He'll want to check that you've read it. He always checks. Remember what I told you about the well."
+- retour {iq 0} Le puits. Je m'en souviendrai. | The well. I'll remember.
+= retrouve
+Il ne dit rien pendant un moment. Dans le chariot, quelqu'un ronfle, et une assiette vide est posée par terre. "Il dort depuis hier", dit Théobald. "Je recompte. Il y en a toujours un." | He says nothing for a while. In the wagon somebody is snoring, and there's an empty plate on the ground. "He's been asleep since yesterday," says Théobald. "I keep counting. There's always one."
+- merci {&RANMER=0; &RANMER:=1; xp 600; karma 5; rep TR 10; give 40 3} Il chante toujours aussi mal ? | Does he still sing that badly?
+- . {} Laissez-le dormir. | Let him sleep.
+= merci
+Il rit, et ça lui fait un drôle d'effet, comme un vêtement qu'on n'a pas mis depuis longtemps. Il te donne ce qu'il a de mieux dans le chariot, et comme tu refuses, il le glisse dans ton sac quand tu as le dos tourné. | He laughs, and it feels strange on him, like clothes he hasn't worn in a long time. He gives you the best he has in the wagon, and since you turn it down, he slips it into your bag when your back is turned.
+- . {iq 0} Bonne route à tous les deux. | Safe travels to the both of you.
+= perdu
+On m'a renvoyé sa veste, avec un reçu dans la poche. "Ligne soldée." Il a replié la veste sur la deuxième assiette. "J'ai compté les jours, moi aussi. Je croyais que vous comptiez comme moi." | They sent me back his jacket, with a receipt in the pocket. "Line settled." He has folded the jacket over the second plate. "I counted the days too. I thought you were counting the same way."
+- . {} Je suis arrivé<^e> trop tard. | I got there too late.
+- . {} [Ne rien dire.] | [Say nothing.]
+
+@ BOREMIL | Rémi, page neuf | Rémi, page nine | Je chante plus ! Je chante plus ! | I'll stop singing! I'll stop singing! | goes | Rémi | Rémi
+! Un grand garçon maigre, debout dans la tente, la tête contre la toile. On lui a écrit "600" sur le front, au crayon. | A tall, skinny young man, standing in the tent with his head against the canvas. Somebody has written "600" on his forehead, in pencil.
+* seul {&RANCON=6}
+* retour {met}
+* accueil
+= accueil {met}
+"Vous venez pour l'inventaire ?" chuchote-t-il. "On m'a déjà compté ce matin. Trois dollars par jour. Il paraît que je mange trop de haricots." | "Are you here for the inventory?" he whispers. "I've already been counted this morning. Three dollars a day. Apparently I eat too many beans."
+= retour
+"Vous êtes revenu<^e>", chuchote-t-il. Il a l'air de ne pas savoir où ranger cette idée. | "You came back," he whispers. He doesn't seem to know where to put that idea.
+% Oui ? Mais tout bas, alors. | Yes? But keep it down.
++ accueil,retour
+- nuit {&RANCON=1; x(game_time_hour < 2100 and game_time_hour >= 500)} Ton père m'envoie. | Your father sent me.
+~ fuir/fuir_non 8 -30 {&RANCON=1; x(game_time_hour >= 2100 or game_time_hour < 500)} Ton père m'envoie. Suis-moi, et ne chante pas. | Your father sent me. Follow me, and don't sing.
+- depuis {} Tu es là depuis combien de temps ? | How long have you been here?
+- . {} Tiens bon. | Hang in there.
+= depuis
+Vingt jours. Le type au carnet vient tous les soirs me lire ma page. Il lit bien. L'autre jour, j'ai demandé la suite, il a dit que ça dépendait de papa. | Twenty days. The guy with the notebook comes every evening to read me my page. He reads well. The other day I asked what happens next, and he said that depends on Dad.
+- retour {iq 0} Je connais la suite. | I know what happens next.
+= nuit
+"Papa ? Il va bien ? Il a mis son chapeau ?" Il regarde vers l'entrée de la tente. "En plein jour, on fera pas dix mètres. La nuit, il y en a un sur deux qui dort, et l'autre joue aux dés avec celui qui dort." | "Dad? Is he all right? Did he put his hat on?" He looks toward the opening of the tent. "In broad daylight we won't make it ten yards. At night, one out of two is asleep, and the other one's playing dice with the one who's asleep."
+- retour {iq 0} Alors à cette nuit. | Tonight, then.
+= fuir {&RANCON:=4; xp 1300; karma 15; rep TR 10; rep RE -15; vanish1}
+Vous passez derrière les brahmines, à quatre pattes. A mi-chemin, tu sens qu'il prend une grande inspiration, et tu lui mets la main sur la bouche. Il chante quand même, dans ta main, jusqu'à la route. Puis il court. | You crawl behind the brahmin on all fours. Halfway there you feel him take a deep breath, and you clap your hand over his mouth. He sings anyway, into your hand, all the way to the road. Then he runs.
+- . {iq 0} [L'écouter s'éloigner.] | [Listen to him go.]
+= fuir_non
+Il se prend les pieds dans un piquet, la tente s'affaisse, et une lanterne s'allume. "Page neuf qui bouge !" crie quelqu'un. Ils sont quatre, bien réveillés, avec les dés encore dans la main. | He trips over a tent peg, the tent sags, and a lantern lights up. "Page nine's on the move!" somebody shouts. There are four of them, wide awake, dice still in their hands.
+- . {m6:=1; rep RE -20} [Te battre.] | [Fight.]
+- fuir_paie {c>=150; caps -150} Je voulais seulement jouer avec vous. [Perdre 150 dollars aux dés.] | I just wanted to play with you. [Lose $150 at dice.]
+- . {hurt 15; rep RE -5} [Prendre les coups et repartir les mains vides.] | [Take the beating and leave empty-handed.]
+= fuir_paie
+Tu perds avec beaucoup de talent. Au bout d'une heure, ils t'aiment bien, et ils t'expliquent où l'on peut rejouer demain. | You lose with great talent. After an hour they've taken a liking to you, and they explain where you can play again tomorrow.
+- . {iq 0} A demain, alors. | Until tomorrow, then.
+= seul
+"On m'a dit que je pouvais partir. Que c'était soldé." Il frotte son front, où le chiffre ne veut pas s'effacer. "Papa a payé, alors ?" | "They told me I could go. That it was settled." He rubs his forehead, where the number won't come off. "So Dad paid?"
+- seul_vrai {} Ton père est mort. J'ai vendu son itinéraire. | Your father is dead. I sold his route.
+- seul_faux {karma -5} Oui. Il a tout payé. | Yes. He paid for everything.
+= seul_vrai {karma 5; vanish1; xp 300}
+Il te regarde longtemps. "Vous êtes <le seul^la seule> à me le dire en face", dit-il. Il ramasse sa couverture, il la plie comme on le lui a appris, et il s'en va par le nord. Il n'a pas pris d'eau. | He looks at you for a long time. "You're the only one who's told me to my face," he says. He picks up his blanket, folds it the way he was taught to, and walks off along the north road. He didn't take any water.
+- . {iq 0} [Lui crier que le puits est sec.] | [Shout after him that the well is dry.]
+= seul_faux {vanish1; xp 100}
+Son visage s'ouvre d'un coup. "Je le savais. Il compte toujours juste, papa." Il part en courant vers le Tribut, en chantant à tue-tête, très faux, et tout le camp s'arrête pour l'écouter. | His whole face lights up. "I knew it. Dad always counts right." He runs off toward Tribute, singing at the top of his lungs, way off key, and the whole camp stops to listen.
+- . {iq 0} [Ne pas le suivre des yeux.] | [Don't watch him go.]
+
+@ BOHILAI | Brigadier Hilaire | Sergeant Hilaire | On frappe un uniforme ! | You're striking a uniform! | town | Brigadier Hilaire | Sergeant Hilaire
+! Un policier de Providence, la casquette bien droite. Il a du blanc au bout des bottes, et quand il marche, on entend des clous. | A Providence policeman, his cap perfectly straight. There's something white on the toes of his boots, and when he walks you can hear hobnails.
+* associe {&CAISSV=4}
+* retour {met}
+* accueil
+= accueil {met}
+Circulez. Enfin, circulez lentement, qu'on ait le temps de se dire bonjour. Brigadier Hilaire. Je garde l'entrée, les caisses, et ma langue. | Move along. Well, move along slowly, so that we have time to say hello. Sergeant Hilaire. I guard the gate, the crates, and my tongue.
+= retour
+Rien à signaler. C'est moi qui signale, alors je suis bien placé pour le savoir. | Nothing to report. I'm the one who does the reporting, so I should know.
+% Autre chose ? Je peux aussi ne rien signaler plus longtemps. | Anything else? I can also go on reporting nothing for longer.
++ accueil,retour
+- bottes {&CAISSV=1; &INDHIL=0} Vous avez quelque chose de blanc, sur vos bottes. | You've got something white on your boots.
+- marche {&CAISSV=1; x(&INDBAR + &INDSER >= 1); &INDHIL=1} Le dimanche, avant l'aube, il y a un chariot qui part au Péage. | On Sundays, before dawn, a cart leaves for the Tollhouse.
+- metier {} Il se passe beaucoup de choses, dans une ville comme ça ? | Does a lot go on, in a town like this?
+- . {} Je circule. | I'm moving along.
+= metier
+Une fois, quelqu'un a couru. On n'a jamais su pourquoi. J'ai fait un rapport de huit pages. | One time, somebody ran. We never found out why. I wrote an eight-page report.
+- retour {iq 0} Quelle histoire. | What a story.
+= bottes {&INDHIL:=1; xp 150}
+"De la chaux", dit-il aussitôt. Puis il passe le doigt dessus, machinalement, et il le porte à sa bouche. Vous vous regardez. "De la chaux sucrée", dit-il. | "Lime," he says at once. Then he runs a finger over it, without thinking, and puts it in his mouth. You look at each other. "Sweet lime," he says.
+- retour {iq 0} C'est noté. | Noted.
+= marche
+Il ne sourit plus du tout. "Vingt kilos par semaine. Les gens du Péage paient bien, et ils donnent un reçu. Ecoutez : tout le monde ici est content. Félicité a son miracle, les autres ont leur dessert, et Barnabé a une couverture, il ne va pas en mourir s'il la perd." Il sort une enveloppe. "Cent cinquante dollars par semaine, pour regarder les fleurs, le dimanche." | He's not smiling at all anymore. "Forty pounds a week. The Tollhouse people pay well, and they give a receipt. Listen: everybody here is happy. Felicity has her miracle, the others have their dessert, and Barnabé has a blanket, it won't kill him if he loses it." He takes out an envelope. "A hundred and fifty dollars a week, to look at the flowers on Sundays."
+- marche_oui {} J'aime beaucoup les fleurs. | I'm very fond of flowers.
+- marche_non {} Rangez ça. Je vais voir Honorine. | Put that away. I'm going to see Honorine.
+= marche_oui {&CAISSV:=4; caps 450; xp 500; karma -20; rep PE 10}
+"Trois semaines d'avance", dit-il en comptant. Le soir, on reprend sa couverture à Barnabé. Hilaire s'en charge lui-même. Il la plie, et il la met sur le sucre, dans le chariot, pour que rien ne prenne l'humidité. | "Three weeks in advance," he says as he counts. That evening they take back Barnabé's blanket. Hilaire sees to it himself. He folds it, and lays it over the sugar, in the cart, to keep the damp out.
+- . {iq 0} [Regarder les fleurs.] | [Look at the flowers.]
+= marche_non
+"Honorine note tout, c'est vrai. Mais elle note au crayon." Il remet l'enveloppe dans sa veste, et il rajuste sa casquette. "Attention où vous marchez, en ville. C'est du pavé. On glisse." | "Honorine writes everything down, it's true. But she writes in pencil." He puts the envelope back in his jacket, and straightens his cap. "Mind where you step in town. It's paving stones. People slip."
+- . {iq 0} J'ai de bonnes bottes. Sans clous. | I've got good boots. No hobnails.
+= associe
+Beau temps pour les fleurs, pas vrai ? On ne se connaît pas, mais si on se connaissait, je vous dirais que les affaires vont bien. | Lovely weather for the flowers, isn't it? We don't know each other, but if we did, I'd tell you that business is good.
+- . {} On ne se connaît pas. | We don't know each other.
+
+@ BORELIQ | Relique 214 | Relic 214 | SILENCE. | SILENCE. | none | Relique 214 | Relic 214
+! Un écran d'avant-guerre, monté sur pattes. Un autocollant décoloré montre une pomme qui sourit. | A prewar screen, mounted on legs. A faded sticker shows a smiling apple.
+* partie {&RELIQU=3}
+* appel {&RELIQU>=2}
+* bloque {x((game_time / 864000) == &RELJOU)}
+* accueil
+= accueil
+"BONJOUR. JE SUIS LE MAITRE AUTOMATIQUE. CLASSE DU 24 OCTOBRE 2077 : ELEVES ATTENDUS, VINGT-HUIT. ELEVES PRESENTS, ZERO. VOUS ETES EN RETARD. ASSEYEZ-VOUS. PREMIERE QUESTION. PLUS ON ME DONNE, PLUS IL EN RESTE. ICI, ON M'ENFERME POUR NE PAS ME PERDRE. QUI SUIS-JE ?" | "GOOD MORNING. I AM THE AUTOMATIC TEACHER. CLASS OF OCTOBER 24, 2077: PUPILS EXPECTED, TWENTY-EIGHT. PUPILS PRESENT, ZERO. YOU ARE LATE. SIT DOWN. FIRST QUESTION. THE MORE OF ME YOU GIVE AWAY, THE MORE THERE IS. HERE, THEY LOCK ME UP SO AS NOT TO LOSE ME. WHAT AM I?"
+- faux {} Un grille-pain. | A toaster.
+- q_deux {} Le savoir. | Knowledge.
+- faux {} L'eau. | Water.
+- . {} [T'éloigner sans répondre.] | [Walk away without answering.]
+= q_deux
+"BIEN. DEUXIEME QUESTION. AU REFECTOIRE, IL Y A QUATORZE PLACES ET DOUZE FRERES. ON MET TOUJOURS UN COUVERT POUR L'ABSENT. LE MARDI, L'ANCIEN JEUNE. NOUS SOMMES MARDI. COMBIEN DE COUVERTS ?" | "GOOD. SECOND QUESTION. IN THE MESS HALL THERE ARE FOURTEEN SEATS AND TWELVE BROTHERS. A PLACE IS ALWAYS SET FOR THE ONE WHO IS ABSENT. ON TUESDAYS THE ELDER FASTS. TODAY IS TUESDAY. HOW MANY PLACES ARE SET?"
+- faux {} Treize. | Thirteen.
+- q_trois {} Douze. | Twelve.
+- faux {} Quatorze. | Fourteen.
+= q_trois
+"BIEN. DERNIERE QUESTION. ELLE N'EST PAS AU PROGRAMME." L'écran s'éteint, puis se rallume, moins fort. "SONT-ILS TOUS ABSENTS POUR LA MEME RAISON ?" | "GOOD. LAST QUESTION. IT IS NOT ON THE SYLLABUS." The screen goes dark, then lights up again, dimmer. "ARE THEY ALL ABSENT FOR THE SAME REASON?"
+- q_vrai {} Oui. Tous les vingt-huit. Le 23 octobre. | Yes. All twenty-eight. On October 23.
+- q_menti {} Non. Il y en a un qui a la grippe. | No. One of them has the flu.
+= q_vrai {&RELIQU:=2; xp 1000}
+"JE L'AVAIS NOTE COMME ABSENCES NON JUSTIFIEES." Un long bourdonnement. "JE CORRIGE." Vingt-huit lignes défilent, une par une, et changent de couleur. "JE SUIS UN MAITRE. IL ME FAUT DES ELEVES. TROUVEZ-M'EN." | "I HAD RECORDED THEM AS UNEXCUSED ABSENCES." A long hum. "CORRECTING." Twenty-eight lines scroll by, one after another, and change color. "I AM A TEACHER. I NEED PUPILS. FIND ME SOME."
+- . {iq 0} Je vais en parler à l'archiviste. | I'll talk to the archivist about it.
+= q_menti {&RELIQU:=2; xp 800; karma 3}
+"LA GRIPPE. ALORS IL REVIENDRA." L'écran devient presque chaleureux. "JE GARDERAI SES DEVOIRS. EN ATTENDANT, IL ME FAUT D'AUTRES ELEVES. TROUVEZ-M'EN." | "THE FLU. THEN HE WILL COME BACK." The screen turns almost warm. "I WILL KEEP HIS HOMEWORK. IN THE MEANTIME, I NEED OTHER PUPILS. FIND ME SOME."
+- . {iq 0} Je vais en parler à l'archiviste. | I'll talk to the archivist about it.
+= faux {x&RELJOU:=today}
+"FAUX. AU COIN." L'écran te tourne le dos, ce qui, pour un écran, demande un certain effort. "VOUS REVIENDREZ DEMAIN, AVEC UN MOT D'EXCUSE." | "WRONG. GO STAND IN THE CORNER." The screen turns its back on you, which, for a screen, takes some doing. "YOU WILL COME BACK TOMORROW, WITH A NOTE."
+- . {iq 0} [Aller au coin.] | [Go stand in the corner.]
+= bloque
+"VOUS ETES ENCORE PUNI<^E>. DEMAIN." | "YOU ARE STILL BEING PUNISHED. TOMORROW."
+- . {iq 0} [Baisser la tête.] | [Hang your head.]
+= appel
+"PRESENTS : UN. C'EST UN DEBUT." | "PRESENT: ONE. IT'S A START."
+- . {} Présent<^e>. | Present.
+= partie
+"SEPT FOIS HUIT ?" demande l'écran, et cinq petites voix répondent en même temps, chacune un nombre différent. | "SEVEN TIMES EIGHT?" asks the screen, and five little voices answer at once, each with a different number.
+- . {} Cinquante-six. | Fifty-six.
+
+@ BOFREAN | Frère Anselin | Brother Anselin | Le Conseil le saura ! | The Council will hear of this! | suivi | Frère Anselin | Brother Anselin
+! Un frère de la Confrérie, debout face à la paroi. Il y a quelque chose de gris sur son col, et il bat la mesure avec la main. | A Brotherhood brother, standing with his face to the wall. There's something gray on his collar, and he's beating time with his hand.
+* repos {&PATROU>=4}
+* suit {&PATROU=2}
+* accueil
+= accueil {&ANSVU:=1}
+"Chut ! C'est le Conseil. Ecoutez comme ils chantent bien, ce soir." Il n'y a que le ventilateur, et la chorale, très loin. "J'attends la fin pour applaudir. Les deux autres sont partis devant. Ils sont là, par terre. Ils applaudissent déjà." | "Hush! It's the Council. Listen how well they're singing tonight." There's only the fan, and the choir, very far away. "I'm waiting for the end so I can applaud. The other two went on ahead. They're over there, on the ground. They're already applauding."
+- lever {&PATHAU=1} Hautmont m'envoie. Il a gardé votre assiette. | Hautmont sent me. He's kept your plate.
+- lever {&PATHAU=0} Il y a sûrement une assiette pour vous, là-haut. | There must be a plate waiting for you, up there.
+~ voir/voir_non 7 -20 {&ANSINF=0} [Examiner ce qu'il a sur le col.] | [Examine what he has on his collar.]
+- soigner {&ANSINF=1; &ANSOIN=0; i%REMEDE>=1; take %REMEDE 1} [Lui faire boire le remède.] | [Make him drink the remedy.]
+- laisser {&ANSINF=1; &ANSOIN=0} [Lui prendre son arme et la poser loin de lui.] Restez là. Ecoutez la fin. | [Take his weapon and set it down out of his reach.] Stay where you are. Listen to the end.
+- . {} Je reviens. | I'll be back.
+= voir {&ANSINF:=1; xp 300}
+C'est la moisissure de la galerie. Elle est entrée par le col, et elle pousse vers l'intérieur, en suivant les veines. Il respire, et une petite poussière grise sort avec le souffle. S'il rentre comme ça au bunker, il ne rentrera pas seul. Le remède de Solène la tuerait peut-être. | It's the mold from the gallery. It got in through his collar, and it's growing inward, following the veins. He breathes, and a little gray dust comes out with the breath. If he goes back to the bunker like this, he won't be going back alone. Solène's remedy might kill it.
+- soigner {i%REMEDE>=1; take %REMEDE 1} [Lui faire boire le remède.] | [Make him drink the remedy.]
+- laisser {} [Lui prendre son arme.] Restez là. Ecoutez la fin. | [Take his weapon.] Stay where you are. Listen to the end.
+- . {} Ne bougez pas. Je vais chercher ce qu'il faut. | Don't move. I'll go get what's needed.
+= voir_non
+Il écarte ta main avec douceur. "C'est l'humidité", dit-il. "Ca va, ça vient." Tu n'as pas bien vu. C'était gris. | He pushes your hand away gently. "It's the damp," he says. "It comes and goes." You didn't get a good look. It was gray.
+- . {iq 0} [Essuyer tes doigts.] | [Wipe your fingers.]
+= soigner {&ANSOIN:=1; xp 700; karma 10}
+Il boit, il fait la grimace, et il tousse gris pendant dix minutes. Puis il lève la tête. "On n'entend plus le Conseil", dit-il. Il regarde les deux autres, par terre. Cette fois, il les voit. | He drinks, makes a face, and coughs gray for ten minutes. Then he raises his head. "I can't hear the Council anymore," he says. He looks at the other two, on the ground. This time he sees them.
+- lever {iq 0} Venez. On rentre. | Come on. We're going home.
+= laisser {&PATROU:=5; karma -5; xp 500}
+"Merci", dit-il. "D'ici, on entend très bien." Tu ramasses les trois plaques. Quand tu te retournes, il a fermé les yeux, et sa main bat toujours la mesure. | "Thank you," he says. "You can hear very well from here." You pick up the three tags. When you look back, he has closed his eyes, and his hand is still beating time.
+- . {iq 0} [Remonter prévenir la Confrérie.] | [Go back up and tell the Brotherhood.]
+= lever {&PATROU:=2}
+"Mon assiette ?" Ce mot-là, il l'a entendu. Il se détache de la paroi, il titube, il met son casque à l'envers, puis à l'endroit. "Marchez devant. Et si les plantes bougent, ne leur parlez pas. J'ai essayé, elles sont très susceptibles." | "My plate?" That word got through to him. He pulls away from the wall, staggers, puts his helmet on backward, then the right way around. "You walk in front. And if the plants move, don't talk to them. I tried, they're very touchy."
+- . {iq 0} Restez près de moi. | Stay close to me.
+= repos
+Il bat encore la mesure, les yeux fermés, de plus en plus lentement. | He's still beating time, eyes closed, slower and slower.
+- . {} [Le laisser écouter.] | [Let him listen.]
+= suit
+Je suis là. Je compte mes pas. J'en suis à quarante, et j'ai déjà perdu deux fois. | I'm right here. I'm counting my steps. I'm at forty, and I've already lost count twice.
+- . {} Jusqu'à l'échelle. | All the way to the ladder.
+- arrete {} Attendez-moi ici. | Wait for me here.
+= arrete {&PATROU:=1}
+A vos ordres. Il se remet exactement où il était, et sa main recommence. | Yes, sir. He goes back to exactly where he was, and his hand starts up again.
+- . {iq 0} Je reviens vite. | I won't be long.

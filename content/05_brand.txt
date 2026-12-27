@@ -23,7 +23,9 @@ Ah, c'est encore vous. Ne vous occupez pas de moi, je suis en train de surveille
 - coup {$DOSSIER=3; $PROG<=10} Et maintenant que vous avez le dossier, que va-t-il se passer ? | Now that you've got the file, what happens next?
 - iris {$IRIS=1; $DOSSIER=3} C'est vous qui tenez le registre ? Il faudrait en rayer Iris Delmas. | You keep the register, don't you? Iris Delmas needs to come off it.
 - iris_non {$PROG<11; $IRIS=1; $DOSSIER!=3} Il faudrait rayer Iris Delmas de votre registre. | Iris Delmas needs to come off your register.
++ retour
 - bos {$BOS=1} Je dois vous prévenir : il y a des paladins en super-armure, là-haut. | I should warn you: there are paladins in power armor up there.
++ accueil,retour
 - arrivant {&ACCUEI=1; &PASSE=0; &ACCES=0; x(not (global_var($PLAN) == 2 or global_var($BOS) == 3 or global_var($BOS) == 8 or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19 or map_var(4) >= 1))} Régis dit que c'est vous qui vous occupez des nouveaux arrivants. | Regis says you're the one who takes care of new arrivals.
 - fiche {&PASSE=1; &ACCES=0; x(not (global_var($PLAN) == 2 or global_var($BOS) == 3 or global_var($BOS) == 8 or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19 or map_var(4) >= 1))} J'aurais besoin d'un badge pour prendre l'ascenseur. | I need a badge for the elevator.
 - badge {iq -3; &ACCES=0} Gah ? | Guh?

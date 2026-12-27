@@ -244,7 +244,7 @@ A New Reno. Je l'ai vendu à un monsieur qui cherchait quelqu'un aux doigts agil
 Vous voulez savoir qui m'a vendue ? C'est mon beau-frère. Il voulait ma chaise. J'essaie de me rappeler si je la lui aurais donnée, s'il me l'avait demandée. Je crois que oui... Ne parlez pas trop fort, s'il vous plaît, l'Impair dort. Il ne dort pas bien. | You want to know who sold me? It was my brother-in-law. He wanted my chair. I try to remember whether I'd have given it to him, if he'd asked me for it. I think I would... Don't talk too loud, please, the Odd one's asleep. He doesn't sleep well.
 ? {$VIS=3} Il paraît que les deux côtés se sont réconciliés. Personne n'est venu nous chercher. Mon beau-frère m'avait vendue pour avoir ma chaise, et il l'a gardée. Et maintenant qu'ils sont tous amis, je n'ai même plus le droit de détester celui qui est enfermé avec moi. | They say the two sides have made up. Nobody came to get us. My brother-in-law had sold me to get my chair, and he kept it. And now that they're all friends, I don't even have the right anymore to hate the one who's locked up with me.
 + accueil
-- nuit {$CAGE<2} Il dort, Malor, la nuit ? | Does Malor sleep at night?
+- nuit {$CAGE<2} Il dort la nuit, celui qui garde la cage ? | Does the one guarding the cage sleep at night?
 - chaise {} Pour une chaise ? Qu'est-ce qu'elle avait, cette chaise ? | For a chair? What was so special about it?
 - sortir {} Je vais vous faire sortir d'ici. | I'm going to get you out of here.
 - . {} Tenez bon. | Hang on.
@@ -271,9 +271,9 @@ Rien. Mon père l'a faite l'année où on a perdu nos brahmines, parce qu'il fal
 - . {} Essayez de dormir un peu. | Try to get some sleep.
 = nuit
 Comme un bébé. Passé neuf heures, on pourrait lui prendre ses dents. Seulement, le portail grince. Celui qui viendrait debout, il l'entendrait. Celui qui viendrait accroupi, avec de bons outils et de la patience... Mais qui ferait ça ? On est du mauvais côté de la route tous les deux. | Like a baby. After nine o'clock you could take his teeth. Only, the gate squeaks. If somebody came standing up, he'd hear them. If somebody came crouching, with good tools and some patience... But who would do that? We're both on the wrong side of the road.
-- . {} Dormez habillés. | Sleep in your clothes.
+- retour {iq 0} Dormez habillés. | Sleep in your clothes.
 = vend
-Ah, c'est vous ! Je suis contente. Regardez, j'ai récupéré ma chaise. Elle est assise dessus, très droite, devant la cage. "Lui, c'est mon beau-frère. Trois cents dollars, c'est le prix qu'il avait trouvé juste pour moi. Vous m'avez dit que vous me sortiriez d'ici, et vous l'avez fait. Personne n'avait jamais tenu parole avant vous. Ca m'a donné du courage." | Oh, it's you! I'm so glad. Look, I got my chair back. She's sitting on it, very straight, in front of the cage. "That's my brother-in-law. Three hundred dollars, that's the price he thought was fair for me. You told me you'd get me out of here, and you did. Nobody had ever kept their word before you. It gave me courage."
+Ah, c'est vous ! Je suis contente. Regardez, j'ai récupéré ma chaise. Elle se tient à côté, très droite, la main sur le dossier. "Lui, c'est mon beau-frère. Trois cents dollars, c'est le prix qu'il avait trouvé juste pour moi. Vous m'avez dit que vous me sortiriez d'ici, et vous l'avez fait. Personne n'avait jamais tenu parole avant vous. Ca m'a donné du courage." | Oh, it's you! I'm so glad. Look, I got my chair back. She's standing next to it, very straight, one hand on the backrest. "That's my brother-in-law. Three hundred dollars, that's the price he thought was fair for me. You told me you'd get me out of here, and you did. Nobody had ever kept their word before you. It gave me courage."
 - vend_paie {c>=300; caps -300} Voilà trois cents dollars. Laissez-le rentrer chez lui. | Here's three hundred dollars. Let him go home.
 ~ vend_dit/vend_non 14 -30 {} Il se levait la nuit parce qu'il avait mal au dos. Vous m'aviez dit que ça vous faisait de la peine. | He used to get up at night because his back hurt. You told me that made you sad.
 - . {} Trois cents, c'est le prix du marché. | Three hundred is the going rate.
