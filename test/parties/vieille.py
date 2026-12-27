@@ -10,7 +10,7 @@ new()
 for m,x,y in ((179,96,56),(183,90,99),(180,72,138),(182,96,108)): go(m,x,y,0)      # premiere visite
 cmd('tele %d 1'%h(101,86)); cmd('tele %d 2'%h(101,86))
 for f in ('borivfai','bopradfa','bogatzer','bogatbun','botidriv','botidneu','botidbun','bowelriv','bowelzer','bowelbun','bowelneu'): cmd('sets '+f+' 0',wait=.2)
-print('=== Rivets'); go(179,96,56,0); cmd('setg 654 1'); usex(92,52,0,(2<<24)|368); gv(654,2); usex(111,128,0,(2<<24)|904); check(said('Elle tousse'),'la pompe est la'); shot('v_pompe'); check(has(0,'Marcel',117,112),'Marcel est au bar'); usex(118,132,0,(2<<24)|383); check(said('Rosalie pose'),'le puits de Rosalie repond')
+print('=== Rivets'); go(179,96,56,0); cmd('setg 654 1'); usex(92,52,0,(2<<24)|368); gv(654,2); usex(111,128,0,(2<<24)|904); check(said('Elle tousse'),'la pompe est la'); shot('v_pompe'); ou=[(q[1],q[2]) for q in folk(0) if 'Marcel' in str(q[0])]; print('Marcel',ou); check(len(ou)==1 and 108<=ou[0][0]<=126 and 110<=ou[0][1]<=124,'Marcel est au bar'); usex(118,132,0,(2<<24)|383); check(said('Rosalie pose'),'le puits de Rosalie repond')
 print('=== Neuf-Cents'); go(183,121,90,0); check(has(0,'Pradel'),'Pradel'); check(has(0,'Dolor',100,106),'Dolores au jardin'); shot('v_bar')
 print('=== Zero'); go(180,72,138,0); usex(76,136,0,(2<<24)|450); check(said('manivelle tourne'),'le puits eboule'); shot('v_puits'); usex(104,124,0,(2<<24)|77); check(said('Malor qui a la'),'le portail'); shot('v_cage')
 print('=== Bunker'); go(182,96,108,0); check(has(0,'onard',101,116),'Leonard au puits')
