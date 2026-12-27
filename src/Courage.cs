@@ -29,7 +29,7 @@ static class Courage{
    sb.Append("\r\n"+b+"\r\n"); }
   GameList.Write(fs,"data/ai.txt",l1.GetBytes(sb.ToString()),false,false); Console.WriteLine("comportements "+string.Join(" ",kinds.Select((d,k)=>d.Name+" "+Packet[k]))); }
  /// In a game already begun too: each takes his packet when the map is entered.
- public static string Script(string name,string ssl){ if(name=="BOELEVE") return Herd(ssl); if(!who.TryGetValue(name,out int k)) return ssl; ssl=ssl.Replace("\r",""); string set="   critter_add_trait(self_obj, 1, 5, "+Of(k)+");   // comportement de combat (src/Courage.cs)\n"; const string enter="procedure map_enter_p_proc begin\n",start="procedure start begin\n";
+ public static string Script(string name,string ssl){ if(name=="BOELEVE"||name=="BOSERVI") return Herd(ssl); if(!who.TryGetValue(name,out int k)) return ssl; ssl=ssl.Replace("\r",""); string set="   critter_add_trait(self_obj, 1, 5, "+Of(k)+");   // comportement de combat (src/Courage.cs)\n"; const string enter="procedure map_enter_p_proc begin\n",start="procedure start begin\n";
   foreach(string at in new[]{enter,start}){ int i=ssl.IndexOf(at); if(i<0){ if(at==enter) ssl+="\n"+enter+set+"end\n"; continue; } int j=i+at.Length; while(ssl.Substring(j).TrimStart(' ').StartsWith("variable ")) j=ssl.IndexOf('\n',j)+1; ssl=ssl.Insert(j,set); } return ssl; }
  /// Among what was raised on level 6, only the centaurs speak: told by their drawing.
  static string Herd(string ssl){ ssl=ssl.Replace("\r",""); const string start="procedure start begin\n"; int i=ssl.IndexOf(start); return i<0?ssl:ssl.Insert(i+start.Length,"   if ((obj_art_fid(self_obj) bwand 4095) == "+(Make.ArtNumber("mathng")&0xfff)+") then critter_add_trait(self_obj, 1, 5, "+Packet[5]+");   // un etage entier de Vault-Tec, dans le meme corps\n"); }
@@ -43,5 +43,5 @@ static class Courage{
  static string Name(MapObject o)=>o.ScriptIndex<0?"":T.Db.ScriptNames[o.ScriptIndex].Split('.')[0].Trim();
  public static bool Soldier(MapObject o)=>o.Pid>>24==1&&soldiers.ContainsKey(Name(o));
  public static void Apply(FalloutMap m,string map){ foreach(var o in m.Objects.SelectMany(z=>z).Where(o=>o.Pid>>24==1&&o.ScriptIndex>=0)){ string s=Name(o); if(soldiers.TryGetValue(s,out var p)){ int pid=o.Pid&0xffffff; if(pid is 63 or 65 or 66 or 68){ o.Pid=1<<24|(pid is 66 or 68?p.woman:p.man); T.Db.TryGet(o.Pid,out var pr); var like=MapObjectFactory.CreateFromProto(m,pr,o.Tile,o.Elevation,0,false); o.Data[8]=like.Data[8]; } }
-   if(who.TryGetValue(s,out int k)) o.Data[5]=Of(k); if(s=="BOELEVE"&&Town.Art(o).StartsWith("mathng")) o.Data[5]=Packet[5]; } }
+   if(who.TryGetValue(s,out int k)) o.Data[5]=Of(k); if((s=="BOELEVE"||s=="BOSERVI")&&Town.Art(o).StartsWith("mathng")) o.Data[5]=Packet[5]; } }
 }

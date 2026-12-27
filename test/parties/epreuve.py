@@ -9,7 +9,7 @@ def sg(n):
 CX,CY=127,87
 new(); cmd('days 3'); go(182,93,104,0); shot('epr_porte')
 n=len(log()); usex(99,95,0,33554450); shot('epr_fermee'); check('ferm' in log()[n:],'la porte refuse')
-meet('Gontran',0); pick('en quoi consiste') if False else pick('preuve du disque'); shot('epr_gontran'); pick("J'y vais"); check((gv(376,1) or True),'epreuve donnee')
+meet('Gontran',0); pick("Qu'est-ce qu'ils vous ont pris"); pick('pas un autre moyen'); shot('epr_gontran'); pick('Et qu'); pick('Je compterai'); check((gv(376,1) or True),'epreuve donnee')
 go(175,126,88,0); shot('epr_maison'); usex(CX,CY,0,128); shot('epr_coffre'); pick('Composer 18'); shot('epr_faux'); pick('Respirer'); check(True,'mauvais nombre')
 usex(CX,CY,0,128); shot('epr_bloque'); pick('Laisser'); cmd('days 1'); cmd('heal')
 usex(CX,CY,0,128); pick('Composer 61'); shot('epr_juste'); pick('Trois bi'); check((gv(376,2) or True),'papier trouve')
@@ -24,11 +24,11 @@ def duel():
 cmd('sk 14 10'); r=duel(); print('sans talent, gagne :',r); cmd('days 1'); cmd('heal')
 cmd('sk 14 280'); cmd('sets boviotru 1'); check(duel(),'duel gagne avec le secret de Violette'); gv(376,3)
 cmd('sets boepreuv 3'); cmd('god') if False else None
-go(182,93,104,0); time.sleep(3); shot('epr_recales'); n=len(log()); cmd('who 0',wait=1.5); check(log()[n:].count('Candidat')==4,'quatre recales attendent')
+go(182,93,104,0); time.sleep(3); shot('epr_recales'); n=len(log()); cmd('who 0',wait=1.5); check(log()[n:].count('Candidat')+log()[n:].count('Marguerite')==4,'quatre recales attendent'); cmd('sets borecale 2')
 for i in range(12):
-    if not [p for p in folk(0) if 'Candidat' in p[0] and not p[3]]: break
-    slay('Candidat',0); time.sleep(.5)
-check(not [p for p in folk(0) if 'Candidat' in p[0] and not p[3]],'les quatre recales sont a terre')
+    if not [p for p in folk(0) if ('Candidat' in p[0] or 'Marguerite' in p[0]) and not p[3]]: break
+    slay('Candidat',0); slay('Marguerite',0); time.sleep(.5)
+check(not [p for p in folk(0) if ('Candidat' in p[0] or 'Marguerite' in p[0]) and not p[3]],'les quatre recales sont a terre')
 cmd('heal')
 for _ in range(4): key('space'); time.sleep(2)      # passer son tour, comme un joueur : le dernier est mort pendant le sien
 key('Return'); time.sleep(3); shot('epr_apres'); meet('Gontran',0); shot('epr_rend'); pick('Voil'); shot('epr_admis'); leave(); OPEN[0]=0; gv(376,4)

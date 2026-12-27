@@ -20,7 +20,7 @@ Elle a été tapée avec un seul doigt. "ils ne dorment plus. ils se levent quan
 * bloque {x((game_time / 864000) == &PUPJOU)}
 * accueil
 = accueil
-"NIVEAU 5. ARCHIVES. 58 214 RAPPORTS, LUS. POUR DESCENDRE, INDIQUEZ LE RAPPORT QUE VOUS VENEZ REPRENDRE. RAPPEL AU PERSONNEL : AU NIVEAU 7, LES FIGURANTS NE S'EN PRENNENT QU'A CEUX QUI LEUR REPONDENT." | "LEVEL 5. ARCHIVES. 58,214 REPORTS, READ. TO GO DOWN, STATE WHICH REPORT YOU HAVE COME TO TAKE BACK. REMINDER TO STAFF: ON LEVEL 7, THE EXTRAS ONLY TURN ON THOSE WHO ANSWER THEM."
+"NIVEAU 5. ARCHIVES. 58 214 RAPPORTS, LUS. POUR DESCENDRE, INDIQUEZ LE RAPPORT QUE VOUS VENEZ REPRENDRE. ON NE REND A CHACUN QUE LE SIEN. RAPPEL AU PERSONNEL : AU NIVEAU 7, LES FIGURANTS NE S'EN PRENNENT QU'A CEUX QUI LEUR REPONDENT." | "LEVEL 5. ARCHIVES. 58,214 REPORTS, READ. TO GO DOWN, STATE WHICH REPORT YOU HAVE COME TO TAKE BACK. NOBODY IS GIVEN ANY REPORT BUT HIS OWN. REMINDER TO STAFF: ON LEVEL 7, THE EXTRAS ONLY TURN ON THOSE WHO ANSWER THEM."
 - faux {} [Le premier : "Jour 1. Tout va bien."] | [The first one: "Day 1. All is well."]
 - faux {} [Celui de Bonne-Entente : "Communauté relocalisée."] | [The one from Harmony: "Community relocated."]
 - juste {} [Le dernier. Il porte ton nom.] | [The last one. It has your name on it.]
@@ -156,11 +156,33 @@ Les quatre voyants sont verts. Il y a une chaise devant, une seule, usée sur l'
 - . {} [Te retourner.] | [Turn around.]
 = accueil
 Quatre voyants rouges. "DESTINATAIRE ABSENT. CLOTURE AUTOMATIQUE : DERNIER BOULON, BONNE-ENTENTE, VIS-A-VIS, PROVIDENCE. PROTOCOLE 9 DANS 10 MINUTES. POUR ANNULER, UN DESTINATAIRE DOIT PRENDRE PLACE. A DEFAUT, UN SITE PEUT RECEVOIR LA CHARGE DES QUATRE." Sous l'écran, il y a une chaise, un micro, et quatre vannes que personne n'a jamais tournées. | Four red lights. "ADDRESSEE ABSENT. AUTOMATIC CLOSURE: LAST BOLT, HARMONY, LOGGERHEADS, PROVIDENCE. PROTOCOL 9 IN 10 MINUTES. TO CANCEL, AN ADDRESSEE MUST TAKE THE SEAT. FAILING THAT, ONE SITE MAY RECEIVE THE LOAD OF ALL FOUR." Under the screen there's a chair, a microphone, and four valves nobody has ever turned.
+- sonde {} [Demander à l'écran quels villages te croiraient.] | [Ask the screen which villages would believe you.]
 - micro {} [Prendre le micro : leur dire à tous quelle vanne fermer, chez eux.] | [Take the microphone: tell them all which valve to close, over there.]
 - sacrifier {} [Envoyer la charge des quatre sur un seul village.] | [Send the load of all four to a single village.]
 - chaise {} [T'asseoir.] | [Sit down.]
 - livrer {} [Appeler celui qui tient l'abri, là-haut, et lui laisser la chaise.] | [Call whoever holds the Vault, up there, and leave them the chair.]
 - . {} [T'éloigner. Le compte à rebours s'arrête, poliment, et il t'attend.] | [Step away. The countdown stops, politely, and waits for you.]
+= sonde
+"INDICE DE CONFIANCE, DERNIER BOULON : SUFFISANT. A VOTRE VOIX, ILS IRAIENT AU PUITS EN COURANT. LE PREMIER ARRIVE SE VANTERAIT." | "TRUST INDEX, LAST BOLT: SUFFICIENT. AT THE SOUND OF YOUR VOICE THEY WOULD RUN TO THE WELL. THE FIRST ONE THERE WOULD BRAG."
+? {x(&REPDB < 15 or &BANDB == 1)} "INDICE DE CONFIANCE, DERNIER BOULON : INSUFFISANT. ILS RECONNAITRAIENT VOTRE VOIX, ET ILS NE BOUGERAIENT PAS, JUSTEMENT PARCE QUE C'EST LA VOTRE." | "TRUST INDEX, LAST BOLT: INSUFFICIENT. THEY WOULD RECOGNIZE YOUR VOICE, AND THEY WOULD NOT MOVE, PRECISELY BECAUSE IT IS YOURS."
+- sonde2 {} [Et Bonne-Entente ?] | [And Harmony?]
+- accueil {} [Revenir.] | [Go back.]
+= sonde2
+"INDICE DE CONFIANCE, BONNE-ENTENTE : SUFFISANT. PEU D'HABITANTS, MAIS ILS ONT L'HABITUDE DES MAUVAISES NOUVELLES." | "TRUST INDEX, HARMONY: SUFFICIENT. FEW INHABITANTS, BUT THEY ARE USED TO BAD NEWS."
+? {x(&REPBE < 5 or &BANBE == 1)} "INDICE DE CONFIANCE, BONNE-ENTENTE : INSUFFISANT. LA DERNIERE FOIS QU'UNE VOIX LEUR A DIT QUOI FAIRE, IL Y AVAIT DU CAFE. ILS SE MEFIENT." | "TRUST INDEX, HARMONY: INSUFFICIENT. THE LAST TIME A VOICE TOLD THEM WHAT TO DO, THERE WAS COFFEE. THEY ARE WARY."
+- sonde3 {} [Et Vis-à-Vis ?] | [And Loggerheads?]
+- accueil {} [Revenir.] | [Go back.]
+= sonde3
+"INDICE DE CONFIANCE, VIS-A-VIS : SUFFISANT DES DEUX COTES DE LA ROUTE. C'EST LA PREMIERE FOIS QU'ILS SONT D'ACCORD, ET ILS NE LE SAVENT PAS." | "TRUST INDEX, LOGGERHEADS: SUFFICIENT ON BOTH SIDES OF THE ROAD. IT IS THE FIRST TIME THEY HAVE AGREED ON ANYTHING, AND THEY DO NOT KNOW IT."
+? {x(&REPPA < 5 or &BANPA == 1) ; x(&REPIM < 5 or &BANIM == 1)} "INDICE DE CONFIANCE, VIS-A-VIS : INSUFFISANT DES DEUX COTES. ILS VOUS ACCUSERAIENT, PUIS ILS S'ACCUSERAIENT ENTRE EUX. DIX MINUTES N'Y SUFFIRAIENT PAS." | "TRUST INDEX, LOGGERHEADS: INSUFFICIENT ON BOTH SIDES. THEY WOULD ACCUSE YOU, THEN THEY WOULD ACCUSE EACH OTHER. TEN MINUTES WOULD NOT BE ENOUGH."
+? {x(&REPPA < 5 or &BANPA == 1)} "INDICE DE CONFIANCE, VIS-A-VIS : SUFFISANT CHEZ LES IMPAIRS, INSUFFISANT CHEZ LES PAIRS. IL FAUT ETRE DEUX POUR TOURNER LA ROUE." | "TRUST INDEX, LOGGERHEADS: SUFFICIENT AMONG THE ODDS, INSUFFICIENT AMONG THE EVENS. IT TAKES TWO TO TURN THE WHEEL."
+? {x(&REPIM < 5 or &BANIM == 1)} "INDICE DE CONFIANCE, VIS-A-VIS : SUFFISANT CHEZ LES PAIRS, INSUFFISANT CHEZ LES IMPAIRS. IL FAUT ETRE DEUX POUR TOURNER LA ROUE." | "TRUST INDEX, LOGGERHEADS: SUFFICIENT AMONG THE EVENS, INSUFFICIENT AMONG THE ODDS. IT TAKES TWO TO TURN THE WHEEL."
+- sonde4 {} [Et Providence ?] | [And Providence?]
+- accueil {} [Revenir.] | [Go back.]
+= sonde4
+"INDICE DE CONFIANCE, PROVIDENCE : SUFFISANT. ILS OBEIRAIENT, PUIS ILS VOUS ENVERRAIENT UN MOT DE REMERCIEMENT." | "TRUST INDEX, PROVIDENCE: SUFFICIENT. THEY WOULD OBEY, THEN THEY WOULD SEND YOU A THANK-YOU NOTE."
+? {x(&REPPR < 10 or &BANPR == 1)} "INDICE DE CONFIANCE, PROVIDENCE : INSUFFISANT. ILS VOUS ECOUTERAIENT AVEC UN SOURIRE TRES POLI, ET ILS RETOURNERAIENT A TABLE." | "TRUST INDEX, PROVIDENCE: INSUFFICIENT. THEY WOULD LISTEN TO YOU WITH A VERY POLITE SMILE, AND THEY WOULD GO BACK TO THE TABLE."
+- accueil {iq 0} [Revenir.] | [Go back.]
 = micro
 Il y a un micro dans chaque poutre, et un haut-parleur dans chaque micro. Tu peux parler aux quatre villages en même temps. Il faudra qu'ils te croient, tous, en moins de dix minutes : qu'ils descendent dans leur puits, et qu'ils tournent la roue rouge. Tu te rappelles, un par un, comment tu es <parti^partie> de chez eux. | There's a microphone in every beam, and a speaker in every microphone. You can talk to all four villages at once. They'll have to believe you, all of them, in less than ten minutes: they'll have to go down their well, and turn the red wheel. You remember, one by one, how you left each of them.
 - micro_ok {&FINALE:=1; vannes} "C'est moi. Vous me connaissez." | "It's me. You know me."
@@ -265,7 +287,7 @@ L'écran est noir. La chaise est vide, ou c'est la lumière. | The screen is bla
 "IL N'Y A PLUS RIEN A MANGER. 214 PERSONNES DEMANDENT A REMONTER. LE REGLEMENT L'INTERDIT, PARCE QUE LES 43 SAURAIENT. NOUS AVONS TIRE EN L'AIR, PUIS PLUS BAS. ILS SE SONT RELEVES. NOUS AVONS FAIT SAUTER LE COULOIR POUR NE PLUS LES ENTENDRE. NOUS LES ENTENDONS." | "THERE IS NOTHING LEFT TO EAT. 214 PEOPLE ARE ASKING TO GO UP. REGULATIONS FORBID IT, BECAUSE THE 43 WOULD KNOW. WE FIRED IN THE AIR, THEN LOWER. THEY GOT BACK UP. WE BLEW UP THE CORRIDOR SO AS NOT TO HEAR THEM ANYMORE. WE CAN HEAR THEM."
 - accueil {iq 0} [Revenir.] | [Go back.]
 = robots
-"IL N'Y A PLUS DE GARDES. LES ROBOTS D'ARCHIVAGE ASSURENT LA SECURITE. CONSIGNE UNIQUE : RANGER CE QUI DEPASSE. POUR DESCENDRE, S'ADRESSER AUX ARCHIVES, DERRIERE LA VITRE, AU BOUT DU COULOIR." | "THERE ARE NO GUARDS LEFT. THE ARCHIVE ROBOTS HANDLE SECURITY. SOLE ORDER: PUT AWAY WHATEVER STICKS OUT. TO GO DOWN, APPLY TO THE ARCHIVES, BEHIND THE WINDOW, AT THE END OF THE CORRIDOR."
+"IL N'Y A PLUS DE GARDES. LES ROBOTS D'ARCHIVAGE ASSURENT LA SECURITE. CONSIGNE UNIQUE : RANGER CE QUI DEPASSE. POUR DESCENDRE, S'ADRESSER AUX ARCHIVES, DERRIERE LA VITRE, AU BOUT DU COULOIR." | "THERE ARE NO GUARDS LEFT. THE ARCHIVE ROBOTS HANDLE SECURITY. SOLE ORDER: PUT AWAY WHATEVER STICKS OUT. TO GO DOWN, APPLY TO THE ARCHIVES, BEHIND THE WINDOW, AT THE END OF THE CORRIDOR: THE ONLY DESK STILL LIT."
 - accueil {iq 0} [Revenir.] | [Go back.]
 = unite9
 "UNITE 9, CLASSEMENT. TIROIR REFERME SUR LA CHENILLE LE 3 MARS 2189. TECHNICIEN DEMANDE. TECHNICIEN ATTENDU. L'UNITE 9 EST LA SEULE A NE PAS PORTER D'ARME CONTRE LES VISITEURS : ELLE LES CLASSE." | "UNIT 9, FILING. DRAWER CLOSED ON ITS TREAD MARCH 3, 2189. TECHNICIAN REQUESTED. TECHNICIAN AWAITED. UNIT 9 IS THE ONLY ONE THAT DOES NOT TAKE UP ARMS AGAINST VISITORS: IT FILES THEM."
@@ -275,27 +297,92 @@ L'écran est noir. La chaise est vide, ou c'est la lumière. | The screen is bla
 ! Un terminal de laboratoire. Quelqu'un a mordu le clavier. | A laboratory terminal. Somebody bit the keyboard.
 * accueil
 = accueil
-"NIVEAU 6, LABORATOIRES. PROJET EN COURS : ATTENTION." | "LEVEL 6, LABORATORIES. CURRENT PROJECT: ATTENTION."
+"NIVEAU 6, LABORATOIRES. PERSONNEL DU SERVICE : 23. ACTUELLEMENT EN REUNION : 22." | "LEVEL 6, LABORATORIES. DEPARTMENT STAFF: 23. CURRENTLY IN A MEETING: 22."
 - projet {} [Lire : "But du projet".] | [Read: "Purpose of the project."]
 - cuve {} [Lire : "Cuve numéro 2".] | [Read: "Vat number 2."]
+- ordre {} [Lire : "Réunion du 14 mars".] | [Read: "Meeting of March 14."]
 - . {} [Eteindre l'écran.] | [Turn off the screen.]
 = projet
-"UN BON OBSERVATEUR NE DORT PAS, NE S'ENNUIE PAS, ET N'OUBLIE RIEN. L'ARMEE NOUS A CEDE UN VIRUS QUI DEVRAIT Y POURVOIR. ESSAIS SUR DES CHIENS, SUR DES GECKOS, ET SUR UN CAMELEON, LE SUJET ZERO. IL DEVAIT SEULEMENT APPRENDRE A REGARDER." | "A GOOD OBSERVER DOES NOT SLEEP, DOES NOT GET BORED, AND FORGETS NOTHING. THE ARMY HAS LET US HAVE A VIRUS THAT SHOULD SEE TO THAT. TRIALS ON DOGS, ON GECKOS, AND ON A CHAMELEON, SUBJECT ZERO. ALL IT HAD TO LEARN WAS TO WATCH."
+"UN BON OBSERVATEUR NE DORT PAS, NE S'ENNUIE PAS, ET N'OUBLIE RIEN. L'ARMEE NOUS A CEDE UN VIRUS QUI DEVRAIT Y POURVOIR. LES ESSAIS SUR LES VOLONTAIRES DU NIVEAU 4 SONT ENCOURAGEANTS : ILS NE DORMENT PLUS. NOUS N'AVONS PAS REUSSI A LEUR DIRE QUE C'ETAIT TERMINE." | "A GOOD OBSERVER DOES NOT SLEEP, DOES NOT GET BORED, AND FORGETS NOTHING. THE ARMY HAS LET US HAVE A VIRUS THAT SHOULD SEE TO THAT. TRIALS ON THE VOLUNTEERS FROM LEVEL 4 ARE ENCOURAGING: THEY NO LONGER SLEEP. WE HAVE NOT MANAGED TO TELL THEM THAT IT IS OVER."
 - accueil {iq 0} [Revenir.] | [Go back.]
 = cuve
 "FISSUREE DEPUIS LE 1ER MARS 2096. DEBIT : UN VERRE PAR JOUR. LA MOITIE REMONTE PAR L'EAU DE LA SOUPE. L'AUTRE MOITIE DESCEND AU NIVEAU 8, CHEZ LA DIRECTION, QUI S'EN SERT POUR LE BOCAL." | "CRACKED SINCE MARCH 1, 2096. FLOW: ONE GLASS A DAY. HALF OF IT GOES BACK UP IN THE SOUP WATER. THE OTHER HALF RUNS DOWN TO LEVEL 8, TO MANAGEMENT, WHICH USES IT FOR THE JAR."
 - accueil {iq 0} [Revenir.] | [Go back.]
+= ordre
+"ORDRE DU JOUR. UN : QUI A FELE LA CUVE. DEUX : QUI LA REPARE. TROIS : QUI NETTOIE LE SOL DE LA SALLE DE REUNION, PARCE QUE CA MONTE. RAPPEL : LE VOTE EXIGE LES VINGT-TROIS VOIX DU SERVICE. SI LA MOTION EST REJETEE, LA SEANCE EST LEVEE." | "AGENDA. ONE: WHO CRACKED THE VAT. TWO: WHO WILL FIX IT. THREE: WHO WILL MOP THE FLOOR OF THE MEETING ROOM, BECAUSE IT IS RISING. REMINDER: A VOTE REQUIRES ALL TWENTY-THREE VOICES OF THE DEPARTMENT. IF THE MOTION IS DEFEATED, THE MEETING IS ADJOURNED."
+- accueil {iq 0} [Revenir.] | [Go back.]
 
-@ BOTERMD | Terminal du docteur | Doctor's terminal | ERREUR. | ERROR. | none | Terminal du docteur | Doctor's terminal
-! Un terminal personnel. Le mot de passe est écrit dessus, au feutre. | A personal terminal. The password is written on it, in felt pen.
+@ BOTERMD | Terminal de la salle de pause | Break room terminal | ERREUR. | ERROR. | none | Terminal de la salle de pause | Break room terminal
+! Un terminal sur pattes. Il sert à commander les cafés. Quelqu'un y a tenu un journal, dans la case "Remarques". | A terminal on legs, for ordering coffee. Somebody kept a diary on it, in the "Comments" box.
 * accueil
-= accueil
-"Dernière note. Le règlement dit : libérer les sujets à la fin du contrat. Quelqu'un a ouvert toutes les cages. Personne n'avait relu la définition du mot 'sujet'. Elle nous comprend." | "Last note. Regulations say: release the subjects at the end of the contract. Somebody opened all the cages. Nobody had reread the definition of the word 'subject.' It includes us."
+= accueil {&PAULVE:=1}
+"Remarques : 14 mars 2096. Paul Vernier, stagiaire. Ils m'ont envoyé chercher les cafés au milieu de la réunion. Vingt-trois, en comptant le mien. Quand je suis revenu, le liquide leur arrivait aux genoux, et derrière la vitre ils étaient déjà assis beaucoup trop près les uns des autres." | "Comments: March 14, 2096. Paul Vernier, intern. They sent me for coffee in the middle of the meeting. Twenty-three cups, counting mine. When I came back the fluid was up to their knees, and behind the glass they were already sitting much too close to one another."
 - zero {} [Lire la suite.] | [Read on.]
 - . {} [Eteindre l'écran.] | [Turn off the screen.]
 = zero
-"Le zéro s'est installé près des cuves, et il a avalé la clé de l'ascenseur, avec la main qui la tenait. Il ne bouge plus, il regarde. Il a très bien appris. Je l'entends regarder." | "Zero has settled down by the vats, and it has swallowed the key to the lift, along with the hand that was holding it. It doesn't move anymore, it watches. It learned very well. I can hear it watching."
-- . {iq 0} [Regarder vers le tunnel.] | [Look toward the tunnel.]
+"Ils sont toujours en séance. Ils votent pour savoir si on prolonge, et il leur manque une voix : la mienne. Moi, je voterais contre, et ils seraient bien obligés de se lever. Mais je n'entre pas là-dedans. Par la vitre, Georges m'a fait signe qu'il restait une place. Les cafés refroidissent." | "They're still in session. They keep voting on whether to go on, and they're one voice short: mine. I'd vote against, and then they'd have to get up. But I'm not going in there. Through the glass, Georges waved to show me there was still a seat. The coffee's getting cold."
+- accueil {iq 0} [Revenir.] | [Go back.]
+- . {iq 0} [Eteindre l'écran.] | [Turn off the screen.]
+
+@ BOSERVI | Le service de recherche | The Research Department | La séance est ouverte ! | The meeting is in session! | none | Le service de recherche | Research Department
+! Ils étaient vingt-deux. Il y a des badges un peu partout, plusieurs cravates, et une seule paire de lunettes, qui passe de l'un à l'autre. | There used to be twenty-two of them. There are badges all over it, several neckties, and one pair of glasses that gets passed around.
+* leve {&SERVIC=1}
+* demain {x((game_time / 864000) == &REUJOU)}
+* retour {met}
+* accueil
+= accueil {met}
+Des têtes, des bras et des badges se tournent vers toi, dans le désordre. "La séance est ouverte !" annonce une bouche. "Depuis le 14 mars 2096", précise une autre, plus bas. "Nous ne sommes que vingt-deux, et il faut être vingt-trois pour voter. Est-ce que vous venez pour voter ?" | Heads, arms and badges turn toward you, in no particular order. "The meeting is in session!" one mouth announces. "Since March 14, 2096," adds another, lower down. "There are only twenty-two of us, and it takes twenty-three to vote. Are you here to vote?"
+= retour
+"Point d'ordre ! Il y a quelqu'un à la porte." "Est-ce que c'est le vingt-troisième ?" "Demandez-lui, vous, vous avez une bouche de ce côté." | "Point of order! There's somebody at the door." "Is it the twenty-third?" "You ask, you've got a mouth on that side."
+% "Nous vous écoutons. Pas tous, mais nous vous écoutons." | "We're listening. Not all of us, but we're listening."
++ accueil,retour
+- qui {} Qu'est-ce qui vous est arrivé ? | What happened to you?
+- cle {&FONDC=0} Je cherche la clé de l'ascenseur, pour descendre. | I'm looking for the key to the lift, so I can go down.
+- vote1 {} D'accord, je viens voter. | All right, I'm here to vote.
+- bataille {} Votre réunion est terminée. | Your meeting is over.
+- . {} Continuez sans moi. | Carry on without me.
+= qui
+"La cuve numéro deux fuyait, et nous nous sommes réunis pour savoir qui la réparerait. Le liquide montait, mais personne ne voulait sortir avant le vote, parce que les absents ont toujours tort." Une autre voix prend la suite : "Au bout de trois jours, on a voulu se lever. On s'est levés tous ensemble." | "Vat number two was leaking, and we met to decide who would fix it. The fluid was rising, but nobody wanted to leave before the vote, because the one who's out of the room always gets the job." Another voice takes over: "After three days we tried to get up. We all got up together."
+- absent {iq 0} Et personne n'a quitté la salle ? | And nobody left the room?
+- retour {iq 0} J'ai connu des réunions comme ça. | I've been in meetings like that.
+= absent
+"Le stagiaire. On l'a envoyé chercher les cafés." "Ca fait cent quarante-cinq ans qu'on les attend !" "C'est sa voix qui nous manque, pour finir." Personne ne se rappelle son nom, et ils ont l'air d'en avoir un peu honte, chacun de son côté. | "The intern. We sent him for coffee." "We've been waiting for it for a hundred and forty-five years!" "His is the voice we're missing, to finish." Nobody can remember his name, and they seem a little ashamed of it, each on his own side.
+- retour {iq 0} Je vais voir ce que je peux faire. | I'll see what I can do.
+= cle
+"La clé de l'étage est sous la responsabilité du service." "C'est Georges qui l'a." "Et Georges est au milieu." Un bras fouille quelque part, puis renonce. "Le règlement dit qu'on la rend quand la séance est levée. Pas avant." | "The floor key is the responsibility of the department." "Georges has it." "And Georges is in the middle." An arm rummages around somewhere, then gives up. "Regulations say we hand it back when the meeting is adjourned. Not before."
+- retour {iq 0} Alors il faut lever la séance. | Then somebody has to adjourn the meeting.
+= vote1
+Un grand frisson de satisfaction parcourt l'assemblée. "Un votant ! Asseyez-vous. Non, pas si près." Un doigt se lève, avec un stylo. "Pour le procès-verbal : au nom de qui votez-vous ?" | A great shiver of satisfaction runs through the assembly. "A voter! Have a seat. No, not that close." A finger goes up, holding a pen. "For the minutes: in whose name are you voting?"
+- vote2 {&PAULVE=1} De Paul Vernier, le stagiaire. | Paul Vernier's, the intern.
+- faux {} En mon nom. | My own.
+- faux {} Au nom de la direction. | In the name of management.
+- retour {iq 0} Je ne suis pas encore prêt<^e>. | I'm not ready yet.
+= vote2
+"Paul !" "Il a grandi." "Il n'a pas les cafés." Le stylo gratte longtemps. "La motion est la suivante : le service prolonge la séance jusqu'à ce que tout le monde soit d'accord. Vingt-deux voix pour. Paul ?" | "Paul!" "He's grown." "He hasn't got the coffee." The pen scratches for a long time. "The motion is as follows: the department shall extend the meeting until everybody agrees. Twenty-two in favor. Paul?"
+- faux2 {} Pour. | In favor.
+- faux2 {} Je m'abstiens. | I abstain.
+- gagne {} Contre. | Against.
+= gagne {&SERVIC:=1; &FONDC:=1; xp 2500}
+Il y a un très long silence. "La motion est rejetée", dit enfin une voix. "Alors la séance est levée ?" "Je crois que oui." On entend vingt-deux soupirs, l'un après l'autre. Puis un bras sort du milieu, et te tend la clé de l'ascenseur, encore chaude. "Merci, Paul. Tu as été long." | There is a very long silence. "The motion is defeated," a voice says at last. "So the meeting's adjourned?" "I believe it is." You hear twenty-two sighs, one after the other. Then an arm comes out of the middle and hands you the key to the lift, still warm. "Thank you, Paul. You took your time."
+- . {iq 0} Il y avait du monde à la machine. | There was a line at the machine.
+- . {iq 0} [Prendre la clé, et sortir à reculons.] | [Take the key and back out of the room.]
+= faux {x&REUJOU:=today; hurt 15}
+"Cette personne n'est pas du service ! Vice de forme !" Plusieurs mains te raccompagnent à la porte, et il y en a au moins une qui pince. "La séance est suspendue jusqu'à demain. Que le vingt-troisième vienne lui-même, ou qu'il se fasse représenter." | "This person isn't with the department! Point of procedure!" Several hands see you to the door, and at least one of them pinches. "The meeting stands in recess until tomorrow. Let the twenty-third come in person, or send a proxy."
+- . {iq 0} [Te frotter le bras.] | [Rub your arm.]
+= faux2 {x&REUJOU:=today; hurt 15}
+"La motion est adoptée !" Ils applaudissent, avec un nombre impair de mains, et il y en a une qui te serre l'épaule un peu trop longtemps. "La séance continue. Le prochain vote est demain. N'oublie pas les cafés, Paul." | "The motion is carried!" They applaud, with an odd number of hands, and one of them squeezes your shoulder a little too long. "The meeting goes on. The next vote is tomorrow. Don't forget the coffee, Paul."
+- . {iq 0} [Dégager ton épaule.] | [Free your shoulder.]
+= demain
+"La séance est suspendue jusqu'à demain", dit une voix très lasse. Derrière elle, les autres discutent toujours, mais tout bas. | "The meeting stands in recess until tomorrow," says a very weary voice. Behind it the others are still arguing, only in whispers.
+- bataille {iq 0} Non. Elle est terminée. | No. It's over.
+- . {} Alors à demain. | Tomorrow, then.
+= bataille
+"Est-ce que c'est une menace ?" "Non, c'est une candidature !" Toutes les mains s'ouvrent en même temps. "Il reste une place, entre Martine et le comptable. Vous seriez très bien, là." Et ils se lèvent. | "Is that a threat?" "No, it's an application!" All the hands open at the same time. "There's room for one more, between Martine and the accountant. You'd be very comfortable there." And they get up.
+- . {&SERVIC:=2} [Te battre.] | [Fight.]
+- retour {iq 0} [Baisser ton arme.] Je retire ma motion. | [Lower your weapon.] I withdraw my motion.
+= leve
+La salle est calme. Il y a vingt-deux respirations, et elles ont enfin trouvé le même rythme. Quelqu'un ronfle, au milieu, et les autres le laissent dormir. | The room is quiet. There are twenty-two people breathing, and they've finally found the same rhythm. Somebody is snoring, in the middle, and the others let him sleep.
+- . {} [Refermer la porte doucement.] | [Close the door gently.]
 
 @ BOTERME | Régie des répétitions | Rehearsal control | ERREUR. | ERROR. | none | Régie | Control desk
 ! Un pupitre de régie. Il y a un fauteuil, un mégaphone, et un cendrier plein d'ongles. | A control desk. There's an armchair, a megaphone, and an ashtray full of fingernails.
@@ -336,13 +423,12 @@ La cabine est là, lumière allumée, comme si on l'avait appelée pour toi. | T
 - . {x(cur_map_index == $M_FA and elevation(self_obj) == 0); &FONDA=1; etage 5} [Niveau 5 : sécurité et archives.] | [Level 5: security and archives.]
 - refus5 {x(cur_map_index == $M_FA and elevation(self_obj) == 1); &FONDB=0} [Niveau 6 : laboratoires.] | [Level 6: laboratories.]
 - . {x(cur_map_index == $M_FA and elevation(self_obj) == 1); &FONDB=1; etage 6} [Niveau 6 : laboratoires.] | [Level 6: laboratories.]
-- . {x(cur_map_index == $M_FA and elevation(self_obj) == 2 and (tile_num(self_obj) % 200) > 99); etage 9} [Niveau 6, l'autre côté de l'éboulement.] | [Level 6, the other side of the cave-in.]
-- . {x(cur_map_index == $M_FA and elevation(self_obj) == 2 and (tile_num(self_obj) % 200) < 100); etage 6} [Niveau 6, le côté des cuves.] | [Level 6, the side with the vats.]
-- refus6 {x(cur_map_index == $M_FA and elevation(self_obj) == 2); &FONDC=0} [Niveau 7 : répétitions.] | [Level 7: rehearsals.]
-- . {x(cur_map_index == $M_FA and elevation(self_obj) == 2); &FONDC=1; etage 7} [Niveau 7 : répétitions.] | [Level 7: rehearsals.]
+- . {x(cur_map_index == $M_FA and elevation(self_obj) == 2); etage 6} [Niveau 6 : laboratoires.] | [Level 6: laboratories.]
+- refus6 {x(cur_map_index == $M_FC or (cur_map_index == $M_FA and elevation(self_obj) == 2)); &FONDC=0} [Niveau 7 : répétitions.] | [Level 7: rehearsals.]
+- . {x(cur_map_index == $M_FC or (cur_map_index == $M_FA and elevation(self_obj) == 2)); &FONDC=1; etage 7} [Niveau 7 : répétitions.] | [Level 7: rehearsals.]
 - refus7 {x(cur_map_index == $M_FB and elevation(self_obj) == 0); &FONDD=0} [Niveau 8 : salle de lecture.] | [Level 8: reading room.]
 - . {x(cur_map_index == $M_FB and elevation(self_obj) == 0); &FONDD=1; etage 8} [Niveau 8 : salle de lecture.] | [Level 8: reading room.]
-- . {x(cur_map_index == $M_FA and elevation(self_obj) > 0); etage 4} [Niveau 4 : quartiers.] | [Level 4: living quarters.]
+- . {x(cur_map_index == $M_FC or (cur_map_index == $M_FA and elevation(self_obj) > 0)); etage 4} [Niveau 4 : quartiers.] | [Level 4: living quarters.]
 - . {etage 47} [Remonter à l'Abri 47.] | [Go back up to Vault 47.]
 - . {} [Rester à cet étage.] | [Stay on this floor.]
 = force5 {&FONDA:=1; xp 800}
@@ -372,19 +458,19 @@ Une étincelle te saute aux doigts. "TENTATIVE CONSIGNEE", dit la cabine, d'une 
 - accueil {iq 0} [Regarder les autres boutons.] | [Look at the other buttons.]
 - . {iq 0} [Aller le chercher.] | [Go and find him.]
 = refus5
-"VEUILLEZ D'ABORD RESTITUER UN RAPPORT AUX ARCHIVES", dit la cabine. "DERRIERE LA VITRE, AU BOUT DU COULOIR." | "PLEASE RETURN A REPORT TO THE ARCHIVES FIRST," says the car. "BEHIND THE WINDOW, AT THE END OF THE CORRIDOR."
+"VEUILLEZ D'ABORD RESTITUER UN RAPPORT AUX ARCHIVES", dit la cabine. "DERRIERE LA VITRE, AU BOUT DU COULOIR : LE SEUL PUPITRE ENCORE ALLUME." | "PLEASE RETURN A REPORT TO THE ARCHIVES FIRST," says the car. "BEHIND THE WINDOW, AT THE END OF THE CORRIDOR: THE ONLY DESK STILL LIT."
 ~ force6/force_non 13 -50 {} [Ouvrir le tableau et te passer de clé.] | [Open the panel and do without a key.]
 ~ force6/force_non 12 -60 {} [Convaincre la cabine que tu es son technicien.] | [Convince the cabin that you're its technician.]
 - accueil {iq 0} [Regarder les autres boutons.] | [Look at the other buttons.]
 - . {iq 0} [Aller aux archives.] | [Go to the archives.]
 = refus6
-"CLE D'ETAGE DEMANDEE", dit la cabine. "DERNIER PORTEUR : AVALE." | "FLOOR KEY REQUIRED," says the car. "LAST HOLDER: SWALLOWED."
+"CLE D'ETAGE DEMANDEE", dit la cabine. "DERNIER PORTEUR : EN REUNION." | "FLOOR KEY REQUIRED," says the car. "LAST HOLDER: IN A MEETING."
 ~ force7/force_non 13 -50 {} [Ouvrir le tableau et te passer de clé.] | [Open the panel and do without a key.]
 ~ force7/force_non 12 -60 {} [Convaincre la cabine que tu es son technicien.] | [Convince the cabin that you're its technician.]
 - accueil {iq 0} [Regarder les autres boutons.] | [Look at the other buttons.]
-- . {iq 0} [Chercher ce qui l'a avalé.] | [Look for whatever swallowed them.]
+- . {iq 0} [Aller interrompre la réunion.] | [Go and interrupt the meeting.]
 = refus7
-"CLE D'ETAGE DEMANDEE", dit la cabine. "ELLE EST EN SCENE." | "FLOOR KEY REQUIRED," says the car. "IT IS ON STAGE."
+"CLE D'ETAGE DEMANDEE", dit la cabine. "ELLE EST EN SCENE, A LA CEINTURE DE BASILE." | "FLOOR KEY REQUIRED," says the car. "IT IS ON STAGE, ON BASILE'S BELT."
 ~ force8/force_non 13 -60 {} [Ouvrir le tableau et te passer de clé.] | [Open the panel and do without a key.]
 ~ force8/force_non 12 -70 {} [Convaincre la cabine que tu es son technicien.] | [Convince the cabin that you're its technician.]
 - accueil {iq 0} [Regarder les autres boutons.] | [Look at the other buttons.]

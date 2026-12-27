@@ -83,7 +83,16 @@ def usex(x,y,e,pid,wait=1.5):
     close(); cmd(f'tele {h(x+1,y+1)} {e}'); n=len(log()); cmd(f'use {h(x,y)} {e} {pid}',wait=wait)
     if 'can only look' in log()[n:]: print('!!! pas utilisable d un clic',x,y,e); FAIL.append(('clic',x,y,e))
     if '[REPLY]' in log()[n:]: time.sleep(.6); show(); OPEN[0]=1
-def go(m,x,y,e): close(); cmd(f'goto {m} {h(x,y)} {e}',wait=4); cmd('where')
+def go(m,x,y,e):
+    """va sur une carte ; en plein combat, ou sur une machine chargee, le moteur ne part pas tout de suite : on attend, puis on recommence"""
+    for t in range(4):
+        close(); n=len(log()); cmd(f'goto {m} {h(x,y)} {e}',wait=4)
+        for _ in range(8):
+            n=len(log()); cmd('where')
+            if f'map {m} ' in log()[n:]: return
+            time.sleep(1)
+        cmd('endcombat','heal'); key('space')
+    print('!!! carte pas atteinte',m); FAIL.append(('carte',m))
 def iris():
     if OPEN[0]: leave()
     n=len(log()); cmd('talkp 550',wait=1.5); time.sleep(1)

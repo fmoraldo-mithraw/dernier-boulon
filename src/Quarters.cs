@@ -163,7 +163,7 @@ public static class Quarters {
   // the gas: four tanks, one of them leaks
   foreach(int x in new[]{95,99,103,107}) t.S(555,x,79); Many(t,true,(835,98,83),(835,96,84),(835,98,85),(179,107,84),(178,107,82),(806,104,85)); Many(t,false,(985,99,84),(987,103,83),(84,98,86),(278,106,89));
   // the machine: it has kept its lights on
-  StationMachine=t.S(632,117,78); Many(t,true,(161,112,76),(806,114,78),(161,120,76),(806,122,78),(424,123,78),(425,123,81),(606,116,84),(54,114,85),(53,118,85),(806,118,82),(806,121,82),(424,123,84)); Many(t,false,(82,120,86),(280,114,87),(987,123,87),(279,119,84),(1250,116,84));
+  StationMachine=t.S(633,117,77); Many(t,true,(161,112,76),(806,114,78),(161,120,76),(806,122,78),(424,123,78),(425,123,81),(606,116,84),(54,114,85),(53,118,85),(806,118,82),(806,121,82),(424,123,84)); Many(t,false,(82,120,86),(280,114,87),(987,123,87),(279,119,84),(1250,116,84));
   // the corridor
   Many(t,true,(425,86,94),(424,88,94),(606,115,95),(54,113,97),(75,121,101),(835,106,94),(835,104,94),(179,90,94),(803,96,92),(835,95,95),(179,124,95),(80,75,95),(178,108,94),(179,110,94)); Many(t,false,(83,96,99),(987,103,96),(279,88,97),(278,113,99),(82,82,100),(280,120,101));
   // the way in
@@ -200,7 +200,11 @@ public static class Quarters {
  static readonly int[] Frames={468,469,1684,1685,1686,1687};
  /// A lift of the ruins: the stub is what answers, its frame passes the click on; the hex where one steps out is the nearest one of a large part.
  static int LiftOf(Town t,int e,int key,int x,int y){ var stub=t.M.Objects[e].First(o=>o.Pid==(2<<24|1293)&&o.Tile==H(x,y)); DeepLifts.Add(stub); DeepFrames.AddRange(t.M.Objects[e].Where(o=>o!=stub&&Frames.Contains(o.Pid&0xffffff)&&o.Pid>>24==2&&Away(o.Tile,stub.Tile)<8));
-  var part=Parts(t,e).Where(w=>w.Any(z=>Away(z,stub.Tile)<=8)).OrderByDescending(w=>w.Count).First(); DeepRoom[key]=part; var b=CaveCheck.Blocked(t.M,e,T.Db); int at=part.Where(z=>Away(z,stub.Tile)>=2&&HexLattice.Ring1(z).Count(q=>!b.Contains(q))>=4).OrderBy(z=>Away(z,stub.Tile)).First(); Depths.At[key]=at; return at; }
+  var part=Parts(t,e).Where(w=>w.Any(z=>Away(z,stub.Tile)<=8)).OrderByDescending(w=>w.Count).First(); DeepRoom[key]=part; var b=CaveCheck.Blocked(t.M,e,T.Db); 
+  // on foot from the cabin, doors shut: the nearest hex as the crow flies was in the room behind the wall (Fabien, level 8)
+  foreach(var o in t.M.Objects[e].Where(o=>o.Pid==(2<<24|470)&&Away(o.Tile,stub.Tile)<6)) b.Remove(o.Tile);
+  var cabin=new[]{-1,-2,-3,197,198,-201,-202,-203}.Select(k=>stub.Tile+k).Where(z=>!b.Contains(z)).ToList(); var step=cabin.ToDictionary(z=>z,z=>0); var walk=new Queue<int>(cabin); while(walk.Count>0){ int z=walk.Dequeue(); if(step[z]>=30) continue; foreach(int n in HexLattice.Ring1(z)) if(!step.ContainsKey(n)&&!b.Contains(n)){ step[n]=step[z]+1; walk.Enqueue(n); } }
+  if(cabin.Count==0) Console.WriteLine("!!! cabine sans case libre : niveau "+key); int at=step.Keys.Where(z=>step[z]>=3&&part.Contains(z)&&HexLattice.Ring1(z).Count(q=>!b.Contains(q))>=4).OrderBy(z=>step[z]).ThenBy(z=>z).First(); Depths.At[key]=at; return at; }
  static MapObject There(Town t,int e,int pid,int x,int y)=>t.M.Objects[e].First(o=>o.Pid==(2<<24|pid)&&o.Tile==H(x,y));
  static void Gone(Town t,int e,params (int pid,int x,int y)[] all){ foreach(var (pid,x,y) in all) t.M.RemoveObject(There(t,e,pid,x,y)); }
  public static Town Deep1(){ var t=Ground("FOND1.MAP",141,100,98,new[]{(66,70,3)},new (string,int,int)[0]); foreach(var o in t.M.Objects[0].ToList()) t.M.RemoveObject(o); DeepLogs.Clear(); DeepLifts.Clear(); DeepFrames.Clear();
@@ -208,22 +212,55 @@ public static class Quarters {
   Take(t,0,"VAULT15",1); Gone(t,0,(803,74,124)); t.E=0; DeepRegister=t.S(803,74,124,0,false); DeepLogs.Add((There(t,0,814,69,111),"BOTERMA")); int start=LiftOf(t,0,4,95,114);
   // level 5: the barracks, and the control room where the reports were filed
   Take(t,1,"MBASE12",1); DeepLecterns.Clear(); foreach(var (p,x,y) in new[]{(806,140,79),(805,141,80),(805,141,82)}) { var o=There(t,1,p,x,y); if(y==80){ T.Db.TryGet(2<<24|815,out var lit); o.Fid=lit.Fid; DeepLecterns.Insert(0,o); } else DeepLecterns.Add(o); } t.E=1; DeepLogs.Add((t.S(632,81,100),"BOTERMB")); LiftOf(t,1,5,77,72);
-  // level 6: the vats, the tunnel dug to flee them, and the laboratories on the other side of the fall
-  Take(t,2,"MBASE34",1); t.E=2; DeepLogs.Add((t.S(632,70,136),"BOTERMC")); DeepLogs.Add((t.S(632,101,112),"BOTERMD")); LiftOf(t,2,6,81,124); { var lab=t.M.Objects[2].First(o=>o.Pid==(2<<24|469)&&o.Tile==H(111,123)); var stub=t.S(1293,109,124,0,false); LiftOf(t,2,9,109,124); }
   t.E=0; t.M.EnteringTile=start; t.M.EnteringElevation=0; return t; }
+ public static MapObject Meeting;
+ /// Level 6: the research department (Fabien: the floor of the military base, with its vats, was one that everybody knows). A floor of ours, in the walls of a Vault, that somebody still keeps clean:
+ /// the corridor goes round a glass room, where the department has been in a meeting since March 14, 2096. A map of its own, so that a game already begun gets it too.
+ public static Town Deep3(){ Kind=null; var t=Ground("FOND3.MAP",149,100,98,new[]{(66,70,3)},new (string,int,int)[0]); foreach(var o in t.M.Objects[0].ToList()) t.M.RemoveObject(o); t.E=0; const string W="vault";
+  void Tile(int x,int y,int id)=>t.M.Tiles[0][Sq(x,y)]=(uint)id|0x10000;
+  for(int y=0;y<200;y+=2) for(int x=0;x<200;x+=2) Tile(x,y,y/2%2==0&&x/2%2==1?71:70);   // rock all round
+  t.House(W,66,72,134,126); Wall(t,66,84,134,84,W); Wall(t,66,114,134,114,W); foreach(int x in new[]{88,112}){ Wall(t,x,72,x,84,W); Wall(t,x,114,x,126,W); } Wall(t,120,84,120,114,W); t.House(W,90,90,112,108);
+  // the plates of the corridors, as upstairs, and of the rooms one washes; the brown carpet of the offices is the house's own
+  void Plates(int x0,int y0,int x1,int y1){ for(int y=y0;y<y1;y+=2) for(int x=x0;x<x1;x+=2) Tile(x,y,275+(x/2%4+(y/2%2==0?0:2))%4); }
+  Plates(66,84,134,90); Plates(66,90,90,108); Plates(112,90,134,108); Plates(66,108,134,114); Plates(66,72,88,84); Plates(88,114,112,126); for(int x=64;x<138;x+=2) { Tile(x,126,70); Tile(x,128,70); }
+  foreach(var (x,y) in new[]{(77,84),(100,84),(123,84),(70,114),(100,114),(123,114),(120,98),(112,98)}) t.Door(x,y);
+  foreach(var (x,y) in new[]{(90,96),(90,104),(96,108),(104,108)}) t.Door(x,y,false);
+  // the lift, in its own housing, as upstairs
+  t.CopyBox("V13_ORIG.MAP",1,91,105,99,112,71,91,o=>o.Pid>>24==3||o.Pid==(2<<24|417)||o.Pid==(2<<24|419)||o.Pid==(2<<24|421)||o.Pid==(2<<24|55)); foreach(var o in t.M.Objects[0].Where(o=>o.Pid==(2<<24|421)||o.Pid==(2<<24|55))) DeepLifts.Add(o); int start=H(75,101);
+  // the operating room. A front wall hides six rows behind it: nothing stands there
+  Many(t,true,(2321,72,73),(592,71,76),(594,79,76),(905,78,72),(619,85,73)); t.S(666,75,77,0,false);
+  // the project office
+  Many(t,true,(554,94,73),(554,97,73),(2320,103,73),(606,99,77)); DeepLogs.Add((t.S(12,109,76),"BOTERMC")); foreach(var (x,y) in new[]{(96,77),(102,77)}) t.S(663,x,y,0,false);
+  // the break room: the machine, two tables, and the intern who went for the coffees
+  Many(t,true,(194,117,73),(2320,123,73),(604,118,77),(604,126,77)); foreach(var (x,y) in new[]{(115,77),(122,77)}) t.S(663,x,y,0,false); DeepLogs.Add((t.S(633,132,76),"BOTERMD"));
+  // where the department slept, when it slept
+  foreach(int x in new[]{75,80}) t.S(903,x,115); t.Put(0,188,86,116); t.Put(0,188,86,119);
+  // the washrooms
+  Many(t,true,(616,93,115),(616,96,115),(619,104,115),(619,107,115)); Many(t,false,(894,110,116),(894,110,119));
+  // the stores
+  foreach(int x in new[]{115,129}) t.S(2321,x,115); Many(t,true,(2323,132,117)); t.Put(0,128,121,118);
+  // the tanks: number 2 is the one that cracked
+  Many(t,true,(2002,126,88),(556,126,96),(2002,126,104),(163,132,87),(163,132,102),(12,131,94)); Many(t,false,(2307,123,99),(2329,125,100));
+  // the meeting
+  Many(t,true,(604,98,97),(604,104,97)); foreach(var (x,y) in new[]{(97,94),(105,94),(98,99),(104,99)}) t.S(y<97?666:663,x,y,0,false); foreach(int x in new[]{96,107}) t.S(823,x,91,0,false);
+  // the corridors: a stretcher that was on its way, chairs for whoever was waiting to be told
+  Many(t,true,(595,84,86),(1230,115,104)); foreach(int y in new[]{99,101,104}) t.S(663,87,y,0,false);
+  foreach(var (x,y) in new[]{(77,78),(100,78),(123,78),(77,120),(100,120),(123,120),(84,88),(100,87),(116,99),(84,106),(100,111),(127,92),(127,106),(101,99),(75,102)}) t.S(141,x,y,0,false);
+  for(int i=0;i<t.M.Tiles[0].Length;i++) t.M.Tiles[0][i]=t.M.Tiles[0][i]&0xFFFF|0x10000;
+  DeepRoom[6]=Parts(t,0).OrderByDescending(w=>w.Count).First(w=>w.Contains(start)); Depths.At[6]=start; t.M.EnteringTile=start; t.M.EnteringElevation=0; foreach(var l in t.Log.Where(l=>l.StartsWith("wall")||l.StartsWith("door")||l.StartsWith("window"))) Console.WriteLine("labo "+l); return t; }
  public static List<int> DeepSpots=new();
  /// Level 7: the corridors where the reports were rehearsed before they were sent; a street of Last Bolt without a sky. Level 8: the reading room and the seat.
  public static Town Deep2(){ var t=Ground("FOND2.MAP",143,100,98,new[]{(66,70,3)},new (string,int,int)[0]); foreach(var o in t.M.Objects[0].ToList()) t.M.RemoveObject(o);
   Take(t,0,"MBASE12",0); t.E=0; DeepLogs.Add((t.S(632,71,112),"BOTERME")); t.S(53,71,114); int start=LiftOf(t,0,7,77,72);
   foreach(var (p,x,y) in new[]{(292,99,104),(383,101,121),(54,104,115)}) t.S(p,x,y);
   Take(t,1,"VAULT15",2); t.E=1; Gone(t,1,(681,128,125),(681,128,127),(2038,126,123),(2034,124,123),(659,127,134),(673,130,128),(806,126,119),(806,130,119),(803,128,118));
-  foreach(int x in new[]{125,128,131}) DeepTubes.Add(t.S(161,x,118)); DeepSeat=t.S(632,127,133); t.S(53,127,135); foreach(var (p,x,y) in new[]{(82,125,124),(1250,130,131),(313,124,130),(313,131,126),(84,119,124)}) t.S(p,x,y,0,false); DeepLogs.Add((There(t,1,805,85,95),"BOTERMF")); LiftOf(t,1,8,89,84);
+  foreach(int x in new[]{125,128,131}) DeepTubes.Add(t.S(160,x,118)); DeepSeat=t.S(632,127,133); t.S(53,127,135); foreach(var (p,x,y) in new[]{(82,125,124),(1250,130,131),(313,124,130),(313,131,126),(84,119,124)}) t.S(p,x,y,0,false); DeepLogs.Add((There(t,1,805,85,95),"BOTERMF")); LiftOf(t,1,8,89,84);
   t.E=0; t.M.EnteringTile=start; t.M.EnteringElevation=0; return t; }
  static int Hx(int t)=>BuildingGeometry.Hx(t); static int Hy(int t)=>BuildingGeometry.Hy(t);
  /// From where the script puts the player to where the level is left, doors open: "!!!" when there is no way.
  static void Path(Town t,int e,int x,int y,(int x,int y) to){ var b=CaveCheck.Blocked(t.M,e,T.Db); foreach(var o in t.M.Objects[e].Where(o=>BuildingTemplate.IsDoor(T.Db,o.Pid))) b.Remove(o.Tile); bool shut=b.Contains(H(x,y)); var w=new HashSet<int>(CaveCheck.Walk(H(x,y),b)); int near=Enumerable.Range(0,8).FirstOrDefault(r=>HexLattice.Disc(H(to.x,to.y),r).Any(w.Contains),99); Console.WriteLine((shut||near>2?"!!! ":"")+"chemin "+t.M.Name+" e"+e+" : depart "+x+","+y+(shut?" BOUCHE":"")+", "+w.Count+" cases, sortie a "+near); }
- public static void LookDeep(){ Prog.Learn(); TownBuild.Street=Prog.Kit.Streets.Kinds().FirstOrDefault(k=>Prog.Kit.Streets.Best(k,0).Worn); var t=Deep1(); Shots(t,0,"fo0",90,113); Shots(t,1,"fo1",108,106); Shots(t,2,"fo2",100,106); var u=Deep2(); Shots(u,0,"fo3",104,104); Shots(u,1,"fo4",98,108); foreach(var k in Depths.At.Keys.OrderBy(k=>k)) Console.WriteLine($"niveau {k} : arrivee {Hx(Depths.At[k])},{Hy(Depths.At[k])}, {DeepRoom[k].Count} cases");
-  void near(string n,MapObject o,int k){ int d=DeepRoom[k].Min(z=>Away(z,o.Tile)); Console.WriteLine($"{(d>1?"!!! ":"")}{n} @{Hx(o.Tile)},{Hy(o.Tile)} a {d}"); } near("registre",DeepRegister,4); foreach(var o in DeepLecterns) near("archives",o,5); foreach(var (o,n) in DeepLogs) near(n,o,n=="BOTERMA"?4:n=="BOTERMB"?5:n=="BOTERMC"?6:n=="BOTERMD"?9:n=="BOTERME"?7:8); foreach(var o in DeepTubes) near("tube",o,8); near("siege",DeepSeat,8); }
+ public static void LookDeep(){ Prog.Learn(); TownBuild.Street=Prog.Kit.Streets.Kinds().FirstOrDefault(k=>Prog.Kit.Streets.Best(k,0).Worn); var t=Deep1(); Shots(t,0,"fo0",90,113); Shots(t,1,"fo1",108,106); var lab=Deep3(); Shots(lab,0,"fo2",100,100); var u=Deep2(); Shots(u,0,"fo3",104,104); Shots(u,1,"fo4",98,108); foreach(var k in Depths.At.Keys.OrderBy(k=>k)) Console.WriteLine($"niveau {k} : arrivee {Hx(Depths.At[k])},{Hy(Depths.At[k])}, {DeepRoom[k].Count} cases");
+  void near(string n,MapObject o,int k){ int d=DeepRoom[k].Min(z=>Away(z,o.Tile)); Console.WriteLine($"{(d>1?"!!! ":"")}{n} @{Hx(o.Tile)},{Hy(o.Tile)} a {d}"); } near("registre",DeepRegister,4); foreach(var o in DeepLecterns) near("archives",o,5); foreach(var (o,n) in DeepLogs) near(n,o,n=="BOTERMA"?4:n=="BOTERMB"?5:n=="BOTERMC"||n=="BOTERMD"?6:n=="BOTERME"?7:8); foreach(var o in DeepTubes) near("tube",o,8); near("siege",DeepSeat,8); }
  public static Town Outpost(){ var t=Ground("AVANT.MAP",103,60,110,new[]{(70,64,2),(140,84,3),(128,138,2)},new[]{("Tent, DESERT5",98,88),("Tent, COAST10 1",112,88),("Shed, DESRT11 1",124,96),("Junk, DESERT7",118,112)},(40,106,150,106));
   Many(t,true,(401,108,96),(402,110,97),(396,94,96),(612,102,95),(4,98,93),(234,96,94),(234,99,91),(401,109,94),(402,112,95),(402,106,92),(398,92,93),(157,104,97),(398,91,97),(397,93,98),(401,114,97),(402,112,98));   // a checkpoint, not a village: water in barrels, no well, and a load of crates by the road, ready to move on
   return t; }
