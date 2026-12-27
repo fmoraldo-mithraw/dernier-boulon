@@ -6,6 +6,7 @@ public static class Dsl {
  public static readonly Dictionary<string,int> Items=new Dictionary<string,int>(), Numbers=new Dictionary<string,int>();
  public static string Both(string s){ int i=s.IndexOf(" | "); if(i<0) throw new Exception("no English: "+s); return s.Substring(0,i).Trim()+"¦"+s.Substring(i+3).Trim(); }
  static string Var(string s)=>Regex.Replace(s,@"\$([A-Z_]+)",m=>G.TryGetValue(m.Groups[1].Value,out int n)?n.ToString():Numbers.TryGetValue(m.Groups[1].Value,out n)?n.ToString():throw new Exception("no variable "+m.Value)).Replace("%","%"); static string Shared(string s)=>Regex.Replace(s,@"&([A-Z]+)",m=>Sg(m.Groups[1].Value)); static string Pids(string s)=>Regex.Replace(s,@"%([A-Z]+)",m=>Items[m.Groups[1].Value].ToString());
+ public static string When(string s)=>Shared(Regex.Replace(s,@"\$([A-Z]+)",m=>"global_var("+G[m.Groups[1].Value]+")"));
  static int Pid(string s)=>s[0]=='%'?Items[s.Substring(1)]:int.Parse(s);
  static CondOp Op(string s)=>s==">="?CondOp.AtLeast:s=="<="?CondOp.AtMost:s=="="?CondOp.Equal:s=="!="?CondOp.NotEqual:s=="<"?CondOp.LessThan:CondOp.MoreThan;
  class Parts { public List<DialogueCondition> If=new List<DialogueCondition>(); public List<DialogueAction> Do=new List<DialogueAction>(); public int Iq=int.MinValue; public object[] All=>If.Cast<object>().Concat(Do).ToArray(); }
