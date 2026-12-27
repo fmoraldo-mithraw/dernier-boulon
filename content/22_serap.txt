@@ -13,8 +13,8 @@ Vous revoilà. J'ai augmenté tous les prix depuis votre dernier passage, pour v
 - caisse_s {&CAISSV=1; &INDSER=0} Une caisse est arrivée ouverte, dimanche. Vous vendez du sucre, vous. | A crate arrived open on Sunday. You sell sugar.
 - flacons {$FERDI=1; &BONFER=0} Un certain Ferdinand vous livre des remèdes, à vous aussi ? | Does a certain Ferdinand supply you with remedies too?
 - retour {barter 60} Montrez-moi ce que vous avez à vendre. | Show me what you've got for sale.
-- poincon {} Il y a un poinçon sur ce cuivre : "Dernier Boulon". | There's a hallmark on this copper: "Last Bolt".
-- jouets {} D'où viennent ces jouets ? | Where do these toys come from?
+- poincon {l1=0} Il y a un poinçon sur ce cuivre : "Dernier Boulon". | There's a hallmark on this copper: "Last Bolt".
+- jouets {&JOUETS=0} D'où viennent ces jouets ? | Where do these toys come from?
 - rapport {l1=1; i%RAPP=0; $BILAN<2} Je voudrais ce rapport que vous écrivez pour l'abri. | I'd like that report you write for the Vault.
 - secher {x((global_var($MANNE) >= 3 and ((game_time / 864000) - global_var($MANNEJ)) >= 2) or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)} Vous n'avez plus de livraisons ? | Aren't you getting deliveries anymore?
 - . {} Que la grâce vous garde. | May grace keep you.
@@ -51,7 +51,7 @@ Eh bien, dites-le. On pensera que vous êtes malade, voilà tout. Et à Providen
 Il pose la main sur la tienne, sans cesser de sourire. "On regarde avec les yeux, je vous l'ai dit en entrant. Ce que vous cherchez là-dessous coûte trois cents dollars. Ne croyez pas que je sois fâché : c'est la première fois qu'on essaie de me voler autre chose que du savon." | He puts his hand on yours, still smiling. "We look with our eyes, I told you when you came in. What you're after down there costs three hundred dollars. Don't think I'm angry: it's the first time anyone's tried to steal something other than soap from me."
 - rapport {} Alors parlons d'argent. | Then let's talk money.
 - . {} Je vérifiais la solidité du comptoir. | I was checking how solid the counter is.
-= jouets {&LEOABR=0?1}
+= jouets {&LEOABR=0?1; &JOUETS:=1}
 Ils arrivent dans les caisses, trente par an. Une année, il en manquait un, et le bordereau expliquait pourquoi : "Un exemplaire réservé au site 5, pour usage à proximité d'une échelle." Le site 5, c'est Dernier Boulon, je crois. Le Ciel est toujours très précis. | They come in the crates, thirty a year. One year there was one missing, and the packing slip explained why: "One unit reserved for site 5, for use near a ladder." Site 5 is Last Bolt, I believe. Heaven is always very precise.
 - retour {} Un jouet, près d'une échelle. Drôle d'idée. | A toy, near a ladder. Funny idea.
 - . {$LEO>=2} Je connais l'enfant qui l'a ramassé, ce jouet. | I know the child who picked up that toy.

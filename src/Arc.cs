@@ -1088,7 +1088,7 @@ end
   { int z=stage.OrderBy(q=>Math.Abs(BuildingGeometry.Hx(q)-102)+Math.Abs(BuildingGeometry.Hy(q)-112)).First(); stage.Remove(z); var b=Quarters.Cast.First(c=>c.pid==445); var o=t.Put(1,445,BuildingGeometry.Hx(z),BuildingGeometry.Hy(z),3,false); o.Fid=b.fid; o.Data[6]=240; m.AttachObjectScript(o,Index["BOFIGBA"]); }
   { int z=Roost(t,0,7,3,8,3).OrderBy(q=>Math.Abs(BuildingGeometry.Hx(q)-72)+Math.Abs(BuildingGeometry.Hy(q)-102)).First(); var o=t.Put(1,65,BuildingGeometry.Hx(z),BuildingGeometry.Hy(z),0,false); o.Data[6]=240; m.AttachObjectScript(o,Index["BOFIGMO"]); }
   Inhabit(t,0,Roost(t,0,7,77,26,9).Where(z=>BuildingGeometry.Hy(z)<86).ToList(),"BODORMI",102,101,178,103,258);
-  { t.E=1; var o=t.Put(1,353,128,127,2,false); o.Fid=1<<24|Addressee.Slot; o.Data[6]=242; Hold(t,o,118); t.Item(o,39,2); m.AttachObjectScript(o,Index["BODESTI"]); t.E=0; } Inhabit(t,1,Roost(t,1,8,58214,20,9).Where(z=>BuildingGeometry.Hx(z)<112).ToList(),"BODORMI",101,102,178,101,258,103,101,229);
+  { t.E=1; var o=t.Put(1,353,128,127,2,false); o.Fid=1<<24|Addressee.Slot; o.Data[6]=242; Hold(t,o,242); t.Item(o,95,3); m.AttachObjectScript(o,Index["BODESTI"]); t.E=0; } Inhabit(t,1,Roost(t,1,8,58214,20,9).Where(z=>BuildingGeometry.Hx(z)<112).ToList(),"BODORMI",101,102,178,101,258,103,101,229);
   foreach(var o in Quarters.DeepTubes) m.AttachObjectScript(o,Index["BOTUBES"]); m.AttachObjectScript(Quarters.DeepSeat,Index["BOVALVE"]); }
  /// The two ladies of the bars, for a game where the bar was already seen.
  public static readonly (int x,int y,int pid) VioletteAt=(136,83,66), LolaAt=(124,112,93);
