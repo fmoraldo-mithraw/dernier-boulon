@@ -1039,7 +1039,7 @@ end
   foreach(var o in Quarters.DeepUp.Take(3)) m.AttachObjectScript(o,Index["BOFONDU"]); foreach(var o in Quarters.DeepDown.Take(3)) m.AttachObjectScript(o,Index["BOFONDD"]); m.AttachObjectScript(Quarters.DeepRegister,Index["BOFICHE"]); foreach(var o in Quarters.DeepLecterns) m.AttachObjectScript(o,Index["BOPUPIT"]); }
  static void CopyFolk(Town t){ var m=t.M; int k=0; t.E=0; foreach(var c in Quarters.Cast){ if(c.pid==9||c.pid==10) continue; var o=t.Put(1,c.pid,c.x,c.y,(c.x+c.y)%6,false); o.Fid=c.fid; o.Data[6]=240; bool mayor=c.pid==445; m.AttachObjectScript(o,Index[mayor?"BOFIGBA":"BOFIGUR"]); if(mayor) k++; } if(k!=1) Say("!!! copie : "+k+" Basile");
   { var o=t.Put(1,65,Depths.In[3].x+9,Depths.In[3].y-1,4,false); o.Data[6]=240; m.AttachObjectScript(o,Index["BOFIGMO"]); }
-  t.E=1; { var o=t.Put(1,354,100,87,2,false); o.Fid=ArtOf(Addressee.Name); o.Data[6]=241; m.AttachObjectScript(o,Index["BODESTI"]); } t.E=0;
+  t.E=1; { var o=t.Put(1,354,100,87,2,false); o.Fid=1<<24|Addressee.Slot; o.Data[6]=241; m.AttachObjectScript(o,Index["BODESTI"]); } t.E=0;
   m.AttachObjectScript(Quarters.DeepUp[3],Index["BOFONDU"]); m.AttachObjectScript(Quarters.DeepUp[4],Index["BOFONDU"]); m.AttachObjectScript(Quarters.DeepDown[3],Index["BOFONDD"]); foreach(var o in Quarters.DeepTubes) m.AttachObjectScript(o,Index["BOTUBES"]); m.AttachObjectScript(Quarters.DeepSeat,Index["BOVALVE"]); }
  /// The two ladies of the bars, for a game where the bar was already seen.
  public static readonly (int x,int y,int pid) VioletteAt=(136,83,66), LolaAt=(124,112,93);

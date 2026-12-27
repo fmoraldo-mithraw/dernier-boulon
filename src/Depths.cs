@@ -1,7 +1,10 @@
 using System; using System.Linq; using System.Text; using System.Collections.Generic; using OFFalloutEditor;
+/// The places in the game's list of creature pictures that nobody uses (town inutiles).
+static class Slots{ public static void Check(string name,int slot){ string l=ProtoDatabase.SplitLines(T.Vfs.ReadFile("art/critters/critters.lst"))[slot]; if(!l.Split(',')[0].Trim().Equals(name,StringComparison.OrdinalIgnoreCase)) throw new Exception("critters.lst "+slot+" : "+l+", not "+name); } }
 /// The Addressee: the thing with several bodies of the game, larger, and as pale as somebody who has not seen daylight for a hundred and sixty-four years. Preview: tools/destinataire.py.
 static class Addressee{
- public const string Name="madest", From="mathng"; const double K=1.6; static readonly double[] r=new double[256],g=new double[256],b=new double[256]; static readonly Dictionary<int,byte> known=new Dictionary<int,byte>();
+ public const string Name="reserv", From="mathng"; public const int Slot=18; // the burning stick figure of the developers, never seen; at this number it is its own stand-in
+  const double K=1.6; static readonly double[] r=new double[256],g=new double[256],b=new double[256]; static readonly Dictionary<int,byte> known=new Dictionary<int,byte>();
  static byte Near(double R,double G,double B){ int key=((int)R>>2)<<16|((int)G>>2)<<8|(int)B>>2; if(known.TryGetValue(key,out byte have)) return have; int best=1; double least=1e9; for(int i=1;i<229;i++){ double d=3*(r[i]-R)*(r[i]-R)+5*(g[i]-G)*(g[i]-G)+2*(b[i]-B)*(b[i]-B); if(d<least){ least=d; best=i; } } return known[key]=(byte)best; }
  /// Hardly any color left, except the red of the wounds.
  static (double,double,double) Pale(int c){ double l=(r[c]*3+g[c]*5+b[c]*2)/10; if(l<16) return (r[c],g[c],b[c]); double red=Math.Max(0,Math.Min(1,(r[c]-g[c]-55)/70))*.75,v=Math.Min(255,l*1.28+22); return (v*(1-red)+r[c]*red,v*.955*(1-red)+g[c]*red,v*.87*(1-red)+b[c]*red); }
@@ -20,10 +23,9 @@ static class Addressee{
   var o=new byte[62+body.Count]; Array.Copy(d,o,62); void Q16(int p,int v){ o[p]=(byte)(v>>8); o[p+1]=(byte)v; } void Q32(int p,int v){ o[p]=(byte)(v>>24); o[p+1]=(byte)(v>>16); o[p+2]=(byte)(v>>8); o[p+3]=(byte)v; }
   for(int i=0;i<6;i++){ Q16(10+i*2,Size(S16(10+i*2))); Q16(22+i*2,Size(S16(22+i*2))); Q32(34+i*4,starts[i]); } Q32(58,body.Count); body.CopyTo(o,62); return o; }
  public static void Draw(){ var pal=T.Vfs.ReadFile("color.pal"); for(int i=0;i<256;i++){ r[i]=Math.Min(255,pal[i*3]*4); g[i]=Math.Min(255,pal[i*3+1]*4); b[i]=Math.Min(255,pal[i*3+2]*4); }
-  const string list="art/critters/critters.lst"; string text=Encoding.Latin1.GetString(T.Vfs.ReadFile(list)); if(text.Contains(Name)) return; int n=0;
+  Slots.Check(Name,Slot); int n=0;
   foreach(char a in "abcdefghijklmr") for(char c='a';c<='z';c++) foreach(string end in new[]{".frm",".fr0",".fr1",".fr2",".fr3",".fr4",".fr5"}){ var d=T.Vfs.ReadFile("art/critters/"+From+a+c+end); if(d==null) continue; GameList.Write(T.Vfs,"art/critters/"+Name+a+c+end,Turn(d),false,true); n++; } // the falls are kept one direction to a file
-  if(n<60) throw new Exception("addressee : "+n+" pictures"); int self=Array.FindIndex(ProtoDatabase.SplitLines(T.Vfs.ReadFile(list)),x=>x.StartsWith(From,StringComparison.OrdinalIgnoreCase));
-  GameList.Write(T.Vfs,list,Encoding.Latin1.GetBytes(text.TrimEnd('\r','\n')+"\r\n"+Name+","+self+"\r\n"),false,true); Console.WriteLine("destinataire : "+n+" dessins"); }
+  if(n<60) throw new Exception("addressee : "+n+" pictures"); Console.WriteLine("destinataire : "+n+" dessins"); }
 }
 /// The five levels under the vault: the dormitories, the archives, the breeding pens (FOND1), the copy of Last Bolt and the seat (FOND2).
 static class Depths{
