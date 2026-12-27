@@ -23,7 +23,7 @@ public static class Gates {
   {"RELAIS",P(50,122,1,58,126,World('L',37,115),World('R',130,119))},
   {"AVANT",P(56,107,1,62,110,World('L',42,107),World('R',140,104))},
   {"EGLISE",P(52,113,1,56,118,World('L',40,110))},
-  {"KERMES",P(50,118,1,55,123,World('L',37,114))}};
+  {"KERMES2",P(50,118,1,55,123,World('L',37,114))}};
  public static int Car(string map){ var p=Of[map]; return Town.H(p.CX,p.CY); }
  static string Key(string map)=>Path.GetFileNameWithoutExtension(map).ToUpperInvariant();
  static float Far(int a,int b){ MapScenePainter.HexCenter(a,out float ax,out float ay); MapScenePainter.HexCenter(b,out float bx,out float by); return (ax-bx)*(ax-bx)+(ay-by)*(ay-by); }

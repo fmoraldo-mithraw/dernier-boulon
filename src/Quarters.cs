@@ -121,20 +121,25 @@ public static class Quarters {
  /// The forward post: two tents, crates, a fence across the caravan road.
   /// The camp of the Funfair: canvas, a ring, three posts in front of the benches, and what is left of the audience.
  public static MapObject FairKeg; public static readonly List<MapObject> FairSigns=new();
- public static Town Fairground(){ Kind=null; Trail=new[]{(46,112,112,115)}; var t=Ground("KERMES.MAP",157,60,114,new[]{(66,66,3),(146,86,3),(136,140,3),(52,140,2)},new[]{("Tent, DESRT10 4",76,86),("Tent, DESERT7 4",112,72),("Tent, DESRT10 1",72,128),("Tent, MOUNTN4",84,138),("Junk, COAST9",112,136),("Rocks and bones, DESERT8",96,74),("Shed, DESRT11 1",58,134)});
+ /// The camp of the Funfair, drawn tight around one square (Fabien: the first one was "vague, tout a l'air trop espace"): a lane from the road, the sign, the shooting stand and the ring
+ /// on the far side, the stage at the end of the lane, the chairs and the fire on the near side, the tents and the wagons closing it all round. Another file name than the first (KERMES.MAP): a visited map never changes.
+ public static Town Fairground(){ Kind=null; Trail=new[]{(46,111,96,116),(88,106,112,121)}; var t=Ground("KERMES2.MAP",157,60,114,new[]{(98,80,3),(118,86,3),(124,138,3),(58,140,2)},FairLots);
   void Sign(int slot,int x,int y){ var o=t.S(1626,x,y,0,false); o.Fid=2<<24|slot; FairSigns.Add(o); }
   // the way in
-  Sign(26,70,109); Many(t,true,(1,68,118),(1,82,118),(1,96,118),(1,110,118),(1,82,109));
+  Sign(26,69,109); Many(t,true,(1,70,119),(1,79,109),(1,93,109),(1,79,118),(1,94,117),(1,111,107),(1,111,118),(527,64,124),(528,117,115));
+  for(int x=56;x<=66;x++){ t.Put(3,x==56?149:x==66?152:x%2==0?151:150,x,108); t.Put(3,x==56?149:x==66?152:x%2==0?151:150,x,119); }   // the visitors go in one by one
   // the shooting stand: the counter, then the three posts (FairFolk)
-  Sign(27,86,103); Many(t,true,(4,91,103),(398,96,103),(4,101,103),(398,106,103)); Many(t,false,(1321,Fair.Posts[0].x,Fair.Posts[0].y+3),(1324,Fair.Posts[1].x+1,Fair.Posts[1].y+3),(1322,Fair.Posts[2].x,Fair.Posts[2].y+3),(1328,99,91),(641,109,92),(642,85,93));
+  Sign(27,FairStand.x,FairStand.y); Many(t,true,(4,79,105),(398,83,105),(4,87,105),(398,91,105)); Many(t,false,(1321,Fair.Posts[0].x,Fair.Posts[0].y+3),(1324,Fair.Posts[1].x+1,Fair.Posts[1].y+3),(1322,Fair.Posts[2].x,Fair.Posts[2].y+3),(1328,86,94),(641,93,97),(642,76,98));
   // musical chairs: seven of them, and those who were too slow
-  foreach(var (x,y) in new[]{(98,122),(101,121),(104,122),(105,125),(103,128),(99,128),(97,125)}) t.S(x<100?41:x>103?42:(y<124?39:40),x,y); Many(t,false,(1327,101,125),(642,101,124),(644,108,127),(643,93,127),(1325,95,122),(1329,107,121));
+  foreach(var (x,y) in new[]{(98,122),(101,121),(104,122),(105,125),(103,128),(99,128),(97,125)}) t.S(x<100?41:x>103?42:(y<124?39:40),x+1,y-4); Many(t,false,(1327,102,121),(642,102,120),(644,109,123),(643,94,123),(1325,96,118),(1329,108,117));
   // the ring
-  Pen(t,124,94,136,106,130); Sign(28,121,107); Many(t,false,(1323,127,98),(1327,132,102),(1325,130,96),(82,133,98),(84,126,103),(644,134,96),(1326,128,109));
+  Pen(t,98,92,110,104,104); Sign(28,FairRing.x,FairRing.y); Many(t,false,(1323,101,96),(1327,106,100),(1325,104,94),(82,107,96),(84,100,101),(644,108,94),(1326,102,107));
   // the fire where the troupe eats
-  Many(t,true,(612,116,116)); Many(t,false,(82,113,118),(1326,118,119));
-  FairKeg=t.S(396,Fair.PowderX,Fair.PowderY); Many(t,true,(178,83,125),(179,90,124),(403,85,121));
+  Many(t,true,(612,87,120)); Many(t,false,(82,84,122),(1326,89,123));
+  FairKeg=t.S(396,Fair.PowderX,Fair.PowderY); Many(t,true,(178,71,121),(179,73,122),(403,79,121));
   return t; }
+ public static readonly (int x,int y) FairStand=(75,106), FairRing=(95,106);
+ static readonly (string,int,int)[] FairLots={("Tent, DESRT10 4",78,84),("Tent, DESERT7 4",122,104),("Tent, DESRT10 1",84,132),("Tent, MOUNTN4",98,132),("Junk, COAST9",116,126),("Shed, DESRT11 1",54,132)};
  /// Church-City: the church is the Abbey's own building (ABBEY.MAP of the Restoration Project), ground floor only: no stairs, no ladders,
  /// nobody of the Abbey. Canvas tents around it, a well; the blue police box stands where the altar was.
  public static Town Church(){ Kind=null; Trail=new[]{(52,112,132,115)};

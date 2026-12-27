@@ -44,6 +44,18 @@ index 5d7dd0f..0db759b 100644
  
      return gAiPackets;
  }
+diff --git a/src/debug.cc b/src/debug.cc
+index a268853..8e02cc8 100644
+--- a/src/debug.cc
++++ b/src/debug.cc
+@@ -127,6 +127,7 @@ void _debug_register_func(DebugPrintProc* proc)
+ // 0x4C6F48
+ int debugPrint(const char* format, ...)
+ {
++    if (strstr(format, "FLEEING") != nullptr) { va_list f; va_start(f, format); fprintf(stderr, "[T] "); vfprintf(stderr, format, f); fprintf(stderr, "\n"); va_end(f); }
+     va_list args;
+     va_start(args, format);
+ 
 diff --git a/src/display_monitor.cc b/src/display_monitor.cc
 index 977c029..b3fea25 100644
 --- a/src/display_monitor.cc

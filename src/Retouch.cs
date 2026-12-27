@@ -24,7 +24,7 @@ public static class Retouch {
      else if(p.Length>10){ add.Fid=Convert.ToInt32(p[7],16); add.Flags=Convert.ToInt32(p[8],16); add.Frame=I(9); }
      fresh.Add(add); acts.Add(()=>{ m.Objects[e].Add(add); if(!PidUtil.IsExitGrid(pid)&&p.Length>10&&I(10)>=0) m.AttachObjectScript(add,I(10)); }); n++; continue; }
     if(p[5]!="->") throw new Exception("fleche");
-    int from=BuildingGeometry.Tile(I(3),I(4)); var o=m.Objects[e].FirstOrDefault(z=>z.Pid==pid&&z.Tile==from&&!used.Contains(z)); if(o==null&&pid>>24==1) o=m.Objects[e].FirstOrDefault(z=>z.Pid>>24==1&&Math.Abs(z.Pid-pid)==1&&z.Tile==from&&!used.Contains(z));   // the same person, given the prototype of the other sex since
+    int from=BuildingGeometry.Tile(I(3),I(4)); var o=m.Objects[e].FirstOrDefault(z=>z.Pid==pid&&z.Tile==from&&!used.Contains(z)); if(o==null&&pid>>24==1) o=m.Objects[e].FirstOrDefault(z=>z.Pid>>24==1&&Math.Abs(z.Pid-pid)==1&&z.Tile==from&&!used.Contains(z))??m.Objects[e].FirstOrDefault(z=>Courage.Soldier(z)&&z.Tile==from&&!used.Contains(z));   // the same person, given the prototype of the other sex, or that of a soldier (Courage.cs) since
     if(o==null){ lost++; Console.WriteLine("RETOUCHE perdue "+map+": "+raw+"   (plus rien de ce type sur cette case : le code a change)"); continue; } used.Add(o);
     if(p[6]=="-"){ gone.Add(o); acts.Add(()=>m.RemoveObject(o)); } else { int to=BuildingGeometry.Tile(I(6),I(7)), side=p.Length>8?I(8):o.Rotation; acts.Add(()=>{ o.Tile=to; o.Rotation=side; }); } n++;
    } catch(Exception x){ lost++; Console.WriteLine("RETOUCHE illisible "+map+": "+raw+" ("+x.Message+")"); } }

@@ -5,7 +5,7 @@ static class Echo{
  static string G(string n)=>"global_var("+Dsl.G[n]+")";
  public static string Runs=>"("+G("PROG")+" < 12 or "+G("PROG")+" == 13 or "+G("PROG")+" == 17 or "+G("PROG")+" == 18)";
  /// The number of a script. A map script is written before some of the crowds are registered: their number is then asked for in the game (gl_boulon leaves it there, Quests.Late), never written as 0.
- static string Sid(string s){ int n=Make.SidOf(s); if(n>0) return n.ToString(); Quests.Asked.Add(s); return "get_sfall_global_int(\""+Quests.Sid(s)+"\")"; }
+ public static string Sid(string s){ int n=Make.SidOf(s); if(n>0) return n.ToString(); Quests.Asked.Add(s); return "get_sfall_global_int(\""+Quests.Sid(s)+"\")"; }
  /// key, what starts it, days, the map where it shows, what the player reads there, what happens there.
  static List<(string key,string when,int days,string map,string fr,string en,Func<string> scene)> All=>new(){
   ("ECNINO",G("JOS")+" == 3 and "+Runs,7,"BOULON2","Josette ne tousse plus. Quelqu'un tousse, pourtant, tout près de chez elle, à la même heure et sur le même rythme.","Josette isn't coughing anymore. Somebody is, though, right by her house, at the same time of day and to the same beat.",()=>""),

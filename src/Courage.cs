@@ -1,0 +1,31 @@
+using System; using System.Linq; using System.Text; using System.Collections.Generic; using System.Text.RegularExpressions; using OFFalloutEditor;
+/// How our fighters behave. In the game somebody flees at once when he has less than min_to_hit chances in a hundred to hit, when a limb is crippled, or under min_hp: against a player in
+/// good armor (the chances can even be under zero, hence -300), the raiders and half of the Brotherhood ran away on their first turn (Fabien). Each kind gets a packet of its own, copied from one of the game's (its drawings of voices and lines stay).
+static class Courage{
+ public record Kind(string Name,int From,string Low,string Hurt,string Far);
+ static readonly Kind[] kinds={ new("PILLARD",12,"4","blind","charge"), new("CONFRERIE",22,"0","",null), new("KERMESSE",12,"0","","charge"), new("GOULE",36,"0","blind","charge") };
+ public static readonly int[] Packet=new int[4]; const int Bot=32;
+ static readonly Dictionary<string,int> who=Read("BOIMPR BOPARK BOCOUPE BOCOUP2 BOEMBUS BOASSAU BOMALOR BOMALO2 BOCARMI BOPRUDE BOALLIE BOCASIM BOCORDE BOSECUR BOACCUE BOBRAND BOPOLIC BOHILAI BOGARDE",0)
+  .Concat(Read("BOFORTE BOINSTR BORECRU BOAVANT BOPALAD BOPALA2 BOCOLI2 BOPATRO BOPATR2",1)).Concat(Read("BOFORAN BOLOYAL BOBANDE BOTROMP BOCHASS",2)).Concat(Read("BODORMI BOCHEFD BOFIGUR BOFIGBA BOFIGMO",3)).Concat(Read("BOROBOT BODESTI",4)).ToDictionary(z=>z.Key,z=>z.Value,StringComparer.OrdinalIgnoreCase);
+ static IEnumerable<KeyValuePair<string,int>> Read(string names,int k)=>names.Split(' ').Select(n=>new KeyValuePair<string,int>(n,k));
+ static int Of(int k)=>k==4?Bot:Packet[k];
+ /// The packets, at the end of ai.txt: their numbers are kept in the saved games, so new ones go after these.
+ public static void Write(GameFileSystem fs,Encoding l1){ string ai=l1.GetString(fs.ReadFile("data/ai.txt")); int n=Regex.Matches(ai,@"(?mi)^[ \t]*packet_num[ \t]*=[ \t]*(\d+)").Cast<Match>().Max(x=>int.Parse(x.Groups[1].Value)); var all=Regex.Split(ai,@"(?m)^(?=\[)"); var sb=new StringBuilder(ai.TrimEnd()+"\r\n");
+  for(int k=0;k<kinds.Length;k++){ var d=kinds[k]; string b=all.First(z=>Regex.IsMatch(z,@"(?mi)^[ \t]*packet_num[ \t]*=[ \t]*"+d.From+@"[ \t]*\r?$")).Trim(); b=Regex.Replace(b,@"^\[[^\]]*\]","[BOULON "+d.Name+"]"); Packet[k]=++n;
+   void Put(string key,string v){ string line=key+"="+v; b=Regex.IsMatch(b,"(?mi)^"+key+@"[ \t]*=.*$")?Regex.Replace(b,"(?mi)^"+key+@"[ \t]*=[^\r\n]*",line):b+"\r\n"+line; } Put("packet_num",n.ToString()); Put("min_to_hit","-300"); Put("min_hp",d.Low); Put("hurt_too_much",d.Hurt); Put("run_away_mode","never"); Put("aggression","95"); if(d.Far!=null){ Put("distance",d.Far); Put("max_dist","20"); } sb.Append("\r\n"+b+"\r\n"); }
+  GameList.Write(fs,"data/ai.txt",l1.GetBytes(sb.ToString()),false,false); Console.WriteLine("comportements "+string.Join(" ",kinds.Select((d,k)=>d.Name+" "+Packet[k]))); }
+ /// In a game already begun too: each takes his packet when the map is entered.
+ public static string Script(string name,string ssl){ if(!who.TryGetValue(name,out int k)) return ssl; ssl=ssl.Replace("\r",""); string set="   critter_add_trait(self_obj, 1, 5, "+Of(k)+");   // comportement de combat (src/Courage.cs)\n"; const string enter="procedure map_enter_p_proc begin\n",start="procedure start begin\n";
+  foreach(string at in new[]{enter,start}){ int i=ssl.IndexOf(at); if(i<0){ if(at==enter) ssl+="\n"+enter+set+"end\n"; continue; } int j=i+at.Length; while(ssl.Substring(j).TrimStart(' ').StartsWith("variable ")) j=ssl.IndexOf('\n',j)+1; ssl=ssl.Insert(j,set); } return ssl; }
+ /// Soldiers and guards who had the prototype of a peasant (no skill with any weapon, 33 hit points) under their armor. After the retouches, which look for the first prototype.
+ static readonly Dictionary<string,(int man,int woman)> soldiers=new(StringComparer.OrdinalIgnoreCase){ ["BOFORTE"]=(187,188), ["BOINSTR"]=(187,188), ["BOAVANT"]=(187,188), ["BORECRU"]=(46,47), ["BOCASIM"]=(46,47), ["BOCORDE"]=(71,72), ["BOPOLIC"]=(134,135), ["BOHILAI"]=(134,135) };
+ /// Paladins, guards and recruits of the Brotherhood had empty hands and an empty bag: each gets a gun in his bag, which he draws when the fight starts. Once per map, in a new game as in one already begun.
+ static readonly (string map,string who,int gun,int ammo)[] guns={("BUNKER","BOFORTE",118,39),("BUNKER","BOCOLI2",118,39),("BUNKER","BOINSTR",16,38),("BUNKER","BORECRU",8,30),("BUNKER","BOPALA2",118,39),("BUNKER","BOPALAD",15,39),("ABRI47","BOPALA2",118,39),("ABRI47","BOPALAD",15,39)};
+ public const string Procs="procedure bo_gun(variable who, variable gun, variable ammo) begin\n   variable it;\n   it := create_object_sid(gun, 0, 0, -1);\n   add_obj_to_inven(who, it);\n   it := create_object_sid(ammo, 0, 0, -1);\n   add_mult_objs_to_inven(who, it, 2);\nend\n";
+ public static string Arms(string map){ var mine=guns.Where(g=>g.map==map).ToArray(); if(mine.Length==0) return ""; string flag="boarms"+map.Substring(0,2).ToLowerInvariant(); var sb=new StringBuilder("   if (get_sfall_global_int(\""+flag+"\") == 0) then begin\n      variable all; variable n; variable o; variable s;\n      set_sfall_global(\""+flag+"\", 1);\n      all := list_as_array(0); n := 0;\n      while (n < len_array(all)) do begin\n         o := get_array(all, n); s := get_script(o);\n         if ((o != dude_obj) and ((critter_state(o) bwand 1) == 0) and (inven_count(o) == 0)) then begin\n");
+  foreach(var g in mine) sb.Append("            if (s == "+Echo.Sid(g.who)+") then call bo_gun(o, "+g.gun+", "+g.ammo+");\n"); return sb.Append("         end\n         n := n + 1;\n      end\n   end\n").ToString(); }
+ static string Name(MapObject o)=>o.ScriptIndex<0?"":T.Db.ScriptNames[o.ScriptIndex].Split('.')[0].Trim();
+ public static bool Soldier(MapObject o)=>o.Pid>>24==1&&soldiers.ContainsKey(Name(o));
+ public static void Apply(FalloutMap m,string map){ foreach(var o in m.Objects.SelectMany(z=>z).Where(o=>o.Pid>>24==1&&o.ScriptIndex>=0)){ string s=Name(o); if(soldiers.TryGetValue(s,out var p)){ int pid=o.Pid&0xffffff; if(pid is 63 or 65 or 66 or 68){ o.Pid=1<<24|(pid is 66 or 68?p.woman:p.man); T.Db.TryGet(o.Pid,out var pr); var like=MapObjectFactory.CreateFromProto(m,pr,o.Tile,o.Elevation,0,false); o.Data[8]=like.Data[8]; } }
+   if(who.TryGetValue(s,out int k)) o.Data[5]=Of(k); } }
+}
