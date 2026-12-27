@@ -6,14 +6,16 @@
 Trente-huit. Pardon, je ne pouvais pas m'arrêter à trente-sept. Odilon, vérificateur. Je compte ce qu'il y a dans l'abri, pour qu'on soit sûr que c'est là. Les portes, c'est le mardi. | Thirty-eight. Sorry, I couldn't stop at thirty-seven. Odilon, auditor. I count what's in the Vault, so that we can be sure it's there. Doors are on Tuesdays.
 = retour
 Vous revoilà. Vous êtes toujours <un^une>, je le note. | There you are again. Still just the one of you, I'll make a note of it.
+? {&ODIVU=1} Vous revoilà. Je me suis assis de l'autre côté de la table, pour vous voir arriver. J'ai recompté mes gouttes, et les vis de la lampe. Il n'en manque aucune, pour l'instant. | There you are again. I've moved to the other side of the table, so that I can see you coming. I recounted my drops, and the screws in the lamp. None are missing, so far.
 % Oui ? Allez-y, je garde mon doigt sur la porte. | Yes? Go ahead, I'm keeping my finger on the door.
 + accueil,retour
 - article {} Et le règlement, vous l'avez compté aussi ? | Did you count the regulations too?
 - habitudes {&ARTICL=1} Vous faites la même chose tous les jours ? | Do you do the same thing every day?
-- prevenir {&ARTICL=1; &ODIFAU=0} Vasseur veut votre mort. Une mort naturelle. | Vasseur wants you dead. By natural causes.
+- prevenir {$PROG!=16; m11=0; &ARTICL=1; &ODIFAU=0} Vasseur veut votre mort. Une mort naturelle. | Vasseur wants you dead. By natural causes.
+- soulage {&ARTICL=1; x(global_var($PROG) == 16 or map_var(11) == 1)} Vasseur voulait votre mort. C'est fini, maintenant. | Vasseur wanted you dead. That's over now.
 - partir {&ODIFAU=2} Voilà votre certificat de décès. Il faut partir, maintenant. | Here's your death certificate. You have to leave now.
-- lampe {&ODILAM=1; &ARTICL=1} [Desserrer la lampe au-dessus de sa chaise, sans qu'il te voie.] | [Loosen the lamp above his chair without him seeing.]
-- coeur {&ODICOE=1; &ARTICL=1} [Remplacer ses gouttes pour le coeur.] | [Switch his heart drops.]
+- lampe {$PROG!=16; m11=0; &ODILAM=1; &ARTICL=1} [Desserrer la lampe au-dessus de sa chaise, sans qu'il te voie.] | [Loosen the lamp above his chair without him seeing.]
+- coeur {$PROG!=16; m11=0; &ODICOE=1; &ARTICL=1} [Remplacer ses gouttes pour le coeur.] | [Switch his heart drops.]
 - . {} Je vous laisse compter. | I'll let you count.
 = article
 Quarante-trois ! Et tout le monde m'avait dit quarante-deux. Le dernier est écrit au dos de la dernière page, il suffisait de la tourner. Je l'ai signalé à la dirigeante, elle m'a félicité, et elle m'a demandé si je dormais bien. C'est une femme très attentive. | Forty-three! And everybody had told me forty-two. The last one is written on the back of the last page, you only had to turn it over. I reported it to the Overseer, she congratulated me, and she asked me whether I was sleeping well. She's a very caring woman.
@@ -36,23 +38,27 @@ Le flacon est sur la table, à côté d'un petit papier où il a écrit "12". | 
 = mort {&ARTICL:=2; xp 900; karma -30; vanish1}
 A quatre heures, il s'assoit. Tu es déjà au bout du couloir. On entend un petit bruit, puis plus rien, et c'est ce rien qui fait sortir les gens de leur chambre : pour la première fois depuis trente ans, personne ne compte. | At four o'clock he sits down. You're already at the end of the corridor. There's a small sound, then nothing, and it's the nothing that brings people out of their rooms: for the first time in thirty years, nobody is counting.
 - . {iq 0} [Ne pas te retourner.] | [Don't look back.]
-= vu {&ALERTE:=1; rep AB -20}
+= vu {&ALERTE:=1; rep AB -20; &ODIVU:=1}
 "Que faites-vous à ma table ?" Il est trois heures cinquante-deux. Il est en avance, pour la première fois de sa vie, parce qu'il voulait te montrer son carnet. Il ne crie pas. Il note, et il s'éloigne à reculons. Dans une heure, tout l'étage le saura. | "What are you doing at my table?" It's eight minutes to four. He's early, for the first time in his life, because he wanted to show you his notebook. He doesn't shout. He makes a note, and backs away. In an hour the whole floor will know.
 - . {iq 0} Je cherchais la treizième goutte. | I was looking for the thirteenth drop.
 = prevenir
 "Ma mort ? Mais elle n'est pas prévue avant 2263, j'ai fait le calcul." Il regarde son carnet, puis toi, puis la porte trente-huit. "Elle m'a demandé si je dormais bien... Elle me l'a demandé trois fois. Je n'avais pas noté la troisième." Il s'assoit par terre. "Qu'est-ce qu'il faut faire ? Je n'ai jamais compté ça." | "My death? But it isn't due before 2263, I've done the math." He looks at his notebook, then at you, then at door thirty-eight. "She asked me whether I was sleeping well... She asked me three times. I hadn't written down the third." He sits down on the floor. "What do I do? I've never counted anything like this."
-- prevenir2 {} Mourir sur le papier. Solène peut signer. Et ensuite, vous sortez d'ici. | Die on paper. Solène can sign for it. And then you get out of here.
-- prevenir_vote {&SUARTI=1} Lire l'article 43 à voix haute, à l'heure du repas. | Read article 43 out loud, at mealtime.
+- prevenir2 {} Mourir sur le papier. L'infirmière peut signer. Et ensuite, vous sortez d'ici. | Die on paper. The nurse can sign for it. And then you get out of here.
+- prevenir_vote {$PROG!=16; m11=0; &SUARTI=1} Lire l'article 43 à voix haute, à l'heure du repas. | Read article 43 out loud, at mealtime.
 - . {} Compter plus vite. | Count faster.
 = prevenir2 {&ODIFAU:=1}
 "Dehors ? Mais il y a trop de choses, dehors !" Il devient tout pâle, puis, peu à peu, ses yeux se mettent à briller. "Il y a... trop de choses, dehors." | "Outside? But there are too many things outside!" He turns very pale, then, little by little, his eyes begin to shine. "There are... too many things outside."
-- . {iq 0} Je vais voir Solène. | I'll go see Solène.
+- . {iq 0} Je vais voir l'infirmière. | I'll go see the nurse.
 = prevenir_vote
 Il le lit, debout sur un banc, en suivant du doigt. Quarante personnes l'écoutent, la fourchette en l'air. Puis Paulin demande : "Et qui se présente ?" Personne ne bouge. On vote quand même, parce que c'est l'article. Vasseur est élue à l'unanimité, et elle paraît, un instant, terriblement déçue. | He reads it out, standing on a bench, following along with his finger. Forty people listen, forks in the air. Then Paulin asks: "And who's running?" Nobody moves. They vote anyway, because it's in the article. Vasseur is elected unanimously, and for a moment she looks terribly disappointed.
 - . {iq 0; &ARTICL:=5; xp 1300; karma 15; rep AB 10} Quarante-trois articles. Tout est appliqué. | Forty-three articles. Everything is being applied.
 = partir {&ARTICL:=4; xp 1000; karma 20; vanish1}
 Il lit son certificat. "Une erreur : elle a écrit onze gouttes." Il la corrige, il range son carnet, et il touche une dernière fois la porte trente-huit. "D'après nos dossiers, à Bonne-Entente, il reste un homme et soixante et une tombes." Il s'arrête sur le seuil. "Est-ce que quelqu'un a vérifié ?" | He reads his certificate. "One mistake: she wrote eleven drops." He corrects it, puts his notebook away, and touches door thirty-eight one last time. "According to our files, there's one man left in Harmony, and sixty-one graves." He stops in the doorway. "Has anybody checked?"
 - . {iq 0} Mettez un chapeau. | Wear a hat.
+= soulage {&ARTICL:=5; xp 300}
+"Ma mort ? Je ne l'avais pas dans mes colonnes." Il cherche la bonne page, il écrit une ligne, et il la barre avec une règle. "Prévue, puis annulée. Cela fait zéro." Il touche la porte la plus proche, pour être sûr. "Alors, l'article quarante-trois... quelqu'un va peut-être le lire, maintenant. Pas moi. Moi, je compte." | "My death? I didn't have that in my columns." He looks for the right page, writes a line, and crosses it out with a ruler. "Scheduled, then canceled. That makes zero." He touches the nearest door, just to be sure. "So, article forty-three... maybe somebody will read it now. Not me. I count."
+- retour {iq 0} Continuez comme ça, Odilon. | Keep it up, Odilon.
+- . {iq 0} Je vous laisse compter. | I'll let you count.
 
 @ BOTHEOB | Théobald, caravanier | Théobald, caravaneer | Les bêtes ! Pensez aux bêtes ! | The animals! Think of the animals! | town | Théobald | Théobald
 ! Un caravanier, debout près de son chariot, une assiette dans chaque main. Les haricots ont refroidi dans les deux. | A caravaneer, standing by his wagon, with a plate in each hand. The beans have gone cold in both.
@@ -77,7 +83,7 @@ La deuxième est pour Rémi, mon fils. Il a dix-neuf ans. Un homme très propre 
 = fils_garde
 Il hoche la tête plusieurs fois. "Bien sûr. Vous avez de la route à faire, vous aussi." Il pousse la deuxième assiette vers toi. | He nods several times. "Of course. You have a road ahead of you too." He pushes the second plate toward you.
 - . {iq 0} [Partir sans manger.] | [Leave without eating.]
-= fils_ou
+= fils_ou {&RANCHA:=1}
 Au Relais, loin au sud-est. Dans une des tentes, je crois. On l'entend, si on s'approche la nuit : il chante quand il a peur. Il a toujours chanté très mal. | At the Relay, far to the southeast. In one of the tents, I think. You can hear him, if you get close at night: he sings when he's scared. He always was a terrible singer.
 - retour {iq 0} Alors je le trouverai. | Then I'll find him.
 = feuille
@@ -97,7 +103,8 @@ Il devient tout pâle, puis il sort la feuille, et un crayon. "Alors, donnez-la-
 = retrouve
 Il ne dit rien pendant un moment. Dans le chariot, quelqu'un ronfle, et une assiette vide est posée par terre. "Il dort depuis hier", dit Théobald. "Je recompte. Il y en a toujours un." | He says nothing for a while. In the wagon somebody is snoring, and there's an empty plate on the ground. "He's been asleep since yesterday," says Théobald. "I keep counting. There's always one."
 - feuille {&COLONN=1} Vous passez toujours par la même route ? | Do you always take the same road?
-- merci {&RANMER=0; &RANMER:=1; xp 600; karma 5; rep TR 10; give 40 3} Il chante toujours aussi mal ? | Does he still sing that badly?
+- merci {&RANMER=0; x(&RANCON == 4 or &RANCHA == 1); &RANMER:=1; xp 600; karma 5; rep TR 10; give 40 3} Il chante toujours aussi mal ? | Does he still sing that badly?
+- merci {&RANMER=0; &RANCON=3; &RANCHA=0; &RANMER:=1; xp 600; karma 5; rep TR 10; give 40 3} Il a l'air de bien dormir, votre garçon. | Your boy looks like he's sleeping well.
 - . {} Laissez-le dormir. | Let him sleep.
 = merci
 Il rit, et ça lui fait un drôle d'effet, comme un vêtement qu'on n'a pas mis depuis longtemps. Il te donne ce qu'il a de mieux dans le chariot, et comme tu refuses, il le glisse dans ton sac quand tu as le dos tourné. | He laughs, and it feels strange on him, like clothes he hasn't worn in a long time. He gives you the best he has in the wagon, and since you turn it down, he slips it into your bag when your back is turned.
@@ -125,7 +132,8 @@ On m'a renvoyé sa veste, avec un reçu dans la poche. "Ligne soldée." Il a rep
 - . {} Tiens bon. | Hang in there.
 = depuis
 Vingt jours. Le type au carnet vient tous les soirs me lire ma page. Il lit bien. L'autre jour, j'ai demandé la suite, il a dit que ça dépendait de papa. | Twenty days. The guy with the notebook comes every evening to read me my page. He reads well. The other day I asked what happens next, and he said that depends on Dad.
-- retour {iq 0} Je connais la suite. | I know what happens next.
+- retour {iq 0; &RANCON>=1} Je connais la suite. | I know what happens next.
+- retour {iq 0; &RANCON=0} J'espère que ton papa sait compter. | I hope your dad can count.
 = nuit
 "Papa ? Il va bien ? Il a mis son chapeau ?" Il regarde vers l'entrée de la tente. "En plein jour, on fera pas dix mètres. La nuit, il y en a un sur deux qui dort, et l'autre joue aux dés avec celui qui dort." | "Dad? Is he all right? Did he put his hat on?" He looks toward the opening of the tent. "In broad daylight we won't make it ten yards. At night, one out of two is asleep, and the other one's playing dice with the one who's asleep."
 - retour {iq 0} Alors à cette nuit. | Tonight, then.
@@ -160,11 +168,12 @@ Son visage s'ouvre d'un coup. "Je le savais. Il compte toujours juste, papa." Il
 Circulez. Enfin, circulez lentement, qu'on ait le temps de se dire bonjour. Brigadier Hilaire. Je garde l'entrée, les caisses, et ma langue. | Move along. Well, move along slowly, so that we have time to say hello. Sergeant Hilaire. I guard the gate, the crates, and my tongue.
 = retour
 Rien à signaler. C'est moi qui signale, alors je suis bien placé pour le savoir. | Nothing to report. I'm the one who does the reporting, so I should know.
+? {&CAISSV=3} Je ne peux plus rien signaler, on m'a repris la casquette. On m'a laissé les bottes, parce que personne ne veut y toucher. Alors je me tiens à l'entrée quand même. L'habitude. | I can't report anything anymore, they took back my cap. They let me keep the boots, because nobody will touch them. So I stand at the gate anyway. Habit.
 % Autre chose ? Je peux aussi ne rien signaler plus longtemps. | Anything else? I can also go on reporting nothing for longer.
 + accueil,retour
 - bottes {&CAISSV=1; &INDHIL=0} Vous avez quelque chose de blanc, sur vos bottes. | You've got something white on your boots.
 - marche {&CAISSV=1; x(&INDBAR + &INDSER >= 1); &INDHIL=1} Le dimanche, avant l'aube, il y a un chariot qui part au Péage. | On Sundays, before dawn, a cart leaves for the Tollhouse.
-- metier {} Il se passe beaucoup de choses, dans une ville comme ça ? | Does a lot go on, in a town like this?
+- metier {&CAISSV!=3} Il se passe beaucoup de choses, dans une ville comme ça ? | Does a lot go on, in a town like this?
 - . {} Je circule. | I'm moving along.
 = metier
 Une fois, quelqu'un a couru. On n'a jamais su pourquoi. J'ai fait un rapport de huit pages. | One time, somebody ran. We never found out why. I wrote an eight-page report.
@@ -233,14 +242,16 @@ Beau temps pour les fleurs, pas vrai ? On ne se connaît pas, mais si on se conn
 * accueil
 = accueil {&ANSVU:=1}
 "Chut ! C'est le Conseil. Ecoutez comme ils chantent bien, ce soir." Il n'y a que le ventilateur, et la chorale, très loin. "J'attends la fin pour applaudir. Les deux autres sont partis devant. Ils sont là, par terre. Ils applaudissent déjà." | "Hush! It's the Council. Listen how well they're singing tonight." There's only the fan, and the choir, very far away. "I'm waiting for the end so I can applaud. The other two went on ahead. They're over there, on the ground. They're already applauding."
-- lever {&PATHAU=1} Hautmont m'envoie. Il a gardé votre assiette. | Hautmont sent me. He's kept your plate.
-- lever {&PATHAU=0} Il y a sûrement une assiette pour vous, là-haut. | There must be a plate waiting for you, up there.
+? {&ANSOIN=1} Il est assis contre la paroi, le casque sur les genoux. Il a étendu sa cape sur les deux autres. "Je n'entends plus rien", dit-il. "Je ne savais pas que le silence faisait autant de bruit. On rentre ?" | He's sitting against the wall with his helmet on his knees. He has spread his cape over the other two. "I can't hear anything anymore," he says. "I didn't know silence was this loud. Are we going home?"
+- lever {&PATHAU=1; &ANSOIN=0} Hautmont m'envoie. Il a gardé votre assiette. | Hautmont sent me. He's kept your plate.
+- lever {&PATHAU=0; &ANSOIN=0} Il y a sûrement une assiette pour vous, là-haut. | There must be a plate waiting for you, up there.
+- lever {&ANSOIN=1} Venez. On rentre. | Come on. We're going home.
 ~ voir/voir_non 7 -20 {&ANSINF=0} [Examiner ce qu'il a sur le col.] | [Examine what he has on his collar.]
 - soigner {&ANSINF=1; &ANSOIN=0; i%REMEDE>=1; take %REMEDE 1} [Lui faire boire le remède.] | [Make him drink the remedy.]
 - laisser {&ANSINF=1; &ANSOIN=0} [Lui prendre son arme et la poser loin de lui.] Restez là. Ecoutez la fin. | [Take his weapon and set it down out of his reach.] Stay where you are. Listen to the end.
 - . {} Je reviens. | I'll be back.
 = voir {&ANSINF:=1; xp 300}
-C'est la moisissure de la galerie. Elle est entrée par le col, et elle pousse vers l'intérieur, en suivant les veines. Il respire, et une petite poussière grise sort avec le souffle. S'il rentre comme ça au bunker, il ne rentrera pas seul. Le remède de Solène la tuerait peut-être. | It's the mold from the gallery. It got in through his collar, and it's growing inward, following the veins. He breathes, and a little gray dust comes out with the breath. If he goes back to the bunker like this, he won't be going back alone. Solène's remedy might kill it.
+C'est la moisissure de la galerie. Elle est entrée par le col, et elle pousse vers l'intérieur, en suivant les veines. Il respire, et une petite poussière grise sort avec le souffle. S'il rentre comme ça au bunker, il ne rentrera pas seul. Un vrai remède contre la toux la tuerait peut-être. | It's the mold from the gallery. It got in through his collar, and it's growing inward, following the veins. He breathes, and a little gray dust comes out with the breath. If he goes back to the bunker like this, he won't be going back alone. A real cough remedy might kill it.
 - soigner {i%REMEDE>=1; take %REMEDE 1} [Lui faire boire le remède.] | [Make him drink the remedy.]
 - laisser {} [Lui prendre son arme.] Restez là. Ecoutez la fin. | [Take his weapon.] Stay where you are. Listen to the end.
 - . {} Ne bougez pas. Je vais chercher ce qu'il faut. | Don't move. I'll go get what's needed.
@@ -255,6 +266,7 @@ Il boit, il fait la grimace, et il tousse gris pendant dix minutes. Puis il lèv
 - . {iq 0} [Remonter prévenir la Confrérie.] | [Go back up and tell the Brotherhood.]
 = lever {&PATROU:=2}
 "Mon assiette ?" Ce mot-là, il l'a entendu. Il se détache de la paroi, il titube, il met son casque à l'envers, puis à l'endroit. "Marchez devant. Et si les plantes bougent, ne leur parlez pas. J'ai essayé, elles sont très susceptibles." | "My plate?" That word got through to him. He pulls away from the wall, staggers, puts his helmet on backward, then the right way around. "You walk in front. And if the plants move, don't talk to them. I tried, they're very touchy."
+? {&ANSOIN=1} Il se lève en s'appuyant à la paroi. Il ferme les yeux des deux autres, il ramasse leurs plaques, et il met son casque à l'endroit du premier coup. "Marchez devant. Et si les plantes bougent, ne leur parlez pas. J'ai essayé, elles sont très susceptibles." | He gets up, leaning on the wall. He closes the other two's eyes, picks up their tags, and puts his helmet on the right way around at the first try. "You walk in front. And if the plants move, don't talk to them. I tried, they're very touchy."
 - . {iq 0} Restez près de moi. | Stay close to me.
 = repos
 Il bat encore la mesure, les yeux fermés, de plus en plus lentement. | He's still beating time, eyes closed, slower and slower.
@@ -265,4 +277,5 @@ Je suis là. Je compte mes pas. J'en suis à quarante, et j'ai déjà perdu deux
 - arrete {} Attendez-moi ici. | Wait for me here.
 = arrete {&PATROU:=1}
 A vos ordres. Il se remet exactement où il était, et sa main recommence. | Yes, sir. He goes back to exactly where he was, and his hand starts up again.
+? {&ANSOIN=1} A vos ordres. Il s'assoit par terre, et il garde la main sur son casque. "Ne tardez pas trop", dit-il. "C'est très calme, maintenant." | Yes, sir. He sits down on the ground, with one hand on his helmet. "Don't be too long," he says. "It's very quiet now."
 - . {iq 0} Je reviens vite. | I won't be long.

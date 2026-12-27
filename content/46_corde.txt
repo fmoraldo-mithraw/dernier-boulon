@@ -17,7 +17,9 @@ Moi, c'est Casimir, des Impairs. L'ardoise dit que vous êtes six. C'est un nomb
 - anatole {$CAGE<2} Il est chez Malor, l'esclavagiste. Dans la cage. | He's with Malor, the slaver. In the cage.
 - paye {c>=150; caps -150} Voilà cent cinquante dollars, pour ses trois jours de travail. | Here's a hundred and fifty dollars, for his three days' work.
 + accueil,retour
-~ noue/noue_non 14 -20 {} Et la corde, elle appartient à qui ? A lui, ou à vous ? | And the rope, who does it belong to? Him, or you?
+- anatole {&COMPTE=3; $CAGE<2} Il est chez Malor, l'esclavagiste. Dans la cage. | He's with Malor, the slaver. In the cage.
+- paye {&COMPTE=3; c>=150; caps -150} Voilà cent cinquante dollars, pour les trois jours de travail d'Anatole. | Here's a hundred and fifty dollars, for Anatole's three days' work.
+~ noue/noue_non 14 -20 {&COMPTE!=3} Et la corde, elle appartient à qui ? A lui, ou à vous ? | And the rope, who does it belong to? Him, or you?
 ~ lache/lache_non 10 -10 {} [Couper la corde pendant qu'il parle.] | [Cut the rope while he's talking.]
 ~ lutte/lutte_non 3 -10 {} [Attraper l'autre bout de la corde, et tirer.] | [Grab the other end of the rope, and pull.]
 + accueil,retour,six

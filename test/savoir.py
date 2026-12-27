@@ -23,7 +23,7 @@ def run(seed,steps):
     P=list(npcs.values())
     for _ in range(steps):
         p=random.choice(P); world(st)
-        if p.kind=='vault' and st.get('$PROG',0)==14 or p.old or p.name.startswith('BOLIFT'): continue
+        if absent(p,st) or p.old or p.name.startswith('BOLIFT'): continue
         if p.kind in('vault','iris','none') and p.name not in('BOINTER','BOMANNE') and st.get('$PORTE',0)<2: continue
         if p.name in GONE and st.get(GONE[p.name][0],0) in GONE[p.name][1]: continue
         st['area']=WHERE.get(p.kind,random.choice((61,63,64,65,66,68)))

@@ -28,8 +28,8 @@ Je vous écoute, mais faites vite. J'ai un inventaire à finir. | I'm listening.
 ? {$APPR=3} La Confrérie m'a pris le petit Colin. Elle ne l'a pas volé, non, elle l'a engagé. Son père a fait l'attaque de la caravane de Redding, et le fils range des grille-pain sur des étagères. Le pauvre homme n'en mange plus. | They took young Colin from me. Not stolen: hired. His father was in on the Redding caravan job, and the son tidies toasters. The old man's stopped eating.
 % Article suivant ! Et vite, s'il vous plaît, j'ai un inventaire à finir. | Next item. Quickly, I have an inventory.
 + retour
-- desire {&KERPRU=1; &KERMES>=5; &DESIRE=0} C'est fini, la Kermesse. J'ai trouvé un badge. | The Funfair is over. I found a badge.
-- kermesse {&KERMES>=1; &KERMES<4; &KERPRU=0} Trois de vos hommes sont tombés sur la Kermesse. | Three of your men ran into the Funfair.
+- desire {&KERPRU=1; &KERMES>=5; &DESIRE=0} C'est fini, la Kermesse. En fouillant leur camp, j'ai trouvé un badge. | The Funfair is over. When I searched their camp, I found a badge.
+- kermesse {&KERMES>=1; &KERMES<4; &KERPRU=0} Vous avez entendu parler de la Kermesse ? | Have you heard of the Funfair?
 - metier {} Du pillage sur commande ? Et qui est-ce qui commande ? | Custom raiding? And who does the ordering?
 - idiot {iq -3} Gah ? | Guh?
 - salaire {$PRUD=1} Et ça paie bien, le pillage ? | Does raiding pay well?
@@ -104,8 +104,8 @@ Providence ? Personne n'a jamais osé. Ils ont mis des statues partout, et pas u
 Ah, vous ne savez pas lire non plus ? Alors asseyez-vous. Je crois que nous allons nous entendre. | Ah, you can't read either? Then sit down. I think we're going to get along.
 - retour {iq 0} Gah. | Guh.
 = poteau {&POTSOU=0?1; &POTMOR=0?1}
-Lui ? Il nous doit cent cinquante dollars, il a reçu trois rappels et il n'a rien versé. Demain matin, c'est le petit Colin qui s'en occupe, avec son fusil. C'est son examen. Si ça vous intéresse, vous pouvez rester regarder : la place assise est à dix dollars. | Him? He owes us a hundred and fifty dollars, he got three reminders and he hasn't paid a thing. Tomorrow morning young Colin takes care of it, with his rifle. It's his exam. If you're interested, you can stay and watch: a seat is ten dollars.
-? {$APPR=3} Lui ? Il nous doit cent cinquante dollars, il a reçu trois rappels et il n'a rien versé. Il devait servir d'examen à Colin, mais Colin nous a quittés. Demain matin, c'est donc son père qui s'en charge. Ca lui fera du bien de sortir un peu. La place assise est à dix dollars. | Him? He owes us a hundred and fifty dollars, he got three reminders and he hasn't paid a thing. He was meant to be Colin's exam, but Colin has left us. So tomorrow morning it's his father who'll do it. It'll do him good to get out a little. A seat is ten dollars.
+Lui ? Il nous doit cent cinquante dollars, il a reçu trois rappels et il n'a rien versé. Le jour où son formulaire expire, c'est le petit Colin qui s'en occupe, avec son fusil. C'est son examen. Si ça vous intéresse, vous pouvez rester regarder : la place assise est à dix dollars. | Him? He owes us a hundred and fifty dollars, he got three reminders and he hasn't paid a thing. The day his form expires, young Colin takes care of it, with his rifle. It's his exam. If you're interested, you can stay and watch: a seat is ten dollars.
+? {$APPR=3} Lui ? Il nous doit cent cinquante dollars, il a reçu trois rappels et il n'a rien versé. Il devait servir d'examen à Colin, mais Colin nous a quittés. Ce sera donc son père, le jour où le formulaire expire. Ca lui fera du bien de sortir un peu. La place assise est à dix dollars. | Him? He owes us a hundred and fifty dollars, he got three reminders and he hasn't paid a thing. He was meant to be Colin's exam, but Colin has left us. So it'll be his father, the day the form expires. It'll do him good to get out a little. A seat is ten dollars.
 - poteau_embauche {&AVANCE=1; c>=150; caps -150; $TROI:=2; xp 600; karma 25; rep PE 5} Il a un patron, maintenant. Voilà son avance. [150 $] | He has an employer now. Here's his advance. [$150]
 - poteau_paie {c>=150; caps -150; $TROI:=2; xp 400; karma 20; rep PE 10} Voilà cent cinquante dollars, pour payer ses trois rappels. | Here's a hundred and fifty dollars, to pay for his three reminders.
 ~ poteau_nom/poteau_non 14 -10 {&POTNOM=1} J'ai lu son formulaire. Vous êtes sûre d'avoir attaché le bon ? | I read his form. Are you sure you tied up the right man?
@@ -113,7 +113,7 @@ Lui ? Il nous doit cent cinquante dollars, il a reçu trois rappels et il n'a ri
 - . {} Je repasserai. | I'll be back.
 = poteau_paie
 Le compte y est, vous pouvez le détacher ! ... Non, attendez, il lui faut un reçu. Colin, range ce fusil. Tu passeras ton examen sur un épouvantail, comme tous les autres. | It's all there. Untie him! ... No, wait, he needs a receipt. Colin, put that away. You'll take the exam on a scarecrow, like everybody else.
-? {$APPR=3} Le compte y est, vous pouvez le détacher ! ... Non, attendez, il lui faut un reçu. Et que quelqu'un prévienne le père de Colin. Il avait mis sa chemise propre pour demain. | It's all there. Untie him! ... No, wait, he needs a receipt. And tell Colin's father he can change. He'd put on his clean shirt.
+? {$APPR=3} Le compte y est, vous pouvez le détacher ! ... Non, attendez, il lui faut un reçu. Et que quelqu'un prévienne le père de Colin. Il avait déjà repassé sa chemise propre. | It's all there. Untie him! ... No, wait, he needs a receipt. And tell Colin's father he can change. He'd already ironed his clean shirt.
 - retour {iq 0} Il a eu de la chance que je passe. | He was lucky I came by.
 - . {} Je vais le détacher moi-même, si ça ne vous fait rien. | I'll untie him myself, if it's all the same to you.
 = poteau_nom {$TROI:=3; xp 500; karma -10}
@@ -152,8 +152,8 @@ La catastrophe a été livrée à l'heure et à la bonne adresse, et j'ai tampon
 - metier {} Rappelez-moi en quoi consiste votre métier ? | Remind me what you do?
 - . {} Je vous laisse travailler. | I'll let you get on.
 + apres
-- desire {&KERPRU=1; &KERMES>=5; &DESIRE=0} C'est fini, la Kermesse. J'ai trouvé un badge. | The Funfair is over. I found a badge.
-- kermesse {&KERMES>=1; &KERMES<4; &KERPRU=0} Trois de vos hommes sont tombés sur la Kermesse. | Three of your men ran into the Funfair.
+- desire {&KERPRU=1; &KERMES>=5; &DESIRE=0} C'est fini, la Kermesse. En fouillant leur camp, j'ai trouvé un badge. | The Funfair is over. When I searched their camp, I found a badge.
+- kermesse {&KERMES>=1; &KERMES<4; &KERPRU=0} Vous avez entendu parler de la Kermesse ? | Have you heard of the Funfair?
 - salaire {$PRUD=1} Et l'abri, il vous paie bien ? | Does the Vault pay you well?
 - rendre {$PRUD=3; c>=900} Voilà les neuf cents dollars qu'on vous devait. | Here's the nine hundred dollars you were owed.
 - garder {$PRUD=3; $PRUD:=5; xp 200; karma -10; rep PE -25; rep AB -10} L'abri refuse de payer. [Garder l'argent.] | The Vault refuses to pay. [Keep the money.]
@@ -174,6 +174,7 @@ C'est de famille. Mon oncle était chez les Khans, dans le sud. Un soir, quelqu'
 - retour {} C'est un bon conseil. | That's good advice.
 = khans2
 Elle regarde le numéro 13 sur ta combinaison. Elle le regarde très longtemps. Puis elle prend une hache, et elle dit d'une voix parfaitement normale : "Colin, tu tiens la caisse. Moi, je vais chercher du bois." | She looks at the number 13 on your jumpsuit. She looks at it for a very long time. Then she picks up an axe and says, in a perfectly ordinary voice: "Colin, you mind the till. I'm going to get some firewood."
+? {$APPR=3} Elle regarde le numéro 13 sur ta combinaison. Elle le regarde très longtemps. Puis elle prend une hache, et elle dit d'une voix parfaitement normale : "Que quelqu'un tienne la caisse. Moi, je vais chercher du bois." | She looks at the number 13 on your jumpsuit. She looks at it for a very long time. Then she picks up an axe and says, in a perfectly normal voice: "Somebody mind the till. I'm going to get some wood."
 - retour {iq 0} Je vous assure que je ne fais que passer. | I promise you I'm only passing through.
 - . {} Prenez votre temps. | Take your time.
 = q1
@@ -205,8 +206,8 @@ Si, une fois, en plein hiver. Il dormait sur sa chaise, le fusil sur les genoux,
 Je peux le faire écrire sur le formulaire, à la rubrique "souhaits du client". Je ne vous cache pas que c'est la rubrique que mes hommes lisent le moins, et qu'ils ne savent pas lire. | I can have it put on the form, under "customer's wishes". I won't hide from you that it's the section my men read least, and that they can't read.
 - retour {iq 0} Dites-le-leur de vive voix. | Then tell them out loud.
 = kermesse
-"Tombés, oui. En plusieurs endroits." Prudence range un formulaire qu'elle n'a pas pu remplir. "Un pillage, ça a un début, un tarif et une fin. Eux, ils n'ont que le milieu. Ils font du tort à toute la profession, et je n'ai personne à qui envoyer la facture, parce que je ne sais pas où ils campent." | "Ran into them, yes. In several places." Prudence puts away a form she wasn't able to fill in. "A raid has a beginning, a rate and an end. All they've got is the middle. They're giving the whole profession a bad name, and I have nobody to send the bill to, because I don't know where they camp."
-? {&KERMES>=2} "Tombés, oui. En plusieurs endroits." Prudence range un formulaire qu'elle n'a pas pu remplir. "Un pillage, ça a un début, un tarif et une fin. Eux, ils n'ont que le milieu. Si vous savez où ils campent, je peux vous détacher quatre personnes. C'est quatre cents dollars, parce que je tiens à ce que ça reste professionnel." | "Ran into them, yes. In several places." Prudence puts away a form she wasn't able to fill in. "A raid has a beginning, a rate and an end. All they've got is the middle. If you know where they camp, I can assign you four people. It'll be four hundred dollars, because I want this to stay professional."
+"J'y ai perdu trois hommes. En plusieurs endroits." Prudence range un formulaire qu'elle n'a pas pu remplir. "Un pillage, ça a un début, un tarif et une fin. Eux, ils n'ont que le milieu. Ils font du tort à toute la profession, et je n'ai personne à qui envoyer la facture, parce que je ne sais pas où ils campent." | "I've lost three men to it. In several places." Prudence puts away a form she wasn't able to fill in. "A raid has a beginning, a rate and an end. All they've got is the middle. They're giving the whole profession a bad name, and I have nobody to send the bill to, because I don't know where they camp."
+? {&KERMES>=2} "J'y ai perdu trois hommes. En plusieurs endroits." Prudence range un formulaire qu'elle n'a pas pu remplir. "Un pillage, ça a un début, un tarif et une fin. Eux, ils n'ont que le milieu. Si vous savez où ils campent, je peux vous détacher quatre personnes. C'est quatre cents dollars, parce que je tiens à ce que ça reste professionnel." | "I've lost three men to it. In several places." Prudence puts away a form she wasn't able to fill in. "A raid has a beginning, a rate and an end. All they've got is the middle. If you know where they camp, I can assign you four people. It'll be four hundred dollars, because I want this to stay professional."
 - kermesse_oui {&KERMES>=2; c>=400; caps -400; &KERPRU:=1} Voilà les quatre cents dollars. | Here's the four hundred dollars.
 ~ kermesse_oui2/kermesse_non 15 -10 {&KERMES>=2} Vous me faites payer pour venger vos propres hommes ? | You're charging me to avenge your own men?
 - . {} Je vous dirai ce que je trouve. | I'll tell you what I find.

@@ -9,7 +9,7 @@ Vous revoilà. J'ai augmenté tous les prix depuis votre dernier passage, pour v
 ? {$RAID=4; x((game_time / 864000) - global_var($RAIDJ) >= 1)} Vous revoilà. Les pillards du Péage sont passés, et ils m'ont laissé un reçu. C'est le premier papier de ma vie qu'on me donne sans me le faire payer. Je l'ai mis en vitrine. Il est à cent dollars, si ça vous intéresse. | Here you are again. The Tollhouse raiders came through, and they left me a receipt. It's the first piece of paper in my life that anybody gave me without making me pay for it. I put it in the window. It's a hundred dollars, if you're interested.
 % Et avec ceci ? | Will there be anything else?
 + accueil,retour
-- quete_s {&OFFICE=1; &QUESER=0} L'offrande, pour Dame Félicité. 60 $. | The offering, for Sister Felicity. $60.
+- quete_s {x(not ((global_var($MANNE) >= 3 and ((game_time / 864000) - global_var($MANNEJ)) >= 2) or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)); &OFFICE=1; &QUESER=0} L'offrande, pour Dame Félicité. 60 $. | The offering, for Sister Felicity. $60.
 - caisse_s {&CAISSV=1; &INDSER=0} Une caisse est arrivée ouverte, dimanche. Vous vendez du sucre, vous. | A crate arrived open on Sunday. You sell sugar.
 - flacons {$FERDI=1; &BONFER=0} Un certain Ferdinand vous livre des remèdes, à vous aussi ? | Does a certain Ferdinand supply you with remedies too?
 - retour {barter 60} Montrez-moi ce que vous avez à vendre. | Show me what you've got for sale.

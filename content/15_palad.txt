@@ -37,6 +37,7 @@ Certainement. Donnez-leur une pompe aujourd'hui, et demain ils en voudront une d
 - . {} C'est une façon de voir les choses. | That's one way of looking at it.
 = offre {&CHERCH=0?1; &OFFRED=0?1}
 A sa ceinture, un détecteur grésille tout seul. "A qui nous conduira jusqu'à cet abri, la Confrérie offre mille dollars, une armure de combat et sa reconnaissance éternelle. Pour l'argent et l'armure, il faudra signer à l'armurerie. Pour la reconnaissance, ma parole suffit." | On his belt, a detector crackles away by itself. "To whoever leads us to that Vault, the Brotherhood offers one thousand dollars, a suit of combat armor and its eternal gratitude. For the money and the armor, you will have to sign at the armory. For the gratitude, my word is enough."
+? {&SILENC=1} A sa ceinture, un détecteur grésille tout seul. "A qui nous conduira jusqu'à cet abri, la Confrérie offre mille dollars, une armure de combat et sa reconnaissance éternelle. L'argent et l'armure sont ici, dans nos caisses. Pour la reconnaissance, il ne reste que nous quatre, mais ma parole suffit." | On his belt, a detector crackles away by itself. "To whoever leads us to that Vault, the Brotherhood offers one thousand dollars, a suit of combat armor and its eternal gratitude. The money and the armor are here, in our crates. For the gratitude, there are only the four of us left, but my word is enough."
 = offre2
 "Comme vous voudrez, civil. Notre offre tient toujours : mille dollars, une armure de combat et la reconnaissance éternelle de la Confrérie, à qui nous conduira jusqu'à cet abri." Le détecteur grésille à sa ceinture, et il lui donne une tape distraite. | "As you wish, civilian. Our offer still stands: one thousand dollars, a suit of combat armor and the eternal gratitude of the Brotherhood, to whoever leads us to that Vault." The detector crackles on his belt, and he gives it an absent-minded slap.
 + offre,offre2
@@ -57,7 +58,7 @@ A sa ceinture, un détecteur grésille tout seul. "A qui nous conduira jusqu'à 
 - . {} Mille dollars... Je vais dormir dessus. | A thousand dollars... I'll sleep on it.
 = goules
 Interroger des goules ? Dans le Manuel, civil, elles sont classées au même chapitre que les courroies de rechange. On n'interroge pas une courroie. Quand elle est usée, on la remplace. | Question ghouls? In the Manual, civilian, they are filed in the same chapter as the spare belts. One does not question a belt. When it wears out, one replaces it.
-- offre2 {} Elles ont pourtant payé leur place dans cet abri. Elles ont gardé les reçus. | And yet they paid for their place in that Vault. They kept the receipts.
+- goules2 {} Elles ont pourtant payé leur place dans cet abri. Elles ont gardé les reçus. | And yet they paid for their place in that Vault. They kept the receipts.
 - . {} Alors bonne chasse. | Happy hunting, then.
 = traite
 Etes-vous certain<^e> de votre renseignement, civil ? Réfléchissez bien, car une fois entrés dans cet abri, nous n'en ressortirons plus. C'est ce que la Confrérie appelle une libération. | Are you certain of your information, civilian? Think carefully, because once we have gone into that Vault, we will not be coming out again. It is what the Brotherhood calls a liberation.
@@ -135,6 +136,7 @@ Il fait sauter les scellés, ouvre la caisse et reste longtemps immobile. "Il y 
 - . {} N'en portez jamais deux à la fois. | Never wear two of them at the same time.
 = retour {&CHERCH=0?1}
 Vous revoilà, civil. Nous cherchons toujours cet abri. Quelque chose vous serait-il revenu en mémoire ? | You again, civilian. We are still looking for that Vault. Has something come back to you?
+? {&DITBRA=1} "Vous avez du courage de revenir, civil." Sa main ne quitte pas son arme. "Le Manuel range les vengeances après les missions, et nous n'avons toujours pas trouvé cet abri. Si vous avez quelque chose à m'apprendre là-dessus, dites-le vite." | "It takes courage to come back, civilian." His hand does not leave his weapon. "The Manual files revenge after missions, and we still have not found that Vault. If you have something to tell me about it, say it quickly."
 ? {x(global_var(565) >= 4)} Civil, j'ai reçu un message du frère Matthew, de San Francisco. Il dit que vous lui avez rapporté des plans, et il reconnaît y avoir jeté un oeil. Un membre de la Confrérie, LIRE des plans ! Je ne lui ai pas répondu. Mais j'ai relu son message trois fois. Il a l'air content. Cela dit, nous cherchons toujours un abri par ici, et nous n'avons pas son adresse. | Civilian, I received a message from Brother Matthew, in San Francisco. He says you brought him some plans, and he admits to having taken a look at them. A member of the Brotherhood, READING plans! I did not answer him. But I reread his message three times. He sounds happy. That said, we are still looking for a Vault around here, and we do not have its address.
 % Est-ce que ce sera tout, civil ? | Will that be all, civilian?
 - rappel {&DOCTR=1; &SILENC=0; $BOS<3; $BOS:=10; xp 1200; karma 25; rep AB 20; vanish} J'apporte un ordre du Conseil : on n'enfonce plus les portes des autres. | I bring an order from the Council: we don't break down other people's doors anymore.
@@ -145,11 +147,12 @@ Vous revoilà, civil. Nous cherchons toujours cet abri. Quelque chose vous serai
 - . {} Non, rien pour l'instant. | No, nothing for now.
 = fini
 La Confrérie n'oublie jamais ceux qui l'ont aidée, civil. Leur nom est classé, avec la date et le montant. | The Brotherhood never forgets those who have helped it, civilian. Their names are on file, with the date and the amount.
+? {$BOS=10; x(global_var(694) == 5)} J'ai frappé à la porte de mon propre bunker, civil, doucement, comme vous me l'avez appris. Et ensuite, j'ai attendu. Personne n'est venu ouvrir. Je crois que cette porte-là, il aurait fallu l'enfoncer. | I knocked at the door of my own bunker, civilian, gently, as you taught me. And then I waited. Nobody came to open it. I think that is the one door I should have broken down.
 ? {$BOS=10} J'ai frappé à une porte, ce matin, comme vous me l'avez appris. Une vieille dame a ouvert, et elle m'a demandé si je venais pour l'évier. J'ai répondu que oui. Je ne sais pas réparer un évier, civil. Mais elle m'a fait du thé, et j'y retourne demain. | I knocked at a door this morning, as you taught me. An old lady opened it, and she asked me if I had come about the sink. I said yes. I do not know how to fix a sink, civilian. But she made me tea, and I'm going back tomorrow.
 ? {$BOS=4; area 63} Nous sommes à quatre mètres de profondeur, et nous n'avons toujours pas trouvé l'abri. C'est excellent, civil : cela prouve qu'il est très bien caché. | We are thirteen feet down, and we still haven't found the Vault. That is excellent, civilian: it proves that it is very well hidden.
 ? {$BOS=8; area 62} L'abri est à nous, civil. J'ai demandé au scribe de compter les occupants. Il s'est arrêté à vingt et il m'a dit qu'il avait mal à la main. Je ne savais pas que l'on pouvait avoir mal à la main en comptant. | The Vault is ours, civilian. I asked the scribe to count the occupants. He stopped at twenty and told me his hand hurt. I did not know that counting could make a man's hand hurt.
 ? {$BOS=3; area 62} Tout est dans des caisses, civil. Si l'humanité se montre sage pendant cent ans, nous envisagerons de lui dire que ces caisses existent. Ce qu'elles contiennent, ce sera pour les cent ans d'après. | Everything is in crates, civilian. If mankind behaves itself for a hundred years, we will consider telling it that these crates exist. What they contain will be for the next hundred years.
-- . {$BOS=10} Demandez à Ysolde. Elle doit bien avoir un joint quelque part. | Ask Ysolde. She must have a gasket somewhere.
+- . {$BOS=10; x(global_var(694) != 5)} Demandez à Ysolde. Elle doit bien avoir un joint quelque part. | Ask Ysolde. She must have a gasket somewhere.
 - . {x(global_var($BOS) != 10 and global_var($BOS) != 4 and global_var($BOS) != 8)} Classez-moi à la lettre A, comme "ami<^e>". | File me under F, as in "friend."
 - . {} Au revoir, paladin. | Goodbye, Paladin.
 = tombe {&SILENC:=1; &ACCRE:=9; $BOS=0?1}
@@ -159,7 +162,7 @@ Il ne se retourne pas. "Le bunker ne répond plus depuis trois jours, civil. J'a
 - offre {l0=1} Et pour l'abri que vous cherchez, votre offre tient toujours ? | And about that Vault you're looking for, does your offer still stand?
 - quelle {l0=0} Et vous, qu'est-ce que vous cherchez, par ici ? | And you, what are you looking for around here?
 - . {} Je vous laisse, paladin. | I'll leave you alone, Paladin.
-= tombe_vrai
+= tombe_vrai {&DITBRA:=1}
 Il enlève son casque et te regarde sans rien dire, puis il le remet. "Merci de me l'avoir dit, civil. La plupart des gens mentent. Il faut enquêter pendant des semaines, et à la fin, on doit quand même les tuer. Le Manuel est très clair sur ce qui vient maintenant. Avez-vous quelque chose à ajouter ?" | He takes off his helmet and looks at you without saying anything, then puts it back on. "Thank you for telling me, civilian. Most people lie. It takes weeks of inquiries, and in the end they still have to be killed. The Manual is very clear about what comes next. Have you anything to add?"
 - . {m7:=1; fight} Non. Finissons-en. [Se battre.] | No. Let's get it over with. [Fight.]
 ~ tombe_paix/tombe_guerre 14 -20 {&FILS>=1} Le Tribut vous donnait une bête par mois, ou un enfant. Est-ce que le Manuel en parle ? | Tribute gave you an animal every month, or else a child. Does the Manual mention that?
@@ -206,8 +209,12 @@ Il écrit quelques mots sur une plaquette. L'écriture est minuscule, au bout d'
 - retour {iq 0} Je comprends. | I understand.
 - . {iq 0} Alors ce sera le Relais. | The Relay it is, then.
 + accueil
-- ton_seul {t1>=7} Vous avez déjà récité ça combien de fois, aujourd'hui ? | How many times have you recited that today?
+- ton_seul {t1>=7; x(party_member_obj(16777377) == 0)} Vous avez déjà récité ça combien de fois, aujourd'hui ? | How many times have you recited that today?
 = ton_seul
 "Quarante fois." C'est sorti un peu trop vite. "Les gens s'en vont toujours avant la fin. J'ai demandé à mon scribe ce qui n'allait pas. D'après lui, c'est quand je dis de ne pas avoir peur : il paraît que c'est là qu'ils prennent peur." Le casque se penche vers toi. "Mais vous, civil, vous êtes resté<^e>. Quelle partie avez-vous préférée ?" | "Forty." It came out a little too fast. "People always leave before the end. I asked my scribe what was wrong. According to him, it's when I say not to be afraid: apparently that is when they get frightened." The helmet leans toward you. "But you, civilian, you stayed. Which part did you like best?"
 - quelle {} La technologie dangereuse. De quoi s'agit-il ? | The dangerous technology. What is it?
 - . {} Le silence, juste après. | The silence, just afterward.
+= goules2
+Un reçu ? Le Manuel reconnaît les reçus, civil. Il précise seulement que c'est nous qui les donnons. Notre offre tient toujours, si vous retrouvez l'adresse vous-même. | A receipt? The Manual recognizes receipts, civilian. It merely specifies that we are the ones who issue them. Our offer still stands, if you find the address yourself.
+- offre2 {} Alors revenons à votre offre. | Then let's get back to your offer.
+- . {} Je leur dirai de les garder. | I'll tell them to hang on to them.

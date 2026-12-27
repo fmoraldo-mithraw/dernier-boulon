@@ -11,15 +11,16 @@ Ah, c'est vous. Vous tenez encore debout, c'est très bien, je n'en demande pas 
 ? {x(global_var($PROG) == 12 or global_var($PROG) == 16)} Depuis que le programme est arrêté, il y a la queue devant ma porte. Personne n'est malade. Ils viennent s'asseoir, ils me disent qu'ils n'ont rien à faire, et ils repartent au bout d'une heure. J'ai fini par sortir une deuxième chaise. | Since the Program was shut down, there's been a line at my door. Nobody's sick. They come and sit, they tell me they have nothing to do, and they leave after an hour. I ended up bringing out a second chair.
 % Oui, il y a autre chose ? Dites-le-moi vite, je suis en train de m'endormir debout. | Yes, is there something else? Tell me quickly, I'm falling asleep standing up.
 + accueil,retour
-- odil {&ARTICL=1; &ODIFAU=1} Il me faudrait un certificat de décès. Pour quelqu'un qui va bien. | I'd need a death certificate. For somebody who's in good health.
-- plasma {$SOLE=1; &BAUME=0} Un homme a eu le dos brûlé par un tir de plasma, et personne n'arrive à le soigner. | A man's back was burned by a plasma shot, and nobody can heal it.
+- odil {&ARTICL=1; &ODIFAU=1} Il me faut un certificat de décès pour Odilon. Il va très bien. | I'd need a death certificate for Odilon. He's in very good health.
+- plasma {$SOLE=1; &BAUME=0} Un homme a eu le dos brûlé par un tir de plasma. | A man's back was burned by a plasma shot.
 - soin {c>=50; caps -50; heal} Soignez-moi, s'il vous plaît. [50 dollars] | Patch me up, please. [$50]
-- aero {&AEROS>=1; $JOS<2; &SOLAVO=0} Josette tousse à cause d'un produit que l'abri diffuse chez elle. Vous le saviez ? | Josette is coughing because of something the Vault releases in her house. Did you know?
-- quinte {&TOUXJO>=1; &AEROS=0; $JOS<2; &SOLAVO=0} Au village, une vieille dame tousse sans arrêt. Qu'est-ce que ça peut être ? | In the village, there's an old lady who never stops coughing. What could it be?
+- aero {&AEROS>=1; $JOS<2; &SOLAVO=0} Josette tousse à cause d'un produit de l'abri. Vous le saviez ? | Josette's cough comes from something the Vault makes. Did you know?
+- quinte {&TOUXJO>=1; &AEROS=0; $JOS<2; &SOLAVO=0} Au village, une vieille dame tousse sans arrêt. C'est grave ? | In the village, there's an old lady who never stops coughing. Is it serious?
 - aero_ok {&SOUCHE=2; $JOS<2} Voilà votre moisissure grise. Elle est vivante, elle m'a mordu<^e>. | Here's your gray mold. It's alive, it bit me.
 - aero2 {$JOS<2; &SOLAVO=1; &SOUCHE=0} Le remède contre la toux de Josette, vous l'avez toujours ? | The remedy for Josette's cough, do you still have it?
 - flacon {$JOS>=2; i%REMEDE=0; x(global_var($JOS) == 2 or (global_var($LAZ) >= 1 and global_var($LAZ) != 3 and global_var($LAZ) != 5))} Il me faudrait un autre flacon de remède. | I need another bottle of the remedy.
-- josette {$JOS=3} Josette est guérie. | Josette is cured.
+- josette {$JOS=3; &GUEDIT=0; &GUEDIT:=1} Josette est guérie. | Josette is cured.
+- aero_ou {&SOUCHE=1; $JOS<2} Où est-ce que je dois chercher votre moisissure, déjà ? | Where do I look for your mold again?
 - metier {} En quoi consiste votre travail, au juste ? | What exactly is your job?
 - visite {&CERTIF=1; &SANTE=0; &ACCES=0; x(not (global_var($PLAN) == 2 or global_var($BOS) == 3 or global_var($BOS) == 8 or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19 or map_var(4) >= 1))} Brandt me demande un certificat de l'infirmerie. | Brandt is asking me for a certificate from the infirmary.
 - . {} Je vais bien, merci. | I'm fine, thanks.
@@ -74,14 +75,19 @@ Elle ouvre le bocal, elle sent, et elle sourit pour la première fois. "C'est bi
 = aero_va {&SOUCHE=0?1; area $A_BE}
 D'accord. Rapportez-la-moi vivante, dans ce bocal. Prenez la clé de la trappe. Et faites attention, en bas : quand on a fermé la station, il restait un peu de tout, et personne n'a pensé à vérifier ce que ça donnerait, tout ça ensemble, dans le noir. | All right. Bring it back to me alive, in this jar. Take the key to the hatch. And be careful down there: when they closed the station there was a bit of everything left, and nobody thought to check what it would all turn into, together, in the dark.
 - . {iq 0} Vous avez une drôle de façon de rassurer les gens. | You have a funny way of reassuring people.
+- retour {iq 0} J'ai encore une question, avant de partir. | I have one more question before I go.
 
+= aero_ou
+Sous Bonne-Entente, dans l'ancienne station de l'abri. La trappe est tout près du puits, et vous en avez la clé. C'est une moisissure grise, et elle est en bas, au fond. Je crois que vous la reconnaîtrez : dans mon souvenir, elle bougeait un peu. | Under Harmony, in the Vault's old station. The hatch is right by the well, and you have the key to it. It's a gray mold, and it's down there, at the far end. I think you'll recognize it: as I remember, it moved a little.
+- retour {} Elle bougeait. Très bien. | It moved. All right.
+- . {iq 0} J'y vais. | I'm on my way.
 = aero_cri
 "Ah", dit-elle, très poliment, et elle regarde si quelqu'un arrive. Personne ne vient. "Je crois que je pourrais crier beaucoup plus fort que ça", ajoute-t-elle au bout d'un moment. "Mais pas aujourd'hui, j'ai une garde de nuit." | "Ah," she says, very politely, and looks to see if anyone is coming. Nobody comes. "I think I could scream a great deal louder than that," she adds after a moment. "But not today, I have a night shift."
 - retour {} Gardez-le pour le jour où ça servira. | Save it for the day it'll do some good.
 - . {} Bonne garde, Solène. | Have a good shift, Solène.
 = flacon
 C'est pour Providence, je suppose ? Là-bas, on leur donne tout ce qu'ils veulent, et on leur a donné la toux aussi. Le protocole dit : "Observer s'ils partagent le remède." La première année, j'avais préparé un flacon de plus, au cas où ils en demanderaient un pour quelqu'un d'autre. Il est resté là jusqu'à la date de péremption. | For Providence, I suppose? Over there they're given everything they want, and they were given the cough too. The protocol says: "Observe whether they share the remedy." The first year, I prepared one extra bottle, in case they asked for one for somebody else. It stayed there until its expiration date.
-? {$JOS=2} Un autre ? Mais Josette tousse toujours, on l'entend d'ici. A qui est-ce que vous avez donné la première dose ? ... Non, ne me répondez pas. Je suis trop fatiguée pour être en colère, et j'aime mieux croire que vous l'avez perdue. | Another one? But Josette is still coughing, we can hear her from here. Who did you give the first dose to? ... No, don't answer. I'm too tired to be angry, and I'd rather believe you lost it.
+? {$JOS=2} Un autre ? Mais vous ne m'avez jamais dit que Josette était guérie. A qui est-ce que vous avez donné la première dose ? ... Non, ne me répondez pas. Je suis trop fatiguée pour être en colère, et j'aime mieux croire que vous l'avez perdue. | Another one? But you never told me that Josette was cured. Who did you give the first dose to? ... No, don't answer. I'm too tired to be angry, and I'd rather believe you lost it.
 ? {x(global_var($PROG) == 12 or global_var($PROG) == 16)} C'est pour Providence, je suppose ? Autrefois, on leur donnait tout ce qu'ils voulaient, et on leur a donné la toux aussi. Les caisses se sont arrêtées en même temps que le programme. La toux, elle, continue : maintenant qu'elle est là-bas, elle n'a plus besoin de nous. | For Providence, I suppose? They used to be given everything they wanted, and they were given the cough too. The crates stopped at the same time as the Program. The cough goes on, though: now that it's there, it doesn't need us anymore.
 - flacon_ok {c>=150; caps -150; give %REMEDE 1} Donnez-moi un flacon, je vous le paie. [150 dollars] | Give me a bottle, I'll pay for it. [$150]
 - . {} Je reviendrai. | I'll be back.

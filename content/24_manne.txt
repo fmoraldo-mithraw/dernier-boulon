@@ -11,13 +11,21 @@ En passant derrière la machine, tu découvres un tableau de bord. Il y a un reg
 ~ choix/rate 13 0 {s13<45} [Tripoter le sélecteur de destination.] | [Fiddle with the destination selector.]
 ~ choix/rate 12 0 {} [Lire la notice.] | [Read the manual.]
 - . {} [Partir.] | [Leave.]
+= tableau
+Le registre, le sélecteur de destination, et le petit voyant "GRATITUDE", toujours éteint. Rien n'a bougé. | The register, the destination selector, and the little "GRATITUDE" light, still off. Nothing has moved.
+- registre {$MANNE<2; xp 150} [Lire le registre.] | [Read the register.]
+- registre {$MANNE=2} [Relire le registre.] | [Read the register again.]
+- choix {s13>=45} [Ouvrir le sélecteur de destination.] | [Open the destination selector.]
+~ choix/rate 13 0 {s13<45} [Tripoter le sélecteur de destination.] | [Fiddle with the destination selector.]
+~ choix/rate 12 0 {} [Lire la notice.] | [Read the manual.]
+- . {} [Partir.] | [Leave.]
 = rate
 Le voyant clignote, un haut-parleur joue trois notes très gaies, et c'est tout. Le sélecteur n'a pas bougé d'un millimètre. | The light blinks, a loudspeaker plays three very cheerful notes, and that's all. The selector hasn't moved a hair.
-- accueil {} [Regarder encore le tableau de bord.] | [Look at the control panel again.]
+- tableau {} [Regarder encore le tableau de bord.] | [Look at the control panel again.]
 - . {} [Partir.] | [Leave.]
 = registre {$MANNE:=2}
 "Retrait au site 5, Dernier Boulon : cuivre, savon, un régulateur, un jouet. Livraison au site 3, Providence : cuivre, savon, vingt-neuf jouets. Différence constatée : frais de dossier." Autrement dit, ce qui tombe du Ciel ici a d'abord été pris à Dernier Boulon. | "Withdrawal, site 5, Last Bolt: copper, soap, regulator, one toy. Delivery, site 3, Providence: copper, soap, twenty-nine toys. Difference: handling fee." In other words, what falls from Heaven here was first taken from Last Bolt.
-- accueil {x(global_var($PROG) != 12 and global_var($PROG) != 14 and global_var($PROG) != 15 and global_var($PROG) != 16 and global_var($PROG) != 19)} [Refermer le registre.] | [Close the register.]
+- tableau {x(global_var($PROG) != 12 and global_var($PROG) != 14 and global_var($PROG) != 15 and global_var($PROG) != 16 and global_var($PROG) != 19)} [Refermer le registre.] | [Close the register.]
 - tiede {x(global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)} [Refermer le registre.] | [Close the register.]
 - . {} [Partir.] | [Leave.]
 = choix

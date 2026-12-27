@@ -17,18 +17,18 @@ Encore vous. Dites-moi, avez-vous mérité quelque chose, depuis la dernière fo
 ? {$VIS=3} Vous tombez bien, vous pourrez me servir de témoin. Vis-à-Vis nous écrit trois fois par semaine pour nous dire que tout le village nous déteste. Nous ne répondons pas, bien entendu. Mais entre nous, être détesté d'aussi loin, cela se mérite. | You've come at a good time, you can be my witness. Loggerheads writes to us three times a week to tell us that the whole village hates us. We don't reply, naturally. But between you and me, to be hated from that far away, one has to deserve it.
 % Vous désirez encore quelque chose ? Je demande cela par politesse. | Is there something else you want? I'm asking out of politeness.
 + accueil,retour
-- office {&OFFICE=0} Comment devient-on quelqu'un, à Providence ? | How does one become somebody, in Providence?
-- office_dime {&OFFICE=1; &QUETES>=3; c>=180} Voilà les trois offrandes. Le compte y est. | Here are the three offerings. It's all there.
-- office_rappel {&OFFICE=1; &QUETES<3} Chez qui est-ce que je dois passer, déjà ? | Whose doors was I supposed to knock on, again?
-- office_sermon {&OFFICE=2; x((game_time / 864000) != &SERJOU)} Je suis prêt<^e> pour l'office. | I'm ready for the service.
-- office_table {&OFFICE=3} Je viens prendre ma place à la table du Mérite. | I've come to take my seat at the table of Merit.
+- office {x(not ((global_var($MANNE) >= 3 and ((game_time / 864000) - global_var($MANNEJ)) >= 2) or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)); &OFFICE=0} Comment devient-on quelqu'un, à Providence ? | How does one become somebody, in Providence?
+- office_dime {x(not ((global_var($MANNE) >= 3 and ((game_time / 864000) - global_var($MANNEJ)) >= 2) or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)); &OFFICE=1; &QUETES>=3; c>=180} Voilà les trois offrandes. Le compte y est. | Here are the three offerings. It's all there.
+- office_rappel {x(not ((global_var($MANNE) >= 3 and ((game_time / 864000) - global_var($MANNEJ)) >= 2) or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)); &OFFICE=1; &QUETES<3} Chez qui est-ce que je dois passer, déjà ? | Whose doors was I supposed to knock on, again?
+- office_sermon {x(not ((global_var($MANNE) >= 3 and ((game_time / 864000) - global_var($MANNEJ)) >= 2) or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)); &OFFICE=2; x((game_time / 864000) != &SERJOU)} Je suis prêt<^e> pour l'office. | I'm ready for the service.
+- office_table {x(not ((global_var($MANNE) >= 3 and ((game_time / 864000) - global_var($MANNEJ)) >= 2) or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)); &OFFICE=3} Je viens prendre ma place à la table du Mérite. | I've come to take my seat at the table of Merit.
 + accueil
-- manne {$MANNE<2} Mais qui vous donne toutes ces belles choses ? | But who gives you all these beautiful things?
+- manne {x(not ((global_var($MANNE) >= 3 and ((game_time / 864000) - global_var($MANNEJ)) >= 2) or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)); $MANNE<2} Mais qui vous donne toutes ces belles choses ? | But who gives you all these beautiful things?
 + retour
-- manne {$MANNE<2} Toutes ces belles choses, qui est-ce qui vous les donne ? | All these beautiful things, who gives them to you?
+- manne {x(not ((global_var($MANNE) >= 3 and ((game_time / 864000) - global_var($MANNEJ)) >= 2) or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)); $MANNE<2} Toutes ces belles choses, qui est-ce qui vous les donne ? | All these beautiful things, who gives them to you?
 + accueil,retour
-- autres {$MANNE<3} Et vous partagez avec les autres villages ? | And do you share with the other villages?
-- vote {&SUBOUT=1; &MAIRE=1; &COSTUM=0} Et si on élisait le costume du maire, mais sans le maire ? | And what if you elected the mayor's suit, but without the mayor?
+- autres {x(not ((global_var($MANNE) >= 3 and ((game_time / 864000) - global_var($MANNEJ)) >= 2) or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)); $MANNE<3} Et vous partagez avec les autres villages ? | And do you share with the other villages?
+- vote {x(not ((global_var($MANNE) >= 3 and ((game_time / 864000) - global_var($MANNEJ)) >= 2) or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)); &SUBOUT=1; &MAIRE=1; &COSTUM=0} Et si on élisait le costume du maire, mais sans le maire ? | And what if you elected the mayor's suit, but without the mayor?
 - lazare {$LAZ=1} Pourquoi est-ce que vous avez chassé Lazare ? | Why did you drive Lazare out?
 - remede {$LAZ=2; i%REMEDE>=1} J'ai trouvé un flacon du remède. | I found a bottle of the remedy.
 - origine {$MANNE=2} Vos caisses, c'est ce que l'abri vole à Dernier Boulon. | Your crates are what the Vault steals from Last Bolt.
@@ -117,6 +117,7 @@ Un murmure d'approbation passe dans les rangs. Quelqu'un se redresse encore un p
 - serm_non {} "Aimons nos voisins, même de loin." | "Let us love our neighbors, even from afar."
 = serm3
 Le maire essuie une larme. Il ne reste plus qu'à conclure. | The mayor wipes away a tear. All that's left is the ending.
+? {&MAIRE=3} L'ancien maire essuie une larme. Il ne reste plus qu'à conclure. | The former mayor wipes away a tear. All that's left is the ending.
 - serm_non {} "Que le Ciel nous garde." | "May Heaven keep us."
 - serm_ok {} "Et si tout cela était parfait, c'est que nous étions là." | "And if all of this was perfect, it is because we were here."
 - serm_non {} "Allez en paix, et bonne route." | "Go in peace, and safe travels."
@@ -139,6 +140,7 @@ Evariste te tient la chaise, par habitude. Puis il sort, et par la fenêtre, tu 
 - . {iq 0} [Sortir debout.] | [Leave on your feet.]
 = table_tous {&OFFICE:=5; xp 1300; karma 15; rep PR 5}
 "Une treizième ? Mais si on peut en ajouter une, on aurait pu..." Le maire s'arrête, la fourchette en l'air. On sent que toute la salle est sur le point de comprendre quelque chose. Dame Félicité se lève d'un bond et propose le café. | "A thirteenth? But if you can add one, then we could have..." The mayor stops, his fork in the air. You can feel the whole room on the verge of understanding something. Sister Felicity leaps to her feet and offers coffee.
+? {&MAIRE=3} "Une treizième ? Mais si on peut en ajouter une, on aurait pu..." L'ancien maire s'arrête, la fourchette en l'air. On sent que toute la salle est sur le point de comprendre quelque chose. Dame Félicité se lève d'un bond et propose le café. | "A thirteenth? But if you can add one, then we could have..." The former mayor stops, his fork in the air. You can feel the whole room on the verge of understanding something. Sister Felicity leaps to her feet and offers coffee.
 - . {iq 0} Avec deux sucres. | Two sugars.
 + coupe
 - office_fin {&OFFICE>=1; &OFFICE<4; &OFFICE:=6} Et la place que je devais mériter ? | And the place I was supposed to earn?

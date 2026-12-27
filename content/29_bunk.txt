@@ -12,6 +12,7 @@ Le paladin Durance est mort. D'après le rapport, c'est un civil qui l'a tué, a
 Circulez, civil. Vous êtes en présence d'une patrouille de la Confrérie de l'Acier, et nous cherchons une technologie dangereuse. Pour l'instant, nous avons saisi un réveil, deux fourchettes et un aimant. L'enquête avance. | Move along, civilian. You are in the presence of a Brotherhood of Steel patrol, and we are looking for dangerous technology. So far we've seized an alarm clock, two forks and a magnet. The investigation is making progress.
 = retour
 Encore vous, civil ? Nous interrogeons toujours ce réveil, et il n'a rien avoué. Heureusement, son propriétaire a avoué pour deux. | You again, civilian? We're still questioning this alarm clock, and it hasn't confessed to anything. Fortunately its owner confessed enough for two.
+? {x(global_var(694) == 5); &REVEIL=0} Le bunker ne répond plus à mes appels. D'habitude, on me répond toujours, même pour me dire de me taire. Alors je continue la patrouille, puisque personne ne m'a donné l'ordre de l'arrêter. Je crois que je suis tout seul, civil. Il me reste ce réveil à garder. | The bunker has stopped answering my calls. Usually somebody answers, if only to tell me to be quiet. So I keep patrolling, since nobody has ordered me to stop. I think I'm all alone, civilian. I still have this alarm clock to guard.
 ? {x(global_var(694) == 5)} Le bunker ne répond plus à mes appels. D'habitude, on me répond toujours, même pour me dire de me taire. Alors je continue la patrouille, puisque personne ne m'a donné l'ordre de l'arrêter. Je crois que je suis tout seul, civil. | The bunker has stopped answering my calls. Usually somebody answers, if only to tell me to be quiet. So I keep patrolling, since nobody has ordered me to stop. I think I'm all alone, civilian.
 ? {$BOS=8} L'abri est pris, et ma mission est donc terminée. Seulement, personne n'a pensé à venir me le dire : je l'ai appris en lisant l'étiquette d'une caisse qui passait. | The Vault's been taken, and so my mission is over. Only nobody thought to come and tell me: I found out by reading the label on a crate going by.
 ? {&DOCTR=1} Le Conseil a choisi les Fenêtres, et il paraît que je dois maintenant sourire aux habitants. J'ai essayé ce matin, avec le casque. Un enfant m'a demandé si j'étais en panne. | The Council chose the Windows, and I'm told I now have to smile at the locals. I tried it this morning, with the helmet on. A child asked me if I was broken.
@@ -52,7 +53,7 @@ Au moment où tu le soulèves, le réveil se met à sonner. Le paladin se fige a
 C'est exact, je suis contre. J'étais contre le précédent, et je serai contre le suivant. On laisse entrer un civil, il en fait venir un autre, on commence à leur prêter des pinces, et un beau matin quelqu'un s'en sert contre nous. J'ai demandé qu'on vous reconduise dehors. On m'a répondu d'attendre le vote, alors j'attends. | That's correct, I'm against you. I was against the last one, and I'll be against the next one. You let one civilian in, he brings in another, you start lending them pliers, and one fine morning somebody uses them on us. I asked to have you shown out. They told me to wait for the vote, so I'm waiting.
 - voix_josse {&JOSSE=1} J'ai vu Josse. Il vous fait dire qu'il n'a pas mal quand il est debout. | I saw Josse. He says it doesn't hurt when he's standing up.
 - voix_ok {&DURAN=1} J'ai ici un ordre du paladin Durance. [Montrer la plaquette.] | I have an order here from Paladin Durance. [Show the dog tag.]
-~ voix_ok/voix_non 14 -40 {} Vous avez raison d'avoir peur. Moi aussi, j'ai vu ce que font ceux qu'on laisse entrer. | You're right to be afraid. I've seen it too, what they do, the ones who get let in.
+~ voix_mots/voix_non 14 -40 {} Vous avez raison d'avoir peur. Moi aussi, j'ai vu ce que font ceux qu'on laisse entrer. | You're right to be afraid. I've seen it too, what they do, the ones who get let in.
 - . {} Alors attendez encore un peu, paladin. | Then wait a little longer, paladin.
 = voix_josse {&VALDRI:=1; &VOIX+1; xp 700; karma 10; rep CO 10}
 Il ne bouge pas. Dans le casque, la respiration s'arrête, puis elle reprend, trop fort. "J'ai dit : confisquez-moi ça. C'est ce que je dis toujours, et d'habitude, il ne se passe rien. C'est lui qui est passé devant." Il se tait un moment. "Dites à l'Ancien que je vote pour vous. Et dites-moi de quel côté de l'infirmerie est son lit. Je rentrerai ce soir." | He doesn't move. Inside the helmet the breathing stops, then starts again, too loud. "I said: confiscate that. It's what I always say, and usually nothing happens. He's the one who went in front." He's silent a moment. "Tell the Elder I vote for you. And tell me which side of the infirmary his bed is on. I'll be home tonight."
@@ -69,6 +70,10 @@ Il lit la plaquette de près, puis il sort un carnet. "Je note que je suis contr
 = carte2
 Répondez que l'emplacement est secret, et montrez-lui la direction du doigt. C'est la procédure. L'an dernier, à force de discrétion, nous avons perdu deux colporteurs dans la montagne. | Tell him the location is secret, and point in the right direction. That's the procedure. Last year, through sheer discretion, we lost two peddlers in the mountains.
 - retour {iq 0} Secret, et du doigt. C'est entendu. | Secret, and point. Understood.
+= voix_mots {&VALDRI:=1; &VOIX+1; xp 400}
+Il ne répond pas tout de suite. Dans le casque, on l'entend respirer. Puis il sort un carnet. "Je note que je suis contre", dit-il, et il écrit : pour. "Vous avez ma voix, civil. Mais le jour où ça tournera mal, je serai là, juste derrière vous. Ce n'est pas une menace. Enfin, si, c'en est une." | He doesn't answer right away. You can hear him breathing inside the helmet. Then he takes out a notebook. "Let the record show that I'm against it," he says, and he writes: in favor. "You have my vote, civilian. But the day it goes wrong, I'll be there, right behind you. That isn't a threat. Well, yes, it is one."
+- retour {iq 0} Je me retournerai souvent, alors. | I'll look over my shoulder often, then.
+- . {} Derrière moi, c'est très bien. Couvrez-moi. | Behind me is fine. Cover me.
 @ BOINITI | Initié Gontran | Initiate Gontran | Alerte ! Alerte ! C'est par où, l'alarme ? | Alert! Alert! Where's the alarm? | fort | Initié Gontran | Initiate Gontran
 ! Un initié de la Confrérie, en robe, planté devant une porte. On lui a confié un fusil, ainsi que la notice du fusil. | A Brotherhood initiate in a robe, standing by a door. He has a rifle, and the manual for the rifle.
 * porte {met; &EPREUV<4}
@@ -79,20 +84,22 @@ Halte ! Donnez le mot de passe ! ... Vous ne le connaissez pas ? Moi non plus, j
 - epreuve {&EPREUV=0} C'est quoi, l'épreuve du disque ? | What is the trial of the disk?
 = porte
 Halte ! ... Ah, c'est vous. Je suis désolé, la porte reste fermée tant que vous n'avez pas réussi l'épreuve. J'ai la clé dans la main, et elle a l'air de trouver ça triste, elle aussi. | Halt! ... Oh, it's you. I'm sorry, the door stays shut until you've passed the trial. I have the key right here in my hand, and it seems sad about it too.
+? {&EPREUV=2; &EPRDIT=1} Halte ! ... Ah, c'est vous. Trois bières. J'y ai pensé toute la nuit. Vous avez retrouvé le disque ? | Halt! ... Oh, it's you. Three beers. I thought about it all night. Did you find the disk?
 ? {&EPREUV=1} Halte ! ... Vous n'avez pas le disque. Ca se voit, ceux qui l'ont marchent autrement. Il est à Bonne-Entente, dans la dernière maison de la rue. | Halt! ... You don't have the disk. I can tell, the ones who have it walk differently. It's in Harmony, in the last house on the street.
 ? {&EPREUV=3} Vous marchez autrement. ... Vous l'avez ? | You're walking differently. ... Do you have it?
 + porte
-- epreuve {&EPREUV=0} En quoi elle consiste, votre épreuve ? | What does this trial consist of?
+- epreuve {&EPREUV=0} En quoi elle consiste, ton épreuve ? | What does this trial consist of?
 + accueil,porte
-- epr_vide {&EPREUV=2} Le coffre de Bonne-Entente est vide. Quelqu'un a échangé votre disque contre trois bières. | The chest in Harmony is empty. Somebody swapped your disk for three beers.
-- epr_rend {&EPREUV=3} Voilà votre disque. | Here is your disk.
+- epr_vide {&EPREUV=2; &EPRDIT=0} Le coffre de Bonne-Entente est vide. Quelqu'un a échangé ton disque contre trois bières. | The chest in Harmony is empty. Somebody swapped your disk for three beers.
+- epr_rend {&EPREUV=3} Voilà ton disque. | Here is your disk.
 - epr_carmin {&RELAIS=2} J'ai tué Carmin, le chef des Coupe-Route. Ca vaut bien un disque. | I killed Carmin, the boss of the Roadcutters. That has to be worth a disk.
-- epr_durance {x(global_var($BOS) == 3 or global_var($BOS) == 7)} Le paladin Durance a fait affaire avec moi. Demandez-lui. | Paladin Durance did business with me. Ask him.
+- epr_durance {x(global_var($BOS) == 3 or global_var($BOS) == 7)} Le paladin Durance a fait affaire avec moi. Demande-lui. | Paladin Durance did business with me. Ask him.
 + porte
 - lieu_p {} C'est quoi, cet endroit ? | What is this place?
 - . {} Je reviendrai. | I'll be back.
 = lieu_p
 Un avant-poste de la Confrérie de l'Acier. Je ne peux pas vous dire ce qu'il y a en bas, c'est secret. Je peux seulement vous dire que ça se compte, et que c'est long. | An outpost of the Brotherhood of Steel. I can't tell you what's down there, it's a secret. I can only tell you that it can be counted, and that it takes a long time.
+- epreuve {&EPREUV=0} Et pour descendre, il faut passer ton épreuve ? | And to go down, I have to pass your trial?
 - . {} Merci pour la précision. | Thanks for the details.
 = epreuve {&EPREUV=0?1; area $A_BE}
 Avant, quand un étranger voulait entrer, on l'envoyait chercher un disque au fond du Rayon, un cratère radioactif d'où personne ne revient. C'était une plaisanterie. Et puis il y en a un qui est revenu avec. Les Anciens ont gardé l'épreuve, parce qu'elle est dans le règlement, mais le Rayon est à quinze jours de marche, alors ils ont choisi un autre endroit d'où personne n'est revenu : Bonne-Entente. Le disque est dans un coffre, dans la dernière maison de la rue. | It used to be that when an outsider wanted in, we sent him to fetch a disk from the bottom of the Glow, a radioactive crater nobody comes back from. It was a joke. Then one of them came back with it. The Elders kept the trial, because it's in the rules, but the Glow is a fifteen-day walk, so they picked another place nobody ever came back from: Harmony. The disk is in a chest, in the last house on the street.
@@ -101,12 +108,12 @@ Avant, quand un étranger voulait entrer, on l'envoyait chercher un disque au fo
 = epr_quoi
 On ne sait pas. Le Conseil a dit que c'était justement ce qui rendait l'épreuve intéressante. Ah, et le coffre pose une question. Il ne faut pas répondre au hasard. Le dernier qui a répondu au hasard écrit tout à la craie, maintenant, parce qu'il n'a plus de voix. | We don't know. The Council said that was exactly what made the trial interesting. Oh, and the chest asks a question. You mustn't guess. The last one who guessed writes everything in chalk now, because he has no voice left.
 - . {} Je compterai deux fois. | I'll count twice.
-= epr_vide
+= epr_vide {&EPRDIT:=1}
 Trois bières ? ... Alors il avait réussi l'épreuve, et il n'est pas venu. J'y pense aussi, vous savez, aux bars. Seulement, moi, il me faut le disque. C'est écrit : "le disque". Je ne peux pas faire entrer quelqu'un sur la foi d'un papier. | Three beers? ... So he passed the trial, and he didn't come. I think about bars too, you know. But I need the disk. It's written down: "the disk." I can't let somebody in on the strength of a piece of paper.
-- . {} Je vais vous le chercher. | I'll go and get it for you.
+- . {} Je vais te le chercher. | I'll go and get it for you.
 = epr_rend {&EPREUV:=4; xp 800; rep CO 15}
 Il ne le regarde même pas : il le porte à son oreille, comme un coquillage. "C'est bien lui." Il le range dans sa robe, contre lui. "Ce sont les voix des chevaliers qui sont restés au fond. Je vais le garder un peu, avant d'aller le remettre dans le coffre." Puis il tourne la clé. "Entrez. L'ascenseur est au milieu de la salle." | He doesn't even look at it: he holds it to his ear, like a seashell. "That's the one." He puts it away inside his robe, close to him. "Those are the voices of the knights who stayed at the bottom. I'm going to keep it for a while before I put it back in the chest." Then he turns the key. "Go in. The lift is in the middle of the room."
-- retour {iq 0} Gardez-le aussi longtemps que vous voulez. | Keep it as long as you like.
+- retour {iq 0} Garde-le aussi longtemps que tu veux. | Keep it as long as you like.
 = epr_carmin {&EPREUV:=4; xp 300; rep CO 5}
 Carmin ? C'était VOUS ? ... Le règlement ne parle que du disque. Mais le paladin Aldric a dit que celui qui ferait ça aurait droit à un bol de soupe, et la soupe est en bas. Alors il faut bien que vous descendiez. | Carmin? That was YOU? ... The rules only mention the disk. But Paladin Aldric said that whoever did it had earned a bowl of soup, and the soup is downstairs. So you'll have to go down.
 - retour {iq 0} J'espère qu'elle est chaude. | I hope it's hot.
@@ -121,9 +128,10 @@ Entrez, entrez. L'ascenseur est au milieu de la salle, et il vous mènera aux ni
 ? {$RECR>=2} Entrez, entrez. Le nouveau que vous nous avez envoyé m'a pris mon fusil dès le premier jour. On m'a laissé la notice, alors je monte la garde avec. J'en suis à la page quatre, celle où l'on enlève la sécurité. | Come in, come in. The new man you sent us took my rifle on his very first day. They let me keep the instructions, so I stand guard with those. I'm on page four, the one where you take the safety off.
 % Vous vouliez savoir autre chose ? Je peux répondre à presque tout. Enfin, je peux essayer. | Anything else? I can answer almost anything. Well, I can try.
 + accueil,retour
+- lieu_p {&EPREUV<4} C'est quoi, cet endroit ? | What is this place?
 - vocation {} Et toi, pourquoi es-tu entré dans la Confrérie ? | And you, why did you join the Brotherhood?
 - tourelle {&RELAIS=2; &EMBUS=0; &TOUR=0} J'ai tué le chef des Coupe-Route. S'ils viennent se venger, tes tourelles tireront ? | I killed the Roadcutters' chief. If they come for revenge, will your turrets fire?
-- lieu {} C'est quoi, cet endroit ? | What is this place?
+- lieu {&EPREUV>=4} C'est quoi, cet endroit ? | What is this place?
 - entrer {&EPREUV>=4} Comment entre-t-on dans la Confrérie ? | How does one join the Brotherhood?
 - . {&EPREUV>=4} Bon, je descends. | All right, I'm going down.
 - . {&EPREUV<4} Je reviendrai. | I'll be back.
@@ -152,7 +160,8 @@ Les canons se redressent l'un après l'autre, avec un bruit de vieux genoux. L'i
 Je me suis trompé de file. A Redding, il y avait deux tables, une pour s'engager à la mine et une pour s'engager chez eux, et la file de la mine était plus longue. On m'a fait signer en me disant que c'était pour la vie, et j'ai cru que c'était une façon de parler. Ma mère est persuadée que je travaille au fond d'un puits. Elle raconte aux voisins que c'est très dangereux. | I got in the wrong line. In Redding there were two tables, one to sign on at the mine and one to sign on with them, and the line for the mine was longer. They had me sign and told me it was for life, and I thought that was a figure of speech. My mother's convinced I work at the bottom of a shaft. She tells the neighbors it's very dangerous.
 - retour {} Sur ce point, elle n'a pas tort. | She's not wrong about that.
 - vocation2 {} Et tu n'as jamais pensé à repartir ? | And you never thought of leaving?
-- . {} Courage. Moi, je descends. | Hang in there. I'm going down.
+- . {&EPREUV>=4} Courage. Moi, je descends. | Hang in there. I'm going down.
+- . {&EPREUV<4} Courage. Je reviendrai. | Hang in there. I'll be back.
 = lieu2
 Oh non, on ne s'en sert pas, on les compte ! Tous les lundis. C'est la scribe Mélisande qui s'en occupe, au niveau 2. Cette semaine, elle les a recomptés quatre fois, et personne n'ose aller lui demander pourquoi. | Oh no, we don't use them, we count them! Every Monday. Scribe Mélisande takes care of it, on level 2. This week she counted them over four times, and nobody dares go ask her why.
 - retour {iq 0} J'irai peut-être lui demander, moi. | Maybe I'll go ask her.
@@ -193,7 +202,8 @@ Ah, vous revoilà. Le Conseil a longuement débattu de votre cas. L'Ancien Taill
 - patrou_mort {&PATROU=5} Votre patrouille est morte. Tous les trois. | Your patrol is dead. All three of them.
 - habitant {} Est-ce que la Confrérie a connu l'Habitant de l'Abri ? | Did the Brotherhood know the Vault Dweller?
 - vote {&ACCRE=1; &VOIX>=1} Où en est le vote sur mon accréditation ? | How does the vote on my accreditation stand?
-- vote {&ACCRE=1; &VOIX=0} Durance m'envoie. Je voudrais être accrédité<^e>. | Durance sent me. I'd like to be accredited.
+- vote {&ACCRE=1; &VOIX=0; $BOS!=6} Durance m'envoie. Je voudrais être accrédité<^e>. | Durance sent me. I'd like to be accredited.
+- vote {&ACCRE=1; &VOIX=0; $BOS=6} Avant sa mort, Durance m'avait dit de me faire accréditer par le Conseil. | Before he died, Durance told me to get the Council to accredit me.
 - schisme {&ACCRE=2; &DOCTR=0} Les Portes et les Fenêtres, qu'est-ce que c'est, au juste ? | The Doors and the Windows. What are they, exactly?
 - but {} A quoi sert la Confrérie, au juste ? | What exactly is the Brotherhood for?
 - soleil {$SOLE=1} Et ce frère brûlé, à l'infirmerie ? Vous le savez ? | And that burned brother, in the infirmary? Do you know about him?
@@ -253,8 +263,10 @@ Le jeune Colin est arrivé. En passant la porte, il a braqué l'initié Gontran,
 - . {} Je vais aller leur parler. | I'll go talk to them.
 = votants
 Au niveau 1, il y a Berthe, à l'armurerie, qui ne dort plus quand le tribut est incomplet, et Guibert, à l'entraînement, qui respecte seulement les gens qui restent quand ça tourne mal. Ysolde y garde les pièces saisies : montrez-lui qu'une machine peut servir. Mélisande est aux archives, à cet étage, et on lui a volé une relique. Quant à Aldric, il patrouille au village de Dernier Boulon. | On level 1 there's Berthe, in the armory, who can't sleep when the tribute is short, and Guibert, in the training hall, who only respects people who stay when things go wrong. Ysolde keeps the seized items there: show her that a machine can be of use. Mélisande is in the archives, on this level, and a relic was stolen from her. As for Aldric, he's on patrol in the village of Last Bolt.
+? {$BOS>=3; $GPAI>=3} Au niveau 1, il y a Berthe, à l'armurerie, qui ne dort plus quand le tribut est incomplet, et Guibert, à l'entraînement, qui respecte seulement les gens qui restent quand ça tourne mal. Ysolde y garde les pièces saisies : montrez-lui qu'une machine peut servir. Mélisande est aux archives, à cet étage, et elle aime ses plans. Quant à Aldric, il ne votera plus : depuis l'affaire de Durance, il n'écoute plus personne. | On level 1 there's Berthe, in the armory, who can't sleep when the tribute is short, and Guibert, in the training hall, who only respects people who stay when things go wrong. Ysolde keeps the seized items there: show her that a machine can be of use. Mélisande is in the archives, on this level, and she loves her blueprints. As for Aldric, he won't be voting: since the Durance business he doesn't listen to anybody.
+? {$BOS>=3} Au niveau 1, il y a Berthe, à l'armurerie, qui ne dort plus quand le tribut est incomplet, et Guibert, à l'entraînement, qui respecte seulement les gens qui restent quand ça tourne mal. Ysolde y garde les pièces saisies : montrez-lui qu'une machine peut servir. Mélisande est aux archives, à cet étage, et on lui a volé une relique. Quant à Aldric, il ne votera plus : depuis l'affaire de Durance, il n'écoute plus personne. | On level 1 there's Berthe, in the armory, who can't sleep when the tribute is short, and Guibert, in the training hall, who only respects people who stay when things go wrong. Ysolde keeps the seized items there: show her that a machine can be of use. Mélisande is in the archives, on this level, and a relic was stolen from her. As for Aldric, he won't be voting: since the Durance business he doesn't listen to anybody.
 ? {$GPAI>=3} Au niveau 1, il y a Berthe, à l'armurerie, qui ne dort plus quand le tribut est incomplet, et Guibert, à l'entraînement, qui respecte seulement les gens qui restent quand ça tourne mal. Ysolde y garde les pièces saisies : montrez-lui qu'une machine peut servir. Mélisande est aux archives, à cet étage, et elle aime ses plans. Quant à Aldric, il patrouille au village de Dernier Boulon. | On level 1 there's Berthe, in the armory, who can't sleep when the tribute is short, and Guibert, in the training hall, who only respects people who stay when things go wrong. Ysolde keeps the seized items there: show her that a machine can be of use. Mélisande is in the archives, on this level, and she loves her blueprints. As for Aldric, he's on patrol in the village of Last Bolt.
-- aldric_vote {&VALDRI=0} Et comment est-ce qu'on fait changer Aldric d'avis ? | And how does one change Aldric's mind?
+- aldric_vote {&VALDRI=0; $BOS<3} Et comment est-ce qu'on fait changer Aldric d'avis ? | And how does one change Aldric's mind?
 - retour {} C'est noté. Je voulais aussi vous demander une chose. | Noted. There was something else I wanted to ask you.
 - . {} Je vais aller les voir. | I'll go and see them.
 = aldric_vote
@@ -270,10 +282,12 @@ A gauche, une main très maigre se lève. Hautmont la compte sans montrer la moi
 - taille_non2 {} Et il lui arrive de répondre ? | And does he ever answer?
 = faux {&LETTRE:=2; &ACCRE:=2; xp 500; karma -10; rep CO -15}
 Il lit deux fois les deux mots "sans objection", écrits en bleu au bas de la page. "Les Collines Perdues ne nous avaient pas répondu depuis vingt-deux ans." Il plie la lettre et la serre contre lui. "Je ne vérifierai pas. Vous êtes accrédité<^e>, le vote n'a plus d'importance, et Durance a le droit de traiter avec vous. Si c'est un faux, ne me le dites jamais. Et si on vous parle de Portes ou de Fenêtres, revenez me voir." | He reads the two words "no objection" twice, in blue at the bottom of the page. "Lost Hills hadn't answered us in twenty-two years." He folds the letter and holds it to him. "I won't check. You're accredited, the vote no longer matters, and Durance may deal with you. If it's a fake, never tell me. And if anybody mentions Doors or Windows, come back and see me."
+? {$BOS>=3} Il lit deux fois les deux mots "sans objection", écrits en bleu au bas de la page. "Les Collines Perdues ne nous avaient pas répondu depuis vingt-deux ans." Il plie la lettre et la serre contre lui. "Je ne vérifierai pas. Vous êtes accrédité<^e>, et le vote n'a plus d'importance. Si c'est un faux, ne me le dites jamais. Et si on vous parle de Portes ou de Fenêtres, revenez me voir." | He reads the two words "no objection" twice, in blue at the bottom of the page. "Lost Hills hadn't answered us in twenty-two years." He folds the letter and holds it to him. "I won't check. You're accredited, and the vote no longer matters. If it's a fake, never tell me. And if anybody mentions Doors or Windows, come back and see me."
 - retour {iq 0} Ils pensent encore à vous, là-bas. | They still think of you, over there.
 - . {} Je ne vous dirai rien, Ancien. | I won't tell you a thing, Elder.
 = elu {&ACCRE:=2; xp 900}
 Il se lève, pour la première fois. "Le Conseil vous accrédite à l'unanimité, sauf ceux qui vous détestent. Allez voir Durance : il a maintenant le droit de vous écouter et de traiter avec vous." Puis il ajoute, plus bas : "Méfiez-vous tout de même. Le bunker est coupé en deux camps, les Portes et les Fenêtres, et chacun attend quelque chose de vous. Je vous expliquerai, si vous le voulez." | He gets up, for the first time. "The Council accredits you, unanimously, except for those who hate you. Go and see Durance: he may now listen to you and deal with you." Then, lower: "Be careful all the same. The bunker is split into two camps, the Doors and the Windows, and each expects something of you. I'll explain, if you like."
+? {$BOS>=3} Il se lève, pour la première fois. "Le Conseil vous accrédite à l'unanimité, sauf ceux qui vous détestent. Vous n'avez plus rien à demander à Durance, je le sais bien, mais vous avez maintenant le droit d'être écouté<^e> ici." Puis il ajoute, plus bas : "Méfiez-vous tout de même. Le bunker est coupé en deux camps, les Portes et les Fenêtres, et chacun attend quelque chose de vous. Je vous expliquerai, si vous le voulez." | He gets up, for the first time. "The Council accredits you, unanimously, except for those who hate you. You have nothing left to ask of Durance, I know that, but you now have the right to be heard here." Then, lower: "Be careful all the same. The bunker is split into two camps, the Doors and the Windows, and each expects something of you. I'll explain, if you like."
 - schisme {&DOCTR=0} Expliquez-moi. Quels sont ces deux camps ? | Explain it to me. What are these two camps?
 - . {} Je m'en souviendrai. Messieurs. | I'll remember that. Gentlemen.
 = schisme {&CAMPS=0?1}
@@ -339,7 +353,8 @@ Nous avons envoyé un blâme, pour le retard. Personne n'est revenu en accuser r
 - retour {iq 0} J'irai le leur lire. | I'll go and read it to them.
 = patrou_ou
 A Bonne-Entente. Une trappe, dans l'herbe, près du puits. Le scribe avait noté : "Ne pas ouvrir." Le frère Anselin a pensé que c'était le début d'une phrase. | At Harmony. A hatch, in the grass, by the well. The scribe had written: "Do not open." Brother Anselin thought it was the beginning of a sentence.
-- retour {iq 0} J'y vais. | I'm on my way.
+- . {iq 0} J'y vais. | I'm on my way.
+- retour {iq 0} Je m'en souviendrai. J'avais aussi une question. | I'll remember. I also had a question.
 = patrou_ok {&PATROU:=4; caps 500; give 144 2; xp 900; karma 10; rep CO 25}
 Le vieil homme se lève, et ça n'arrive jamais. Il va jusqu'au réfectoire, il compte les assiettes, et il en retire deux. "Deux de moins, un de plus", dit-il. "Le Conseil ne sait pas s'il faut se réjouir. Moi, si. Mais ne le leur dites pas." | The old man gets to his feet, which never happens. He walks to the mess hall, counts the plates, and takes two away. "Two fewer, one more," he says. "The Council doesn't know whether to rejoice. I do. But don't tell them."
 - retour {iq 0} Je n'ai rien vu. | I didn't see a thing.
@@ -438,8 +453,8 @@ Deux cent douze. J'ai recompté toute la nuit, et je tombe toujours sur deux cen
 + accueil,suite
 - quoi {$GPAI=0} Et vos reliques, qu'est-ce que c'est, au juste ? | And your relics, what are they, exactly?
 + retour!
-- quoi {$GPAI=0; x(&GRILLE == 4 or &PUITS == 3)} Et vos reliques, qu'est-ce que c'est, au juste ? | And your relics, what are they, exactly?
-- quoi {$GPAI=0; &GRILLE!=4; &PUITS!=3} Deux cent douze quoi ? | Two hundred and twelve what?
+- quoi {$GPAI=0; x(&GRILLE == 4 or &PUITS == 3 or &RELIQU >= 3)} Et vos reliques, qu'est-ce que c'est, au juste ? | And your relics, what are they, exactly?
+- quoi {$GPAI=0; &GRILLE!=4; &PUITS!=3; &RELIQU<3} Deux cent douze quoi ? | Two hundred and twelve what?
 + accueil,retour
 - quoi {$GPAI=1} Vous pouvez me rappeler ce qu'on vous a volé ? | Can you remind me what was stolen from you?
 - rend {$GPAI=2; i%PAIN>=1; take %PAIN 1; $GPAI:=3; caps 250; xp 500} J'ai retrouvé votre numéro 213. [Rendre le grille-pain.] | I found your number 213. [Give back the toaster.]
@@ -536,11 +551,14 @@ Vous la portez à deux jusqu'au chariot du Tribut. L'écran s'allume une derniè
 Je ne mange rien du tout ! ... Pardon, je voulais dire : bonjour. Je suis l'initié Colas, et je ne mange rien. | I'm not eating anything at all! ... Sorry, I meant to say: hello. I'm Initiate Colas, and I'm not eating anything.
 = retour
 C'est encore vous. Vous n'avez rien senti, n'est-ce pas ? Aucune odeur particulière ? | It's you again. You didn't smell anything, did you? No particular odor?
+? {&COLPAI=2} C'est encore vous. Ca ne sent plus rien, ici, vous avez remarqué ? J'ai mangé froid, ce matin. Vous l'avez rendu à la scribe Mélisande ? | It's you again. It doesn't smell of anything in here anymore, did you notice? I ate cold this morning. Did you give it back to Scribe Mélisande?
+? {&COLPAI=1} C'est encore vous. Vous n'avez rien dit à personne, n'est-ce pas ? Il est toujours sous mon lit. | It's you again. You haven't told anybody, have you? It's still under my bed.
 % Oui ? Vous vouliez autre chose ? Parlez bas, s'il vous plaît, on nous entend du couloir. | Yes? Was there something else? Keep your voice down, please, they can hear us from the corridor.
 + accueil,retour
 - pain {x(global_var($GPAI) == 1 or global_var($GPAI) == 2); &COLPAI=0; $GPAI=1?2; xp 150} C'est curieux, ça sent le pain grillé, par ici. | That's funny, it smells like toast around here.
 - decide {$GPAI=2; &COLPAI=1} A propos de ce grille-pain que vous cachez... | About that toaster you're hiding...
-- . {} Je n'ai rien senti du tout. | I didn't smell anything at all.
+- . {&COLPAI=0} Je n'ai rien senti du tout. | I didn't smell anything at all.
+- . {&COLPAI>=1} Je n'ai rien dit. A plus tard, Colas. | I haven't said a word. See you later, Colas.
 = pain {&COLPAI:=1}
 Il s'effondre. "Il FONCTIONNE ! On m'avait dit que c'était une arme, alors je l'ai emprunté et je l'ai branché, juste pour voir. Et il a fait du PAIN GRILLE ! Vous comprenez ce que ça veut dire ? Toutes ces choses qu'on garde en bas, sous clé... peut-être qu'elles SERVENT à quelque chose !" | He breaks down. "It WORKS! They told me it was a weapon, so I borrowed it and plugged it in, just to see. And it made TOAST! Do you understand what that means? All those things we keep downstairs, under lock and key... maybe they're actually FOR something!"
 - decide {} Je comprends. Et maintenant, qu'est-ce qu'on fait ? | I understand. So what do we do now?

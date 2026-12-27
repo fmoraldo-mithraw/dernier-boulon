@@ -22,7 +22,7 @@ Vous voyez, je n'ai pas bougé depuis la dernière fois. A mon âge, on appelle 
 + accueil,retour
 - delmas {&DELMAS=1; &FINALE>=1; &AUGDEL=0} J'ai lu une note, en bas. Signée E. Delmas, archiviste en chef. | I read a note, down there. Signed E. Delmas, head archivist.
 - enveloppe {&ECFINA=1; &FINALE=0; &COLIS=0} Le siège a répondu. J'ai reçu une enveloppe. | Headquarters has answered. I got an envelope.
-- insp {&INSPEC=0; $PROG<12} Et le siège, il ne contrôle jamais ce que vous faites ici ? | And headquarters, don't they ever check on what you do here?
+- insp {&INSPEC=0; $PROG<12} Et Vault-Tec ? Ils ne contrôlent jamais ce que vous faites ici ? | And Vault-Tec? Don't they ever check on what you do here?
 - insp_lire {&INSPEC=1} Relisez-moi ce que doit savoir un inspecteur. | Read me again what an inspector has to know.
 - insp_bilan {&INSPEC=1; &INSPAU=1; &INSBRU=1; &INSCOR=1} L'inspection est terminée. | The inspection is over.
 - insp_rate {&INSPEC=1; &INSERR>=2} Je crois qu'on m'a reconnu<^e>. | I think they saw through me.
@@ -70,6 +70,7 @@ Il lit longtemps, sans sauter une ligne. "On m'avait dit qu'ils déménageaient.
 - retour {iq 0} Vous auriez pu demander. | You could have asked.
 = cle {&VASCON=0?1}
 La clé de l'armoire où Vasseur range ses dossiers ? Je l'ai, oui. Brandt est déjà venu me la demander, avec un sachet de bonbons, comme si j'avais six ans. Pourquoi est-ce que je vous la donnerais, à vous ? | The key to the cabinet where Vasseur keeps her files? Yes, I have it. Brandt has already been to ask me for it, with a bag of candy, as if I were six. Why would I give it to you?
+? {$PROG=16} La clé de l'armoire où Vasseur rangeait ses dossiers ? Je l'ai toujours, oui. Du temps où elle vivait, Brandt était venu me la demander avec un sachet de bonbons, comme si j'avais six ans. Depuis qu'elle est morte, plus personne n'y pense. Pourquoi est-ce que je vous la donnerais, à vous ? | The key to the cabinet where Vasseur used to keep her files? I still have it, yes. When she was alive, Brandt came to ask me for it with a bag of candy, as if I were six. Since she died, nobody gives it a thought. Why would I give it to you?
 ~ cle_ok/cle_non 14 10 {} Parce qu'un comité d'éthique devrait laisser lire les dossiers, au moins une fois. | Because an ethics committee ought to let somebody read the files, at least once.
 - cle_ok {i125>=1; take 125 1} J'ai mieux que des bonbons. J'ai une bouteille. | I have something better than candy. I have a bottle.
 - retour {} Oubliez ce que je viens de dire. | Forget what I just said.
@@ -84,7 +85,7 @@ Bien sûr que non ! Mais depuis que je le dis, on parle devant moi comme devant 
 = cle_non
 C'est joliment dit, mais c'est non. Vous savez, j'écoute Vasseur parler depuis vingt-six ans, et elle m'a fait approuver bien pire avec de bien plus belles phrases. A côté d'elle, vous êtes un<^e> amat<eur^rice>. | Prettily said, but no. You know, I've been listening to Vasseur talk for twenty-six years, and she had me approve far worse with far finer phrases. Next to her, you're an amateur.
 - retour {} Très bien, je n'insiste pas. | Fine, I won't push it.
-- . {} J'irai prendre des leçons chez Vasseur. | I'll go take lessons from Vasseur.
+- . {$PROG!=16} J'irai prendre des leçons chez Vasseur. | I'll go take lessons from Vasseur.
 = iris {&PARENT=0?1}
 C'est ma petite-fille. Elle passe ses journées à écouter des inconnus, et elle vient me voir une fois par mois. Elle étouffe, dans cet abri. Si vous avez un moyen de la faire sortir, je vous en prie, faites-le. Le comité d'éthique n'aura aucune objection, j'en réponds personnellement. | She's my granddaughter. She spends her days listening to strangers, and she comes to see me once a month. She's suffocating in this Vault. If you have a way of getting her out, I beg you, do it. The Ethics Committee will have no objection, I'll answer for that personally.
 ? {$IRIS=2} Oui, c'est ma petite-fille. Officiellement, elle est morte d'une chute dans l'escalier, et comme l'abri n'a pas d'escalier, personne n'ira vérifier. Elle doit vous attendre avec ses affaires. Ne la faites pas patienter pour un vieux monsieur, elle a déjà bien assez attendu. | Yes, she's my granddaughter. Officially she died falling down the stairs, and since the Vault has no stairs, nobody will go and check. She must be waiting for you with her things. Don't keep her waiting for an old man, she's waited long enough.
@@ -287,10 +288,10 @@ Il tamponne, il souffle sur l'encre, et on entend quelqu'un courir dans le coulo
 - retour {iq 0} Vous auriez pu me le dire avant. | You could have told me before.
 = insp_dur {xp 1200; rep AB -10; karma -10}
 Il coche la case avec application. "Trois postes... Je vais chercher les noms. Ils auront une valise, une gourde, et une lettre de remerciement." Il hésite. "Ils ne sont jamais sortis, vous savez. Est-ce qu'il faut leur dire, pour le soleil ?" | He checks the box with great care. "Three positions... I'll go and find the names. They'll each get a suitcase, a canteen, and a letter of thanks." He hesitates. "They've never been outside, you know. Should somebody tell them about the sun?"
-- insp_soleil {} Dites-leur de sortir la nuit, et d'aller aux Rivets. Demandez Bertille. | Tell them to go out at night, and head for the Rivets. Ask for Bertille.
+- insp_soleil {} Dites-leur de sortir la nuit, et d'aller aux Rivets, là où ça sent la viande grillée. | Tell them to go out at night, and head for the Rivets, where it smells of grilled meat.
 - . {iq 0} C'est écrit dans le règlement ? | Is it in the regulations?
 = insp_soleil {&INSOLE:=1; karma 10; xp 300}
-"La nuit, les Rivets, Bertille." Il l'écrit trois fois, sur trois papiers, et il ajoute à la main, sous la lettre de remerciement : "Mettez un chapeau." C'est la première phrase utile que ce comité ait produite. | "At night, the Rivets, Bertille." He writes it three times, on three pieces of paper, and adds by hand, under the letter of thanks: "Wear a hat." It's the first useful sentence this committee has ever produced.
+"La nuit, les Rivets, la viande grillée." Il l'écrit trois fois, sur trois papiers, et il ajoute à la main, sous la lettre de remerciement : "Mettez un chapeau." C'est la première phrase utile que ce comité ait produite. | "At night, the Rivets, grilled meat." He writes it three times, on three pieces of paper, and adds by hand, under the letter of thanks: "Wear a hat." It's the first useful sentence this committee has ever produced.
 - retour {iq 0} Le comité a du coeur. | The committee has a heart.
 = insp_vrai {xp 1500; karma 10; rep AB 5}
 Il écrit la phrase, il la relit, et il reste longtemps la plume en l'air. "Personne ne viendra. Alors... on peut changer les ampoules nous-mêmes ?" Il se lève. Dans le couloir, tu l'entends arrêter les gens un par un pour le leur dire tout bas, comme on annonce une grossesse. | He writes the sentence, reads it over, and sits for a long time with his pen in the air. "Nobody is coming. So... we can change the light bulbs ourselves?" He gets up. In the corridor you can hear him stopping people one by one to tell them in a whisper, the way you announce a pregnancy.
@@ -313,7 +314,7 @@ Il relit la ligne trois fois, et il passe le doigt sur le cachet. "Cent soixante
 + apres
 - delmas {&DELMAS=1; &FINALE>=1; &AUGDEL=0} J'ai lu une note, en bas. Signée E. Delmas, archiviste en chef. | I read a note, down there. Signed E. Delmas, head archivist.
 - enveloppe {&ECFINA=1; &FINALE=0; &COLIS=0} Le siège a répondu. J'ai reçu une enveloppe. | Headquarters has answered. I got an envelope.
-- insp {&INSPEC=0; $PROG<12} Et le siège, il ne contrôle jamais ce que vous faites ici ? | And headquarters, don't they ever check on what you do here?
+- insp {&INSPEC=0; $PROG<12} Et Vault-Tec ? Ils ne contrôlent jamais ce que vous faites ici ? | And Vault-Tec? Don't they ever check on what you do here?
 - insp_lire {&INSPEC=1} Relisez-moi ce que doit savoir un inspecteur. | Read me again what an inspector has to know.
 - insp_bilan {&INSPEC=1; &INSPAU=1; &INSBRU=1; &INSCOR=1} L'inspection est terminée. | The inspection is over.
 - insp_rate {&INSPEC=1; &INSERR>=2} Je crois qu'on m'a reconnu<^e>. | I think they saw through me.

@@ -10,13 +10,15 @@ Alors, tu as réfléchi à mon affaire ? Soixante et une combinaisons à quarant
 ? {&TOMBE=1; &PELLE=2} Je t'ai entendu parler avec le vieux, depuis le cimetière. Il a chanté, non ? J'ai creusé en mesure. | I heard you talking with the old man, all the way from the graveyard. He sang, didn't he? I dug in time.
 ? {&TOMBE=1; &PELLE=1} Eh bien, qu'est-ce que tu attends ? Tant que le vieux est à côté, je peux pas creuser tranquille. Va lui parler de sa femme, et reviens me voir quand il aura fini. | Well, what are you waiting for? I can't dig in peace with the old man around. Go talk to him about his wife, and come back when he's done.
 % Tu voulais autre chose ? Vas-y, parle, je creuse mieux quand on me tient compagnie. | Did you want something else? Go on, talk, I dig better when I've got company.
+? {&TOMBE=4} Tu voulais autre chose ? Vas-y, parle, j'attends que le café soit prêt. | Did you want something else? Go on, talk, I'm waiting for the coffee.
 + accueil,retour
 - journal {$LOG=1; c>=60; caps -60; $HLOG:=1; $LOG:=2; give %LOG 1; m3:=2; &ARDOIS:=1; xp 250} Tu n'aurais pas trouvé un holodisque ? J'en donne 60 $. | You wouldn't have turned up a holodisk? I'll give you $60 for it.
 - bottes {} Comment est-ce qu'on en vient à faire un métier pareil ? | How does a person end up in this line of work?
 - chasse {&TOMBE=1; &TOMBE:=2; xp 300; karma 10; rep BE 15; vanish1} Pose cette pelle et va-t'en, avant que je me fâche. | Put down that shovel and get out of here, before I get angry.
 - marche {&TOMBE=1; &PELLE=0; $HLOG=0; &PELLE:=1} J'occupe le vieux, toi, tu creuses, et on partage. Ca te va ? | I keep the old man busy, you dig, and we split it. How's that?
 - associe {&TOMBE=1; &PELLE=2; &TOMBE:=3; caps 240; karma -20; rep BE -50} Moïse m'a parlé pendant deux heures. Tu as fini ? | Moses talked to me for two hours. Are you done?
-~ reste/reste_non 14 -10 {x(&CAFE >= 1 or (global_var($HLOG) >= 1 and &ARDOIS < 1)); &TOMBE=1} Moïse fait du café pour soixante-deux, et il est seul. | Moses makes coffee for sixty-two, and he's all alone.
+~ reste/reste_non 14 -10 {x(&CAFE >= 1 or (global_var($HLOG) >= 1 and &ARDOIS < 1)); &TOMBE=1; $LITS!=7; x(not (&ARTICL == 4 or &ARTICL == 7))} Moïse fait du café pour soixante-deux, et il est seul. | Moses makes coffee for sixty-two, and he's all alone.
+~ reste/reste_non 14 -10 {x(&CAFE >= 1 or (global_var($HLOG) >= 1 and &ARDOIS < 1)); &TOMBE=1; $LITS!=7; x((&ARTICL == 4 or &ARTICL == 7))} Moïse fait du café pour soixante-deux, et il n'a qu'un voisin. | Moses makes coffee for sixty-two, and he only has one neighbor.
 ~ rebouche/rebouche_non 8 0 {&TOMBE=1} [Revenir la nuit, et reboucher tout ce qu'il a creusé.] | [Come back at night, and fill in everything he's dug.]
 - . {} Je ne faisais que passer. | I was just passing through.
 = chasse
@@ -197,7 +199,7 @@ Nous en étions à onze mille quatre cents réclamations hier soir. Il y en a un
 - repond {&RECLAM=1; &RECLAM:=4; xp 300} Et si vous répondiez à la première ? Ecrivez "Refusé", et passez à la suivante. | What if you answered the first one? Write "Denied", and go on to the next.
 - . {} Bon courage à vous. | Good luck.
 = outils {&SUTAMP=0?1}
-Sans le formulaire, il me faudrait un tampon. Il n'y en a qu'un dans l'abri, c'est celui d'Auguste, au comité d'éthique. Sinon, il faudrait que ces boîtes n'existent plus. Bruno a un réacteur à nourrir, et il n'est pas très regardant sur ce qu'on y met. Mais je ne vous conseille rien, bien sûr. Je vous renseigne, c'est mon travail. | Without the form, I'd need a stamp. There's only one in the Vault, and it's Auguste's, at the ethics committee. Otherwise these boxes would have to stop existing. Bruno has a reactor to feed, and he isn't too particular about what goes into it. But I'm not advising you to do anything, of course. I'm giving you information, it's my job.
+Sans le formulaire, il me faudrait un tampon. Il n'y en a qu'un dans l'abri, c'est celui d'Auguste, au comité d'éthique. Sinon, il faudrait que ces sept boîtes n'existent plus. Bruno a un réacteur à nourrir, et il n'est pas très regardant sur ce qu'on y met. Mais je ne vous conseille rien, bien sûr. Je vous renseigne, c'est mon travail. | Without the form, I'd need a stamp. There's only one in the Vault, and it's Auguste's, at the ethics committee. Otherwise these seven boxes would have to stop existing. Bruno has a reactor to feed, and he isn't too particular about what goes into it. But I'm not advising you to do anything, of course. I'm giving you information, it's my job.
 - retour {} Bien sûr. Vous m'avez seulement renseigné<^e>. | Of course. You only gave me information.
 - . {} Je vais aller me renseigner. | I'll look into it.
 = tampon

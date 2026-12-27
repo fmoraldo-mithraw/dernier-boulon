@@ -6,6 +6,7 @@
 * accueil
 = accueil {&CLOTUR:=1}
 Bonjour, service de clôture de l'Abri 47. Il reste un micro dans ce village, et il vient de nous apprendre que vous avez le journal de l'observateur. Il nous le faut. Il nous faut aussi la personne qui l'a lu, je suis désolé, c'est la procédure. Vous l'avez ouvert ? | Good day, Vault 47 closure team. There's still a microphone in this village, and it has just told us that you have the observer's log. We need it. We also need whoever has read it, I'm sorry, that's the procedure. Have you opened it?
+? {x(global_var($PROG) == 12 or global_var($PROG) == 15 or global_var($PROG) == 16)} Bonjour, service de clôture de l'Abri 47. Enfin, ce qu'il en reste : personne n'a pensé à nous dire d'arrêter. Le micro de ce village vient de nous apprendre que vous avez le journal de l'observateur. Il nous le faut, et il nous faut aussi la personne qui l'a lu. Je suis désolé, c'est la procédure. Vous l'avez ouvert ? | Good day, Vault 47 closure team. Well, what's left of it: nobody thought to tell us to stop. The microphone in this village has just told us that you have the observer's log. We need it, and we also need whoever has read it. I'm sorry, that's the procedure. Have you opened it?
 = presse
 Alors, ce journal ? Je n'aime pas rester longtemps ici, c'est trop bien rangé. | Well, what about that log? I don't like staying here long. It's too tidy.
 ? {&CLOTUR>=2} Votre minute n'est pas finie. Prenez votre temps, moi, je regarde ma montre. | Your minute isn't up. Take your time, I'm just watching the clock.
@@ -14,7 +15,7 @@ C'est la seule trace de ce qui s'est passé ici, il y a vingt-quatre ans. Soixan
 + accueil,presse
 - pourquoi {} Qu'est-ce qu'il a de si important, ce journal ? | What's so important about this log?
 + accueil,presse,pourquoi
-~ ordre/ordre_non 14 -20 {} La dirigeante m'a déjà envoyé<^e> le chercher. Vous arrivez en retard. [Mentir.] | The Overseer already sent me to collect it. You're late. [Lie.]
+~ ordre/ordre_non 14 -20 {x(global_var($PROG) != 11 and global_var($PROG) != 15 and global_var($PROG) != 16)} La dirigeante m'a déjà envoyé<^e> le chercher. Vous arrivez en retard. [Mentir.] | The Overseer already sent me to collect it. You're late. [Lie.]
 - achat {c>=300; caps -300} Pour trois cents dollars, est-ce que vous pourriez ne pas m'avoir trouvé<^e> ? | For three hundred dollars, could you have failed to find me?
 - delai {&CLOTUR<2} Laissez-moi une minute pour réfléchir. | Give me a minute to think.
 - . {m3:=1} Je l'ai lu, et je le garde. [Se battre.] | I've read it, and I'm keeping it. [Fight.]

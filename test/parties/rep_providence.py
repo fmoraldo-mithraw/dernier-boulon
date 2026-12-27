@@ -26,9 +26,9 @@ meet('Honorine',0); pick('offrande'); pick('soixante dollars de ta poche'); shot
 meet('Dame F',0); pick('trois offrandes'); bye(); gv(378,2)
 meet('Dame F',0); pick("pour l'office"); pick("l'heure"); pick('se reprocher'); pick('tions l'); shot('off4'); bye(); gv(378,3)
 meet('Dame F',0); pick('table du M'); shot('off5'); pick('Gardez votre chaise'); shot('off6'); bye(); gv(378,5)
-print('=== caisse'); meet('Honorine',0); pick('surveillez les caisses'); pick("s'approche des caisses"); bye()
+print('=== caisse'); cmd('setg 669 1'); meet('Honorine',0); pick('surveillez les caisses'); pick("s'approche des caisses"); bye()
 meet('raphin',0); pick('Une caisse est arriv'); bye(); meet('Hilaire',0); shot('cai1'); pick('quelque chose de blanc'); bye()
-meet('Honorine',0); pick('Je sais qui'); shot('cai2'); pick('Des bottes'); shot('cai3'); bye(); gv(95,3)
+meet('Honorine',0); pick('Je sais qui'); shot('cai2'); pick('Le brigadier'); shot('cai3'); bye(); gv(95,3)
 print('=== mur'); meet('Fulgence',0); pick('vous attaquait'); shot('mur1'); pick('de la d'); pick('Il faut trois choses'); shot('mur2'); pick('Poser les pi'); shot('mur3'); bye()
 if gv(94,1): pass
 meet('Fulgence',0); pick("Qu'est-ce qu'il reste"); pick('policiers par quel bout') if False else pick('Apprendre aux policiers'); bye()

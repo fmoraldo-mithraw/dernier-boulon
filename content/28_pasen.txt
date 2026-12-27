@@ -68,7 +68,7 @@ Hier, le numéro 2 a dit tout haut : "Et si c'était ouvert ?" Nous l'avons renv
 - . {} Le protéger des gens, surtout. | Protect it from people, mostly.
 - . {} C'est vous qui savez, et c'est lui qui recule. | You're the one who knows, and he's the one who moves back.
 = ouvert
-Je suis entrée. J'étais la quatrième. Une dame qui n'avait pas de gants m'a donné une couverture, et elle m'a demandé mon prénom. Il ne m'est pas revenu tout de suite... Agathe. Je m'appelle Agathe. J'ai décousu le numéro de ma robe. A la place, le tissu est un peu plus clair. | I went in. I was the fourth. A lady who had no gloves on gave me a blanket, and she asked me my first name. It didn't come back to me right away... Agathe. My name is Agathe. I took the number off my dress. Where it was, the cloth is a little lighter.
+Je suis entrée. J'ai attendu mon tour jusqu'au bout. Une dame qui n'avait pas de gants m'a donné une couverture, et elle m'a demandé mon prénom. Il ne m'est pas revenu tout de suite... Agathe. Je m'appelle Agathe. J'ai décousu le numéro de ma robe. A la place, le tissu est un peu plus clair. | I went in. I waited my turn right to the end. A lady who had no gloves on gave me a blanket, and she asked me my first name. It didn't come back to me right away... Agathe. My name is Agathe. I took the number off my dress. Where it was, the cloth is a little lighter.
 - . {} Bonjour, Agathe. | Hello, Agathe.
 - ouvert2 {} Et maintenant, qu'est-ce que vous allez faire ? | And what are you going to do now?
 = passer2
@@ -101,9 +101,9 @@ Vous avez vu Barnabé ? C'était mon meilleur pauvre. Si vous aviez connu son re
 - ouvrir {$FILA=2} La Réserve n'est pas fermée à clé. Vous le saviez ? | The storehouse isn't locked. Did you know?
 - gene {$SAVO<2} Un pauvre qui se lave, ça vous gêne ? | A poor man who washes, does that bother you?
 - file {x(global_var($FILA) == 1 or global_var($FILA) == 4)} Pourquoi ne pas leur ouvrir la Réserve ? | Why not open the storehouse for them?
-- videe {$FILA=3} La Réserve était ouverte. Ils l'ont vidée. | The storehouse was open. They emptied it.
+- videe {$FILA=3; &VIDDIT=0} La Réserve était ouverte. Ils l'ont vidée. | The storehouse was open. They emptied it.
 - . {} Je vous laisse à vos pauvres. | I'll leave you to your poor.
-= videe
+= videe {&VIDDIT:=1}
 Ils l'ont vidée ? Sans attendre qu'on la leur donne ? Mais ça fait onze ans que nous la gardions pour eux ! C'est du vol, ni plus ni moins : c'était à eux, je veux bien, mais c'était à nous de le leur donner. | They emptied it? Without waiting for us to give it to them? But we'd been keeping it for them for eleven years! That's theft, pure and simple: it was theirs, I grant you, but it was ours to give.
 - retour {} Il vous reste toujours un savon. | You've still got one bar of soap.
 - videe2 {} Onze ans, et vous n'avez pas trouvé le temps ? | Eleven years, and you never found the time?
@@ -141,6 +141,7 @@ Très bien, je vous remercie. Le dimanche, c'est même moi qui entonne les canti
 - . {} Je préfère vous laisser. | I'd rather leave you to it.
 + affaire,parti
 - ouvrir {$FILA=2} La Réserve n'est pas fermée à clé. Vous le saviez ? | The storehouse isn't locked. Did you know?
+- brule {&SUCOUV=1; &COUBRU=0; x(&ECCOUV != 1)} Vos couvertures viennent de Bonne-Entente. Il y a encore du gaz dedans. | Your blankets come from Harmony. There's still gas in them.
 = videe2
 Mais nous l'avions prévu ! C'était pour les douze ans, avec une petite cérémonie. Les rubans sont achetés. Qu'est-ce que je vais faire de quarante mètres de ruban, maintenant ? | But we had it planned! It was going to be for the twelfth anniversary, with a little ceremony. The ribbon's already bought. What am I going to do now with forty yards of ribbon?
 - retour {iq 0} Donnez-le. Pour vous entraîner. | Give it away. For practice.
@@ -153,8 +154,9 @@ Tout ? Et le dimanche d'après ? Il faudrait leur parler, à ces gens, sans rien
 - . {} Voilà enfin une vraie raison. | Now there's a real reason, at last.
 = brule {&COUBRU:=1; xp 800; karma 15; rep NY 15}
 Elle enlève ses gants, elle regarde ses mains, et elle les remet. "Le monsieur était si poli", dit-elle. Le soir, une fumée jaune monte derrière la Réserve, et personne n'a le droit d'en approcher. Dans la file, on murmure que Providence brûle des couvertures pour ne pas avoir à les donner. Elle les laisse dire. | She takes off her gloves, looks at her hands, and puts them back on. "The gentleman was so polite," she says. That evening a yellow smoke rises behind the storehouse, and nobody is allowed near it. In the line people murmur that Providence is burning blankets so as not to have to give them away. She lets them talk.
+? {x(global_var($FILA) == 3 or global_var($FILA) == 5)} Elle enlève ses gants, elle regarde ses mains, et elle les remet. "Le monsieur était si poli", dit-elle. Elle passe la journée à redemander les couvertures, une par une. Le soir, une fumée jaune monte derrière la Réserve, et personne n'a le droit d'en approcher. On murmure que Providence reprend toujours ce qu'elle donne. Elle les laisse dire. | She takes off her gloves, looks at her hands, and puts them back on. "The gentleman was so polite," she says. She spends the day asking for the blankets back, one by one. That evening a yellow smoke rises behind the storehouse, and nobody is allowed near it. People murmur that Providence always takes back what it gives. She lets them talk.
 - . {iq 0} Vous pourriez leur expliquer. | You could explain it to them.
-- . {iq 0} Vous venez de sauver toute la file. | You've just saved the whole line.
+- . {iq 0} Vous venez de leur sauver la vie. | You've just saved their lives.
 
 @ BOBARNA | Barnabé, un pauvre | Barnabé, a poor man | Hé ! C'est dimanche seulement ! | Hey! Sundays only! | town | Barnabé | Barnabé
 ! Un pauvre. Il est d'une propreté choquante. | A poor man. He is shockingly clean.
@@ -196,13 +198,14 @@ Travailler ? Parce qu'on a le droit ? ... Personne ne m'en avait jamais parlé. 
 = affaire
 La prochaine séance est à midi. Mais ne restez pas au premier rang, s'il vous plaît, sauf si vous avez payé le premier rang. | The next show's at noon. But don't stand in the front row, please, unless you've paid for the front row.
 ? {&CAISSV=5} Ils m'ont repris la couverture, et puis les bottes, pour le sucre. J'ai demandé si je pouvais au moins goûter, vu que j'avais payé. | They took back my blanket, and then my boots, over the sugar. I asked if I could at least have a taste, seeing as I'd paid for it.
-- . {} Bravo, maître. | Bravo, maestro.
-- affaire2 {} Et vos deux figurants, ils s'en sortent ? | And your two extras, how are they doing?
+- . {&CAISSV!=5} Bravo, maître. | Bravo, maestro.
+- . {&CAISSV=5} Je suis désolé<^e>, Barnabé. | I'm sorry, Barnabé.
+- affaire2 {&CAISSV!=5} Et vos deux figurants, ils s'en sortent ? | And your two extras, how are they doing?
 = parti
 Je fais mes adieux à tout le monde, et demain, je commence à l'usine. Il paraît que de temps en temps, on y perd un doigt. Un doigt, vous vous rendez compte ? Jamais ces dames ne m'auraient laissé perdre quelque chose tout seul. | I'm saying goodbye to everybody, and tomorrow I start at the factory. They say people lose a finger there now and then. A finger, can you imagine? Those ladies would never have let me lose anything all by myself.
 ? {&CAISSV=5} Ils m'ont repris la couverture, et puis les bottes, pour le sucre. J'ai demandé si je pouvais au moins goûter, vu que j'avais payé. | They took back my blanket, and then my boots, over the sugar. I asked if I could at least have a taste, seeing as I'd paid for it.
 - . {} Bonne chance, Barnabé. | Good luck, Barnabé.
-- . {} Gardez vos dix doigts, si vous pouvez. | Keep all ten of them, if you can.
+- . {&CAISSV!=5} Gardez vos dix doigts, si vous pouvez. | Keep all ten of them, if you can.
 + accueil
 - ton_moi {} [Lui serrer la main, simplement.] | [Just shake his hand.]
 - ton_piece {c>=5; caps -5} [Lui donner cinq dollars, avec un regard triste.] | [Give him five dollars, with a sad look.]

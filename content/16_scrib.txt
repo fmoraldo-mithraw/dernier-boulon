@@ -27,7 +27,7 @@ Vous voulez dire une arme qui enlève aux gens l'envie de se battre ? Mais c'est
 - . {} Il aurait moins chaud sans. | He'd be less hot without it.
 = doute
 J'y ai cru, jusqu'au jour où on m'a envoyé creuser à Bonne-Entente. La Confrérie enseigne que c'est la technologie qui tue les hommes. J'ai trouvé soixante et un corps, là-bas, et pas la moindre technologie. Seulement un formulaire, rempli correctement. | I believed in it, until the day I was sent to dig at Harmony. The Brotherhood teaches that technology is what kills people. I found sixty-one bodies there, and not the least bit of technology. Only a form, correctly filled in.
-- conseil {&CHERCH=1; $BOS<3} Et si vos paladins rentraient chez eux avec autre chose que cet abri ? | What if your paladins went home with something other than that Vault?
+- conseil {&CHERCH=1; $BOS<3; x(global_var(694) != 5)} Et si vos paladins rentraient chez eux avec autre chose que cet abri ? | What if your paladins went home with something other than that Vault?
 - retour {} Vous devriez noter ça quelque part. | You ought to write that down somewhere.
 = conseil {&APPAT=0?1}
 Ca pourrait marcher. Durance ne lit jamais rien. Si vous lui apportez une caisse sous scellés, avec un logo de Vault-Tec et un mot compliqué écrit dessus, il rentrera au bunker le plus heureux des hommes. Et moi, je pourrai peut-être enfin dormir. | That might work. Durance never reads anything. If you bring him a sealed crate, with a Vault-Tec logo and a complicated word written on it, he'll go home to the bunker the happiest of men. And maybe I'll finally be able to sleep.
@@ -39,6 +39,7 @@ Moi, j'ai compris au bout d'une heure que nous étions enfermés et qu'on nous �
 - . {} Continuez d'écrire, alors. | Keep writing, then.
 = site6_sort
 Pour aller où ? Ca fait vingt ans que j'écris des inventaires que personne n'ouvre. Ici, la dirigeante me lit. L'autre jour, elle m'a même renvoyé une page avec un mot dans la marge, de sa main. Elle avait écrit : "Bien." | To go where? I've been writing inventories nobody opens for twenty years. Here, the Overseer reads me. The other day she even sent me back a page with a word in the margin, in her own hand. She'd written: "Good."
+? {$PROG=16} Pour aller où ? Ca fait vingt ans que j'écris des inventaires que personne n'ouvre. Ici, la dirigeante me lisait. Elle m'avait même renvoyé une page, avec un mot dans la marge : "Bien." Depuis quelque temps, plus rien ne revient. J'écris quand même, au cas où. | Go where? I've been writing inventories nobody opens for twenty years. Here, the Overseer used to read me. She even sent one page back, with a word in the margin: "Good." For some time now, nothing has come back. I write anyway, just in case.
 - . {} Bien. | Good.
 = fini
 La mission est accomplie, à ce qu'on m'a dit. Dans le rapport, j'ai donc écrit "accomplie", et j'ai laissé un blanc à côté. Je me dis que quelqu'un voudra peut-être ajouter quelque chose, un jour. | I've been told the mission is accomplished. So in the report I wrote "accomplished," and I left a blank next to it. I tell myself that somebody may want to add something, someday.
@@ -52,6 +53,7 @@ Durance est mort. Dans le rapport, j'avais d'abord écrit "victime d'un civil". 
 - . {} [Ne rien répondre.] | [Say nothing.]
 = libre
 Maintenant, je copie, et c'est permis ! Je fais trois exemplaires de tout : un pour nous, un pour le Tribut, et un pour n'importe qui, du moment qu'il passe par ici. Au premier, Mélisande a pleuré. Au troisième, elle corrigeait déjà mes accents. | I'm copying now, and it's allowed! I make three copies of everything: one for us, one for Tribute, and one for anybody at all, as long as they come by here. At the first one, Mélisande cried. By the third, she was already correcting my accents.
+? {x(global_var(694) == 5)} Je copie toujours, en trois exemplaires. Le premier était pour nous, et il n'y a plus personne pour le lire. Mélisande corrigeait mes accents. Maintenant, je les laisse faux, à l'endroit où elle les aurait corrigés. | I'm still copying, three copies of each. The first was for us, and there's nobody left to read it. Mélisande used to correct my accents. Now I leave them wrong, where she would have corrected them.
 - . {} Gardez-m'en un. | Save one for me.
 - . {} Et l'original, vous le mettez sous clé ? | And the original, do you lock it up?
 = lire

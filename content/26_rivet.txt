@@ -119,6 +119,7 @@ Toi, au moins, tu poses pas de questions. J'aime bien ça. Tiens, prends un bât
 - retour {iq 0} Miam ! | Yum!
 = achat
 Et voilà, bon appétit. Si tu tombes sur un bouton, tu me le rapportes, je les recouds. | There you go, enjoy. If you come across a button, bring it back to me, I sew them on again.
+? {$IGUA=5} Et voilà, bon appétit. Fais attention aux petits os. Avant, je disais aux boutons. | There you go, enjoy. Watch out for the little bones. I used to say the buttons.
 - retour {iq 0} Euh... D'accord. | Uh... All right.
 - . {} [Mâcher lentement.] | [Chew slowly.]
 = vault
@@ -251,8 +252,8 @@ Vous êtes toujours en vie ? Félicitations ! Moi aussi, comme vous voyez. Si un
 - clients {x(global_var($LITS) >= 1 or global_var($BILL) >= 1); $GOUL=2} Vos clients sont toujours en vie, à Neuf-Cents. | Your customers are still alive, in Nine Hundred.
 - vendait {} Vous vendiez des abris ? | You sold Vaults?
 - voisins {$GOUL=1} Vos voisins aimeraient que vous partiez. | Your neighbors would like you to leave.
-- abri {$PORTE>=2; $PROG!=12; $PROG!=14; $PROG!=15; $PROG!=16; $PROG!=19} L'Abri 47 est sous l'usine, et il est toujours habité. | Vault 47 is under the factory, and there are still people living in it.
-- ouvert {$PORTE>=2; $LITS!=2; x(global_var($PROG) == 12 or global_var($PROG) == 16)} L'Abri 47 est ouvert. N'importe qui peut y entrer. | Vault 47 is open. Anybody can walk in.
+- abri {x((global_var($ONCE) bwand 64) == 0); $PORTE>=2; $PROG!=12; $PROG!=14; $PROG!=15; $PROG!=16; $PROG!=19} L'Abri 47 est sous l'usine, et il est toujours habité. | Vault 47 is under the factory, and there are still people living in it.
+- ouvert {&OUVDIT=0; $PORTE>=2; $LITS!=2; x(global_var($PROG) == 12 or global_var($PROG) == 16)} L'Abri 47 est ouvert. N'importe qui peut y entrer. | Vault 47 is open. Anybody can walk in.
 - treize {x(critter_inven_obj(dude_obj, 0) == 0)} Mon grand-père avait une place à l'Abri 13. | My grandfather had a spot in Vault 13.
 - . {} Bonne continuation. | Carry on.
 = vendait
@@ -271,7 +272,7 @@ Toutes les semaines. Au début, ils me répondaient toujours la même chose : "V
 Il veut rajuster sa cravate, et elle lui reste dans la main. "Et ils sont combien ? Quarante-trois ? Encore ? Alors il n'y a eu aucun désistement. C'est un excellent produit, je l'ai toujours dit. J'aurais seulement voulu voir l'intérieur, une fois. Sur la brochure, il y avait une plante verte." | He tries to straighten his tie, and it comes off in his hand. "And how many are they? Forty-three? Still? Then nobody ever cancelled. It's an excellent product, I always said so. I'd only have liked to see the inside, once. In the brochure there was a potted plant."
 - . {} J'irai voir si elle y est encore, cette plante. | I'll go see if it's still there, that plant.
 - retour {} Vous pouvez être fier de votre produit. | You can be proud of your product.
-= ouvert {once 6 300}
+= ouvert {once 6 300; &OUVDIT:=1}
 A n'importe qui ? Même sans RECU ? Il s'assoit, sa serviette sur les genoux. "Mais alors, qu'est-ce que j'ai vendu, moi, pendant deux ans ?" | To anybody? Even without a RECEIPT? He sits down, his briefcase on his knees. "But then, what was it I was selling, for two whole years?"
 - retour {iq 0} Une très belle porte. | A very beautiful door.
 - retour {iq 0} Allez voir l'intérieur. Vous l'avez bien mérité. | Go and see the inside. You've earned it.

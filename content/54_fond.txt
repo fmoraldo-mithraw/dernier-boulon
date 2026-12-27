@@ -100,7 +100,8 @@ Il a les yeux ouverts, et il ne regarde plus rien. La place de la clé, à sa ce
 "Parce qu'une réponse, c'est une décision, et qu'une décision a toujours un responsable. Tant que je me tais, l'abri croit obéir au siège, et le siège n'a rien ordonné. Il y a eu cinquante-huit mille rapports, et vous ne trouverez pas une seule fois ma signature. Mes avocats en auraient pleuré de joie." | "Because an answer is a decision, and a decision always has somebody responsible for it. As long as I keep quiet, the Vault thinks it's obeying headquarters, and headquarters never ordered a thing. There have been fifty-eight thousand reports, and you won't find my signature once. My lawyers would have wept for joy."
 - arreter {} Il suffisait de leur dire d'arrêter. | All you had to do was tell them to stop.
 - enveloppe {&ECFINA=1} Vous m'avez pourtant envoyé une enveloppe. | You did send me an envelope, though.
-- encore {iq 0} Ils attendent votre réponse depuis cent soixante-quatre ans. | They've been waiting for your answer for a hundred and sixty-four years.
+- encore {iq 0; x(global_var($PROG) != 14 and global_var($PROG) != 19)} Ils attendent votre réponse depuis cent soixante-quatre ans. | They've been waiting for your answer for a hundred and sixty-four years.
+- encore {iq 0; x(global_var($PROG) == 14 or global_var($PROG) == 19)} Ils ont attendu votre réponse jusqu'au bout. | They waited for your answer to the very end.
 = enveloppe
 "Moi ? Jamais. Quand un dossier est complet, le tube accuse réception, et il convoque l'intéressé. C'est automatique, personne n'a eu à le décider. Le vôtre était complet. Je l'ai lu deux fois, ce qui est un compliment." | "Me? Never. When a file is complete, the tube acknowledges receipt and summons the party concerned. It's automatic, nobody had to decide it. Yours was complete. I read it twice, which is a compliment."
 - encore {iq 0} [Prendre le compliment.] | [Take the compliment.]

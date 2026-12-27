@@ -10,7 +10,7 @@ KNOWN=set(); note=collections.defaultdict(collections.Counter); shown=collection
 def read(t): KNOWN.update(words_of(t))
 s=s.replace("            nd=p.nodes[cur]\n","            nd=p.nodes[cur]; read(next((l[1][0] for l in nd['lines'] if l[0] and all(safe(st,w,p.name) for w in l[0] if is_cond(w)) and not any(w.startswith('iq ') for w in l[0])),nd['text'][0]))\n",1)
 s=s.replace("            r=random.choice(opts)\n","            for q in opts: judge(p,cur,q)\n            r=random.choice(opts); read(r['t'][0])\n",1)
-s=s.replace("    for _ in range(steps):\n        p=random.choice(list(npcs.values()))","    KNOWN.clear(); read(START)\n    for _ in range(steps):\n        p=random.choice(list(npcs.values()))",1)
+s=s.replace("    for _ in range(steps):\n        p=random.choice(WHO)","    KNOWN.clear(); read(START)\n    for _ in range(steps):\n        p=random.choice(WHO)",1)
 START="village usine mayor maire boutique arme arroyo tribu monde guerre"
 def safe(st,w,who):
     try: return cond(st,w,who)

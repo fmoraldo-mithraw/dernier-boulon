@@ -198,6 +198,8 @@ Elles l'ont corrigée ? "Quatre sur vingt, peut mieux faire" ? ... Attends, je c
 = partis {$PETI:=4; xp 200}
 Elles sont parties ? Enfin ! On va fêter ça ce soir ! ... Dis, maintenant que j'y pense, tu ne saurais pas qui va réparer les pompes ? Et la génératrice ? Et mes dents ? | They're gone? At last! We'll celebrate tonight! ... Say, now that I think of it, you wouldn't know who's going to fix the pumps? And the generator? And my teeth?
 - neuf2 {iq 0} Aucune idée. | I have no idea.
++ accueil,retour
+- arroyo {&ARRDIT=0; &ARRDIT:=1} Je viens d'Arroyo, au nord d'ici. | I'm from Arroyo, north of here.
 + ville
 - vallee {x(global_var(495) >= 1 or global_var(514) >= 1 or global_var(727) >= 1 or global_var(695) >= 1 or global_var(694) >= 1 or global_var(515) >= 2)} Et plus loin, dans la vallée, on raconte quoi ? | And farther off, in the valley, what are people saying?
 = lieux
@@ -246,7 +248,7 @@ Il la tient par un coin, comme un rat. "Moi aussi, j'en ai eu une. Elle disait s
 = abri
 Basile m'a raconté. Des gens enfermés depuis cent soixante ans, qui n'ont jamais rien pu acheter ! Tu te rends compte ? Quarante-trois clients, tous neufs, à deux pas de ma boutique ! Dis-moi, toi qui les as vus... ils chaussent du combien ? | Basile told me. People who've been locked up for a hundred and sixty years, and never got to buy anything! Can you imagine? Forty-three customers, all brand new, two steps from my store! Tell me, you've seen them... what shoe size do they take?
 ? {x(global_var($PROG) == 14 or global_var($PROG) == 19)} Quarante-trois clients à deux pas de ma boutique, et ils sont morts sans m'avoir rien acheté. Ne me regarde pas comme ça. J'avais commandé des chaussettes, moi. | Forty-three customers two steps from my store, and they died without buying a thing from me. Don't look at me like that. I'd ordered socks.
-- abri2 {$LEO=3; &LEOABR=1; $PROG!=14; $PROG!=19} C'est eux qui ont attiré Léo dans les galeries. | They're the ones who lured Léo into the tunnels.
+- abri2 {$LEO=3; &LEOABR=1; $PROG!=14; $PROG!=19; &LEODIT=0; &LEODIT:=1} C'est eux qui ont attiré Léo dans les galeries. | They're the ones who lured Léo into the tunnels.
 - abri_pied {$PROG!=14; $PROG!=19} Je n'ai pas regardé leurs pieds, Firmin. | I didn't look at their feet, Firmin.
 - retour {x(global_var($PROG) == 14 or global_var($PROG) == 19)} Tu les vendras à quelqu'un d'autre, tes chaussettes. | You'll sell your socks to somebody else.
 = abri_pied
@@ -302,8 +304,8 @@ Je dis que c'est bien écrit, et que ça ne change rien à ce qu'on lui a fait. 
 - retour {iq 0} C'est un début. | It's a start.
 = peinture
 De la peinture ? J'ai un seul pot, de l'enseigne qu'on n'a jamais repeinte. Il est jaune. Très jaune. Un client est resté devant une heure, et il est reparti en pleurant, alors je l'ai mis sous le comptoir. Cent cinquante dollars, et tu me rends le couvercle. | Paint? I've got just one can, from the sign we never got around to repainting. It's yellow. Very yellow. A customer stood in front of it for an hour and left in tears, so I put it under the counter. A hundred and fifty dollars, and you bring me back the lid.
-- . {c>=150; caps -150; &PIGMEN:=2} Je le prends. | I'll take it.
-- . {} C'est vrai qu'il est jaune. | It really is yellow.
+- retour {c>=150; caps -150; &PIGMEN:=2} Je le prends. | I'll take it.
+- retour {iq 0} C'est vrai qu'il est jaune. | It really is yellow.
 = encre {&ENCRE:=1; xp 150}
 De l'encre ? Le facteur, deux bouteilles par mois. Je lui ai demandé ce qu'il pouvait bien en faire, dans un village où personne n'écrit à personne, et il est devenu tout rouge. Il m'a aussi pris du papier, de deux couleurs différentes. Une pour les Pairs et une pour les Impairs, je suppose. | Ink? The postman, two bottles a month. I asked him what he could possibly do with it, in a village where nobody writes to anybody, and he turned bright red. He bought paper from me too, in two different colors. One for the Evens and one for the Odds, I suppose.
 - retour {iq 0} Un facteur qui rougit. Je retiens. | A postman who blushes. I'll remember that.
@@ -352,12 +354,13 @@ Ils ont rendu ma grand-mère malade, juste pour voir si je me mettrais à voler 
 - retour {iq 0} C'est à peu près ça, oui. | That's about it, yes.
 + aveu,attend,promis,sauve
 - caravanier {$FERDI=0} C'est qui, ce caravanier qui te donne des remèdes ? | Who is this trader who gives you remedies?
-- abri {$JOS>=1; $DIT>=1} C'est l'abri, sous l'usine, qui rendait Josette malade. | It was the Vault, under the plant, that was making Josette sick.
+- abri {$JOS>=1; $DIT>=1; &NINABR=0; &NINABR:=1} C'est l'abri, sous l'usine, qui a rendu Josette malade. | It was the Vault, under the plant, that made Josette sick.
 + sauve
 ? {&ECNINO=1; x((global_var($PROG) < 12 or global_var($PROG) == 13 or global_var($PROG) == 17 or global_var($PROG) == 18))} Ma grand-mère va très bien. Elle dort toute la nuit. C'est moi qui... Il tousse, longtemps, le poing devant la bouche, et il regarde s'il y a quelque chose dedans. C'est moi qui prends la suite, on dirait. Dis-lui rien. Elle croit que je fais semblant, pour l'embêter. | My grandma's doing great. She sleeps all night long. I'm the one who... He coughs, for a long time, with his fist in front of his mouth, and he checks whether there's anything in it. Looks like I'm next in line. Don't tell her. She thinks I'm pretending, just to tease her.
 ? {&ECNINO=1} J'ai arrêté de tousser, d'un coup, un matin. Comme si quelqu'un avait éteint quelque chose. Ma grand-mère dit que c'est sa soupe. | I stopped coughing, all at once, one morning. As if somebody had switched something off. My grandma says it was her soup.
 ? {x(global_var(514) == 4)} Ma grand-mère va mieux. ... Au Zéro, on a emmené deux personnes avec une corde, et il y en a qui disent que t'as été payé<^e> pour ça. Moi, j'ai volé un peu de cuivre pour soigner ma grand-mère, et j'en dormais plus. Je croyais que c'était grave. | My grandmother's better. ... At the Zero, two people got taken away with a rope, and there's folks saying you got paid for it. Me, I stole a little copper to get my grandmother treated, and I couldn't sleep for it. I thought that was serious.
 ? {x(global_var(515) == 2)} Ma grand-mère boit l'eau de la pompe des Rivets, maintenant qu'elle est gratuite. Elle se plaint qu'elle a un goût de boulon, mais elle le dit en souriant. Je crois que c'est le meilleur mois de ma vie. | My grandmother drinks the water from the pump in the Rivets, now that it's free. She complains it tastes of bolts, but she smiles when she says it. I think this is the best month of my life.
+? {$JOS!=3} Ma grand-mère va un peu mieux. Ce matin, elle a réussi à me crier dessus presque jusqu'au bout, avant que la toux la reprenne. C'était magnifique, j'en ai presque pleuré. | My grandma's a little better. This morning she managed to yell at me almost all the way through before the cough came back. It was beautiful, I nearly cried.
 + retour
 ? {x(global_var(515) == 4 and global_var($JOS) != 3)} Salut. Tu sais que l'eau est à deux dollars le seau, maintenant ? Moi, j'en gagne trois par jour. Ma grand-mère tousse, et ça donne soif, de tousser. Alors quand ça me prend aussi, je me retiens, pour qu'il lui en reste un peu plus. | Hey. Did you know water's two dollars a bucket now? I make three a day. My grandmother coughs, and coughing makes you thirsty. So when I get thirsty too, I hold off, so there's a little more left for her.
 +Josette
@@ -379,10 +382,11 @@ Juste pour voir ? Et il leur fallait un abri entier pour ça ? J'ai toussé, Nin
 - retour {} Ils n'ont pas pensé à demander. | They didn't think of asking.
 - . {} Reposez-vous, Josette. | Get some rest, Josette.
 + accueil,retour
-- abri {$JOS>=1; $DIT>=1} C'est l'abri qui vous faisait tousser, juste pour voir. | It was the Vault that was making you cough, just to see what would happen.
+- abri {$JOS>=1; $DIT>=1; &JOSABR=0; &JOSABR:=1} C'est l'abri qui vous a fait tousser, juste pour voir. | It was the Vault that made you cough, just to see what would happen.
 + retour
 ? {x(global_var(514) == 2)} Assieds-toi. J'ai un cousin au Zéro, et il m'a fait dire que là-bas, maintenant, ils mangent tous à la même table. Moi, ça fait quarante ans que je mange en face d'un mur. J'ai bien envie d'y aller. Tu crois qu'il leur reste une chaise qui tient debout ? | Sit down. I have a cousin at the Zero, and he sent word that they all eat at the same table over there now. Me, I've been eating across from a wall for forty years. I've half a mind to go. Do you think they have a chair left that stands up?
 ? {x(global_var(694) == 5)} Assieds-toi. Quand j'étais petite, des gens en armure sont venus prendre le poste de radio de mon père. Pour notre bien, disaient-ils. On me raconte maintenant qu'ils sont tous morts d'avoir mangé un ragoût. J'ai prié pour eux. Pas longtemps, mais j'ai prié. | Sit down. When I was little, people in armor came and took my father's radio. For our own good, they said. Now I'm told they're all dead from eating a stew. I prayed for them. Not for long, but I prayed.
+? {x(global_var($JOS) == 3); x(global_var(683) == 3)} Assieds-toi, les voisins m'ont prêté une chaise neuve. J'ai dormi toute la nuit sans tousser une seule fois, et c'est le silence qui m'a réveillée. J'aurais bien voulu que Nino entende ça. Alors j'ai toussé un petit peu, exprès, comme s'il était encore dans la pièce d'à côté. | Sit down, the neighbors lent me a new chair. I slept all night without coughing once, and it was the silence that woke me up. I'd have liked Nino to hear that. So I coughed a little bit, on purpose, as if he were still in the next room.
 ? {x(global_var($JOS) == 3)} Assieds-toi, Nino a trouvé une chaise neuve. J'ai dormi toute la nuit sans tousser une seule fois, et c'est le silence qui m'a réveillée. Alors j'ai toussé un petit peu, exprès, pour être sûre que c'était toujours moi. | Sit down, Nino found a new chair. I slept all night without coughing once, and it was the silence that woke me up. So I coughed a little bit, on purpose, to make sure I was still me.
 +Leo
 %

@@ -13,7 +13,7 @@ Enchanté ! Je suis Fulgence, le maire de Providence. Je coupe les rubans, je f�
 Je n'ai toujours pas retrouvé de bouton, et on a repoussé le vote pour me laisser chercher. En attendant, je salue les gens de profil, pour que ça ne se voie pas. Mais maintenant, ils me trouvent distant. | I still haven't found a button, and they've put off the vote to let me look. In the meantime I greet people in profile, so it won't show. But now they find me distant.
 % Il y a autre chose que je puisse faire pour vous ? Je peux aussi couper un ruban, si ça vous fait plaisir. | Is there anything else I can do for you? I can also cut a ribbon, if you'd enjoy that.
 + accueil,retour
-- quete_m {&OFFICE=1; &QUEMAI=0} L'offrande, pour Dame Félicité. 60 $. | The offering, for Sister Felicity. $60.
+- quete_m {x(not ((global_var($MANNE) >= 3 and ((game_time / 864000) - global_var($MANNEJ)) >= 2) or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)); &OFFICE=1; &QUEMAI=0} L'offrande, pour Dame Félicité. 60 $. | The offering, for Sister Felicity. $60.
 - mur {&MURPRO=0} Et si quelqu'un vous attaquait ? | What if somebody attacked you?
 - mur_ou {&MURPRO=1} Qu'est-ce qu'il reste à préparer, pour l'attaque ? | What's left to prepare for the attack?
 - mur_ok {&MURPRO=3} C'est fini. Ils ne reviendront pas. | It's over. They won't be back.
@@ -31,7 +31,8 @@ Je n'ai toujours pas retrouvé de bouton, et on a repoussé le vote pour me lais
 - piste {&MAIRE=1; &BOUTON=0} Et qui pourrait vous donner un bouton comme celui-là ? | And who could give you a button like that?
 - habille {&MAIRE=1; &COSTUM=1} Dame Félicité est d'accord pour élire le costume, sans vous. | Sister Felicity agrees to elect the suit, without you.
 - chantage {&MAIRE=1; &TROU=1} Lazare m'a parlé de la caisse, et du trou sous la poche. | Lazare told me about the crate, and about the hole under the pocket.
-- . {} Bonne chance pour le vote. | Good luck with the vote.
+- . {&MAIRE<2} Bonne chance pour le vote. | Good luck with the vote.
+- . {&MAIRE>=2} Je vous laisse, monsieur Fulgence. | I'll leave you to it, Mister Fulgence.
 = piste {&SUBOUT=0?1}
 Je ne connais qu'un homme qui ait les mêmes : Achille, à Vis-à-Vis. Il a un manteau d'officier avec six boutons. Six, lui qui déteste les nombres pairs ! Il ne s'en vante pas beaucoup. Sinon, voyez Dame Félicité, c'est elle qui décide de quoi j'ai l'air. Mais surtout, n'allez pas parler de ce costume à Lazare. Enfin, je n'ai pas dit Lazare. Oubliez Lazare. | I know only one man who has the same ones: Achille, in Loggerheads. He has an officer's coat with six buttons. Six, when he hates even numbers! He doesn't boast about it much. Otherwise, see Sister Felicity, she's the one who decides what I look like. But above all, don't go talking to Lazare about this suit. Well, I didn't say Lazare. Forget Lazare.
 - retour {} C'est noté : ne pas parler à Lazare. | Noted: don't talk to Lazare.
@@ -89,7 +90,7 @@ Je m'appelle Fulgence, et j'étais le maire de Providence. Mais un maire qui n'a
 - . {} Je vous souhaite bon courage. | I wish you luck.
 - . {} Moi, j'aurais applaudi le seau. | I would have applauded the bucket.
 = divorce {&RUBAN:=1; xp 200}
-"Les séparer ? C'est que je n'ai jamais fait que commencer des choses. J'ai même inauguré un pont que personne n'a construit." Il touche ses ciseaux, dans sa poche. "Tenez, prenez ce ruban. Qu'ils en tiennent chacun un bout, vous coupez au milieu, et vous dites : 'Je déclare ce mariage fermé.' C'est très beau, une chose qu'on ferme bien. On n'y pense jamais." | "Separate them? The thing is, all I've ever done is start things. I even inaugurated a bridge nobody ever built." He feels for the scissors in his pocket. "Here, take this ribbon. Have them each hold an end, you cut it in the middle, and you say: 'I declare this marriage closed.' It's a very beautiful thing, something that's been closed properly. Nobody ever thinks of it."
+"Les séparer ? C'est que je n'ai jamais fait que commencer des choses. J'ai même inauguré un pont que personne n'a construit." Il touche ses ciseaux, pendus à sa ceinture. "Tenez, prenez ce ruban. Qu'ils en tiennent chacun un bout, vous coupez au milieu, et vous dites : 'Je déclare ce mariage fermé.' C'est très beau, une chose qu'on ferme bien. On n'y pense jamais." | "Separate them? The thing is, all I've ever done is start things. I even inaugurated a bridge nobody ever built." He feels for the scissors hanging from his belt. "Here, take this ribbon. Have them each hold an end, you cut it in the middle, and you say: 'I declare this marriage closed.' It's a very beautiful thing, something that's been closed properly. Nobody ever thinks of it."
 - retour {iq 0} Merci beaucoup, monsieur Fulgence. | Thank you very much, Mister Fulgence.
 - . {iq 0} Je couperai bien droit. | I'll cut it nice and straight.
 = q1
@@ -98,6 +99,7 @@ Il manque juste au milieu, à la hauteur du ventre. Quand je parle, je vois bien
 - . {} Je vais y aller. | I'll be going.
 = quete_m
 "L'offrande ? Bien sûr !" Il tâte ses poches, et son visage se décompose. "Le costume n'a pas de poches. Elles sont cousues, c'est pour la ligne. Je n'ai jamais eu d'argent sur moi en dix-neuf ans. Personne ne me l'avait demandé." | "The offering? Of course!" He pats his pockets, and his face falls. "The suit has no pockets. They're sewn shut, it's better for the cut. I haven't had any money on me in nineteen years. Nobody ever asked."
+? {&MAIRE=3} "L'offrande ? Demandez plutôt au maire", dit-il en montrant la statue. Puis il se souvient. "Non, c'est vrai, la veste n'a pas de poches. Elles sont cousues, c'est pour la ligne. Je n'ai jamais eu d'argent sur moi en dix-neuf ans. Personne ne me l'avait demandé." | "The offering? Ask the mayor instead," he says, pointing at the statue. Then he remembers. "No, that's right, the jacket has no pockets. They're sewn shut, it's better for the cut. I haven't had any money on me in nineteen years. Nobody ever asked."
 - quete_m_ok {} Et dans ce tiroir, sous le grand bureau ? | What about that drawer, under the big desk?
 ~ quete_m_ok2/quete_m_non 10 -30 {} [Regarder toi-même dans le tiroir pendant qu'il cherche une poche.] | [Look in the drawer yourself while he hunts for a pocket.]
 - . {} Cousez-vous une poche. | Sew yourself a pocket.
@@ -121,7 +123,7 @@ Il va fermer le rideau. "Justement, j'ai reçu une lettre. Très bien écrite. D
 Il a fait une liste, avec des petites cases. "Des pièges sur la route, à l'ouest. Mes policiers, qui n'ont jamais tiré. Et la cloche de l'office, si Dame Félicité est d'accord, mais elle ne l'est jamais. Plus on en fait, moins il en arrivera jusqu'à mon bureau, si j'ai bien compris." | He has made a list, with little boxes. "Traps on the road, to the west. My policemen, who have never fired a shot. And the service bell, if Sister Felicity agrees, but she never does. The more we do, the fewer of them will reach my desk, if I understand correctly."
 ~ mur_piege/mur_rate 11 -30 {&MURPIE=0} [Poser les pièges sur la route.] | [Lay the traps on the road.]
 ~ mur_police/mur_rate2 14 -20 {&MURPOL=0} [Apprendre aux policiers par quel bout ça se tient.] | [Teach the policemen which end to hold.]
-- mur_cloche {&MURCLO=0; x(&OFFICE >= 3)} En tant que lect<eur^rice> de l'office, je prends la cloche. | As reader of the service, I'm taking the bell.
+- mur_cloche {&MURCLO=0; x(&OFFICE >= 3 and &OFFICE < 6)} En tant que lect<eur^rice> de l'office, je prends la cloche. | As reader of the service, I'm taking the bell.
 - mur_paie {c>=400; caps -400; &MURCLO=0} Et si on leur envoyait quatre cents dollars, plutôt que des balles ? | What if we sent them four hundred dollars instead of bullets?
 - mur_pret {&MURPRO=1; &MURPRE>=1} Providence est prête. On attend qui vous savez. | Providence is ready. We're waiting for you know who.
 - . {} Je reviens. | I'll be back.
@@ -148,13 +150,14 @@ L'argent part le soir même. La réponse arrive le lendemain, sur du beau papier
 - . {iq 0; &MURATT:=1} [Sortir.] | [Go outside.]
 = mur_ok {&MURPRO:=4; caps 500; xp 900; karma 10; rep PR 25}
 Il sort de sous le bureau, il époussette le costume, et il regarde par la fenêtre. "Il y a des gens couchés sur la route." Il cherche ses ciseaux. "Un mur. Il nous faut un mur. Ceux de la colline cherchent du travail, je crois ? On leur donnera une soupe, et ils pourront rester du bon côté. Enfin, de l'autre." | He comes out from under the desk, dusts off the suit, and looks out of the window. "There are people lying on the road." He looks for his scissors. "A wall. We need a wall. The people on the hill are looking for work, I believe? We'll give them soup, and they can stay on the right side of it. Well, the other one."
+? {&MAIRE=3} Il sort de sous le bureau, il époussette sa chemise, et il regarde par la fenêtre. "Il y a des gens couchés sur la route." Il cherche ses ciseaux. "Un mur. Il nous faut un mur. Ceux de la colline cherchent du travail, je crois ? On leur donnera une soupe, et ils pourront rester du bon côté. Enfin, de l'autre." | He comes out from under the desk, dusts off his shirt, and looks out of the window. "There are people lying on the road." He looks for his scissors. "A wall. We need a wall. The people on the hill are looking for work, I believe? We'll give them soup, and they can stay on the right side of it. Well, the other one."
 - mur_juste {} Payez-les, et mettez la colline à l'intérieur. | Pay them, and put the hill on the inside.
 - . {iq 0; &MURFIN:=1} C'est votre village. | It's your village.
 = mur_juste {&MURFIN:=2; karma 10; rep NY 20}
 "A l'intérieur ? Avec nous ?" Il regarde la carte, il déplace le trait de crayon de trois centimètres, et il est tout surpris que ce soit si facile. | "On the inside? With us?" He looks at the map, moves the pencil line an inch, and is quite surprised that it's so easy.
 - . {iq 0} Voilà un beau ruban à couper. | Now there's a fine ribbon to cut.
 + mode,statue,complice,impair
-- quete_m {&OFFICE=1; &QUEMAI=0} L'offrande, pour Dame Félicité. 60 $. | The offering, for Sister Felicity. $60.
+- quete_m {x(not ((global_var($MANNE) >= 3 and ((game_time / 864000) - global_var($MANNEJ)) >= 2) or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)); &OFFICE=1; &QUEMAI=0} L'offrande, pour Dame Félicité. 60 $. | The offering, for Sister Felicity. $60.
 - mur {&MURPRO=0} Et si quelqu'un vous attaquait ? | What if somebody attacked you?
 - mur_ou {&MURPRO=1} Qu'est-ce qu'il reste à préparer, pour l'attaque ? | What's left to prepare for the attack?
 - mur_ok {&MURPRO=3} C'est fini. Ils ne reviendront pas. | It's over. They won't be back.

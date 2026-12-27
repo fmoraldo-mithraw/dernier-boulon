@@ -9,7 +9,7 @@ def safe(st,w,who):
     except Exception: return False
 def seen_(p,cur,nd,st):
     VIS[(p.name,cur)]+=1; v=next((k for k,l in enumerate(nd['lines']) if l[0] and all(safe(st,w,p.name) for w in l[0] if is_cond(w)) and not any(w.startswith('iq ') for w in l[0])),-1); VAR[(p.name,cur,v)]+=1
-s=s.replace("            nd=p.nodes[cur]\n","            nd=p.nodes[cur]; seen_(p,cur,nd,st)\n",1).replace("            r=random.choice(opts)\n","            for q in opts: OFF[(q['file'],q['line'],p.name,cur,q['t'][0])]+=1\n            r=random.choice(opts)\n",1).replace("    return got\n","    END.append(dict({k:v for k,v in st.items() if isinstance(v,(int,bool))},pas=steps)); return got\n",1)
+s=s.replace("            if depth==14: break\n","            seen_(p,cur,nd,st)\n            if depth==14: break\n",1).replace("STUCK={}; CROWD=0","STUCK={}; CROWD=1",1).replace("            r=random.choice(opts)\n","            for q in opts: OFF[(q['file'],q['line'],p.name,cur,q['t'][0])]+=1\n            r=random.choice(opts)\n",1).replace("    return got\n","    END.append(dict({k:v for k,v in st.items() if isinstance(v,(int,bool))},pas=steps)); return got\n",1)
 exec(s)
 if len(A)>3 and A[2]=='un':
     t=time.time(); n=0

@@ -103,7 +103,7 @@ Il ne crie plus, mais il a gardé l'habitude de surveiller les tourelles. "Ce so
 - vivants_o {x(global_var($BOS) < 3 or global_var($BOS) == 5 or global_var($BOS) == 10)} Ils sont tous morts, en bas ? | Are they all dead down there?
 - . {} Je vous souhaite bon courage. | Good luck.
 = vivants_o {area $A_AV}
-"Tous ceux qui étaient à table." Il regarde ses mains. "Le paladin Durance et son scribe étaient partis en patrouille le matin. Ils sont revenus le mercredi, ils ont vu qui gardait la porte, et ils sont repartis sans un mot vers leur poste avancé. J'ai levé la main pour les saluer. L'habitude." | "Everyone who sat down to eat." He looks at his hands. "Paladin Durance and his scribe had left on patrol that morning. They came back on Wednesday, saw who was guarding the door, and left again without a word, toward their forward post. I raised my hand to wave at them. Habit."
+"Tous ceux qui étaient à table." Il regarde ses mains. "Le paladin Durance et son scribe étaient partis en patrouille le matin, et ils ne sont pas revenus. Un caravanier les a vus près de leur poste avancé. Ils appelaient dans une radio, et personne ne leur répondait. J'ai levé la main de leur côté, pour les saluer. L'habitude." | "Everyone who sat down to eat." He looks at his hands. "Paladin Durance and his scribe had left on patrol that morning, and they never came back. A caravan driver saw them near their forward post. They were calling on a radio, and nobody was answering. I raised my hand in their direction, to wave at them. Habit."
 - . {iq 0} Vous n'aviez plus à le faire. | You didn't have to anymore.
 = geckos
 "QUELLE EXCELLENTE IDEE !" Puis, plus bas : "Il nous reste les vieux, ceux que la Confrérie refuse. La viande est dure, mais c'est du vrai gecko. On pourrait vous en livrer vingt par mois, et en échange, il nous faudrait des clous et une chaise. La Confrérie a pris les nôtres. Elle a dit qu'on souriait mieux debout." | "WHAT A SPLENDID IDEA!" Then, lower: "We've still got the old ones, the ones the Brotherhood turns down. The meat's tough, but it's real gecko. We could deliver twenty a month, and in return we'd need some nails and a chair. The Brotherhood took ours. It said people smile better standing up."
@@ -178,6 +178,8 @@ Je suis Carmin, et c'est moi qui commande ici. Dans la première colonne, j'écr
 Je vous ai noté<^e> au crayon, dans mon carnet. Ca veut dire que je peux encore vous effacer. Alors, qu'est-ce que vous vouliez me dire ? | I've got you down in pencil, in my notebook. That means I can still rub you out. So, what did you want to tell me?
 ? {&COLONN=3} La troisième colonne est remplie. Tout ce qui devait passer est passé, par ici. Vous êtes à l'encre, maintenant. L'encre, ça ne se gomme pas, vous savez. Dans les deux sens. | The third column is full. Everything that was due to pass has passed, this way. You're in ink now. Ink doesn't rub out, you know. That goes both ways.
 ? {&COLONN=4} J'ai envoyé trois hommes attendre une caravane, mardi, au bon endroit. Il y avait des armures. Trois lignes que j'ai dû barrer. Je refais mes calculs depuis ce matin, et je tombe toujours sur la même réponse : c'était de la malchance. Je n'aime pas cette réponse. | I sent three men to wait for a caravan, on Tuesday, in the right place. There were suits of armor. Three lines I had to cross out. I've been redoing my sums since this morning, and I keep getting the same answer: bad luck. I don't like that answer.
+? {&COLONN=5} J'ai une ligne vide, à votre nom. Je l'ai gommée, mais on voit encore la trace. Qu'est-ce que vous vouliez me dire ? | I have an empty line where your name was. I rubbed it out, but you can still see the mark. What did you want to tell me?
+? {&PREUVE=2} Je vous ai à l'encre, maintenant. Il reste une case vide, à côté de votre nom. Qu'est-ce que vous vouliez me dire ? | I have you down in ink now. There's one empty box next to your name. What did you want to tell me?
 % C'est noté. Quoi d'autre ? | It's written down. What else?
 + accueil,retour
 - colonne {&COLONN=0; &RELAIS=1} Vos deux colonnes, elles tombent toujours juste ? | Do your two columns always add up?
@@ -185,7 +187,7 @@ Je vous ai noté<^e> au crayon, dans mon carnet. Ca veut dire que je peux encore
 - otage {&RANCON=1; &COLONN!=3} Vous gardez un jeune homme, Rémi. | You're holding a young man, Rémi.
 - orphelin {&RANCON=1; &COLONN=3} Le père de Rémi est mort. Qui paie, maintenant ? | Rémi's father is dead. Who pays now?
 - ecritures {} Où est-ce que vous avez appris à tenir des comptes ? | Where did you learn to keep books?
-- dette {$PRUD=2; &RELAIS=1} Les Imprévus ont 900 $ d'impayés. Vous rachetez les dettes ? | The Contingencies are owed nine hundred dollars. Do you buy debts?
+- dette {x(global_var($PROG) < 12 or global_var($PROG) == 13 or global_var($PROG) == 17 or global_var($PROG) == 18); $PRUD=2; &RELAIS=1} Les Imprévus ont 900 $ d'impayés. Vous rachetez les dettes ? | The Contingencies are owed nine hundred dollars. Do you buy debts?
 - combat {&DEMREL=1} C'est le Tribut qui m'envoie. C'était votre dernière caravane. | It's Tribute that sent me. That was your last caravan.
 - combat {&DEMREL=0} Vous avez pillé votre dernière caravane. | You've robbed your last caravan.
 ~ peage/peage_non 15 0 {$PRUD>=1; &RELAIS=1} Au nord, des pillards tiennent un péage, et donnent des reçus. | Up north some raiders run a tollhouse, and they hand out receipts.
@@ -198,8 +200,11 @@ Je vous ai noté<^e> au crayon, dans mon carnet. Ca veut dire que je peux encore
 - . {} Rien, finalement. Gardez votre gomme. | Nothing, after all. Keep your eraser.
 = combat
 "C'est dommage. Vous avez de très bonnes bottes, et elles sont exactement à ma taille. Je m'étais pourtant promis de vous laisser repartir avec." Autour de vous, les conversations se sont arrêtées. "Je vous ai seulement écrit<^e> au crayon, vous savez. Il est encore temps de gommer." | "Pity. Those are very good boots, and exactly my size. And I'd promised myself I'd let you leave in them." Around you, the talking has stopped. "I only have you down in pencil, you know. There's still time to rub it out."
-- . {hostile; fight} Ecrivez-le à l'encre. [Se battre contre tout le camp.] | Write it in ink. [Fight the whole camp.]
-- retour {iq 0} Gommez. Je voulais voir si vous aviez peur. | Rub it out. I wanted to see if you'd be scared.
+? {x(&COLONN == 3 or &COLONN == 4 or &PREUVE == 2)} "C'est dommage. Vous avez de très bonnes bottes, et elles sont exactement à ma taille." Autour de vous, les conversations se sont arrêtées. "Je vous avais passé<^e> à l'encre. Ca ne se gomme pas, mais je peux encore faire semblant de n'avoir rien entendu." | "Pity. Those are very good boots, and exactly my size." Around you, the talking has stopped. "I had you down in ink. That doesn't rub out, but I can still pretend I didn't hear you."
+- . {x(not (&COLONN == 3 or &COLONN == 4 or &PREUVE == 2)); hostile; fight} Ecrivez-le à l'encre. [Se battre contre tout le camp.] | Write it in ink. [Fight the whole camp.]
+- . {x(&COLONN == 3 or &COLONN == 4 or &PREUVE == 2); hostile; fight} Alors barrez-moi. [Se battre contre tout le camp.] | Then cross me out. [Fight the whole camp.]
+- retour {x(not (&COLONN == 3 or &COLONN == 4 or &PREUVE == 2)); iq 0} Gommez. Je voulais voir si vous aviez peur. | Rub it out. I wanted to see if you'd be scared.
+- retour {iq 0; x(&COLONN == 3 or &COLONN == 4 or &PREUVE == 2)} Faites semblant. Je voulais voir si vous aviez peur. | Pretend, then. I wanted to see if you were scared.
 - . {iq 0} [Partir sans lui tourner le dos.] | [Leave without turning your back on him.]
 = peage {&RELAIS:=3; xp 500}
 "Des reçus ? Vous voulez dire qu'il y a des pillards, là-bas, qui tiennent une caisse, avec de la monnaie dedans, au même endroit tous les jours ?" Il referme son carnet, et c'est la première fois qu'il sourit. "Les gars ! On lève le camp. On va leur apprendre le métier, ou alors le leur prendre." | "Receipts? You mean there are raiders over there who keep a till, with change in it, in the same spot every day?" He shuts his notebook, and for the first time he smiles. "Boys! We're breaking camp. We're going to teach them the trade, or else take it off their hands."
@@ -217,6 +222,7 @@ Il y a quatre tourelles et des super-armures. J'ai essayé en 2238, et j'y ai la
 Je ne m'allie avec personne sur parole. Apportez-moi deux super-armures. Ou alors, nettoyez leur poste avancé, sur la route des caravanes : il y a là deux paladins et un initié, très bien armés. Quelqu'un qui a tué des paladins ne retourne pas leur raconter mes projets. | I don't ally with anybody on their word. Bring me two suits of power armor. Or else clean out their forward post, on the caravan road: there are two paladins and an initiate there, very well armed. Somebody who's killed paladins doesn't go back and tell them my plans.
 - . {} Vous aurez votre preuve. | You'll have your proof.
 - retour {} C'est cher payé, pour une idée. | That's a lot, for an idea.
+- preuve {&AVANT>=3} Votre poste avancé est déjà vide. Je m'en suis occupé<^e>. | Your forward post is already empty. I took care of it.
 = bunker2
 Je veux deux super-armures, ou que le poste avancé soit vide. C'est ce que j'ai écrit l'autre jour, et je n'ai rien changé. Mes hommes, eux, changent d'avis tous les matins. C'est pour ça que c'est moi qui ai le carnet. | I want two suits of power armor, or that forward post empty. That's what I wrote down the other day, and I haven't changed a thing. My men change their minds every morning. That's why I'm the one with the notebook.
 - preuve {i3>=2; take 3 2} Voilà deux super-armures. [Les poser devant lui.] | Here are two suits of power armor.

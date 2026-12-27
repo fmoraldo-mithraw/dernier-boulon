@@ -10,11 +10,15 @@ def suites(raw):   # comme Dsl.Suites : "% phrase" donne le noeud "suite", ou me
         b=a+1
         while b<len(raw) and not re.match(r'@|\+[A-Z]',raw[b]): b+=1
         has=any(s.startswith('%') for s in raw[a:b])
-        for i in range(a,b):
-            s=raw[i].rstrip()
+        i=a-1
+        while i+1<b:
+            i+=1; s=raw[i].rstrip()
             if not has: o.append((i+1,s)); continue
             if s=='%': continue
-            if s.startswith('%'): o+=[(i+1,'= suite'),(i+1,s[1:].strip()),(i+1,'+ retour,suite')]; continue
+            if s.startswith('%'):
+                o+=[(i+1,'= suite'),(i+1,s[1:].strip())]
+                while i+1<b and raw[i+1].startswith('?'): i+=1; o.append((i+1,raw[i].rstrip()))   # les variantes de la phrase de milieu
+                o.append((i+1,'+ retour,suite')); continue
             if s.startswith('+ '):
                 z=[q.strip() for q in s[2:].split(',')]
                 if 'retour' in z and 'suite' not in z: z.append('suite')
@@ -335,15 +339,51 @@ def world(st):
         if st.get(v,0): st['$'+INV.get(g,str(g))]=st[v]
     r=st.get('$SFRELAIS',0); st['$'+INV.get(694,'694')]=5 if r in(6,7) else 3 if r in(2,8) else 4 if r in(3,9) else 2 if r in(4,5,10,11) else 1 if r else 0
     if st.get('$SFCORDES',0)==4: st['$'+INV.get(514,'514')]=4
+    g=lambda k:st.get(k,0); F=lambda v,n,q: st.__setitem__('$SF'+v,n) if now(q) else None
+    dead=g('$SFRELAIS') in(6,7) or g('$SFRELAIS')>=10; runs=P<12 or P in(13,17,18)
+    if g('$SFSOUCHE')<2 and now(.03): st['$SFSOUCHE']=2                              # la moisissure ramassee dans la station
+    if g('$SFGRISAI')==1: F('PIGMEN',1,.1)                                           # les futs de pigment
+    if g('$SFCHASSE') in(1,2) and now(.15): st['$SFCHASSE']+=1                       # les deux hommes devant chez Pipo
+    if g('$SFKERMES')==4 and now(.05): st['$SFKERMES']=5
+    if g('$SFRANCON')==1: F('RANCON',5,.03)
+    if g('$SFMURPRO')==2: F('MURPRO',3,.1)
+    if g('$SFPATROU')==2: F('PATROU',3,.1)
+    if g('$SFBRAHMI')==2: F('BRAHMI',3,.1)
+    if g('$SFEMBUS')>=1: F('MORTS',2,.05)
+    if g('$TROI')<2 and now(.0006): st['$TROI']=5
+    if P in(12,14,15,16,19) and g('$LAZ') in(1,2): st['$LAZ']=6
+    if P in(11,14,15,16,19) or g('$BOS') in(3,8):
+        if g('$SFARTICL') in(2,4): st['$SFARTICL']={2:6,4:7}[g('$SFARTICL')]
+    if P in(11,12,14,15,16,19) and g('$SFSEPT') in(1,2): st['$SFSEPT']=5
+    if P in(14,19) and g('$SFARTICL')==1: st['$SFARTICL']=8
+    if g('$PORTE')>=2: F('FONDC',1,.004); F('FONDA',1,.004)
+    for k,w,n in (('NINO',g('$JOS')==3 and runs,7),('ODET',g('$CAGE')>=2 and g('$SFCORDES')!=4,6),('CORD',g('$TROI')==6,3),('COUV',g('$FILA') in(3,5) and g('$SFCOUBRU')!=1,7),('CABI',g('$SFCABINE')==3,5),('POMP',g('$SFSEAU')==2 and runs,8),
+      ('NAVE',g('$SFNAVETS')==1 and not dead,9),('COLI',g('$APPR')==3 and not dead,12),('FINA',P>=12,7),('KERM',1<=g('$SFKERMES')<4,16),('KEDB',g('$SFKERMES')==4 and g('$SFKERCIB')==1,5),('KEPR',g('$SFKERMES')==4 and g('$SFKERCIB')==2,5),('KEEG',g('$SFKERMES')==4 and g('$SFKERCIB')==3,5),
+      ('POST',g('$SFINSPEC')==4,1),('SOLE',g('$SFINSPEC')==4 and g('$SFINSOLE')!=1,3),('MENT',g('$SFPATROU') in(3,4) and g('$SFANSOIN')!=1,6),('MAIT',g('$SFRELIQU')==3,8),('MURE',g('$SFMURFIN')==1,6),('CARA',g('$SFCOLONN')==3,1),('ROUT',g('$SFCOLONN')==4,1),('BARN',g('$SFCAISSV') in(4,5),7)):   # src/Echo.cs
+        v='$SFEC'+k
+        if g(v)==0 and w: st[v]=st['day']+n+1
+        elif g(v)>1 and st['day']>=g(v) and w: st[v]=1
+# morts, partis ou caches selon l'histoire : on ne leur parle plus
+def absent(p,st):
+    g=lambda k:st.get(k,0); P=g('$PROG'); dead=g('$SFRELAIS') in(6,7) or g('$SFRELAIS')>=10
+    if p.kind=='vault': return P in(14,19) or g('$BOS') in(3,8) or p.name=='BOVASSE' and P==16 or p.name=='BOBRAND' and g('m4')>=1
+    if p.kind=='fort': return dead
+    if p.kind=='bos': return g('$BOS')==6 and p.name=='BOPALAD'
+    if p.name=='BOCARMI': return g('$SFRELAIS') in(2,8)
+    if p.name=='BODILON': return g('$SFARTICL') in(2,4) or g('$SFARTICL')>=6 or P in(14,19) or g('$BOS') in(3,8)
+    if p.name=='BOBEAUF': return g('$SFECODET')!=1
+    if p.name=='BOCASIM': return g('$SFCORDES')==3
+    if p.name=='BOTHEOB': return g('$SFECCARA')==1
+    return False
 # ceux qui s'en vont pour de bon
 GONE=dict(Leo=('$LEO',(2,3,4)),BOMALOR=('$CAGE',(2,3)),BOCOLIN=('$APPR',(3,)),BOBLAIS=('$GOUL',(3,5)),BOPOTEA=('$TROI',(2,3,4,6)),BOBRULE=('$SOLE',(4,)))
 WHERE=dict(vault=62,fort=67,iris=62,none=62)
 def play(seed,steps=400):
-    random.seed(seed); smart=random.random()>.12
+    random.seed(seed); WHO=list(npcs.values()); WHO=random.sample(WHO,random.choice((25,50,len(WHO)))) if CROWD else WHO; smart=random.random()>.12
     st={'b0':6,'b1':9,'day':50,'c':500,'area':61,'armor':random.choice((0,1)),'skill':random.choice((20,60,120)),'stat':random.choice((4,6,9)),'$RATS':random.choice((0,3)),'683':0,'0':random.choice((0,-400,800))}; st['$'+'683']=random.choice((0,0,3,4)); st['$'+'0']=st['0']; st['$LEO']=random.choice((0,3,3,4)); got=collections.Counter(); st['i81']=random.choice((0,3)); st['i40']=1; st['i125']=1
     for _ in range(steps):
-        p=random.choice(list(npcs.values())); world(st)
-        if p.kind=='vault' and st.get('$PROG',0)==14 or p.name.startswith('BOLIFT'): continue
+        p=random.choice(WHO); world(st)
+        if absent(p,st) or p.name.startswith('BOLIFT'): continue
         if p.kind in('vault','iris','none') and p.name not in('BOINTER','BOMANNE') and st.get('$PORTE',0)<2: continue
         if p.name in GONE and st.get(GONE[p.name][0],0) in GONE[p.name][1]: continue
         st['area']=random.choice((61,61,62,63,64,65,66,67,68,69,70,71)) if p.name=='BOIRIS' and st.get('party') else WHERE.get(p.kind,random.choice((61,63,64,65,66,68)))
@@ -369,7 +409,7 @@ def play(seed,steps=400):
                 if not is_cond(w): effect(st,w,p.name,(r['file'],r['line'],r['to']),got)
             cur=r['to'] if r['roll'] is None or random.random()<.5 else r['no']
     return got
-STUCK={}
+STUCK={}; CROWD=0   # CROWD=1 : peu de gens par partie, donc des histoires menees plus loin (enchaine.py)
 FREE={('03_vasse.txt','paye'),('09_gaspa.txt','des_gagne')}   # la paye de la semaine, et les des
 N=int(sys.argv[1]) if len(sys.argv)>1 else 1500; worst={}
 for s in range(N):

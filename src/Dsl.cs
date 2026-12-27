@@ -89,7 +89,7 @@ public static class Dsl {
    bool has=raw.Skip(a).Take(b-a).Any(s=>s.StartsWith("%"));
    for(int i=a;i<b;i++){ string s=raw[i].TrimEnd(); if(!has){ o.Add((i+1,s)); continue; }
     if(s=="%") continue;
-    if(s.StartsWith("%")){ o.Add((i+1,"= suite")); o.Add((i+1,s.Substring(1).Trim())); o.Add((i+1,"+ retour,suite")); continue; }
+    if(s.StartsWith("%")){ o.Add((i+1,"= suite")); o.Add((i+1,s.Substring(1).Trim())); while(i+1<b&&raw[i+1].StartsWith("?")){ i++; o.Add((i+1,raw[i].TrimEnd())); } o.Add((i+1,"+ retour,suite")); continue; }
     if(s.StartsWith("+ ")){ var z=s.Substring(2).Split(',').Select(q=>q.Trim()).ToList(); if(z.Contains("retour")&&!z.Contains("suite")) z.Add("suite"); o.Add((i+1,"+ "+string.Join(",",z.Select(q=>q=="retour!"?"retour":q)))); continue; }
     if(s.StartsWith("- ")||s.StartsWith("~ ")) s=Regex.Replace(s,@"^([-~] )(\w+/)?retour(?=[ /])",m=>m.Groups[1].Value+m.Groups[2].Value+"suite");
     o.Add((i+1,s)); }

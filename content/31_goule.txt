@@ -260,8 +260,9 @@ Il enlève son chapeau, et une mèche part avec. "Vraiment ? Et alors, est-ce qu
 - retour {iq 0} Enchanté<^e>, Edouard. | Pleased to meet you, Edward.
 = ment
 "Vous avez retrouvé sa famille ?" Il enlève son chapeau, et une mèche part avec. "Est-ce qu'ils savent ce qui s'est passé, ce jour-là ? Est-ce qu'elle leur en avait parlé ?" | "You found her family?" He takes off his hat, and a lock of hair comes with it. "Do they know what happened, that day? Did she ever tell them?"
-- douceur {$BILL:=4; xp 300; karma 15; rep NC 10} Oui, monsieur. Ils parlaient encore de vous. | Yes, sir. They still talked about you.
-- vide {$BILL:=3; xp 300} Je suis désolé<^e>, il n'y a plus personne à qui le demander. | I'm sorry, there's nobody left to ask.
+- douceur2 {$BILL:=4; xp 300; karma 15; rep NC 10} Oui, monsieur. Ils parlaient encore de vous. | Yes, sir. They still talked about you.
+- vide {x(global_var($PROG) == 11 or global_var($PROG) >= 14 and global_var($PROG) <= 16 or global_var($PROG) == 19); $BILL:=3; xp 300} Je suis désolé<^e>, il n'y a plus personne à qui le demander. | I'm sorry, there's nobody left to ask.
+- retour {iq 0} Pas encore, monsieur. Je cherche toujours. | Not yet, sir. I'm still looking.
 = vide
 Il n'y a plus personne ? ... Alors, je suis le seul au monde à savoir ce que j'ai fait. C'est lourd à porter tout seul, une bonne action. | There's nobody left? ... Then I'm the only one in the world who knows what I did. A good deed is a heavy thing to carry all alone.
 - retour {iq 0} On est deux à le savoir, maintenant. | There are two of us who know, now.
@@ -290,3 +291,6 @@ L'abri est ouvert, et on m'y a offert le lit numéro quarante-trois. J'y suis al
 J'allais acheter du lait. J'avais laissé la radio allumée pour le chien, parce qu'il n'aimait pas le silence. J'ai vu des gens courir, j'ai cru à une promotion, et je me suis mis dans la file. J'ai gardé la liste des courses très longtemps : du lait, des allumettes, une surprise pour Anne. Je n'ai jamais su ce que ça aurait été, la surprise. Je la cherche encore, dans les magasins. | I was going to buy some milk. I'd left the radio on for the dog, because he didn't like silence. I saw people running, I thought there was a sale on, and I got in line. I kept the shopping list for a very long time: milk, matches, a surprise for Anne. I never found out what it would have been, that surprise. I'm still looking for it, in the stores.
 - retour {} Je suis sûr<^e> qu'elle l'aurait aimée. | I'm sure she would have loved it.
 - . {} Après vous, monsieur. | After you.
+= douceur2
+"Encore de moi..." Il hoche la tête si longtemps que quelque chose en tombe, et il le ramasse sans y penser. "Alors elle leur avait raconté. Elle avait l'air de quelqu'un de bien. Merci, vraiment. Et maintenant, après vous, je vous en prie." | "Still about me..." He nods for so long that something falls off, and he picks it up without thinking. "Then she did tell them. She looked like a decent person. Thank you, truly. And now, after you, please."
+- retour {iq 0} [Passer devant lui.] | [Go first.]

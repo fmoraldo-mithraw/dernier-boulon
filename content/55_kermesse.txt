@@ -46,10 +46,10 @@ Elle te demande de le répéter. Puis elle te demande qui l'a vu, et combien ils
 - dix {&SUZDIX<2} Alors écoutez-moi. Je suis trois personnes, et vous êtes à dix. | Then listen to me. I count as three people, and you're at ten.
 - fini {iq 0} Je vais les trouver. | I'm going to find them.
 = dix {karma 15; xp 300; rep DB 3; &SUZDIX:=2}
-Elle regarde ses doigts, et elle en lève trois de plus, un par un, comme s'ils étaient lourds. "Dix", dit-elle. Elle s'assoit par terre. Elle ne pleure pas, elle dort, assise, en une seconde, et quelqu'un sort d'une maison avec une couverture. | She looks at her fingers, and raises three more, one at a time, as if they were heavy. "Ten," she says. She sits down on the ground. She isn't crying, she's asleep, sitting up, in one second, and somebody comes out of a house with a blanket.
+Elle regarde ses doigts, et elle les lève tous, un par un, comme s'ils étaient lourds. "Dix", dit-elle. Elle s'assoit par terre. Elle ne pleure pas, elle dort, assise, en une seconde, et quelqu'un sort d'une maison avec une couverture. | She looks at her fingers, and raises them all, one at a time, as if they were heavy. "Ten," she says. She sits down on the ground. She isn't crying, she's asleep, sitting up, in one second, and somebody comes out of a house with a blanket.
 - . {iq 0} [Marcher sans faire de bruit.] | [Walk away without a sound.]
 = coupe
-"Si vous n'écoutez pas la fin, ça ne compte pas", dit-elle très vite. "Il a bien insisté là-dessus. Il faut la fin." | "If you don't listen to the end, it doesn't count," she says very quickly. "He was very clear about that. You need the ending."
+"Si vous n'écoutez pas la fin, ça ne compte pas", dit-elle très vite. "Il a bien insisté là-dessus. Il faut la fin." Elle serre un papier plié dans son poing. | "If you don't listen to the end, it doesn't count," she says very quickly. "He was very clear about that. You need the ending." She's clutching a folded piece of paper in her fist.
 - recit3 {} D'accord. La fin. | All right. The ending.
 ~ menace/coupe2 14 -10 {} Donnez-moi ce que vous avez dans la main, et je vous promets qu'ils ne reviendront pas. | Give me what's in your hand, and I promise they won't come back.
 - . {iq 0} [Partir quand même.] | [Leave anyway.]
@@ -65,7 +65,9 @@ Elle ouvre la main. C'est un morceau d'affiche, plié en huit, avec un bout de c
 Suzon te fait un petit signe. Elle ne compte plus. | Suzon gives you a little wave. She isn't counting anymore.
 ? {&KERMES>=5} "On m'a dit, pour la Kermesse", dit Suzon. "Je l'ai raconté à onze personnes, celle-là. Personne ne m'avait obligée." | "They told me about the Funfair," says Suzon. "I told that one to eleven people. Nobody made me."
 ? {&KERMES=4} Elle voit l'affiche neuve qui dépasse de ta poche, et elle recule. "Pile", dit-elle tout bas. "C'était pile." | She sees the new poster sticking out of your pocket, and she backs away. "Heads," she says very quietly. "It was heads."
+? {&SUZDIX=1; &KERMES<4} Suzon te fait un petit signe, et elle recompte aussitôt ses doigts. Elle n'est pas encore arrivée à dix. | Suzon gives you a little wave, and goes right back to counting her fingers. She hasn't made it to ten yet.
 - pistes {&KERPIS=0; &KERMES<4} Où sont les trois autres morceaux de l'affiche ? | Where are the other three pieces of the poster?
+- dix {&SUZDIX=1; &KERMES<4} Comptez-moi pour trois personnes. Vous êtes à dix. C'est fini, Suzon. | Count me as three people. You're at ten. It's over, Suzon.
 - . {} Au revoir, Suzon. | Goodbye, Suzon.
 
 @ BOPIPOO | Pipo | Pipo | Vous êtes avec eux ! | You're with them! | town | Pipo | Pipo
@@ -88,16 +90,19 @@ Suzon te fait un petit signe. Elle ne compte plus. | Suzon gives you a little wa
 - . {} Je n'ai rien dit. | I never said a word.
 = qui
 "D'une troupe. J'ai travaillé avec des forains, et je suis parti sans dire au revoir. Ils sont très attachés aux adieux." Il cache sa main abîmée sous la table. | "A troupe. I worked with some fairground people, and I left without saying goodbye. They're very attached to farewells." He hides his bad hand under the table.
-- pipo {} La Kermesse ? | The Funfair?
+- pipo {x(&AFFA == 2 or &KERPIS == 1 or &AFFC == 2 or &AFFD == 3)} La Kermesse ? | The Funfair?
+- pipo {x(not (&AFFA == 2 or &KERPIS == 1 or &AFFC == 2 or &AFFD == 3))} Quelle troupe ? | What troupe?
 - retour {iq 0} [Commander quelque chose.] | [Order something.]
 = pipo {&AFFB=0?1}
 Il devient gris. "J'avais un numéro honnête, avant. Je lançais autour des gens. Un soir, Monsieur Loyal a parié que je ne saurais plus lancer autour si on me coupait deux doigts. Il a gagné son pari, et la fille s'appelait Rose. Le lendemain, il voulait que je recommence, parce que le public avait ri." | He turns gray. "I used to have an honest act. I threw around people. One night the Ringmaster bet that I couldn't throw around them anymore if they cut off two of my fingers. He won his bet, and the girl's name was Rose. The next day he wanted me to do it again, because the audience had laughed."
-- affiche {} Il me faut votre morceau de l'affiche. | I need your piece of the poster.
-- venger {} Je vais là-bas. Et je ne vais pas applaudir. | I'm going there. And I'm not going to applaud.
+- affiche {x(&AFFA == 2 or &KERPIS == 1 or &AFFC == 2 or &AFFD == 3)} Il me faut votre morceau de l'affiche. | I need your piece of the poster.
+- venger {x(&AFFA == 2 or &KERPIS == 1 or &AFFC == 2 or &AFFD == 3)} Je vais là-bas. Et je ne vais pas applaudir. | I'm going there. And I'm not going to applaud.
+- venger {x(not (&AFFA == 2 or &KERPIS == 1 or &AFFC == 2 or &AFFD == 3))} Et où est-ce qu'on les trouve, ces gens-là ? | And where do you find these people?
 - tueur {} Donc vous l'avez tuée. | So you killed her.
 = tueur
 "Oui", dit-il. Il attend, et comme tu ne dis rien, il continue. "Tout le monde me répond que ce n'est pas ma faute. Vous êtes la première personne qui me laisse finir ma phrase." | "Yes," he says. He waits, and since you don't say anything, he goes on. "Everybody tells me it isn't my fault. You're the first person to let me finish my sentence."
-- affiche {} Alors aidez-moi. Donnez-moi votre morceau de l'affiche. | Then help me. Give me your piece of the poster.
+- affiche {x(&AFFA == 2 or &KERPIS == 1 or &AFFC == 2 or &AFFD == 3)} Alors aidez-moi. Donnez-moi votre morceau de l'affiche. | Then help me. Give me your piece of the poster.
+- venger {x(not (&AFFA == 2 or &KERPIS == 1 or &AFFC == 2 or &AFFD == 3))} Et où est-ce qu'on les trouve, ces gens-là ? | And where do you find these people?
 - retour {iq 0} [Se taire encore un peu.] | [Stay quiet a little longer.]
 = venger
 "On ne va pas là-bas", dit-il. "On y est emmené. Il y a bien une carte, au dos de l'affiche, mais j'en ai un quart, et tant que je l'ai, je peux me dire que personne n'ira à cause de moi." | "You don't go there," he says. "You get taken. There's a map, on the back of the poster, but I've got a quarter of it, and as long as I do, I can tell myself nobody will go there because of me."
@@ -117,7 +122,7 @@ Il devient gris. "J'avais un numéro honnête, avant. Je lançais autour des gen
 "Vous ne les entendez pas rire ? Moi, je n'entends que ça", dit Pipo. | "Can't you hear them laughing? It's all I can hear," says Pipo.
 ? {&CHASSE>=3} "Je ne les entends plus rire", dit Pipo. Il écoute encore un peu, pour être sûr. Puis il pose sur la table un papier plié, et il retire sa main très vite. "Voilà. J'étais le quart avec les couteaux. Dites à Monsieur Loyal que j'ai raté mon dernier lancer exprès." | "I can't hear them laughing anymore," says Pipo. He listens a little longer, to be sure. Then he puts a folded paper on the table and pulls his hand back very fast. "There. I was the quarter with the knives. Tell the Ringmaster I missed my last throw on purpose."
 - prendre {&CHASSE>=3; cede; &AFFB:=2; xp 800; karma 10} [Prendre le papier.] | [Take the paper.]
-- . {&CHASSE<3} [Aller voir dehors.] | [Go and look outside.]
+- . {&CHASSE<3; &CHASSE=0?1} [Aller voir dehors.] | [Go and look outside.]
 = prendre
 "Il y a une chose que personne ne dit, sur leur colosse", ajoute Pipo. "Petit Paul. Il croit que les gens s'endorment. On lui a raconté que c'était le jeu, et il va les border, après. Si quelqu'un lui disait la vérité, je ne voudrais pas être assis au premier rang." | "There's something nobody says, about their colossus," Pipo adds. "Little Paul. He thinks people fall asleep. They told him that was the game, and he goes and tucks them in, afterward. If somebody told him the truth, I wouldn't want to be sitting in the front row."
 - . {iq 0; &SUPAUL:=1} Merci, Pipo. | Thank you, Pipo.
@@ -173,9 +178,10 @@ La Trompette te salue de loin, en marchant à reculons. | Trumpet waves at you f
 = accueil {&KERMES=0?1}
 "Bonjour, bonjour ! On est la fanfare. On passe toujours avant la Kermesse, pour voir si le public est bon. Celui-là est formidable : ils attendent quelqu'un depuis des mois, et ils ne savent même pas qui. Vous restez pour la répétition ?" | "Hello, hello! We're the band. We always come ahead of the Funfair, to see if the audience is any good. This one's wonderful: they've been waiting for somebody for months, and they don't even know who. Are you staying for the rehearsal?"
 - quoi {} Qu'est-ce que vous répétez ? | What are you rehearsing?
-- affiche {} J'ai vu un morceau de votre affiche. | I've seen a piece of your poster.
+- affiche {x(&AFFA == 2 or &AFFB == 2 or &AFFC >= 1)} J'ai vu un morceau de votre affiche. | I've seen a piece of your poster.
 ~ bluff/bluff_non 14 -25 {} Ils sont déjà malades de foi. Regardez-les. Vous allez les tuer, et ils vous diront merci. Personne ne rira. | They're already sick with faith. Look at them. You'll kill them, and they'll say thank you. Nobody's going to laugh.
 - ultimatum {} Vous allez ranger ce tambour et repartir. | You're going to put that drum away and leave.
+- . {iq 0} [Reculer sans les quitter des yeux. Ils ne commenceront pas sans toi.] | [Back away without taking your eyes off them. They won't start without you.]
 = quoi
 "Les chaises musicales. Il y a dix personnes et sept chaises, et quand la musique s'arrête, ceux qui sont debout restent couchés." Un des hommes rit, le tambour sur les genoux. Les fidèles se sont déjà alignés. Ils croient que c'est pour le Docteur. | "Musical chairs. There are ten people and seven chairs, and when the music stops, anybody still standing gets to lie down." One of the men laughs, with the drum on his knees. The faithful have already lined up. They think it's for the Doctor.
 - laisse {} Et si je vous laisse jouer ? | And if I let you play?
@@ -204,6 +210,7 @@ Elle regarde les fidèles. Une vieille dame lui sourit, et lui demande si elle p
 "Oh, un volontaire", dit la Trompette, et elle a l'air sincèrement contente. Les trois autres se lèvent. "Vous préférez jouer debout ou assis<^e> ?" | "Oh, a volunteer," says Trumpet, and she looks truly pleased. The other three get up. "Would you rather play standing up or sitting down?"
 - . {m3:=1} [Te battre.] | [Fight.]
 - laisse {iq 0} Attendez. Reparlons de cette chanson. | Wait. Let's talk about that song again.
+- . {iq 0} [Reculer sans les quitter des yeux. Ils ne commenceront pas sans toi.] | [Back away without taking your eyes off them. They won't start without you.]
 
 @ BOLOYAL | Monsieur Loyal | The Ringmaster | Et maintenant, le clou du spectacle ! | And now, the highlight of the show! | loyal | Monsieur Loyal | The Ringmaster
 ! Un homme très droit, en armure cirée, avec un lance-flammes en bandoulière et un noeud papillon. Il a un sourire de commerçant. | A very upright man in polished armor, with a flamethrower on his shoulder and a bow tie. He has a shopkeeper's smile.
@@ -219,7 +226,7 @@ Elle regarde les fidèles. Une vieille dame lui sourit, et lui demande si elle p
 = retour
 "Notre invité<^e> d'honneur !" Il s'incline, et toute la troupe applaudit. Ils applaudissent vraiment très bien. | "Our guest of honor!" He bows, and the whole troupe claps. They really do clap beautifully.
 % "Je suis tout à vous", dit Monsieur Loyal. "Façon de parler." | "I'm all yours," says the Ringmaster. "In a manner of speaking."
-- jeux {} Parlons des jeux. | Let's talk about the games.
+- jeux {x((&KLANCE == 0 and &KERLIB == 0) or &KPAUL == 0 or &KROULE == 0)} Parlons des jeux. | Let's talk about the games.
 - lot {&KERJEU>=2; &KERLOT=0} J'ai gagné deux fois. Je veux mon gros lot. | I've won twice. I want my grand prize.
 - pourquoi {&KERPQ=0} Pourquoi vous faites ça ? | Why do you do this?
 - fin {} C'est votre dernière représentation. | This is your last performance.
@@ -233,7 +240,7 @@ Elle regarde les fidèles. Une vieille dame lui sourit, et lui demande si elle p
 - retour {iq 0} [Retenir ça pour plus tard.] | [Save that for later.]
 = jeux
 "Au stand de tir, on lance un couteau vers quelqu'un : si vous coupez la corde, il est libre. Dans l'arène, il y a Petit Paul. Et ici, avec moi, il y a le barillet, pour les gens pressés." | "At the shooting stand, you throw a knife at somebody: if you cut the rope, they're free. In the arena, there's Little Paul. And right here, with me, there's the revolver, for people in a hurry."
-- couteau {&KLANCE=0} Le couteau. | The knife.
+- couteau {&KLANCE=0; &KERLIB=0} Le couteau. | The knife.
 - arene {&KPAUL=0} L'arène. | The arena.
 - barillet {&KROULE=0} Le barillet. | The revolver.
 - retour {iq 0} Je réfléchis. | Let me think.

@@ -13,7 +13,7 @@ Zéro est un nombre pair... Dites-moi, qui vous envoie, au juste ? | Zero is an 
 - . {} Zéro personne. | Zero people.
 = retour
 Vous revoilà. Je veux bien vous écouter, mais d'une seule oreille. Avec les deux, ça ferait un nombre pair. | You again. I'm willing to listen to you, but with one ear only. With both, that would make an even number.
-? {&ECMAIT=1} Le maître a brûlé. C'est un accident, tout le monde te le dira, des deux côtés, avec les mêmes mots. Il avait appris aux petits que un et un, ça fait deux. Un impair, plus un impair. Tu comprends ? Ils sont rentrés le raconter à table. | The teacher burned down. It was an accident, everybody will tell you so, on both sides, in the very same words. It had taught the little ones that one and one make two. An odd, plus an odd. You see? They came home and told it over dinner.
+? {&ECMAIT=1} Le maître a brûlé. C'est un accident, tout le monde vous le dira, des deux côtés, avec les mêmes mots. Il avait appris aux petits que un et un, ça fait deux. Un impair, plus un impair. Vous comprenez ? Ils sont rentrés le raconter à table. | The teacher burned down. It was an accident, everybody will tell you so, on both sides, in the very same words. It had taught the little ones that one and one make two. An odd, plus an odd. You see? They came home and told it over dinner.
 ? {&RELIQU=3} On a un maître d'école ! C'est un écran, il n'est ni pair ni impair, j'ai vérifié, il y a une prise mais on ne sait pas combien de trous. Les petits l'adorent. Ils comptent tout, maintenant. C'est fatigant. | We've got a schoolteacher! It's a screen, it's neither even nor odd, I checked, there's a plug but nobody knows how many prongs. The little ones love it. They count everything now. It's exhausting.
 ? {&CORDES=3} Casimir avait sept enfants. C'est un nombre impair, et il en était très fier. Je suis allé leur porter un gâteau, et une fois devant la porte, je n'ai pas su quoi leur dire. C'est très désagréable, de ne pas savoir quoi dire. | Casimir had seven children. That's an odd number, and he was very proud of it. I went to take them a cake, and once I was at the door, I didn't know what to say to them. It's very unpleasant, not knowing what to say.
 ? {&CORDES=2; &COMPTE=4} Un CHIEN a voté contre nous, au Zéro, et mes hommes sont rentrés sans personne. J'ai fait vérifier : il a quatre pattes. C'est donc un agent des Pairs. | A DOG voted against us at the Zero, and my men came home empty-handed. I had it checked: he has four legs. So he's an agent of the Evens.
@@ -32,7 +32,7 @@ Vous revoilà. Je veux bien vous écouter, mais d'une seule oreille. Avec les de
 + accueil,retour
 - lettre_i {$LETTRES=1; &INDACH=0} Vous aussi, vous recevez des lettres ? | Do you get letters too?
 + retour
-- pourquoi {$VIS<3; &SUPAIR=0} Qu'est-ce que vous reprochez aux Pairs, au juste ? | What do you have against the Evens, exactly?
+- pourquoi {$VIS<3; x(&SUPAIR == 0 or (&SUTABL == 1 and &QAFILL < 1) or &QAFILL == 2)} Qu'est-ce que vous reprochez aux Pairs, au juste ? | What do you have against the Evens, exactly?
 + accueil,retour
 - hortense {$VIS<3; &DITPUI=1} Hortense dit que c'est vous qui empoisonnez le puits. | Hortense says you're the ones who poison the well.
 - couple {$VIS<3; x(global_var($SEPA) == 1 or global_var($SEPA) == 2)} Zéphyrin quitte sa Paire, et il a besoin d'argent. | Zéphyrin is leaving his Even, and he needs money.
@@ -40,6 +40,7 @@ Vous revoilà. Je veux bien vous écouter, mais d'une seule oreille. Avec les de
 - idee {$VIS=1} On m'a parlé de votre idée. Elle est brillante. | I've been told about your idea. It's brilliant.
 - cage {$VIS<3; $CAGE=1} Des Impairs vendent des Pairs à un esclavagiste. | Some Odds are selling Evens to a slaver.
 - bouton {&SUBOUT=1; &MAIRE=1; &BOUTON=0} Il paraît que votre manteau a six boutons. | I hear your coat has six buttons.
+~ bouton_vol/bouton_pris 10 0 {&SUBOUT=1; &MAIRE=1; &BOUTON=0} [Lui couper un bouton sans rien dire.] | [Cut off one of his buttons without a word.]
 - . {} Je vais y aller. | I'll be going.
 = cage
 Des Impairs qui vendraient des Pairs ? C'est une calomnie. Nous en avons vendu une, et une seule. En vendre deux, ç'aurait été entrer dans leur jeu. | Odds selling Evens? That's slander. We sold one, and only one. Selling two would have been playing their game.
@@ -86,6 +87,7 @@ Tous ensemble... Une haine beaucoup plus grande que nous ! Oui, c'est bien de mo
 = union
 Nous avons gardé la barrière entre les deux côtés, au cas où. Mais nous y avons mis des fleurs, autant chez les Pairs que chez les Impairs. Enfin, presque autant. Il y en a une de plus chez nous. | We kept the fence between the two sides, just in case. But we put flowers on it, as many on the Even side as on the Odd side. Well, almost as many. There's one more on ours.
 - bouton {&SUBOUT=1; &MAIRE=1; &BOUTON=0} Il paraît que votre manteau a six boutons. | I hear your coat has six buttons.
+~ bouton_vol/bouton_pris 10 0 {&SUBOUT=1; &MAIRE=1; &BOUTON=0} [Lui couper un bouton sans rien dire.] | [Cut off one of his buttons without a word.]
 - . {} C'est très touchant. | That's very touching.
 - . {} Hortense a compté les fleurs, vous savez. | Hortense has counted those flowers, you know.
 = serein
@@ -96,7 +98,6 @@ Je l'avais dit ! Un et un, ça fait deux, et c'est comme ça qu'un honnête Impa
 - retour {iq 0} Il vous remercie. | He thanks you.
 = bouton
 Il ferme la porte, puis le volet. "Qui vous l'a dit ? Oui, il y en a six. SIX ! Voilà dix-neuf ans que je porte ce manteau, et que je dors en gilet pour que personne ne les compte. Une fois, Hortense a failli, et j'ai dû faire semblant de m'évanouir." Il sort des ciseaux. "Prenez-en un, vite. Et deux dollars pour votre silence. Non, trois !" | He shuts the door, then the shutter. "Who told you? Yes, there are six. SIX! I've worn this coat for nineteen years, and I sleep in my vest so nobody can count them. Hortense nearly did once, and I had to pretend to faint." He takes out some scissors. "Take one, quickly. And two dollars for your silence. No, three!"
-~ bouton_vol/bouton_pris 10 0 {&BOUTON=0} [Lui couper un bouton sans rien dire.] | [Cut off one of his buttons without a word.]
 - bouton_ok {&BOUTON:=1; caps 3; xp 200} Marché conclu. Il vous en reste cinq. | It's a deal. That leaves you five.
 - retour {} Gardez vos boutons. | Keep your buttons.
 = bouton_ok

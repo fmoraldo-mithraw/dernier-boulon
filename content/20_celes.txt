@@ -17,7 +17,7 @@ Je n'ai toujours rien pour vous. Si ça vous manque, je peux vous écrire une le
 - metier {} C'est tout petit, ici. Il faut vraiment un facteur ? | This is a tiny place. Does it really need a postman?
 - lettres {$LETTRES=1} Vous savez qui écrit les lettres anonymes ? | Do you know who writes the anonymous letters?
 - paix {$LETTRES=2} Et si vous leur écriviez une lettre gentille ? | What if you wrote them a nice letter?
-- rapport {$LETTRES>=2; i%RAPV=0; $BILAN<2} Et vous, vous envoyiez quelque chose à l'abri ? | And you, did you ever send anything to the Vault?
+- rapport {x(global_var($BILAN) == 1 or &CELAVE == 1); $LETTRES>=2; i%RAPV=0; $BILAN<2} Et vous, vous envoyiez quelque chose à l'abri ? | And you, did you ever send anything to the Vault?
 - . {} Bonne tournée. | Enjoy your route.
 = metier
 Il en faut même deux, à vrai dire : il n'y a qu'un village, mais ça fait deux tournées, une de chaque côté de la route, et aucun des deux côtés ne veut passer après l'autre. J'ai donc un drapeau blanc pour traverser, une trentaine de clients, et un seul sujet de conversation. | It even takes two, to tell the truth: there's only one village, but that makes two routes, one on each side of the road, and neither side will be served after the other. So I have a white flag for crossing, about thirty customers, and a single topic of conversation.
@@ -25,17 +25,17 @@ Il en faut même deux, à vrai dire : il n'y a qu'un village, mais ça fait deux
 - . {} N'agitez pas trop votre drapeau. | Don't wave that flag of yours too much.
 = lettres {$LETTRES=0?1}
 Je ne peux rien vous dire, c'est le secret professionnel. Et puis, ces lettres sont anonymes : s'il y avait un nom à connaître, vous pensez bien qu'il serait écrit dessus. | I can't tell you anything, it's professional secrecy. Besides, those letters are anonymous: if there were a name to know, you can be sure it would be written on them.
-- aveu {x((&ENCRE + &INDACH + &INDPER) >= 2)} L'encre, la même phrase des deux côtés, et les autres qui n'ont pas pu. Il ne reste que vous. | The ink, the same sentence on both sides, and the others who couldn't have done it. You're the only one left.
+- aveu {x((&ENCRE + &INDACH + &INDPER) >= 2)} J'ai deux preuves, et elles mènent toutes les deux à votre sacoche. Il ne reste que vous. | I have two pieces of evidence, and they both lead to your satchel. You're the only one left.
 - aveu {t1>=9} Il y en a une dans votre sacoche, et elle n'est pas finie. | There's one in your satchel, and it isn't finished.
 ~ aveu/niet 14 -30 {x((&ENCRE + &INDACH + &INDPER) >= 1)} C'est vous. Vous avez de l'encre jusqu'aux coudes. | It's you. You've got ink up to your elbows.
-~ aveu/niet 12 -30 {} [Comparer l'encre des lettres avec celle de ses doigts.] | [Compare the ink on the letters with the ink on his fingers.]
+~ aveu/niet 12 -30 {} [Comparer à voix haute l'encre des lettres et celle de ses doigts.] | [Compare, out loud, the ink on the letters with the ink on his fingers.]
 - retour {} Tant pis, n'en parlons plus. | Too bad, let's say no more about it.
 - . {} Au revoir. | Goodbye.
 = niet
 De l'encre ? Mais je suis facteur, je manipule du papier toute la journée ! C'est vrai que je suis très affectueux avec lui, et que ça laisse des traces. Ca ne prouve rien du tout. | Ink? But I'm a postman, I handle paper all day long! It's true that I'm very affectionate with it, and that leaves marks. It doesn't prove a thing.
 - retour {} Si vous l'aimez à ce point, il faudra l'épouser. | If you love it that much, you'll have to marry it.
 - . {} Je repasserai quand vous aurez les mains propres. | I'll come back when your hands are clean.
-= aveu {$LETTRES:=2; xp 200}
+= aveu {$LETTRES:=2; xp 200; &CELAVE:=1}
 Chut, pas si fort ! ... Bon, d'accord, c'est moi. Au début, les lettres arrivaient de l'abri, toutes prêtes, dans un tube, et je n'avais plus qu'à les distribuer. Et puis un jour, il y a dix ans, il n'est plus rien arrivé. Une restriction de budget, je suppose. | Shh, not so loud! ... Oh, all right, it's me. In the beginning the letters came from the Vault, all ready, in a tube, and I only had to deliver them. And then one day, ten years ago, nothing came anymore. Budget cuts, I suppose.
 - aveu2 {} Et vous avez continué tout seul ? | And you carried on all by yourself?
 - . {} Ne changez rien à votre tournée. Je n'ai rien vu. | Don't change a thing about your route. I didn't see anything.
@@ -66,12 +66,12 @@ Les disputes, le prix des oeufs, qui avait souri à qui. Au bout de deux ans, je
 = fin
 J'ai deux tournées, un seul ennemi à décrire, et du courrier à porter à Providence trois fois par semaine. On m'a même augmenté. On dit beaucoup de bien de la paix, mais personne ne parle jamais du volume. | I have two routes, a single enemy to describe, and mail to take to Providence three times a week. I even got a raise. People have a lot of good things to say about peace, but nobody ever mentions the volume.
 - copie {$DOSSIER=1; $PROG<11; $LETTRES>=2; &FAUXDO=0; c>=100; caps -100} Il me faudrait un faux dossier sur une nommée Vasseur. [100 $] | I need a fake file on somebody named Vasseur. [$100]
-- rapport {i%RAPV=0; $BILAN<2} Et vous, vous envoyiez quelque chose à l'abri ? | And you, did you ever send anything to the Vault?
+- rapport {x(global_var($BILAN) == 1 or &CELAVE == 1); i%RAPV=0; $BILAN<2} Et vous, vous envoyiez quelque chose à l'abri ? | And you, did you ever send anything to the Vault?
 - . {} Félicitations. | Congratulations.
 = concours
 Quand vous leur avez dit la vérité, ils m'ont renvoyé, bien sûr. Ensuite, ils ont ouvert un concours pour me remplacer, et c'est moi qui l'ai gagné. J'étais le seul candidat à connaître le style. | When you told them the truth, they fired me, of course. Then they held a contest to replace me, and I'm the one who won it. I was the only candidate who knew the style.
 - copie {$DOSSIER=1; $PROG<11; $LETTRES>=2; &FAUXDO=0; c>=100; caps -100} Il me faudrait un faux dossier sur une nommée Vasseur. [100 $] | I need a fake file on somebody named Vasseur. [$100]
-- rapport {i%RAPV=0; $BILAN<2} Et vous, vous envoyiez quelque chose à l'abri ? | And you, did you ever send anything to the Vault?
+- rapport {x(global_var($BILAN) == 1 or &CELAVE == 1); i%RAPV=0; $BILAN<2} Et vous, vous envoyiez quelque chose à l'abri ? | And you, did you ever send anything to the Vault?
 - . {} Le meilleur a gagné, c'est l'essentiel. | The best man won, that's what matters.
 = serein
 Je leur ai écrit : "Vos voisins vous méprisent." Ils m'ont répondu : "Tant mieux pour eux." Alors j'ai ajouté des menaces, et ils m'ont envoyé un gâteau. J'ai travaillé mon style pendant dix ans, et il ne me reste plus un seul lecteur. | I wrote to them: "Your neighbors despise you." They answered: "Good for them." So I added threats, and they sent me a cake. I worked on my style for ten years, and I don't have a single reader left.
