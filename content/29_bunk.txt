@@ -209,8 +209,39 @@ Ah, vous revoilà. Le Conseil a longuement débattu de votre cas. L'Ancien Taill
 - soleil {$SOLE=1} Et ce frère brûlé, à l'infirmerie ? Vous le savez ? | And that burned brother, in the infirmary? Do you know about him?
 - idiot {iq -3} Gah. | Guh.
 - jeunes {$RECR=0} Vous n'êtes plus très nombreux, dans ce bunker. | There aren't many of you left in this bunker.
+- pillards {&PRIME<1; &RASPEA<1; &RASREL<1; &RASKER<1} Et les pillards de la région, ça vous regarde ? | And the raiders around here, are they any of your business?
+- nouvelles {x(&RASKER == 1 or &RASREL == 1 or &RASPEA == 1 or &RASADE == 3)} J'ai des nouvelles des camps de pillards. | I have news of the raider camps.
 - jeunes2 {$RECR=1; area $A_PE} Vous pouvez me rappeler quel genre de recrue vous cherchez ? | Can you remind me what kind of recruit you're looking for?
 - . {} Messieurs, je vous laisse délibérer. | Gentlemen, I'll leave you to your deliberations.
+= nouvelles {&PRIME:=1}
+Il mouille son doigt, et il ouvre le registre à une page où il n'y a encore rien d'écrit. "Mille dollars par camp rasé. Le Conseil a voté cette prime il y a huit ans, et vous êtes le premier<^e> à venir la réclamer. Lequel ?" | He wets his finger, and opens the ledger to a page with nothing written on it yet. "A thousand dollars for every camp razed. The Council voted for that bounty eight years ago, and you're the first to come and claim it. Which one?"
+? {&RASADE>=1} "Encore un ?" Il est déjà à la bonne page. "L'Ancien Taillefer avait parié que vous ne reviendriez pas. Il paiera quand il pourra. Lequel ?" | "Another one?" He's already on the right page. "Elder Taillefer had bet that you wouldn't be back. He'll pay up when he can. Which one?"
+- prime_k {&RASKER=1} J'ai rasé le camp de la Kermesse. | I razed the Funfair's camp.
+- prime_r {&RASREL=1} J'ai rasé le Relais des Coupe-Route. | I razed the Roadcutters' Relay.
+- prime_p {&RASPEA=1} Il n'y a plus de Péage, plus de guichet, et plus personne derrière. | There's no more Tollhouse, no more window, and nobody left behind it.
+- prime3 {&RASADE=3} Les trois camps sont rasés. Tous les trois. | All three camps are razed. All three of them.
+- retour {iq 0} Une autre fois. | Some other time.
+= pillards {&PRIME:=1}
+Il tourne les pages de son registre avec un doigt mouillé. "Le Conseil a voté une prime, il y a huit ans : mille dollars par camp de pillards rasé. Nous en connaissons trois : un péage, au nord-ouest, un relais, loin au sud-est, et une fête foraine, à l'ouest. Nous avions aussi voté d'y envoyer quelqu'un, mais personne n'a pensé à voter qui." | He turns the pages of his ledger with a wet finger. "The Council voted for a bounty, eight years ago: a thousand dollars for every raider camp razed. We know of three: a tollhouse to the northwest, a relay far to the southeast, and a funfair to the west. We had also voted to send somebody, but nobody thought of voting on who."
+- retour {iq 0} Je garde ça en tête. | I'll keep that in mind.
+= prime_k {&RASKER:=2; &RASADE+1; caps 1000; xp 1500; karma 10; rep CO 25}
+"La Kermesse." Il regarde le fauteuil de droite, puis celui de gauche. "Nos éclaireurs nous parlaient de musique et de rires, la nuit. Nous avions conclu à un phénomène météorologique, parce que l'autre explication nous empêchait de dormir. Voici mille dollars. L'Ancien Rouvre se lèverait bien pour vous saluer." | "The Funfair." He looks at the armchair on the right, then at the one on the left. "Our scouts told us of music and laughter in the night. We had concluded that it was a weather phenomenon, because the other explanation kept us from sleeping. Here is a thousand dollars. Elder Rouvre would gladly stand up to salute you."
+- prime_encore {iq 0} Asseyez-vous, Ancien Rouvre. | Please stay seated, Elder Rouvre.
+= prime_r {&RASREL:=2; &RASADE+1; caps 1000; xp 1500; karma 10; rep CO 25; rep TR 20; give 39 4}
+"Les Coupe-Route !" Il coche une ligne, avec un plaisir visible. "Ils nous ont pris onze caravanes. Je le sais par leur chef, qui nous envoyait le décompte tous les mois, avec les virgules au bon endroit. Mille dollars, et quatre cellules à fusion. Le Tribut mangera cet hiver, et nous aussi, par conséquent." | "The Roadcutters!" He ticks off a line with visible pleasure. "They took eleven caravans from us. I know that from their leader, who used to send us the count every month, with the commas in the right place. A thousand dollars, and four fusion cells. The Tribute will eat this winter, and so will we, as a consequence."
+- prime_encore {iq 0} Il ne vous écrira plus. | He won't be writing to you anymore.
+= prime_p {&RASPEA:=2; &RASADE+1; caps 1000; xp 1500; karma 5; rep CO 25; give 144 2}
+"Le Péage. Ils délivraient des reçus, n'est-ce pas ? Nous en avons un, dans la vitrine du niveau 3 : c'est le dernier document administratif que l'on ait signé dans cette région." Il soupire, et il compte les billets. "Mille dollars, et deux super-stimulants. C'était un travail nécessaire. Le Conseil regrettera quand même les tampons." | "The Tollhouse. They gave out receipts, didn't they? We have one in the display case on level 3: it's the last administrative document anybody signed in this region." He sighs, and counts out the bills. "A thousand dollars, and two super stimpaks. It was necessary work. The Council will miss the rubber stamps all the same."
+- prime_encore {iq 0} Vous voulez un reçu ? | Do you want a receipt?
+= prime_encore
+"Le Conseil a bien noté." Il referme le registre, il le rouvre, et il vérifie que l'encre est sèche. | "The Council has duly noted it." He closes the ledger, opens it again, and checks that the ink is dry.
+- prime3 {&RASADE=3} C'était le dernier des trois. | That was the last of the three.
+- nouvelles {x(&RASKER == 1 or &RASREL == 1 or &RASPEA == 1)} Ce n'est pas tout. | That's not all.
+- retour {iq 0} D'autres questions, si le Conseil permet. | More questions, if the Council allows.
+= prime3 {&RASADE:=4; xp 3000; karma 20; rep CO 40; give 239 1}
+Il se lève. Tu ne l'avais jamais vu debout. "Trois camps. Nous sommes quarante, nous avons des armures qui arrêtent les obus, et c'est quelqu'un qui passait par là qui l'a fait." Il ouvre lui-même le coffre, derrière l'Ancien Taillefer. "Cette armure était à moi. Je ne l'ai portée que pour les portraits. Il est temps qu'elle voie quelque chose." | He stands up. You had never seen him on his feet. "Three camps. There are forty of us, we have armor that stops shells, and it was somebody passing by who did it." He opens the chest himself, behind Elder Taillefer. "This armor was mine. I only ever wore it for portraits. It's time it saw something."
+- retour {iq 0} Je lui montrerai du pays. | I'll show it around.
+- . {} [Saluer les trois Anciens, sans en oublier un.] | [Salute the three Elders, leaving nobody out.]
 = idiot
 "Gah." Il répète le mot avec soin et l'écrit dans son registre. "Le Conseil vous a entendu<^e>. L'Ancien Taillefer se déclare tout à fait d'accord avec vous. C'est la première fois depuis sa mort qu'il prend parti." | "Guh." He repeats the word carefully and writes it in his ledger. "The Council has heard you. Elder Taillefer declares himself in complete agreement with you. It's the first time since his death that he's taken a side."
 - retour {iq 0} Gah. | Guh.

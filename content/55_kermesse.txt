@@ -308,6 +308,7 @@ On te donne une affiche neuve, entière, et un pot de colle. "Collez-la vous-mê
 * accueil
 = accueil
 "Toi jouer avec Paul ?" dit le mutant. Il a une voix énorme, et il fait très attention à ne pas la réveiller. "Paul gentil. Paul serre, et les gens dormir. Après, Paul mettre couverture." | "You play with Paul?" says the mutant. He has an enormous voice, and he's very careful not to wake it. "Paul nice. Paul squeeze, and people sleep. After, Paul put blanket."
+? {&KERMES>=5} "Musique finie", dit le mutant, tout bas. "Monsieur Loyal dormir par terre. Les autres aussi. Tout le monde fatigué, aujourd'hui. Paul attendre qu'ils se réveillent, pour savoir si on joue demain." | "Music all done," says the mutant, very low. "Ringmaster sleep on the ground. Others too. Everybody tired today. Paul wait for them to wake up, to know if we play tomorrow."
 - dorment {} Et ils se réveillent quand ? | And when do they wake up?
 - verite {&SUPAUL=1} Paul, ils ne dorment pas. Ils sont morts. | Paul, they're not asleep. They're dead.
 - . {} [Le laisser plier sa couverture.] | [Leave him to fold his blanket.]
@@ -322,8 +323,10 @@ Il secoue la tête en souriant, comme on fait avec un petit. "Non, non. Dormir. 
 - . {iq 0} Tu as raison. Ils dorment. | You're right. They're sleeping.
 = croit {&KPAUL:=2; &KERJEU+1; xp 2000; karma 30}
 Il reste longtemps à genoux derrière les tentes. Quand il revient, il a sa couverture sur l'épaule, et il parle beaucoup mieux. "Quarante et un", dit Petit Paul. "Paul les a tous bordés. Paul se rappelle tous les visages." Il regarde Monsieur Loyal, au loin, qui rit. "Lui, pas de couverture." | He stays on his knees behind the tents for a long time. When he comes back, his blanket is over his shoulder, and he speaks much more clearly. "Forty-one," says Little Paul. "Paul tucked them all in. Paul remembers every face." He looks at the Ringmaster in the distance, laughing. "Him, no blanket."
-- . {hostile; m7:=2} Alors viens. On arrête la musique. | Then come on. Let's stop the music.
-- . {} Attends-moi, Paul. Quand je me battrai, tu sauras quoi faire. | Wait for me, Paul. When I fight, you'll know what to do.
+? {&KERMES>=5} Il reste longtemps à genoux près de Monsieur Loyal. Il l'appelle trois fois, poliment. Quand il se relève, il parle beaucoup mieux. "Quarante et un, avant lui", dit Petit Paul. "Paul les a tous bordés. Paul se rappelle tous les visages." Il regarde sa couverture, puis Monsieur Loyal. Il garde la couverture. | He stays on his knees by the Ringmaster for a long time. He calls him three times, politely. When he gets up, he speaks much more clearly. "Forty-one, before him," says Little Paul. "Paul tucked them all in. Paul remembers every face." He looks at his blanket, then at the Ringmaster. He keeps the blanket.
+- . {&KERMES<5; hostile; m7:=2} Alors viens. On arrête la musique. | Then come on. Let's stop the music.
+- . {&KERMES>=5} C'est fini, Paul. Il ne te demandera plus rien. | It's over, Paul. He won't ask you for anything anymore.
+- . {&KERMES<5} Attends-moi, Paul. Quand je me battrai, tu sauras quoi faire. | Wait for me, Paul. When I fight, you'll know what to do.
 = croit_pas
 "Toi méchant", dit Petit Paul, et ses yeux brillent beaucoup. "Toi vouloir que Paul triste. Va-t'en. Demain, peut-être, Paul regarder." | "You mean," says Little Paul, and his eyes are very bright. "You want Paul sad. Go away. Tomorrow, maybe, Paul look."
 - . {iq 0} Demain, alors. | Tomorrow, then.

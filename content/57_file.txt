@@ -1,0 +1,247 @@
+@ BOPREMI | Séverine, numéro 1 | Severine, number 1 | Pas ma place ! Prenez tout, mais pas ma place ! | Not my spot! Take anything, but not my spot! | town | Séverine | Severine
+! La première de la file. Il y a huit pas entre elle et la porte. Personne ne les a jamais faits, et ça se voit par terre. | The first in line. There are eight steps between her and the door. Nobody has ever taken them, and you can tell by the ground.
+* ouvert {$FILA=5}
+* tous {$FILA=3}
+* retour {met}
+* accueil
+= accueil {met}
+Je suis la première. Je le dis tout de suite, parce que les gens arrivent par le côté, ils me voient de dos, et ils croient que la file commence à eux. Séverine, numéro 1. Onze ans devant cette porte, et je n'ai jamais dormi de l'autre côté, contre le mur, parce que ça aurait eu l'air de renoncer. | I'm the first. I say so right away, because people come up from the side, they see my back, and they think the line starts with them. Severine, number 1. Eleven years in front of this door, and I've never once slept over there against the wall, because it would have looked like giving up.
+= retour
+Vous revoilà. Je ne me retourne pas, ne le prenez pas mal. La dernière fois que je me suis retournée, c'était pour un orage, et le numéro 2 a avancé son pied. | There you are again. I won't turn around, don't take it badly. The last time I turned around it was for a storm, and number 2 moved his foot up.
+% Je vous écoute. Je regarde la porte, mais je vous écoute. | I'm listening. I'm watching the door, but I'm listening.
++ accueil,retour
+- premiere {} Comment est-ce qu'on devient la première ? | How does a person get to be first?
+- porte {} Vous êtes juste devant. Elle est fermée à clé, cette porte ? | You're right in front of it. Is that door locked?
+- . {} Je vous laisse à votre porte. | I'll leave you to your door.
+= premiere
+Je suis arrivée un mardi, il n'y avait personne, et j'ai demandé où était la queue. La dame de Providence m'a répondu : "Eh bien, c'est vous." Personne ne m'avait jamais rien donné, avant. Alors je suis restée, et le lendemain, il y en avait trois derrière moi qui m'enviaient. | I got here on a Tuesday, there was nobody, and I asked where the line was. The lady from Providence said: "Well, you're it." Nobody had ever given me anything before. So I stayed, and the next day there were three people behind me, envying me.
+- retour {} Et depuis, vous n'avez pas bougé. | And you haven't moved since.
+= porte
+Je ne sais pas. Je n'ai pas touché à la poignée. On m'a demandé d'attendre, on ne m'a pas demandé d'essayer. | I don't know. I haven't touched the handle. They asked me to wait. They didn't ask me to try.
+~ aveu/aveu_non 14 -10 {$FILA<2; &PREMAV<1} La poignée brille. Personne ne la touche, et elle brille ? | The handle is shiny. Nobody touches it, and it's shiny?
+- aveu2 {&PREMAV=1} Vous savez bien que non. | You know perfectly well it isn't.
+- retour {} Vous avez sûrement raison. | I'm sure you're right.
+= aveu {&PREMAV:=1; $FILA=0?1; xp 250}
+Elle baisse la voix jusqu'à ce qu'il n'en reste presque rien. "Elle tourne. Elle a tourné la deuxième année, une nuit où j'avais froid. J'ai vu les caisses, et j'ai refermé. Si j'entrais, il y aurait du savon pour tout le monde, et je serais une dame qui a du savon. Ici, je suis la première." | She lowers her voice until there's almost nothing left of it. "It turns. It turned in the second year, one night when I was cold. I saw the crates, and I closed it again. If I went in, there'd be soap for everybody, and I'd be a lady with some soap. Here, I'm the first."
+- retour {iq 0} Neuf ans. Vous le savez depuis neuf ans. | Nine years. You've known for nine years.
+- . {} Votre secret est bien gardé. | Your secret's safe with me.
+= aveu_non
+C'est l'humidité. Ca fait briller. Ne regardez pas cette poignée comme ça, vous allez donner des idées à ceux de derrière. | It's the damp. It makes things shine. Don't look at that handle like that, you'll give the ones behind me ideas.
+- retour {iq 0} L'humidité, bien sûr. | The damp, of course.
+= aveu2
+Chut. Le numéro 2 a l'oreille fine, et moi, je n'ai qu'une seule chose au monde. Elle est là, devant mon nez, et elle est fermée. | Hush. Number 2 has sharp ears, and I've only got one thing in the world. It's right here in front of my nose, and it's shut.
+- retour {iq 0} Je n'ai rien dit. | I didn't say anything.
+= tous
+Ils me sont passés dessus. Tous. J'étais la première, et je suis entrée la dernière, à quatre pattes, quand il ne restait plus que du papier. On a refait une file, et le jeune, là-bas, m'a dit que je n'avais qu'à me mettre au bout. Je me suis mise devant. Il y a des choses qu'on ne m'enlèvera pas. | They walked right over me. All of them. I was first, and I went in last, on all fours, when there was nothing left but paper. We made a new line, and that young fellow over there told me I could go to the end of it. I stood in front. There are things nobody's going to take away from me.
+- . {} Au premier rang de quoi ? | In front of what?
+- . {} Vous êtes toujours la première. | You're still the first.
+= ouvert
+On m'a fait entrer en premier. Une couverture, un savon, et un verre d'eau. Ca a duré le temps de le dire. Je suis ressortie, il y avait du soleil, et personne derrière moi. Je suis revenue ici par habitude. Vous ne voudriez pas vous mettre là, juste un moment ? Derrière. | They let me in first. A blanket, a bar of soap, and a glass of water. It took about as long as it takes to say it. I came back out, the sun was shining, and there was nobody behind me. I came back here out of habit. You wouldn't stand there, would you, just for a moment? Behind me.
+- ouvert2 {} [Se mettre derrière elle.] | [Stand behind her.]
+- . {} Il n'y a plus de file, Séverine. | There's no line anymore, Severine.
+= ouvert2 {&PREMFI=0?1}
+Elle ne se retourne pas, mais ses épaules descendent un peu. Au bout d'une minute, elle dit : "Merci. Vous pouvez y aller. Je vous garde la place." | She doesn't turn around, but her shoulders come down a little. After a minute she says: "Thank you. You can go now. I'll keep your spot."
+- . {} [S'en aller sans faire de bruit.] | [Leave without making a sound.]
+
+@ BOSIXIE | Ernest, numéro 6 | Ernest, number 6 | Je n'ai jamais dépassé personne ! Pourquoi moi ? | I never cut in front of anybody! Why me? | town | Ernest | Ernest
+! Un homme qui regarde fixement le vide laissé devant lui, large d'une personne. | A man staring hard at the gap in front of him, exactly one person wide.
+* ouvert {$FILA=5}
+* tous {$FILA=3}
+* retour {met}
+* accueil
+= accueil {met}
+Attention, ne marchez pas là ! C'est la place du numéro 5. Il est parti il y a six ans, en disant qu'il revenait tout de suite. Moi, c'est Ernest, je suis le numéro 6, et ça fait six ans que je regarde un trou. | Careful, don't step there! That's number 5's spot. He left six years ago, saying he'd be right back. I'm Ernest, number 6, and I've been looking at a gap for six years.
+= retour
+Il n'est pas revenu. Je préfère vous le dire avant que vous me le demandiez. Tout le monde me le demande, comme si c'était moi qui l'avais perdu. | He hasn't come back. I'd rather tell you before you ask. Everybody asks me, as if I was the one who lost him.
+% Dites. Je surveille le trou, mais je peux parler en même temps. | Go on. I'm watching the gap, but I can talk at the same time.
++ accueil,retour
+- avance {} Pourquoi est-ce que vous n'avancez pas d'un pas, tout simplement ? | Why don't you just take one step forward?
+- parti {} Et où est-ce qu'il est allé, le numéro 5 ? | And where did number 5 go?
+- . {} Bon courage avec votre trou. | Good luck with your gap.
+= avance
+J'y ai pensé. La troisième année, j'ai même levé le pied. Et puis je me suis dit que s'il revenait à ce moment-là, il faudrait que je recule, et reculer devant tout le monde, ça ne s'oublie pas. Alors que là, si vous regardez bien, je suis cinquième. Il n'y a que moi qui le sais. | I've thought about it. In the third year I even lifted my foot. Then I told myself that if he came back right then, I'd have to step back, and stepping back in front of everybody, people don't forget that. Whereas like this, if you look closely, I'm fifth. I'm the only one who knows it.
+- retour {} Félicitations pour votre promotion. | Congratulations on your promotion.
+= parti
+Chercher à manger. Il a dit : "J'ai une idée." C'est la dernière chose qu'il a dite. Je lui ai gardé la moitié de mon iguane pendant une semaine, et le huitième jour, je l'ai mangée. Depuis, j'ai un peu peur qu'il revienne et qu'il me la demande. | To look for food. He said: "I've got an idea." That's the last thing he said. I kept half my iguana for him for a week, and on the eighth day I ate it. Ever since, I've been a bit afraid he'll come back and ask me for it.
+- retour {} Au bout de six ans, il a peut-être trouvé autre chose. | After six years, he may have found something else.
+- parti2 {} Quelqu'un d'autre pourrait prendre sa place. Moi, par exemple. | Somebody else could take his spot. Me, for instance.
+= parti2
+Il réfléchit très sérieusement, et il compte sur ses doigts. "Alors je redeviens sixième. Non. Ecoutez, vous m'avez l'air d'une bonne personne, mais on ne peut pas faire ça à quelqu'un qui vient d'être promu." | He thinks about it very seriously, and counts on his fingers. "Then I'm sixth again. No. Look, you seem like a good person, but you can't do that to a man who's just been promoted."
+- retour {iq 0} Je comprends. La carrière, c'est important. | I understand. A man has to think of his career.
+= tous
+Quand ils se sont mis à courir, je n'ai pas osé marcher sur la place du 5. J'ai fait le tour. Le temps que j'arrive, il n'y avait plus rien. Dans la nouvelle file, il n'y a pas de trou, et je ne sais plus où regarder. | When they all started running, I didn't dare step on number 5's spot. I went around it. By the time I got there, there was nothing left. There's no gap in the new line, and I don't know where to look anymore.
+- . {} Regardez devant vous. | Look straight ahead.
+- . {} [Laisser un trou devant lui en partant.] | [Leave a gap in front of him as you go.]
+= ouvert
+J'ai pris deux couvertures. Une pour moi, une pour le 5. La dame m'a demandé où il était, et j'ai répondu qu'il arrivait. C'est la première fois que je mens pour lui, et ça m'a fait plaisir. | I took two blankets. One for me, one for number 5. The lady asked me where he was, and I said he was on his way. It's the first time I ever lied for him, and it felt good.
+- . {} Il a de la chance de vous avoir. | He's lucky to have you.
+- . {} Il est mort, Ernest. | He's dead, Ernest.
+
+@ BOSEPTI | Gaétan, numéro 7 | Gaetan, number 7 | Mais je voulais seulement les cabinets ! | But all I wanted was the outhouse! | town | Gaétan | Gaetan
+! Un homme qui se tient un peu de travers, les genoux serrés. | A man standing a little crooked, with his knees together.
+* ouvert {$FILA=5}
+* tous {$FILA=3}
+* retour {met}
+* accueil
+= accueil {met}
+Pardon, vous qui venez du devant, est-ce que ça avance ? Je suis Gaétan. Je passais par ici avec une charrette de peaux, il y a quatre ans, j'ai vu une file, et j'ai demandé si c'était pour les cabinets. On m'a répondu : "Il faut attendre son tour." Alors j'attends mon tour. | Excuse me, you've just come from up front, is it moving at all? I'm Gaetan. I was passing through with a cartload of hides, four years ago, I saw a line, and I asked if it was for the outhouse. They told me: "You have to wait your turn." So I'm waiting my turn.
+= retour
+Toujours septième. Je ne suis plus très sûr que ce soit la bonne file, mais au bout de quatre ans, on n'ose plus demander. | Still seventh. I'm not so sure anymore that this is the right line, but after four years you don't like to ask.
+% Oui ? Parlez vite, si ça ne vous ennuie pas. | Yes? Be quick, if you don't mind.
++ accueil,retour
+- cabinets {&CABINO<1} Les cabinets sont là-bas, dans la cabane. Il n'y a pas de file. | The outhouse is over there, in the shed. There's no line.
+- quatre {} Et pendant quatre ans, comment avez-vous fait ? | And how have you managed for four years?
+- peaux {} Qu'est-ce qu'elle est devenue, votre charrette de peaux ? | What became of your cartload of hides?
+- . {} Je vous laisse attendre. | I'll let you wait.
+= cabinets {&CABINO:=1; xp 100}
+"Pas de file ?" Il regarde la cabane, longtemps, avec une moue. "Personne n'attend ? Alors c'est que ça ne vaut rien. Si c'était bien, il y aurait du monde. Non, non, je ne vais pas quitter une bonne place pour un endroit où on entre comme on veut." | "No line?" He looks at the shed for a long time, and curls his lip. "Nobody's waiting? Then it can't be any good. If it was good, there'd be people. No, no, I'm not giving up a decent spot for some place anybody can just walk into."
+- retour {iq 0} C'est une façon de voir les choses. | That's one way of looking at it.
+= quatre
+On se débrouille. La nuit, celui de devant et celle de derrière regardent ailleurs. C'est à ça qu'on voit les gens bien élevés. En échange, moi, je ne dis pas ce que je sais sur eux. | We get by. At night, the one in front and the one behind look the other way. That's how you can tell people with manners. In exchange, I don't say what I know about them.
+- retour {} Je ne vous le demande pas. | I'm not asking.
+= peaux
+On me l'a prise le deuxième jour. Je l'ai vue partir, elle était à trente pas. J'ai crié, mais pour courir après, il aurait fallu sortir de la file. J'avais déjà attendu deux jours, vous comprenez. Deux jours, ce n'est pas rien. | They took it on the second day. I watched it go, it was thirty paces off. I yelled, but to run after it I'd have had to leave the line. I'd already waited two days, you understand. Two days isn't nothing.
+- retour {} Et maintenant, ça fait quatre ans. | And now it's been four years.
+= tous
+Tout le monde a couru, alors j'ai couru aussi. C'était une réserve. Une RESERVE ! Il y avait des caisses jusqu'au plafond, et pas un seul siège. Quatre ans... Vous savez ce que j'ai fait ? Je suis revenu dans la file. Il doit bien y avoir une explication. | Everybody ran, so I ran too. It was a storehouse. A STOREHOUSE! There were crates up to the ceiling, and not one single seat. Four years... You know what I did? I got back in line. There has to be an explanation.
+- . {} La cabane est toujours là-bas, Gaétan. | The shed's still over there, Gaetan.
+- . {} Je suis sûr que ça va s'arranger. | I'm sure it'll all work out.
+= ouvert
+La dame m'a demandé : "De quoi avez-vous besoin, mon ami ?" Je lui ai dit la vérité. Elle a ri, et puis elle a vu que je ne riais pas. Elle m'a accompagné jusqu'à la cabane, et elle a tenu la porte. C'est la chose la plus gentille qu'on ait faite pour moi. | The lady asked me: "What do you need, my friend?" I told her the truth. She laughed, and then she saw I wasn't laughing. She walked me over to the shed, and she held the door. It's the kindest thing anybody ever did for me.
+- . {} Vous avez l'air plus grand, comme ça. | You look taller this way.
+- . {} Je ne veux pas en savoir plus. | I don't want to know any more.
+
+@ BOHUITI | Yvonne, numéro 8 | Yvonne, number 8 | Je vous rembourse ! Je vous rembourse ! | I'll refund you! I'll refund you! | town | Yvonne | Yvonne
+! Une femme avec un sac en bandoulière et un bout de craie derrière l'oreille. Elle est la seule de la file à regarder les gens, et pas la porte. | A woman with a bag slung over her shoulder and a stub of chalk behind her ear. She's the only one in the line who watches the people instead of the door.
+* ouvert {$FILA=5}
+* tous {$FILA=3}
+* retour {met}
+* accueil
+= accueil {met}
+Vous cherchez une place ? Yvonne, numéro 8, mais ce n'est qu'un numéro. Je garde les places. Quelqu'un a faim, quelqu'un doit enterrer sa mère, il me laisse deux dollars, et je réponds "présent" pour lui. Le jeudi, je suis cinq personnes. | Looking for a spot? Yvonne, number 8, but that's just a number. I mind people's spots. Somebody's hungry, somebody has to bury their mother, they leave me two dollars, and I answer "present" for them. On Thursdays I'm five people.
+= retour
+Rebonjour. Les affaires sont calmes : personne n'est mort cette semaine, enfin, personne qui paie. | Hello again. Business is slow: nobody's died this week. Well, nobody who pays.
+% Qu'est-ce qu'il vous faut ? | What do you need?
++ accueil,retour
+- place {&PLACEY<1} Combien pour garder une place à mon nom ? | How much to keep a spot in my name?
+- place2 {&PLACEY=1} Ma place est toujours là ? | Is my spot still there?
+- gagne {} On gagne sa vie, avec ça ? | Is there a living in that?
+- vend {} Et si la porte s'ouvre un jour ? | And what if the door opens one day?
+- . {} Je n'ai besoin de rien. | I don't need anything.
+= place
+Dix dollars pour l'année. C'est cher, mais la vue est dégagée, et vous êtes juste devant la douzième. Je vous préviens, il n'y a pas de onzième : j'ai vendu deux fois la dixième, alors j'ai fait de la place. | Ten dollars for the year. It's expensive, but the view's clear, and you're right ahead of twelfth. I'll warn you, there's no eleventh: I sold tenth twice, so I had to make some room.
+- place_oui {c>=10; caps -10; &PLACEY:=1; xp 100} Voilà dix dollars. | Here's ten dollars.
+- retour {} C'est de l'argent jeté par la fenêtre. | That's money down the drain.
+= place_oui
+Elle trace un trait à la craie par terre, elle crache dessus, et elle serre ta main. "Voilà. Vous êtes quelqu'un, maintenant. Si on vous demande ce que vous faites dans la vie, vous pouvez dire que vous attendez." | She draws a chalk line on the ground, spits on it, and shakes your hand. "There. You're somebody now. If anyone asks what you do for a living, you can say you're waiting."
+- retour {iq 0} Je me sens déjà mieux. | I feel better already.
+= place2
+Intacte. Un monsieur a voulu s'asseoir dessus, hier, et je lui ai dit que vous étiez quelqu'un de violent. J'espère que ça ne vous dérange pas, c'est compris dans le prix. | Not a scratch on it. A gentleman tried to sit on it yesterday, and I told him you were violent. I hope you don't mind, it's included in the price.
+- retour {} C'est du beau travail. | That's good work.
+= gagne
+Regardez-les. Ils n'ont pas de chaussures, et ils me donnent deux dollars pour ne pas perdre une place qui ne leur a jamais rien rapporté. Moi, je n'invente rien : à Providence, ils appellent ça le Mérite, et eux, ils ont une statue. | Look at them. They've got no shoes, and they give me two dollars so as not to lose a spot that's never brought them a thing. I didn't invent anything: in Providence they call it Merit, and they've got a statue.
+- retour {} Vous devriez vous installer là-bas. | You ought to set up shop over there.
+= vend
+Ne parlez pas de malheur. J'ai une petite fille à Klamath, et chaque mois où cette porte reste fermée, elle mange. Si un jour vous passez devant et que vous la trouvez ouverte, soyez gentil, repoussez-la du pied. | Don't even say it. I've got a little girl in Klamath, and every month that door stays shut, she eats. If you ever walk by and find it open, be a dear and push it shut with your foot.
+- retour {} Je n'avais pas vu les choses comme ça. | I hadn't looked at it that way.
+= tous
+Ruinée. Onze places vendues d'avance, et plus de porte à attendre. J'ai ouvert une nouvelle file le soir même, parce qu'il faut bien que la petite mange. On m'a demandé ce qu'il y avait au bout. J'ai répondu que c'était une surprise. | Ruined. Eleven spots sold in advance, and no more door to wait for. I opened a new line that very evening, because the little one has to eat. They asked me what was at the end of it. I said it was a surprise.
+- . {} Vous irez loin. | You'll go far.
+- . {} Vous n'avez pas honte ? | Aren't you ashamed?
+= ouvert
+C'est vous qui avez fait ouvrir la dame ? Je devrais vous en vouloir. Elle m'a donné trois couvertures, et je les ai envoyées à la petite. Et puis, j'ai réfléchi : maintenant qu'on distribue, il va venir du monde. Beaucoup de monde. Il leur faudra une file. | Are you the one who got the lady to open up? I ought to be angry with you. She gave me three blankets, and I sent them to my little girl. And then I got to thinking: now that they're handing things out, people are going to come. Lots of people. They'll need a line.
+- . {} Je n'en doute pas une seconde. | I don't doubt it for a second.
+- . {} Laissez-les entrer, Yvonne. | Let them walk in, Yvonne.
+
+@ BONEUVI | Julien, numéro 9 | Julien, number 9 | Et qui va faire signe au petit, ce soir ? | And who's going to wave to the boy tonight? | town | Julien | Julien
+! Un homme aux épaules rondes. Il a un bâton à la main, et il regarde souvent vers l'avant de la file, là où quelqu'un ne bouge pas. | A round-shouldered man. He's holding a stick, and he often looks up the line, to where somebody isn't moving.
+* ouvert {$FILA=5}
+* tous {$FILA=3}
+* parti {&TROIS>=2; &TROIS!=4; &JULIEN>=1}
+* retour {met}
+* accueil
+= accueil {met}
+Bonjour. Julien, numéro 9. Si vous comptez rester, tenez-vous droit et parlez bas, il y a un enfant qui vient le soir. | Hello. Julien, number 9. If you're planning to stay, stand up straight and keep your voice down. There's a child who comes in the evening.
+= retour
+C'est encore vous. Il fait jour, on a le temps. Le petit ne vient qu'au coucher du soleil. | It's you again. It's still daylight, we've got time. The boy only comes at sundown.
+? {&TROIS>=2; &TROIS!=4} C'est encore vous. Je reste, mais je ne sais plus très bien pourquoi. Le soir, je n'ai plus rien à faire de mes mains. | It's you again. I'm staying, but I'm not too sure why anymore. In the evening I've got nothing to do with my hands.
+% Oui ? | Yes?
++ accueil,retour
+- petit {&TROIS<2} Quel petit ? | What boy?
+- petit {&TROIS=4} Quel petit ? | What boy?
+- baton {&TROIS<2} Il vous sert à quoi, ce bâton ? | What's the stick for?
+- neuf {} Neuvième, ce n'est pas trop long ? | Ninth. Isn't that a long wait?
+- . {} Je ne vous dérange pas plus longtemps. | I won't bother you any longer.
+= petit {&TROIS=0?1; &JULIEN=0?1}
+Le fils du numéro 3. Il a huit ans. Il apporte de l'eau le matin, et le soir, il vient reprendre le bol. Son père est mort debout, mardi, et personne n'a su comment le lui dire. Alors, quand il arrive au bout du chemin, je me mets derrière, je passe mon bras sous la veste de son père, et je lui fais signe. | Number 3's son. He's eight. He brings water in the morning, and in the evening he comes back for the bowl. His father died on his feet, on Tuesday, and nobody knew how to tell him. So when he gets to the end of the path, I stand behind, I put my arm under his father's coat, and I wave to him.
+- signe {} Et il vous répond ? | And does he wave back?
+- signe2 {} C'est la chose la plus horrible que j'aie entendue de la semaine. | That's the most horrible thing I've heard all week.
+- retour {} Je n'aurais pas dû demander. | I shouldn't have asked.
+= signe
+Tous les soirs. Hier, il a crié : "Tu avances, papa ?" J'ai levé le pouce. | Every evening. Yesterday he shouted: "Are you moving up, Papa?" I gave him a thumbs up.
+- retour {iq 0} Il faudra bien que ça s'arrête. | It'll have to stop sometime.
+- . {} [S'en aller avant le coucher du soleil.] | [Leave before sundown.]
+= signe2
+Je sais. J'ai commencé pour un soir, le temps de trouver les mots. Seulement, il est reparti en courant, il sautait, vous comprenez ? Le lendemain, je n'avais toujours pas les mots, et lui, il avait déjà levé la main. | I know. I started with one evening, just until I found the words. Only, he ran off, and he was skipping, you see? The next day I still didn't have the words, and he'd already put his hand up.
+- retour {iq 0} Trouvez-les vite. | Find them soon.
+= baton
+C'est pour le recaler. Le vent se lève, et le numéro 3 penche un peu. Le bois tient mieux que nous. | It's to prop him back up. The wind's rising, and number 3 is leaning a bit. Wood holds up better than we do.
+- petit {} Pourquoi est-ce que vous faites ça ? | Why do you do it?
+- retour {} Il tient mieux que certains vivants. | He's holding up better than some of the living.
+= neuf
+C'est bien, neuvième. Assez loin pour ne rien espérer tout de suite, et assez près pour qu'on ne vous oublie pas. Avant, j'étais premier dans une autre file, à Redding, pour la mine. J'ai eu ce que je voulais, et mon frère est resté dessous. Depuis, je préfère attendre. | Ninth is good. Far enough back that you don't have to hope right away, and close enough that they don't forget you. I used to be first in another line, in Redding, for the mine. I got what I wanted, and my brother stayed down there. Since then I'd rather wait.
+- retour {} Je suis navré pour votre frère. | I'm sorry about your brother.
+= parti {&JULIEN:=2}
+Le petit est venu, hier soir. Il a regardé la place, et il a levé la main quand même. Alors moi aussi, avec mon bras à moi, sans me cacher derrière personne. Il a eu l'air surpris, et puis il a dit bonsoir. C'était plus facile que je ne croyais. | The boy came yesterday evening. He looked at the spot, and he put his hand up anyway. So I did too, with my own arm, not hiding behind anybody. He looked surprised, and then he said good evening. It was easier than I thought it would be.
+? {&TROIS=2} Le petit est numéro 3, maintenant. Il se tient bien droit, comme son père, sauf que lui, il respire. Hier soir, quand il a eu peur, il s'est retourné, et c'est à moi qu'il a fait signe. J'ai répondu avec mon bras à moi. | The boy's number 3 now. He stands up nice and straight, like his father, except that he's breathing. Last night, when he got scared, he turned around, and I'm the one he waved to. I waved back with my own arm.
+- . {} Continuez à lui faire signe. | Keep waving to him.
+- . {} Vous lui direz tout, un jour. | You'll tell him everything, someday.
+= tous
+Quand ils ont couru, ils l'ont fait tomber. Le numéro 3. Le petit arrivait justement avec son bol. On s'est regardés, lui et moi, par-dessus les gens qui se battaient pour du savon. Je n'ai pas eu besoin de chercher les mots. | When they ran, they knocked him over. Number 3. The boy was just coming up with his bowl. He and I looked at each other over the heads of people fighting for soap. I didn't have to look for the words.
+? {&TROIS>=2; &TROIS!=4} Je n'ai pas couru avec les autres. Le petit était là, avec son bol, alors je lui ai mis les mains sur les yeux, et on a attendu tous les deux que ça passe. Attendre, c'est encore ce qu'on fait de mieux. | I didn't run with the others. The boy was there with his bowl, so I put my hands over his eyes, and the two of us waited until it was over. Waiting is still what we do best.
+- . {} [Ne rien trouver à répondre.] | [Find nothing to say.]
+- . {} Occupez-vous de lui. | Look after him.
+= ouvert
+Je suis entré avec le petit. La dame lui a donné une couverture, et lui, il en a demandé une deuxième, pour son père. J'ai cru que mes jambes allaient lâcher. Elle ne savait pas. Personne n'avait osé lui dire, à elle non plus. | I went in with the boy. The lady gave him a blanket, and he asked for a second one, for his father. I thought my legs were going to give way. She didn't know. Nobody had dared tell her, either.
+- . {} Et qu'est-ce qu'elle a fait ? Elle la lui a donnée ? | And what did she do? Did she give it to him?
+- . {} Dites-le-lui ce soir. | Tell him tonight.
+
+@ BODIXIE | Philibert, numéro 10 | Philibert, number 10 | Ah, tout de même ! On s'occupe de moi ! | Well, finally! Somebody's attending to me! | town | Philibert | Philibert
+! Le dernier de la file. Il tient une liasse de billets bien pliée, et un ticket qui ne vient pas d'ici. | The last one in line. He's holding a neatly folded wad of bills, and a ticket that isn't from here.
+* ouvert {$FILA=5}
+* tous {$FILA=3}
+* retour {met}
+* accueil
+= accueil {met}
+Bonjour ! Philibert, ticket cinquante-huit. Dites-moi, c'est bien ici, le Péage ? Je suis venu me faire piller. J'ai l'appoint, trente dollars, et je trouve que le service est très lent. | Hello! Philibert, ticket fifty-eight. Tell me, this is the Tollhouse, isn't it? I've come to be robbed. I've got the exact change, thirty dollars, and I must say the service is very slow.
+= retour
+Toujours personne au guichet. A la Fosse, on est dépouillé en deux minutes, et ils vous disent merci. | Still nobody at the window. In the Den they clean you out in two minutes, and they say thank you.
+? {&PHILIB=1} Ah, c'est vous ! J'ai raconté à tout le monde comme vous aviez été rapide. Il y en a un qui m'a demandé si vous preniez aussi les vêtements. | Ah, it's you! I've been telling everybody how quick you were. One of them asked me if you take clothes too.
+% Je vous écoute, mais si on m'appelle, il faudra que j'y aille. | I'm listening, but if they call my number I'll have to go.
++ accueil,retour
+- erreur {&PHILIB<1} Vous vous êtes trompé de file. Ici, on attend du savon. | You're in the wrong line. They're waiting for soap here.
+- pille {&PHILIB<1} [Tendre la main.] C'est moi, le pillage. Trente dollars. | [Hold out your hand.] I'm the robbery. Thirty dollars.
+- pourquoi {} Pourquoi vouloir se faire piller ? | Why would anybody want to be robbed?
+- . {} Bonne attente. | Enjoy the wait.
+= erreur {&PHILIB:=2; xp 150; karma 5}
+"Du savon ?" Il regarde son ticket, puis la file, puis son ticket. "Ca fait trois semaines que je dis à tout le monde que ça se passera vite, si on ne se débat pas. Je comprends mieux pourquoi ils me regardaient." Il plie son ticket. "Je vais finir ma journée. Par politesse." | "Soap?" He looks at his ticket, then at the line, then at his ticket. "For three weeks I've been telling everybody it'll be over quickly if they don't struggle. Now I see why they were looking at me." He folds his ticket. "I'll finish out the day. To be polite."
+- retour {iq 0} Le Péage est plus au nord. | The Tollhouse is farther north.
+- . {} [Le laisser à sa politesse.] | [Leave him to his manners.]
+= pille {&PHILIB:=1; caps 30; karma -10; xp 50}
+"Enfin !" Il te compte les billets dans la main, un par un, et il attend. "Vous ne me bousculez pas un peu ? Non ? Et le reçu ?" Il a l'air un peu déçu, et très soulagé. | "At last!" He counts the bills into your hand, one by one, and waits. "You don't push me around a little? No? And what about the receipt?" He looks a bit disappointed, and very relieved.
+- pille2 {iq 0} [Lui signer un reçu.] | [Sign him a receipt.]
+- . {} [S'en aller avec l'argent.] | [Leave with the money.]
+= pille2
+Il souffle sur l'encre, il range le papier contre son coeur, et il ne bouge pas. "Maintenant que c'est fait, je vais rester un peu. Les gens sont charmants, et pour une fois que je n'ai plus rien à perdre..." | He blows on the ink, puts the paper away over his heart, and doesn't move. "Now that's done, I think I'll stay a while. The people are charming, and for once I've got nothing left to lose..."
+- retour {iq 0} Vous vous sentirez chez vous. | You'll feel right at home.
+= pourquoi
+Parce que, sinon, on se fait piller n'importe quand ! Sur la route, la nuit, par des gens pressés. Moi, j'ai un commerce, j'ai besoin de prévoir. Je me fais piller le premier lundi du mois, je le note, et le reste du temps, je dors. | Because otherwise you get robbed any old time! On the road, at night, by people in a hurry. I've got a business, I need to plan ahead. I get robbed on the first Monday of the month, I write it down, and the rest of the time I sleep.
+- retour {} C'est presque raisonnable. | That's almost reasonable.
+= tous
+Quand ils ont tous couru, j'ai cru que ça commençait. J'ai levé les mains, j'ai fermé les yeux, et j'ai attendu. Personne ne m'a rien pris. C'est vexant, à la longue. | When they all ran, I thought it was starting. I put my hands up, closed my eyes, and waited. Nobody took a thing from me. It gets insulting after a while.
+- . {} Ce sera pour la prochaine fois. | Better luck next time.
+- . {} Rentrez chez vous, Philibert. | Go home, Philibert.
+= ouvert
+Je suis entré avec les autres, les mains en l'air, et une dame m'a donné une couverture. Donné ! Je lui ai demandé où il fallait signer. Elle a dit : "Nulle part." Je n'en ai pas dormi. Il y a forcément quelque chose que je n'ai pas compris. | I went in with the others, hands in the air, and a lady gave me a blanket. Gave! I asked her where I had to sign. She said: "Nowhere." I didn't sleep a wink. There has to be something I missed.
+- . {} Il n'y a rien à comprendre. C'est un cadeau. | There's nothing to understand. It's a gift.
+- . {} Méfiez-vous, elle reviendra. | Watch out, she'll be back.

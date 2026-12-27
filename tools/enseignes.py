@@ -150,13 +150,24 @@ f=Image.new('RGBA',(26,24)); d=ImageDraw.Draw(f)
 for x0,y0,x1,y1 in ((12,21,5,8),(13,21,12,5),(13,21,20,8),(12,21,8,11),(13,21,17,11)): d.line((x0,y0,x1,y1),fill=(62,92,40,255))
 for x,y,c in ((5,7,(196,50,40)),(12,4,(214,184,60)),(20,7,(206,200,190)),(8,11,(214,184,60)),(17,11,(196,50,40)),(13,9,(206,200,190))): d.ellipse((x-2,y-2,x+2,y+2),fill=c+(255,)); d.point((x,y),fill=(90,60,24,255))
 d.rectangle((10,16,15,18),fill=(150,132,104,255)); save(359,f)
-# Barnabe's wall of soap: rows of little pale bricks
-s=Image.new('RGBA',(66,34)); d=ImageDraw.Draw(s); col=[(214,206,184),(196,186,160),(206,176,164),(178,190,172),(222,216,200),(186,180,176)]
-for r in range(6):
-    for c in range(9):
-        if r==0 and c in (2,5,6): continue
-        x=c*8-(4 if r%2 else 0); q=R.choice(col); d.rectangle((max(0,x),r*5+2,min(65,x+7),r*5+6),fill=q+(255,)); d.line((max(0,x),r*5+6,min(65,x+7),r*5+6),fill=tuple(int(v*.6) for v in q)+(255,)); d.line((min(65,x+7),r*5+2,min(65,x+7),r*5+6),fill=tuple(int(v*.7) for v in q)+(255,))
-s=grime(s,360,None,.42); w=lean(s,FRONT); w=w.crop(w.getbbox()); o=Image.new('RGBA',(w.width+10,w.height+8)); d=ImageDraw.Draw(o); h=w.height; d.polygon([(0,h-2),(w.width-1,h-18),(w.width+8,h-13),(9,h+3)],fill=(34,28,22,255)); o.alpha_composite(w); save(360,o)
+# Barnabe's wall of soap, bar by bar: each has a top, a front (along x: 4 right, 1 up) and an end (along y: 4 left, 3 up), so that the wall is as thick as a wall (Fabien: flat, no depth)
+def soap():
+    im=Image.new('RGBA',(120,96)); d=ImageDraw.Draw(im); r=random.Random(360); col=[(214,206,184),(196,186,160),(206,176,164),(178,190,172),(222,216,200),(186,180,176)]
+    X,Y=34,84; L,T,H=9,8,5; N,D,R=8,2,6; shade=lambda c,k:tuple(max(0,min(255,int(v*k))) for v in c)+(255,)
+    at=lambda a,b,z:(X+a-b*.8,Y-a*.25-b*.6-z)   # a along the front, b towards the back, z up
+    d.polygon([at(-2,-5,0),at(N*L+3,-5,0),at(N*L+3,0,0),at(-2,0,0)],fill=(34,28,22,150))
+    for z in range(R):
+        for b in range(D-1,-1,-1):
+            for a in range(N,-1,-1):
+                a0=a*L-(L//2 if (z+b)%2 else 0); a1=min(N*L,a0+L); a0=max(0,a0)
+                if a1-a0<2: continue
+                if z==R-1 and (a in (0,3,6,7) or r.random()<.25): continue      # the top row is not finished
+                if z==R-2 and b==0 and a in (6,7): continue
+                c=r.choice(col); u=r.uniform(.86,1.04); b0,b1=b*T,b*T+T-.6; h0,h1=z*H,z*H+H-.4
+                d.polygon([at(a0,b0,h1),at(a1,b0,h1),at(a1,b1,h1),at(a0,b1,h1)],fill=shade(c,u*1.08)); d.polygon([at(a0,b0,h0),at(a1,b0,h0),at(a1,b0,h1),at(a0,b0,h1)],fill=shade(c,u*.84)); d.polygon([at(a0,b0,h0),at(a0,b1,h0),at(a0,b1,h1),at(a0,b0,h1)],fill=shade(c,u*.58))
+                d.line([at(a0,b0,h0),at(a1,b0,h0)],fill=shade(c,.5)); d.line([at(a1,b0,h0),at(a1,b0,h1)],fill=shade(c,.56)); d.line([at(a0,b0,h1),at(a1,b0,h1)],fill=shade(c,1.0))
+    return im.crop(im.getbbox())
+save(360,grime(soap(),360,None,.3))
 if len(sys.argv)>2:
     im=Image.new('RGB',(900,420),(96,80,64)); x=y=8; m=0
     for id,i in made:

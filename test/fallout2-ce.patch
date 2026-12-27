@@ -359,15 +359,16 @@ index af0122d..9033680 100644
      interpreterRegisterOpcode(0x8212, opGetVersionPatch);
 diff --git a/src/testhook.cc b/src/testhook.cc
 new file mode 100644
-index 0000000..be37e96
+index 0000000..701de79
 --- /dev/null
 +++ b/src/testhook.cc
-@@ -0,0 +1,80 @@
+@@ -0,0 +1,83 @@
 +#include <stdio.h>
 +#include <string.h>
 +#include <unistd.h>
 +#include "actions.h"
 +#include "animation.h"
++#include "art.h"
 +#include "combat.h"
 +#include "combat_ai.h"
 +#include "critter.h"
@@ -411,6 +412,8 @@ index 0000000..be37e96
 +        else if (!strcmp(c, "killrats")) { int k = 0; for (int guard = 0; guard < 40; guard++) { Object* o = objectFindFirstAtElevation(a); while (o && !(PID_TYPE(o->pid) == OBJ_TYPE_CRITTER && o != gDude && !critterIsDead(o) && ((o->pid & 0xFFFF) == 11 || ((o->pid & 0xFFFF) >= 110 && (o->pid & 0xFFFF) <= 113)))) o = objectFindNextAtElevation(); if (!o) break; { scriptSetObjects(o->sid, gDude, nullptr); scriptExecProc(o->sid, SCRIPT_PROC_DESTROY); critterKill(o, -1, true); } k++; } fprintf(stderr, "[T] killed %d\n", k); }
 +        else if (!strcmp(c, "hp")) { fprintf(stderr, "[T] hp %d xp %d lvl %d\n", critterGetHitPoints(gDude), pcGetStat(PC_STAT_EXPERIENCE), pcGetStat(PC_STAT_LEVEL)); }
 +        else if (!strcmp(c, "heal")) { critterAdjustHitPoints(gDude, 500); }
++        else if (!strcmp(c, "porte") || !strcmp(c, "arme")) { bool worn = !strcmp(c, "porte"); for (Object* o = objectFindFirst(); o; o = objectFindNext()) if (PID_TYPE(o->pid) == OBJ_TYPE_CRITTER && (o->pid & 0xffffff) == a) { Object* old = worn ? critterGetArmor(o) : critterGetItem2(o); if (old) { if (worn) old->flags &= ~OBJECT_WORN; else _inven_unwield(o, 1); } if (b) { Object* it; if (objectCreateWithPid(&it, b) == 0) { itemAdd(o, it, 1); _obj_disconnect(it, nullptr); if (worn) it->flags |= OBJECT_WORN; else _inven_wield(o, it, 1); } } fprintf(stderr, "[T] habille %s\n", objectGetName(o)); break; } }
++        else if (!strcmp(c, "dessin")) { for (Object* o = objectFindFirst(); o; o = objectFindNext()) if (PID_TYPE(o->pid) == OBJ_TYPE_CRITTER && (o->pid & 0xffffff) == a) { char nm[64] = ""; artCopyFileName(OBJ_TYPE_CRITTER, o->fid & 0xFFF, nm); fprintf(stderr, "[T] dessin %d %d %s\n", o->fid & 0xFFF, (o->fid & 0xF000) >> 12, nm); break; } }
 +        else if (!strcmp(c, "who")) { for (Object* o = objectFindFirstAtElevation(a); o; o = objectFindNextAtElevation()) if (PID_TYPE(o->pid) == OBJ_TYPE_CRITTER) fprintf(stderr, "[T] %s tile %d (%d,%d) dead %d hidden %d team %d hp %d\n", critterGetName(o), o->tile, 199 - o->tile % 200, o->tile / 200, critterIsDead(o), (o->flags & OBJECT_HIDDEN) != 0, o->data.critter.combat.team, critterGetHitPoints(o)); }
 +        else if (!strcmp(c, "see")) { for (Object* o = objectFindFirstAtElevation(a); o; o = objectFindNextAtElevation()) if (PID_TYPE(o->pid) == OBJ_TYPE_CRITTER && o != gDude) { Object* ob = nullptr; _make_straight_path(o, o->tile, gDude->tile, nullptr, &ob, 16); Script* sc = nullptr; scriptGetScript(o->sid, &sc); fprintf(stderr, "[T] see %s (%d,%d) dist %d within %d obst %s %x sid %x scr %d combat %d\n", critterGetName(o), 199 - o->tile % 200, o->tile / 200, objectGetDistanceBetween(o, gDude), isWithinPerception(o, gDude), ob ? objectGetName(ob) : "-", ob ? ob->pid : 0, o->sid, sc ? sc->index : -1, isInCombat()); } }
 +        else if (!strcmp(c, "boom")) { actionDamage(a, b, 90, 100, DAMAGE_TYPE_NORMAL, true, false); }
