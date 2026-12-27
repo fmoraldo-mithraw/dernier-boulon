@@ -107,7 +107,7 @@ def grime(im,seed,rust=None,amount=.55):   # a board or a plate: dirt from the b
                     if x+i<w and r.random()<.8: a[x+i,y]=mix(a[x+i,y][:3],rust,.75-.04*y)+(255,)
     return im
 RED,BLUE,WHITE=(168,44,30),(52,84,168),(206,202,190)
-save(1630,lean(old(rimmed(word('1',46,(176,44,30),'DejaVuSans-Bold.ttf'),(190,180,158)),1),LEFT,.8),dy=-48)
+save(1630,lean(old(rimmed(word('1',46,(200,40,26),'DejaVuSans-Bold.ttf'),(224,216,196)),5,.07,.5),LEFT,.8),dy=-48)
 save(1631,lean(old(rimmed(word('2',48,(48,82,168),'DejaVuSans-Bold.ttf'),(190,180,158)),2),FRONT),dy=-32)
 for slot,n in ((1879,'3'),(1881,'5')): save('f%d'%slot,lean(old(rimmed(word(n,46,(176,44,30),'DejaVuSans-Bold.ttf'),(190,180,158)),slot),LEFT,.8),dy=-48)
 for slot,n in ((1880,'4'),(1882,'6')): save('f%d'%slot,lean(old(rimmed(word(n,48,(48,82,168),'DejaVuSans-Bold.ttf'),(190,180,158)),slot),FRONT),dy=-32)   # the other houses of Loggerheads
