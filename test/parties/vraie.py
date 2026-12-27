@@ -19,10 +19,13 @@ print('sauvegarde',S); shutil.copytree(os.path.dirname(S),B+'/data/SAVEGAME/SLOT
 new(); n=len(log()); cmd('load 1',wait=4); key('Return'); time.sleep(12); cmd('where','hp',wait=1); print(log()[n:][-600:]); shot('v0'); check('load rc 1' in log()[n:] and 'lvl 1\n' not in log()[n:],'la sauvegarde se charge')
 def there(m,x,y,name,s,e=0):
     go(m,x,y,e); shot(s); f=[p for p in folk(e) if name in p[0]]; print('  ',name,f); check(any(not p[3] and not p[4] for p in f),name+' est la')
+def thing(x,y,pid,what,e=0): n=len(log()); cmd('use %d %d %d'%(h(x,y),e,33554432+pid),wait=.6); check('nothing' not in log()[n:],what)
+go(178,84,112,0); shot('p1'); thing(79,108,896,'le poteau du Peage'); thing(79,110,897,'la corde de Fulbert'); thing(85,98,653,'la barriere'); thing(93,95,597,'la guerite'); close()
 there(178,92,108,'Sidonie','v1'); meet('Sidonie',0); shot('v1b'); leave()
 go(176,98,103,0); shot('v2')
 there(186,112,92,'Blandine','v3'); meet('Blandine',0); shot('v3b'); leave()
 there(173,74,110,'Ferdinand','v4')
 there(180,88,98,'Gédéon','v5')
 go(179,96,104,0); shot('v6'); go(177,62,106,0); shot('v7'); go(174,100,100,1); shot('v8'); go(188,133,84,1); shot('v9'); cmd('who 1',wait=1); check(any('Classeur' in p[0] for p in folk(1)),'Classeur est la')
+for k,(m,x,y,e) in enumerate(((173,96,104,0),(175,92,104,0),(182,98,104,0),(182,100,98,1),(182,100,98,2),(184,92,104,0),(174,100,100,2),(174,100,92,0))): go(m,x,y,e); shot('w%d'%k)
 print('ECHECS',FAIL)
