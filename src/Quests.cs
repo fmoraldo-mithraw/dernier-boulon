@@ -5,7 +5,8 @@ static class Quests{
  static string V(string n)=>Dsl.Sg(n); static string Set(string n,string v)=>"set_sfall_global(\""+Dsl.Key(n)+"\", "+v+");"; static int T(int x,int y)=>BuildingGeometry.Tile(x,y); static int M(string n)=>Dsl.Numbers[n];
  const string Day="(game_time / 864000)";
  /// Scripts that a map script needs before they are registered: gl_boulon leaves their numbers there.
- public static readonly string[] Late={"BODILON","BOTHEOB","BOREMIL","BOHILAI","BORELIQ","BOVACHE","BOCHIEN","BOASSAU"};
+ public static readonly string[] Late=new[]{"BODILON","BOTHEOB","BOREMIL","BOHILAI","BORELIQ","BOVACHE","BOCHIEN","BOASSAU","BOZELOT","BOLOYAL","BOHABIT"}.Concat(Fair.Scripts).ToArray();
+ public static readonly HashSet<string> Asked=new();
  public static string Sid(string script)=>("bs"+script.Substring(2).ToLowerInvariant()+"______").Substring(0,8);
  public record Who(string Script,string Map,int E,int Pid,int X,int Y,int Team,string Art);
  public static readonly Who[] New={ new("BODILON","ABRI47",1,1<<24|65,100,99,232,"nmvalt"), new("BOTHEOB","BUNKER",0,1<<24|65,83,110,234,"nmbrlp"), new("BOREMIL","RELAIS",0,1<<24|65,95,77,234,"nmpeas"), new("BOHILAI","PROVID",0,1<<24|65,57,102,234,"nmcopp"), new("BORELIQ","BUNKER",2,2<<24|632,87,84,0,null) };

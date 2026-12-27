@@ -24,6 +24,9 @@ static class Drawn{
    p=at+w*h; }
   Slot(Door,"vats6",d); }
 
+ // ---- signs of our own that no "unused" prototype is left for: art/signs/f + the place in the list
+ static void Signs(){ var l=ProtoDatabase.SplitLines(T.Vfs.ReadFile("art/scenery/scenery.lst")); foreach(string f in System.IO.Directory.GetFiles(Paths.Full("art/signs"),"f*.frm")){ int n=int.Parse(System.IO.Path.GetFileNameWithoutExtension(f).Substring(1)); Slot(n,l[n].Split(',',' ',';','\t','.')[0].Trim(),System.IO.File.ReadAllBytes(f)); } }
+
  // ---- the people of Vault 47-B who drank nothing
  public const int First=451; public static readonly string[] Names={"vats2","vats3","vats4","vats5"}; public const int Bones=295, Bones2=296; // vosb001, vosb002
  static double Noise(int x,int y,int cell){ double At(int i,int j){ uint z=(uint)(i*374761393+j*668265263+cell*97); z=(z^(z>>13))*1274126177; return ((z^(z>>16))&1023)/1023.0; } int i0=x/cell,j0=y/cell; double fx=x%cell/(double)cell,fy=y%cell/(double)cell; return (At(i0,j0)*(1-fx)+At(i0+1,j0)*fx)*(1-fy)+(At(i0,j0+1)*(1-fx)+At(i0+1,j0+1)*fx)*fy; }
@@ -39,5 +42,5 @@ static class Drawn{
  static void Dead(){ int k=0; foreach(var (file,dir) in new[]{("nmvaltra",2),("nfvaltrb",3),("nmvaltrb",1),("nfvaltra",4)}){ var d=T.Vfs.ReadFile("art/critters/"+file+".frm"); if(d==null) throw new Exception(file); Slot(First+k,Names[k],One(d,dir,Old)); k++; }
   var v=T.Vfs.ReadFile("art/scenery/v13bones.frm"); Slot(Bones,"vosb001",One(v,0,(c,x,y)=>r[c]>110&&g[c]>90&&b[c]<g[c]-40?Near(Lum(c)*.45,Lum(c)*.55,Lum(c)*.85):(byte)c));
   var f=(byte[])One(v,0,(c,x,y)=>r[c]>110&&g[c]>90&&b[c]<g[c]-40?Near(Lum(c)*.45,Lum(c)*.55,Lum(c)*.85):(byte)c); int w=U16(f,62),h=U16(f,64); for(int y=0;y<h;y++) Array.Reverse(f,74+y*w,w); Slot(Bones2,"vosb002",f); }  // the yellow 13 becomes cloth again; the second one lies the other way
- public static void Draw(){ var pal=T.Vfs.ReadFile("color.pal"); for(int i=0;i<256;i++){ r[i]=Math.Min(255,pal[i*3]*4); g[i]=Math.Min(255,pal[i*3+1]*4); b[i]=Math.Min(255,pal[i*3+2]*4); } Number(); Dead(); }
+ public static void Draw(){ var pal=T.Vfs.ReadFile("color.pal"); for(int i=0;i<256;i++){ r[i]=Math.Min(255,pal[i*3]*4); g[i]=Math.Min(255,pal[i*3+1]*4); b[i]=Math.Min(255,pal[i*3+2]*4); } Number(); Dead(); Signs(); }
 }

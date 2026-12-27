@@ -25,7 +25,7 @@ def again(f,*a,**k):
     for t in range(5):
         n=len(log()); f(*a,**k)
         if '[REPLY]' in log()[n:] or '[MSG]' in log()[n:] and 'pas utilisable' not in log()[n:] and f is _usex and a[3] in (33554432+161,33554432+421): return
-        cmd('heal'); key('space'); time.sleep(1); key('space'); time.sleep(1); key('Return'); time.sleep(1)
+        cmd('endcombat','heal'); time.sleep(1)
 def usex(*a,**k): again(_usex,*a,**k)
 def meet(*a,**k): again(_meet,*a,**k)
 new(); cmd('days 3'); cmd('give 41 6000')
@@ -43,7 +43,7 @@ for _ in range(4): key('space'); time.sleep(1.5)      # le combat se clot quand 
 key('Return'); time.sleep(3)
 usex(77,72,0,S+1293); pick('Niveau 8'); time.sleep(6); OPEN[0]=0; p=at(); print(p); check(p[1]==1,'la cle tombe aussi quand il meurt')
 print('=== les tubes'); n=len(log()); _usex(125,118,1,S+161); check(seen('pompe tousse',n),'un tube arrete a la main'); n=len(log()); _usex(125,118,1,S+161); check(not seen('pompe tousse',n),'une seule fois'); shot('ch3')
-meet('Directeur',1); check(OPEN[0]==1,'le Destinataire parle encore apres le combat de rue'); pick('Reculer sans'); wipe(241,1); time.sleep(5)
+meet('Directeur',1); check(OPEN[0]==1,'le Destinataire parle encore apres le combat de rue'); pick('Reculer sans'); wipe(242,1); time.sleep(5)
 print('=== la chaise, "Comment allez-vous"'); console(12); pick('asseoir'); check('Auguste' in log()[-1500:],'Auguste ecrit encore'); shot('ch4'); pick('Comment allez'); shot('ch5'); pick('Remonter'); shot('ch6'); pick('Bonne'); pick('Vis-'); pick('Providence'); pick('Et toi'); pick('Reprendre'); bye()
 print('=== la chaise apres le Protocole 9'); console(14); pick('asseoir'); check('Tu ne connais pas' in log()[-1500:],'Auguste mort n ecrit plus'); shot('ch7'); pick('Continuez'); pick('Remonter'); shot('ch8'); pick('Bonne'); pick('Vis-'); pick('Providence'); pick('Et toi'); check('ligne neuf' in log()[-1500:],'la ligne neuf'); pick('Reprendre'); bye()
 print('=== l abri vide ne repond pas'); console(14); pick('Appeler celui'); check('laisser' not in log()[-600:].lower() or 'Raccrocher' in log()[-600:],'personne a qui laisser la chaise'); shot('ch9'); pick('Raccrocher'); pick('micro'); pick('Reposer'); bye()

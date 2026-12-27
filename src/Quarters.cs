@@ -119,6 +119,22 @@ public static class Quarters {
   House(t,"patched",112,96,124,108,112,102); Fit(t,112,96,124,108,2); Pen(t,80,106,92,118,86); t.S(77,86,118); Many(t,true,(383,100,110));
   return t; }
  /// The forward post: two tents, crates, a fence across the caravan road.
+  /// The camp of the Funfair: canvas, a ring, three posts in front of the benches, and what is left of the audience.
+ public static MapObject FairKeg; public static readonly List<MapObject> FairSigns=new();
+ public static Town Fairground(){ Kind=null; Trail=new[]{(46,112,112,115)}; var t=Ground("KERMES.MAP",157,60,114,new[]{(66,66,3),(146,86,3),(136,140,3),(52,140,2)},new[]{("Tent, DESRT10 4",76,86),("Tent, DESERT7 4",112,72),("Tent, DESRT10 1",72,128),("Tent, MOUNTN4",84,138),("Junk, COAST9",120,134),("Rocks and bones, DESERT8",96,74),("Shed, DESRT11 1",58,134)});
+  void Sign(int slot,int x,int y){ var o=t.S(1626,x,y,0,false); o.Fid=2<<24|slot; FairSigns.Add(o); }
+  // the way in
+  Sign(26,70,109); Many(t,true,(1,68,118),(1,82,118),(1,96,118),(1,110,118),(1,82,109));
+  // the shooting stand: the counter, then the three posts (FairFolk)
+  Sign(27,86,103); Many(t,true,(4,91,103),(398,96,103),(4,101,103),(398,106,103)); Many(t,false,(1321,Fair.Posts[0].x,Fair.Posts[0].y+3),(1324,Fair.Posts[1].x+1,Fair.Posts[1].y+3),(1322,Fair.Posts[2].x,Fair.Posts[2].y+3),(1328,99,91),(641,109,92),(642,85,93));
+  // musical chairs: seven of them, and those who were too slow
+  foreach(var (x,y) in new[]{(98,122),(101,121),(104,122),(105,125),(103,128),(99,128),(97,125)}) t.S(x<100?41:x>103?42:(y<124?39:40),x,y); Many(t,false,(1327,101,125),(642,101,124),(644,108,127),(643,93,127),(1325,95,122),(1329,107,121));
+  // the ring
+  Pen(t,124,94,136,106,130); Sign(28,121,107); Many(t,false,(1323,127,98),(1327,132,102),(1325,130,96),(82,133,98),(84,126,103),(644,134,96),(1326,128,109));
+  // the fire where the troupe eats
+  Many(t,true,(612,116,116)); Many(t,false,(82,113,118),(1326,118,119));
+  FairKeg=t.S(396,Fair.PowderX,Fair.PowderY); Many(t,true,(178,86,124),(179,90,124),(403,85,121));
+  return t; }
  /// Church-City: the church is the Abbey's own building (ABBEY.MAP of the Restoration Project), ground floor only: no stairs, no ladders,
  /// nobody of the Abbey. Canvas tents around it, a well; the blue police box stands where the altar was.
  public static Town Church(){ Kind=null; Trail=new[]{(52,112,132,115)};

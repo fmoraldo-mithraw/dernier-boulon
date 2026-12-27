@@ -14,7 +14,7 @@ made=[]
 def save(id,im,dx=0,dy=0):
     im=im.convert('RGBA'); im=im.crop(im.getbbox()); w,h=im.size; px=im.load(); data=bytes(ix(px[x,y][:3]) if px[x,y][3]>127 else 0 for y in range(h) for x in range(w))
     b=struct.pack('>IHHH6h6h6II',4,10,0,1,*([dx]*6),*([dy]*6),*([0]*6),12+len(data))+struct.pack('>HHIhh',w,h,len(data),0,0)+data
-    open(os.path.join(OUT,'%d.frm'%id),'wb').write(b); made.append((id,im))
+    open(os.path.join(OUT,'%s.frm'%id),'wb').write(b); made.append((id,im))
 def lean(im,slope,narrow=1.0):   # a wall seen from the side: each column goes down by slope
     if narrow!=1: im=im.resize((max(1,round(im.width*narrow)),im.height),Image.LANCZOS)
     s=im.load(); o=Image.new('RGBA',(im.width,im.height+int(abs(slope)*im.width)+2)); t=o.load(); off=int(-slope*im.width) if slope<0 else 0
@@ -99,6 +99,10 @@ d.line((20,18,22,27),fill=(94,82,60,255)); save(897,q,dx=-16,dy=-28)
 b=Image.new('RGBA',(22,24)); d=ImageDraw.Draw(b); d.polygon([(4,1),(12,1),(12,12),(19,15),(20,20),(3,20),(4,12)],fill=(84,54,32,255)); d.rectangle((3,20,20,22),fill=(34,26,20,255)); d.line((4,1,12,1),fill=(140,98,62,255)); d.line((5,3,5,18),fill=(116,78,48,255)); d.line((12,3,12,12),fill=(54,34,22,255))
 for y in (4,7,10): d.line((8,y,12,y),fill=(178,150,108,255))
 save(1634,b)
+# the stands of the Funfair: f + a place of scenery.lst that nothing uses (Drawn.cs)
+save('f26',posts(lean(board(['THE FUNFAIR','FREE ADMISSION'],12,(168,26,18),(204,176,92),(120,34,24),random.Random(26),5),FRONT),26))
+save('f27',posts(lean(board(['3 THROWS','1 PRIZE'],9,(168,26,18),(204,176,92),(120,34,24),random.Random(27),4),FRONT),20))
+save('f28',posts(lean(board(['LITTLE PAUL','WILL TUCK YOU IN'],8,(40,60,110),(204,176,92),(120,34,24),random.Random(28),4),FRONT),20))
 # a small bunch of flowers, tied with a rag
 f=Image.new('RGBA',(26,24)); d=ImageDraw.Draw(f)
 for x0,y0,x1,y1 in ((12,21,5,8),(13,21,12,5),(13,21,20,8),(12,21,8,11),(13,21,17,11)): d.line((x0,y0,x1,y1),fill=(62,92,40,255))

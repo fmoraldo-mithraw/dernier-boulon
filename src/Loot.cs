@@ -31,6 +31,16 @@ peage   livres : 102x1
 peage   pot    : 45x3
 provid  rayon  : 106x4 101x2 | 317x1 88x1
 provid  pot    : 117x3
+fond1   casier : 40x2 | 109x2 48x2 | 39x2 | 30x3 | 144x1 | 41x60 | 95x3 | 40x1
+fond1   coffre : 39x2 | 41x45 | 40x2 | 38x3 | 87x1 | 48x1
+fond1   bureau : 40x1 41x30
+fond1   caisse : 30x4 | 39x3
+fond2   casier : 144x2 39x3 | 40x3
+fond2   caisse : 48x2 | 41x100
+kermes  rayon  : 103x4
+kermes  livres : 41x80
+kermes  caisse : 95x4 29x2
+kermes  hasard : 124x2 | 110x2
 relais  rayon  : 81x6
 relais  livres : 76x1
 relais  pot    : 125x2

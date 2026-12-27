@@ -28,6 +28,8 @@ Je vous écoute, mais faites vite. J'ai un inventaire à finir. | I'm listening.
 ? {$APPR=3} La Confrérie m'a pris le petit Colin. Elle ne l'a pas volé, non, elle l'a engagé. Son père a fait l'attaque de la caravane de Redding, et le fils range des grille-pain sur des étagères. Le pauvre homme n'en mange plus. | They took young Colin from me. Not stolen: hired. His father was in on the Redding caravan job, and the son tidies toasters. The old man's stopped eating.
 % Article suivant ! Et vite, s'il vous plaît, j'ai un inventaire à finir. | Next item. Quickly, I have an inventory.
 + retour
+- desire {&KERPRU=1; &KERMES>=5; &DESIRE=0} C'est fini, la Kermesse. J'ai trouvé un badge. | The Funfair is over. I found a badge.
+- kermesse {&KERMES>=1; &KERMES<4; &KERPRU=0} Trois de vos hommes sont tombés sur la Kermesse. | Three of your men ran into the Funfair.
 - metier {} Du pillage sur commande ? Et qui est-ce qui commande ? | Custom raiding? And who does the ordering?
 - idiot {iq -3} Gah ? | Guh?
 - salaire {$PRUD=1} Et ça paie bien, le pillage ? | Does raiding pay well?
@@ -150,6 +152,8 @@ La catastrophe a été livrée à l'heure et à la bonne adresse, et j'ai tampon
 - metier {} Rappelez-moi en quoi consiste votre métier ? | Remind me what you do?
 - . {} Je vous laisse travailler. | I'll let you get on.
 + apres
+- desire {&KERPRU=1; &KERMES>=5; &DESIRE=0} C'est fini, la Kermesse. J'ai trouvé un badge. | The Funfair is over. I found a badge.
+- kermesse {&KERMES>=1; &KERMES<4; &KERPRU=0} Trois de vos hommes sont tombés sur la Kermesse. | Three of your men ran into the Funfair.
 - salaire {$PRUD=1} Et l'abri, il vous paie bien ? | Does the Vault pay you well?
 - rendre {$PRUD=3; c>=900} Voilà les neuf cents dollars qu'on vous devait. | Here's the nine hundred dollars you were owed.
 - garder {$PRUD=3; $PRUD:=5; xp 200; karma -10; rep PE -25; rep AB -10} L'abri refuse de payer. [Garder l'argent.] | The Vault refuses to pay. [Keep the money.]
@@ -200,3 +204,26 @@ Si, une fois, en plein hiver. Il dormait sur sa chaise, le fusil sur les genoux,
 = r_pr2
 Je peux le faire écrire sur le formulaire, à la rubrique "souhaits du client". Je ne vous cache pas que c'est la rubrique que mes hommes lisent le moins, et qu'ils ne savent pas lire. | I can have it put on the form, under "customer's wishes". I won't hide from you that it's the section my men read least, and that they can't read.
 - retour {iq 0} Dites-le-leur de vive voix. | Then tell them out loud.
+= kermesse
+"Tombés, oui. En plusieurs endroits." Prudence range un formulaire qu'elle n'a pas pu remplir. "Un pillage, ça a un début, un tarif et une fin. Eux, ils n'ont que le milieu. Ils font du tort à toute la profession, et je n'ai personne à qui envoyer la facture, parce que je ne sais pas où ils campent." | "Ran into them, yes. In several places." Prudence puts away a form she wasn't able to fill in. "A raid has a beginning, a rate and an end. All they've got is the middle. They're giving the whole profession a bad name, and I have nobody to send the bill to, because I don't know where they camp."
+? {&KERMES>=2} "Tombés, oui. En plusieurs endroits." Prudence range un formulaire qu'elle n'a pas pu remplir. "Un pillage, ça a un début, un tarif et une fin. Eux, ils n'ont que le milieu. Si vous savez où ils campent, je peux vous détacher quatre personnes. C'est quatre cents dollars, parce que je tiens à ce que ça reste professionnel." | "Ran into them, yes. In several places." Prudence puts away a form she wasn't able to fill in. "A raid has a beginning, a rate and an end. All they've got is the middle. If you know where they camp, I can assign you four people. It'll be four hundred dollars, because I want this to stay professional."
+- kermesse_oui {&KERMES>=2; c>=400; caps -400; &KERPRU:=1} Voilà les quatre cents dollars. | Here's the four hundred dollars.
+~ kermesse_oui2/kermesse_non 15 -10 {&KERMES>=2} Vous me faites payer pour venger vos propres hommes ? | You're charging me to avenge your own men?
+- . {} Je vous dirai ce que je trouve. | I'll tell you what I find.
+= kermesse_oui {rep PE 5}
+Elle tamponne quatre bons de sortie. "Ils vous attendront à l'entrée du camp. Quand ça commence, ils commencent. Et rapportez-moi un badge, si vous en trouvez un. Il y en a un qui s'appelait Désiré." | She stamps four mission slips. "They'll be waiting for you at the way into the camp. When it starts, they start. And bring me back a badge, if you find one. One of them was called Desire."
+- . {} Je chercherai. | I'll look.
+= kermesse_oui2 {&KERPRU:=1; &KERGRA:=1; xp 300; rep PE 5}
+Elle garde son stylo en l'air pendant un moment. "Je vais classer ça dans les frais de fonctionnement", dit-elle, et elle tamponne quatre bons de sortie sans te regarder. "Il y en a un qui s'appelait Désiré." | She holds her pen in the air for a moment. "I'll put it down as operating costs," she says, and she stamps four mission slips without looking at you. "One of them was called Desire."
+- . {} Je le chercherai. | I'll look for him.
+= kermesse_non
+"Je fais payer tout le monde", dit Prudence. "C'est la seule chose qui nous sépare d'eux." | "I charge everybody," says Prudence. "It's the only thing that separates us from them."
+- . {iq 0} Je repasserai. | I'll come back.
+= desire {&DESIRE:=1; xp 800; karma 10; rep PE 10}
+Le badge est tordu, et il manque un coin. "Désiré", lit Prudence. Elle ouvre son registre à la bonne page, elle barre "absent", et elle ne trouve pas quoi écrire à la place. Alors elle colle le badge sur la ligne. "Vos quatre cents dollars étaient une avance sur frais", dit-elle, et elle te les compte sur la table, sans demander de reçu. | The badge is bent, and one corner is missing. "Desire," Prudence reads. She opens her ledger to the right page, crosses out "absent," and can't find what to write instead. So she glues the badge to the line. "Your four hundred dollars were an advance on expenses," she says, and she counts them out on the table for you, without asking for a receipt.
+? {&KERGRA=1} Le badge est tordu, et il manque un coin. "Désiré", lit Prudence. Elle ouvre son registre à la bonne page, elle barre "absent", et elle ne trouve pas quoi écrire à la place. Alors elle colle le badge sur la ligne. Puis elle te compte quatre cents dollars. "C'est ce que j'aurais dû vous proposer la première fois", dit-elle, sans demander de reçu. | The badge is bent, and one corner is missing. "Desire," Prudence reads. She opens her ledger to the right page, crosses out "absent," and can't find what to write instead. So she glues the badge to the line. Then she counts out four hundred dollars for you. "It's what I should have offered you the first time," she says, without asking for a receipt.
+- desire2 {caps 400} [Prendre l'argent.] | [Take the money.]
+- desire2 {karma 5; rep PE 5} Gardez-les. Pour sa famille. | Keep it. For his family.
+= desire2
+"Sa famille, c'était nous", dit Prudence. Puis elle appelle le suivant, un peu plus doucement que d'habitude. | "We were his family," says Prudence. Then she calls for the next in line, a little more quietly than usual.
+- . {iq 0} Au revoir, Prudence. | Goodbye, Prudence.
