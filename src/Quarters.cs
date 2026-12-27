@@ -136,19 +136,19 @@ public static class Quarters {
   foreach(var o in t.M.Objects[0].ToList()) t.M.RemoveObject(o); for(int i=0;i<t.M.Tiles[0].Length;i++) t.M.Tiles[0][i]=0x10001;
   t.E=0; t.House("vault",74,76,126,120); Wall(t,74,92,126,92); Wall(t,74,104,126,104); foreach(int x in new[]{92,110}) Wall(t,x,76,x,92); Wall(t,98,104,98,120);
   foreach(int x in new[]{82,101,119}) t.Door(x,92); foreach(int x in new[]{86,113}) t.Door(x,104);
-  StationUp=t.S(139,118,107,0); 
+  StationUp=t.S(139,118,105,0); 
   // the watchers' dormitory: three beds made, a desk, a basin, and Lucien
   foreach(int x in new[]{80,84}) t.S(680,x,77); t.S(206,86,82); t.Put(0,188,88,77); t.Put(0,188,90,77); StationNotes=t.S(604,80,82); Many(t,true,(53,82,84),(615,91,80),(309,90,83)); Many(t,false,(82,87,85),(279,80,87),(1250,88,83));
   // the gas: four tanks, one of them leaks
-  foreach(int x in new[]{95,99,103,107}) t.S(2002,x,79); Many(t,true,(835,98,83),(835,96,84),(835,98,85),(179,107,84),(178,107,82),(805,104,85)); Many(t,false,(985,99,84),(987,103,83),(84,98,86),(278,106,89));
+  foreach(int x in new[]{95,99,103,107}) t.S(555,x,79); Many(t,true,(835,98,83),(835,96,84),(835,98,85),(179,107,84),(178,107,82),(806,104,85)); Many(t,false,(985,99,84),(987,103,83),(84,98,86),(278,106,89));
   // the machine: it has kept its lights on
-  StationMachine=t.S(632,117,78); Many(t,true,(161,112,78),(805,114,78),(161,120,78),(806,122,78),(424,123,78),(425,123,81),(606,116,84),(54,114,85),(53,118,85),(803,112,85),(805,118,82),(806,121,82),(424,123,84)); Many(t,false,(82,120,86),(280,114,87),(987,123,87),(279,119,84),(1250,116,84));
+  StationMachine=t.S(632,117,78); Many(t,true,(161,112,76),(806,114,78),(161,120,76),(806,122,78),(424,123,78),(425,123,81),(606,116,84),(54,114,85),(53,118,85),(806,118,82),(806,121,82),(424,123,84)); Many(t,false,(82,120,86),(280,114,87),(987,123,87),(279,119,84),(1250,116,84));
   // the corridor
-  Many(t,true,(425,86,94),(424,88,94),(606,115,95),(54,113,97),(75,121,101),(835,106,94),(835,104,94),(179,90,94),(835,95,94),(179,124,95),(80,75,95),(178,108,94),(179,110,94)); Many(t,false,(83,96,99),(987,103,96),(279,88,97),(278,113,99),(82,82,100),(280,120,101));
+  Many(t,true,(425,86,94),(424,88,94),(606,115,95),(54,113,97),(75,121,101),(835,106,94),(835,104,94),(179,90,94),(803,96,92),(835,95,95),(179,124,95),(80,75,95),(178,108,94),(179,110,94)); Many(t,false,(83,96,99),(987,103,96),(279,88,97),(278,113,99),(82,82,100),(280,120,101));
   // the way in
-  t.Put(0,188,102,106); t.Put(0,188,104,106); Many(t,true,(2321,107,106),(178,111,110),(179,111,112),(424,113,111),(805,121,111),(178,124,107),(425,124,110),(606,107,111),(54,105,112),(53,109,112),(835,102,109),(835,103,111)); Many(t,false,(82,113,114),(278,106,115),(279,119,113),(1250,115,112));
+  t.Put(0,188,102,106); t.Put(0,188,104,106); Many(t,true,(2321,107,106),(178,111,110),(179,111,112),(424,113,111),(806,121,111),(178,124,107),(425,124,110),(606,107,111),(54,105,112),(53,109,112),(835,102,109),(835,103,111)); Many(t,false,(82,113,114),(278,106,115),(279,119,113),(1250,115,112));
   // the shaft room: the pumps
-  Many(t,true,(656,80,108),(805,90,106),(806,93,106),(835,96,110),(835,96,112),(179,95,107),(835,79,112),(805,86,108),(178,91,111),(835,84,107)); Many(t,false,(82,91,113),(987,89,109),(1250,82,115),(84,88,113),(985,86,115),(280,90,111));
+  Many(t,true,(656,80,108),(806,90,106),(806,93,106),(835,96,110),(835,96,112),(179,95,107),(835,79,112),(806,86,108),(178,91,111),(835,84,107)); Many(t,false,(82,91,113),(987,89,109),(1250,82,115),(84,88,113),(985,86,115),(280,90,111));
   // the shaft
   StationHole=t.S(584,84,112,0,false);
   for(int i=0;i<t.M.Tiles[0].Length;i++) t.M.Tiles[0][i]=t.M.Tiles[0][i]&0xFFFF|0x10000;
@@ -159,7 +159,7 @@ public static class Quarters {
   var style=caves.Styles.First(z=>z.Maps.Contains("CAVE6")); int es=t.M.EnteringTile,ee=t.M.EnteringElevation; t.Log.Add(CaveGenerator.Generate(t.M,1,T.Db,CaveGenerator.PrepareModules(caves,style,T.Db),plan,11,caves.Mouths,out StationCave,T.Art)); t.M.EnteringTile=es; t.M.EnteringElevation=ee; t.Log.Add("cave start "+BuildingGeometry.Hx(StationCave)+","+BuildingGeometry.Hy(StationCave)+" "+string.Join(";",plan.Problems()));
   // the gallery: the mold has done very well, and so has what it feeds
   t.E=1; Many(t,false,(985,104,116),(987,98,113),(985,101,120),(84,108,117),(82,103,112),(83,122,84),(82,86,66),(84,79,55),(82,82,94),(888,97,117),(889,106,120),(888,110,113),(889,84,98),(888,78,84),(889,120,95),(888,134,84),(987,121,81),(985,109,72),(82,100,64),(84,92,58),(987,80,80),(83,86,54),(888,113,70),(889,95,62),(82,134,90),(84,86,99),(987,76,90)); Many(t,true,(835,107,112),(835,105,111),(178,99,110),(835,138,86)); Strain=t.S(888,103,118,0,false); t.E=0;
-  StationLadder=t.M.Objects[1].First(o=>T.Db.SubtypeOf(o.Pid)==3); t.E=0; t.M.EnteringTile=H(118,110); t.M.EnteringElevation=0; return t; }
+  StationLadder=t.M.Objects[1].First(o=>T.Db.SubtypeOf(o.Pid)==3); t.E=0; t.M.EnteringTile=H(118,108); t.M.EnteringElevation=0; return t; }
  public static void Look(){ Prog.Learn(); TownBuild.Street=Prog.Kit.Streets.Kinds().FirstOrDefault(k=>Prog.Kit.Streets.Best(k,0).Worn); var t=Station(); foreach(var l in t.Log) Console.WriteLine(l); Shots(t,0,"st0",100,98); int n=0; foreach(var (x,y) in new[]{(83,83),(101,84),(118,83),(84,98),(112,98),(86,112),(112,112)}) Grid.Shot(t.M,0,"shots/stz"+(n++)+".png",760,520,H(x,y),1.45f,false,50); Shots(t,1,"st1",100,98); Reach(t,(0,t.M.EnteringTile),(1,StationCave)); }
  /// Under the vault. Level 4: the dormitories of the nine hundred and fifty-seven. Level 5: the archives. Level 6: the pens.
  public static MapObject DeepRegister, DeepSeat; public static readonly List<MapObject> DeepLecterns=new(), DeepDown=new(), DeepUp=new(), DeepTubes=new();
@@ -175,8 +175,8 @@ public static class Quarters {
   DeepUp.Add(t.S(38,Depths.In[0].x,Depths.In[0].y)); DeepDown.Add(t.S(38,Depths.Out[0].x,Depths.Out[0].y)); NoRoof(t,0);
   // the archives: rows of shelves with an aisle in the middle, a lectern at the end of each side
   t.M.EnsureElevation(1); t.E=1; t.House("vault",62,66,138,130); foreach(int x in new[]{74,84,94,104,114,124}) foreach(int y in new[]{70,77,84,108,115}) t.S((x+y)%3==0?2321:2319,x,y);
-  foreach(int x in new[]{68,80,100,120,132}) t.S(x%8==0?161:160,x,68); foreach(var (x,y) in new[]{(132,82),(132,114),(68,114)}) DeepLecterns.Add(t.S(805,x,y));
-  Many(t,true,(424,68,84),(425,70,84),(424,133,72),(606,100,97),(54,98,99),(53,103,99),(803,68,78),(178,96,97),(178,108,99)); Many(t,false,(1250,90,95),(1250,112,96),(279,88,98),(82,110,97),(83,79,104),(280,118,101),(278,70,96),(84,126,95));
+  foreach(int x in new[]{68,80,100,120,132}) t.S(x%8==0?161:160,x,66); foreach(var (x,y) in new[]{(132,82),(132,114),(68,114)}) DeepLecterns.Add(t.S(806,x,y));
+  Many(t,true,(424,68,84),(425,70,84),(424,133,72),(606,100,97),(54,98,99),(53,103,99),(803,89,66),(803,109,66),(178,96,97),(178,108,99)); Many(t,false,(1250,90,95),(1250,112,96),(279,88,98),(82,110,97),(83,79,104),(280,118,101),(278,70,96),(84,126,95));
   DeepUp.Add(t.S(38,Depths.In[1].x,Depths.In[1].y)); DeepDown.Add(t.S(38,Depths.Out[1].x,Depths.Out[1].y)); NoRoof(t,1);
   // the pens
   t.M.EnsureElevation(2); var plan=new CavePlan(); void P(int gx,int gy,int n)=>plan.PaintCells(gx,gy,n,CavePlan.Floor);
@@ -188,7 +188,7 @@ public static class Quarters {
   t.E=2;  Depths.Out[2]=(hx(end),hy(end)); DeepUp.Add(t.S(38,hx(begin),hy(begin))); DeepDown.Add(t.S(38,hx(end),hy(end)));
   { var shut=CaveCheck.Blocked(t.M,2,T.Db); var open=new HashSet<int>(CaveCheck.Walk(HexLattice.Disc(H(hx(end),hy(end)),5).First(z=>!shut.Contains(z)&&HexLattice.Disc(z,1).All(q=>!shut.Contains(q))),shut)); int at=HexLattice.Disc(H(hx(begin),hy(begin)),5).First(z=>open.Contains(z)&&HexLattice.Disc(z,1).All(q=>!shut.Contains(q))); Depths.In[2]=(hx(at),hy(at)); }
   var spots=walk.Where(z=>roomy(z,3)&&far(z,start)>12&&far(z,end)>9).OrderBy(z=>rnd.Next()).ToList(); var used=new List<int>(); int next(double gap){ int z=spots.First(q=>used.All(u=>far(u,q)>gap)); used.Add(z); return z; }
-  spots=spots.Where(z=>hy(z)<119).ToList(); foreach(int id in new[]{2002,555,2002,555,2002}){ int z=next(12); t.S(id,hx(z),hy(z)); } spots=spots.Where(z=>hy(z)<116).ToList(); foreach(int id in new[]{985,987,985,987,985,84,83,82,84,82,888,889,888,835,835,178,835}){ int z=next(5); t.S(id,hx(z),hy(z)); } DeepSpots=spots.Where(q=>used.All(u=>far(u,q)>3)).ToList();
+  spots=spots.Where(z=>hy(z)<119).ToList(); foreach(int id in new[]{555,555,555,555,555}){ int z=next(12); t.S(id,hx(z),hy(z)); } spots=spots.Where(z=>hy(z)<116).ToList(); foreach(int id in new[]{985,987,985,987,985,84,83,82,84,82,888,889,888,835,835,178,835}){ int z=next(5); t.S(id,hx(z),hy(z)); } DeepSpots=spots.Where(q=>used.All(u=>far(u,q)>3)).ToList();
   t.E=0; t.M.EnteringTile=H(Depths.In[0].x+3,Depths.In[0].y+1); t.M.EnteringElevation=0; return t; }
  public static List<int> DeepSpots=new();
  /// Level 7: the village above, rebuilt from the reports, under a ceiling one cannot see. Level 8: the seat.
@@ -203,8 +203,8 @@ public static class Quarters {
   DeepUp.Add(t.S(38,Depths.In[3].x,Depths.In[3].y)); DeepDown.Add(t.S(38,Depths.Out[3].x,Depths.Out[3].y));
   // the seat: a hall of shelves in a ring, three tubes that draw, one chair
   t.M.EnsureElevation(1); t.E=1; t.House("vault",64,64,136,132); foreach(int x in new[]{70,79,88,111,120,129}) foreach(int y in new[]{78,86,94,102,110,118}) if(!(x>=88&&x<=111)) t.S((x+y)%2==0?2319:2321,x,y);
-  foreach(var (x,y) in new[]{(96,68),(100,68),(104,68)}) DeepTubes.Add(t.S(161,x,y)); foreach(int x in new[]{93,107}) t.S(805,x,68); DeepSeat=t.S(632,100,73); t.S(53,100,76);
-  Many(t,true,(2002,72,68),(2002,82,68),(2002,120,68),(2002,130,68),(835,92,118),(835,110,118),(606,92,108),(54,90,110),(424,110,108),(160,90,68),(160,110,68)); Many(t,false,(83,92,86),(82,110,86),(84,96,98),(84,108,100),(83,100,104),(1250,95,86),(1250,106,95),(1250,99,110),(313,97,82),(376,100,88),(313,104,85),(278,95,90),(84,106,93),(83,94,97),(985,86,121),(987,114,120),(82,102,104),(313,98,100),(313,105,101));
+  foreach(var (x,y) in new[]{(96,64),(100,64),(104,64)}) DeepTubes.Add(t.S(161,x,y)); foreach(int x in new[]{93,107}) t.S(806,x,67); DeepSeat=t.S(632,100,73); t.S(53,100,76);
+  Many(t,true,(555,72,68),(555,82,68),(555,120,68),(555,130,68),(835,92,118),(835,110,118),(606,92,108),(54,90,110),(424,110,108),(160,90,64),(160,110,64)); Many(t,false,(83,92,86),(82,110,86),(84,96,98),(84,108,100),(83,100,104),(1250,95,86),(1250,106,95),(1250,99,110),(313,97,82),(376,100,88),(313,104,85),(278,95,90),(84,106,93),(83,94,97),(985,86,121),(987,114,120),(82,102,104),(313,98,100),(313,105,101));
   DeepUp.Add(t.S(38,Depths.In[4].x,Depths.In[4].y)); NoRoof(t,1); t.E=0; t.M.EnteringTile=H(Depths.In[3].x+3,Depths.In[3].y+1); t.M.EnteringElevation=0; return t; }
  public static List<(int pid,int fid,int x,int y)> Cast=new();
  static int Hx(int t)=>BuildingGeometry.Hx(t); static int Hy(int t)=>BuildingGeometry.Hy(t);

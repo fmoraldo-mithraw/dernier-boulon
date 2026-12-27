@@ -14,8 +14,10 @@ def team(t,e=0):
 def wipe(t,e=0):
     for _ in range(4):
         l=team(t,e)
-        if not l: return
+        if not l: break
         for x,y in l: cmd('kill %d %d'%(h(x,y),e),wait=.15)
+    for _ in range(3): key('space'); time.sleep(1)      # le combat se clot quand on passe son tour ; sinon les minuteries dorment
+    key('Return'); time.sleep(1)
 S=33554432
 new(); cmd('days 3'); cmd('give 41 6000')
 for k in (6,7,8,9,10,11,12,13,14,15): cmd('sk %d 280'%k)
@@ -24,7 +26,7 @@ go(174,104,88,0); cmd('tele %d 1'%h(90,109)); meet('Auguste',1); shot('aug1'); p
 print('=== les dortoirs'); n=len(log()); usex(95,69,0,S+421); shot('bouton'); pick('Le quatri'); shot('bouton2'); pick('Appuyer'); time.sleep(5); OPEN[0]=0; p=at(); print(p); check(p[0]==188 and p[1]==0,'le quatrieme bouton mene au niveau 4'); shot('n4a'); cmd('stat 7 900','heal'); print('goules',len(team(241,0)))
 usex(133,94,0,S+38); check(seen('chef de dortoir',n),'il faut la cle'); cmd('heal'); wipe(241,0); time.sleep(4); usex(80,95,0,S+604); shot('n4b'); bye()
 up(100,82,0); shot('n4c'); up(90,118,0); shot('n4d'); up(130,97,0); usex(133,94,0,S+38,wait=5); time.sleep(3); p=at(); print(p); check(p[1]==1,'niveau 5'); shot('n5a')
-cmd('heal'); wipe(241,1); time.sleep(4); usex(132,82,1,S+805); shot('n5b'); pick('porte ton nom'); shot('n5c'); bye(); up(100,112,1); shot('n5d'); usex(131,98,1,S+38,wait=5); time.sleep(3); p=at(); print(p); check(p[1]==2,'niveau 6'); shot('n6a')
+cmd('heal'); wipe(241,1); time.sleep(4); usex(132,82,1,S+806); shot('n5b'); pick('porte ton nom'); shot('n5c'); bye(); up(100,112,1); shot('n5d'); usex(131,98,1,S+38,wait=5); time.sleep(3); p=at(); print(p); check(p[1]==2,'niveau 6'); shot('n6a')
 cmd('heal'); wipe(241,2); time.sleep(4); up(95,105,2); shot('n6b'); up(72,90,2); shot('n6c')
 from re import findall
 n=len(log()); usex(64,86,2,S+38,wait=6); time.sleep(4); p=at(); print(p); check(p[0]==189 and p[1]==0,'niveau 7'); shot('n7a')

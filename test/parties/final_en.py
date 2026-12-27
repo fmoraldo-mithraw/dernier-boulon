@@ -14,8 +14,10 @@ def team(t,e=0):
 def wipe(t,e=0):
     for _ in range(4):
         l=team(t,e)
-        if not l: return
+        if not l: break
         for x,y in l: cmd('kill %d %d'%(h(x,y),e),wait=.15)
+    for _ in range(3): key('space'); time.sleep(1)      # le combat se clot quand on passe son tour ; sinon les minuteries dorment
+    key('Return'); time.sleep(1)
 S=33554432
 import atexit; CFG=W+'/fallout2.cfg'; OLD=open(CFG,encoding='latin1').read(); open(CFG,'w',encoding='latin1').write(re.sub(r'(?m)^language=\w+','language=english',OLD)); atexit.register(lambda: open(CFG,'w',encoding='latin1').write(OLD))
 new(); cmd('days 3'); cmd('give 41 6000')
@@ -23,7 +25,7 @@ for k in (6,7,8,9,10,11,12,13,14,15): cmd('sk %d 280'%k)
 cmd('setg 685 12','sets boacces_ 2'); go(175,100,112,0); cmd('days 9'); n=len(log()); go(177,102,102,0); check(seen('RECEIVED',n),'the letter')
 go(174,104,88,0); usex(95,69,0,S+421); shot('e1'); pick('fourth button'); pick('Press'); time.sleep(5); OPEN[0]=0; check(at()[0]==188,'level 4'); shot('e2')
 cmd('heal'); wipe(241,0); usex(80,95,0,S+604); shot('e3'); pick('last page'); shot('e4'); bye()
-cmd('tele %d 1'%h(100,100),wait=2); wipe(241,1); usex(132,82,1,S+805); shot('e5'); pick('your name'); shot('e6'); bye()
+cmd('tele %d 1'%h(100,100),wait=2); wipe(241,1); usex(132,82,1,S+806); shot('e5'); pick('your name'); shot('e6'); bye()
 go(189,64,101,0); meet('Basile',0); shot('e7'); pick("Don't answer"); shot('e8'); bye(); cmd('tele %d 1'%h(100,100),wait=2)
 meet('Addressee',1); shot('e9'); pick('Why did you'); shot('e10'); pick('You believe'); pick('How are you'); shot('e11'); pick('Take your time'); pick("It's over"); shot('e12'); pick('Wait'); pick('Back away'); close(); wipe(241,1); time.sleep(4)
 usex(100,73,1,S+632); shot('e13'); pick('microphone'); shot('e14'); pick("It's me"); pick('first light')

@@ -14,8 +14,10 @@ def team(t,e=0):
 def wipe(t,e=0):
     for _ in range(4):
         l=team(t,e)
-        if not l: return
+        if not l: break
         for x,y in l: cmd('kill %d %d'%(h(x,y),e),wait=.15)
+    for _ in range(3): key('space'); time.sleep(1)      # le combat se clot quand on passe son tour ; sinon les minuteries dorment
+    key('Return'); time.sleep(1)
 S=33554432
 new(); cmd('days 3'); cmd('give 41 6000')
 for k in (6,7,8,9,10,11,12,13,14,15): cmd('sk %d 280'%k)
@@ -31,7 +33,7 @@ meet('Basile',0); pick('Merci'); pick('Te battre'); bye(); time.sleep(5); shot('
 for _ in range(4): key('space'); time.sleep(1.5)      # le combat se clot quand on passe son tour, et les minuteries repartent
 key('Return'); time.sleep(3)
 usex(123,83,0,S+38,wait=5); time.sleep(9); p=at(); print(p); check(p[1]==1,'la cle tombe aussi quand il meurt')
-print('=== les tubes'); n=len(log()); usex(96,68,1,S+161); check(seen('2091',n),'un tube arrete a la main'); n=len(log()); usex(96,68,1,S+161); check(not seen('2091',n),'une seule fois'); shot('ch3')
+print('=== les tubes'); n=len(log()); usex(96,64,1,S+161); check(seen('2091',n),'un tube arrete a la main'); n=len(log()); usex(96,64,1,S+161); check(not seen('2091',n),'une seule fois'); shot('ch3')
 meet('Destinataire',1); check(OPEN[0]==1,'le Destinataire parle encore apres le combat de rue'); pick('Reculer entre'); wipe(241,1); time.sleep(5)
 print('=== la chaise, "Comment allez-vous"'); console(12); pick('asseoir'); check('Auguste' in log()[-1500:],'Auguste ecrit encore'); shot('ch4'); pick('Comment allez'); shot('ch5'); pick('Remonter'); shot('ch6'); pick('Bonne'); pick('Vis-'); pick('Providence'); pick('Et toi'); pick('Reprendre'); bye()
 print('=== la chaise apres le Protocole 9'); console(14); pick('asseoir'); check('Tu ne connais pas' in log()[-1500:],'Auguste mort n ecrit plus'); shot('ch7'); pick('Continuez'); pick('Remonter'); shot('ch8'); pick('Bonne'); pick('Vis-'); pick('Providence'); pick('Et toi'); check('ligne neuf' in log()[-1500:],'la ligne neuf'); pick('Reprendre'); bye()
