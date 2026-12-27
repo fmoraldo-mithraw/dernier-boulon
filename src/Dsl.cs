@@ -43,6 +43,7 @@ public static class Dsl {
    else if(a[0]=="give") p.Do.Add(A.Give(Pid(a[1]),int.Parse(a[2]))); else if(a[0]=="take") p.Do.Add(A.Take(Pid(a[1]),int.Parse(a[2])));
    else if(a[0]=="msg") p.Do.Add(A.Msg(w.Substring(4).Replace("^","¦")));
    else if(a[0]=="go") p.Do.Add(Run("add_timer_event(self_obj, 1, "+(int.Parse(a[1])+1)+");")); else if(a[0]=="barter"&&a.Length>1) p.Do.Add(A.Barter(int.Parse(a[1]))); else if(w=="barter") p.Do.Add(A.Barter()); else if(w=="hostile") p.Do.Add(A.MVar(M.Hostile,1)); else if(w=="fight") p.Do.Add(new DialogueAction{Kind=ActionKind.Combat});
+   else if(w=="solde") p.Do.Add(Run("item_caps_adjust(dude_obj, 0 - (15 * "+Sg("SIDDET")+"));\n   set_sfall_global(\""+Key("SIDDET")+"\", 0);"));   // the days owed to Sidonie
    else if(w=="heal") p.Do.Add(new DialogueAction{Kind=ActionKind.Heal,Value=200}); else if(w=="healher") p.Do.Add(Run("critter_heal(self_obj, 20);"));
    else if(w=="fade") { p.Do.Add(new DialogueAction{Kind=ActionKind.FadeOut}); p.Do.Add(new DialogueAction{Kind=ActionKind.FadeIn}); }
    else if(w=="vanish") p.Do.Add(Run("add_timer_event(self_obj, 1, 51);")); else if(w=="charge") p.Do.Add(Run("add_timer_event(self_obj, 1, 50);")); else if(w=="down") p.Do.Add(Run("add_timer_event(self_obj, 1, 53);")); else if(w=="gate") p.Do.Add(Run("add_timer_event(self_obj, 1, 54);"));
@@ -63,7 +64,7 @@ public static class Dsl {
  static readonly HashSet<string> Freely=new HashSet<string>{"BOGASPA.des_perd","BOGASPA.part_non","BOCLEME.verite"};
  static string Lock(string who,string node){ uint h=2166136261; foreach(char c in who+"."+node) h=(h^c)*16777619; return "br"+(h&0xffffff).ToString("x6"); }
  /// Some stories live in sfall's globals, which neither the Pip-Boy nor the endings can read: each has a global variable of the game, free in the Restoration Project, that follows it. Set in the talk, and again on entering any map (older saves).
- public static readonly string[] Followed={"RAVIT","RELAIS","CABINE","DOCTEU","MAIRE","COMPTE","CORDES","SEAU","TROIS","SEPT","ACCRE","DOCTR","EPREUV","INSPEC","ARTICL","GRISAI","PATROU","RELIQU","OFFICE","MURPRO","CAISSV","COLONN","RANCON","FINALE","KERMES"};
+ public static readonly string[] Followed={"RAVIT","RELAIS","CABINE","DOCTEU","MAIRE","COMPTE","CORDES","SEAU","TROIS","SEPT","ACCRE","DOCTR","EPREUV","INSPEC","ARTICL","GRISAI","PATROU","RELIQU","OFFICE","MURPRO","CAISSV","COLONN","RANCON","FINALE","KERMES","SIDONI","SIDDIT","CLASSE","CLAPUR","BLANDI","BLAVRA"};
  public static string Follow(string name){ string S(string n)=>Sg(n); string If(string when,int gvar,string to)=>"   if ("+when+") then set_global_var("+gvar+", "+to+");\n"; string r=S("RELAIS"); switch(name){
    case "RAVIT": return If(S("RAVIT")+" > 0",495,S("RAVIT")); case "MAIRE": return If(S("MAIRE")+" > 0",727,S("MAIRE")); case "SEAU": return If(S("SEAU")+" > 0",515,S("SEAU")); case "TROIS": return If(S("TROIS")+" > 0",297,S("TROIS"));
    // 1 told to be voted in, 2 accredited, 3 the Windows won, 4 the Doors won; a fallen bunker has no more politics
@@ -80,8 +81,12 @@ public static class Dsl {
    case "FINALE": return If("("+S("ECFINA")+" == 1) and ("+S("FINALE")+" == 0)",90,"1")+If(S("FINALE")+" > 0",90,"2"); 
    // 1 heard of, 2 the camp is on the map, 3 one of them, 4 dead one by one, 5 all at once
    case "KERMES": { string k=S("KERMES"); return If(k+" == 1",446,"1")+If("("+k+" == 2) or ("+k+" == 3)",446,"2")+If(k+" == 4",446,"3")+If(k+" == 5",446,"4")+If(k+" == 6",446,"5"); }
+   // the two companions: 1 asked, 2 free to go, 3 lied to (or emptied), 4 dead
+   case "SIDONI": case "SIDDIT": return If("("+S("SIDONI")+" >= 1) and ("+S("SIDONI")+" <= 2)",351,"1")+If("("+S("SIDONI")+" >= 3) and ("+S("SIDONI")+" <= 6)",351,"2")+If("("+S("SIDDIT")+" == 2) and ("+S("SIDONI")+" >= 3)",351,"3")+If(S("SIDONI")+" == 7",351,"4");
+   case "BLANDI": case "BLAVRA": return If("("+S("BLANDI")+" >= 1) and ("+S("BLANDI")+" <= 2)",372,"1")+If("("+S("BLANDI")+" >= 4) and ("+S("BLANDI")+" <= 6)",372,"2")+If("("+S("BLAVRA")+" == 1) and ("+S("BLANDI")+" >= 4)",372,"3")+If(S("BLANDI")+" == 7",372,"4");
+   case "CLASSE": case "CLAPUR": return If("("+S("CLASSE")+" >= 1) and ("+S("CLASSE")+" <= 2)",447,"1")+If("("+S("CLASSE")+" >= 3) and ("+S("CLASSE")+" <= 6)",447,"2")+If("("+S("CLAPUR")+" == 1) and ("+S("CLASSE")+" >= 3)",447,"3")+If(S("CLASSE")+" == 7",447,"4");
    default: return ""; } }
- public static string FollowAll()=>string.Concat(Followed.Where(n=>n!="DOCTEU"&&n!="CORDES"&&n!="DOCTR").Select(Follow));
+ public static string FollowAll()=>string.Concat(Followed.Where(n=>n!="DOCTEU"&&n!="CORDES"&&n!="DOCTR"&&n!="SIDDIT"&&n!="CLAPUR"&&n!="BLAVRA").Select(Follow));
  public static DialogueAction Knows(string name)=>new DialogueAction{Kind=ActionKind.SharedValue,Text=Key(name),Value=1};
  static string To(string t)=>t=="."?null:t;
  /// "% phrase" sous "= retour" : ce que dit le personnage quand on revient au menu pendant la conversation (noeud "suite"). "%" seul : le noeud existe deja dans Content.cs. "retour!" designe le seul retour.

@@ -28,7 +28,7 @@ def suites(raw):   # comme Dsl.Suites : "% phrase" donne le noeud "suite", ou me
         a=b
     return o
 G={k:int(v) for k,v in re.findall(r'\["([A-Z]+)"\]=(\d+)',open('src/Dsl.cs',encoding='utf-8').read())}; INV={v:k for k,v in G.items()}
-ITEMS=set(re.findall(r'^\s*Item\("([A-Z]+)"',open('src/Arc.cs',encoding='utf-8').read(),re.M))|{'IRISPID'}
+ITEMS=set(re.findall(r'^\s*Item\("([A-Z]+)"',open('src/Arc.cs',encoding='utf-8').read(),re.M))|{'IRISPID','SIDOPID','CLASPID','BLANPID'}
 AREAS={'A_DB':61,'A_AB':62,'A_BE':63,'A_VV':64,'A_PR':65,'A_PE':66,'A_BK':67,'A_NC':68,'A_RL':69,'A_AV':70,'A_EG':71}
 errors=[]; warns=[]
 def err(f,n,t): errors.append(f'{f}:{n}: {t}')
@@ -46,7 +46,7 @@ def two(f,n,s):
     return a.strip(),b.strip()
 COND=re.compile(r'^(\$[A-Z0-9]+|[mlst]\d+|i%?\w+|c)(>=|<=|!=|=|<|>)(-?\d+)$')
 SETQ=re.compile(r'^\$([A-Z]+)(=|!=|<)(-?\d+)\?(\d+)$'); SET=re.compile(r'^(\$[A-Z0-9]+|[ml]\d+):=(-?\d+)$')
-WORDS={'hostile','fight','heal','healher','fade','vanish','vanish1','embuscade','charge','down','gate','join','waitf','leavef','near','far','barter'}
+WORDS={'hostile','fight','heal','healher','solde','fade','vanish','vanish1','embuscade','charge','down','gate','join','waitf','leavef','near','far','barter'}
 WORDS=set(WORDS)|{'fond','vannes','etage','cede'}
 def is_cond(w): return w.startswith('x(') or w.startswith('ou(') or re.match(r'^b\d+(>=|<=|!=|=|<|>)\d+$',w) or w in('met','room','room=0','sans_quart') or w.startswith('fresh ') or re.match(r'^area \d',w) or COND.match(w)
 def known(f,n,w):
@@ -250,9 +250,10 @@ def evalx(st,w):
     e=re.sub(r'\$(SF[A-Z]+)',lambda m:str(st.get('$'+m.group(1),0)),w[1:]); e=re.sub(r'\$([A-Z]+)',lambda m:str(G[m.group(1)]),e)
     e=re.sub(r'global_var\((\d+)\)',lambda m:str(st.get('$'+INV.get(int(m.group(1)),m.group(1)),0)),e)
     e=re.sub(r'obj_is_carrying_obj_pid\(dude_obj, %([A-Z]+)\)',lambda m:str(st.get('i%'+m.group(1),0)),e)
-    e=e.replace('(game_time / 864000)',str(st['day'])).replace('party_member_obj(%IRISPID) == self_obj','0').replace('party_member_obj(%IRISPID)',str(st.get('party',0)))
+    e=e.replace('(game_time / 864000)',str(st['day'])).replace('party_member_obj(%IRISPID) == self_obj','0').replace('party_member_obj(%SIDOPID)',str(st.get('pBOSIDON',0))).replace('party_member_obj(%CLASPID)',str(st.get('pBOCLASS',0))).replace('item_caps_total(dude_obj)',str(st.get('c',0))).replace('party_member_obj(%IRISPID)',str(st.get('party',0)))
     e=re.sub(r'party_member_obj\(\d+\)','0',e).replace('critter_inven_obj(dude_obj, 0)',str(st['armor'])).replace('elevation(self_obj)','0').replace('bwand','&')
     e=re.sub(r'&([A-Z]+)',lambda m:str(st.get('$SF'+m.group(1),0)),e)
+    e=re.sub(r'has_skill\(dude_obj, \d+\)',str(st.get('skill',60)),e)
     e=re.sub(r'map_var\((\d+)\)',lambda m:str(st.get('m'+m.group(1),0)),e)
     e=e.replace('game_time_hour >= 2100 or game_time_hour < 500',str(st['day']%2==1)).replace('game_time_hour < 2100 and game_time_hour >= 500',str(st['day']%2==0))
     if 'critter' in e: return False
@@ -277,7 +278,7 @@ for p in npcs.values():
 ALL=''.join(open(f,encoding='utf-8').read() for f in glob.glob('content/[0-9]*.txt'))
 for v in sorted({x for x in re.findall(r'&([A-Z]+)(?= ?[=!<>])',ALL)}):
     if re.match(r'(BAN|REP)[A-Z]{2}$|EC[A-Z]{4}$|FOND[AC]$',v): continue   # posees par gl_boulon (src/Fame.cs), ou par les cartes (src/Echo.cs)
-    if not re.search(r'&%s(:=|\+|[=!<]+-?\d+\?)'%v,ALL) and not re.search(r'(Key|Knows)\("%s"\)|set_sfall_global\(""bo%s_*""'%(v,v.lower()),SRC): err('content',0,'variable lue mais jamais posee : &'+v)
+    if v not in("CLARAN","BLASOI") and not re.search(r'&%s(:=|\+|[=!<]+-?\d+\?)'%v,ALL) and not re.search(r'(Key|Knows)\("%s"\)|set_sfall_global\(""bo%s_*""'%(v,v.lower()),SRC): err('content',0,'variable lue mais jamais posee : &'+v)
 WIDE={}; gain=collections.defaultdict(collections.Counter); states=collections.defaultdict(set)
 def effect(st,w,who,key,got):
     a=w.split(' ')
@@ -296,8 +297,9 @@ def effect(st,w,who,key,got):
     elif a[0]=='take':
         if st.get('i'+a[1],0)<int(a[2]): warn(key[0],key[1],'objet pris sans test : '+w)
         st['i'+a[1]]=max(0,st.get('i'+a[1],0)-int(a[2]))
-    elif w=='join': st['party']=1
-    elif w=='leavef': st['party']=0
+    elif w in('join','leavef'):
+        k='party' if who=='BOIRIS' else 'p'+who; st[k]=int(w=='join')
+    elif w=='solde': st['c']=max(0,st.get('c',0)-15*st.get('$SFSIDDET',0)); st['$SFSIDDET']=0
     elif re.match(r'^x\$',w): st['$'+re.match(r'^x\$([A-Z]+)',w).group(1)]=st['day']
     elif re.match(r'^\$SF[A-Z]+\+\d+$',w): v,y=w.split('+'); st[v]=st.get(v,0)+int(y)
     elif SETQ.match(w):
@@ -339,6 +341,13 @@ def world(st):
         if st.get(v,0): st['$'+INV.get(g,str(g))]=st[v]
     r=st.get('$SFRELAIS',0); st['$'+INV.get(694,'694')]=5 if r in(6,7) else 3 if r in(2,8) else 4 if r in(3,9) else 2 if r in(4,5,10,11) else 1 if r else 0
     if st.get('$SFCORDES',0)==4: st['$'+INV.get(514,'514')]=4
+    if st.get('pBOSIDON'):                                                       # la paie de Sidonie, puis sa greve
+        if now(.02): st['$SFSIDDET']=st.get('$SFSIDDET',0)+1
+        if st.get('$SFSIDDET',0)>=6: st['pBOSIDON']=0; st['$SFSIDONI']=6; st['$SFSIDDET']=0
+    if st.get('pBOBLAND') and now(.02): st['$SFBLASOI']=st.get('$SFBLASOI',0)+1
+    if st.get('pBOCLASS') and now(.02): st['$SFCLARAN']=1                        # Classeur 9 range
+    for n,v in (('BOSIDON','SIDONI'),('BOCLASS','CLASSE'),('BOBLAND','BLANDI')):
+        if st.get('p'+n) and now(.001): st['p'+n]=0; st['$SF'+v]=7
     g=lambda k:st.get(k,0); F=lambda v,n,q: st.__setitem__('$SF'+v,n) if now(q) else None
     dead=g('$SFRELAIS') in(6,7) or g('$SFRELAIS')>=10; runs=P<12 or P in(13,17,18)
     if g('$SFSOUCHE')<2 and now(.03): st['$SFSOUCHE']=2                              # la moisissure ramassee dans la station
@@ -364,11 +373,14 @@ def world(st):
         if g(v)==0 and w: st[v]=st['day']+n+1
         elif g(v)>1 and st['day']>=g(v) and w: st[v]=1
 # morts, partis ou caches selon l'histoire : on ne leur parle plus
+def with_you(p,st): return p.name=='BOIRIS' and st.get('party') or p.kind=='mate' and st.get('p'+p.name)
 def absent(p,st):
     g=lambda k:st.get(k,0); P=g('$PROG'); dead=g('$SFRELAIS') in(6,7) or g('$SFRELAIS')>=10
     if p.kind=='vault': return P in(14,19) or g('$BOS') in(3,8) or p.name=='BOVASSE' and P==16 or p.name=='BOBRAND' and g('m4')>=1
     if p.kind=='fort': return dead
     if p.kind=='bos': return g('$BOS')==6 and p.name=='BOPALAD'
+    if p.name=='BOSIDON' and g('$SFSIDONI')==7 or p.name=='BOCLASS' and g('$SFCLASSE')==7 or p.name=='BOBLAND' and g('$SFBLANDI')==7: return True
+    if p.kind=='mate': p.kind='mate'; return p.name=='BOCLASS' and g('$PORTE')<2
     if p.name=='BOCARMI': return g('$SFRELAIS') in(2,8)
     if p.name=='BODILON': return g('$SFARTICL') in(2,4) or g('$SFARTICL')>=6 or P in(14,19) or g('$BOS') in(3,8)
     if p.name=='BOBEAUF': return g('$SFECODET')!=1
@@ -380,14 +392,14 @@ GONE=dict(Leo=('$LEO',(2,3,4)),BOMALOR=('$CAGE',(2,3)),BOCOLIN=('$APPR',(3,)),BO
 WHERE=dict(vault=62,fort=67,iris=62,none=62)
 def play(seed,steps=400):
     random.seed(seed); WHO=list(npcs.values()); WHO=random.sample(WHO,random.choice((25,50,len(WHO)))) if CROWD else WHO; smart=random.random()>.12
-    st={'b0':6,'b1':9,'day':50,'c':500,'area':61,'armor':random.choice((0,1)),'skill':random.choice((20,60,120)),'stat':random.choice((4,6,9)),'$RATS':random.choice((0,3)),'683':0,'0':random.choice((0,-400,800))}; st['$'+'683']=random.choice((0,0,3,4)); st['$'+'0']=st['0']; st['$LEO']=random.choice((0,3,3,4)); got=collections.Counter(); st['i81']=random.choice((0,3)); st['i40']=1; st['i125']=1
+    st={'b0':6,'b1':9,'day':50,'c':500,'area':61,'armor':random.choice((0,1)),'skill':random.choice((20,60,120,140)),'stat':random.choice((4,6,9)),'$RATS':random.choice((0,3)),'683':0,'0':random.choice((0,-400,800))}; st['$'+'683']=random.choice((0,0,3,4)); st['$'+'0']=st['0']; st['$LEO']=random.choice((0,3,3,4)); got=collections.Counter(); st['i81']=random.choice((0,3)); st['i40']=1; st['i125']=1
     for _ in range(steps):
         p=random.choice(WHO); world(st)
         if absent(p,st) or p.name.startswith('BOLIFT'): continue
         if p.kind in('vault','iris','none') and p.name not in('BOINTER','BOMANNE') and st.get('$PORTE',0)<2: continue
         if p.name in GONE and st.get(GONE[p.name][0],0) in GONE[p.name][1]: continue
-        st['area']=random.choice((61,61,62,63,64,65,66,67,68,69,70,71)) if p.name=='BOIRIS' and st.get('party') else WHERE.get(p.kind,random.choice((61,63,64,65,66,68)))
-        if p.name=='BOIRIS' and st.get('party'): cur='suit'
+        st['area']=random.choice((61,61,62,63,64,65,66,67,68,69,70,71)) if with_you(p,st) else WHERE.get(p.kind,random.choice((61,63,64,65,66,68)))
+        if with_you(p,st): cur='suit'
         else: cur=next((n for cs,n,l in p.starts if all(cond(st,c,p.name) for c in cs)),None)
         for depth in range(15):
             if cur in(None,'.'): break

@@ -96,4 +96,9 @@ Quelqu'un qui habite loin, qui soit riche et qui sente le savon. Je ne donne pas
 - retour {} Du savon... Ca réduit la liste. | Soap... That narrows it down.
 + q1,q2
 - . {} Je m'en vais. | I'm leaving.
-
++ accueil,retour,fin
+- trois_mains {&SIDONI=1; i%RECUS>=1; &SIDFAU=0; &CELAVE=1; c>=150; x(&SIDLEO != 1 or &SIDANS != 1 or &SIDGIN != 1)} Vous qui imitez si bien les écritures, vous me feriez trois signatures ? [150 $] | You're so good at imitating handwriting, would you do me three signatures? [$150]
+= trois_mains {caps -150; &SIDFAU:=1; xp 100}
+"Une veuve, un fossoyeur et une patronne de bar ? C'est un très bel exercice." Il change trois fois de plume et deux fois de chaise. Pour la veuve, il pleure un peu, parce que ça se voit dans les boucles. "Ne les montrez pas à quelqu'un qui lit pour de vrai", dit-il en soufflant sur l'encre. "Les gens regardent. Ils ne lisent presque jamais." | "A widow, a gravedigger and a bar owner? That's a lovely exercise." He changes pens three times and chairs twice. For the widow, he cries a little, because it shows in the loops. "Don't show them to anybody who really reads," he says, blowing on the ink. "People look. They hardly ever read."
+- . {iq 0} Quelqu'un va les lire, justement. | Somebody is going to read them, actually.
+- . {iq 0} [Prendre les trois feuilles.] | [Take the three sheets.]

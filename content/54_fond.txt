@@ -40,11 +40,11 @@ Le tube crache un cylindre tiède. "Jour 60 211. Sujet nouveau. Venu à pied. A 
 - . {} [Laisser le tube aspirer.] | [Leave the tube sucking.]
 
 @ BOFIGBA | Celui qui fait Basile | The one who plays Basile | Bienvenue ! Bienvenue ! Bienvenue ! | Welcome! Welcome! Welcome! | figure | Basile ? | Basile?
-! Il a la veste de Basile, et la moustache de Basile. Elle est cousue. | He has Basile's jacket and Basile's mustache. It's sewn on.
+! Une vieille goule, avec la veste de Basile et la moustache de Basile. La moustache est cousue. La pancarte, à son cou, indique : BASILE. | An old ghoul, with Basile's jacket and Basile's mustache. The mustache is sewn on. The sign around his neck says: BASILE.
 * rendu {&FONDD=1}
 * accueil
 = accueil
-"Bienvenue à Dernier Boulon", dit-il, avec la voix exacte, et un temps de retard sur les lèvres. "On n'a pas grand-chose, mais on a notre fierté." Il attend. Dans tout le couloir, les gens se sont arrêtés, la tête tournée vers toi. Tu connais cette phrase. Tu te souviens même de ce que tu avais répondu. | "Welcome to Last Bolt," he says, in the exact voice, with his lips running a beat behind. "We haven't got much, but we've got our pride." He waits. All along the corridor, people have stopped, their heads turned toward you. You know this sentence. You even remember what you answered.
+"Bienvenue à Dernier Boulon", dit-il, avec la voix exacte, et un temps de retard sur les lèvres. "On n'a pas grand-chose, mais on a notre fierté." Il attend. Dans tout le couloir, les goules se sont arrêtées, la tête tournée vers toi. Tu connais cette phrase. Tu te souviens même de ce que tu avais répondu. | "Welcome to Last Bolt," he says, in the exact voice, with his lips running a beat behind. "We haven't got much, but we've got our pride." He waits. All along the corridor, the ghouls have stopped, their heads turned toward you. You know this sentence. You even remember what you answered.
 - repond {} Merci. Je ne fais que passer. | Thank you. I'm just passing through.
 - repond {} Tu n'es pas Basile. | You're not Basile.
 - silence {} [Ne pas répondre.] | [Don't answer.]
@@ -60,7 +60,7 @@ Il a les yeux ouverts, et il ne regarde plus rien. La place de la clé, à sa ce
 - . {} [Ne toujours pas répondre.] | [Still not answer.]
 
 @ BOFIGMO | Celui qui te fait | The one who plays you | [Il crie avec ta voix.] | [It screams with your voice.] | figure | Toi ? | You?
-! Il a ta taille et ta façon de te tenir. Quelqu'un a passé beaucoup de temps sur les mains. | It has your height and the way you stand. Somebody spent a lot of time on the hands.
+! Il a ta taille et ta façon de te tenir. De près, la peau est peinte, et il y a une goule dessous. Quelqu'un a passé beaucoup de temps sur les mains. | It has your height and the way you stand. Up close, the skin is painted on, and there's a ghoul underneath. Somebody spent a lot of time on the hands.
 * accueil
 = accueil
 "Je peux vous aider", dit-il. "Je peux vous aider. Je peux vous aider." C'est bien ta voix. Tu ne savais pas que tu le disais autant. | "I can help you," it says. "I can help you. I can help you." It really is your voice. You didn't know you said it that often.
@@ -259,12 +259,16 @@ L'écran est noir. La chaise est vide, ou c'est la lumière. | The screen is bla
 "NIVEAU 5, SECURITE. GARDES : 40. ARMES : 40. MUNITIONS : VOIR L'INCIDENT DU 2 NOVEMBRE 2104." | "LEVEL 5, SECURITY. GUARDS: 40. WEAPONS: 40. AMMUNITION: SEE THE INCIDENT OF NOVEMBER 2, 2104."
 - incident {} [Lire : "Incident du 2 novembre".] | [Read: "Incident of November 2."]
 - robots {} [Lire : "Consignes actuelles".] | [Read: "Current orders."]
+- unite9 {} [Lire : "Pannes à signaler".] | [Read: "Reported breakdowns."]
 - . {} [Eteindre l'écran.] | [Turn off the screen.]
 = incident
 "IL N'Y A PLUS RIEN A MANGER. 214 PERSONNES DEMANDENT A REMONTER. LE REGLEMENT L'INTERDIT, PARCE QUE LES 43 SAURAIENT. NOUS AVONS TIRE EN L'AIR, PUIS PLUS BAS. ILS SE SONT RELEVES. NOUS AVONS FAIT SAUTER LE COULOIR POUR NE PLUS LES ENTENDRE. NOUS LES ENTENDONS." | "THERE IS NOTHING LEFT TO EAT. 214 PEOPLE ARE ASKING TO GO UP. REGULATIONS FORBID IT, BECAUSE THE 43 WOULD KNOW. WE FIRED IN THE AIR, THEN LOWER. THEY GOT BACK UP. WE BLEW UP THE CORRIDOR SO AS NOT TO HEAR THEM ANYMORE. WE CAN HEAR THEM."
 - accueil {iq 0} [Revenir.] | [Go back.]
 = robots
 "IL N'Y A PLUS DE GARDES. LES ROBOTS D'ARCHIVAGE ASSURENT LA SECURITE. CONSIGNE UNIQUE : RANGER CE QUI DEPASSE. POUR DESCENDRE, S'ADRESSER AUX ARCHIVES, DERRIERE LA VITRE, AU BOUT DU COULOIR." | "THERE ARE NO GUARDS LEFT. THE ARCHIVE ROBOTS HANDLE SECURITY. SOLE ORDER: PUT AWAY WHATEVER STICKS OUT. TO GO DOWN, APPLY TO THE ARCHIVES, BEHIND THE WINDOW, AT THE END OF THE CORRIDOR."
+- accueil {iq 0} [Revenir.] | [Go back.]
+= unite9
+"UNITE 9, CLASSEMENT. TIROIR REFERME SUR LA CHENILLE LE 3 MARS 2189. TECHNICIEN DEMANDE. TECHNICIEN ATTENDU. L'UNITE 9 EST LA SEULE A NE PAS PORTER D'ARME CONTRE LES VISITEURS : ELLE LES CLASSE." | "UNIT 9, FILING. DRAWER CLOSED ON ITS TREAD MARCH 3, 2189. TECHNICIAN REQUESTED. TECHNICIAN AWAITED. UNIT 9 IS THE ONLY ONE THAT DOES NOT TAKE UP ARMS AGAINST VISITORS: IT FILES THEM."
 - accueil {iq 0} [Revenir.] | [Go back.]
 
 @ BOTERMC | Terminal du laboratoire | Laboratory terminal | ERREUR. | ERROR. | none | Terminal du laboratoire | Laboratory terminal
@@ -302,7 +306,7 @@ L'écran est noir. La chaise est vide, ou c'est la lumière. | The screen is bla
 - consignes {} [Lire : "Consignes au public".] | [Read: "Instructions to the audience."]
 - . {} [Eteindre l'écran.] | [Turn off the screen.]
 = roles
-"BASILE, LE MAIRE : OCCUPANT 611. IL A LA CLE DE L'ASCENSEUR A LA CEINTURE, POUR FAIRE VRAI. LA FEMME QUI TOUSSE : OCCUPANT 88. ELLE TOUSSE VRAIMENT. LE VOYAGEUR : ROLE A POURVOIR. LE VOYAGEUR : POURVU HIER." | "BASILE, THE MAYOR: OCCUPANT 611. HE WEARS THE KEY TO THE LIFT ON HIS BELT, FOR REALISM. THE COUGHING WOMAN: OCCUPANT 88. SHE REALLY COUGHS. THE TRAVELER: PART TO BE CAST. THE TRAVELER: CAST YESTERDAY."
+"LES ROLES SONT TENUS PAR LES DORMEURS. CHACUN PORTE LE SIEN AUTOUR DU COU, PARCE QU'ILS OUBLIENT. BASILE, LE MAIRE : OCCUPANT 611. IL A LA CLE DE L'ASCENSEUR A LA CEINTURE, POUR FAIRE VRAI. LA FEMME QUI TOUSSE : OCCUPANT 88. ELLE TOUSSE VRAIMENT. LE VOYAGEUR : ROLE A POURVOIR. LE VOYAGEUR : POURVU HIER." | "PARTS ARE PLAYED BY THE SLEEPERS. EACH WEARS HIS AROUND HIS NECK, BECAUSE THEY FORGET. BASILE, THE MAYOR: OCCUPANT 611. HE WEARS THE KEY TO THE LIFT ON HIS BELT, FOR REALISM. THE COUGHING WOMAN: OCCUPANT 88. SHE REALLY COUGHS. THE TRAVELER: PART TO BE CAST. THE TRAVELER: CAST YESTERDAY."
 - accueil {iq 0} [Revenir.] | [Go back.]
 = consignes
 "NE JAMAIS REPONDRE AUX FIGURANTS. S'ILS ENTENDENT UNE REPLIQUE QUI N'EST PAS DANS LE TEXTE, ILS IMPROVISENT. LA DERNIERE IMPROVISATION A DURE ONZE JOURS, ET IL N'EST RIEN RESTE DU PUBLIC." | "NEVER ANSWER THE EXTRAS. IF THEY HEAR A LINE THAT IS NOT IN THE SCRIPT, THEY IMPROVISE. THE LAST IMPROVISATION WENT ON FOR ELEVEN DAYS, AND THERE WAS NOTHING LEFT OF THE AUDIENCE."

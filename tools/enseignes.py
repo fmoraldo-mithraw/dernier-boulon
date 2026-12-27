@@ -40,15 +40,17 @@ def rimmed(im,c):   # a pale edge around painted letters, so that they show on b
     o.alpha_composite(im,(2,2)); return o
 def word(t,size,color,name='DejaVuSansCondensed-Bold.ttf'):
     f=font(size,name); x0,y0,x1,y1=f.getbbox(t); im=Image.new('RGBA',(x1-x0+2,y1-y0+2)); d=ImageDraw.Draw(im); d.fontmode='1'; d.text((1-x0,1-y0),t,font=f,fill=color+(255,)); return im
-def board(lines,size,ink,wood,edge,rnd,pad=4,cross=None):
-    ws=[word(l,size,ink) for l in lines]; w=max(i.width for i in ws)+pad*2; h=sum(i.height+2 for i in ws)+pad*2-2; im=Image.new('RGBA',(w,h),wood+(255,)); d=ImageDraw.Draw(im)
+def board(lines,size,ink,wood,edge,rnd,pad=4,cross=None,age=.55,rust=None):   # age: 0 for a sign somebody still polishes
+    ws=[word(l,size,ink) for l in lines]; tag=sum(map(ord,''.join(lines)));
+    if age: ws=[old(i,tag+k,.006*age/.55,.4,0).crop((0,0,i.width,i.height)) for k,i in enumerate(ws)]
+    w=max(i.width for i in ws)+pad*2; h=sum(i.height+2 for i in ws)+pad*2-2; im=Image.new('RGBA',(w,h),wood+(255,)); d=ImageDraw.Draw(im)
     for y in range(h):
         for x in range(w):
             k=rnd.uniform(.86,1.06)*(0.8 if y%7==6 else 1); im.putpixel((x,y),tuple(min(255,int(c*k)) for c in wood)+(255,))
     d.rectangle((0,0,w-1,h-1),outline=edge+(255,)); y=pad
     for i in ws: im.alpha_composite(i,((w-i.width)//2,y)); y+=i.height+2
     if cross: d.line((2,h-3,w-3,2),fill=cross+(255,),width=3); d.line((2,2,w-3,h-3),fill=cross+(255,),width=3)
-    return im
+    return grime(im,tag,rust,age) if age else im
 def posts(im,leg,color=(92,70,48)):   # a leaning board on two legs
     o=Image.new('RGBA',(im.width,im.height+leg)); d=ImageDraw.Draw(o)
     for x in (4,im.width-6):
@@ -62,16 +64,60 @@ def ground(im,k=0.5):   # laid on the ground: x runs up to the right, y down to 
             if 0<=u<W and 0<=v<H and s[int(u),int(v)][3]>127: t[x2,y2]=s[int(u),int(v)][:3]+(255,)
     return o
 R=random.Random(47)
+# ---- time: paint that comes off in flakes and shows what is under it, runs below the letters, dirt that gathers in places
+def noise(seed,z=1):
+    r=random.Random(seed); g=[[r.random() for _ in range(64)] for _ in range(64)]
+    def at(x,y,c):
+        i,j=int(x//c),int(y//c); u,v=x/c-i,y/c-j; G=lambda a,b:g[b%64][a%64]; return (G(i,j)*(1-u)+G(i+1,j)*u)*(1-v)+(G(i,j+1)*(1-u)+G(i+1,j+1)*u)*v
+    return lambda x,y:.42*at(x*z,y*z,9)+.33*at(x*z+31,y*z+17,4)+.25*at(x*z+5,y*z+43,2)
+DIRT=(74,58,40)
+def mix(c,d,k): return tuple(int(a*(1-k)+b*k) for a,b in zip(c,d))
+def old(im,seed,lost=.17,dirt=.75,runs=6,under=None):   # lost: how much paint has gone; under: the colour below it (nothing: the wall)
+    r=random.Random(seed); f,m=noise(seed,1.7),noise(seed+1); o=Image.new('RGBA',(im.width,im.height+10)); o.paste(im,(0,0)); a=o.load(); full=[[a[x,y][3]>127 for x in range(o.width)] for y in range(o.height)]
+    ground=[(x,y) for y in range(im.height-1) for x in range(im.width) if full[y][x] and not full[y+1][x]]
+    vals=sorted(f(x,y) for y in range(im.height) for x in range(im.width) if full[y][x]); 
+    if not vals: return im
+    low=vals[int(len(vals)*lost)]; thin=vals[min(len(vals)-1,int(len(vals)*(lost*1.6)))]
+    for y in range(im.height):
+        for x in range(im.width):
+            if not full[y][x]: continue
+            edge=any(not(0<=x+i<o.width and 0<=y+j<o.height and full[y+j][x+i]) for i,j in ((1,0),(-1,0),(0,1),(0,-1))); n=f(x,y)-(.05 if edge else 0); c=a[x,y][:3]
+            if n<low or n<thin and (x+y)%2: a[x,y]=(under+(255,)) if under else (0,0,0,0); continue
+            k=.12+max(0,min(.88,(m(x,y)-.42)*3))*dirt; c=mix(c,DIRT,k); g=r.uniform(.84,1.06); a[x,y]=tuple(min(255,int(v*g)) for v in c)+(255,)
+    for x,y in r.sample(ground,min(runs,len(ground))):   # what ran when it was painted, or when it rained
+        c=mix(im.getpixel((x,y))[:3],DIRT,.45)
+        for q in range(1,r.randint(3,9)):
+            if y+q<o.height and a[x,y+q][3]<128 and r.random()<.86: a[x,y+q]=c+(255,)
+    return o
+def grime(im,seed,rust=None,amount=.55):   # a board or a plate: dirt from the bottom and in patches, the edges chipped, streaks of rust below the nails
+    r=random.Random(seed); m,f=noise(seed+7),noise(seed+8); a=im.load(); w,h=im.size
+    for y in range(h):
+        for x in range(w):
+            if a[x,y][3]<128: continue
+            k=min(.85,max(0,(m(x,y)-.40)*2.6)*amount+max(0,(y/h-.62))*.7*amount); a[x,y]=mix(a[x,y][:3],DIRT,k)+(255,)
+            if min(x,y,w-1-x,h-1-y)==0 and f(x,y)<.42: a[x,y]=(0,0,0,0)
+    for _ in range(3):   # scratches
+        x,y=r.randrange(w),r.randrange(h)
+        for q in range(r.randint(5,12)):
+            if 0<=x+q<w and 0<=y+q//3<h and a[x+q,y+q//3][3]>127: a[x+q,y+q//3]=mix(a[x+q,y+q//3][:3],(40,32,26),.5)+(255,)
+    if rust:
+        for x in (3,w-4):
+            for y in range(2,min(h-1,2+r.randint(8,14))):
+                for i in (0,1):
+                    if x+i<w and r.random()<.8: a[x+i,y]=mix(a[x+i,y][:3],rust,.75-.04*y)+(255,)
+    return im
 RED,BLUE,WHITE=(168,44,30),(52,84,168),(206,202,190)
-save(1630,worn(lean(rimmed(word('1',46,(196,44,28),'DejaVuSans-Bold.ttf'),(222,214,196)),LEFT,.8),.05,R),dy=-52)
-save(1631,worn(lean(rimmed(word('2',48,(48,88,190),'DejaVuSans-Bold.ttf'),(222,214,196)),FRONT),.05,R),dy=-36)
-save(1632,worn(lean(word('0',50,WHITE,'DejaVuSans-Bold.ttf'),FRONT),.12,R),dy=-34)
-save(1633,lean(board(['TOWN HALL'],11,(222,196,120),(58,40,28),(150,120,60),R,5),FRONT),dy=-52)
+save(1630,lean(old(rimmed(word('1',46,(176,44,30),'DejaVuSans-Bold.ttf'),(190,180,158)),1),LEFT,.8),dy=-48)
+save(1631,lean(old(rimmed(word('2',48,(48,82,168),'DejaVuSans-Bold.ttf'),(190,180,158)),2),FRONT),dy=-32)
+for slot,n in ((1879,'3'),(1881,'5')): save('f%d'%slot,lean(old(rimmed(word(n,46,(176,44,30),'DejaVuSans-Bold.ttf'),(190,180,158)),slot),LEFT,.8),dy=-48)
+for slot,n in ((1880,'4'),(1882,'6')): save('f%d'%slot,lean(old(rimmed(word(n,48,(48,82,168),'DejaVuSans-Bold.ttf'),(190,180,158)),slot),FRONT),dy=-32)   # the other houses of Loggerheads
+save(1632,lean(old(word('0',50,WHITE,'DejaVuSans-Bold.ttf'),1632,.2,.8),FRONT),dy=-30)
+save(1633,lean(board(['TOWN HALL'],11,(222,196,120),(58,40,28),(150,120,60),R,5,age=.18),FRONT),dy=-52)   # somebody polishes it
 save(1621,posts(lean(board([' 1 '],24,RED,(150,130,100),(80,62,44),R,4,(30,26,22)),FRONT),20))
 save(1625,posts(lean(board([' 2 '],24,BLUE,(150,130,100),(80,62,44),R,4,(30,26,22)),FRONT),20))
 save(1626,posts(lean(board(['PAY HERE','NO REFUNDS'],9,(150,30,20),(196,186,160),(80,62,44),R,4),FRONT),22))
-for id,n in ((357,1),(358,2),(488,3),(576,4),(1547,5),(577,6),(578,7),(579,8),(580,9),(1546,10)): save(id,worn(ground(word(str(n),30,(214,208,190),'DejaVuSans-Bold.ttf')),.16,R),dy=8)
-for id,c in ((1627,BLUE),(1656,RED)): save(id,worn(ground(Image.new('RGBA',(96,7),c+(255,))),.22,R),dy=6)
+for id,n in ((357,1),(358,2),(488,3),(576,4),(1547,5),(577,6),(578,7),(579,8),(580,9),(1546,10)): save(id,ground(old(word(str(n),30,(214,208,190),'DejaVuSans-Bold.ttf'),id,{1:.38,10:.03}.get(n,.16),.1 if n==10 else .6,0)),dy=8)
+for id,c in ((1627,BLUE),(1656,RED)): save(id,ground(old(Image.new('RGBA',(96,7),c+(255,)),id,.2,.6,0)),dy=6)
 save(1538,posts(lean(board(['IGUANA','ON A STICK'],9,(214,190,110),(96,34,24),(180,150,80),R,4),FRONT),18))
 # washing on a line, between two posts, along the pavement (the posts stand one behind the other: the line goes down to the right)
 l=Image.new('RGBA',(96,56)); d=ImageDraw.Draw(l)
@@ -82,9 +128,9 @@ for x,w,h,c in ((9,15,24,(120,126,140)),(28,11,30,(74,84,110)),(43,18,20,(176,16
         for j in range(h-(i*3%4)):
             k=R.uniform(.82,1.05)*(.8 if i%5==4 else 1); l.putpixel((x+i,10+int(5*(1-((x+i-48)/45)**2))+j),tuple(int(v*k) for v in c)+(255,))
 save(322,lean(l,LEFT,.8))
-save(559,posts(lean(board(['REPAIRS','ANYTHING'],10,(196,206,214),(64,78,92),(120,130,138),R,4),FRONT),20))
+save(559,posts(lean(board(['REPAIRS','ANYTHING'],10,(196,206,214),(64,78,92),(120,130,138),R,4,rust=(118,58,26)),FRONT),20))
 for id,t,ink in ((582,'CLINIC',(170,40,32)),(851,'SUPPLY',(30,44,84))):   # enamel plates of the Vault, a blue edge and a yellow line
-    q=board([t],11,ink,(206,212,206),(44,64,120),random.Random(id),6); d=ImageDraw.Draw(q); d.rectangle((1,1,q.width-2,q.height-2),outline=(44,64,120,255)); d.line((3,q.height-4,q.width-4,q.height-4),fill=(214,176,40,255)); save(id,lean(q,FRONT),dy=-54)
+    q=board([t],11,ink,(206,212,206),(44,64,120),random.Random(id),6,age=.4,rust=(118,58,26)); d=ImageDraw.Draw(q); d.rectangle((1,1,q.width-2,q.height-2),outline=(44,64,120,255)); d.line((3,q.height-4,q.width-4,q.height-4),fill=(214,176,40,255)); save(id,lean(q,FRONT),dy=-54)
 # the post of the Tollhouse, and the rope that goes over whoever is tied to it (drawn one hex in front of him, lifted to the height of his chest)
 q=Image.new('RGBA',(16,86)); d=ImageDraw.Draw(q)
 for y in range(82):
@@ -114,7 +160,7 @@ for r in range(6):
     for c in range(9):
         if r==0 and c in (2,5,6): continue
         x=c*8-(4 if r%2 else 0); q=R.choice(col); d.rectangle((max(0,x),r*5+2,min(65,x+7),r*5+6),fill=q+(255,)); d.line((max(0,x),r*5+6,min(65,x+7),r*5+6),fill=tuple(int(v*.6) for v in q)+(255,)); d.line((min(65,x+7),r*5+2,min(65,x+7),r*5+6),fill=tuple(int(v*.7) for v in q)+(255,))
-w=lean(s,FRONT); w=w.crop(w.getbbox()); o=Image.new('RGBA',(w.width+10,w.height+8)); d=ImageDraw.Draw(o); h=w.height; d.polygon([(0,h-2),(w.width-1,h-18),(w.width+8,h-13),(9,h+3)],fill=(34,28,22,255)); o.alpha_composite(w); save(360,o)
+s=grime(s,360,None,.42); w=lean(s,FRONT); w=w.crop(w.getbbox()); o=Image.new('RGBA',(w.width+10,w.height+8)); d=ImageDraw.Draw(o); h=w.height; d.polygon([(0,h-2),(w.width-1,h-18),(w.width+8,h-13),(9,h+3)],fill=(34,28,22,255)); o.alpha_composite(w); save(360,o)
 if len(sys.argv)>2:
     im=Image.new('RGB',(900,420),(96,80,64)); x=y=8; m=0
     for id,i in made:

@@ -228,3 +228,20 @@ Le badge est tordu, et il manque un coin. "Désiré", lit Prudence. Elle ouvre s
 = desire2
 "Sa famille, c'était nous", dit Prudence. Puis elle appelle le suivant, un peu plus doucement que d'habitude. | "We were his family," says Prudence. Then she calls for the next in line, a little more quietly than usual.
 - . {iq 0} Au revoir, Prudence. | Goodbye, Prudence.
++ accueil,retour,apres,cible
+- sidonie {&SIDONI=2} Sidonie voudrait donner sa démission. | Sidonie would like to hand in her resignation.
+= sidonie
+Sidonie ? Mais c'est elle qui tient le registre des morts ! Savez-vous combien de temps il faut pour former quelqu'un ? Le précédent écrivait "à suivre" en bas de la page. L'armure appartient à la maison, c'est trois cents dollars. Et je voudrais qu'elle me l'annonce elle-même. Elle vient me voir depuis quatre ans, et elle me demande toujours si je veux un café. | Sidonie? But she's the one who keeps the register of the dead! Do you know how long it takes to train somebody? The one before her used to write "to be continued" at the bottom of the page. The armor belongs to the company, that's three hundred dollars. And I'd like her to tell me herself. She's been coming to see me for four years, and she always asks me if I'd like some coffee.
+- sid_paie {c>=300; caps -300} Voilà trois cents dollars pour l'armure. | Here's three hundred dollars for the armor.
+- sid_du {$PRUD=4} Je vous ai rapporté neuf cents dollars. L'armure, vous pouvez me l'offrir. | I brought you nine hundred dollars. You can throw in the armor.
+~ sid_du/sid_non 15 -20 {$PRUD=2} L'abri vous doit trois mois, et vous, vous les lui devez à elle. On est quittes. | The Vault owes you three months, and you owe them to her. Let's call it even.
+- . {} Je vais y réfléchir. | I'll think it over.
+= sid_paie {&SIDONI:=3; xp 300}
+Le compte y est. Elle remplit un certificat, elle le tamponne, et elle s'arrête au moment de le donner. "Dites-lui que je le savais, pour les trois. Je l'entends la nuit, ma tente est à côté. J'aurais dû lui acheter un carnet plus épais." Elle referme la caisse. "Et dites-lui que non, pour le café. Mais qu'elle peut continuer à demander." | It's all there. She fills out a certificate, stamps it, and stops just as she's about to hand it over. "Tell her I knew about the three of them. I hear her at night, my tent is next to hers. I should have bought her a thicker book." She closes the cash box. "And tell her no, for the coffee. But she can keep on asking."
+- . {iq 0} Je le lui dirai. | I'll tell her.
+= sid_du {&SIDONI:=3; xp 400}
+Elle fait le calcul sur son carnet, elle le refait à l'envers, et elle tombe deux fois sur zéro. "C'est exact. Je déteste quand c'est exact." Elle signe le certificat. Dans la case "observations", elle écrit "bonne", elle barre, et elle écrit "la meilleure". Puis elle plie la feuille très vite. | She does the math in her book, does it again backward, and gets zero both times. "That's correct. I hate it when it's correct." She signs the certificate. In the box for "remarks," she writes "good," crosses it out, and writes "the best." Then she folds the sheet very quickly.
+- . {iq 0} [Prendre la feuille.] | [Take the sheet.]
+= sid_non
+Ce que l'abri me doit, c'est de la trésorerie. Ce que je dois à mes hommes, c'est de la motivation. Ne mélangez pas les colonnes, ou nous finirons tous par nous payer, et ce sera l'anarchie. | What the Vault owes me is cash flow. What I owe my men is motivation. Don't mix up the columns, or we'll all end up paying each other, and that would be anarchy.
+- . {iq 0} Je reviendrai. | I'll come back.

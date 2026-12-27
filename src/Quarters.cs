@@ -121,7 +121,7 @@ public static class Quarters {
  /// The forward post: two tents, crates, a fence across the caravan road.
   /// The camp of the Funfair: canvas, a ring, three posts in front of the benches, and what is left of the audience.
  public static MapObject FairKeg; public static readonly List<MapObject> FairSigns=new();
- public static Town Fairground(){ Kind=null; Trail=new[]{(46,112,112,115)}; var t=Ground("KERMES.MAP",157,60,114,new[]{(66,66,3),(146,86,3),(136,140,3),(52,140,2)},new[]{("Tent, DESRT10 4",76,86),("Tent, DESERT7 4",112,72),("Tent, DESRT10 1",72,128),("Tent, MOUNTN4",84,138),("Junk, COAST9",120,134),("Rocks and bones, DESERT8",96,74),("Shed, DESRT11 1",58,134)});
+ public static Town Fairground(){ Kind=null; Trail=new[]{(46,112,112,115)}; var t=Ground("KERMES.MAP",157,60,114,new[]{(66,66,3),(146,86,3),(136,140,3),(52,140,2)},new[]{("Tent, DESRT10 4",76,86),("Tent, DESERT7 4",112,72),("Tent, DESRT10 1",72,128),("Tent, MOUNTN4",84,138),("Junk, COAST9",112,136),("Rocks and bones, DESERT8",96,74),("Shed, DESRT11 1",58,134)});
   void Sign(int slot,int x,int y){ var o=t.S(1626,x,y,0,false); o.Fid=2<<24|slot; FairSigns.Add(o); }
   // the way in
   Sign(26,70,109); Many(t,true,(1,68,118),(1,82,118),(1,96,118),(1,110,118),(1,82,109));
@@ -133,7 +133,7 @@ public static class Quarters {
   Pen(t,124,94,136,106,130); Sign(28,121,107); Many(t,false,(1323,127,98),(1327,132,102),(1325,130,96),(82,133,98),(84,126,103),(644,134,96),(1326,128,109));
   // the fire where the troupe eats
   Many(t,true,(612,116,116)); Many(t,false,(82,113,118),(1326,118,119));
-  FairKeg=t.S(396,Fair.PowderX,Fair.PowderY); Many(t,true,(178,86,124),(179,90,124),(403,85,121));
+  FairKeg=t.S(396,Fair.PowderX,Fair.PowderY); Many(t,true,(178,83,125),(179,90,124),(403,85,121));
   return t; }
  /// Church-City: the church is the Abbey's own building (ABBEY.MAP of the Restoration Project), ground floor only: no stairs, no ladders,
  /// nobody of the Abbey. Canvas tents around it, a well; the blue police box stands where the altar was.
@@ -202,20 +202,18 @@ public static class Quarters {
   // level 4: the quarters. The same plan as Vault 15
   Take(t,0,"VAULT15",1); Gone(t,0,(803,74,124)); t.E=0; DeepRegister=t.S(803,74,124,0,false); DeepLogs.Add((There(t,0,814,69,111),"BOTERMA")); int start=LiftOf(t,0,4,95,114);
   // level 5: the barracks, and the control room where the reports were filed
-  Take(t,1,"MBASE12",1); DeepLecterns.Clear(); foreach(var (p,x,y) in new[]{(806,140,79),(805,141,80),(805,141,82)}) DeepLecterns.Add(There(t,1,p,x,y)); t.E=1; DeepLogs.Add((t.S(632,83,100),"BOTERMB")); LiftOf(t,1,5,77,72);
+  Take(t,1,"MBASE12",1); DeepLecterns.Clear(); foreach(var (p,x,y) in new[]{(806,140,79),(805,141,80),(805,141,82)}) DeepLecterns.Add(There(t,1,p,x,y)); t.E=1; DeepLogs.Add((t.S(632,81,100),"BOTERMB")); LiftOf(t,1,5,77,72);
   // level 6: the vats, the tunnel dug to flee them, and the laboratories on the other side of the fall
-  Take(t,2,"MBASE34",1); t.E=2; DeepLogs.Add((t.S(632,70,136),"BOTERMC")); DeepLogs.Add((t.S(632,103,112),"BOTERMD")); LiftOf(t,2,6,81,124); { var lab=t.M.Objects[2].First(o=>o.Pid==(2<<24|469)&&o.Tile==H(111,123)); var stub=t.S(1293,109,124,0,false); LiftOf(t,2,9,109,124); }
+  Take(t,2,"MBASE34",1); t.E=2; DeepLogs.Add((t.S(632,70,136),"BOTERMC")); DeepLogs.Add((t.S(632,101,112),"BOTERMD")); LiftOf(t,2,6,81,124); { var lab=t.M.Objects[2].First(o=>o.Pid==(2<<24|469)&&o.Tile==H(111,123)); var stub=t.S(1293,109,124,0,false); LiftOf(t,2,9,109,124); }
   t.E=0; t.M.EnteringTile=start; t.M.EnteringElevation=0; return t; }
  public static List<int> DeepSpots=new();
  /// Level 7: the corridors where the reports were rehearsed before they were sent; a street of Last Bolt without a sky. Level 8: the reading room and the seat.
  public static Town Deep2(){ var t=Ground("FOND2.MAP",143,100,98,new[]{(66,70,3)},new (string,int,int)[0]); foreach(var o in t.M.Objects[0].ToList()) t.M.RemoveObject(o);
   Take(t,0,"MBASE12",0); t.E=0; DeepLogs.Add((t.S(632,71,112),"BOTERME")); t.S(53,71,114); int start=LiftOf(t,0,7,77,72);
-  foreach(var (p,x,y) in new[]{(292,97,106),(383,103,121),(54,104,115)}) t.S(p,x,y);
-  Cast=T.Map("BOULON2.MAP").Objects[0].Where(o=>o.Pid>>24==1&&!new[]{"hapowr","nmvalt","nfvalt","harobe"}.Any(z=>(T.Art.ResolveObjectArt(o.Fid)??"").ToLowerInvariant().Contains(z))).Select(o=>(o.Pid&0xffffff,o.Fid,0,0)).Take(20).ToList();
+  foreach(var (p,x,y) in new[]{(292,99,104),(383,101,121),(54,104,115)}) t.S(p,x,y);
   Take(t,1,"VAULT15",2); t.E=1; Gone(t,1,(681,128,125),(681,128,127),(2038,126,123),(2034,124,123),(659,127,134),(673,130,128),(806,126,119),(806,130,119),(803,128,118));
-  foreach(int x in new[]{125,128,131}) DeepTubes.Add(t.S(161,x,118)); DeepSeat=t.S(632,127,133); t.S(53,126,135); foreach(var (p,x,y) in new[]{(82,125,124),(1250,130,131),(313,124,130),(313,131,126),(84,119,124)}) t.S(p,x,y,0,false); DeepLogs.Add((There(t,1,805,85,95),"BOTERMF")); LiftOf(t,1,8,89,84);
+  foreach(int x in new[]{125,128,131}) DeepTubes.Add(t.S(161,x,118)); DeepSeat=t.S(632,127,133); t.S(53,127,135); foreach(var (p,x,y) in new[]{(82,125,124),(1250,130,131),(313,124,130),(313,131,126),(84,119,124)}) t.S(p,x,y,0,false); DeepLogs.Add((There(t,1,805,85,95),"BOTERMF")); LiftOf(t,1,8,89,84);
   t.E=0; t.M.EnteringTile=start; t.M.EnteringElevation=0; return t; }
- public static List<(int pid,int fid,int x,int y)> Cast=new();
  static int Hx(int t)=>BuildingGeometry.Hx(t); static int Hy(int t)=>BuildingGeometry.Hy(t);
  /// From where the script puts the player to where the level is left, doors open: "!!!" when there is no way.
  static void Path(Town t,int e,int x,int y,(int x,int y) to){ var b=CaveCheck.Blocked(t.M,e,T.Db); foreach(var o in t.M.Objects[e].Where(o=>BuildingTemplate.IsDoor(T.Db,o.Pid))) b.Remove(o.Tile); bool shut=b.Contains(H(x,y)); var w=new HashSet<int>(CaveCheck.Walk(H(x,y),b)); int near=Enumerable.Range(0,8).FirstOrDefault(r=>HexLattice.Disc(H(to.x,to.y),r).Any(w.Contains),99); Console.WriteLine((shut||near>2?"!!! ":"")+"chemin "+t.M.Name+" e"+e+" : depart "+x+","+y+(shut?" BOUCHE":"")+", "+w.Count+" cases, sortie a "+near); }

@@ -5,11 +5,12 @@ static class Quests{
  static string V(string n)=>Dsl.Sg(n); static string Set(string n,string v)=>"set_sfall_global(\""+Dsl.Key(n)+"\", "+v+");"; static int T(int x,int y)=>BuildingGeometry.Tile(x,y); static int M(string n)=>Dsl.Numbers[n];
  const string Day="(game_time / 864000)";
  /// Scripts that a map script needs before they are registered: gl_boulon leaves their numbers there.
- public static readonly string[] Late=new[]{"BODILON","BOTHEOB","BOREMIL","BOHILAI","BORELIQ","BOVACHE","BOCHIEN","BOASSAU","BOZELOT","BOLOYAL","BOHABIT"}.Concat(Fair.Scripts).ToArray();
+ public static readonly string[] Late=new[]{"BODILON","BOTHEOB","BOREMIL","BOHILAI","BORELIQ","BOVACHE","BOCHIEN","BOASSAU","BOZELOT","BOLOYAL","BOHABIT"}.Concat(Fair.Scripts).Append("BOSIDON").Append("BOBLAND").ToArray();
  public static readonly HashSet<string> Asked=new();
  public static string Sid(string script)=>("bs"+script.Substring(2).ToLowerInvariant()+"______").Substring(0,8);
  public record Who(string Script,string Map,int E,int Pid,int X,int Y,int Team,string Art);
- public static readonly Who[] New={ new("BODILON","ABRI47",1,1<<24|65,100,99,232,"nmvalt"), new("BOTHEOB","BUNKER",0,1<<24|65,83,110,234,"nmbrlp"), new("BOREMIL","RELAIS",0,1<<24|65,95,77,234,"nmpeas"), new("BOHILAI","PROVID",0,1<<24|65,57,102,234,"nmcopp"), new("BORELIQ","BUNKER",2,2<<24|632,87,84,0,null) };
+ public static readonly Who[] New={ new("BODILON","ABRI47",1,1<<24|65,100,99,232,"nmvalt"), new("BOTHEOB","BUNKER",0,1<<24|65,83,110,234,"nmbrlp"), new("BOREMIL","RELAIS",0,1<<24|65,95,77,234,"nmpeas"), new("BOHILAI","PROVID",0,1<<24|65,57,102,234,"nmcopp"), new("BORELIQ","BUNKER",2,2<<24|632,87,84,0,null), new("BOSIDON","PEAGE",0,1<<24|127,SidX,SidY,244,"hflthr"), new("BOBLAND","EGLISE",0,1<<24|131,BlaX,BlaY,245,"nfbrlp") };
+ public const int SidX=95, SidY=108, BlaX=115, BlaY=89;
  public const string Come="procedure bo_come(variable sid, variable pid, variable where, variable level, variable team, variable fid) begin\n   bo_one := create_object_sid(pid, where, level, sid);\n   if ((bo_one != 0) and (team > 0)) then critter_add_trait(bo_one, 1, 6, team);\n   if ((bo_one != 0) and (fid > 0)) then art_change_fid_num(bo_one, fid);\nend\n";
  /// Fighters of the game, tougher as the player rises.
  public const string Tough="procedure bo_tough(variable sid, variable low, variable mid, variable high, variable where, variable gun, variable team) begin\n   variable it;\n   variable who;\n   who := low;\n   if (get_pc_stat(1) >= 9) then who := mid;\n   if (get_pc_stat(1) >= 17) then who := high;\n   bo_one := create_object_sid(who, where, 0, sid);\n   if (bo_one != 0) then begin\n      if (gun > 0) then begin\n         it := create_object_sid(gun, 0, 0, -1);\n         add_obj_to_inven(bo_one, it);\n         wield_obj_critter(bo_one, it);\n      end\n      critter_add_trait(bo_one, 1, 6, team);\n   end\nend\n";

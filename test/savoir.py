@@ -27,7 +27,7 @@ def run(seed,steps):
         if p.kind in('vault','iris','none') and p.name not in('BOINTER','BOMANNE') and st.get('$PORTE',0)<2: continue
         if p.name in GONE and st.get(GONE[p.name][0],0) in GONE[p.name][1]: continue
         st['area']=WHERE.get(p.kind,random.choice((61,63,64,65,66,68)))
-        cur='suit' if p.name=='BOIRIS' and st.get('party') else next((n for cs,n,l in p.starts if all(cond(st,c,p.name) for c in cs)),None)
+        cur='suit' if with_you(p,st) else next((n for cs,n,l in p.starts if all(cond(st,c,p.name) for c in cs)),None)
         known|=SHOWN.get(p.name,set())
         for depth in range(15):
             if cur in(None,'.'): break

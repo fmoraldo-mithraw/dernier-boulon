@@ -68,7 +68,7 @@ def run(name,quiet=False,fix=False):
         return ''
     def begin(p):
         cur[0]=p; world2(); cur[1]=None
-        n='suit' if p.name=='BOIRIS' and st.get('party') else next((n for cs,n,l in p.starts if all(c_(w) for w in cs if is_cond(w))),None)
+        n='suit' if with_you(p,st) else next((n for cs,n,l in p.starts if all(c_(w) for w in cs if is_cond(w))),None)
         if n is None: out('pas de debut pour '+p.name); return False
         enter(n); return True
     def world2():

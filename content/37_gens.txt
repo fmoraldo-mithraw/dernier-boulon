@@ -74,6 +74,26 @@ Ma table est vide, et on m'a réinvitée à prendre le café, jeudi dernier. J'a
 = achat2
 Le premier hiver, je dormais avec. Et puis on m'a fait remarquer que c'était inconvenant, une seule. Elle passe le chiffon à la place vide, par habitude. "Il s'appelait Honoré. Personne ne me l'avait demandé." | The first winter, I slept with it. And then somebody pointed out to me that it wasn't decent, just the one. She runs her cloth over the empty spot, out of habit. "His name was Honoré. Nobody ever asked me that."
 - retour {iq 0} J'en prendrai soin, madame. | I'll take good care of it, ma'am.
++ accueil,retour,fini
+- recu {&SIDONI=1; i%RECUS>=1; &SIDLEO=0} J'ai un papier du Péage, au sujet de votre mari. | I have a paper from the Tollhouse, about your husband.
+- jambe {&SIDONI=1; &SIDLEO=2; i%JAMBE>=1; $BOTTE<2} [Poser l'autre botte sur la table, à côté de la première.] | [Set the other boot on the table, next to the first one.]
+- jambe {&SIDONI=1; &SIDLEO=2; i%JAMBE>=1; $BOTTE>=2} [Poser la botte d'Honoré sur la table.] | [Set Honoré's boot on the table.]
+~ signe/signe_non 14 -20 {&SIDONI=1; &SIDLEO=2} Signez quand même. Tant que ce papier est vide, là-bas, il n'est pas mort. | Sign it anyway. As long as this paper is blank, over there he isn't dead.
+= recu {&SIDLEO:=2; xp 50}
+Elle lit le reçu debout, jusqu'au tampon. "Reçu : un homme. Motif : mine, posée pour quelqu'un d'autre. Nous vous prions d'accepter nos excuses pour l'erreur." Elle le repose. "Un homme, c'est écrit. Moi, on m'en a rendu les trois quarts. Je ne signe pas pour ce que je n'ai pas reçu. Qu'ils me rendent l'autre jambe, et j'aurai mon compte." | She reads the receipt standing up, all the way down to the stamp. "Received: one man. Reason: mine, laid for somebody else. Please accept our apologies for the error." She puts it down. "One man, it says. I was given back three quarters of one. I don't sign for what I haven't received. Let them give me the other leg, and I'll have what I'm owed."
+- retour {iq 0; $BOTTE<2} Je vais leur demander. | I'll ask them.
+- fini {iq 0; $BOTTE>=2} Je vais leur demander. | I'll ask them.
+= jambe {take %JAMBE 1; &SIDLEO:=1; xp 500; karma 5; rep PA 10}
+Elle la soulève, et elle comprend, au poids. Elle ne la repose pas. Elle va chercher le cirage, elle s'assoit, et elle frotte les deux bottes, longtemps, l'une après l'autre. "Voilà", dit-elle. "Une paire." Puis elle signe, sans relire, à l'endroit où tu avais mis le doigt. | She lifts it, and from the weight, she understands. She doesn't put it down again. She goes to get the polish, sits down, and rubs both boots for a long time, one after the other. "There," she says. "A pair." Then she signs, without reading it over, where you had put your finger.
+? {$BOTTE>=2} Elle la soulève, et elle comprend, au poids. Elle regarde la place où était l'autre, puis elle pose celle-ci exactement au même endroit. "Encore une seule. C'est bien de lui, ça : il n'a jamais su arriver en même temps que ses affaires." Elle signe, et elle va chercher le cirage. | She lifts it, and from the weight, she understands. She looks at the spot where the other one used to be, then puts this one down in exactly the same place. "Only one, again. That's just like him: he never could arrive at the same time as his things." She signs, and goes to get the polish.
+- . {iq 0} [Reprendre le reçu, et sortir sans bruit.] | [Take back the receipt, and leave quietly.]
+= signe {&SIDLEO:=1; xp 400}
+"Il n'est pas mort, là-bas ?" Elle y pense, et on voit que l'idée lui plaît un moment. Puis elle secoue la tête. "Il aurait horreur de ça. Il ne supportait pas de rester chez les gens." Elle signe, et elle souffle sur l'encre. | "He isn't dead, over there?" She thinks about it, and for a moment you can see that she likes the idea. Then she shakes her head. "He'd hate that. He couldn't stand staying on at other people's houses." She signs, and blows on the ink.
+- . {iq 0} Merci, madame. | Thank you, ma'am.
+= signe_non
+"Alors qu'il y reste. Au moins, quelqu'un pense à lui la nuit." Elle te rend la feuille, en la tenant par les deux coins. | "Then let him stay there. At least somebody's thinking of him at night." She hands you back the sheet, holding it by both corners.
+- . {iq 0} Je comprends. | I understand.
+
 @ BOCLOVI | Clovis, sous la tente | Clovis, in the tent | Je l'avais dit que ça arriverait ! | I said this would happen! | town | Clovis | Clovis
 ! Un homme assis devant une tente, une liste à la main. Il regarde les baraques des ouvriers comme d'autres regardent mûrir des fruits. | A man sitting outside a tent. He holds a list, and watches the shacks the way other men watch fruit ripen.
 * fini {$LISTE>=2}
