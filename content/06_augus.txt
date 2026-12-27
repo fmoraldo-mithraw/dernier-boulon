@@ -24,6 +24,7 @@ Vous voyez, je n'ai pas bougé depuis la dernière fois. A mon âge, on appelle 
 + retour
 - comite {} A quoi sert votre comité d'éthique, au juste ? | What is your ethics committee for, exactly?
 + accueil,retour
+- reacteur {&BANAB=1; &TECH=0; $PROG<12} Plus personne ne me parle, dans cet abri. Il me faudrait le réacteur en veille. | Nobody in this Vault will talk to me anymore. I need the reactor on standby.
 - demande {$LOG=0} En délibérant tout seul, vous n'avez jamais eu un doute sur un dossier ? | Deliberating all alone, have you never had doubts about a case?
 - donne {i%LOG>=1; $LOG<3} J'ai trouvé le journal de l'observateur de Bonne-Entente. | I've found the observer's log from Harmony.
 - rappel {$LOG=1} Où se trouve Bonne-Entente, déjà ? | Where is Harmony, again?
@@ -54,7 +55,7 @@ Il retire son stylo de derrière son oreille et il le regarde comme s'il venait 
 C'est au sud de Dernier Boulon, je vous l'ai marqué sur la carte. Il me faudrait le journal de leur observateur. S'ils ont vraiment déménagé, vous trouverez des maisons vides. Sinon, cherchez des tombes, et j'espère de tout coeur que vous n'en trouverez pas. | It's south of Last Bolt, I marked it on your map. I'd need their observer's log. If they really did move away, you'll find empty houses. If not, look for graves, and I hope with all my heart that you don't find any.
 - retour {iq 0} Des maisons vides ou des tombes. C'est noté. | Empty houses or graves. Got it.
 - . {} J'y vais. | I'm on my way.
-= donne {take %LOG 1; $LOG:=3; xp 700; karma 20; give %CLE 1}
+= donne {take %LOG 1; $LOG:=3; xp 700; karma 20; rep AB 10; give %CLE 1}
 Il lit longtemps, sans sauter une ligne. "On m'avait dit qu'ils déménageaient. Ils n'ont pas déménagé." Il pose ses lunettes. "Il y avait une autre case, vous savez, juste en dessous. Je ne l'ai jamais cochée." Il prend son vieux stylo et il la coche. "Le comité vote contre, à l'unanimité. Il était temps." Il te tend une petite clé. "Tenez, c'est celle de l'armoire de Vasseur, au niveau 3." | He reads for a long time, without skipping a line. "I was told they were moving away. They didn't move away." He puts down his glasses. "There was another box, you know, just below. I never checked it." He takes his old pen and checks it. "The Committee votes against, unanimously. It was about time." He holds out a small key. "Here, this one opens Vasseur's cabinet, on level 3."
 - retour {iq 0; $PROG<11} Je porterai votre vote à Vasseur. | I'll carry your vote to Vasseur.
 - retour {iq 0; karma 5} Vous ne pouviez pas savoir. | You couldn't have known.
@@ -105,7 +106,7 @@ Il cherche son stylo derrière son oreille. Ses doigts le touchent, et il contin
 "En bien ?" Il a posé la question très vite, et il lève aussitôt la main pour que tu ne répondes pas. "Non, laissez. Elle avait six ans quand je lui ai appris à cocher les cases. Elle les coloriait toutes, elle disait que comme ça, il n'y aurait pas de jaloux." | "Kindly?" He asked it very fast, and he raises his hand at once so that you won't answer. "No, never mind. She was six when I taught her to check boxes. She'd color them all in. She said that way nobody would be jealous."
 - retour {} En bien, Auguste. | Kindly, Auguste.
 - . {} [Lui serrer l'épaule et partir.] | [Squeeze his shoulder and go.]
-= morte_ment {mark 23; karma -5}
+= morte_ment {mark 23; karma -5; rep AB -5}
 Elle vous a dit combien de pages ? Neuf, j'imagine, comme d'habitude... Dites-lui bien de ne rien couper pour me ménager. J'ai tout le temps de la lire, je n'attends plus que ça. | Did she tell you how many pages? Nine, I imagine, as usual... Do tell her not to cut anything to spare my feelings. I have all the time in the world to read it, it's the only thing I'm waiting for now.
 - retour {iq 0} Je le lui dirai. | I'll tell her.
 - . {} [Sortir avant qu'il ne pose une autre question.] | [Leave before he asks another question.]
@@ -245,3 +246,7 @@ J'aurais pu, oui. Il y a cinquante ans que je dis que c'est à cause des feuille
 - . {} Alors dormez mal, Auguste. Ca vous réussit. | Then sleep badly, Auguste. It suits you.
 + q1,q2
 - . {} Je m'en vais. | I'm leaving.
+= reacteur {&TECH:=1; xp 200}
+"On m'a fait signer la circulaire : il est interdit de vous adresser la parole. J'ai signé, bien sûr, je signe tout." Il sort un formulaire du tiroir et il le remplit de mémoire. "Seulement, le comité d'éthique peut demander un arrêt technique du réacteur, pour inspection. En cent soixante ans, personne ne l'a jamais fait. Bruno ne vous parlera pas, mais il obéira au papier." | "They had me sign the memo: nobody is allowed to speak to you. I signed it, of course, I sign everything." He takes a form out of the drawer and fills it in from memory. "However, the Ethics Committee may request a technical shutdown of the reactor, for inspection. In a hundred and sixty years, nobody ever has. Bruno won't talk to you, but he'll obey the paper."
+- retour {} Vous risquez gros, Auguste. | You're taking a big risk, Auguste.
+- . {iq 0} Merci. Je ferai vite. | Thank you. I'll be quick.

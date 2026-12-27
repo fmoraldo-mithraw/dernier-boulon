@@ -1,0 +1,78 @@
+@ BOVIOLE | Mademoiselle Violette | Miss Violette | Monsieur ! Je suis en service ! | Sir! I'm on duty! | town | Mademoiselle Violette | Miss Violette
+! Une goule en robe du soir et en talons. La robe est d'avant-guerre, la dame aussi, et c'est la robe qui a le mieux tenu. Elle fume une cigarette éteinte, parce que l'autre jour, avec une allumée, quelque chose a pris feu. | A ghoul in an evening dress and heels. The dress is prewar, and so is the lady, and the dress has held up better. She's smoking an unlit cigarette, because the other day, with a lit one, something caught fire.
+* retour {met}
+* accueil
+= accueil {met}
+Bonsoir, mon chou. Mademoiselle Violette, en exercice depuis 2071. J'ai commencé rue des Orfèvres, dans un hôtel qui avait un ascenseur. Il n'y a plus de rue, ni d'hôtel, mais j'ai gardé la clientèle. C'est vingt dollars, le tarif d'avant-guerre. J'ai essayé d'augmenter une fois, et Monsieur Pradel a fait un malaise. | Good evening, honey. Miss Violette, in practice since 2071. I started out on Goldsmith Street, in a hotel that had an elevator. There's no street anymore, and no hotel, but I kept the clientele. It's twenty dollars, prewar rate. I tried raising it once, and Mister Pradel had a dizzy spell.
+= retour
+Te revoilà, mon chou. Assieds-toi, mais pas sur le tabouret de gauche. J'y ai laissé un ongle, et je compte bien le retrouver. | There you are again, honey. Have a seat, but not on the left stool. I left a fingernail there, and I do mean to find it.
+? {&VIOLET>=1} Tiens, mon client de l'autre fois. Tu marches mieux. Moi, j'ai retrouvé presque tout. | Well, my client from the other night. You're walking better. As for me, I've found almost everything.
+% Autre chose, mon chou ? La nuit est longue, et moi, je ne dors plus depuis 2077. | Anything else, honey? The night is long, and I haven't slept since 2077.
++ accueil,retour
+- regles {} Vingt dollars, et qu'est-ce qu'il faut savoir, avant ? | Twenty dollars, and what should I know beforehand?
+- guerre {} Le métier a changé, depuis la guerre ? | Has the trade changed since the war?
+- pradel {} Monsieur Pradel est un de vos clients ? | Is Mister Pradel one of your clients?
+- truc {&SUDISQ=1; &EPREUV=2; &VIOTRU=0} Je dois battre Monsieur Pradel en trois verres. Il a un point faible ? | I have to beat Mister Pradel in three glasses. Does he have a weak spot?
+- . {} Je vais y réfléchir, mademoiselle. | I'll think about it, miss.
+= regles
+Il y a trois règles. On ne tire pas sur les oreilles. On ne tire pas sur les cheveux, parce que ce sont les derniers, et qu'ils ont chacun un prénom. Et s'il y a quelque chose qui reste dans ta main, tu ne cries pas, tu me le rends. J'ai une petite boîte. | There are three rules. No pulling the ears. No pulling the hair, because those are the last ones, and each of them has a name. And if something comes off in your hand, you don't scream, you give it back. I have a little box.
+- nuit {c>=20; caps -20} Voilà vingt dollars. Je ferai attention à Bernard, Lucie et Gérard. | Here's twenty dollars. I'll be careful with Bernard, Lucy and Gerald.
+- retour {} Je crois que je vais rester au bar. | I think I'll stay at the bar.
+= nuit {fade; &VIOLET=0?1; rep NC 3}
+Quand la lumière revient, elle fredonne une chanson de 2075, et elle recompte. Il manque un orteil. Vous le cherchez ensemble, à quatre pattes, pendant un quart d'heure. C'est de loin le moment le plus tendre de la soirée. | When the lights come back up, she's humming a song from 2075, and counting. One toe is missing. You look for it together, on your hands and knees, for fifteen minutes. It's by far the most tender part of the evening.
+? {x(party_member_obj(%IRISPID) != 0)} Quand la lumière revient, elle fredonne une chanson de 2075, et elle recompte : il ne manque rien. Au bar, Iris t'attend avec son carnet. Elle a noté l'heure d'entrée, l'heure de sortie, et le mot "courage", souligné. | When the lights come back up, she's humming a song from 2075, and counting: nothing's missing. At the bar, Iris is waiting for you with her notebook. She's written down the time you went in, the time you came out, and the word "courage," underlined.
+? {t2<5} Quand la lumière revient, tu es par terre, avec une serviette humide sur le front. "C'est la chaleur", dit-elle gentiment. "Je suis un peu radioactive, quand je suis contente." Elle ne te rend pas les vingt dollars. | When the lights come back up, you're on the floor with a damp towel on your forehead. "It's the heat," she says kindly. "I get a little radioactive when I'm happy." She doesn't give the twenty dollars back.
+- retour {iq 0} C'était très... historique. | That was very... historical.
+- . {iq 0} Merci, mademoiselle. Je brille un peu, c'est normal ? | Thank you, miss. I'm glowing a little, is that normal?
+= guerre
+Avant, les hommes venaient pour oublier leur femme. Le 24 octobre 2077, il en est venu un pour qu'on l'aide à s'en souvenir. Je n'ai pas su quoi lui demander comme prix. Depuis, c'est surtout ça, le métier. On me paie pour que je dise : "Il va être l'heure de rentrer, chéri." | Before, men came to forget their wives. On October 24, 2077, one came in who wanted help remembering his. I didn't know what to charge him. Ever since, that's mostly what the trade is. They pay me to say: "It's getting late, dear, time to go home."
+- retour {} Et vous le dites bien ? | And do you say it well?
+- retour {} Ca vaut plus de vingt dollars. | That's worth more than twenty dollars.
+= pradel
+Tous les samedis, depuis cent soixante ans. Il paie, il s'assoit au bord du lit, il garde son chapeau sur les genoux et il me raconte sa semaine. Il ne m'a jamais touché la main. Il a peur qu'elle vienne avec. | Every Saturday, for a hundred and sixty years. He pays, he sits on the edge of the bed, he keeps his hat on his knees and he tells me about his week. He has never touched my hand. He's afraid it would come along with him.
+? {&PRADEL=2} Tous les samedis. Et figure-toi que depuis que tu as payé son ardoise, il est venu un mardi. Il m'a pris la main. Elle a tenu. On était tellement fiers qu'on n'a plus rien dit de la soirée. | Every Saturday. And can you believe it, ever since you paid off his tab, he came on a Tuesday. He took my hand. It held. We were so proud we didn't say another word all evening.
+- retour {} C'est presque beau. | That's almost beautiful.
+= truc
+Un point faible ? Bien sûr. Mais c'est un secret professionnel, mon chou, et c'est tout ce qu'on a sauvé de la civilisation, le secret professionnel. Ca, et les tickets de rationnement. | A weak spot? Of course. But that's a professional secret, honey, and that's all we've saved of civilization, professional secrets. That and ration tickets.
+- truc_ok {c>=150; caps -150} La civilisation, je peux l'aider. Voilà 150 $. | I can help civilization out. Here's $150.
+~ truc_ok/truc_non 14 -30 {} C'est pour le disque des chevaliers. Ils veulent juste qu'on les ramène chez eux. | It's for the knights' disk. All they want is to be taken home.
+- retour {} Gardez-le, votre secret. | Keep your secret.
+= truc_ok {&VIOTRU:=1; xp 150}
+Elle se penche à ton oreille. "Au troisième verre, dis-lui que je l'attends, et que ce n'est pas samedi." Elle se redresse et tire sur sa cigarette éteinte. "Il se lèvera. Il n'a jamais su rester assis quand on dit mon nom." | She leans in to your ear. "On the third glass, tell him I'm waiting for him, and that it isn't Saturday." She straightens up and takes a drag on her unlit cigarette. "He'll stand up. He never could stay seated when somebody says my name."
+- retour {iq 0} C'est cruel. Merci. | That's cruel. Thank you.
+= truc_non
+Tu as une jolie façon de demander, mon chou, mais il me raconte sa semaine depuis cent soixante ans. Pour ce prix-là, tu ne m'as raconté qu'une phrase. | You have a nice way of asking, honey, but he's been telling me about his week for a hundred and sixty years. All you've told me is one sentence.
+- retour {iq 0} C'était une bonne phrase. | It was a good sentence.
+
+@ BOLOLAA | Lola, au Dernier Verre | Lola, at the Last Glass | Hé ! On ne touche pas sans payer ! | Hey! No touching without paying! | town | Lola | Lola
+! Une femme en robe courte, adossée sous la lampe. Elle a l'air de connaître ta vie, et de l'avoir déjà entendue ailleurs. | A woman in a short dress, leaning under the lamp. She looks as if she knows your life story, and has already heard it somewhere else.
+* retour {met}
+* accueil
+= accueil {met}
+Salut. Moi, c'est Lola. C'est quarante dollars la nuit, et quarante dollars pour causer. Les gens croient que je me trompe, mais non. La nuit, ça dure un quart d'heure. Causer, avec les ouvriers d'ici, on en a jusqu'au matin. | Hi. I'm Lola. It's forty dollars for the night, and forty dollars for talking. People think I've got it wrong, but I don't. The night takes fifteen minutes. Talking, with the workers around here, goes on till morning.
+= retour
+Ah, te revoilà. Alors, c'est pour la nuit ou c'est pour causer ? Dis-moi vite, si c'est pour causer, il faut que je mange avant. | Oh, you're back. So, is it for the night or for talking? Tell me quick, if it's talking I need to eat first.
+% Bon, et avec ça ? | All right, what else?
++ accueil,retour
+- nuit {c>=40; caps -40} Pour la nuit. Voilà quarante dollars. | For the night. Here's forty dollars.
+- causer {c>=40; &LOLASE=0; caps -40} Pour causer. Voilà quarante dollars. | For talking. Here's forty dollars.
+- causer2 {&LOLASE>=1} Reparlons de ton client qui pleure. | Let's talk about your client who cries again.
+- metier {} Pourquoi ici, et pas à New Reno ? | Why here, and not in New Reno?
+- . {} Une autre fois, Lola. | Some other time, Lola.
+= nuit {fade; rep RI 2}
+Quand la lumière revient, elle est déjà rhabillée, et elle recoud ta manche. "Elle s'était déchirée. C'est compris dans le prix." Elle coupe le fil avec les dents. "T'as parlé en dormant. T'en fais pas, j'écoute pas. Enfin si, mais c'est quarante dollars de plus pour savoir quoi." | When the lights come back up, she's already dressed, and she's mending your sleeve. "It got torn. It's included in the price." She bites off the thread. "You talked in your sleep. Don't worry, I don't listen. Well, I do, but it's forty dollars more to find out what you said."
+? {x(party_member_obj(%IRISPID) != 0)} Quand la lumière revient, on frappe à la porte. C'est Iris. "Pardon. C'est juste pour savoir si c'est une procédure longue." Lola te regarde, elle la regarde, et elle te rend dix secondes plus tard ta chemise, pliée. "Va. Elle a l'air de compter." | When the lights come back up, there's a knock at the door. It's Iris. "Sorry. I just wanted to know if this is a lengthy procedure." Lola looks at you, looks at her, and ten seconds later hands you your shirt, folded. "Go on. She looks like she's counting."
+? {t2<4} Quand la lumière revient, elle est assise au bord du lit et elle te tend un verre d'eau. "Tu t'es endormi<^e> en enlevant ta deuxième botte. C'est pas grave. T'es pas <le premier^la première> de la semaine." | When the lights come back up, she's sitting on the edge of the bed, holding out a glass of water. "You fell asleep taking off your second boot. It's all right. You're not the first one this week."
+- retour {iq 0} Tu couds très bien. | You sew very well.
+- . {iq 0} Bonne nuit, Lola. | Good night, Lola.
+= causer {&LOLASE:=1; area $A_PE; xp 100}
+Assieds-toi. J'ai un client, un pillard. Il vient du Péage, sur la route, là où ils te donnent un reçu quand ils te volent. Je te montre où c'est, si tu veux éviter. Il paie, il s'assoit, et il pleure. Il a promis à sa mère d'être méchant, et il y arrive pas. Il s'excuse même auprès de la porte, quand il la ferme. | Have a seat. I've got this client, a raider. He comes from the Tollhouse, on the road, where they give you a receipt when they rob you. I'll show you where it is, in case you want to avoid it. He pays, he sits down, and he cries. He promised his mother he'd be mean, and he just can't do it. He even apologizes to the door when he closes it.
+- causer2 {} Et tu fais quoi, quand il pleure ? | And what do you do when he cries?
+- retour {} Les secrets de tes clients, tu les vends à tout le monde ? | Do you sell your clients' secrets to everybody?
+= causer2
+Je lui apprends à crier. On fait ça face au mur, tous les deux. "La bourse ou la vie !" La dernière fois, il l'a bien dit, mais il a rajouté "s'il vous plaît", et on a dû recommencer. Gaston croit que c'est autre chose, à cause du bruit. Ma réputation est faite dans tout le quartier. | I teach him to yell. We do it facing the wall, the both of us. "Your money or your life!" Last time he said it really well, but he added "please," and we had to start over. Gaston thinks it's something else, because of the noise. My reputation is made in the whole neighborhood.
+- retour {} Tu devrais compter ça en leçons. | You should charge for that as lessons.
+= metier
+A New Reno, tu travailles pour une famille, et la famille prend tout, sauf les coups. Ici, je travaille pour moi. Gaston me laisse la lampe, et en échange, je dis aux clients qu'ils ont soif. Le premier qui a voulu me "protéger", je l'ai revendu à la Fosse. Il protège des cageots, maintenant. | In New Reno, you work for a family, and the family takes everything except the beatings. Here, I work for myself. Gaston lets me have the lamp, and in return, I tell the clients they're thirsty. The first man who wanted to "protect" me, I sold to the Den. He protects crates now.
+- retour {} Il protège bien ? | Is he any good at it?
+- retour {} Rappelle-moi de ne jamais te proposer mon aide. | Remind me never to offer you my help.

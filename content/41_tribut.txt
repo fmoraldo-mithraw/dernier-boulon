@@ -49,10 +49,10 @@ Il est accroupi derrière une caisse, et il ne crie pas le moindre compliment. "
 - peaux {i276>=10; take 276 10} J'ai justement dix peaux de gecko. Les voilà. | As it happens I've got ten gecko pelts. Here they are.
 - . {i276<10} Dix peaux de gecko, c'est entendu. Je vais les chercher. | Ten gecko pelts, understood. I'll go and find them.
 - . {} Je vais voir ce que je peux faire. | I'll see what I can do.
-= ravit_ok {&RAVIT:=2; xp 300; karma 10}
+= ravit_ok {&RAVIT:=2; xp 300; karma 10; rep TR 10}
 Il ne crie rien du tout. Il compte les billets, et il les plie en quatre. "Lundi, quand la brahmine descendra, on sourira pour de vrai. Enfin, pas trop. Il ne faudrait pas qu'ils voient la différence, ils seraient capables de réclamer le même tous les mois." | He doesn't shout anything at all. He counts the bills and folds them in four. "On Monday, when the brahmin goes down, we'll smile for real. Well, not too much. They mustn't see the difference, or they might start demanding the same every month."
 - retour {iq 0} J'espère que ça se passera bien. | I hope it goes well.
-= peaux {&RAVIT:=2; xp 500; karma 10}
+= peaux {&RAVIT:=2; xp 500; karma 10; rep TR 10}
 "COMME ILS SONT GRAS !" Il a compté les peaux deux fois, à l'ombre, le dos tourné aux tourelles. Puis, plus bas : "On va les bourrer avec du navet et les recoudre. Personne ne verra rien. Le Conseil prend ses repas dans le noir, pour économiser les ampoules." | "NICE AND FAT!" He counted the pelts twice, in the shade, with his back to the turrets. Then, lower: "We'll stuff them with turnip and sew them back up. Nobody will notice a thing. The Council takes its meals in the dark, to save on light bulbs."
 - retour {iq 0} Alors bon appétit au Conseil. | My compliments to the Council.
 = pillards {&DEMREL=0?1; &RELAIS=0?1; area $A_RL}
@@ -64,14 +64,14 @@ Les caravanes qui viennent des Collines Perdues n'arrivent plus. Ce sont des pil
 = fait
 "QUELLE TRISTESSE, CES PAUVRES PILLARDS !" Puis, plus bas : "Il est mort ? C'est vrai ? Et les autres, ses hommes, qu'est-ce que vous en avez fait ?" Il regarde par-dessus ton épaule, et son sourire tombe d'un seul coup. "Ah. Ils vous ont suivi<^e>. Ne vous retournez pas trop vite." | "HOW SAD, THOSE POOR RAIDERS!" Then, lower: "He's dead? Really? And the others, his men, what did you do about them?" He looks over your shoulder, and his smile falls off all at once. "Ah. They followed you. Don't turn around too fast."
 - . {} [Te retourner très vite.] | [Turn around fast.]
-= fait_ok {&RELAIS:=8; caps 300; xp 600; karma 15}
+= fait_ok {&RELAIS:=8; caps 300; xp 600; karma 15; rep TR 20}
 "Les tourelles n'ont pas tiré", dit-il tout bas. "Pas une seule fois. J'imagine que c'était l'heure du repas." Il te donne trois cents dollars en petite monnaie. "C'est tout le village qui s'est cotisé. Eux, en dessous, ils ont regardé. Et vous verrez que dans leur rapport, ce sont eux qui auront gagné." | "The turrets didn't fire," he says, very low. "Not once. I suppose it was mealtime." He gives you three hundred dollars in small change. "The whole village chipped in. Those people, down below, they watched. And you'll see, in their report they'll be the ones who won."
 ? {&TOUR=1; &MORTS=0} Il ne crie pas. Il montre les tourelles du menton, et ses mains tremblent. "Elles ont tiré, vous avez vu ? Pour nous ! Ca fait trente ans que je mens à ces machines, et le jour où j'ai eu peur pour de bon, elles ont tiré." Il te donne trois cents dollars. "Excusez-moi, je n'arrive pas à sourire. Je crois que c'est parce que je suis content." | He isn't shouting. He nods at the turrets, and his hands are shaking. "They fired, did you see? For us! For thirty years I've been lying to those machines, and the day I was scared for real, they fired." He gives you three hundred dollars. "Forgive me, I can't manage to smile. I think it's because I'm happy."
 ? {&TOUR=1; &MORTS>=1} Il te compte trois cents dollars, ceux du village, puis il garde la main dessus. "Les tourelles ont tiré, et sans elles, on y passait tous. Seulement, elles ont tiré un peu tard." Il regarde du côté des croix. "Il m'en faudrait cent pour acheter des planches. On a des gens à enterrer. Je ne sais pas à qui je dois dire merci, ni à qui je dois en vouloir." | He counts out three hundred dollars, the village's own, then keeps his hand on them. "The turrets fired, and without them we'd all be dead. Only they fired a little late." He looks over at the crosses. "I'd need a hundred for planks. We've got people to bury. I don't know who I'm supposed to thank, or who I'm supposed to blame."
 ? {&MORTS>=1} Il te compte trois cents dollars, ceux du village, puis il garde la main dessus. "Il m'en faudrait cent pour acheter des planches. On a des gens à enterrer." Au-dessus de lui, les tourelles suivent un oiseau. "Ces pillards ne cherchaient que vous. Je vous ai dit de ne pas vous retourner trop vite. J'aurais dû vous dire d'aller vous battre plus loin." | He counts out three hundred dollars, the village's own, then keeps his hand on them. "I'd need a hundred for planks. We've got people to bury." The turrets are tracking a bird. "You were the only one they wanted. I told you not to turn around too fast. I should have told you to go and fight somewhere else."
 - retour {iq 0; &MORTS>=1; caps -100} Prenez les cent dollars, pour les planches. | Take the hundred dollars, for the planks.
 - retour {iq 0; &MORTS=0} Merci. Remerciez tout le village. | Thank you. And thank the whole village for me.
-- retour {iq 0; &MORTS>=1; karma -10} Je suis désolé<^e>, mais je garde les trois cents. | I'm sorry, but I'm keeping the three hundred.
+- retour {iq 0; &MORTS>=1; karma -10; rep TR -25} Je suis désolé<^e>, mais je garde les trois cents. | I'm sorry, but I'm keeping the three hundred.
 = fait3 {&RELAIS:=9; caps 150; xp 500}
 "Ailleurs", répète-t-il tout bas, et on dirait qu'il parle de la mer. "C'est le plus bel endroit du monde, ailleurs. Tenez, voilà cent cinquante dollars. S'ils étaient morts, on vous aurait donné le double. Mais vous comprenez, les gens se sont cotisés, et ils auraient bien aimé voir quelque chose." | "Somewhere else," he repeats, very low, as if he were talking about the sea. "It's the most beautiful place in the world, somewhere else. Here, take a hundred and fifty dollars. If they were dead, we'd have given you double. But you understand, people chipped in, and they would have liked to see something."
 - retour {iq 0} Je comprends. | I understand.
@@ -85,7 +85,7 @@ Il fait encore une fois le tour de la bête, la main posée sur son flanc, et el
 - poison_ok {&RAVIT>=2} Je vous ai tiré d'affaire pour le tribut. A votre tour. | I got you out of trouble over the tribute. Your turn.
 - poison_ok {c>=200; caps -200} Voilà deux cents dollars. Vous n'avez rien remarqué. | Here's two hundred dollars. You didn't notice a thing.
 - . {} Oubliez ce que je vous ai dit. | Forget it.
-= poison_ok {&RELAIS=4?6; &RELAIS=5?7; xp 800; karma -40}
+= poison_ok {&RELAIS=4?6; &RELAIS=5?7; xp 800; karma -40; rep TR -50; rep CO -50; rep RE 40}
 Il finit par prendre la corde. "Je leur dirai que c'est la meilleure bête qu'on ait jamais eue. Ce ne sera même pas un mensonge, vu ce que les autres nous ont rapporté." Le lundi, le tribut descend par l'ascenseur. Le mardi, personne ne remonte, et tout le village écoute. | In the end he takes the rope. "I'll tell them it's the best animal we ever had. It won't even be a lie, considering what the others got us." On Monday the tribute goes down in the elevator. On Tuesday nobody comes back up, and the whole village listens.
 - . {} [Attendre avec eux.] | [Wait with them.]
 - . {} [Partir sans les regarder.] | [Leave without looking at them.]
@@ -95,7 +95,11 @@ Non. Ils sont lents, ils sont sourds et ils nous prennent tout. Mais au moins, d
 - . {} Comme vous voudrez. | As you wish.
 = tombe
 Il ne crie plus, mais il a gardé l'habitude de surveiller les tourelles. "Ce sont les Coupe-Route qui tiennent le bunker, maintenant. Ils nous réclament le même tribut, la brahmine et les geckos. Seulement, eux, le sourire, ils s'en moquent. Je le fais quand même un peu, le matin, devant la glace. J'ai peur de le perdre." | He doesn't shout anymore, but he's kept the habit of watching the turrets. "It's the Roadcutters who hold the bunker now. They demand the same tribute from us, the brahmin and the geckos. Only the smile, they couldn't care less about that. I still do it a little, in the morning, in front of the mirror. I'm afraid of losing it."
+- vivants_o {x(global_var($BOS) < 3 or global_var($BOS) == 5 or global_var($BOS) == 10)} Ils sont tous morts, en bas ? | Are they all dead down there?
 - . {} Je vous souhaite bon courage. | Good luck.
+= vivants_o {area $A_AV}
+"Tous ceux qui étaient à table." Il regarde ses mains. "Le paladin Durance et son scribe étaient partis en patrouille le matin. Ils sont revenus le mercredi, ils ont vu qui gardait la porte, et ils sont repartis sans un mot vers leur poste avancé. J'ai levé la main pour les saluer. L'habitude." | "Everyone who sat down to eat." He looks at his hands. "Paladin Durance and his scribe had left on patrol that morning. They came back on Wednesday, saw who was guarding the door, and left again without a word, toward their forward post. I raised my hand to wave at them. Habit."
+- . {iq 0} Vous n'aviez plus à le faire. | You didn't have to anymore.
 = geckos
 "QUELLE EXCELLENTE IDEE !" Puis, plus bas : "Il nous reste les vieux, ceux que la Confrérie refuse. La viande est dure, mais c'est du vrai gecko. On pourrait vous en livrer vingt par mois, et en échange, il nous faudrait des clous et une chaise. La Confrérie a pris les nôtres. Elle a dit qu'on souriait mieux debout." | "WHAT A SPLENDID IDEA!" Then, lower: "We've still got the old ones, the ones the Brotherhood turns down. The meat's tough, but it's real gecko. We could deliver twenty a month, and in return we'd need some nails and a chair. The Brotherhood took ours. It said people smile better standing up."
 - . {&GECKOS:=1; xp 200} Marché conclu. Je vais le dire à Bertille. | It's a deal. I'll go tell Bertille.
@@ -116,7 +120,7 @@ C'est toujours ce joint. Hier, j'ai essayé d'en faire un avec du pain. Ca a ten
 - cuir {&PUITS=1} Et avec du cuir ? La semelle d'une botte, par exemple ? | What about leather? The sole of a boot, say?
 - fils {&FILS=0} Vous regardez souvent du côté du bunker, on dirait. | You seem to look at the bunker a lot.
 - fils2 {&FILS=2} J'ai vu votre fils, au bunker. Il m'a donné une réponse pour vous. | I saw your son, in the bunker. He gave me an answer for you.
-- joint_colas {&PUITS=1; &JOINT=1; &JOINT:=2; &PUITS:=3; xp 400; karma 10} Voilà un joint pour votre pompe. C'est Colas qui vous l'envoie. | Here's a gasket for your pump. Colas sent it.
+- joint_colas {&PUITS=1; &JOINT=1; &JOINT:=2; &PUITS:=3; xp 400; karma 10; rep TR 10} Voilà un joint pour votre pompe. C'est Colas qui vous l'envoie. | Here's a gasket for your pump. Colas sent it.
 - ysolde {&PUITS=1; &JOINTY=0; x(&GRILLE == 3 or &DOCTR == 1); &JOINT!=1} Je connais une scribe, Ysolde, qui m'en donnera peut-être un. | I know a scribe, Ysolde, who might give me one.
 - joint {&PUITS=1; &JOINTY=1; &JOINTY:=2} Ysolde m'a donné un joint pour vous. Un vrai. | Ysolde gave me a gasket for you. A real one.
 - . {} Je vous souhaite bon courage. | Good luck.
@@ -141,7 +145,7 @@ Elle marche. Je n'ai plus de raison de venir, mais je viens quand même tous les
 Il y a neuf ans, il manquait une brahmine, alors l'intendante a pris un homme à la place. C'était mon garçon, Colas. Il avait seize ans. Il est au niveau 1, et on ne l'a jamais revu. Si vous descendez, dites-lui que la pompe... Non. Dites-lui juste que je suis toujours là, le matin. | Nine years ago there was a brahmin missing, so the quartermaster took a man instead. It was my boy, Colas. He was sixteen. He's on level 1, and we never saw him again. If you go down there, tell him that the pump... No. Just tell him I'm still here, in the mornings.
 - retour {iq 0} Je le lui dirai. | I'll tell him.
 - fils_vu {&COLPAI>=1; x(global_var(694) != 5)} Je l'ai déjà croisé, en bas. Il a l'air en bonne santé. | I've already run into him, down there. He looks healthy.
-= fils2 {&FILS:=3; xp 400; karma 10}
+= fils2 {&FILS:=3; xp 400; karma 10; rep TR 10}
 "Et qu'est-ce qu'il a répondu ?" Tu le lui répètes. Il reste longtemps les mains posées sur la pompe. "Il mange chaud, alors. Bon. C'est bien." Il ne pleure pas. Il va chercher un deuxième tabouret, et il le met à côté du sien, tourné vers la porte du bunker. | "And what did he answer?" You tell him, word for word. He stays there a long time with his hands on the pump. "So he's eating hot food. Good. That's good." He doesn't cry. He goes and gets a second stool, and he sets it next to his own, facing the bunker door.
 - retour {iq 0} A demain matin, Léonard. | See you tomorrow morning, Léonard.
 - . {} [T'asseoir un moment sur l'autre tabouret.] | [Sit for a while on the other stool.]
@@ -207,7 +211,7 @@ Je veux deux super-armures, ou que le poste avancé soit vide. C'est ce que j'ai
 - preuve {i3>=2; take 3 2} Voilà deux super-armures. [Les poser devant lui.] | Here are two suits of power armor.
 - preuve {&AVANT>=3} Le poste avancé est vide. Plus personne n'y répondra. | The forward post is empty. Nobody's going to answer there anymore.
 - . {} J'y travaille. | I'm working on it.
-= preuve {&PREUVE:=2; xp 600; karma -15}
+= preuve {&PREUVE:=2; xp 600; karma -15; rep CO -50; rep RE 25}
 Il regarde longtemps, sans rien dire, puis il repasse ton nom à l'encre. "Voilà mon idée. Les tourelles tirent sur tout ce qui arrive de dehors, sauf sur le tribut du village. Le tribut, lui, descend par l'ascenseur, et ils le mangent. Or j'ai ici une brahmine très malade, j'y ai veillé personnellement. Il me reste une question : si je prends ce bunker, pour qui est-ce que je travaille ?" | He looks for a long time, without a word, then he goes over your name in ink. "Here's my idea. The turrets fire on everything that comes from outside, except the village's tribute. The tribute goes down in the elevator, and they eat it. Now, I happen to have a very sick brahmin here, I saw to it personally. I have one question left: if I take this bunker, who is it I'm working for?"
 - pacte_abri {$PROG>=1; &CHEFSE=1; x(global_var($PROG) < 12 or global_var($PROG) == 13 or global_var($PROG) == 17 or global_var($PROG) == 18); &RELAIS:=4} Pour l'Abri 47. Leur chef de la sécurité vous paiera. | For Vault 47. Its head of security will pay.
 - pacte_moi {&RELAIS:=5} Pour moi. Je veux la moitié de l'armurerie. | For me. Half the armory.
@@ -228,6 +232,7 @@ Le doyen du Tribut n'a toujours pas reçu ma brahmine. Conduisez-la-lui avant lu
 ? {&RELAIS=7} Ils l'ont mangée. Le mardi, on est entrés en marchant, sans tirer un seul coup de feu. Il y avait un très vieil homme qui dormait encore, entre deux fauteuils. On l'a laissé finir. J'ai mis votre moitié de côté. Comme prévu, j'ai compté en premier. | They ate her. On Tuesday we walked in, without firing a single shot. There was a very old man still asleep, between two armchairs. We let him finish. I set your half aside. As agreed, I counted first.
 ? {&RELAIS=6} On tient le bunker. Allez le dire au chef de la sécurité de votre abri, et dites-lui aussi que la facture est en route. Elle arrive à pied, avec vous. | We hold the bunker. Go tell the head of security of your Vault, and tell him too that the bill is on its way. It's coming on foot, with you.
 ? {&RELAIS>=10} On est très bien, là-dessous. Il y a de la lumière jour et nuit, mais personne n'ose l'éteindre. On a peur de ne pas savoir la rallumer. | We're very comfortable down there. There's light day and night, but nobody dares switch it off. We're afraid we wouldn't know how to switch it back on.
+- vivants {&RELAIS>=6; &RELAIS!=8; &RELAIS!=9; x(global_var($BOS) < 3 or global_var($BOS) == 5 or global_var($BOS) == 10)} Personne ne s'en est sorti ? | Nobody made it out?
 - part {&RELAIS=7; &RELAIS:=11; caps 700; xp 800; give 23 1; give 36 2} [Prendre ta moitié.] | [Take your half.]
 - . {} A bientôt, Carmin. | See you, Carmin.
 = part
@@ -242,9 +247,12 @@ Mes gars sont déjà installés devant votre péage. Ils m'écrivent que la dame
 - . {} Bonne continuation. | Carry on.
 = dette
 "C'est l'abri qui leur doit cet argent ?" Il trace une colonne neuve, à la règle. "Bon. Je vous donne les neuf cents dollars tout de suite, et maintenant, c'est à moi que l'abri les doit, avec des intérêts par nuit de retard. Les Imprévus seront contents, et vous aussi. Et quelque part sous une colline, des gens viennent de se faire un ennemi très patient." | "It's the Vault that owes them this money?" He rules a new column, with a straightedge. "Good. I'll give you the nine hundred dollars right now, and from now on it's me the Vault owes, with interest for every night it's late. The Contingencies will be happy, and so will you. And somewhere under a hill, some people have just made themselves a very patient enemy."
-- retour {iq 0; $PRUD:=3; caps 900; xp 500; karma -5} Marché conclu. | It's a deal.
+- retour {iq 0; $PRUD:=3; caps 900; xp 500; karma -5; rep RE 10; rep PE -10} Marché conclu. | It's a deal.
 - retour {iq 0} Finalement, gardez vos colonnes. | On second thought, keep your columns.
 = ecritures
 A la Cité de l'Abri. J'étais né du mauvais côté du mur, mais j'avais une belle écriture, alors on m'a mis aux registres du Centre de répartition des domestiques. Un jour, j'y ai trouvé une erreur : quelqu'un était sorti deux fois. C'était mon frère. La première fois, il s'était enfui. Je suis parti le soir même, avec le registre. C'est celui-ci, j'ai seulement gratté la couverture. | In Vault City. I was born on the wrong side of the wall, but I had fine handwriting, so they put me on the ledgers at the Servant Allocation Center. One day I found a mistake in them: somebody had gone out twice. It was my brother. The first time, he'd run away. I left that same evening, with the ledger. It's this one, I only scraped the cover.
 - retour {} Et depuis, vous continuez à compter. | And ever since, you've kept on counting.
 - . {} Je vous laisse à vos colonnes. | I'll leave you to your columns.
+= vivants {area $A_AV}
+Dedans, personne. J'ai pointé tout le monde, et il en manquait deux sur leur liste : un paladin et son scribe, partis en patrouille le lundi, avant le repas. Des gens qui ne mangent pas à l'heure, c'est toujours mauvais pour les comptes. Ils se sont repliés sur leur poste avancé, au bord de la route. S'ils reviennent, je les inscrirai au crayon. | Inside, nobody. I checked off everyone, and two were missing from their list: a paladin and his scribe, who left on patrol that Monday, before the meal. People who don't eat on time are always bad for the books. They've fallen back to their forward post, by the road. If they come back, I'll put them down in pencil.
+- . {iq 0} Je passerai peut-être les voir. | I may pay them a visit.

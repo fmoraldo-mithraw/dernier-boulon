@@ -32,7 +32,7 @@ Je vous écoute, mais faites vite. J'ai un inventaire à finir. | I'm listening.
 - idiot {iq -3} Gah ? | Guh?
 - salaire {$PRUD=1} Et ça paie bien, le pillage ? | Does raiding pay well?
 - rendre {$PRUD=3; c>=900} Voilà les neuf cents dollars qu'on vous devait. | Here's the nine hundred dollars you were owed.
-- garder {$PRUD=3; $PRUD:=5; xp 200; karma -10} L'abri refuse de payer. [Garder l'argent.] | The Vault refuses to pay. [Keep the money.]
+- garder {$PRUD=3; $PRUD:=5; xp 200; karma -10; rep PE -25; rep AB -10} L'abri refuse de payer. [Garder l'argent.] | The Vault refuses to pay. [Keep the money.]
 - garder {$PRUD=2; x(global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19); $PRUD:=5; xp 200} Vous ne serez jamais payés. L'abri a fermé pour de bon. | You'll never be paid. The Vault's closed for good.
 - commande {$RAID=0; x(global_var($CONH) == 1 or global_var($CONA) == 1)} J'ai une commande de Vis-à-Vis. | I've got an order from Loggerheads.
 - poteau {$TROI=1} Je voulais vous parler de l'homme du poteau. | I wanted to talk to you about the man tied to the post.
@@ -48,7 +48,7 @@ Un abri, au nord d'ici. Il commande et nous livrons : un raid à tel endroit, un
 Quand on nous paie, oui. L'abri qui nous emploie a trois mois de retard, et ça fait neuf cents dollars. Mes hommes parlent de se mettre en grève, et des pillards en grève, c'est très mauvais pour la région : les gens ne sauraient plus à quoi s'attendre. Allez voir la dirigeante, à l'Abri 47. Elle vous écoutera peut-être. | When we get paid, yes. The Vault that hires us is three months behind, and that makes nine hundred dollars. My men are talking about going on strike, and raiders on strike are very bad for the region: people wouldn't know what to expect anymore. Go see the Overseer, in Vault 47. Maybe she'll listen to you.
 - garder {x(global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19); $PRUD:=5; xp 200} L'abri a fermé pour de bon. Vous ne serez jamais payés. | The Vault has closed for good. You'll never be paid.
 - . {} Je vais plaider votre cause. | I'll plead your case.
-= rendre {caps -900; $PRUD:=4; xp 700; karma 10}
+= rendre {caps -900; $PRUD:=4; xp 700; karma 10; rep PE 25}
 Le compte y est. Vous êtes la première personne honnête que je rencontre, et je vous avoue que ça me met très mal à l'aise. Pour vous remercier, je vous laisse choisir notre prochaine catastrophe. Le planning est vide, et c'est la maison qui offre. | It's all there. You're the first honest person I've ever met, and I confess it makes me very uncomfortable. To thank you, I'll let you choose our next disaster. The schedule is empty, and it's on the house.
 - cible {} Voyons ce planning. | Let's see that schedule.
 - rendre2 {} Vous pourriez surtout payer vos hommes. | You could start by paying your men.
@@ -59,14 +59,14 @@ Alors nous ne travaillons plus pour personne ? Nous sommes... libres ? Mais c'es
 = cible
 La page du planning est toujours blanche. Alors, où est-ce qu'on frappe ? D'habitude, c'est Dernier Boulon, Providence, ou Vis-à-Vis, côté pair ou côté impair. | The page on the schedule is still blank. So, where do we strike? Usually it's Last Bolt, Providence, or Loggerheads, the Even side or the Odd side.
 - poteau {$TROI=1} Je voulais d'abord vous parler de l'homme du poteau. | First I wanted to talk to you about the man at the post.
-- r_db {$RAID:=1; mark 2; x$RAIDJ:=today; xp 300; karma -30} Frappez à Dernier Boulon. | Hit Last Bolt.
-- r_im {$RAID:=2; mark 2; x$RAIDJ:=today; xp 300; karma -15; $CONH=1?2} Frappez à Vis-à-Vis, du côté impair. | Hit Loggerheads, the Odd side.
-- r_pa {$RAID:=3; mark 2; x$RAIDJ:=today; xp 300; karma -15; $CONA=1?2} Frappez à Vis-à-Vis, du côté pair. | Hit Loggerheads, the Even side.
-- r_pr {$RAID:=4; mark 2; x$RAIDJ:=today; xp 300; karma -5} Frappez à Providence. | Hit Providence.
+- r_db {$RAID:=1; mark 2; x$RAIDJ:=today; xp 300; karma -30; rep DB -25; rep PE 10} Frappez à Dernier Boulon. | Hit Last Bolt.
+- r_im {$RAID:=2; mark 2; x$RAIDJ:=today; xp 300; karma -15; rep IM -25; rep PA 10; rep PE 10; $CONH=1?2} Frappez à Vis-à-Vis, du côté impair. | Hit Loggerheads, the Odd side.
+- r_pa {$RAID:=3; mark 2; x$RAIDJ:=today; xp 300; karma -15; rep PA -25; rep IM 10; rep PE 10; $CONA=1?2} Frappez à Vis-à-Vis, du côté pair. | Hit Loggerheads, the Even side.
+- r_pr {$RAID:=4; mark 2; x$RAIDJ:=today; xp 300; karma -5; rep PR -25; rep PE 10} Frappez à Providence. | Hit Providence.
 ~ garde/garde_non 14 -25 {} Ne frappez nulle part. Devenez plutôt des gardes. | Don't hit anybody. Become guards instead.
 ~ garde/garde_non 15 -15 {} Nulle part. Vendez plutôt votre protection, à l'année. | Nobody. Sell people your protection instead, by the year.
 - . {} Je vais y penser. | I'll think about it.
-= garde {$RAID:=5; mark 2; xp 900; karma 30}
+= garde {$RAID:=5; mark 2; xp 900; karma 30; rep PE 20}
 Des gardes ? Attendez que je comprenne bien. Nous ferions la même chose, au même endroit, avec les mêmes fusils, mais les gens nous diraient merci ? ... Et on pourrait garder les fusils ? Alors c'est d'accord ! | Guards? Let me make sure I understand. We'd do the same thing, in the same place, with the same guns, but people would thank us? ... And we could keep the guns? Then it's a deal!
 - retour {iq 0} Bienvenue du bon côté. | Welcome to the right side.
 - garde2 {} Il faudra aussi apprendre à ne pas tirer. | You'll also have to learn not to shoot.
@@ -75,9 +75,9 @@ Et garder quoi, je vous prie ? Les gens de la région n'ont plus rien. Je suis b
 - cible {} Bon, bon. Montrez-moi la liste. | Fine, fine. Show me the list.
 = commande
 Et c'est pour quel côté ? Je vous demande, parce que toutes les semaines nous recevons une commande de chacun. Quand c'est possible, nous faisons les deux le même jour, et nous ne facturons le déplacement qu'une seule fois. | And which side is it for? I ask because every week we get an order from each of them. When we can, we do both on the same day and only charge for travel once.
-- r_im {$CONH=1; c>=400; caps -400; $CONH:=2; $RAID:=2; x$RAIDJ:=today; xp 250; karma -15} Hortense paie pour qu'on pille le côté impair. | Hortense is paying for the Odd side.
-- r_pa {$CONA=1; c>=300; caps -300; $CONA:=2; $RAID:=3; x$RAIDJ:=today; xp 250; karma -15} Achille paie pour qu'on pille le côté pair. | Achille is paying for the Even side.
-- r_deux {$CONH=1; $CONA=1; c>=700; caps -700; $CONH:=2; $CONA:=2; $RAID:=6; x$RAIDJ:=today; xp 600; karma -20} Pour les deux, justement. Faites-les le même jour. | For both, as it happens. Do them on the same day.
+- r_im {$CONH=1; c>=400; caps -400; $CONH:=2; $RAID:=2; x$RAIDJ:=today; xp 250; karma -15; rep IM -25; rep PA 10; rep PE 10} Hortense paie pour qu'on pille le côté impair. | Hortense is paying for the Odd side.
+- r_pa {$CONA=1; c>=300; caps -300; $CONA:=2; $RAID:=3; x$RAIDJ:=today; xp 250; karma -15; rep PA -25; rep IM 10; rep PE 10} Achille paie pour qu'on pille le côté pair. | Achille is paying for the Even side.
+- r_deux {$CONH=1; $CONA=1; c>=700; caps -700; $CONH:=2; $CONA:=2; $RAID:=6; x$RAIDJ:=today; xp 600; karma -20; rep PA -25; rep IM -25; rep PE 20} Pour les deux, justement. Faites-les le même jour. | For both, as it happens. Do them on the same day.
 - retour {} Finalement, laissez tomber. [Garder l'argent.] | Actually, never mind. [Keep the money.]
 = r_deux
 C'est ce que nous appelons de bonnes relations de voisinage. Pendant que nous pillerons un côté, l'autre viendra regarder, et ensuite on change. A la fin, chacun aura vu l'autre perdre ses poules, et tout le monde sera content. | We call that being good neighbors. While we raid one side, the other comes to watch, and then we swap. By the end each of them has seen the other lose its chickens, and everybody's happy.
@@ -104,10 +104,10 @@ Ah, vous ne savez pas lire non plus ? Alors asseyez-vous. Je crois que nous allo
 = poteau {&POTSOU=0?1; &POTMOR=0?1}
 Lui ? Il nous doit cent cinquante dollars, il a reçu trois rappels et il n'a rien versé. Demain matin, c'est le petit Colin qui s'en occupe, avec son fusil. C'est son examen. Si ça vous intéresse, vous pouvez rester regarder : la place assise est à dix dollars. | Him? He owes us a hundred and fifty dollars, he got three reminders and he hasn't paid a thing. Tomorrow morning young Colin takes care of it, with his rifle. It's his exam. If you're interested, you can stay and watch: a seat is ten dollars.
 ? {$APPR=3} Lui ? Il nous doit cent cinquante dollars, il a reçu trois rappels et il n'a rien versé. Il devait servir d'examen à Colin, mais Colin nous a quittés. Demain matin, c'est donc son père qui s'en charge. Ca lui fera du bien de sortir un peu. La place assise est à dix dollars. | Him? He owes us a hundred and fifty dollars, he got three reminders and he hasn't paid a thing. He was meant to be Colin's exam, but Colin has left us. So tomorrow morning it's his father who'll do it. It'll do him good to get out a little. A seat is ten dollars.
-- poteau_embauche {&AVANCE=1; c>=150; caps -150; $TROI:=2; xp 600; karma 25} Il a un patron, maintenant. Voilà son avance. [150 $] | He has an employer now. Here's his advance. [$150]
-- poteau_paie {c>=150; caps -150; $TROI:=2; xp 400; karma 20} Voilà cent cinquante dollars, pour payer ses trois rappels. | Here's a hundred and fifty dollars, to pay for his three reminders.
+- poteau_embauche {&AVANCE=1; c>=150; caps -150; $TROI:=2; xp 600; karma 25; rep PE 5} Il a un patron, maintenant. Voilà son avance. [150 $] | He has an employer now. Here's his advance. [$150]
+- poteau_paie {c>=150; caps -150; $TROI:=2; xp 400; karma 20; rep PE 10} Voilà cent cinquante dollars, pour payer ses trois rappels. | Here's a hundred and fifty dollars, to pay for his three reminders.
 ~ poteau_nom/poteau_non 14 -10 {&POTNOM=1} J'ai lu son formulaire. Vous êtes sûre d'avoir attaché le bon ? | I read his form. Are you sure you tied up the right man?
-- poteau_rate {c>=10; caps -10; $TROI:=4; xp 150; karma -30; fade} Une place assise. [Rester jusqu'au matin. 10 $] | One seat, please. [Stay until morning. $10]
+- poteau_rate {c>=10; caps -10; $TROI:=4; xp 150; karma -30; rep PE 5; fade} Une place assise. [Rester jusqu'au matin. 10 $] | One seat, please. [Stay until morning. $10]
 - . {} Je repasserai. | I'll be back.
 = poteau_paie
 Le compte y est, vous pouvez le détacher ! ... Non, attendez, il lui faut un reçu. Colin, range ce fusil. Tu passeras ton examen sur un épouvantail, comme tous les autres. | It's all there. Untie him! ... No, wait, he needs a receipt. Colin, put that away. You'll take the exam on a scarecrow, like everybody else.
@@ -152,7 +152,7 @@ La catastrophe a été livrée à l'heure et à la bonne adresse, et j'ai tampon
 + apres
 - salaire {$PRUD=1} Et l'abri, il vous paie bien ? | Does the Vault pay you well?
 - rendre {$PRUD=3; c>=900} Voilà les neuf cents dollars qu'on vous devait. | Here's the nine hundred dollars you were owed.
-- garder {$PRUD=3; $PRUD:=5; xp 200; karma -10} L'abri refuse de payer. [Garder l'argent.] | The Vault refuses to pay. [Keep the money.]
+- garder {$PRUD=3; $PRUD:=5; xp 200; karma -10; rep PE -25; rep AB -10} L'abri refuse de payer. [Garder l'argent.] | The Vault refuses to pay. [Keep the money.]
 - garder {$PRUD=2; x(global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19); $PRUD:=5; xp 200} Vous ne serez jamais payés. L'abri a fermé pour de bon. | You'll never be paid. The Vault has closed for good.
 - annule {$RAID=5; x(global_var($CONH) == 1 or global_var($CONA) == 1); $CONH=1?3; $CONA=1?3} J'avais une commande de Vis-à-Vis. Je suppose que c'est trop tard ? | I had an order from Loggerheads. I suppose it's too late?
 - commande {$RAID!=5; x(global_var($CONH) == 1 or global_var($CONA) == 1)} J'ai une autre commande de Vis-à-Vis. | I've got another order from Loggerheads.

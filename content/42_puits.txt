@@ -42,7 +42,7 @@ L'eau est gratuite, maintenant, puisque la pompe remarche. Alors je vends des se
 ? {&SEAU=4} T'as déjà eu ta part, on est quittes. Et reviens pas me voir tous les jours. Si les gens croient que t'es riche, un matin, tu vas te réveiller et il te manquera un écrou quelque part. | You already got your cut, we're even. And don't come see me every day. If people think you're rich, one morning you're going to wake up and there'll be a nut missing someplace.
 ? {&SEAU=6} C'est trois dollars le seau, et la moitié part à l'usine. Avant, je travaillais pour moi. Maintenant, je travaille pour Odile, comme tout le monde. Merci bien. | It's three dollars a bucket, and half of it goes to the factory. Before, I worked for myself. Now I work for Odile, like everybody else. Thanks a lot.
 - eglise {} Il y a d'autres puits dans la région ? | Are there any other wells around here?
-- part {&SEAU=3; x((game_time / 864000) - &RDVEAU >= 1); &SEAU:=4; caps 250; xp 200; karma -10} [Prendre ta part.] | [Take your cut.]
+- part {&SEAU=3; x((game_time / 864000) - &RDVEAU >= 1); &SEAU:=4; caps 250; xp 200; karma -10; rep RI -15} [Prendre ta part.] | [Take your cut.]
 - . {} Bonne vente, Rosalie. | Happy selling, Rosalie.
 = part
 Ce sont deux cent cinquante dollars, tout mouillés. Derrière toi, un ouvrier fait la queue avec un seau vide. Il te regarde compter jusqu'au bout. Il a l'air d'avoir très soif. | It's two hundred and fifty dollars, soaking wet. Behind you a worker is standing in line with an empty bucket. He watches you count to the very end. He looks very thirsty.

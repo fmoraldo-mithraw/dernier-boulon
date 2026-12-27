@@ -40,8 +40,8 @@ La poignée ? Essayer la POIGNEE ? Mais voyons, c'est exactement ce que ferait q
 - retour {} Faites comme si je n'avais rien dit. | Pretend I didn't say anything.
 = ouvre
 La porte s'ouvre. Elle n'a jamais été fermée à clé. Agathe regarde les caisses empilées, puis la file, et tu la vois compter ses onze ans. "Refermez cette porte, vite ! S'ils voient qu'elle était ouverte, ils vont comprendre qu'on aurait pu entrer dès le premier jour." | The door opens. It was never locked. Agathe looks at the stacked crates, then at the line, and you see her counting up her eleven years. "Shut that door, quick! If they see it was open, they'll realize we could have walked in on the very first day."
-- cri {$FILA:=3; xp 400; karma 15} [Crier à toute la file que c'est ouvert.] | [Shout to the whole line that it's open.]
-- silence {$FILA:=4; xp 200; karma -5; caps 60} Et si je me tais, ça vaut combien ? | And if I keep quiet, what's it worth?
+- cri {$FILA:=3; xp 400; karma 15; rep NY 20; rep PR -10} [Crier à toute la file que c'est ouvert.] | [Shout to the whole line that it's open.]
+- silence {$FILA:=4; xp 200; karma -5; rep NY -25; caps 60} Et si je me tais, ça vaut combien ? | And if I keep quiet, what's it worth?
 - . {} [Refermer la porte, sans rien dire.] | [Shut the door and say nothing.]
 = cri
 Il y a un grand cri, puis un grand bruit, et quand la poussière retombe, il n'y a plus de savon. "Il y en avait pour cent personnes", dit Agathe. "Nous étions neuf, nous nous sommes battus, et il ne reste plus rien. Et maintenant, qu'est-ce qu'on attend ?" Personne n'a de réponse, et tu sens bien qu'ils t'en veulent. | There's a loud shout, then a loud noise, and when the dust settles, there's no soap left. "There was enough for a hundred people," says Agathe. "There were nine of us, we fought over it, and now there's nothing. So what are we waiting for now?" Nobody has an answer, and you can tell they hold it against you.
@@ -120,7 +120,7 @@ Barnabé est parti travailler. Travailler, vous vous rendez compte ? Après tout
 - . {} Il doit reconnaître votre voix, le pauvre. | He must know your voice by now, poor man.
 = ouvrir
 Pas fermée ? Elle retire un gant, et elle n'en retire jamais. "Mais j'ai la clé ! Je la porte sur moi depuis onze ans. Je me disais qu'un jour, j'ouvrirais." Elle regarde cette clé, qui n'a jamais rien ouvert. "Et si je le faisais dimanche ? Moi-même. Je les ferais entrer un par un, dans l'ordre, et sans qu'ils aient besoin de pleurer." | Not locked? She takes off one glove, and she never takes them off. "But I have the key! I've been carrying it on me for eleven years. I told myself that one day I'd open it." She looks at that key, which has never opened anything. "What if I did it on Sunday? Myself. I'd let them in one by one, in order, and without them having to cry."
-- retour {iq 0; $FILA:=5; xp 700; karma 25} Faites-le. Et enlevez aussi l'autre gant. | Do it. And take off the other glove too.
+- retour {iq 0; $FILA:=5; xp 700; karma 25; rep NY 25} Faites-le. Et enlevez aussi l'autre gant. | Do it. And take off the other glove too.
 - retour {iq 0} Laissez-les attendre. | Leave them waiting.
 = faim
 Oui, avant Providence. J'avais six ans, et nous montions de Klamath à pied. Un trappeur nous a croisés. Il a coupé son gecko en deux, il en a donné la moitié à ma mère, et il ne s'est même pas arrêté de marcher. Il n'a pas attendu qu'on lui dise merci. Il n'avait même pas l'air triste ! Je pense à lui tous les dimanches. J'aimerais tant le retrouver, pour lui offrir un savon. | Yes, before Providence. I was six, and we were coming up from Klamath on foot. A trapper crossed our path. He cut his gecko in two, gave half to my mother, and didn't even stop walking. He didn't wait to be thanked. He didn't even look sad! I think of him every Sunday. I would so love to find him again, and offer him a bar of soap.
@@ -161,9 +161,9 @@ Les dames ne viennent plus me voir, depuis que je suis propre. On m'a expliqué 
 - . {} Je vous laisse à vos savons. | I'll leave you to your soap.
 = charite
 Pour que ces dames puissent pleurer ? Et moi, qu'est-ce que j'y gagne ? Encore du savon ? | So the ladies can cry? And me, what do I get out of it? More soap?
-- loue {$SAVO:=3; caps 150; xp 500; karma 5} Faites-les payer. Dix dollars la visite. | Charge them. Ten dollars a visit.
-- boue {$SAVO:=2; caps 150; xp 200; karma -15} C'est ça, ou elles ne donneront plus rien. Voilà de la boue. | It's that, or they won't give anything anymore. Here's some mud.
-- travail {$SAVO:=4; xp 400; karma 15} Partez d'ici. A l'usine de Dernier Boulon, on se salit, mais on est payé. | Leave this place. At the factory in Last Bolt you get dirty, but they pay you.
+- loue {$SAVO:=3; caps 150; xp 500; karma 5; rep NY 10} Faites-les payer. Dix dollars la visite. | Charge them. Ten dollars a visit.
+- boue {$SAVO:=2; caps 150; xp 200; karma -15; rep NY 5; rep PR -15} C'est ça, ou elles ne donneront plus rien. Voilà de la boue. | It's that, or they won't give anything anymore. Here's some mud.
+- travail {$SAVO:=4; xp 400; karma 15; rep NY 10} Partez d'ici. A l'usine de Dernier Boulon, on se salit, mais on est payé. | Leave this place. At the factory in Last Bolt you get dirty, but they pay you.
 - . {} Oubliez ce que je viens de dire. | Forget what I just said.
 = loue
 Il réfléchit, et tu vois naître quelque chose dans ses yeux. Ce n'est pas de la reconnaissance. "Dix dollars la visite. Quinze, si je tousse. Et la semaine de la fête, j'emprunte l'enfant du voisin et je le prends sur mes genoux." Il te tend cent cinquante dollars. "Dame Charité avait laissé ça pour vous. Prenez-les, j'en gagnerai d'autres." | He thinks it over, and you see something being born in his eyes. It isn't gratitude. "Ten dollars a visit. Fifteen, if I cough. And the week of the holiday, I'll borrow the neighbor's kid and sit him on my knee." He holds out a hundred and fifty dollars. "Sister Charity left this for you. Take it, I'll be earning more."

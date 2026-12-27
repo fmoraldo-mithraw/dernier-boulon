@@ -44,7 +44,7 @@ Parlez plus bas ! ... Si les autres l'apprennent, je dormirai ce soir à côté 
 - . {} Je vais voir ce que je peux trouver. | I'll see what I can find.
 = remede
 Vous l'avez ? Alors donnez-le-moi, vite, avant que l'office commence. | You have it? Then give it to me, quickly, before the service starts.
-- vendu {take %REMEDE 1; $LAZ:=4; caps 600; xp 300; karma -5} Le voilà, pour six cents dollars. | Here it is, for six hundred dollars.
+- vendu {take %REMEDE 1; $LAZ:=4; caps 600; xp 300; karma -5; rep PR -5} Le voilà, pour six cents dollars. | Here it is, for six hundred dollars.
 ~ rentre/refus 14 -20 {} Vous reprenez Lazare, ou bien c'est moi qui tousserai à votre place, très fort, au milieu de l'office. | You take Lazare back, or I'll do your coughing for you, very loudly, in the middle of the service.
 ~ rentre/refus 7 -5 {} [L'ausculter devant tout le monde.] Je vous le donne si vous reprenez Lazare. | [Examine her in front of everybody.] I'll give it to you if you take Lazare back.
 - . {} J'ai changé d'avis, je le garde. | I've changed my mind, I'm keeping it.
@@ -56,7 +56,7 @@ Vous n'oseriez pas faire une chose pareille. Vous êtes beaucoup trop bien élev
 Elle boit le flacon d'un trait, et elle respire enfin. "Vous voyez ? La foi guérit. Il faudra le dire à Lazare, cela lui fera du bien." Elle va cacher le flacon vide sous l'autel, à côté de plusieurs autres. | She drinks the bottle in one swallow, and at last she can breathe. "You see? Faith heals. Lazare ought to be told, it will do him good." She goes and hides the empty bottle under the altar, beside several others.
 - retour {iq 0} Ce n'était donc pas le premier. | So it wasn't the first.
 - . {} Je le lui dirai, oui. De votre part. | I'll tell him, yes. With your compliments.
-= rentre {take %REMEDE 1; $LAZ:=5; xp 700; karma 25}
+= rentre {take %REMEDE 1; $LAZ:=5; xp 700; karma 25; rep PR 15}
 Très bien. Nous dirons qu'il a fini par mériter : c'est toujours possible, quand on y met un peu de pression. Mais nous partagerons le flacon, Lazare et moi. Il en restera bien assez pour lui au fond. | Very well. We'll say that in the end he deserved it: it's always possible, with a little pressure. But we'll share the bottle, Lazare and I. There'll be quite enough left for him at the bottom.
 - retour {iq 0} Vous êtes trop bonne. | You're too kind.
 - . {} La moitié. Je vérifierai. | Half. I'll be checking.

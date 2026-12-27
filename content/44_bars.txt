@@ -31,7 +31,7 @@ Tes dés à toi ne sont pas pipés, et Gaston n'avait jamais vu ça. Il décroch
 Il gagne, et il prend un air désolé qu'il a eu quarante ans pour mettre au point. "C'est pas moi, c'est la bouteille. Je crois qu'elle veut pas partir." Tes cent dollars tombent dans un tiroir, qui a l'air très plein. | He wins, and he puts on a sorry look that he's had forty years to perfect. "It's not me, it's the bottle. I don't think it wants to leave." Your hundred dollars drop into a drawer that seems very full.
 - retour {iq 0} Elle a du caractère, cette bouteille. | It's got character, that bottle.
 - . {iq 0} [Partir sans regarder le tiroir.] | [Leave without looking at the drawer.]
-= pari_vol {&VERRE:=2; xp 300; karma -5; give 125 1}
+= pari_vol {&VERRE:=2; xp 300; karma -5; rep RI -10; give 125 1}
 Personne n'a rien vu, et elle est à toi. Une fois dehors, tu l'ouvres, et tu goûtes : c'est de l'eau. Elle est bonne, d'ailleurs. Le lendemain, une autre bouteille est accrochée au même clou, avec la même poussière dessus. Il doit en avoir toute une caisse. | Nobody saw a thing, and it's yours. Once you're outside, you open it and you taste it: it's water. Good water, in fact. The next day, another bottle is hanging on the same nail, with the same dust on it. He must have a whole crate of them.
 - . {} [Finir l'eau, puisqu'elle est bonne, et boire la bière que tu as prise avec.] | [Finish the water, since it's good, then drink the beer you took along with it.]
 = pari_vu
@@ -69,6 +69,7 @@ Je vous sers comme d'habitude ? Vous n'êtes pas encore <un habitué^une habitu�
 - retour {barter 60} Qu'est-ce que vous servez, ici ? | What do you serve here?
 - clients {} Vos clients ont l'air d'être des habitués. | Your customers look like regulars.
 - ardoise {&PRADEL=1; c>=165; caps -165} L'ardoise de Monsieur Pradel, c'est pour moi. Voilà 165 $. | Mister Pradel's tab is on me. Here's $165.
+- disque {&EPREUV=2} On m'a dit qu'un disque de la Confrérie avait fini chez vous. | I'm told a Brotherhood disk ended up here.
 - veille {} C'était comment, ici, la veille de la guerre ? | What was it like here, the day before the War?
 - . {} Je repasserai plus tard. | I'll come back later.
 = clients
@@ -86,7 +87,7 @@ Le 22 octobre ? On était complet, et on a dansé jusqu'à deux heures du matin.
 Une grasse matinée. Elle passe un chiffon sur le comptoir, à un endroit déjà propre. "J'avais mis un mot sur la porte : 'Ouverture à midi.' Il y est resté huit ans, parce que je n'arrivais pas à le décrocher. Un soir, Monsieur Pradel l'a retourné. Au dos, il avait écrit : 'C'est ouvert.'" | To sleep in. She runs a cloth over a spot on the counter that's already clean. "I'd put a note on the door: 'Opening at noon.' It stayed there for eight years, because I couldn't bring myself to take it down. One evening, Mister Pradel turned it over. On the back he'd written: 'We're open.'"
 - retour {} Alors servez-moi quelque chose. | Then pour me something.
 - . {} Bonne soirée, madame. | Good evening, ma'am.
-= ardoise {&PRADEL:=2; xp 400; karma 10}
+= ardoise {&PRADEL:=2; xp 400; karma 10; rep NC 10}
 Elle pose l'argent sur le comptoir, elle décroche l'ardoise, elle crache dessus et elle frotte. Plus d'un siècle et demi s'en va d'un seul coup de manche. Au fond de la salle, un vieux monsieur se lève. "La même chose que moi pour <monsieur^mademoiselle>", dit-il, et sa voix se casse un peu. "Et vous le mettrez sur mon ardoise." | She lays the money on the counter, takes down the slate, spits on it and rubs. More than a century and a half goes in a single swipe of the sleeve. At the back of the room, an old gentleman gets to his feet. "The same as mine for the <gentleman^young lady>," he says, and his voice cracks a little. "And you can put it on my tab."
 - retour {iq 0} Sans les intérêts, cette fois. | Without the interest, this time.
 = q1
@@ -94,3 +95,33 @@ Cent soixante-cinq dollars, un par année. Monsieur Pradel me répond toujours q
 - ardoise {c>=165; caps -165} Je la paie. Voilà 165 $. | I'll pay it. Here's $165.
 - retour {} Laissez-moi compter ce que j'ai sur moi. | Let me count what I've got on me.
 - . {} Dites-lui bonsoir de ma part. | Say good evening to him for me.
+= disque {&SUDISQ:=1}
+Celui des trois bières ? Je le passe tous les samedis, à la fermeture. Il n'y a pas de musique dessus, seulement des hommes qui se donnent du courage au fond d'un trou. Au début, les clients riaient. Maintenant, ils enlèvent leur chapeau. Je ne le vends pas, Peaudouce. Mais il y a une règle, ici : on peut tout gagner contre Monsieur Pradel, en trois verres. Personne ne l'a battu depuis 2091. | The one from the three beers? I play it every Saturday, at closing time. There's no music on it, just men trying to keep their courage up at the bottom of a hole. At first the customers laughed. Now they take their hats off. It isn't for sale, Smoothskin. But there's a rule here: you can win anything from Mister Pradel, in three glasses. Nobody has beaten him since 2091.
+- duel {x((game_time / 864000) != &DUELJO)} Alors trois verres, contre Monsieur Pradel. | Three glasses, then, against Mister Pradel.
+- disque_copie {&DISCOP=1} Hubert vous a gravé une copie. Vous garderez vos samedis. | Hubert pressed a copy for you. You get to keep your Saturdays.
+- . {} Je vais m'entraîner d'abord. | I'll practice first.
+= duel
+Monsieur Pradel ôte son chapeau et s'installe en face de toi. Le premier verre est transparent. Une mouche passe au-dessus, et elle ne repart pas. "A la vôtre", dit-il, et le sien est déjà vide. | Mister Pradel takes off his hat and sits down across from you. The first glass is clear. A fly passes over it, and doesn't leave. "Your health," he says, and his is already empty.
+- duel2 {t2>=7} [Boire.] | [Drink.]
+~ duel2/duel_non 17 -10 {} [Boire en respirant par la bouche, comme pour l'eau des marais.] | [Drink while breathing through your mouth, as you would with swamp water.]
+~ duel2/duel_non 10 -20 {} [Vider le verre dans le chapeau de Monsieur Pradel.] | [Empty the glass into Mister Pradel's hat.]
+= duel2
+Le deuxième verre est brun, et il fume un peu. La salle s'est rapprochée. "Celui-là, je l'ai mis en bouteille la semaine de la bombe", dit Ginette. Monsieur Pradel le boit à petites gorgées, les yeux fermés, comme on relit une lettre. | The second glass is brown, and it smokes a little. The room has moved closer. "I bottled that one the week of the bomb," Ginette says. Mister Pradel drinks it in small sips, his eyes closed, the way you reread a letter.
+- duel3 {t2>=9} [Boire.] | [Drink.]
+~ duel3/duel_non 14 -50 {} [Lui demander comment était sa femme, et gagner du temps.] | [Ask him what his wife was like, and play for time.]
+~ duel3/duel_non 6 -40 {} [Avaler d'abord un peu de craie, pour l'estomac.] | [Swallow some chalk first, for the stomach.]
+= duel3
+Le troisième verre brille dans le noir. Quelqu'un éteint la lampe pour qu'on le voie mieux. Monsieur Pradel lève le sien, et pour la première fois sa main tremble. "Je vous préviens", dit-il, "après celui-là, on ne rêve plus pendant un mois." | The third glass glows in the dark. Somebody turns off the lamp so that everyone can see it better. Mister Pradel raises his, and for the first time his hand is shaking. "I warn you," he says, "after this one, you don't dream for a month."
+- duel_ok {t2>=10} [Boire.] | [Drink.]
+- duel_ok {&VIOTRU=1} Monsieur Pradel ? Mademoiselle Violette vous attend. Et on n'est pas samedi. | Mister Pradel? Miss Violette is waiting for you. And it isn't Saturday.
+~ duel_ok/duel_non 16 -60 {} [Le regarder dans les yeux et ne plus bouger, jusqu'à ce qu'il cligne.] | [Look him in the eye and stay perfectly still until he blinks.]
+~ duel_ok/duel_non 10 -80 {} [Echanger les deux verres pendant que tout le monde retient son souffle.] | [Switch the two glasses while everybody is holding their breath.]
+= duel_ok {&EPREUV<3?3; xp 1200; rep NC 10}
+Monsieur Pradel repose son verre, encore à moitié plein. Il se lève, il se coiffe et il te serre la main. "Cent cinquante ans. Je commençais à m'ennuyer." Ginette décroche le disque du mur et l'essuie avec son tablier. "Vous leur direz qu'on l'a bien écouté." | Mister Pradel puts down his glass, still half full. He stands up, puts on his hat, and shakes your hand. "A hundred and fifty years. I was getting bored." Ginette takes the disk down from the wall and wipes it with her apron. "Tell them it was listened to."
+- . {iq 0} [Sortir en marchant très droit.] | [Walk out very straight.]
+= duel_non {x&DUELJO:=today; hurt 20; fade}
+Tu te réveilles sous la table, avec ton nom écrit sur le front pour qu'on sache à qui te rendre. Monsieur Pradel est toujours assis en face. Il a commandé un quatrième verre, pour la route. "Revenez demain", dit Ginette. "Tout le monde revient." | You wake up under the table, with your name written on your forehead so people know who to return you to. Mister Pradel is still sitting there. He has ordered a fourth glass, for the road. "Come back tomorrow," says Ginette. "Everybody comes back."
+- . {iq 0} [Chercher tes bottes.] | [Look for your boots.]
+= disque_copie {&EPREUV<3?3; xp 900; rep NC 15}
+Elle pose la copie sur le phonographe. On entend un souffle, puis une voix qui demande qu'on prévienne sa soeur. Tout le bar se tait, chapeaux à la main. "C'est la même", dit-elle enfin. "On entend même mieux." Et elle te donne l'original. | She puts the copy on the record player. There is a hiss, then a voice asking for his sister to be told. The whole bar goes quiet, hats in hand. "It's the same one," she says at last. "You can even hear it better." And she gives you the original.
+- . {iq 0} Merci, Ginette. | Thank you, Ginette.

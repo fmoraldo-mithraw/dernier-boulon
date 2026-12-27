@@ -9,7 +9,7 @@ Bonjour. Je suis Honorine, et je tiens le registre du Mérite. Tous les mois, il
 Alors, vous avez un nom pour le Mérite du mois ? N'importe lequel fera l'affaire. Enfin non, justement, pas n'importe lequel. C'est tout le problème. | Well, do you have a name for the Merit of the Month? Any name will do. Well, no, actually, not just any name. That's the whole trouble.
 % Vous avez autre chose à me dire ? Je peux tout noter, il me reste beaucoup de pages. | Do you have anything else to tell me? I can write it all down, I have plenty of pages left.
 + accueil,retour
-- lazare {&MERITE=1; &TEMOIN=1; &MERITE:=2; xp 400; karma 5} Mettez Lazare. Voilà sa signature. | Put down Lazare. Here's his signature.
+- lazare {&MERITE=1; &TEMOIN=1; &MERITE:=2; xp 400; karma 5; rep PR 10} Mettez Lazare. Voilà sa signature. | Put down Lazare. Here's his signature.
 - signe {$LAZ>=1; $LAZ!=3; $LAZ!=5; &MERITE=1; &TEMOIN=0} Et Lazare ? Il est à l'entrée, et il dit encore qu'il l'a mérité. | What about Lazare? He's by the entrance, and he still says he deserved it.
 - statue {&MERITE=1; &MERITE:=3; xp 200} Et la statue ? Elle est debout depuis vingt ans sans rien demander. | What about the statue? It's been standing there for twenty years without asking for a thing.
 - moi {&MERITE=1; &MERITE:=4; caps 100} Ecrivez mon nom. Je suis <venu^venue> à pied jusqu'ici. | Write down my name. I came all the way here on foot.
@@ -73,7 +73,7 @@ Il tient toujours debout. On le recale tous les matins, avec un bâton dans le d
 - soupe {$FILA!=5} De quoi est-ce que vous vivez, dans cette file ? | What do you live on, in this line?
 - dire {&TROIS=1; $FILA!=5; &TROIS:=2; xp 200} Un mort, ça se déclare. Je vais prévenir Dame Charité. | A death has to be reported. I'm going to tell Sister Charity.
 ~ nuit/nuit_non 8 0 {&TROIS=1} [L'emmener cette nuit, sans que personne le voie.] | [Take him away tonight, without anybody seeing.]
-- famille {&TROIS=1; &FOSSO=1; &FOSSO:=2; &TROIS:=3; xp 600; karma 20} Quelqu'un de la famille est venu chercher le numéro 3. | Somebody from the family has come for number 3.
+- famille {&TROIS=1; &FOSSO=1; &FOSSO:=2; &TROIS:=3; xp 600; karma 20; rep NY 15} Quelqu'un de la famille est venu chercher le numéro 3. | Somebody from the family has come for number 3.
 - laisse {&TROIS=1; $FILA!=5; &TROIS:=4; xp 100} Laissez-le où il est. Il attend mieux que vous tous. | Leave him where he is. He waits better than any of you.
 - . {} Je n'ai rien vu. | I didn't see a thing.
 = dire

@@ -44,8 +44,8 @@ De la place ? ... Vous savez, on a toujours gardé l'ordre de la file. Hubert es
 - . {} Gardez bien votre reçu, alors. | Then hold on to that receipt.
 = lits
 "Quarante-trois lits ? Et libres ?" Elle dénoue son tablier, puis elle le renoue exactement pareil. "Seulement, on est soixante. Bon. On va refaire une file, et les autres attendront leur tour. Mais cette fois, on apporte des chaises." | "Forty-three beds? Free ones?" She unties her apron, then ties it again exactly the same way. "Only there are sixty of us. All right. We'll make a line again, and the others will wait their turn. But this time we're bringing chairs."
-- lits_ok {$LITS:=2; xp 900; karma 25} La porte est ouverte, entrez. Et gardez vos reçus, on ne sait jamais. | The door's open. Keep the receipts, you never know.
-- lits_vend {$LITS:=3; caps 600; xp 500; karma -30} Ce sera six cents dollars pour tout le monde. [Leur vendre l'abri une deuxième fois.] | That'll be six hundred dollars for the lot of you. [Sell them the Vault a second time.]
+- lits_ok {$LITS:=2; xp 900; karma 25; rep NC 25} La porte est ouverte, entrez. Et gardez vos reçus, on ne sait jamais. | The door's open. Keep the receipts, you never know.
+- lits_vend {$LITS:=3; caps 600; xp 500; karma -30; rep NC -50} Ce sera six cents dollars pour tout le monde. [Leur vendre l'abri une deuxième fois.] | That'll be six hundred dollars for the lot of you. [Sell them the Vault a second time.]
 - . {} Parlez-en d'abord entre vous. | Talk it over among yourselves first.
 = lits_ok
 Oh, les reçus, on ne s'en sépare jamais. ... Vous direz à Basile, à Dernier Boulon, qu'on ne fera pas de bruit sous son village. Les gens nous ont toujours préférés quand ils ne nous voyaient pas, alors dessous, ce sera parfait. | Oh, we never part with our receipts. ... Tell Basile, in Last Bolt, that we won't make any noise under his village. People always liked us better when they couldn't see us, so underneath will be perfect.
@@ -76,7 +76,7 @@ C'est nous qui avons bâti Dernier Boulon, vous savez. Après, ils nous ont dema
 = petition
 Elle met ses lunettes, qui tiennent directement sur l'os. "Nous, habitants honnêtes, demandons aux goules d'aller mourir plus loin... HONETES ? Avec un seul N ! Et 'dégoûtantes', sans accent !" Elle sort un crayon rouge et commence à corriger. "Tiens, Vis-à-Vis a signé sur deux pages, une de chaque côté. Et Providence a signé 'avec amour'." | She puts on her glasses. They rest on the bone. "We, the honnest residents, ask the ghouls to go die someplace farther off... HONNEST? With two Ns! And 'disgusting' without a G!" She takes out a red pencil. "Loggerheads signed on two separate pages. Providence signed 'with love'."
 - note {$PETI:=2; xp 200} Vous voulez que je leur rapporte leur copie corrigée ? | Shall I take their paper back to them, corrected?
-- argent {$PETI:=3; caps 200; xp 100; karma -20} Donnez-moi deux cents dollars, et je leur dirai que vous êtes partis. | Give me two hundred dollars, and I'll tell them you've left.
+- argent {$PETI:=3; caps 200; xp 100; karma -20; rep NC -25} Donnez-moi deux cents dollars, et je leur dirai que vous êtes partis. | Give me two hundred dollars, and I'll tell them you've left.
 - . {} Je vous laisse lire tranquillement. | I'll leave you to read.
 = note
 Dites-leur qu'ils ont quatre sur vingt, avec la mention "Peut mieux faire". Et dites aussi à Basile que je me souviens très bien de sa grand-mère. C'est moi qui lui ai appris à lire, et elle avait déjà des ennuis avec les accents. | Tell them they got four out of twenty, with the note "Can do better". And tell Basile that I remember his grandmother very well. I'm the one who taught her to read, and she already had trouble with her spelling.
@@ -105,7 +105,7 @@ Basile m'a envoyé une lettre d'excuses, vous vous rendez compte ? Il y a onze f
 - regle {$LITS=5; &DOREGL=0} L'Abri 47 a retrouvé votre dossier. Il est en règle. | Vault 47 has found your file. It's in order.
 - portes {&SUNEUF=1} Est-ce que d'autres abris ont eu des ennuis avec leur porte ? | Did other Vaults have trouble with their doors?
 - chambres {$LITS=1; &CHAMBR=1} Je vous ai trouvé soixante et un lits, à Bonne-Entente. | I've found you sixty-one beds, in Harmony.
-= chambres {$LITS:=7; xp 1100; karma 35}
+= chambres {$LITS:=7; xp 1100; karma 35; rep NC 30}
 "Des lits où des gens sont..." Elle ne finit pas sa phrase, et elle s'assoit. "Nous savons ce que c'est, d'arriver après. On ne touchera à rien, et Hubert regardera les robinets." Elle ouvre un carnet et elle écrit soixante noms, dans l'ordre de la file. "Monsieur Quarante-Quatre voudra passer le dernier. Mais cette fois, il y aura de la place quand même." | "Beds where people have..." She doesn't finish, and sits down. "We know what it is to come after. We won't touch anything, and Hubert will see to the faucets." She opens a notebook and writes down sixty names, in the order of the line. "Mister Forty-Four will want to go last. But this time there'll be room for him all the same."
 - retour {iq 0} Il y aura même un lit de trop. | There'll even be a bed to spare.
 = portes
@@ -118,7 +118,7 @@ A l'Abri 12, oui, du côté de Bakersfield. Ceux-là, on les avait laissés entr
 Elle est froide, un peu grise, et il y a quelque chose qui croque à l'intérieur. Tu avales, et tu t'aperçois que toute la place te regarde. "Alors ?" demande Dolorès, les deux mains serrées dans son tablier. Le dernier Peaudouce qui a repris une bouchée, c'était en 2119, et elle se souvient encore de son nom. | It's cold, a little gray, and there's something in it that crunches. You swallow. The whole square is watching you. "Well?" asks Dolores. She has both hands in her apron. The last smoothskin to take a second bite was in 2119, and she remembers his name.
 - ton_tarte2 {} [En reprendre une bouchée.] | [Have some more.]
 - retour {} C'est... consistant. | It's... substantial.
-= ton_tarte2 {karma 5}
+= ton_tarte2 {karma 5; rep NC 5}
 Quelqu'un se met à applaudir, au fond, si fort qu'un doigt tombe, et tout le monde rit. On t'apporte une chaise, et on te fait comprendre qu'elle sera toujours la tienne. Dolorès s'essuie le coin de l'oeil. "Eh bien, voilà. Vous êtes de la maison, maintenant." | Somebody at the back starts clapping, so hard that a finger drops off, and everybody laughs. They bring you a chair, and you're given to understand it will always be yours. Dolores dabs at the corner of her eye. "Well, there. You're family now."
 - q2 {} Au fait, qu'est-ce qui croque, dans la tarte ? | By the way, what's the crunchy part, in the pie?
 - retour {} Merci, Dolorès. Ca me touche beaucoup. | Thank you, Dolores. I'm very touched.
@@ -156,6 +156,7 @@ Dans la vallée, il y a deux sortes de pompes. Celles qui sont en panne tout le 
 + accueil,retour
 - dire {$POMP=1} A qui faut-il dire que c'est vous qui réparez la pompe ? | Who do I need to tell that you're the one who fixes the pump?
 - pompe {$POMP=2} Firmin sait que c'est vous, la pompe. Ils l'ont débranchée pendant trois heures. | Firmin knows the pump is your work. They unplugged it for three hours.
+- copie {&EPREUV=2; &DISCOP=0; &SUDISQ=1} Vous sauriez copier un disque ? Celui que Ginette passe le samedi. | Could you copy a disk? The one Ginette plays on Saturdays.
 - . {} Bon courage, Hubert. | Keep at it.
 = mars
 C'est parce que je les règle pour onze mois. Si elles tenaient plus longtemps, les gens finiraient par oublier qu'on existe. Déjà qu'ils font tout pour ! Comme ça, au moins, une fois par an, ils ont soif et ils pensent à nous. | It's because I set them to last eleven months. If they held any longer, people would end up forgetting we exist. As it is, they're doing their best! This way, at least once a year, they get thirsty and they think of us.
@@ -169,7 +170,7 @@ C'est Ferdinand, le caravanier, qui m'apporte les pièces la nuit. Il raconte au
 Vous feriez ça ? Alors il faut le dire à Firmin, celui qui tient la boutique de Dernier Boulon. Il boit huit verres de cette eau par jour. Et un jour, je l'ai entendu dire que quand une goule touche un verre, il faut casser le verre. | You'd do that? Then tell Firmin, the one who runs the shop in Last Bolt. He drinks eight glasses of that water a day. And I once heard him say that when a ghoul touches a glass, you have to break the glass.
 - retour {iq 0} J'irai voir Firmin, si vous avez encore une minute pour moi. | I'll go see Firmin, if you've still got a minute for me.
 - . {} J'y vais. J'ai hâte de voir sa tête. | I'm on my way. I can't wait to see his face.
-= pompe {$POMP:=3; give 75 1; caps 100; xp 500; karma 10}
+= pompe {$POMP:=3; give 75 1; caps 100; xp 500; karma 10; rep NC 10; rep DB 5}
 Ils l'ont débranchée ? Pendant trois heures ? Et après, ils ont eu soif, et ils l'ont rebranchée ! Maintenant, ils disent que je suis "sûrement une goule plus claire que les autres". ... C'est idiot, je sais bien. Alors pourquoi est-ce que ça me fait plaisir ? Tenez, prenez ces outils, et ces cent dollars. | They unplugged it? For three hours? And then they got thirsty, and they plugged it back in! Now they say I'm "probably a lighter ghoul than the others". ... It's idiotic, I know that. So why does it make me happy? Here, take these tools, and these hundred dollars.
 - retour {iq 0} Un compliment, ça se prend comme ça vient. | You take a compliment the way it comes.
 - . {} Ils apprendront, Hubert. Lentement. | They'll learn, Hubert. Slowly.
@@ -182,11 +183,11 @@ Basile m'a dit bonjour, hier. Il l'a dit de loin, en regardant ses pieds, et il 
 - depanne2 {&PUITS=1; &DEPANB=0} Au Tribut, un homme s'use les mains sur une pompe morte. | In Tribute there's a man wearing out his hands on a dead pump.
 - grille {x(global_var($GPAI) == 1 or global_var($GPAI) == 2); &GRPAIN=0} Vous n'auriez pas un grille-pain chromé, à deux fentes ? | You wouldn't have a chrome toaster, with two slots?
 - greve {x(global_var($PETI) >= 1 and global_var($PETI) <= 3); &GREVE=0} Toute la vallée est en train de signer pour vous chasser. | The whole valley's signing a petition to have you thrown out.
-= depanne {&DEPANA:=1; &SEAU:=2; xp 400; karma 10}
+= depanne {&DEPANA:=1; &SEAU:=2; xp 400; karma 10; rep RI 10}
 "Les Rivets ? C'est moi qui l'ai posée, cette pompe, en 2193." Il y va la nuit même, avec un chapeau baissé sur les yeux pour qu'on ne le reconnaisse pas. Au matin, l'eau coule, et il y a sur la pompe un écrou tout neuf. "Dites-leur que c'est vous qui l'avez réparée. Si, si, j'insiste. Ils la boiront de meilleur coeur." | "The Rivets? I'm the one who put that pump in, in 2193." He goes that very night, with a hat pulled down over his eyes so nobody will recognize him. In the morning the water's running, and there's a brand new nut on the pump. "Tell them you fixed it. Yes, yes, I insist. They'll drink it with a better heart."
 - retour {iq 0; karma 5} Non, je leur dirai que c'est vous. | No, I'll tell them it was you.
 - retour {iq 0} Si vous insistez, alors c'est moi. | If you insist, then it was me.
-= depanne2 {&DEPANB:=1; &PUITS:=2; xp 400; karma 10}
+= depanne2 {&DEPANB:=1; &PUITS:=2; xp 400; karma 10; rep TR 10}
 "Des mains usées ? Je connais bien, j'en suis à ma troisième paire." Il prend sa caisse et il part. Quand il revient, au bout de deux jours, il se tient tout droit. "La pompe marche. Et l'homme m'a regardé en face. Il a très bien vu ce que je suis, et il m'a dit : vous boirez bien quelque chose. Ca faisait soixante et onze ans." | "Worn-out hands? I know all about that, I'm on my third pair." He takes his toolbox and goes. When he comes back, two days later, he's standing very straight. "The pump works. And the man looked me in the face. He saw what I am, and he said: you'll have something to drink. It had been seventy-one years."
 - retour {iq 0} Il était temps. | About time.
 = grille {&GRPAIN:=1; give %PAIN 1; $GPAI=1?2; xp 200}
@@ -204,6 +205,18 @@ C'était la porte de l'Abri 47, le 23 octobre, vers dix heures. J'étais plombie
 = grille2
 On s'était disputés pour la confiture. J'avais fini le pot sans rien dire. Elle a visé le mur, et elle a eu le grille-pain. Il passe l'ongle sur la rayure, une dernière fois. "Bon. Emportez-le, avant que je change d'avis." | We'd had a fight about the jam. I'd finished the jar without saying a word. She aimed at the wall, and she got the toaster. He runs his nail along the scratch one last time. "All right. Take it away, before I change my mind."
 - retour {iq 0} J'en prendrai soin, c'est promis. | I'll take care of it, I promise.
+= copie
+Celui des chevaliers ? Je sais, oui. Il me faut un disque vierge, et il n'y en a plus depuis la guerre. Enfin, si. Je peux fondre du cuivre, mais il m'en faut beaucoup, et du bon : trois cents dollars de fil. Ou alors, vous me tenez la presse, et vous avez intérêt à avoir la main sûre, parce que je n'ai plus que sept doigts pour rattraper. | The one with the knights? I can, yes. I need a blank disk, and there haven't been any since the war. Well, there are. I can melt down copper, but it takes a lot, and good stuff: three hundred dollars' worth of wire. Or else you hold the press for me, and you'd better have a steady hand, because I only have seven fingers left to catch it with.
+- copie_ok {c>=300; caps -300} Voilà trois cents dollars de fil. | Here's three hundred dollars for wire.
+~ copie_ok/copie_non 13 -50 {} Je tiens la presse. | I'll hold the press.
+- retour {} Plus tard. | Later.
+= copie_ok {&DISCOP:=1; xp 400; rep NC 5}
+Il grave toute la nuit, l'oreille collée au pavillon. Au matin, il te tend un disque encore chaud. "Il y en a un, à la fin, qui dit merci. Personne ne l'avait jamais entendu, l'original est trop usé." | He cuts it all night long, with his ear against the horn. In the morning he hands you a disk that is still warm. "There's one of them, at the end, who says thank you. Nobody had ever heard him, the original is too worn."
+- . {iq 0} Je le dirai à Ginette. | I'll tell Ginette.
+= copie_non {hurt 15}
+La presse saute, et le cuivre fondu passe entre vous deux. Hubert regarde le plafond, où le disque est planté. "Il est raté", dit-il. "Mais la forme est jolie. On réessaiera demain." | The press jumps, and the molten copper goes right between the two of you. Hubert looks up at the ceiling, where the disk is embedded. "It's ruined," he says. "Nice shape, though. We'll try again tomorrow."
+- . {iq 0} [Compter tes doigts.] | [Count your fingers.]
+
 @ BOTICKE | Monsieur Quarante-Quatre | Mister Forty-Four | Après vous, je vous en prie ! | After you, I insist! | town | Monsieur 44 | Mister 44
 ! Une goule qui se tient très droite, avec un chapeau et un ticket encadré qui porte le numéro 44. | A ghoul with very good posture, a hat, and a framed ticket: "No. 44".
 * lit {$LITS=2}
@@ -235,10 +248,10 @@ En cent soixante ans, j'ai perdu mes cheveux, mon nez et mes amis. Mais ce geste
 - . {} Je suis sûr<^e> qu'elle ne vous a pas oublié. | I'm sure she never forgot you.
 = dit
 Il enlève son chapeau, et une mèche part avec. "Vraiment ? Et alors, est-ce qu'elle s'en est souvenue ? Est-ce qu'elle en a parlé à quelqu'un ?" | He takes off his hat, and a lock of hair comes with it. "Really? And did she remember? Did she ever tell anybody?"
-- lettre {&CARNET=1; $BILL:=4; xp 400; karma 15} Elle a écrit dès le lendemain pour demander votre nom. Elle voulait vous remercier. | She wrote the very next day to ask your name. She wanted to thank you.
-- garde {&CHAPEA=1; $BILL:=4; xp 400; karma 15} Elle a gardé son chapeau vert jusqu'à sa mort. Personne n'a jamais su pourquoi. | She kept her green hat until she died. Nobody ever knew why.
+- lettre {&CARNET=1; $BILL:=4; xp 400; karma 15; rep NC 10} Elle a écrit dès le lendemain pour demander votre nom. Elle voulait vous remercier. | She wrote the very next day to ask your name. She wanted to thank you.
+- garde {&CHAPEA=1; $BILL:=4; xp 400; karma 15; rep NC 10} Elle a gardé son chapeau vert jusqu'à sa mort. Personne n'a jamais su pourquoi. | She kept her green hat until she died. Nobody ever knew why.
 - verite {&CARNET=0; $BILL:=3; xp 400} Dans sa famille, on raconte qu'elle vous a bousculé. Ils en sont très fiers. | In her family, they say she shoved you aside. They're very proud of it.
-- douceur {$BILL:=4; xp 400; karma 15} Elle en a parlé toute sa vie. | She talked about it all her life.
+- douceur {$BILL:=4; xp 400; karma 15; rep NC 10} Elle en a parlé toute sa vie. | She talked about it all her life.
 = garde
 "Jusqu'à sa mort ?" Il touche le bord de son propre chapeau, avec deux doigts. "Et elle n'a dit à personne pourquoi elle y tenait ? Moi, je le sais. Elle l'avait sur la tête le jour où quelqu'un l'a laissée passer." Il sourit avec précaution, pour ne rien perdre. "Alors nous sommes deux à y avoir pensé." | "Until she died?" He touches the brim of his own hat with two fingers. "And she never told anybody why she was so attached to it? I know why. She was wearing it the day somebody let her go first." He smiles carefully, so as not to lose anything. "Then there were two of us thinking about it."
 - retour {iq 0} Oui, monsieur. Tous les deux. | Yes, sir. Both of you.
@@ -247,7 +260,7 @@ Il enlève son chapeau, et une mèche part avec. "Vraiment ? Et alors, est-ce qu
 - retour {iq 0} Enchanté<^e>, Edouard. | Pleased to meet you, Edward.
 = ment
 "Vous avez retrouvé sa famille ?" Il enlève son chapeau, et une mèche part avec. "Est-ce qu'ils savent ce qui s'est passé, ce jour-là ? Est-ce qu'elle leur en avait parlé ?" | "You found her family?" He takes off his hat, and a lock of hair comes with it. "Do they know what happened, that day? Did she ever tell them?"
-- douceur {$BILL:=4; xp 300; karma 15} Oui, monsieur. Ils parlaient encore de vous. | Yes, sir. They still talked about you.
+- douceur {$BILL:=4; xp 300; karma 15; rep NC 10} Oui, monsieur. Ils parlaient encore de vous. | Yes, sir. They still talked about you.
 - vide {$BILL:=3; xp 300} Je suis désolé<^e>, il n'y a plus personne à qui le demander. | I'm sorry, there's nobody left to ask.
 = vide
 Il n'y a plus personne ? ... Alors, je suis le seul au monde à savoir ce que j'ai fait. C'est lourd à porter tout seul, une bonne action. | There's nobody left? ... Then I'm the only one in the world who knows what I did. A good deed is a heavy thing to carry all alone.

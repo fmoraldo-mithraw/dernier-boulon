@@ -10,7 +10,7 @@ Tu as vu la veuve d'en face ? C'est elle qui a la quatrième botte, elle la gard
 % Tu voulais autre chose ? Vas-y, je t'écoute debout. On n'a que trois chaises, et mes frères sont dessus. | What else? Go on, I'll listen standing up. We've only got three chairs, and my brothers are on them.
 + accueil,retour
 - pourquoi {$BOTTE<3} Pourquoi est-ce que vous n'achetez pas d'autres bottes ? | Why don't you just buy more boots?
-- cinq {$BOTTE=2; &BOTIN=1; $BOTTE:=6; xp 700; karma 15} J'ai la botte de la veuve, et une autre que m'a donnée le fossoyeur. Ca vous en fait cinq. | I've got the widow's boot, and another the gravedigger gave me. With yours that makes five.
+- cinq {$BOTTE=2; &BOTIN=1; $BOTTE:=6; xp 700; karma 15; rep IM 10; rep PA 10} J'ai la botte de la veuve, et une autre que m'a donnée le fossoyeur. Ca vous en fait cinq. | I've got the widow's boot, and another the gravedigger gave me. With yours that makes five.
 - donne {$BOTTE=2; $BOTTE:=3; xp 400} Je vous ai rapporté la quatrième botte. La voilà. | I brought you the fourth boot. Here it is.
 - garde {$BOTTE=2; $BOTTE:=5; xp 200; caps 60} J'ai la quatrième botte. Donnez-moi 60 $, et personne ne la reverra jamais. | I've got the fourth boot. Give me sixty dollars and nobody will ever see it again.
 - . {} Je vous laisse. Bonne marche. | I'll leave you. Walk well.
@@ -53,7 +53,7 @@ Elle est toujours là, vous voyez, toute seule sur la table. Je me dis souvent q
 Quatre-vingts ? Un nombre pair, voilà quelqu'un de bien élevé. Prenez-la. Aux voisines, je dirai qu'elle est partie rejoindre l'autre, et que mon mari est enfin au complet. | Eighty? An even number, now there's somebody with manners. Take it. I'll tell the neighbors it went to join the other one, and that my husband is complete at last.
 - retour {iq 0} Elle sera entre de bonnes mains. | It'll be in good hands.
 - achat2 {} Ca ne vous fait pas trop de peine ? | Isn't it too hard to part with?
-= vol {$BOTTE:=2; karma -5}
+= vol {$BOTTE:=2; karma -5; rep PA -10}
 Elle époussette le chandelier de gauche, puis celui de droite. Entre les deux, il n'y a plus rien, et elle ne se retourne pas. Pourtant, elle a dû t'entendre, parce que le plancher a craqué. Tu crois même qu'elle a poussé un soupir de soulagement. | She dusts the left candlestick, then the right one. Between the two there's nothing anymore, and she doesn't turn around. Yet she must have heard you, because the floor creaked. You even think she let out a sigh of relief.
 - . {} [Sortir sur la pointe des pieds.] | [Tiptoe out.]
 = vol_non
@@ -94,7 +94,7 @@ Dis, est-ce que quelqu'un a... Non, laisse. J'allais te demander si t'avais ente
 - vide {$LISTE=1; $LISTE:=2; xp 300} J'ai vu une baraque vide, la dernière à gauche. Installez-vous. | I saw an empty shack, the last one on the left. Move in.
 ~ odile/odile_non 14 10 {$LISTE=1} Je pourrais parler de vous à la patronne de l'usine. | I could put in a word for you with the factory boss.
 - machine {$LISTE=1; &CRAN=0} Cette presse, elle a toujours été dangereuse ? | That press, was it always dangerous?
-- presse {$LISTE=1; &CRAN=1; $LISTE:=3; xp 300; karma 10} La presse a un cran de sécurité, et Odile embauche. | The press has a safety catch, and Odile's hiring.
+- presse {$LISTE=1; &CRAN=1; $LISTE:=3; xp 300; karma 10; rep RI 10} La presse a un cran de sécurité, et Odile embauche. | The press has a safety catch, and Odile's hiring.
 - attendre {$LISTE=1; $LISTE:=4; xp 100} Attendez. Quelqu'un finit toujours par crier. | Wait. At the factory, somebody always ends up screaming.
 - . {} Je vous souhaite bon courage. | Good luck.
 = liste
@@ -130,7 +130,7 @@ Y avait un cran de sécurité, avant. Quelqu'un l'a limé, parce que ça ralenti
 Elle attrape plus personne ? Et ils embauchent ? Il regarde sa liste, et il la plie en deux. "Un homme de plus... Alors j'aurais un lit parce qu'il y a du travail. Pas parce qu'il manque quelqu'un. J'avais jamais pensé que ça pouvait marcher dans ce sens-là." | It doesn't catch anybody anymore? And they're hiring? He looks at his list, and folds it in half. "One more man... So I'd get a bed because there's work. Not because somebody's missing. I never thought it could go in that direction."
 - . {iq 0} Vous commencez lundi. | You start Monday.
 - . {iq 0} Gardez vos dix doigts, Clovis. | Keep all ten fingers, Clovis.
-= recrue {$RECR:=2; $LISTE:=6; &CLORE:=1; xp 600; karma 10}
+= recrue {$RECR:=2; $LISTE:=6; &CLORE:=1; xp 600; karma 10; rep CO 10}
 "Un vrai lit ? Et il faut attendre que quelqu'un... Non ? Il est juste vide ?" Tu lui expliques où est le bunker, et que la Confrérie cherche des recrues. Il plie sa liste, et il ne sait pas où la mettre. "J'y vais ce soir. En arrivant, je dirai bonjour, et je demanderai rien d'autre." Il finit par te la tendre. "Tu veux bien la brûler ? Moi, j'y arrive pas." | "A real bed? And I have to wait for somebody to... No? It's just empty?" You explain to him where the bunker is, and that the Brotherhood is looking for recruits. He folds up his list, and he doesn't know where to put it. "I'll go tonight. When I get there I'll say good morning, and I won't ask for anything else." In the end he holds it out to you. "Would you burn it? I can't manage to."
 - . {} [La brûler devant lui.] | [Burn it in front of him.]
 - . {} [La plier et la garder dans ta poche.] | [Fold it and keep it in your pocket.]
@@ -150,7 +150,7 @@ Est-ce que vous nous avez trouvé un juge ? Un tampon ? N'importe quoi fera l'af
 % Vous vouliez autre chose ? Parlez bien fort, s'il vous plaît, pour qu'elle entende que j'ai de la visite. | Anything else? Speak up, so she hears I have company.
 + accueil,retour
 - quoi {$DIVORCE<3} Pourquoi est-ce qu'elle veut divorcer maintenant ? | Why does she want a divorce now?
-- ruban {$DIVORCE=1; &RUBAN=1; $DIVORCE:=3; xp 600; karma 10} [Leur tendre à chacun un bout du ruban.] Je déclare ce mariage fermé. | [Hand each of them an end of the ribbon.] I declare this marriage closed.
+- ruban {$DIVORCE=1; &RUBAN=1; $DIVORCE:=3; xp 600; karma 10; rep NC 15} [Leur tendre à chacun un bout du ruban.] Je déclare ce mariage fermé. | [Hand each of them an end of the ribbon.] I declare this marriage closed.
 - papier {$DIVORCE=2; $DIVORCE:=3; xp 500} Voilà votre papier. L'Abri 47 a tamponné votre divorce. | Here's your paper. Vault 47 stamped your divorce.
 - morts {$DIVORCE=1; $DIVORCE:=5; xp 300} Officiellement, vous êtes morts tous les deux en 2077. Votre mariage est donc terminé. | Officially, you both died in 2077. So your marriage is over.
 ~ reste/reste_non 14 -15 {$DIVORCE=1} Vous avez tenu cent soixante-quatre ans, et vous abandonnez si près du but ? | You've held out for a hundred and sixty-four years, and you're quitting this close to the end?

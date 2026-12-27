@@ -1,0 +1,32 @@
+using System; using System.IO; using System.Linq; using System.Text; using System.Text.RegularExpressions; using System.Collections.Generic; using OFFalloutEditor;
+/// A reputation for each town and faction of the mod (reputation.txt), beside the karma of the game: who was wronged remembers it. From -100 to 100.
+/// -25: a cold welcome, higher prices, and a clear warning. -50: nobody of the place talks to the player again, for good. -80: the armed ones shoot on sight.
+/// The numbers live in sfall's globals; gl_boulon looks at them a few times a second, says what changed, and closes a place. A place never closes without the warning first.
+public static class Fame {
+ public class Place { public string Code,Fr,En,No; public string[] Who; public int N; }
+ static List<Place> all; public static List<Place> All{ get{ if(all==null){ all=new List<Place>(); foreach(string raw in File.ReadAllLines(Paths.Full("reputation.txt"))){ if(raw.StartsWith("#")||raw.Trim().Length==0) continue; var p=raw.Split('|').Select(x=>x.Trim()).ToArray(); if(p.Length!=6) throw new Exception("reputation : "+raw); all.Add(new Place{Code=p[0],Fr=p[1],En=p[2],Who=p[3].Split(' '),No=p[4]+"¦"+p[5],N=all.Count}); } var twice=all.SelectMany(p=>p.Who).GroupBy(w=>w).FirstOrDefault(g=>g.Count()>1); if(twice!=null) throw new Exception("reputation : "+twice.Key+" deux fois"); } return all; } }
+ static string Key(string kind,string code)=>"bo"+kind+code.ToLowerInvariant()+"_"; static string Get(string kind,string code)=>"get_sfall_global_int(\""+Key(kind,code)+"\")"; static string Set(string kind,string code,string v)=>"set_sfall_global(\""+Key(kind,code)+"\", "+v+");";
+ public static string Of(string script)=>All.FirstOrDefault(p=>p.Who.Contains(script.ToUpperInvariant()))?.Code;
+ public static string Change(string code,int n){ if(!All.Any(p=>p.Code==code)) throw new Exception("reputation inconnue "+code); return Set("rep",code,Get("rep",code)+(n<0?" - "+(-n):" + "+n)); }
+ public const int Refusal=195,Cold=196,Kill=30;
+ const string ColdText="On te répond du bout des lèvres. Tu as mauvaise réputation, ici.¦They answer you grudgingly. You have a bad name around here.";
+ public static void Words(string script,DialogueDocument doc){ string c=Of(script); if(c==null) return; doc.Entries.Add(new DialogueEntry{Id=Refusal,Text=All.First(p=>p.Code==c).No}); doc.Entries.Add(new DialogueEntry{Id=Cold,Text=ColdText}); doc.Entries.Sort((a,b)=>a.Id.CompareTo(b.Id)); }
+ static string Into(string ssl,string proc,string what,bool add){ string at="procedure "+proc+" begin\n"; int i=ssl.IndexOf(at); if(i<0) return add?ssl+"\n"+at+what+"end\n":throw new Exception("no "+proc); int j=i+at.Length; while(Regex.IsMatch(ssl.Substring(j,Math.Min(40,ssl.Length-j)),@"^\s*variable ")) j=ssl.IndexOf('\n',j)+1; return ssl.Insert(j,what); }
+ public static string Guard(string name,string ssl){ string c=Of(name); if(c==null) return ssl; ssl=ssl.Replace("\r","");
+  ssl=Into(ssl,"talk_p_proc","   if ("+Get("ban",c)+" == 1) then begin\n      float_msg(self_obj, message_str(NAME, "+Refusal+"), 0);\n      return;\n   end\n   if (("+Get("rep",c)+" <= -25) and (bo_cold == 0)) then begin\n      bo_cold := 1;\n      display_msg(message_str(NAME, "+Cold+"));\n   end\n",false);
+  ssl=ssl.Insert(ssl.IndexOf("procedure talk_p_proc begin\n"),"variable bo_cold := 0;\n");
+  ssl=Into(ssl,"destroy_p_proc","   if (source_obj == dude_obj) then "+Change(c,-Kill)+"\n",true);
+  // Dearer for those who are not liked, a little cheaper for a friend of the place.
+  return Regex.Replace(ssl,@"gdialog_mod_barter\((\(-\d+\)|\d+)\);",m=>"gdialog_mod_barter("+m.Groups[1].Value+" + (30 * ("+Get("rep",c)+" <= -25)) - (10 * ("+Get("rep",c)+" >= 50)));"); }
+ /// The armed places open fire on somebody they hate that much, when the map is entered.
+ public static string Enter(string map){ var z=map switch{"PROVID"=>("PR",6),"PEAGE"=>("PE",6),"RELAIS"=>("RE",6),"BUNKER"=>("CO",7),_=>((string)null,0)}; return z.Item1==null?"":"   if ("+Get("rep",z.Item1)+" <= -80) then set_map_var("+z.Item2+", 1);\n"; }
+ // ---- gl_boulon
+ public static string[] Texts()=>All.Select(p=>"Réputation, "+p.Fr+" : ¦Reputation, "+p.En+": ").Concat(new[]{"attention. Encore un coup comme ça, et plus personne ne te parlera ici. Ce sera définitif.¦careful. One more thing like that, and nobody here will ever talk to you again. For good.","c'est fini. Plus personne ici ne veut te parler.¦it's over. Nobody here wants to talk to you anymore.","Il reste Auguste, aux archives. Lui, il ouvre à tout le monde.¦There is still Auguste, in the archives. He opens his door to everybody."}).ToArray();
+ /// Quests that only the people of the place could close: the Pip-Boy strikes them out. Only those nothing else reads by "at least".
+ static readonly Dictionary<string,(int g,int done)[]> Dead=new Dictionary<string,(int,int)[]>{ ["NC"]=new[]{(643,4),(642,3),(641,3)}, ["PE"]=new[]{(648,2)}, ["NY"]=new[]{(650,2),(649,2)}, ["AB"]=new[]{(687,3)} };
+ public static string Watch(int msg){ var sb=new StringBuilder("procedure bo_fame begin\n   variable v;\n   variable o;\n"); int T(int k)=>100+k; int n=All.Count; string Say(string what)=>"      display_msg("+what+");\n"; string M(int k)=>"message_str("+msg+", "+T(k)+")";
+  foreach(var p in All){ string c=p.Code; sb.Append("   v := "+Get("rep",c)+";\n   o := "+Get("las",c)+";\n   if (v != o) then begin\n      if (("+Get("ban",c)+" == 1) and (v > -50)) then v := -50;\n      if (v > 100) then v := 100;\n      if (v < -100) then v := -100;\n      // Never closed by surprise: the warning comes first.\n      if (("+Get("war",c)+" == 0) and (v <= -50)) then v := -45;\n");
+   sb.Append("      if (v > o) then display_msg("+M(p.N)+" + \"+\" + (v - o) + \" (\" + v + \")\");\n      else if (v < o) then display_msg("+M(p.N)+" + (v - o) + \" (\" + v + \")\");\n      "+Set("rep",c,"v")+"\n      "+Set("las",c,"v")+"\n      if ((v <= -25) and ("+Get("war",c)+" == 0)) then begin\n         "+Set("war",c,"1")+"\n   "+Say(M(p.N)+" + "+M(n))+"      end\n      if ((v <= -50) and ("+Get("ban",c)+" == 0)) then begin\n         "+Set("ban",c,"1")+"\n   "+Say(M(p.N)+" + "+M(n+1)));
+   if(c=="AB") sb.Append("   "+Say(M(n+2))); if(Dead.TryGetValue(c,out var dead)) foreach(var (g,done) in dead) sb.Append("         if ((global_var("+g+") > 0) and (global_var("+g+") < "+done+")) then set_global_var("+g+", 90);\n"); sb.Append("      end\n   end\n"); }
+  return sb+"end\n"; }
+}

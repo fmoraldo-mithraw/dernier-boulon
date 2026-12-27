@@ -13,6 +13,7 @@ public static class Dsl {
  /// A story slot beyond the game's global variables: a global of sfall, saved with the game, as many as one likes. Its key is eight letters, "bo" and the first six of the name, so the first six letters of a name tell it apart.
  public static string Key(string name)=>("bo"+name.ToLowerInvariant()+"______").Substring(0,8);
  public static string Sg(string name)=>"get_sfall_global_int(\""+Key(name)+"\")";
+ public static DialogueAction Rep(string code,int n)=>Run(Fame.Change(code,n));
  static DialogueAction Run(string code)=>new DialogueAction{Kind=ActionKind.RunScript,Text=code};
  static DialogueCondition Fresh(string bit)=>new DialogueCondition{Kind=CondKind.Script,Text="((global_var("+G["ONCE"]+") bwand "+(1<<int.Parse(bit))+") == 0)"}; static DialogueAction Mark(string bit)=>Run("set_global_var("+G["ONCE"]+", global_var("+G["ONCE"]+") bwor "+(1<<int.Parse(bit))+");");
  static Parts Read(string body,bool tests){
@@ -31,6 +32,8 @@ public static class Dsl {
    else if(w=="embuscade") p.Do.Add(Run("variable all; variable n; variable o; variable left;\n   if ((get_sfall_global_int(\""+Key("EMBUS")+"\") >= 1) and (get_sfall_global_int(\""+Key("EMBUS")+"\") < 4)) then begin\n      left := 0; n := 0; all := list_as_array(0);\n      while (n < len_array(all)) do begin\n         o := all[n]; n := n + 1;\n         if ((has_trait(1, o, 6) == 237) and ((critter_state(o) bwand 1) == 0)) then left := left + 1;\n      end\n      if (left == 0) then set_sfall_global(\""+Key("EMBUS")+"\", 4);\n   end"));
    else if(w=="vanish1") p.Do.Add(Run("add_timer_event(self_obj, 1, 52);"));
    else if(a[0]=="xp") p.Do.Add(A.Xp(int.Parse(a[1]))); else if(a[0]=="caps") p.Do.Add(A.Caps(int.Parse(a[1]))); else if(a[0]=="karma") p.Do.Add(A.Karma(int.Parse(a[1])));
+   else if(a[0]=="hurt") p.Do.Add(Run("if (get_critter_stat(dude_obj, 35) > ("+a[1]+" + (get_critter_stat(dude_obj, 7) / 10))) then critter_dmg(dude_obj, "+a[1]+" + (get_critter_stat(dude_obj, 7) / 10), 0); else if (get_critter_stat(dude_obj, 35) > 1) then critter_dmg(dude_obj, get_critter_stat(dude_obj, 35) - 1, 0);"));   // it costs something, at any level
+   else if(a[0]=="rep") p.Do.Add(Run(Fame.Change(a[1],int.Parse(a[2]))));
    else if(a[0]=="give") p.Do.Add(A.Give(Pid(a[1]),int.Parse(a[2]))); else if(a[0]=="take") p.Do.Add(A.Take(Pid(a[1]),int.Parse(a[2])));
    else if(a[0]=="msg") p.Do.Add(A.Msg(w.Substring(4).Replace("^","¦")));
    else if(a[0]=="go") p.Do.Add(Run("add_timer_event(self_obj, 1, "+(int.Parse(a[1])+1)+");")); else if(a[0]=="barter"&&a.Length>1) p.Do.Add(A.Barter(int.Parse(a[1]))); else if(w=="barter") p.Do.Add(A.Barter()); else if(w=="hostile") p.Do.Add(A.MVar(M.Hostile,1)); else if(w=="fight") p.Do.Add(new DialogueAction{Kind=ActionKind.Combat});
@@ -54,7 +57,7 @@ public static class Dsl {
  static readonly HashSet<string> Freely=new HashSet<string>{"BOGASPA.des_perd","BOGASPA.part_non","BOCLEME.verite"};
  static string Lock(string who,string node){ uint h=2166136261; foreach(char c in who+"."+node) h=(h^c)*16777619; return "br"+(h&0xffffff).ToString("x6"); }
  /// Some stories live in sfall's globals, which neither the Pip-Boy nor the endings can read: each has a global variable of the game, free in the Restoration Project, that follows it. Set in the talk, and again on entering any map (older saves).
- public static readonly string[] Followed={"RAVIT","RELAIS","CABINE","DOCTEU","MAIRE","COMPTE","CORDES","SEAU","TROIS","SEPT","ACCRE","DOCTR"};
+ public static readonly string[] Followed={"RAVIT","RELAIS","CABINE","DOCTEU","MAIRE","COMPTE","CORDES","SEAU","TROIS","SEPT","ACCRE","DOCTR","EPREUV"};
  public static string Follow(string name){ string S(string n)=>Sg(n); string If(string when,int gvar,string to)=>"   if ("+when+") then set_global_var("+gvar+", "+to+");\n"; string r=S("RELAIS"); switch(name){
    case "RAVIT": return If(S("RAVIT")+" > 0",495,S("RAVIT")); case "MAIRE": return If(S("MAIRE")+" > 0",727,S("MAIRE")); case "SEAU": return If(S("SEAU")+" > 0",515,S("SEAU")); case "TROIS": return If(S("TROIS")+" > 0",297,S("TROIS"));
    // 1 told to be voted in, 2 accredited, 3 the Windows won, 4 the Doors won; a fallen bunker has no more politics
@@ -64,6 +67,7 @@ public static class Dsl {
    case "COMPTE": case "CORDES": return If(S("COMPTE")+" >= 1",514,"1")+If(S("CORDES")+" >= 2",514,S("CORDES"));
    // 1 heard of, 2 in league with Carmin, 3 Carmin dead, 4 gone to the Tollhouse, 5 the bunker has fallen (and the toaster with it)
    case "RELAIS": return If(r+" == 1",694,"1")+If("("+r+" == 4) or ("+r+" == 5)",694,"2")+If("("+r+" == 2) or ("+r+" == 8)",694,"3")+If("("+r+" == 3) or ("+r+" == 9)",694,"4")+If("("+r+" == 6) or ("+r+" == 7) or ("+r+" >= 10)",694,"5")+If("(global_var(694) == 5) and (global_var(645) == 4)",645,"5");
+   case "EPREUV": return If(S("EPREUV")+" > 0",376,S("EPREUV"));
    default: return ""; } }
  public static string FollowAll()=>string.Concat(Followed.Where(n=>n!="DOCTEU"&&n!="CORDES"&&n!="DOCTR").Select(Follow));
  public static DialogueAction Knows(string name)=>new DialogueAction{Kind=ActionKind.SharedValue,Text=Key(name),Value=1};

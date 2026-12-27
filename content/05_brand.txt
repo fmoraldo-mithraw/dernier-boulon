@@ -59,7 +59,7 @@ Il lit la première page en remuant les lèvres, puis il la relit. "Le siège ne
 - . {} Je crois que je préfère ne pas le savoir. | I think I'd rather not know.
 = coup
 Dès demain, la dirigeante prend sa retraite. Elle la prendra dans sa chambre, avec la porte fermée de l'extérieur. Ensuite, le programme devient une entreprise. Nous avons une molécule qui rend les gens contents de leur sort : imaginez un peu ce que les casinos de New Reno paieraient pour des clients heureux de perdre ! | Tomorrow, the Overseer retires. She'll do it in her room, with the door locked from the outside. After that, the Program becomes a business. We have a molecule that makes people happy with their lot: just imagine what the New Reno casinos would pay for customers who enjoy losing!
-- coup_ok {$PROG<11; $PROG:=11; m11:=1; caps 800; give 242 1; xp 1000; karma -40} Allez-y, mais n'oubliez pas ma part. | Go ahead, but don't forget my cut.
+- coup_ok {$PROG<11; $PROG:=11; m11:=1; caps 800; give 242 1; xp 1000; karma -40; rep AB -50} Allez-y, mais n'oubliez pas ma part. | Go ahead, but don't forget my cut.
 - coup_non {} Finalement, vous êtes pire qu'elle. | When you get down to it, you're worse than she is.
 - . {} Laissez-moi le temps d'y réfléchir. | Give me time to think it over.
 = coup_ok
@@ -116,7 +116,7 @@ Dites plutôt "Dirigeant Brandt", s'il vous plaît, j'ai attendu assez longtemps
 - . {} Je vous laisse à vos affaires. | I'll leave you to your business.
 = impayes
 Comment ça, leur salaire ? On paie des pillards, et c'est maintenant qu'on me le dit ? ... Bon. Je leur dois neuf cents dollars, c'est ça ? Alors voilà ce que je propose : je leur donne l'équivalent de mille dollars, mais en bouteilles de notre eau. | What do you mean, their pay? We pay raiders, and I'm only hearing about it now? ... All right. I owe them nine hundred dollars, is that it? Then here's my offer: I give them a thousand dollars' worth, but in bottles of our water.
-- impayes_eau {$PRUD:=6; xp 500; karma -10} Va pour les bouteilles. Ils avaient soif, de toute façon. | Bottles it is. They were thirsty anyway.
+- impayes_eau {$PRUD:=6; xp 500; karma -10; rep PE -25} Va pour les bouteilles. Ils avaient soif, de toute façon. | Bottles it is. They were thirsty anyway.
 - impayes_ok {$PRUD:=3; caps 900} Payez-les en dollars. Je vous rappelle qu'ils ont des fusils. | Pay them in dollars. I'd remind you they have rifles.
 - . {} Je leur dirai que vous y réfléchissez. | I'll tell them you're thinking about it.
 = impayes_eau

@@ -7,7 +7,7 @@
 * accueil
 = calme {$SEPA=1?6; $SEPA=2?6; $SEPA=3?6}
 Vous n'allez pas me croire : on nous a invités à dîner. Les deux côtés, à la même table ! J'ai lancé une assiette sur Zéphyrin, pour voir, et tout le monde a applaudi. Ca faisait neuf ans qu'on vivait de ce numéro-là, et il ne nous reste plus un seul client. | You're not going to believe me: we got invited to dinner. Both sides, at the same table! I threw a plate at Zéphyrin, just to see, and everybody clapped. We'd been living off that act for nine years, and we haven't got a single customer left.
-- paix {$SEPA=4; c>=200; $SEPA:=5; caps -200; xp 500; karma 10} Voilà vos deux cents dollars, ma part est déjà partie. | Here's your two hundred dollars. My share's already gone.
+- paix {$SEPA=4; c>=200; $SEPA:=5; caps -200; xp 500; karma 10; rep ZE 15} Voilà vos deux cents dollars, ma part est déjà partie. | Here's your two hundred dollars. My share's already gone.
 - . {} Reprenez donc du café. | Have some more coffee.
 = accueil {met}
 Ne le répétez à personne : je m'appelle Zoé, je viens du numéro 2, et Zéphyrin vient du numéro 3. Une Paire et un Impair. On s'aime depuis neuf ans, et aucun des deux côtés ne veut de nous. Alors on s'est installés entre les deux, au numéro zéro. | Don't tell anybody: my name's Zoé, I'm from number 2, and Zéphyrin's from number 3. An Even and an Odd. We've been in love for nine years, and neither side will have us. So we settled down between the two, at number zero.
@@ -24,8 +24,8 @@ Chut ! Parlez-moi, mais surveillez la route. Si quelqu'un arrive, je jette une a
 + accueil,retour
 - lazare {x(global_var($LAZ) == 1 or global_var($LAZ) == 2 or global_var($LAZ) == 4 or global_var($LAZ) == 6); &REFUGE=0} Lazare a été chassé de Providence, parce qu'il tousse. Vous auriez une place pour lui ? | Lazare got thrown out of Providence, because he coughs. Would you have room for him?
 - vivre {$SEPA<5; $VIS<3} Et vous vivez de quoi, tous les deux ? | What do you two live on?
-- paye {$SEPA=4; c>=200; $SEPA:=5; caps -200; xp 500; karma 10} Voilà la récolte : deux cents pour vous, cent pour moi. | Here's the take: two hundred for you, a hundred for me.
-- garde {$SEPA=4; $SEPA:=6; xp 200; karma -15} Hortense et Achille n'ont rien voulu donner. [Tout garder.] | Hortense and Achille wouldn't give a thing. [Keep it all.]
+- paye {$SEPA=4; c>=200; $SEPA:=5; caps -200; xp 500; karma 10; rep ZE 15} Voilà la récolte : deux cents pour vous, cent pour moi. | Here's the take: two hundred for you, a hundred for me.
+- garde {$SEPA=4; $SEPA:=6; xp 200; karma -15; rep ZE -25} Hortense et Achille n'ont rien voulu donner. [Tout garder.] | Hortense and Achille wouldn't give a thing. [Keep it all.]
 - . {} Tous mes voeux de bonheur. | I wish you well.
 = vivre
 De nos séparations. Les Pairs paient pour que je rentre chez eux, et les Impairs paient pour que Zéphyrin rentre chez lui. Alors une fois par an, on se quitte au milieu de la route, on pleure un bon coup, et on ramasse l'argent. Ce sera la neuvième fois. | Off our breakups. The Evens pay for me to come home, and the Odds pay for Zéphyrin to come home. So once a year we split up in the middle of the road, we have a good cry, and we collect the money. This'll be the ninth time.
@@ -57,7 +57,7 @@ On s'est quittés mardi, et c'était magnifique. Hortense m'a prise dans ses bra
 = union {$SEPA=1?6; $SEPA=2?6; $SEPA=3?6}
 Vous savez qu'ils ont fait la paix ? Plus personne ne nous paie pour nous séparer. Alors, depuis, on se dispute pour de vrai. Il laisse traîner ses bottes au milieu de la tente. Ca fait neuf ans qu'il le fait, et je n'avais jamais rien remarqué. | Did you know they've made peace? Nobody pays us to split up anymore. So now we fight for real. He leaves his boots lying in the middle of the tent. He's been doing it for nine years, and I'd never noticed a thing.
 - lazare {x(global_var($LAZ) == 1 or global_var($LAZ) == 2 or global_var($LAZ) == 4 or global_var($LAZ) == 6); &REFUGE=0} Lazare a été chassé de Providence, parce qu'il tousse. Vous auriez une place pour lui ? | Lazare got thrown out of Providence, because he coughs. Would you have room for him?
-- paix {$SEPA=4; c>=200; $SEPA:=5; caps -200; xp 500; karma 10} Voilà vos deux cents dollars, ma part est déjà partie. | Here's your two hundred dollars. My share's already gone.
+- paix {$SEPA=4; c>=200; $SEPA:=5; caps -200; xp 500; karma 10; rep ZE 15} Voilà vos deux cents dollars, ma part est déjà partie. | Here's your two hundred dollars. My share's already gone.
 - . {} Il vous reste les assiettes. | You've still got the plates.
 = paix
 Deux cents dollars ! On va pouvoir racheter des assiettes. Les dernières, on les avait cassées pour rien. | Two hundred dollars! We'll be able to buy plates again. The last ones, we broke for nothing.
@@ -166,10 +166,10 @@ Moi, ces gens-là, je les nourris, je les compte et je connais leur nom. Leurs v
 = prix
 Trois cents pour la dame, et trois cent un pour le monsieur. En vrai, ils valent la même chose, mais il a insisté pour le un. | Three hundred for the lady, and three hundred and one for the gentleman. They're really worth the same, but he insisted on the one.
 ? {&COMPTE=3} Trois cents pour la dame, et trois cent un pour le monsieur. En vrai, ils valent la même chose, mais il a insisté pour le un. Et le vieux qui tousse est compris dans le prix, parce que personne n'en veut. | Three hundred for the lady, and three hundred and one for the gentleman. They're really worth the same, but he insisted on the one. And the old fellow with the cough is included in the price, because nobody wants him.
-- rachat {&RANCPA=1; &RANCIM=1; c>=601; caps -601; $CAGE:=2; xp 900; karma 35; vanish1} Leurs voisins les rachètent, et ils s'excusent. [601 $] | Their neighbors are buying them back, and they apologize. [$601]
-- achat {c>=601; caps -601; $CAGE:=2; xp 700; karma 30; vanish1} Je prends les deux. Ouvre la cage. [601 $] | I'll take both. Open the cage. [$601]
+- rachat {&RANCPA=1; &RANCIM=1; c>=601; caps -601; $CAGE:=2; xp 900; karma 35; rep PA 15; rep IM 15; vanish1} Leurs voisins les rachètent, et ils s'excusent. [601 $] | Their neighbors are buying them back, and they apologize. [$601]
+- achat {c>=601; caps -601; $CAGE:=2; xp 700; karma 30; rep PA 5; rep IM 5; vanish1} Je prends les deux. Ouvre la cage. [601 $] | I'll take both. Open the cage. [$601]
 ~ peur/peur_non 14 -30 {x(global_var($BOS) >= 1 or global_var($BUNK) >= 1)} La Confrérie patrouille, et elle confisque ce qui brille. | The Brotherhood is on patrol, and it confiscates anything shiny.
-- achat_c {x(global_var(11) == 1); c>=400; caps -400; $CAGE:=2; xp 700; karma 20; vanish1} Et pour un collègue de la Guilde, ce serait combien ? [400 $] | And for a colleague from the Guild, how much would that be? [$400]
+- achat_c {x(global_var(11) == 1); c>=400; caps -400; $CAGE:=2; xp 700; karma 20; rep PA 5; rep IM 5; vanish1} Et pour un collègue de la Guilde, ce serait combien ? [400 $] | And for a colleague from the Guild, how much would that be? [$400]
 ~ cle/cle_non 10 -20 {} [Prendre la clé pendant qu'il compte ses dents.] | [Take the key while he's counting his teeth.]
 ~ charniere/charniere_non 11 -15 {} [Dévisser la charnière de la cage, par derrière.] | [Unscrew the hinge at the back of the cage.]
 - associe {} Et ton associé, derrière toi, il vaudrait combien ? | And your partner, behind you, how much would he be worth?
@@ -183,7 +183,7 @@ C'est un plaisir de travailler avec toi. Voilà la clé. Tu sais que tu viens de
 Entre gens tatoués, on peut s'arranger. Tiens, voilà la clé... Dis, ça t'arrive de regretter le tatouage ? Moi, oui. J'ai le front trop petit pour le mot en entier : on ne lit que "GUIL". | Between tattooed folks, we can work something out. Here, take the key... Say, do you ever regret the tattoo? I do. My forehead's too small for the whole word: all you can read is "GUIL".
 - . {} Les gens comprennent quand même. | People get the idea anyway.
 - . {} Tous les matins, devant la glace. | Every morning, in the mirror.
-= cle {$CAGE:=3; xp 700; karma 20; vanish1}
+= cle {$CAGE:=3; xp 700; karma 20; rep PA 5; rep IM 5; vanish1}
 Un, deux, trois... Il passe la langue sur ses dents et recommence. "Il en manque une ! Ah non, c'est la clé qui manque." Il regarde sa main vide, puis la cage grande ouverte, puis son associé. Il décide de rentrer à la Fosse. | One, two, three... He runs his tongue over his teeth and starts again. "There's one missing! Oh, no, it's the key that's missing." He looks at his empty hand, then at the wide-open cage, then at his partner. He decides to go back to the Den.
 - . {} Bonne route. | Safe travels.
 - . {} [Faire tourner la clé autour de ton doigt.] | [Twirl the key around your finger.]
@@ -191,11 +191,11 @@ Un, deux, trois... Il passe la langue sur ses dents et recommence. "Il en manque
 Il referme la main sur la tienne, et il a les doigts chauds. "Un, deux, trois, quatre, cinq", dit-il. "Bien droits, bien propres. Avec des doigts comme ça, je te vendrais cinquante dollars de plus." | He closes his hand over yours, and his fingers are warm. "One, two, three, four, five," he says. "Nice and straight, nice and clean. With fingers like that, I'd get fifty dollars more for you."
 - retour {} Rends-moi ma main. | Give me my hand back.
 - . {} [Retirer ta main et t'en aller.] | [Pull your hand away and go.]
-= associe {$CAGE:=3; xp 700; karma 15; vanish1}
+= associe {$CAGE:=3; xp 700; karma 15; rep PA 5; rep IM 5; vanish1}
 "Lui ? Deux cents. Non, cent cinquante, il lui manque une dent." Malor a répondu sans réfléchir, par habitude. Derrière lui, l'associé arrête de sourire. Il pose la clé de la cage sur un piquet, tout doucement, et il se met à regarder les dents en or de Malor. | "Him? Two hundred. No, a hundred and fifty, he's missing a tooth." Malor answered without thinking, out of habit. Behind him, his partner stops smiling. He sets the key to the cage down on a post, very gently, and starts looking at Malor's gold teeth.
 - . {} Je vous laisse entre collègues. | I'll leave you two to talk shop.
 - . {} Cent cinquante ? Moi, je me serais vexé<^e>. | A hundred and fifty? I'd have been insulted.
-= peur {$CAGE:=3; xp 700; karma 30; vanish1}
+= peur {$CAGE:=3; xp 700; karma 30; rep PA 5; rep IM 5; vanish1}
 Il ferme aussitôt la bouche, et il parle derrière sa main. "Ils confisquent les DENTS ?" Il te tend la clé. "Tiens, prends-la. Moi, je ne les ai jamais vus, toi, tu ne m'as jamais vu, et ces deux-là, c'est de la famille." | He shuts his mouth at once, and talks from behind his hand. "They confiscate TEETH?" He holds out the key. "Here, take it. Me, I never saw them, you never saw me, and those two are family."
 - . {} Evite de sourire, sur la route. | Try not to smile on the road.
 - . {} Et parle la bouche fermée. | And talk with your mouth shut.
@@ -208,7 +208,7 @@ Il soupire, comme un homme obligé de baisser un prix, et son associé décroise
 - . {m5:=1; fight} Sûr<^e> et certain<^e>. [Te battre.] | Dead sure. [Fight.]
 - prix {iq 0} Attends. Reparlons du prix. | Wait. Let's talk about the price again.
 - . {iq 0} Une autre fois, peut-être. [Partir.] | Some other time, maybe. [Leave.]
-= charniere {$CAGE:=3; xp 700; karma 20; vanish1}
+= charniere {$CAGE:=3; xp 700; karma 20; rep PA 5; rep IM 5; vanish1}
 Il n'y avait que quatre vis. La porte de la cage tient encore debout toute seule, par politesse. Malor vient vérifier le cadenas, l'air content, il tire un peu dessus, et toute la porte lui tombe dans les bras. Il reste un moment comme ça, à tenir une porte. Puis il la pose par terre, et il rentre à la Fosse. | There were only four screws. The cage door is still standing all by itself, out of politeness. Malor comes to check the padlock, looking pleased, he gives it a little tug, and the whole door falls into his arms. He stays like that for a while, holding a door. Then he puts it down and goes back to the Den.
 - . {} [Garder les vis.] | [Keep the screws.]
 - . {} [Lui tenir la porte.] | [Hold the door for him.]

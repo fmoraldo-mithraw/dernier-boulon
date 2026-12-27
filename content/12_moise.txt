@@ -21,7 +21,7 @@ Oui, je suis toujours là. Où veux-tu que j'aille ? Tous les gens que je connai
 + retour
 - chambre {x((global_var($ONCE) bwand 2097152) == 0)} Tu m'as parlé d'une chambre. De quoi s'agit-il ? | You mentioned a room. What is it about?
 + accueil,retour
-- femme {&TOMBE=1; &PELLE=1; &PELLE:=2; karma -5} Parle-moi de ta femme. [L'occuper pendant que Narcisse creuse.] | Tell me about your wife. [Keep him busy while Narcisse digs.]
+- femme {&TOMBE=1; &PELLE=1; &PELLE:=2; karma -5; rep BE -10} Parle-moi de ta femme. [L'occuper pendant que Narcisse creuse.] | Tell me about your wife. [Keep him busy while Narcisse digs.]
 - alerte {&TOMBE=1; &PELLE<2} L'homme à la pelle veut déterrer tes morts. | The man with the shovel is after your dead.
 - journal {$LOG=1} Il paraît qu'un observateur tenait un journal, ici. | I hear an observer was keeping a log here.
 + retour
@@ -56,7 +56,7 @@ Il est sous une planche, chez moi, enveloppé dans une nappe. C'est toujours tro
 + journal,journal2
 - troc {x((global_var($ONCE) bwand 512) != 0); fresh 21} La dirigeante m'a donné ta clé. Je te l'échange contre le journal. | The Overseer gave me your key. I'll trade it to you for the log.
 - donne {c>=300; caps -300} Voilà trois cents dollars. | Here's three hundred dollars.
-- promis {karma -10; x((global_var($ONCE) bwand 2097152) == 0)} La dirigeante m'a dit que ta chambre était prête. [Mentir.] | The Overseer told me your room was ready. [Lie.]
+- promis {karma -10; rep BE -15; x((global_var($ONCE) bwand 2097152) == 0)} La dirigeante m'a dit que ta chambre était prête. [Mentir.] | The Overseer told me your room was ready. [Lie.]
 ~ verite/refus_noms 14 10 {&MOICHA=1} L'abri t'a utilisé, puis oublié. Donne-moi ce journal, que quelqu'un sache au moins ce qui est arrivé à tes morts. | The Vault used you, then forgot you. Give me that journal, so somebody at least knows what happened to your dead.
 - refus {&MOICHA=1} Tu as tué soixante et une personnes pour avoir l'eau chaude. | You killed sixty-one people to get hot water.
 - . {} Je reviendrai. | I'll come back.
@@ -72,9 +72,9 @@ Leurs noms, je les lis tous les soirs, à voix haute, avant d'aller me coucher. 
 Trois cents dollars pour vingt-quatre ans. Bon. Tiens, le voilà. Tout est écrit dedans, même ce que je n'ai pas compris. Mais fais attention en partant, j'entends des bottes sur la route. Dès que quelqu'un s'intéresse à ce journal, ils envoient des hommes. | Three hundred dollars for twenty-four years. All right. Here, take it. It's all written in there, even what I didn't understand. But be careful when you leave, I hear boots on the road. As soon as anybody takes an interest in that log, they send men.
 = promis {$HLOG:=1; $LOG:=2; give %LOG 1; xp 250; m3:=2}
 Et il y a l'eau chaude ? Il pleure un peu, puis il se recoiffe avec soin. "Alors prends le journal, je n'en ai plus besoin." Il penche la tête. "Tu entends ces bottes, sur la route ? Le micro nous a écoutés. J'espère qu'ils viennent pour ma chambre. Mais d'habitude, ils viennent pour le journal." | And there's hot water? He weeps a little, then combs his hair with care. "Then take the log, I don't need it anymore." He tilts his head. "You hear those boots, on the road? The microphone was listening to us. I hope they're coming about my room. But usually they come about the log."
-= verite {$HLOG:=1; $LOG:=2; give %LOG 1; xp 400; karma 10; m3:=2}
+= verite {$HLOG:=1; $LOG:=2; give %LOG 1; xp 400; karma 10; rep BE 10; m3:=2}
 Leurs noms, oui... Je les ai tous écrits, à la fin. Le soir, je leur lis la liste à voix haute, pour qu'ils sachent que je suis encore là. Prends le journal. Quelqu'un d'autre pourra les lire, comme ça. Et maintenant, va-t'en vite, j'entends des bottes sur la route. | Their names, yes... I wrote them all down, at the end. In the evening I read them the list out loud, so they know I'm still here. Take the log. That way, somebody else will be able to read them. And now go, quickly, I hear boots on the road.
-= troc {mark 21; $HLOG:=1; $LOG:=2; give %LOG 1; m3:=2; xp 800; karma 10}
+= troc {mark 21; $HLOG:=1; $LOG:=2; give %LOG 1; m3:=2; xp 800; karma 10; rep BE 20}
 Il la prend à deux mains, et il te tend le journal sans le regarder. "C'est un échange honnête. Je crois que c'est le premier." Il pose la clé sur une petite tombe, celle du petit Paul. "Va-t'en vite, maintenant. J'entends des bottes sur la route." | He takes it in both hands, and holds out the log without looking at it. "It's an honest trade. I think it's the first one." He lays the key on a small grave, little Paul's. "Go quickly, now. I hear boots on the road."
 + donne,promis,verite,troc
 - . {} Des bottes ? Quelles bottes ? | Boots? What boots?
@@ -89,14 +89,14 @@ L'abri a envoyé des hommes armés, le jour où je t'ai donné le journal, mais 
 ? {&ARDOIS=1} L'abri a envoyé des hommes armés, l'autre jour, et je n'ai pas compris ce qu'ils cherchaient. Mon journal n'a pourtant pas bougé : tous les soirs, je passe la main sous la planche, et il est toujours là. Je l'ai seulement trouvé un peu plus lourd. En tout cas, aucun de ces hommes n'avait ma clé. Ils me l'apporteront peut-être demain. | The Vault sent men with guns the other day, and I couldn't make out what they were after. My log hasn't moved, though: every evening I slip my hand under the floorboard, and it's still there. It only felt a little heavier. Anyway, none of those men had my key. Maybe they'll bring it tomorrow.
 ? {&TOMBE=2} L'homme à la pelle est parti. Je n'aimais pas sa façon de regarder les tombes, on aurait dit qu'il faisait son marché. Je te remercie. Je vais mettre ton nom sur ma liste, tout en bas. Il y a encore de la place. | The man with the shovel is gone. I didn't like the way he looked at the graves, as if he were out shopping. I thank you. I'm going to put your name on my list, right at the bottom. There's still room.
 - lits {$LITS=1; &CHAMBR=0} Je connais soixante goules qui cherchent des lits. | I know sixty ghouls who are looking for beds.
-- femme {&TOMBE=1; &PELLE=1; &PELLE:=2; karma -5} Parle-moi de ta femme. [L'occuper pendant que Narcisse creuse.] | Tell me about your wife. [Keep him busy while Narcisse digs.]
+- femme {&TOMBE=1; &PELLE=1; &PELLE:=2; karma -5; rep BE -10} Parle-moi de ta femme. [L'occuper pendant que Narcisse creuse.] | Tell me about your wife. [Keep him busy while Narcisse digs.]
 - alerte {&TOMBE=1; &PELLE<2} L'homme à la pelle veut déterrer tes morts. | The man with the shovel is after your dead.
 - clef {x((global_var($ONCE) bwand 512) != 0); fresh 21} La dirigeante m'a donné la clé de ta chambre. | The Overseer gave me the key to your room.
 - croise {x(party_member_obj(%IRISPID) != 0); fresh 22} Iris écrivait des rapports, elle aussi. [La présenter.] | Iris used to write reports too. [Introduce her.]
 - creuse {$BOS=4; &CREUSE=0} Je me demande bien qui a envoyé ces gens en armure creuser ici. [Mentir.] | I really wonder who sent those people in armor to dig here. [Lie.]
 - viens {fresh 1; $LITS!=7} Viens vivre à Dernier Boulon. Il y a du monde, là-bas. | Come and live in Last Bolt. There are people over there.
 - . {} A bientôt, Moïse. | See you soon, Moses.
-= viens {mark 1; karma 5}
+= viens {mark 1; karma 5; rep BE 5}
 C'est gentil de me le proposer. Mais qui leur lirait la liste, le soir ? ... Non, je reste. Si tu repasses par ici, apporte-moi du café. J'en fais toujours pour soixante-deux, alors il m'en faut beaucoup. | It's kind of you to offer. But who would read them the list, in the evening? ... No, I'm staying. If you pass through here again, bring me some coffee. I still make enough for sixty-two, so I need a lot of it.
 - viens_liste {iq 0} Tu pourrais emporter la liste avec toi. | You could take the list with you.
 - . {} Je repasserai. | I'll come by again.
@@ -104,7 +104,7 @@ C'est gentil de me le proposer. Mais qui leur lirait la liste, le soir ? ... Non
 J'y ai pensé. Un hiver, je suis allé jusqu'au premier virage avec la liste dans ma poche, et je l'ai lue là-bas, à voix haute. Ca ne faisait pas le même bruit. Je suis rentré avant la nuit. | I did think of it. One winter I walked as far as the first bend with the list in my pocket, and I read it out loud over there. It didn't sound the same. I was home before dark.
 - retour {} Alors reste, Moïse. Ils sont bien gardés. | Then stay, Moses. They're well looked after.
 - . {} Je t'apporterai du café. | I'll bring you some coffee.
-= clef {mark 21; xp 600; karma 10}
+= clef {mark 21; xp 600; karma 10; rep BE 20}
 Il la prend à deux mains. "Et l'eau, elle est chaude ?" Il fait trois pas vers la route, puis il s'arrête, revient, et pose la clé sur une tombe plus petite que les autres, celle du petit Paul. "Garde-la-moi", lui dit-il. Puis il se tourne vers toi. "J'irai quand ils dormiront." | He takes it in both hands. "And the water, is it hot?" He takes three steps toward the road, then he stops, comes back, and lays the key on a grave smaller than the others, little Paul's. "Look after it for me," he tells him. Then he turns to you. "I'll go when they're asleep."
 - retour {iq 0} Ils ont le sommeil lourd, Moïse. | They're heavy sleepers, Moses.
 - retour {iq 0} [Ne rien dire.] | [Say nothing.]
@@ -114,7 +114,7 @@ Ils se regardent comme deux personnes qui portent la même veste. "Vous écrivie
 = croise2
 Le soir tombe, et Moïse commence à lire la liste. Au douzième nom, sa voix fatigue, et Iris continue à sa place, sans regarder la feuille. Elle les connaît tous. Elle avait donc lu leurs noms quelque part dans l'abri, au fond d'un tiroir. | Night falls, and Moses begins to read the list. At the twelfth name his voice gets tired, and Iris goes on in his place, without looking at the page. She knows them all. So she had read their names somewhere in the Vault, at the back of a drawer.
 - retour {iq 0} [Attendre la fin.] | [Wait for the end.]
-= creuse {&CREUSE=0?1; karma -5}
+= creuse {&CREUSE=0?1; karma -5; rep BE -5}
 Moi non plus, je ne sais pas. Mais quand on envoie des gens quelque part, il y a toujours quelqu'un qui a rempli un papier. J'en ai rempli un, moi aussi. Je reconnaîtrais l'écriture d'un homme qui fait ça. | I don't know either. But when people are sent somewhere, there's always somebody who filled out a paper. I filled one out too. I'd recognize the handwriting of a man who does that.
 - retour {iq 0} [Regarder ailleurs.] | [Look somewhere else.]
 - . {} Bonne nuit, Moïse. | Good night, Moses.

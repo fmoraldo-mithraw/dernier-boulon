@@ -10,7 +10,7 @@ Ne vous asseyez pas là, c'est la place d'un malade. Je suis le frère Lambert, 
 Le frère Josse dort, alors parlez doucement. Il dort debout, à cause de son dos. Il dit aussi que quand il ferme les yeux, il revoit des armures noires, toutes neuves, alors il les ferme le moins possible. | Brother Josse is asleep, so keep your voice down. He sleeps standing up, because of his back. He also says that when he shuts his eyes he sees black armor again, brand new, so he shuts them as little as possible.
 % Vous vouliez autre chose ? Vous n'auriez pas mal quelque part, par hasard ? Ca me changerait. | Did you want something else? You wouldn't happen to have a pain somewhere, would you? It'd make a change for me.
 + accueil,retour
-- baume {$SOLE=1; &BAUME=1; $SOLE:=3; xp 700; karma 15} Une infirmière de l'abri vous envoie ça. Une couche fine, matin et soir. | A nurse from the Vault sends you this. A thin layer, morning and night.
+- baume {$SOLE=1; &BAUME=1; $SOLE:=3; xp 700; karma 15; rep CO 15} Une infirmière de l'abri vous envoie ça. Une couche fine, matin et soir. | A nurse from the Vault sends you this. A thin layer, morning and night.
 - soleil {$SOLE<2} Un coup de soleil, sous terre ? Comment est-ce qu'on attrape ça ? | A sunburn, underground? How does a person catch that?
 - soigne {$SOLE=1; s7>=60} C'est une brûlure au plasma. Donnez-moi une lame propre et de l'eau. [Le soigner.] | That's a plasma burn. Give me a clean blade and some water. [Treat him.]
 - stim {$SOLE=1; i144>=1; take 144 1} [Donner un super stimpak pour le frère Josse.] | [Give a super stimpak for Brother Josse.]
@@ -24,11 +24,11 @@ Le frère Josse l'a attrapé en patrouille. En vrai, il a la moitié du dos brû
 Elle sent très bon, c'est tout ce qu'elle sait faire. J'ai demandé de vrais remèdes au Conseil. L'Ancien Hautmont m'a répondu que l'armoire était réservée aux blessures, et que je n'en avais aucune sur mes registres. | It smells very nice, and that's all it can do. I asked the Council for real medicine. Elder Hautmont told me the cabinet was reserved for wounds, and that I had none in my register.
 - . {} Je vais en parler à l'Ancien Hautmont. | I'll have a word with Elder Hautmont.
 - retour {} Alors il va mourir d'un coup de soleil. | Then he's going to die of a sunburn.
-= soigne {$SOLE:=3; xp 700; karma 15}
+= soigne {$SOLE:=3; xp 700; karma 15; rep CO 15}
 Tu coupes, tu laves, tu recouds. Il ne crie qu'une seule fois, et il s'en excuse. Lambert, à côté, prend des notes à toute vitesse. "C'est passionnant ! Et la crème, alors, je la mets avant ou après ?" | You cut, you wash, you stitch. He only screams once, and he apologizes for it. Lambert, beside you, is taking notes as fast as he can. "This is fascinating! And the cream, then, do I put it on before or after?"
 - retour {iq 0} Mettez-la plutôt sur vos tartines. | Put it on your toast instead.
 - . {} Ni l'un, ni l'autre. Laissez-le dormir. | Neither one. Let him sleep.
-= stim {$SOLE:=3; xp 500; karma 15}
+= stim {$SOLE:=3; xp 500; karma 15; rep CO 15}
 Il lit l'étiquette trois fois. "Mais c'est une relique ! Je devrais la porter à Mélisande, aux archives..." Il regarde la porte, puis le dos du malade, puis encore la porte. C'est le malade qui gagne, mais de peu. Une heure plus tard, Josse respire mieux. | He reads the label three times. "But this is a relic! I ought to take it to Mélisande, in the archives..." He looks at the door, then at the patient's back, then at the door again. It's the patient who wins, but not by much. An hour later Josse is breathing easier.
 - retour {iq 0} Gardez le tube vide pour l'inventaire. | Keep the empty tube for the inventory.
 = gueri

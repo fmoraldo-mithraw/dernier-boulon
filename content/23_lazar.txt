@@ -15,7 +15,7 @@ Il finit de tousser, et il s'essuie les yeux. "Je suis toujours là, comme vous 
 ? {x((global_var($MANNE) >= 3 and ((game_time / 864000) - global_var($MANNEJ)) >= 2) or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)} Je ne suis plus tout seul à tousser ici, maintenant : ils en ont chassé neuf autres. Seulement, eux n'ont pas d'écriteau, et ils regardent le mien toute la journée. Je leur ai expliqué que ça venait avec l'ancienneté. | I'm not the only one coughing out here anymore: they've driven out nine others. Only they don't have a sign, and they look at mine all day long. I explained to them that it comes with seniority.
 % Vous pouvez me poser d'autres questions. Je ne crois pas que ce soit interdit. | You can ask me other questions. I don't believe it's forbidden.
 + accueil,retour
-- refuge {$LAZ!=3; $LAZ!=5; &REFUGE=1; &REFUGE:=2; $LAZ:=3; xp 600; karma 25} Le Zéro vous garde une place. On y tousse quand on veut. | They're keeping you a place at the Zero. You can cough when you like.
+- refuge {$LAZ!=3; $LAZ!=5; &REFUGE=1; &REFUGE:=2; $LAZ:=3; xp 600; karma 25; rep ZE 5} Le Zéro vous garde une place. On y tousse quand on veut. | They're keeping you a place at the Zero. You can cough when you like.
 - quoi {$LAZ<3} Qu'est-ce que vous avez fait pour mériter ça ? | What did you do to deserve this?
 - soin {x(global_var($LAZ) < 3 or global_var($LAZ) == 6); i%REMEDE>=1; take %REMEDE 1; $LAZ:=3; xp 400; karma 25} Buvez ça, c'est un remède contre la toux. | Drink this, it's a remedy for the cough.
 - ausculte {s7>=50; $LAZ=1} [L'ausculter.] Toussez. Encore une fois. | Cough. Again. [Examine him.]
@@ -52,7 +52,7 @@ Dame Félicité a guéri d'une maladie qu'elle n'avait pas. On dit que c'est un 
 - nom {&MERITE=1; &TEMOIN=0} On cherche un nom pour le Mérite du mois. J'ai pensé à vous. | They need a name for the Merit of the Month. I thought of you.
 - trou {&MAIRE=1; &TROU=0; &SUBOUT>=1} Le costume du maire, il est vraiment tombé d'une caisse ? | Did the mayor's suit really fall out of a crate?
 - soin {i%REMEDE>=1; take %REMEDE 1; $LAZ:=3; xp 400; karma 25} Buvez ça, et taisez-vous. | Drink this. And be quiet.
-- refuge {&REFUGE=1; &REFUGE:=2; $LAZ:=3; xp 600; karma 25} Le Zéro vous garde une place. On y tousse quand on veut. | They're keeping you a place at the Zero. You can cough when you like.
+- refuge {&REFUGE=1; &REFUGE:=2; $LAZ:=3; xp 600; karma 25; rep ZE 5} Le Zéro vous garde une place. On y tousse quand on veut. | They're keeping you a place at the Zero. You can cough when you like.
 - . {} Je suis désolé<^e>. | I'm sorry.
 = ecriteau
 Quel écriteau ? ... Ah oui, celui-là. Je l'ai gardé, il est presque neuf. Il servira pour la dame qui a éternué. | What sign? ... Oh yes, that one. I kept it, it's nearly new. It'll do for the lady who sneezed.

@@ -10,4 +10,12 @@ L="$GAME/data/proto/critters/critters.lst"; [ -f "$L" ] && { n=$(grep -c . work/
 [ -d "$M/dernier_boulon" ] && { mkdir -p "$GAME/_anciens_mods"; mv "$M/dernier_boulon" "$GAME/_anciens_mods/dernier_boulon_$(date +%Y%m%d_%H%M%S)"; }
 cp -r work/game/mods/dernier_boulon "$M/"; grep -q '^dernier_boulon' "$M/mods_order.txt" || printf '\r\ndernier_boulon\r\n' >> "$M/mods_order.txt"
 rm -rf work/installe; mkdir -p work/installe; cp work/game/mods/dernier_boulon/maps/*.[mM][aA][pP] work/installe/; printf '%s' "$GAME" > work/installe/jeu.txt   # la reference pour les prochaines retouches
+# Le panneau de l'ascenseur du bunker : une section de plus dans mods/elevators.ini (fichier du Restoration Project, lu par sfall). Copie de surete avant.
+E="$M/elevators.ini"; if [ -f "$E" ] && [ -f work/elevators_boulon.ini ]; then python3 - "$E" work/elevators_boulon.ini "$GAME/_anciens_mods" <<'P'
+import sys,re,os,shutil,time
+e,n,old=sys.argv[1:]; s=open(e,encoding='latin1',newline='').read(); new=open(n,encoding='latin1',newline='').read().strip(); k=new.split(']')[0]+']'
+t=re.sub(r'(?ms)^'+re.escape(k)+r'.*?(?=^\[|\Z)','',s).rstrip()+'\r\n\r\n'+new+'\r\n'
+if t!=s: os.makedirs(old,exist_ok=True); shutil.copy2(e,os.path.join(old,'elevators_'+time.strftime('%Y%m%d_%H%M%S')+'.ini')); open(e,'w',encoding='latin1',newline='').write(t); print('elevators.ini : section '+k+' ajoutee')
+P
+fi
 echo "Installe."

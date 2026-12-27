@@ -13,9 +13,9 @@ Alors, tu as réfléchi à mon affaire ? Soixante et une combinaisons à quarant
 + accueil,retour
 - journal {$LOG=1; c>=60; caps -60; $HLOG:=1; $LOG:=2; give %LOG 1; m3:=2; &ARDOIS:=1; xp 250} Tu n'aurais pas trouvé un holodisque ? J'en donne 60 $. | You wouldn't have turned up a holodisk? I'll give you $60 for it.
 - bottes {} Comment est-ce qu'on en vient à faire un métier pareil ? | How does a person end up in this line of work?
-- chasse {&TOMBE=1; &TOMBE:=2; xp 300; karma 10; vanish1} Pose cette pelle et va-t'en, avant que je me fâche. | Put down that shovel and get out of here, before I get angry.
+- chasse {&TOMBE=1; &TOMBE:=2; xp 300; karma 10; rep BE 15; vanish1} Pose cette pelle et va-t'en, avant que je me fâche. | Put down that shovel and get out of here, before I get angry.
 - marche {&TOMBE=1; &PELLE=0; $HLOG=0; &PELLE:=1} J'occupe le vieux, toi, tu creuses, et on partage. Ca te va ? | I keep the old man busy, you dig, and we split it. How's that?
-- associe {&TOMBE=1; &PELLE=2; &TOMBE:=3; caps 240; karma -20} Moïse m'a parlé pendant deux heures. Tu as fini ? | Moses talked to me for two hours. Are you done?
+- associe {&TOMBE=1; &PELLE=2; &TOMBE:=3; caps 240; karma -20; rep BE -50} Moïse m'a parlé pendant deux heures. Tu as fini ? | Moses talked to me for two hours. Are you done?
 ~ reste/reste_non 14 -10 {x(&CAFE >= 1 or (global_var($HLOG) >= 1 and &ARDOIS < 1)); &TOMBE=1} Moïse fait du café pour soixante-deux, et il est seul. | Moses makes coffee for sixty-two, and he's all alone.
 ~ rebouche/rebouche_non 8 0 {&TOMBE=1} [Revenir la nuit, et reboucher tout ce qu'il a creusé.] | [Come back at night, and fill in everything he's dug.]
 - . {} Je ne faisais que passer. | I was just passing through.
@@ -41,7 +41,7 @@ Ce matin, j'ai posé ma tasse à côté de la sienne, et ça l'a fait sourire. I
 ? {&TOMBE=3} J'en ai fait douze, il m'en reste quarante-neuf. Tu pourrais me l'occuper encore, demain ? Tu lui parles de sa femme, il en a pour la journée. Elle, je la garde pour la fin. On peut dire ce qu'on veut, mais moi, j'ai du respect. | I've done twelve of them, I've got forty-nine left. Could you keep him busy for me again tomorrow? You talk to him about his wife, and he's good for the whole day. Her, I'm saving for last. Say what you like, but me, I've got respect.
 - journal {$LOG=1; c>=60; caps -60; $HLOG:=1; $LOG:=2; give %LOG 1; m3:=2; &ARDOIS:=1; xp 250} Tu n'aurais pas trouvé un holodisque ? J'en donne 60 $. | You wouldn't have turned up a holodisk? I'll give you $60 for it.
 - . {} A demain, Narcisse. | See you tomorrow, Narcisse.
-= rebouche {&TOMBE:=2; xp 400; karma 10; vanish1}
+= rebouche {&TOMBE:=2; xp 400; karma 10; rep BE 15; vanish1}
 Trois nuits de suite, tu rebouches les trous qu'il a creusés dans la journée. Le quatrième matin, Narcisse trouve la terre bien lisse et, posée dessus, une tasse de café qui fume encore. Il croit que ce sont les morts qui l'invitent. Il part en courant, et il laisse derrière lui sa pelle et une de ses bottes. | Three nights in a row, you fill in the holes he dug during the day. On the fourth morning Narcisse finds the dirt perfectly smooth and, sitting on top of it, a cup of coffee, still steaming. He thinks it's the dead inviting him. He takes off at a run, and he leaves behind his shovel and one of his boots.
 - . {} [Boire le café avant qu'il refroidisse.] | [Drink the coffee before it goes cold.]
 = rebouche_non
@@ -74,7 +74,7 @@ Nous sommes toujours sept. J'ai même recompté en commençant par la fin, au ca
 % Autre chose ? Attendez, je pose l'ardoise, sinon je vais encore recompter. | Anything else? Wait, let me put the slate down, or I'll start counting again.
 + accueil,retour
 - huit {&COMPTE=1; &COMPTE:=2; x&JEUDI:=today; xp 100} Vous n'avez qu'à m'inscrire sur votre ardoise. Avec moi, ça fait huit. | Just put me down on your slate. With me, that makes eight.
-- six {&COMPTE=1; $CAGE<2; &COMPTE:=3; x&JEUDI:=today; xp 100; karma -15} Pour n'être plus que six, il suffirait que l'un de vous disparaisse avant jeudi. | To get down to six, all it would take is for one of you to disappear before Thursday.
+- six {&COMPTE=1; $CAGE<2; &COMPTE:=3; x&JEUDI:=today; xp 100; karma -15; rep ZE -25} Pour n'être plus que six, il suffirait que l'un de vous disparaisse avant jeudi. | To get down to six, all it would take is for one of you to disappear before Thursday.
 ~ chien/chien_non 14 10 {&COMPTE=1} Est-ce que vous avez pensé à compter le chien ? | Did you think of counting the dog?
 ~ chien/chien_non 17 0 {&COMPTE=1} [Siffler le chien et le faire asseoir à côté des autres.] | [Whistle for the dog and have him sit next to the others.]
 - . {} Bon courage pour jeudi. | Good luck on Thursday.

@@ -16,7 +16,7 @@ C'est encore moi. La bourse ou la vie ! ... Non, plutôt la bourse. Pour la vie,
 % Vous... vous vouliez me demander autre chose ? D'habitude, à ce moment-là, les gens s'en vont. | Did you... did you want to ask me something else? Usually, by this point, people leave.
 + accueil,retour
 - quoi {$APPR<2} C'est ta première attaque ? | Is this your first holdup?
-- donne {$APPR<2; c>=10; caps -10; $APPR:=2; xp 250; karma 5} [Lever les mains et lui donner 10 $.] | [Put your hands up and give him $10.]
+- donne {$APPR<2; c>=10; caps -10; $APPR:=2; xp 250; karma 5; rep PE 5} [Lever les mains et lui donner 10 $.] | [Put your hands up and give him $10.]
 ~ vole/vole_non 10 10 {$APPR<2} [Lui voler son pistolet pendant qu'il parle.] | [Steal his pistol while he's talking.]
 - acier {$RECR=1} Tu sais que la Confrérie recrute ? Elle fournit l'armure. | You know the Brotherhood's recruiting? They supply the armor.
 - . {} Travaille ta voix, on ne te croit pas. | Work on your voice, you're not convincing anybody.
@@ -31,7 +31,7 @@ Ils sont pillards tous les deux. Papa était à l'attaque de la caravane de Redd
 = donne
 Il regarde les dix dollars, puis sa main, puis encore les dix dollars. "J'ai VOLE quelqu'un ! ... Merci ! Enfin non, je ne dois pas dire merci. Tremblez !" Il court les montrer aux autres, et il revient tout essoufflé. "Est-ce que vous voulez un reçu ?" | He looks at the ten dollars, then at his hand, then at the ten dollars again. "I ROBBED somebody! ... Thank you! I mean, no, I'm not supposed to say thank you. Tremble!" He runs off to show them to the others, and he comes back all out of breath. "Would you like a receipt?"
 - retour {iq 0} [Trembler encore un peu, pour lui faire plaisir.] | [Tremble a little more, to make him happy.]
-= vole {$APPR:=2; give 8 1; xp 300; karma -5}
+= vole {$APPR:=2; give 8 1; xp 300; karma -5; rep PE -10}
 Mais vous m'avez... C'est MON pistolet ! Comment vous avez fait ? ... Attendez, il faut que je le note. Donc, on parle au monsieur pour l'occuper et, pendant ce temps-là, on se sert de l'autre main. Merci, c'est la meilleure leçon qu'on m'ait jamais donnée. | But you just... That's MY pistol! How did you do that? ... Wait, I have to write this down. So you talk to the gentleman to keep him busy and, meanwhile, you use the other hand. Thank you, that's the best lesson anybody ever gave me.
 - retour {iq 0} De rien. Entraîne-toi. | Don't mention it. Practice.
 = vole_non

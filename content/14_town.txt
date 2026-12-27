@@ -31,9 +31,9 @@ C'est un abri, je sais. J'ai fini par comprendre quand quarante personnes en ble
 = vide_plein
 Tu m'avais dit que c'était un dépôt vide. Eh bien, ton dépôt vide est monté hier et il a mangé toute ma soupe : quarante-trois assiettes. Tu te souviens des cinquante dollars que je t'avais donnés pour ta franchise ? | You told me it was an empty storeroom. Well, your empty storeroom came up yesterday and ate all my soup: forty-three bowls. Remember the fifty dollars I gave you for being honest?
 ? {$PROG=17} Tu m'avais dit que c'était un dépôt vide. Eh bien, ton dépôt vide m'a parlé pendant une heure, au fond de mon propre puits. Tu te souviens des cinquante dollars que je t'avais donnés pour ta franchise ? | You told me it was an empty storeroom. Well, your empty storeroom talked to me for an hour, from the bottom of my own well. Remember the fifty dollars I gave you for being honest?
-- neuf2 {iq 0; c>=100; caps -100; $DIT:=1; karma 5} Tiens, en voilà cent. Je te rembourse avec les intérêts. | Here, take a hundred. I'm paying you back with interest.
-- neuf2 {iq 0; $DIT:=1; karma -5} Il était vide quand je suis passé<^e>. | It was empty when I came by.
-= verite {$DIT:=1; $PORTE:=3; $PROG=10?1; caps 100; xp 300; karma 15}
+- neuf2 {iq 0; c>=100; caps -100; $DIT:=1; karma 5; rep DB 5} Tiens, en voilà cent. Je te rembourse avec les intérêts. | Here, take a hundred. I'm paying you back with interest.
+- neuf2 {iq 0; $DIT:=1; karma -5; rep DB -5} Il était vide quand je suis passé<^e>. | It was empty when I came by.
+= verite {$DIT:=1; $PORTE:=3; $PROG=10?1; caps 100; xp 300; karma 15; rep DB 15; rep AB -15}
 Il s'appuie contre le mur. "Ils nous étudient ? Tu veux dire que les rats, la génératrice, le petit Léo, tout ce qui nous est tombé dessus, c'était eux ?" Il se tait un long moment. "Et dis-moi, là-dessous... est-ce qu'ils ont l'eau chaude ?" | He leans against the wall. "They're studying us? You mean the rats, the generator, little Léo, everything that's happened to us, that was them?" He says nothing for a long while. "And tell me, down there... do they have hot water?"
 - loyer {} C'est tout l'effet que ça te fait ? | Is that all it does to you?
 - douches {} Oui. Ils ont même des douches. | Yes. They even have showers.
@@ -51,7 +51,7 @@ J'ai cent bouches à nourrir, et la colère, ça ne se mange pas. Par contre, ç
 Alors dis-leur que le village veut bien continuer, mais à nos conditions : on veut être payés, être prévenus, et ne plus avoir de rats. Firmin a déjà préparé une liste. Il demande du savon, des ampoules et une baignoire. | Then tell them the village is willing to go on, but on our terms: we want to be paid, to be told in advance, and no more rats. Firmin has already drawn up a list. He's asking for soap, light bulbs and a bathtub.
 - retour {iq 0} D'accord, je leur dirai tout ça. | All right, I'll tell them all that.
 - . {} J'y vais. Pour la baignoire, je ne promets rien. | I'm on my way. I can't promise anything about the bathtub.
-= mensonge {$DIT:=0; $PORTE:=3; caps 50; xp 100; karma -10}
+= mensonge {$DIT:=0; $PORTE:=3; caps 50; xp 100; karma -10; rep DB -10; rep AB 10}
 Vide ? C'est dommage pour le vin. Enfin, c'est peut-être aussi bien comme ça. Voilà cinquante dollars pour ta franchise. On va laisser la trappe fermée et ne plus jamais en parler, c'est comme ça qu'on règle les problèmes, ici. | Empty? That's a shame about the wine. Well, maybe it's just as well. Here's fifty dollars for your honesty. We'll leave the hatch shut and never speak of it again, that's how we solve problems around here.
 - retour {iq 0} C'est plus sage. | It's wiser.
 = bos
@@ -72,7 +72,7 @@ Tout est calme. Même très calme, quand j'y pense. Je ne sais pas ce que j'ai, 
 ? {$PROG=14} Ca ne bourdonne plus, là-dessous. On est descendus, et on a récupéré les ampoules, le savon et neuf baignoires. Personne au village n'a posé de question sur les anciens propriétaires. Et toi, je suppose que tu n'as rien à m'en dire non plus. | It doesn't hum anymore, down there. We went down, and we salvaged the light bulbs, the soap and nine bathtubs. Nobody in the village asked any questions about the previous owners. And you, I suppose you've got nothing to tell me about it either.
 - neuf2 {} Et à part ça, quoi de neuf ? | And apart from that, what's new?
 - . {} Au revoir, Basile. | Goodbye, Basile.
-= fiole {take %FIOLE 1; $DOSE!=5?6; xp 300; karma 15}
+= fiole {take %FIOLE 1; $DOSE!=5?6; xp 300; karma 15; rep DB 20}
 Quelqu'un t'a payé pour verser ça dans mon puits ? Et ça rend les gens contents de tout, tu dis ? ... Donne-moi cette fiole. On va la garder sous clé, et on ne s'en servira que pour les réunions du conseil. | Somebody paid you to pour that in my well? And it makes people happy with everything, you say? ... Give me that vial. We'll keep it under lock and key, and only use it for council meetings.
 - retour {iq 0} D'accord, mais avec modération. | All right, but in moderation.
 = voisins
@@ -137,7 +137,7 @@ Quoi d'autre ? Il s'en passe, des choses, dans ce village, pour un village où i
 - bos {$PORTE>=1; x(global_var($BOS) < 3 or global_var($BOS) == 6)} Qu'est-ce qu'ils font ici, ces types en armure ? | What are those fellows in armor doing here?
 - apres {$PROG>=10} Comment va le village, ces temps-ci ? | How's the village doing these days?
 - petition {$PETI=0} C'est quoi, cette feuille couverte de croix ? | What's this sheet covered with X's?
-- greve {&GREVE=1; x(global_var($PETI) >= 1 and global_var($PETI) <= 3); $PETI:=5; xp 900; karma 20} Ton puits ne coule plus ? | Your well's stopped running, hasn't it?
+- greve {&GREVE=1; x(global_var($PETI) >= 1 and global_var($PETI) <= 3); $PETI:=5; xp 900; karma 20; rep NC 20} Ton puits ne coule plus ? | Your well's stopped running, hasn't it?
 - copie {$PETI=2} Je rapporte la réponse des goules de Neuf-Cents. | I'm bringing back the answer from the ghouls of Nine Hundred.
 - partis {$PETI=3} Pour ta pétition : les goules sont parties. [Mentir.] | About your petition: the ghouls have left. [Lie.]
 - retour {} Tu me raconteras une autre fois. | You can tell me another time.
@@ -167,7 +167,7 @@ Mon grand-père a trouvé le boulon. Elles, elles ont construit tout ce qu'il y 
 = peaux
 Au début, on en demandait dix. Seulement, tes chasseurs ont dit oui tout de suite, sans discuter, alors on s'est dit qu'on n'avait pas demandé assez. L'année d'après, c'était vingt. | At first, we were asking for ten. Only, your hunters said yes right away, without haggling, so we figured we hadn't asked for enough. The next year, it was twenty.
 ~ peaux_ok/peaux_non 15 0 {} A partir d'aujourd'hui, ce sera de nouveau dix. Moi, je sais compter. | Starting today, it's going to be ten again. Me, I can count.
-- peaux_tais {mark 26; caps 100; karma -15} Donne-moi cent dollars, et je n'en parlerai pas aux chasseurs. | Give me a hundred dollars, and I won't mention it to the hunters.
+- peaux_tais {mark 26; caps 100; karma -15; rep DB -15} Donne-moi cent dollars, et je n'en parlerai pas aux chasseurs. | Give me a hundred dollars, and I won't mention it to the hunters.
 - peaux_faim {} On meurt de faim, là-haut. | We're starving, up there.
 = peaux_faim
 Ca, tes chasseurs ne me l'ont pas dit. Ils se tenaient bien droits, alors je n'ai pas posé la question, et j'ai compté mes peaux. Il se gratte la nuque. "Je crois que j'aurais préféré qu'ils se plaignent. Ici, quand quelqu'un se plaint, on sait au moins quoi lui répondre." | Your hunters never told me that. They were standing up very straight, so I didn't ask, and I counted my hides. He scratches the back of his neck. "I think I'd rather they'd complained. Around here, when somebody complains, at least we know what to say."
@@ -177,7 +177,7 @@ Ca, tes chasseurs ne me l'ont pas dit. Ils se tenaient bien droits, alors je n'a
 Je t'écoute. Mais doucement, hein, j'ai une usine à faire tourner. | I'm listening. But go easy, I've got a plant to run.
 ~ peaux_ok/peaux_non 15 0 {} A partir d'aujourd'hui, ce sera de nouveau dix. Moi, je sais compter. | Starting today, it's going to be ten again. Me, I can count.
 - retour {} Laisse. Ca ne remplira pas leurs assiettes. | Never mind. It won't fill their plates.
-= peaux_ok {mark 26; xp 300; karma 15}
+= peaux_ok {mark 26; xp 300; karma 15; rep DB 10}
 Dix ! ... Alors voilà, il y a maintenant à Arroyo quelqu'un qui sait compter. Tu te rends compte que c'est la fin du commerce ? Bon, d'accord, dix peaux. Mais surtout, ne leur apprends pas à lire. | Ten! ... So now there's somebody in Arroyo who can count. Do you realize that's the end of trade? Oh, all right, ten hides. But whatever you do, don't teach them to read.
 - retour {iq 0} C'est trop tard pour ça aussi. | It's too late for that too.
 = peaux_non
@@ -192,7 +192,7 @@ Voilà tes cent dollars. Et tu vois, tu viens de faire exactement comme tes chas
 Neuf-Cents est à l'ouest, derrière la montagne. On les a mises là pour ne pas les voir. Une fois sur place, ne touche à rien et ne mange rien. Enfin, si la tarte est aux pommes, rapporte-m'en quand même une part : je n'ai jamais vu de pomme. | Nine Hundred is to the west, behind the mountain. We put them there so we wouldn't have to see them. Once you're there, don't touch anything and don't eat anything. Well, if it's apple pie, do bring me back a slice: I've never seen an apple.
 - retour {iq 0} Quel courage, ce village. | What a brave village this is.
 - . {iq 0} Je te rapporterai une part. | I'll bring you back a slice.
-= copie {$PETI:=5; xp 600; karma 15}
+= copie {$PETI:=5; xp 600; karma 15; rep DB 10; rep NC 10}
 Elles l'ont corrigée ? "Quatre sur vingt, peut mieux faire" ? ... Attends, je connais cette écriture. C'est celle qu'il y a sur le mur de ma chambre, là où on marquait ma taille quand j'étais petit. C'est ELLE, la dame Dolorès ? Mais elle me donnait des bonbons ! ... Bon, on va s'excuser. Dis-moi, "excuses", ça prend un X ? | They corrected it? "Four out of twenty, could do better"? ... Wait, I know that handwriting. It's the one on my bedroom wall, where they used to mark my height when I was little. That's HER, old Miss Dolores? But she used to give me candy! ... All right, we'll apologize. Tell me, does "sorry" have an X in it?
 - neuf2 {iq 0} Va plutôt le lui demander. | Go and ask her yourself.
 = partis {$PETI:=4; xp 200}
@@ -275,7 +275,7 @@ Il recrache tout et il part en courant. On entend des cris, puis la pompe s'arr�
 - avance {$TROI=1; &POTSOU=1; &POTMOR=1; &AVANCE=0} Au Péage, un homme va mourir pour cent cinquante dollars. | At the Tollhouse, a man is going to die over a hundred and fifty dollars.
 - autour {} Il y a d'autres villages, dans le coin ? | Are there other villages around here?
 - pompe {$POMP=1} Tu sais qui a réparé la pompe du village ? | Do you know who fixed the village pump?
-= aveu {$AVEU:=2; xp 800; karma 20}
+= aveu {$AVEU:=2; xp 800; karma 20; rep DB 10}
 Iris fait un pas en avant. "C'est moi qui ai écrit que vous comptiez votre fils trois fois. C'est à cause de ça qu'ils l'ont choisi." Firmin pose son balai. "Vous aviez écrit combien de pages ?" "Neuf. C'est ce que j'ai fait de mieux dans ma vie." Il hoche la tête, lentement, puis il va ouvrir la porte. "Sortez de chez moi." | Iris takes a step forward. "I'm the one who wrote that you counted your son three times. That's why they chose him." Firmin puts down his broom. "How many pages did you write?" "Nine. It's the best thing I've done in my life." He nods slowly, then goes and opens the door. "Get out of my house."
 - . {} [Sortir.] | [Leave.]
 = aveu2 {$AVEU:=5}
@@ -289,7 +289,7 @@ Qu'elle revienne. Mais qu'elle apporte les neuf pages. Je veux savoir ce qu'une 
 = balai {&BALAI=0?1}
 Alors elle ne viendra pas balayer. ... Je lui avais acheté un balai, tu sais. Laisse-le dehors, contre la porte. Le vent souffle de gauche à droite, à cette saison. Il s'en chargera. | Then she won't be coming to sweep. ... I'd bought her a broom, you know. Leave it outside, against the door. The wind blows from left to right this time of year. It'll see to it.
 - . {} [Laisser le balai dehors.] | [Leave the broom outside.]
-= pages {$AVEU:=6; xp 1000; karma 10}
+= pages {$AVEU:=6; xp 1000; karma 10; rep DB 5}
 Iris lit à voix haute, et Firmin écoute, appuyé sur son balai à l'envers. A la page quatre, il l'arrête. "Non, là, c'est faux. Je ne le compte pas trois fois. Je le compte jusqu'à ce qu'il rie." Elle sort son crayon. "Est-ce que je peux corriger ?" Il réfléchit un moment. "Et en bas, on vous laissait corriger ?" | Iris reads out loud, and Firmin listens, leaning on his broom, which he's holding upside down. On page four, he stops her. "No, that part's wrong. I don't count him three times. I count him until he laughs." She takes out her pencil. "May I correct it?" He thinks for a moment. "And down there, did they let you correct things?"
 - pages2 {} Alors, Firmin, qu'est-ce que tu en dis ? | Well, Firmin, what do you say?
 = pages2
@@ -351,7 +351,7 @@ Ils ont rendu ma grand-mère malade, juste pour voir si je me mettrais à voler 
 ? {x(global_var(515) == 4 and global_var($JOS) != 3)} Salut. Tu sais que l'eau est à deux dollars le seau, maintenant ? Moi, j'en gagne trois par jour. Ma grand-mère tousse, et ça donne soif, de tousser. Alors quand ça me prend aussi, je me retiens, pour qu'il lui en reste un peu plus. | Hey. Did you know water's two dollars a bucket now? I make three a day. My grandmother coughs, and coughing makes you thirsty. So when I get thirsty too, I hold off, so there's a little more left for her.
 +Josette
 %
-= remede {take %REMEDE 1; $JOS:=3; xp 350; karma 25}
+= remede {take %REMEDE 1; $JOS:=3; xp 350; karma 25; rep DB 15}
 Elle boit tout d'un trait. "Oh ! On dirait de la menthe... avec quelque chose d'amer derrière, comme quand on s'excuse." Puis elle respire à fond, une fois, deux fois, et elle pose la main sur sa poitrine. "Ca alors. J'avais oublié que l'air allait jusqu'en bas." | She drinks it all in one go. "Oh! It tastes like mint... with something bitter behind it, like when you apologize." Then she takes a deep breath, once, twice, and lays her hand on her chest. "Well, I never. I'd forgotten that air went all the way down."
 - retour {iq 0} Respirez, Josette. Respirez. | Breathe, Josette. Just breathe.
 + accueil,retour

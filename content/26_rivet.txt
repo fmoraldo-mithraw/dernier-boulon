@@ -47,7 +47,7 @@ La roue est voilée : elle laisse une marque plus creuse tous les trois pas, et 
 Un torchon ? Et la botte, elle était cirée ? Il n'attend pas la réponse. "Dans la région, il n'y a que moi qui cire les bottes des morts." Il se tourne vers la rue, et il renifle malgré lui. "Vous sentez comme ça sent bon ? C'est l'heure du repas." | A rag? And the boot, was it polished? He doesn't wait for the answer. "Around here, I'm the only one who polishes dead men's boots." He turns toward the street, and sniffs in spite of himself. "You smell how good that smells? It's time to eat."
 - trouve {} Vos morts sont chez Bertille, en brochettes. | Your dead are at Bertille's. On a stick.
 - . {} N'allez pas manger là-bas aujourd'hui. | Don't go eating there today.
-= trouve {$IGUA:=3; caps 150; xp 500; karma 10}
+= trouve {$IGUA:=3; caps 150; xp 500; karma 10; rep RI 15}
 Il s'assied au bord d'un trou. "Mais j'y mange tous les midis... Quand Raymond était encore en vie, il me disait toujours : Anselme, un jour, tu finiras par me digérer." Il compte tes cent cinquante dollars, puis il les recompte, pour gagner du temps. "C'est vrai que je l'avais trouvé un peu sec." | He sits down on the edge of a hole. "But I eat there every noon... When Raymond was still alive, he always told me: Anselme, some day you'll end up digesting me." He counts out your hundred and fifty dollars, then counts them again, to buy time. "It's true I'd found him a little dry."
 - retour {iq 0} Toutes mes condoléances. | My condolences.
 - trouve2 {} Vous comptez faire quoi, maintenant ? | What are you going to do now?
@@ -130,8 +130,8 @@ C'est parce que c'est une bête très discrète. | That's because they're very s
 - retour {} Surtout une fois sur un bâton. | Especially once they're on a stick.
 = accuse
 Elle retourne une brochette. "Et alors ? Quand ils étaient vivants, ils se plaignaient d'avoir faim. Maintenant qu'ils sont morts, ils nourrissent toute la rue. Raymond, il avait jamais rendu service à personne, et là, il a fait douze repas. Et tu voudrais que j'aie honte ? Goûte, avant de répondre." | She turns a skewer over. "So what? When they were alive, they complained about being hungry. Now they're dead, they feed the whole street. Raymond never did anybody a good turn in his life, and there he goes and makes twelve meals. And you want me to be ashamed? Taste it before you answer."
-- gecko {&GECKOS=1; $IGUA:=5; &GECKOB:=1; xp 700; karma 25} Le Tribut peut te livrer vingt geckos par mois, contre des clous et une chaise. | Tribute can deliver you twenty geckos a month, for some nails and a chair.
-- part {$IGUA:=4; caps 300; xp 200; karma -30} Donne-moi trois cents dollars, et je n'ai rien vu. | Give me three hundred dollars, and I didn't see a thing.
+- gecko {&GECKOS=1; $IGUA:=5; &GECKOB:=1; xp 700; karma 25; rep RI 15; rep TR 15} Le Tribut peut te livrer vingt geckos par mois, contre des clous et une chaise. | Tribute can deliver you twenty geckos a month, for some nails and a chair.
+- part {$IGUA:=4; caps 300; xp 200; karma -30; rep RI -25} Donne-moi trois cents dollars, et je n'ai rien vu. | Give me three hundred dollars, and I didn't see a thing.
 ~ rat_ok/rat_non 14 -10 {$RATS<1} Et si tu servais du rat ? C'est gratuit, et ça n'a pas de famille. | What about serving rat? It's free, and it's got no next of kin.
 ~ rat_ok/rat_non 14 -10 {$RATS=1} L'usine est pleine de rats. Ils sont gratuits, et ils n'ont pas de famille. | The factory's full of rats. They're free, and they've got no next of kin.
 ~ rat_ok/rat_non 14 -10 {$RATS>=2} L'usine est pleine de rats morts. Ils sont gratuits, et ils n'ont plus de famille. | The factory's full of dead rats. They're free, and they've got no next of kin left.
@@ -140,7 +140,7 @@ Elle retourne une brochette. "Et alors ? Quand ils étaient vivants, ils se plai
 Ah, voilà quelqu'un de pratique ! Tiens, le compte y est. Et si jamais il t'arrive malheur un jour, t'inquiète pas : tu seras pas gâché<^e>. | Ah, now there's somebody practical! Here, it's all there. And if something bad ever happens to you, don't you worry: you won't go to waste.
 - retour {iq 0} Ca me touche beaucoup. | I'm very touched.
 - . {} Je mangerai ailleurs, si ça ne te fait rien. | I'll eat somewhere else, if you don't mind.
-= rat_ok {$IGUA:=5; xp 600; karma 20}
+= rat_ok {$IGUA:=5; xp 600; karma 20; rep RI 10}
 Tu veux que je serve du rat, et que j'écrive "iguane" ? Mais c'est malhonnête ! ... Remarque, je garde mes vingt dollars, et la viande arrive toute seule en trottant. Bon, d'accord. Mais les gens ont droit à la vérité : je leur dirai que c'est du chien. | You want me to serve rat, and write "iguana"? But that's dishonest! ... Mind you, I keep my twenty dollars, and the meat trots in all by itself. Well, all right. But people have a right to the truth: I'll tell them it's dog.
 ? {$RATS>=2} Tu veux que je serve du rat, et que j'écrive "iguane" ? Mais c'est malhonnête ! ... Remarque, je garde mes vingt dollars, et personne viendra me réclamer la viande. Bon, d'accord. Mais les gens ont droit à la vérité : je leur dirai que c'est du chien. | You want me to serve rat, and write "iguana"? But that's dishonest! ... Mind you, I keep my twenty dollars, and nobody's going to come asking for the meat. Well, all right. But people have a right to the truth: I'll tell them it's dog.
 - retour {iq 0} Ton honnêteté te perdra. | That honesty will be the ruin of you.
@@ -200,7 +200,7 @@ Moi ? Mais pas du tout ! C'est la rue qui le veut, la rue a voté. Nous avons r�
 Du mal ? Il paie son loyer trois fois le prix, il répare nos toits sans qu'on le lui demande, et il ne mange presque rien. Vous trouvez ça normal, vous ? C'est bien la preuve qu'il a quelque chose à se reprocher. | Harm? He pays his rent three times over, he fixes our roofs without being asked, and he hardly eats a thing. Do you find that normal? If that's not proof he's got something on his conscience, I don't know what is.
 - retour {} C'est imparable. | There's no arguing with that.
 - loyer2 {} Et qui encaisse le triple du loyer ? | And who pockets the triple rent?
-= eclaire {$GOUL:=4; caps 100; xp 500; karma 20}
+= eclaire {$GOUL:=4; caps 100; xp 500; karma 20; rep RI 15}
 Eclairée... Mais c'est vrai, ça ! Si on le met au carrefour, on n'a plus de voleurs, et plus de geckos non plus. Et on pourrait faire payer ceux d'en face ! Bon, qu'il reste, le pauvre homme. On n'est pas des sauvages. On va juste lui augmenter un peu son loyer. Et voilà vos cent dollars, puisque vous lui avez parlé. | Lighting... Well, that's true! If we put him at the crossroads, no more thieves, and no more geckos either. And we could charge the folks across the way! All right, let the poor man stay. We're not savages. We'll just put his rent up a little. And here's your hundred dollars, seeing as you did talk to him.
 - retour {iq 0} C'est très humain de votre part. | That's very human of you.
 - eclaire2 {} Et si on lui demandait son avis ? | What if somebody asked him what he thinks?
@@ -281,7 +281,7 @@ L'Abri 13 ! C'était un de mes collègues qui vendait celui-là. Il avait mille 
 = voisins
 Ca fait cent soixante ans que j'entends ça. D'habitude, je ne dis rien, j'attends, et c'est toujours eux qui finissent par partir. Les pieds devant, mais ils partent. Qu'est-ce qu'ils me reprochent, cette fois ? | I've been hearing that for a hundred and sixty years. Usually I don't say anything, I wait, and they're always the ones who leave in the end. Feet first, but they leave. What have they got against me this time?
 - compris {$GOUL:=2} C'est parce que vous brillez la nuit. | It's because you glow at night.
-- chasse {$GOUL:=3; caps 100; xp 200; karma -20; vanish1} Ils me paient pour vous faire partir. Prenez votre valise. | They're paying me to make you leave. Pack your suitcase.
+- chasse {$GOUL:=3; caps 100; xp 200; karma -20; rep RI 5; rep NC -15; vanish1} Ils me paient pour vous faire partir. Prenez votre valise. | They're paying me to make you leave. Pack your suitcase.
 - . {} Oubliez ce que je viens de dire. | Forget what I just said.
 = compris
 Ah oui, c'est vrai. Mon médecin disait que ça venait du foie, et puis mon médecin est tombé en poussière... Pourtant, je ne coûte rien, je ne dors jamais, et on me voit de très loin. Il doit bien y avoir quelqu'un dans cette rue que ça arrangerait. | Ah yes, that's true. My doctor said it came from the liver, and then my doctor crumbled to dust... And yet I cost nothing, I never sleep, and you can see me from very far away. There must be somebody on this street who could use that.
@@ -291,7 +291,7 @@ Ah oui, c'est vrai. Mon médecin disait que ça venait du foie, et puis mon méd
 Il ferme sa serviette sans se fâcher. "On m'a dit qu'à Gecko, personne ne faisait de remarques sur les oreilles des autres. Tenez, voilà vos cent dollars. La rue me les avait demandés d'avance, pour une collecte." En partant, il te laisse une brochure. Sur la couverture, une famille sourit. | He closes his briefcase without getting angry. "I'm told that in Gecko nobody makes remarks about other people's ears. Here, take your hundred dollars. The street had asked me for them in advance, for a collection." As he leaves, he gives you a brochure. On the cover, a family is smiling.
 - . {} Bonne route. | Safe travels.
 - . {} [Garder la brochure et ne rien répondre.] | [Keep the brochure and say nothing.]
-= clients {$GOUL:=5; xp 500; karma 10; vanish1}
+= clients {$GOUL:=5; xp 500; karma 10; rep NC 10; vanish1}
 Sa main se met à trembler, et il doit la remettre en place. "Vivants ? Tous ? Et ils ont... gardé leur reçu ?" Il regarde vers la montagne. "Ca fait cent soixante ans que je n'ose pas y aller. Je leur dois neuf cents lits." Il se recoiffe, et il prend sa serviette. "Mais un bon vendeur assure toujours le suivi." | His hand starts to shake, and he has to put it back in place. "Alive? All of them? And they... kept their receipts?" He looks toward the mountain. "For a hundred and sixty years I haven't dared go there. I owe them nine hundred beds." He combs his hair and picks up his briefcase. "But a good salesman always follows up."
 - . {} Mettez une écharpe, il fait froid là-haut. | Wear a scarf, it's cold up there.
 - . {} Je crois qu'ils seront contents de vous voir. | I think they'll be glad to see you.

@@ -1,0 +1,28 @@
+@ BODISQU | Coffre de l'épreuve | Trial chest | ... | ... | none | Coffre | Chest
+! Un coffre militaire soudé à une plaque d'acier. Dessus, au pochoir : "Confrérie de l'Acier. Epreuve d'entrée. Bonne chance." | A military chest welded to a steel plate. Stenciled on top: "Brotherhood of Steel. Entrance trial. Good luck."
+* ouvert {&COFOUV=1}
+* bloque {x((game_time / 864000) == &COFJOU)}
+* accueil
+= accueil
+Le coffre est fermé par un cadran à deux chiffres. Une petite plaque pose une question : "COMBIEN NE SONT JAMAIS PARTIS ?" Sous le couvercle, tu aperçois un fil, et une bonbonne au bout du fil. | The chest is locked with a two-digit dial. A small plate asks a question: "HOW MANY NEVER LEFT?" Under the lid you can see a wire, and a gas bottle at the end of the wire.
+- faux {} [Composer 18.] | [Dial 18.]
+- faux {} [Composer 60.] | [Dial 60.]
+- juste {} [Composer 61.] | [Dial 61.]
+- faux {} [Composer 62.] | [Dial 62.]
+~ desarme/faux 11 -50 {} [Couper le fil sans rien composer.] | [Cut the wire without dialing anything.]
+- . {} [Aller compter d'abord.] | [Go and count first.]
+= faux {x&COFJOU:=today; hurt 25}
+Le cadran revient à zéro, et la bonbonne siffle. Tu recules en toussant, les yeux en feu. Sur le côté du coffre, d'autres candidats ont gravé des nombres, et ils les ont tous barrés. Le mécanisme ne se réarmera que demain. | The dial goes back to zero and the bottle hisses. You back away coughing, your eyes on fire. On the side of the chest, other candidates have scratched numbers, and every one of them is crossed out. The mechanism won't reset until tomorrow.
+- . {iq 0} [Respirer dehors.] | [Get some air outside.]
+= juste {&COFOUV:=1; &EPREUV<2?2; area $A_NC; xp 600}
+Dix-huit pierres, une par famille, et soixante et un morts dessous. Le cadran s'arrête avec un déclic presque poli, et le couvercle se soulève. A l'intérieur, il n'y a pas de disque. Il y a un papier plié en quatre : "Désolé pour le suivant. Je l'ai échangé contre trois bières, au Bicentenaire, à Neuf-Cents. Elles étaient bonnes." | Eighteen stones, one for each family, and sixty-one dead beneath them. The dial stops with an almost polite click, and the lid lifts. There is no disk inside. There is a piece of paper folded in four: "Sorry to whoever's next. I swapped it for three beers at the Bicentennial, in Nine Hundred. They were good."
+- . {iq 0} Trois bières. | Three beers.
+= desarme {&COFOUV:=1; &EPREUV<2?2; area $A_NC; xp 600}
+Le fil cède sans bruit, et la bonbonne reste muette. Tu ouvres. Il n'y a pas de disque, seulement un papier plié en quatre : "Désolé pour le suivant. Je l'ai échangé contre trois bières, au Bicentenaire, à Neuf-Cents. Elles étaient bonnes." | The wire gives without a sound, and the bottle stays silent. You open the lid. There is no disk, only a piece of paper folded in four: "Sorry to whoever's next. I swapped it for three beers at the Bicentennial, in Nine Hundred. They were good."
+- . {iq 0} Trois bières. | Three beers.
+= bloque
+Le cadran est bloqué, et l'air pique encore le nez. Il faudra revenir demain, avec un meilleur nombre. | The dial is locked, and the air still stings your nose. You'll have to come back tomorrow, with a better number.
+- . {iq 0} [Laisser.] | [Leave it.]
+= ouvert
+Le coffre est vide, à part le papier : "Trois bières, au Bicentenaire, à Neuf-Cents." | The chest is empty, except for the paper: "Three beers, at the Bicentennial, in Nine Hundred."
+- . {iq 0} [Refermer.] | [Close it.]

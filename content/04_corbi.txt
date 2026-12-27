@@ -64,7 +64,7 @@ Je préfère dire que nous les accompagnons. Avant, ces gens-là se seraient bat
 La voilà. Vous la videz dans le puits, au milieu du village, et surtout pas dans votre gourde : j'ai un capteur au fond, il me dira ce que vous en avez fait. Votre prédécesseur en a bu une gorgée en route, et après ça, il a trouvé que tout allait bien. Même quand il est arrivé au bord du ravin. | Here it is. You empty it into the well, in the middle of the village, and most definitely not into your flask: I have a sensor at the bottom, it'll tell me what you did with it. Your predecessor drank a sip on the way, and after that he felt that everything was fine. Even when he got to the edge of the ravine.
 - retour {iq 0} Je ferai attention aux ravins. | I'll watch out for ravines.
 - . {} J'y vais. | I'm on my way.
-= fait {$DOSE:=4; caps 300; xp 300; karma -30}
+= fait {$DOSE:=4; caps 300; xp 300; karma -30; rep DB -50; rep AB 20}
 C'est merveilleux ! Voilà vos trois cents dollars, vous les avez bien gagnés. Et si jamais vous avez des remords, dites-le-moi : il me reste un fond de fiole. | That's marvelous! Here are your three hundred dollars, you've earned them. And if you should ever feel any remorse, just tell me: I have a few drops left at the bottom of a vial.
 - retour {iq 0} Ca ira, merci. | I'll be all right, thanks.
 - fait_dose {iq 0} Et moi, j'en ai bu, au village ? | Did I drink any of it, in the village?
@@ -72,7 +72,7 @@ C'est merveilleux ! Voilà vos trois cents dollars, vous les avez bien gagnés. 
 Forcément, puisque tout le monde boit au puits. Il te regarde de plus près, très intéressé. "Et vous êtes quand même descendu<^e> jusqu'ici pour demander du travail et poser des questions. Vous réagissez très mal au traitement. Vous permettez que je le note ?" | You must have, since everybody drinks from the well. He takes a closer look at you, very interested. "And yet you came all the way down here to ask for work and pose questions. You respond very badly to the treatment. Do you mind if I write that down?"
 - retour {} Notez, notez. | Write away.
 - . {} A partir d'aujourd'hui, je bois du Nuka-Cola. | From now on, I'm drinking Nuka-Cola.
-= menti {$DOSE:=4; caps 300; xp 350; karma 10}
+= menti {$DOSE:=4; caps 300; xp 350; karma 10; rep DB 10}
 C'est merveilleux ! Mes capteurs n'indiquent aucun effet pour le moment. Remarquez, ils n'ont jamais rien indiqué du tout, alors je ne vais pas m'inquiéter pour ça. Voilà vos trois cents dollars. | That's marvelous! My sensors show no effect for the moment. Mind you, they've never shown anything at all, so I'm not going to worry about it. Here are your three hundred dollars.
 ? {&CAPTEU=1} C'est merveilleux ! Le capteur du puits clignote en vert depuis ce matin. Il n'a jamais été vert, je ne savais même pas qu'il en était capable. Vous avez dû verser avec beaucoup de coeur. Voilà vos trois cents dollars. | That's marvelous! The sensor in the well has been blinking green since this morning. It has never been green, I didn't even know it could do that. You must have poured with real feeling. Here are your three hundred dollars.
 - retour {iq 0} C'est beau, la science. | Science is beautiful.
@@ -84,7 +84,7 @@ C'est curieux, parce que le capteur du puits me dit que non. Et puis, votre poch
 Un problème ? Dans mes courbes à moi ? Eh bien, montrez-moi ça. Mais je vous préviens, le dernier statisticien qui m'a fait une remarque est reparti en pleurant. | A problem? In my own curves? Well, show me. But I warn you, the last statistician who made a comment to me left in tears.
 - science2 {} Vos deux groupes, le traité et le témoin, boivent au même puits. | Your two groups, the treated one and the control, drink from the same well.
 - retour {} Non, rien. J'ai dû mal lire. | No, never mind. I must have misread.
-= science2 {$DOSE:=5; xp 750; karma 20}
+= science2 {$DOSE:=5; xp 750; karma 20; rep AB 10; rep DB 10}
 "Le même puits... Alors mes quarante-deux articles ne valent rien !" Il s'assoit par terre, au milieu des fioles. "J'arrête tout. Je veux bien empoisonner des gens pour la science, mais pas pour des résultats impubliables. Il y a des limites." | "The same well... Then my forty-two papers are worthless!" He sits down on the floor, among the vials. "I'm stopping everything. I'm willing to poison people for science, but not for unpublishable results. There are limits."
 - retour {iq 0} Empoisonner un village, d'accord, mais mal compter, jamais. C'est noté. | Poisoning a village is fine, but bad math is where you draw the line. Noted.
 - . {iq 0} Remettez-vous, docteur. Le village, lui, va déjà mieux. | Get a hold of yourself, doctor. The village is doing better already.
