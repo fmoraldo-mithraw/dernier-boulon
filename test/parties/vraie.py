@@ -16,12 +16,14 @@ for r,ds,fs in os.walk(D):
 subprocess.run(['python3',R+'/tools/mkdat.py',B+'/data',B+'/patch000.dat','proto'],check=True)
 S=max(glob.glob(D+'/SAVEGAME/SLOT*/SAVE.DAT'),key=os.path.getmtime) if 'SLOT' not in os.environ else D+'/SAVEGAME/SLOT'+os.environ['SLOT']+'/SAVE.DAT'
 print('sauvegarde',S); shutil.copytree(os.path.dirname(S),B+'/data/SAVEGAME/SLOT01',dirs_exist_ok=True)
+T=B+'/data/SAVEGAME/SLOT01/PEAGE.SAV'
+if os.path.exists(T): subprocess.run(['python3',R+'/tools/toit_peage.py',T,T])
 new(); n=len(log()); cmd('load 1',wait=4); key('Return'); time.sleep(12); cmd('where','hp',wait=1); print(log()[n:][-600:]); shot('v0'); check('load rc 1' in log()[n:] and 'lvl 1\n' not in log()[n:],'la sauvegarde se charge')
 def there(m,x,y,name,s,e=0):
     go(m,x,y,e); shot(s); f=[p for p in folk(e) if name in p[0]]; print('  ',name,f); check(any(not p[3] and not p[4] for p in f),name+' est la')
 def thing(x,y,pid,what,e=0): n=len(log()); cmd('use %d %d %d'%(h(x,y),e,33554432+pid),wait=.6); check('nothing' not in log()[n:],what)
-go(178,84,112,0); shot('p1'); thing(79,108,896,'le poteau du Peage'); thing(79,110,897,'la corde de Fulbert'); thing(85,98,653,'la barriere'); thing(93,95,597,'la guerite'); close()
-there(178,92,108,'Sidonie','v1'); meet('Sidonie',0); shot('v1b'); leave()
+go(178,98,72,0); shot('p0'); go(175,127,89,0); shot('k1'); go(178,84,112,0); shot('p1'); thing(79,108,896,'le poteau du Peage'); thing(79,110,897,'la corde de Fulbert'); thing(85,98,653,'la barriere'); thing(93,95,597,'la guerite'); close()
+go(179,123,114,0); shot('b1'); cmd('who 0',wait=1); print([q for q in folk(0) if 108<=q[1]<=126 and 108<=q[2]<=124]); there(178,92,108,'Sidonie','v1'); meet('Sidonie',0); shot('v1b'); leave()
 go(176,98,103,0); shot('v2')
 there(186,112,92,'Blandine','v3'); meet('Blandine',0); shot('v3b'); leave()
 there(173,74,110,'Ferdinand','v4')

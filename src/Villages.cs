@@ -36,6 +36,8 @@ public static class Villages {
 
  public static Town Tollhouse(){ var t=Ground("PEAGE.MAP",47,56,103,new[]{(70,60,3),(140,70,3),(150,130,3),(62,132,2)},new[]{("Tent, DESERT7 2",90,80),("Tent, DESERT5",78,76),("Junk, DESERT7",126,86),("Corral, DESERT6",96,140),("Tent, DESRT10 1",104,66),("Tent, DESERT4",118,62),("Tent, DESRT10 4",94,60),("Junk, COAST9",136,78),("Shed, DESRT11 1",84,124)},true);
   House(t,"ware",96,112,112,126,102,112); t.S(2313,104,115); t.S(39,104,117); t.S(5,99,114); t.S(222,109,114); t.S(396,98,122); t.Put(0,188,110,118); t.Put(0,197,107,113); t.S(4,102,121); t.S(663,101,122);
+  // Two of these tents overlapped: the walls of the second went when the first was laid, its roof stayed in the air (Fabien). The slabs of the first are those of the same tent at the Funfair.
+  for(int y=64;y<=74;y+=2) for(int x=90;x<=106;x+=2) if(y>64||x<=96){ int i=Sq(x,y); t.M.Tiles[0][i]=t.M.Tiles[0][i]&0xFFFF|0x10000; }
   // the barrier across the road
   for(int y=92;y<=113;y++) if(y<101||y>104) t.Put(3,y%2==0?144:145,84,y); t.S(1,85,100); t.S(1,85,106); t.S(398,83,99); t.S(396,83,107); t.S(286,82,98); t.S(323,72,92); t.S(326,120,100);
   t.S(612,92,92,0,false); t.S(401,95,88); t.S(402,97,90); t.S(178,99,88); Board=t.S(596,88,98); t.S(141,98,107);   // the post, for the third reminder

@@ -60,6 +60,14 @@ public static partial class Prog { static int Far(int a,int b){ int dx=Math.Abs(
   // town caches cartes... [seuil] : ceux qui ont un dialogue (et les cases ou un script pose quelqu'un) caches par un mur
   // town invisibles cartes... : les personnages que le jeu ne dessinera pas (leur dessin ne sait pas tenir leur arme)
   case "invisibles": foreach(string f in a.Skip(1)) Make.Ghosts(T.Map(f+".MAP"),f); break;
+  // town grille CARTE etage x y [rayon] : les cases autour d'un point : # bloquee, P quelqu'un, . accessible, ? hors d'atteinte (les gens comptent comme des obstacles, les portes sont ouvertes)
+  case "grille": Make.Plan(T.Map(a[1]+".MAP"),int.Parse(a[2]),int.Parse(a[3]),int.Parse(a[4]),a.Length>5?int.Parse(a[5]):8); break;
+  // town abords cartes... : ceux a qui on parle et que le joueur ne peut pas approcher, les passants comptant comme des obstacles
+  case "abords": foreach(string f in a.Skip(1)) Make.Around(T.Map(f+".MAP"),f); break;
+  // town toits cartes... : les morceaux de toit d'un seul tenant, et les murs qu'ils ont autour d'eux (peu de murs : un toit orphelin)
+  case "toits": foreach(string f in a.Skip(1)) Make.Roofs(T.Map(f+".MAP"),f); break;
+  // town dalles CARTE x0 x1 y0 y1 : le numero de toit de chaque dalle
+  case "dalles": { var m=T.Map(a[1]+".MAP"); for(int y=int.Parse(a[4]);y<=int.Parse(a[5]);y+=2){ Console.Write(y+": "); for(int x=int.Parse(a[2]);x<=int.Parse(a[3]);x+=2) Console.Write(((m.Tiles[0][BuildingGeometry.SquareOf(x,y)]>>16)&0xFFF).ToString().PadLeft(5)); Console.WriteLine(); } break; }
   case "caches": { int least=a.Length>2&&int.TryParse(a[^1],out int z2)?z2:30; foreach(string f in a.Skip(1).Where(f=>!int.TryParse(f,out _))) Make.Unseen(f,least); break; }
   // town trous : les places de scenery.lst dont le jeu n'a pas le dessin et qu'aucun prototype n'emploie (art/signs/f + la place)
   case "trous": { var l=ProtoDatabase.SplitLines(T.Vfs.ReadFile("art/scenery/scenery.lst")); var taken=T.Db.Catalog.Where(q=>q.Pid>>24==2).Select(q=>T.Db.TryGet(q.Pid,out var z)?z.Fid&0xffffff:-1).ToHashSet(); for(int i=0;i<l.Length;i++){ string n=l[i].Split(',',' ',';','\t')[0].Trim(); if(n.Length>0&&!taken.Contains(i)) Console.WriteLine(i+" "+n+" "+(T.Vfs.ReadFile("art/scenery/"+n)==null?"absent":"dessin present")); } break; }
