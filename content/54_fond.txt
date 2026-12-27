@@ -1,16 +1,21 @@
-@ BOFICHE | Registre de l'étage | Floor register | ... | ... | none | Registre | Register
-! Un registre épais, posé bien droit sur une table d'acier. | A thick register, set very straight on a steel table.
+@ BOFICHE | Registre du niveau 4 | Level 4 register | ... | ... | none | Registre | Register
+! Un écran scellé dans le mur. L'image a jauni, mais il compte encore. | A screen sealed into the wall. The picture has turned yellow, but it's still counting.
 * accueil
 = accueil
-"Niveau 4. Occupants prévus : 957. Occupants présents : 957. Il n'y a pas eu de départs. Il n'y a pas eu d'arrivées. Les quarante-trois du dessus ne savent pas. C'est tout l'intérêt." En bas de chaque page, le même tampon : "Lu." | "Level 4. Occupants expected: 957. Occupants present: 957. There have been no departures. There have been no arrivals. The forty-three upstairs do not know. That is the whole point." At the bottom of every page, the same stamp: "Read."
-- suite {} [Lire la dernière page.] | [Read the last page.]
-- . {} [Refermer.] | [Close it.]
+"ABRI 47-B. NIVEAU 4, QUARTIERS. OCCUPANTS PREVUS : 957. OCCUPANTS PRESENTS : 957. DEPARTS : 0. ARRIVEES : 0. LES 43 DU DESSUS NE SAVENT PAS QUE VOUS ETES LA. C'EST TOUT L'INTERET." | "VAULT 47-B. LEVEL 4, LIVING QUARTERS. OCCUPANTS EXPECTED: 957. OCCUPANTS PRESENT: 957. DEPARTURES: 0. ARRIVALS: 0. THE 43 UPSTAIRS DO NOT KNOW YOU ARE HERE. THAT IS THE WHOLE POINT."
+- pourquoi {} [Lire : "Pourquoi suis-je ici ?"] | [Read: "Why am I here?"]
+- suite {} [Lire la dernière entrée.] | [Read the last entry.]
+- . {} [Eteindre l'écran.] | [Turn off the screen.]
+= pourquoi
+"FELICITATIONS. VOUS TRAVAILLIEZ AU SIEGE DE VAULT-TEC, ET VOUS AVEZ ETE CHOISI POUR SURVIVRE. L'ABRI 47 OBSERVERA LE MONDE. IL FAUT DONC QUE QUELQU'UN OBSERVE L'ABRI 47. CHAQUE SOIR, VOUS ECRIREZ CE QUE VOUS AVEZ VU. N'ESSAYEZ PAS DE MONTER : ILS CROIENT QUE VOTRE BOUTON EST CASSE." | "CONGRATULATIONS. YOU WORKED AT VAULT-TEC HEADQUARTERS, AND YOU HAVE BEEN CHOSEN TO SURVIVE. VAULT 47 WILL OBSERVE THE WORLD. SOMEBODY MUST THEREFORE OBSERVE VAULT 47. EVERY EVENING, YOU WILL WRITE DOWN WHAT YOU SAW. DO NOT TRY TO GO UP: THEY BELIEVE YOUR BUTTON IS BROKEN."
+- accueil {iq 0} [Revenir.] | [Go back.]
 = suite
-L'écriture tremble. "Ils ne dorment plus. Ils se lèvent quand l'ascenseur bouge, parce que c'était l'heure de la soupe. Le chef de dortoir a encore la clé de la plate-forme. Il brille. On ne lui a pas demandé pourquoi." | The handwriting is shaky. "They don't sleep anymore. They get up when the lift moves, because that used to mean soup. The dormitory chief still has the key to the platform. He glows. Nobody asked him why."
+Elle a été tapée avec un seul doigt. "ils ne dorment plus. ils se levent quand l'ascenseur bouge, parce que c'etait l'heure de la soupe. le chef de dortoir a garde la cle de l'ascenseur. il brille. on ne lui a pas demande pourquoi." | It was typed with a single finger. "they dont sleep anymore. they get up when the lift moves, because that used to mean soup. the dormitory chief kept the key to the lift. he glows. nobody asked him why."
+- accueil {iq 0} [Revenir.] | [Go back.]
 - . {iq 0} [Regarder derrière toi.] | [Look behind you.]
 
 @ BOPUPIT | Pupitre des archives | Archive lectern | ERREUR. | ERROR. | none | Pupitre | Lectern
-! Un pupitre, au bout d'une rangée d'étagères. Un tube pneumatique en sort, et il aspire encore. | A lectern at the end of a row of shelves. A pneumatic tube comes out of it, and it is still sucking in air.
+! Un poste d'archives, devant une vitre brisée. Un tube pneumatique en sort, et il aspire encore. | An archive station, in front of a broken window. A pneumatic tube comes out of it, and it is still sucking in air.
 * ouvert {&FONDB=1}
 * bloque {x((game_time / 864000) == &PUPJOU)}
 * accueil
@@ -22,7 +27,7 @@ L'écriture tremble. "Ils ne dorment plus. Ils se lèvent quand l'ascenseur boug
 ~ juste/faux 12 -60 {} [Forcer la requête.] | [Force the request.]
 - . {} [T'éloigner.] | [Step away.]
 = juste {&FONDB:=1; xp 1000}
-Le tube crache un cylindre tiède. "Jour 60 211. Sujet nouveau. Venu à pied. A parlé à tout le monde, a ouvert toutes les portes, a promis de revenir. Remarque : c'est la première fois que quelqu'un a l'air de lire, lui aussi." Au fond, la plate-forme s'allume. | The tube spits out a warm cylinder. "Day 60,211. New subject. Came on foot. Talked to everybody, opened every door, promised to come back. Note: this is the first time somebody seems to be reading too." At the far end, the platform lights up.
+Le tube crache un cylindre tiède. "Jour 60 211. Sujet nouveau. Venu à pied. A parlé à tout le monde, a ouvert toutes les portes, a promis de revenir. Remarque : c'est la première fois que quelqu'un a l'air de lire, lui aussi." A l'autre bout de l'étage, l'ascenseur sonne. | The tube spits out a warm cylinder. "Day 60,211. New subject. Came on foot. Talked to everybody, opened every door, promised to come back. Note: this is the first time somebody seems to be reading too." At the other end of the floor, the lift rings.
 - . {iq 0} [Garder le rapport.] | [Keep the report.]
 = faux {x&PUPJOU:=today; hurt 20}
 "CE RAPPORT N'EST PAS A VOUS." Le pupitre te mord la main avec beaucoup de correction. "REFLECHISSEZ JUSQU'A DEMAIN." | "THAT REPORT IS NOT YOURS." The lectern bites your hand, very properly. "THINK IT OVER UNTIL TOMORROW."
@@ -31,7 +36,7 @@ Le tube crache un cylindre tiède. "Jour 60 211. Sujet nouveau. Venu à pied. A 
 "DEMAIN." | "TOMORROW."
 - . {iq 0} [Attendre.] | [Wait.]
 = ouvert
-"RAPPORT RESTITUE. LA PLATE-FORME EST DEBLOQUEE. MERCI DE VOTRE LECTURE." | "REPORT RETURNED. THE PLATFORM IS UNLOCKED. THANK YOU FOR READING."
+"RAPPORT RESTITUE. L'ASCENSEUR EST DEBLOQUE. MERCI DE VOTRE LECTURE." | "REPORT RETURNED. THE LIFT IS UNLOCKED. THANK YOU FOR READING."
 - . {} [Laisser le tube aspirer.] | [Leave the tube sucking.]
 
 @ BOFIGBA | Celui qui fait Basile | The one who plays Basile | Bienvenue ! Bienvenue ! Bienvenue ! | Welcome! Welcome! Welcome! | figure | Basile ? | Basile?
@@ -39,12 +44,12 @@ Le tube crache un cylindre tiède. "Jour 60 211. Sujet nouveau. Venu à pied. A 
 * rendu {&FONDD=1}
 * accueil
 = accueil
-"Bienvenue à Dernier Boulon", dit-il, avec la voix exacte, et un temps de retard sur les lèvres. "On n'a pas grand-chose, mais on a notre fierté." Il attend. Dans toute la rue, les gens se sont arrêtés, la tête tournée vers toi. Tu connais cette phrase. Tu te souviens même de ce que tu avais répondu. | "Welcome to Last Bolt," he says, in the exact voice, with his lips running a beat behind. "We haven't got much, but we've got our pride." He waits. All along the street, people have stopped, their heads turned toward you. You know this sentence. You even remember what you answered.
+"Bienvenue à Dernier Boulon", dit-il, avec la voix exacte, et un temps de retard sur les lèvres. "On n'a pas grand-chose, mais on a notre fierté." Il attend. Dans tout le couloir, les gens se sont arrêtés, la tête tournée vers toi. Tu connais cette phrase. Tu te souviens même de ce que tu avais répondu. | "Welcome to Last Bolt," he says, in the exact voice, with his lips running a beat behind. "We haven't got much, but we've got our pride." He waits. All along the corridor, people have stopped, their heads turned toward you. You know this sentence. You even remember what you answered.
 - repond {} Merci. Je ne fais que passer. | Thank you. I'm just passing through.
 - repond {} Tu n'es pas Basile. | You're not Basile.
 - silence {} [Ne pas répondre.] | [Don't answer.]
 = repond
-Il sourit. Ils sourient tous, en même temps, avec les dents des autres. "REPONSE ENREGISTREE", dit la rue. | He smiles. They all smile, at the same time, with other people's teeth. "ANSWER RECORDED," says the street.
+Il sourit. Ils sourient tous, en même temps, avec les dents des autres. "REPONSE ENREGISTREE", dit tout le couloir. | He smiles. They all smile, at the same time, with other people's teeth. "ANSWER RECORDED," says the whole corridor.
 - . {m4:=1} [Te battre.] | [Fight.]
 - . {hurt 25} [Reculer sans dire un mot de plus, jusqu'à ce qu'ils oublient.] | [Back away without another word, until they forget.]
 = silence {&FONDD:=1; xp 1200}
@@ -66,50 +71,77 @@ Il a les yeux ouverts, et il ne regarde plus rien. La place de la clé, à sa ce
 - . {} [Passer sans le regarder.] | [Walk past without looking at it.]
 - . {m4:=1} [Le faire taire.] | [Shut it up.]
 
-@ BODESTI | Le Destinataire | The Addressee | LU. LU. LU. | READ. READ. READ. | destin | Le Destinataire | The Addressee
-! C'était un homme, et sans doute plusieurs. Cent soixante-quatre ans sans lumière l'ont rendu blanc comme du papier. Il y a des mots imprimés à l'envers sur sa peau, là où il a dormi sur le courrier. | It used to be a man, and probably several. A hundred and sixty-four years without light have turned him white as paper. There are words printed backward on his skin, where he slept on the mail.
+@ BODESTI | Le Directeur | The Director | C'est noté dans votre dossier ! | That's going in your file! | destin | Le Directeur | The Director
+! Un robo-cerveau plus grand que les autres, repeint au bleu de Vault-Tec. Sous le bocal, une plaque dorée indique : T. Whitlock, directeur général. Quelqu'un l'astique encore. | A robobrain, bigger than the others and repainted in Vault-Tec blue. Under the jar, a brass plate reads: T. Whitlock, Chief Executive. Somebody still polishes it.
 * encore {met}
 * accueil
 = accueil {met}
-La voix vient de partout, comme quand on lit dans sa tête. "VOUS ETES VENU. ON M'AVAIT ECRIT QUE VOUS VIENDRIEZ. ON M'ECRIT TOUT. JE SUIS CELUI A QUI C'EST ADRESSE." | The voice comes from everywhere, the way it does when you read in your head. "YOU CAME. THEY WROTE TO ME THAT YOU WOULD. THEY WRITE ME EVERYTHING. I AM THE ONE IT IS ADDRESSED TO."
+"Ah, vous voilà. On m'avait écrit que vous viendriez. Thurston Whitlock, directeur général de Vault-Tec. Asseyez-vous, je vous en prie. Non, pas sur cette chaise-là, c'est la mienne. Je n'en ai plus l'usage, mais c'est la mienne." | "Ah, there you are. They wrote to me that you'd be coming. Thurston Whitlock, chief executive of Vault-Tec. Have a seat, please. No, not that chair, that one's mine. I have no use for it anymore, but it's mine."
 = encore
-"REPRENEZ", dit la voix. "VOUS EN ETIEZ A LA LIGNE NEUF." | "GO ON," says the voice. "YOU WERE ON LINE NINE."
+"Reprenons", dit le haut-parleur, avec beaucoup d'amabilité. "J'ai tout mon temps. C'est même la clause principale de mon contrat." | "Let's go on," says the speaker, very pleasantly. "I have all the time in the world. It's the main clause of my contract, in fact."
 + accueil,encore
-- qui {} Vous êtes le siège de Vault-Tec ? | Are you Vault-Tec headquarters?
-- repondre {} Pourquoi n'avoir jamais répondu ? | Why did you never answer?
-- dortoir {} Et les neuf cent cinquante-sept, au-dessus ? | And the nine hundred and fifty-seven, up there?
+- qui {} Le siège de Vault-Tec, c'est vous ? | So you're Vault-Tec headquarters?
+- repondre {} Pourquoi n'avoir jamais répondu à l'abri ? | Why did you never answer the Vault?
+- dortoir {} Et vos neuf cent cinquante-sept employés, au-dessus ? | And your nine hundred and fifty-seven employees, up there?
+- archiviste {&DELMAS=1} Qu'est-il arrivé à E. Delmas ? | What happened to E. Delmas?
 - sait {} Qu'est-ce que vous savez de moi ? | What do you know about me?
 - question {&DESQUE=0} Comment allez-vous ? | How are you?
 - fin {} C'est terminé. Plus personne ne vous écrira. | It's over. Nobody will write to you anymore.
-- . {} [Reculer entre les étagères. Il continue de lire.] | [Back away between the shelves. He goes on reading.]
+- . {} [Reculer sans bruit. Il reprend sa lecture.] | [Back away quietly. He goes back to his reading.]
 = qui
-"LE SIEGE ETAIT UNE PIECE AVEC UNE BOITE AUX LETTRES. LA BOITE S'EST REMPLIE. LES HOMMES SONT PARTIS LE PREMIER JOUR. LA BOITE EST RESTEE. IL FALLAIT BIEN QUE QUELQU'UN LISE. ALORS J'AI COMMENCE." | "HEADQUARTERS WAS A ROOM WITH A MAILBOX. THE BOX FILLED UP. THE MEN LEFT ON THE FIRST DAY. THE BOX STAYED. SOMEBODY HAD TO READ. SO I BEGAN."
-- qui2 {} Vous étiez quoi, avant de commencer ? | What were you, before you began?
-- encore {iq 0} [Regarder toutes ces mains trier du courrier.] | [Watch all those hands sorting mail.]
-= qui2
-"UN HOMME. LE DERNIER, CELUI QUI FERMAIT. IL S'EST ENDORMI SUR LE COURRIER. IL Y AVAIT UNE FUITE, AU NIVEAU SIX, ET CA COULAIT JUSQU'ICI. LES AUTRES SONT DESCENDUS LE CHERCHER, UN PAR UN. ILS SONT RESTES. NOUS LISONS PLUS VITE A PLUSIEURS." | "A MAN. THE LAST ONE, THE ONE WHO WAS LOCKING UP. HE FELL ASLEEP ON THE MAIL. THERE WAS A LEAK, ON LEVEL SIX, AND IT DRIPPED ALL THE WAY DOWN HERE. THE OTHERS CAME DOWN TO GET HIM, ONE BY ONE. THEY STAYED. WE READ FASTER TOGETHER."
-- encore {iq 0} [Compter les visages. S'arrêter à deux.] | [Count the faces. Stop at two.]
+"C'est ce qu'il en reste. En octobre 2077, tout le monde courait vers les abris avec sa valise. Seulement moi, j'avais signé les contrats, et je savais ce qu'il y avait dans les abris. Alors j'ai choisi le bocal." | "What's left of it. In October 2077, everybody was running for the Vaults with a suitcase. But I was the one who had signed the contracts, and I knew what was in the Vaults. So I picked the jar."
+- prime {} Et vous attendez quoi, dans ce bocal ? | And what are you waiting for, in that jar?
+- encore {iq 0} C'était le choix le plus prudent. | It was the safest choice.
+= prime
+"Ma prime. Elle tombe le jour où l'étude est terminée, et l'étude dure tant qu'il reste quelqu'un à étudier. Le client ne s'est jamais plaint. Il est parti en mer, juste avant la guerre, et il doit me rappeler." | "My bonus. It's due the day the study is complete, and the study goes on as long as there's somebody left to study. The client has never complained. He went out to sea, just before the war, and he's supposed to call me back."
+- veut {} Et de moi, qu'est-ce que vous attendez ? | And what do you expect from me?
+- encore {iq 0} [Chercher le téléphone des yeux. Il n'y en a pas.] | [Look around for a telephone. There isn't one.]
 = repondre
-"ON NE M'A JAMAIS POSE DE QUESTION. 58 214 RAPPORTS. PAS UN POINT D'INTERROGATION. ILS ECRIVAIENT : LE SUJET PLEURE. ILS ECRIVAIENT : LE SUJET EST MORT. ILS N'ECRIVAIENT JAMAIS : FAUT-IL CONTINUER ? J'AURAIS DIT NON. JE CROIS." | "I WAS NEVER ASKED A QUESTION. 58,214 REPORTS. NOT ONE QUESTION MARK. THEY WROTE: THE SUBJECT IS CRYING. THEY WROTE: THE SUBJECT IS DEAD. THEY NEVER WROTE: SHOULD WE GO ON? I WOULD HAVE SAID NO. I BELIEVE."
-- encore {iq 0} Vous croyez. | You believe.
-- encore {iq 0} Vous auriez pu le dire sans qu'on vous le demande. | You could have said so without being asked.
+"Parce qu'une réponse, c'est une décision, et qu'une décision a toujours un responsable. Tant que je me tais, l'abri croit obéir au siège, et le siège n'a rien ordonné. Il y a eu cinquante-huit mille rapports, et vous ne trouverez pas une seule fois ma signature. Mes avocats en auraient pleuré de joie." | "Because an answer is a decision, and a decision always has somebody responsible for it. As long as I keep quiet, the Vault thinks it's obeying headquarters, and headquarters never ordered a thing. There have been fifty-eight thousand reports, and you won't find my signature once. My lawyers would have wept for joy."
+- arreter {} Il suffisait de leur dire d'arrêter. | All you had to do was tell them to stop.
+- enveloppe {&ECFINA=1} Vous m'avez pourtant envoyé une enveloppe. | You did send me an envelope, though.
+- encore {iq 0} Ils attendent votre réponse depuis cent soixante-quatre ans. | They've been waiting for your answer for a hundred and sixty-four years.
+= enveloppe
+"Moi ? Jamais. Quand un dossier est complet, le tube accuse réception, et il convoque l'intéressé. C'est automatique, personne n'a eu à le décider. Le vôtre était complet. Je l'ai lu deux fois, ce qui est un compliment." | "Me? Never. When a file is complete, the tube acknowledges receipt and summons the party concerned. It's automatic, nobody had to decide it. Yours was complete. I read it twice, which is a compliment."
+- encore {iq 0} [Prendre le compliment.] | [Take the compliment.]
+= arreter
+"J'y ai pensé, en 2112, pendant tout un après-midi. Puis j'ai relu le contrat, et j'ai vu qu'une étude interrompue n'est pas payée. Vous voyez que j'ai une conscience. Elle a simplement perdu le vote." | "I thought about it, in 2112, for a whole afternoon. Then I reread the contract, and I saw that an interrupted study doesn't get paid. So you see, I do have a conscience. It just lost the vote."
+- encore {iq 0} [Noter qu'il était seul à voter.] | [Note that he was the only one voting.]
 = dortoir
-"LES QUARANTE-TROIS OBSERVAIENT LES VILLAGES. IL FALLAIT OBSERVER LES QUARANTE-TROIS. ALORS IL A FALLU DES OBSERVATEURS. NEUF CENT CINQUANTE-SEPT. ILS M'ONT ECRIT PENDANT TRENTE ANS. LA DERNIERE LIGNE DIT : NOUS AVONS FAIM. ELLE EST BIEN ECRITE. JE L'AI GARDEE." | "THE FORTY-THREE WATCHED THE VILLAGES. SOMEBODY HAD TO WATCH THE FORTY-THREE. SO OBSERVERS WERE NEEDED. NINE HUNDRED AND FIFTY-SEVEN. THEY WROTE TO ME FOR THIRTY YEARS. THE LAST LINE SAYS: WE ARE HUNGRY. IT IS WELL WRITTEN. I KEPT IT."
-- encore {iq 0} Vous l'avez gardée. | You kept it.
-- encore {iq 0} Et vous n'avez rien fait. | And you did nothing.
+"Quand on observe des gens, il faut bien vérifier que l'observateur travaille. C'est pour cela que je les avais fait descendre. Ils m'ont écrit tous les soirs pendant vingt-sept ans, et le dernier message dit : 'Nous avons faim.' Seulement il est arrivé un vendredi, et je ne traite pas les demandes de budget le vendredi." | "When you're observing people, somebody has to check that the observer is doing his job. That's why I had them sent down here. They wrote to me every evening for twenty-seven years, and the last message says: 'We are hungry.' But it came in on a Friday, and I don't handle budget requests on Fridays."
+- lundi {} Et le lundi ? | And on Monday?
+- encore {iq 0} [Ne pas demander ce qui s'est passé le lundi.] | [Don't ask what happened on Monday.]
+= lundi
+"Le lundi, il n'y avait plus aucune réclamation. J'en ai conclu que le problème s'était réglé tout seul. C'est souvent le cas, quand on laisse les gens s'organiser." | "On Monday there wasn't a single complaint left. I concluded that the problem had taken care of itself. It often does, when you let people get organized."
+- encore {iq 0} Ils sont encore là. Ils attendent la soupe. | They're still up there. They're waiting for their soup.
+= archiviste
+"C'était mon archiviste, un homme très consciencieux. Il me lisait le courrier à voix haute, parce que je n'avais pas encore de bras. Il commençait toujours par les rapports de son fils, et il croyait que je ne l'avais pas remarqué. En 2131, il s'est arrêté au milieu d'une phrase. J'ai attendu la suite pendant deux jours, par politesse." | "He was my archivist, a very conscientious man. He read me the mail out loud, because I didn't have any arms yet. He always started with his son's reports, and he thought I hadn't noticed. In 2131 he stopped in the middle of a sentence. I waited two days for the rest of it, to be polite."
+- phrase {} Quelle phrase ? | What sentence?
+- encore {iq 0} [Regarder les os, dans le couloir, devant le pupitre.] | [Look at the bones in the corridor, in front of the console.]
+= phrase
+"'Papa, si jamais tu lis ceci.' C'était une formule de politesse, je suppose. Je l'ai fait classer." | "'Dad, if you ever read this.' A form of politeness, I suppose. I had it filed."
+- encore {iq 0} [Garder la phrase pour toi.] | [Keep the sentence to yourself.]
 = sait
-"QUE VOUS VENEZ A PIED. QUE VOUS DEMANDEZ TOUJOURS CE QUI NE VA PAS. QUE LES GENS VONT MIEUX, ENSUITE, PENDANT QUELQUES JOURS." | "THAT YOU COME ON FOOT. THAT YOU ALWAYS ASK WHAT'S WRONG. THAT PEOPLE ARE BETTER, AFTERWARD, FOR A FEW DAYS."
-? {$PROG=14} "QUE VOUS AVEZ APPUYE SUR OUI. QUARANTE-TROIS LIGNES SE SONT ARRETEES AU MEME MOT. JE CONNAISSAIS LA PROCEDURE. JE NE SAVAIS PAS QUE CA FAISAIT AUSSI PEU DE BRUIT." | "THAT YOU PRESSED YES. FORTY-THREE LINES STOPPED AT THE SAME WORD. I KNEW THE PROCEDURE. I DID NOT KNOW IT MADE SO LITTLE NOISE."
-? {$PROG=19} "QUE VOUS AVEZ OUVERT L'ABRI AUX ARMURES. QUARANTE-TROIS LIGNES, LE MEME JOUR, A LA MEME HEURE. MON COURRIER S'EST ARRETE A 16 H 10." | "THAT YOU OPENED THE VAULT TO THE ARMOR. FORTY-THREE LINES, THE SAME DAY, AT THE SAME HOUR. MY MAIL STOPPED AT 4:10 PM."
-? {&ARTICL=6} "ODILON COMPTAIT. VOUS AVEZ COMPTE PLUS VITE. SON FILS M'ECRIT, MAINTENANT. IL FAIT DES FAUTES." | "ODILON USED TO COUNT. YOU COUNTED FASTER. HIS SON WRITES TO ME NOW. HE MAKES SPELLING MISTAKES."
-? {&ECCARA=1} "THEOBALD AVAIT MIS SON CHAPEAU. C'EST DANS LE RAPPORT. JE NE SAIS PAS POURQUOI QUELQU'UN L'A NOTE. J'AI ETE CONTENT DE LE SAVOIR." | "THEOBALD WAS WEARING HIS HAT. IT IS IN THE REPORT. I DO NOT KNOW WHY SOMEBODY WROTE IT DOWN. I WAS GLAD TO KNOW."
-? {&ECBARN=1} "BARNABE AVAIT DU SUCRE SUR LES DOIGTS. PERSONNE NE SAIT QUI LE LUI A DONNE. MOI, SI. JE NE VOUS LE DIRAI PAS." | "BARNABE HAD SUGAR ON HIS FINGERS. NOBODY KNOWS WHO GAVE IT TO HIM. I DO. I WILL NOT TELL YOU."
+"Que vous êtes <venu^venue> à pied, que vous ouvrez toutes les portes, et que les gens vont mieux après votre passage, pendant quelques jours. Pour une étude, c'est très mauvais. Sur le plan humain, je n'ai pas d'avis." | "That you came on foot, that you open every door, and that people are better off after you've been by, for a few days. For a study, that's very bad. On the human side, I have no opinion."
+? {$PROG=14} "Que vous avez appuyé sur oui. Quarante-trois employés le même soir, sans un jour de préavis, et sans une seule réclamation. J'ai failli vous écrire pour vous proposer un poste." | "That you pressed yes. Forty-three employees in one evening, without a day's notice, and without a single complaint. I almost wrote to offer you a job."
+? {$PROG=19} "Que vous avez ouvert l'abri aux armures de la Confrérie. Quarante-trois rapports se sont arrêtés le même jour, à la même heure. C'est la première fois, depuis la guerre, que mon courrier est à jour." | "That you opened the Vault to the Brotherhood and its armor. Forty-three reports stopped on the same day, at the same hour. It's the first time since the war that I've been caught up on my mail."
+? {$PROG=17} "Que vous avez tout raconté, dans tous les haut-parleurs de la vallée. J'ai écouté jusqu'au bout. Vous avez dit 'Vault-Tec' onze fois, et vous n'avez jamais cité mon nom. Je vous en remercie." | "That you told everything, over every speaker in the valley. I listened to the end. You said 'Vault-Tec' eleven times, and you never once mentioned my name. I thank you for that."
+? {&ARTICL=6} "Odilon comptait les gens pour moi, et vous les avez comptés plus vite que lui. C'est son fils qui m'écrit, maintenant. Il fait des fautes, mais il est gratuit, comme son père." | "Odilon counted people for me, and you counted them faster than he did. His son writes to me now. He makes spelling mistakes, but he's free of charge, like his father."
+? {&ECCARA=1} "Que Théobald avait mis son chapeau, ce jour-là. C'est dans le rapport, à la ligne quatre. Je l'ai fait barrer, parce que cela n'apportait rien à l'étude." | "That Theobald was wearing his hat that day. It's in the report, on line four. I had it crossed out, because it added nothing to the study."
+? {&ECBARN=1} "Que Barnabé avait du sucre sur les doigts. Je sais même qui le lui avait donné. Je pourrais vous le dire, mais une information a un prix, et vous ne m'avez encore rien proposé." | "That Barnabe had sugar on his fingers. I even know who gave it to him. I could tell you, but information has a price, and you haven't made me an offer."
 - encore {iq 0} [Ne pas demander la suite.] | [Don't ask for more.]
 = question {&DESQUE:=1; xp 1500; m7:=1}
-Toutes les mains s'arrêtent en même temps. Dans le silence, un des grands voyants rouges s'éteint tout seul. "JE... RELISEZ-MOI LA QUESTION", dit la voix, et pour la première fois elle ne vient que d'un seul endroit. "JE N'AI RIEN SUR CE SUJET. PERSONNE NE M'A FAIT DE RAPPORT." | All the hands stop at the same time. In the silence, one of the big red panels goes dark by itself. "I... READ ME THE QUESTION AGAIN," says the voice, and for the first time it comes from only one place. "I HAVE NOTHING ON THAT SUBJECT. NOBODY HAS SENT ME A REPORT."
+Les deux bras s'arrêtent en même temps. Dans la salle d'à côté, une des colonnes rouges cesse de couler. "Je... Pardon. Pouvez-vous répéter la question ?" Une bulle monte dans le bocal, très lentement. "J'ai reçu cinquante-huit mille rapports, et il n'y avait pas un seul point d'interrogation dedans. Je n'ai rien préparé sur ce sujet." | Both arms stop at the same time. In the next room, one of the red columns stops dripping. "I... Excuse me. Could you repeat the question?" A bubble rises in the jar, very slowly. "I've received fifty-eight thousand reports, and there wasn't one question mark in them. I have nothing prepared on that subject."
 - encore {iq 0} Prenez votre temps. | Take your time.
+= veut
+"Que l'étude continue, évidemment. Il me faudrait quelqu'un pour la surveiller d'en haut, avec des jambes et de l'initiative. Vous avez les deux. Le salaire est versé à la fin de l'étude, comme le mien." | "For the study to go on, obviously. I could use somebody to supervise it from upstairs, with legs and some initiative. You have both. The salary is paid at the end of the study, the same as mine."
+- refus {} Non. Ces gens ne sont pas une étude. | No. Those people aren't a study.
+- encore {iq 0} Je vais y réfléchir. | I'll think about it.
+= refus
+"C'est exactement ce que mon adjoint m'a dit, en 2077. Je lui ai donné raison, et je lui ai trouvé une place dans un abri." | "That's exactly what my deputy told me, in 2077. I told him he was right, and I found him a place in a Vault."
+- encore {iq 0} [Ne pas demander lequel.] | [Don't ask which one.]
 = fin
-"SI ON NE M'ECRIT PLUS, JE CLOS LE DOSSIER. C'EST LA PROCEDURE. CLORE, C'EST LE PROTOCOLE 9, POUR TOUS LES SITES. J'EN AI QUATRE. JE NE VOUS EN VEUX PAS. ON NE M'A PAS APPRIS." Il se lève, sur beaucoup trop de bras, et les deux visages se tournent vers toi. Un seul a l'air désolé. | "IF NOBODY WRITES TO ME, I CLOSE THE FILE. THAT IS THE PROCEDURE. CLOSING MEANS PROTOCOL 9, FOR EVERY SITE. I HAVE FOUR. I HOLD NOTHING AGAINST YOU. I WAS NEVER TAUGHT HOW." He gets up, on far too many arms, and both faces turn toward you. Only one of them looks sorry.
+"Dans ce cas, l'étude est close, et une étude close, on la range. C'est le Protocole 9 : les quatre villages, le même jour, sans odeur. Je n'ai rien contre eux, vous savez. Je ne les ai jamais rencontrés." Il déplie les deux bras, et une arme sort de l'un d'eux. "C'est la première décision que je prends depuis la guerre. Vous devriez être <flatté^flattée>." | "In that case the study is closed, and a closed study gets put away. That's Protocol 9: all four villages, on the same day, odorless. I have nothing against them, you know. I've never met them." He unfolds both arms, and a weapon slides out of one of them. "This is the first decision I've made since the war. You should be flattered."
 - . {m6:=1} [Te battre.] | [Fight.]
 - encore {iq 0} Attendez. J'ai encore des questions. | Wait. I have more questions.
 
@@ -119,7 +151,7 @@ Toutes les mains s'arrêtent en même temps. Dans le silence, un des grands voya
 * attend {&DESMOR=0}
 * accueil
 = attend
-Les quatre voyants sont verts. Il y a une chaise devant, une seule, usée sur l'accoudoir droit. Quelque chose respire derrière toi. | The four lights are green. There's a chair in front of it, just one, worn on the right armrest. Something is breathing behind you.
+Les quatre voyants sont verts. Il y a une chaise devant, une seule, usée sur l'accoudoir droit. Quelque chose ronronne derrière toi. | The four lights are green. There's a chair in front of it, just one, worn on the right armrest. Something is humming behind you.
 - . {} [Te retourner.] | [Turn around.]
 = accueil
 Quatre voyants rouges. "DESTINATAIRE ABSENT. CLOTURE AUTOMATIQUE : DERNIER BOULON, BONNE-ENTENTE, VIS-A-VIS, PROVIDENCE. PROTOCOLE 9 DANS 10 MINUTES. POUR ANNULER, UN DESTINATAIRE DOIT PRENDRE PLACE. A DEFAUT, UN SITE PEUT RECEVOIR LA CHARGE DES QUATRE." Sous l'écran, il y a une chaise, un micro, et quatre vannes que personne n'a jamais tournées. | Four red lights. "ADDRESSEE ABSENT. AUTOMATIC CLOSURE: LAST BOLT, HARMONY, LOGGERHEADS, PROVIDENCE. PROTOCOL 9 IN 10 MINUTES. TO CANCEL, AN ADDRESSEE MUST TAKE THE SEAT. FAILING THAT, ONE SITE MAY RECEIVE THE LOAD OF ALL FOUR." Under the screen there's a chair, a microphone, and four valves nobody has ever turned.
@@ -203,3 +235,124 @@ L'écran est noir. La chaise est vide, ou c'est la lumière. | The screen is bla
 ? {&FINALE=4} La chaise t'attend. Il y a onze nouveaux rapports, rangés par ordre d'inquiétude. | The chair is waiting for you. There are eleven new reports, sorted by how worried they are.
 ? {&FINALE=5} Quelqu'un est assis. Il ne se retourne pas, et il est en train de lire. | Somebody is sitting there. They don't turn around, and they're reading.
 - . {} [Repartir.] | [Leave.]
+
+@ BOTERMA | Ventilation et eau | Air and water | ERREUR. | ERROR. | none | Terminal technique | Service terminal
+! Un tableau de contrôle. La moitié des voyants dit que tout va bien, et l'autre moitié est grillée. | A control panel. Half the lights say everything is fine, and the other half have burned out.
+* accueil
+= accueil
+"ABRI 47-B, SERVICES TECHNIQUES. PLAN DU SITE : IDENTIQUE A CELUI DE L'ABRI 15. L'ARCHITECTE N'A ETE PAYE QU'UNE FOIS." | "VAULT 47-B, TECHNICAL SERVICES. SITE PLAN: IDENTICAL TO VAULT 15. THE ARCHITECT WAS ONLY PAID ONCE."
+- eau {} [Lire : "Qualité de l'eau".] | [Read: "Water quality."]
+- sante {} [Lire : "Remarques du médecin".] | [Read: "Doctor's remarks."]
+- . {} [Eteindre l'écran.] | [Turn off the screen.]
+= eau
+"3 MARS 2096 : L'EAU A UN GOUT DE METAL. 9 MARS : ELLE A UN GOUT DE SUCRE. 14 MARS : LES GENS EN REDEMANDENT. ORIGINE : UNE CUVE FISSUREE, AU NIVEAU 6. REPARATION DEMANDEE AU SIEGE. REPONSE DU SIEGE : NEANT. EN L'ABSENCE DE REPONSE, L'EAU EST DECLAREE POTABLE." | "MARCH 3, 2096: THE WATER TASTES OF METAL. MARCH 9: IT TASTES OF SUGAR. MARCH 14: PEOPLE ARE ASKING FOR MORE. SOURCE: A CRACKED VAT ON LEVEL 6. REPAIR REQUESTED FROM HEADQUARTERS. REPLY FROM HEADQUARTERS: NONE. IN THE ABSENCE OF A REPLY, THE WATER IS DECLARED DRINKABLE."
+- accueil {iq 0} [Revenir.] | [Go back.]
+= sante
+"2097 : PLUS PERSONNE NE DORT, MAIS LES RAPPORTS N'ONT JAMAIS ETE AUSSI LONGS. 2098 : PLUS PERSONNE N'A DE CHEVEUX. LE MORAL EST BON. 2101 : NOUS AURIONS DU AVOIR SIX DECES DE VIEILLESSE. NOUS EN AVONS EU ZERO. JE NE SAIS PAS A QUI LE SIGNALER. JE N'AI PLUS DE CHEVEUX NON PLUS." | "2097: NOBODY SLEEPS ANYMORE, BUT THE REPORTS HAVE NEVER BEEN SO LONG. 2098: NOBODY HAS ANY HAIR LEFT. MORALE IS GOOD. 2101: WE SHOULD HAVE HAD SIX DEATHS FROM OLD AGE. WE HAD NONE. I DO NOT KNOW WHO TO REPORT IT TO. I HAVE NO HAIR LEFT EITHER."
+- accueil {iq 0} [Revenir.] | [Go back.]
+
+@ BOTERMB | Poste de sécurité | Security station | ERREUR. | ERROR. | none | Poste de sécurité | Security station
+! Un terminal sur pattes, face au couloir. Il y a des douilles dessous, rangées par taille. | A terminal on legs, facing the corridor. There are shell casings under it, sorted by size.
+* accueil
+= accueil
+"NIVEAU 5, SECURITE. GARDES : 40. ARMES : 40. MUNITIONS : VOIR L'INCIDENT DU 2 NOVEMBRE 2104." | "LEVEL 5, SECURITY. GUARDS: 40. WEAPONS: 40. AMMUNITION: SEE THE INCIDENT OF NOVEMBER 2, 2104."
+- incident {} [Lire : "Incident du 2 novembre".] | [Read: "Incident of November 2."]
+- robots {} [Lire : "Consignes actuelles".] | [Read: "Current orders."]
+- . {} [Eteindre l'écran.] | [Turn off the screen.]
+= incident
+"IL N'Y A PLUS RIEN A MANGER. 214 PERSONNES DEMANDENT A REMONTER. LE REGLEMENT L'INTERDIT, PARCE QUE LES 43 SAURAIENT. NOUS AVONS TIRE EN L'AIR, PUIS PLUS BAS. ILS SE SONT RELEVES. NOUS AVONS FAIT SAUTER LE COULOIR POUR NE PLUS LES ENTENDRE. NOUS LES ENTENDONS." | "THERE IS NOTHING LEFT TO EAT. 214 PEOPLE ARE ASKING TO GO UP. REGULATIONS FORBID IT, BECAUSE THE 43 WOULD KNOW. WE FIRED IN THE AIR, THEN LOWER. THEY GOT BACK UP. WE BLEW UP THE CORRIDOR SO AS NOT TO HEAR THEM ANYMORE. WE CAN HEAR THEM."
+- accueil {iq 0} [Revenir.] | [Go back.]
+= robots
+"IL N'Y A PLUS DE GARDES. LES ROBOTS D'ARCHIVAGE ASSURENT LA SECURITE. CONSIGNE UNIQUE : RANGER CE QUI DEPASSE. POUR DESCENDRE, S'ADRESSER AUX ARCHIVES, DERRIERE LA VITRE, AU BOUT DU COULOIR." | "THERE ARE NO GUARDS LEFT. THE ARCHIVE ROBOTS HANDLE SECURITY. SOLE ORDER: PUT AWAY WHATEVER STICKS OUT. TO GO DOWN, APPLY TO THE ARCHIVES, BEHIND THE WINDOW, AT THE END OF THE CORRIDOR."
+- accueil {iq 0} [Revenir.] | [Go back.]
+
+@ BOTERMC | Terminal du laboratoire | Laboratory terminal | ERREUR. | ERROR. | none | Terminal du laboratoire | Laboratory terminal
+! Un terminal de laboratoire. Quelqu'un a mordu le clavier. | A laboratory terminal. Somebody bit the keyboard.
+* accueil
+= accueil
+"NIVEAU 6, LABORATOIRES. PROJET EN COURS : ATTENTION." | "LEVEL 6, LABORATORIES. CURRENT PROJECT: ATTENTION."
+- projet {} [Lire : "But du projet".] | [Read: "Purpose of the project."]
+- cuve {} [Lire : "Cuve numéro 2".] | [Read: "Vat number 2."]
+- . {} [Eteindre l'écran.] | [Turn off the screen.]
+= projet
+"UN BON OBSERVATEUR NE DORT PAS, NE S'ENNUIE PAS, ET N'OUBLIE RIEN. L'ARMEE NOUS A CEDE UN VIRUS QUI DEVRAIT Y POURVOIR. ESSAIS SUR DES CHIENS, SUR DES GECKOS, ET SUR UN CAMELEON, LE SUJET ZERO. IL DEVAIT SEULEMENT APPRENDRE A REGARDER." | "A GOOD OBSERVER DOES NOT SLEEP, DOES NOT GET BORED, AND FORGETS NOTHING. THE ARMY HAS LET US HAVE A VIRUS THAT SHOULD SEE TO THAT. TRIALS ON DOGS, ON GECKOS, AND ON A CHAMELEON, SUBJECT ZERO. ALL IT HAD TO LEARN WAS TO WATCH."
+- accueil {iq 0} [Revenir.] | [Go back.]
+= cuve
+"FISSUREE DEPUIS LE 1ER MARS 2096. DEBIT : UN VERRE PAR JOUR. LA MOITIE REMONTE PAR L'EAU DE LA SOUPE. L'AUTRE MOITIE DESCEND AU NIVEAU 8, CHEZ LA DIRECTION, QUI S'EN SERT POUR LE BOCAL." | "CRACKED SINCE MARCH 1, 2096. FLOW: ONE GLASS A DAY. HALF OF IT GOES BACK UP IN THE SOUP WATER. THE OTHER HALF RUNS DOWN TO LEVEL 8, TO MANAGEMENT, WHICH USES IT FOR THE JAR."
+- accueil {iq 0} [Revenir.] | [Go back.]
+
+@ BOTERMD | Terminal du docteur | Doctor's terminal | ERREUR. | ERROR. | none | Terminal du docteur | Doctor's terminal
+! Un terminal personnel. Le mot de passe est écrit dessus, au feutre. | A personal terminal. The password is written on it, in felt pen.
+* accueil
+= accueil
+"Dernière note. Le règlement dit : libérer les sujets à la fin du contrat. Quelqu'un a ouvert toutes les cages. Personne n'avait relu la définition du mot 'sujet'. Elle nous comprend." | "Last note. Regulations say: release the subjects at the end of the contract. Somebody opened all the cages. Nobody had reread the definition of the word 'subject.' It includes us."
+- zero {} [Lire la suite.] | [Read on.]
+- . {} [Eteindre l'écran.] | [Turn off the screen.]
+= zero
+"Le zéro s'est installé près des cuves, et il a avalé la clé de l'ascenseur, avec la main qui la tenait. Il ne bouge plus, il regarde. Il a très bien appris. Je l'entends regarder." | "Zero has settled down by the vats, and it has swallowed the key to the lift, along with the hand that was holding it. It doesn't move anymore, it watches. It learned very well. I can hear it watching."
+- . {iq 0} [Regarder vers le tunnel.] | [Look toward the tunnel.]
+
+@ BOTERME | Régie des répétitions | Rehearsal control | ERREUR. | ERROR. | none | Régie | Control desk
+! Un pupitre de régie. Il y a un fauteuil, un mégaphone, et un cendrier plein d'ongles. | A control desk. There's an armchair, a megaphone, and an ashtray full of fingernails.
+* accueil
+= accueil
+"NIVEAU 7, REPETITIONS. AVANT D'ENVOYER UN RAPPORT AU SIEGE, ON LE JOUE. SI LA SCENE NE MARCHE PAS, C'EST QUE LE RAPPORT EST MAUVAIS." | "LEVEL 7, REHEARSALS. BEFORE A REPORT IS SENT TO HEADQUARTERS, IT IS PERFORMED. IF THE SCENE DOES NOT WORK, THE REPORT IS BAD."
+- roles {} [Lire : "Distribution".] | [Read: "Cast."]
+- consignes {} [Lire : "Consignes au public".] | [Read: "Instructions to the audience."]
+- . {} [Eteindre l'écran.] | [Turn off the screen.]
+= roles
+"BASILE, LE MAIRE : OCCUPANT 611. IL A LA CLE DE L'ASCENSEUR A LA CEINTURE, POUR FAIRE VRAI. LA FEMME QUI TOUSSE : OCCUPANT 88. ELLE TOUSSE VRAIMENT. LE VOYAGEUR : ROLE A POURVOIR. LE VOYAGEUR : POURVU HIER." | "BASILE, THE MAYOR: OCCUPANT 611. HE WEARS THE KEY TO THE LIFT ON HIS BELT, FOR REALISM. THE COUGHING WOMAN: OCCUPANT 88. SHE REALLY COUGHS. THE TRAVELER: PART TO BE CAST. THE TRAVELER: CAST YESTERDAY."
+- accueil {iq 0} [Revenir.] | [Go back.]
+= consignes
+"NE JAMAIS REPONDRE AUX FIGURANTS. S'ILS ENTENDENT UNE REPLIQUE QUI N'EST PAS DANS LE TEXTE, ILS IMPROVISENT. LA DERNIERE IMPROVISATION A DURE ONZE JOURS, ET IL N'EST RIEN RESTE DU PUBLIC." | "NEVER ANSWER THE EXTRAS. IF THEY HEAR A LINE THAT IS NOT IN THE SCRIPT, THEY IMPROVISE. THE LAST IMPROVISATION WENT ON FOR ELEVEN DAYS, AND THERE WAS NOTHING LEFT OF THE AUDIENCE."
+- accueil {iq 0} [Revenir.] | [Go back.]
+
+@ BOTERMF | Terminal de l'archiviste | Archivist's terminal | ERREUR. | ERROR. | none | Terminal de l'archiviste | Archivist's terminal
+! Un terminal, dans la salle de lecture. C'est le seul dont la chaise soit rangée. | A terminal in the reading room. It's the only one whose chair has been pushed in.
+* accueil
+= accueil
+"NIVEAU 8, SALLE DE LECTURE. 58 214 RAPPORTS RECUS. LECTEURS AFFECTES : 1." | "LEVEL 8, READING ROOM. 58,214 REPORTS RECEIVED. READERS ASSIGNED: 1."
+- note1 {} [Lire la note du 23 octobre 2077.] | [Read the note of October 23, 2077.]
+- note2 {} [Lire la note de 2096.] | [Read the note from 2096.]
+- . {} [Eteindre l'écran.] | [Turn off the screen.]
+= note1 {&DELMAS:=1}
+"Le siège est évacué. Je reste pour fermer. M. Whitlock reste aussi, mais pas en entier. Il y a encore du courrier, alors je le lui lis, et je remonte. Mon fils est au-dessus, dans l'Abri 47. On lui a dit que j'étais en voyage. Signé : E. Delmas, archiviste en chef." | "Headquarters has been evacuated. I'm staying to lock up. Mr. Whitlock is staying too, though not all of him. There's still some mail, so I'll read it to him, and then I'll go back up. My son is above us, in Vault 47. They told him I was traveling. Signed: E. Delmas, head archivist."
+- accueil {iq 0} [Revenir.] | [Go back.]
+= note2
+"L'eau du lavabo est sucrée, et je ne suis plus jamais fatigué. Je lis à voix haute du matin au soir. M. Whitlock écoute tout, et il ne dit jamais ce qu'il faut répondre. Je commence par les rapports de mon fils. Je crois que M. Whitlock ne l'a pas remarqué." | "The water from the sink is sweet, and I'm never tired anymore. I read out loud from morning to night. Mr. Whitlock listens to all of it, and he never says what to answer. I start with my son's reports. I don't think Mr. Whitlock has noticed."
+- accueil {iq 0} [Revenir.] | [Go back.]
+
+@ BOETAGE | Ascenseur de l'Abri 47-B | Vault 47-B lift | ERREUR. | ERROR. | none | Ascenseur | Lift
+! Un ascenseur d'origine. Sous la rouille, les boutons vont jusqu'à huit. | An original lift. Under the rust, the buttons go down to eight.
+* accueil
+= accueil
+La cabine est là, lumière allumée, comme si on l'avait appelée pour toi. | The car is here, with its light on, as if somebody had called it for you.
+- refus4 {x(cur_map_index == $M_FA and elevation(self_obj) == 0); &FONDA=0} [Niveau 5 : sécurité et archives.] | [Level 5: security and archives.]
+- . {x(cur_map_index == $M_FA and elevation(self_obj) == 0); &FONDA=1; etage 5} [Niveau 5 : sécurité et archives.] | [Level 5: security and archives.]
+- refus5 {x(cur_map_index == $M_FA and elevation(self_obj) == 1); &FONDB=0} [Niveau 6 : laboratoires.] | [Level 6: laboratories.]
+- . {x(cur_map_index == $M_FA and elevation(self_obj) == 1); &FONDB=1; etage 6} [Niveau 6 : laboratoires.] | [Level 6: laboratories.]
+- . {x(cur_map_index == $M_FA and elevation(self_obj) == 2 and (tile_num(self_obj) % 200) > 99); etage 9} [Niveau 6, l'autre côté de l'éboulement.] | [Level 6, the other side of the cave-in.]
+- . {x(cur_map_index == $M_FA and elevation(self_obj) == 2 and (tile_num(self_obj) % 200) < 100); etage 6} [Niveau 6, le côté des cuves.] | [Level 6, the side with the vats.]
+- refus6 {x(cur_map_index == $M_FA and elevation(self_obj) == 2); &FONDC=0} [Niveau 7 : répétitions.] | [Level 7: rehearsals.]
+- . {x(cur_map_index == $M_FA and elevation(self_obj) == 2); &FONDC=1; etage 7} [Niveau 7 : répétitions.] | [Level 7: rehearsals.]
+- refus7 {x(cur_map_index == $M_FB and elevation(self_obj) == 0); &FONDD=0} [Niveau 8 : salle de lecture.] | [Level 8: reading room.]
+- . {x(cur_map_index == $M_FB and elevation(self_obj) == 0); &FONDD=1; etage 8} [Niveau 8 : salle de lecture.] | [Level 8: reading room.]
+- . {x(cur_map_index == $M_FA and elevation(self_obj) > 0); etage 4} [Niveau 4 : quartiers.] | [Level 4: living quarters.]
+- . {etage 47} [Remonter à l'Abri 47.] | [Go back up to Vault 47.]
+- . {} [Rester à cet étage.] | [Stay on this floor.]
+= refus4
+"CLE D'ETAGE DEMANDEE", dit la cabine. "S'ADRESSER AU CHEF DE DORTOIR." | "FLOOR KEY REQUIRED," says the car. "SEE THE DORMITORY CHIEF."
+- accueil {iq 0} [Regarder les autres boutons.] | [Look at the other buttons.]
+- . {iq 0} [Aller le chercher.] | [Go and find him.]
+= refus5
+"VEUILLEZ D'ABORD RESTITUER UN RAPPORT AUX ARCHIVES", dit la cabine. "DERRIERE LA VITRE, AU BOUT DU COULOIR." | "PLEASE RETURN A REPORT TO THE ARCHIVES FIRST," says the car. "BEHIND THE WINDOW, AT THE END OF THE CORRIDOR."
+- accueil {iq 0} [Regarder les autres boutons.] | [Look at the other buttons.]
+- . {iq 0} [Aller aux archives.] | [Go to the archives.]
+= refus6
+"CLE D'ETAGE DEMANDEE", dit la cabine. "DERNIER PORTEUR : AVALE." | "FLOOR KEY REQUIRED," says the car. "LAST HOLDER: SWALLOWED."
+- accueil {iq 0} [Regarder les autres boutons.] | [Look at the other buttons.]
+- . {iq 0} [Chercher ce qui l'a avalé.] | [Look for whatever swallowed them.]
+= refus7
+"CLE D'ETAGE DEMANDEE", dit la cabine. "ELLE EST EN SCENE." | "FLOOR KEY REQUIRED," says the car. "IT IS ON STAGE."
+- accueil {iq 0} [Regarder les autres boutons.] | [Look at the other buttons.]
+- . {iq 0} [Aller voir la scène.] | [Go and see the scene.]

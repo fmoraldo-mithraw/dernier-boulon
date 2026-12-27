@@ -1,16 +1,16 @@
 using System; using System.Linq; using System.Text; using System.Collections.Generic; using OFFalloutEditor;
 /// The places in the game's list of creature pictures that nobody uses (town inutiles).
 static class Slots{ public static void Check(string name,int slot){ string l=ProtoDatabase.SplitLines(T.Vfs.ReadFile("art/critters/critters.lst"))[slot]; if(!l.Split(',')[0].Trim().Equals(name,StringComparison.OrdinalIgnoreCase)) throw new Exception("critters.lst "+slot+" : "+l+", not "+name); } }
-/// The Addressee: the thing with several bodies of the game, larger, and as pale as somebody who has not seen daylight for a hundred and sixty-four years. Preview: tools/destinataire.py.
+/// The Director of Vault-Tec, the one the reports are addressed to: the robobrain of the game, a third larger, its metal repainted in the blue of the vaults.
 static class Addressee{
- public const string Name="reserv", From="mathng"; public const int Slot=18; // the burning stick figure of the developers, never seen; at this number it is its own stand-in
-  const double K=1.6; static readonly double[] r=new double[256],g=new double[256],b=new double[256]; static readonly Dictionary<int,byte> known=new Dictionary<int,byte>();
+ public const string Name="reserv", From="marobo"; public const int Slot=18; // the burning stick figure of the developers, never seen; at this number it is its own stand-in
+  const double K=1.35; static readonly double[] r=new double[256],g=new double[256],b=new double[256]; static readonly Dictionary<int,byte> known=new Dictionary<int,byte>();
  static byte Near(double R,double G,double B){ int key=((int)R>>2)<<16|((int)G>>2)<<8|(int)B>>2; if(known.TryGetValue(key,out byte have)) return have; int best=1; double least=1e9; for(int i=1;i<229;i++){ double d=3*(r[i]-R)*(r[i]-R)+5*(g[i]-G)*(g[i]-G)+2*(b[i]-B)*(b[i]-B); if(d<least){ least=d; best=i; } } return known[key]=(byte)best; }
- /// Hardly any color left, except the red of the wounds.
- static (double,double,double) Pale(int c){ double l=(r[c]*3+g[c]*5+b[c]*2)/10; if(l<16) return (r[c],g[c],b[c]); double red=Math.Max(0,Math.Min(1,(r[c]-g[c]-55)/70))*.75,v=Math.Min(255,l*1.28+22); return (v*(1-red)+r[c]*red,v*.955*(1-red)+g[c]*red,v*.87*(1-red)+b[c]*red); }
+ /// The bare metal turns blue; the brain, the lights and the shadows keep their color.
+ static (double,double,double) Paint(int c){ double hi=Math.Max(r[c],Math.Max(g[c],b[c])),lo=Math.Min(r[c],Math.Min(g[c],b[c])),l=(r[c]*3+g[c]*5+b[c]*2)/10; if(l<14||hi-lo>34) return (r[c],g[c],b[c]); return (l*.55,l*.80,Math.Min(255,l*1.45+14)); }
  static byte[] Grow(byte[] d,int at,int w,int h){ int W=Size(w),H=Size(h); var o=new byte[W*H];
   for(int y=0;y<H;y++) for(int x=0;x<W;x++){ double sx=(x+.5)/K-.5,sy=(y+.5)/K-.5; int x0=(int)Math.Floor(sx),y0=(int)Math.Floor(sy); double fx=sx-x0,fy=sy-y0,all=0,R=0,G=0,B=0;
-   for(int q=0;q<4;q++){ int X=x0+(q&1),Y=y0+(q>>1); if(X<0||Y<0||X>=w||Y>=h) continue; int c=d[at+Y*w+X]; if(c==0) continue; double part=((q&1)==1?fx:1-fx)*((q>>1)==1?fy:1-fy); var (pr,pg,pb)=Pale(c); all+=part; R+=pr*part; G+=pg*part; B+=pb*part; }
+   for(int q=0;q<4;q++){ int X=x0+(q&1),Y=y0+(q>>1); if(X<0||Y<0||X>=w||Y>=h) continue; int c=d[at+Y*w+X]; if(c==0) continue; double part=((q&1)==1?fx:1-fx)*((q>>1)==1?fy:1-fy); var (pr,pg,pb)=Paint(c); all+=part; R+=pr*part; G+=pg*part; B+=pb*part; }
    if(all>=.5) o[y*W+x]=Near(R/all,G/all,B/all); }
   return o; }
  static int Size(int v)=>(int)Math.Round(v*K);
@@ -25,14 +25,26 @@ static class Addressee{
  public static void Draw(){ var pal=T.Vfs.ReadFile("color.pal"); for(int i=0;i<256;i++){ r[i]=Math.Min(255,pal[i*3]*4); g[i]=Math.Min(255,pal[i*3+1]*4); b[i]=Math.Min(255,pal[i*3+2]*4); }
   Slots.Check(Name,Slot); int n=0;
   foreach(char a in "abcdefghijklmr") for(char c='a';c<='z';c++) foreach(string end in new[]{".frm",".fr0",".fr1",".fr2",".fr3",".fr4",".fr5"}){ var d=T.Vfs.ReadFile("art/critters/"+From+a+c+end); if(d==null) continue; GameList.Write(T.Vfs,"art/critters/"+Name+a+c+end,Turn(d),false,true); n++; } // the falls are kept one direction to a file
-  if(n<60) throw new Exception("addressee : "+n+" pictures"); Console.WriteLine("destinataire : "+n+" dessins"); }
+  if(n<25) throw new Exception("director : "+n+" pictures"); Console.WriteLine("directeur : "+n+" dessins"); }
 }
 /// The five levels under the vault: the dormitories, the archives, the breeding pens (FOND1), the copy of Last Bolt and the seat (FOND2).
 static class Depths{
  static string V(string n)=>Dsl.Sg(n); static string Set(string n,int v)=>"set_sfall_global(\""+Dsl.Key(n)+"\", "+v+");"; static int H(int x,int y)=>BuildingGeometry.Tile(x,y);
  /// Where one arrives and where one leaves, level by level.
  public static readonly (int x,int y)[] In={(68,94),(70,98),(0,0),(60,102),(100,118)}, Out={(133,94),(131,98),(0,0),(123,83),(0,0)};
+ /// Where one steps out of the lift, by level (9: the laboratories of level 6), found when the maps are built.
+ public static readonly Dictionary<int,int> At=new();
  public static readonly string[] Gate={"FONDA","FONDB","FONDC","FONDD"};
+ static int Tile(int k)=>At.TryGetValue(k,out int z)?z:20100;
+ /// The lift of the ruins: one per floor (two on the sixth). Stepping into it opens the panel, as in the other vaults; its frame passes the click on (LIFTGO). Timers 74 to 79 are the floors, 117 the vault upstairs.
+ public static string Lift(){ var sb=new StringBuilder("procedure map_enter_p_proc begin\n   bo_on := 1;\n   rm_timer_event(self_obj);\n   add_timer_event(self_obj, 10, 60);\nend\n");
+  sb.Append("procedure bo_party(variable where, variable level) begin\n   variable list; variable n; variable who;\n   list := party_member_list(0); n := 0;\n   while (n < len_array(list)) do begin\n      who := get_array(list, n);\n      if (who != dude_obj) then critter_attempt_placement(who, tile_num_in_direction(where, (n % 6), 1 + (n / 6)), level);\n      n := n + 1;\n   end\n   move_to(dude_obj, where, level);\nend\n");
+  sb.Append("procedure bo_go(variable story) begin\n   gfade_out(600);\n"); int f1=Dsl.Numbers["M_F1"],f2=Dsl.Numbers["M_F2"];
+  foreach(var (k,m,e) in new[]{(4,f1,0),(5,f1,1),(6,f1,2),(9,f1,2),(7,f2,0),(8,f2,1)}) sb.Append("   if (story == "+k+") then begin\n      if (cur_map_index == "+m+") then call bo_party("+Tile(k)+", "+e+");\n      else begin\n         set_sfall_global(\"bofondet\", "+k+");\n         load_map("+m+", 0);\n      end\n   end\n");
+  sb.Append("   if (story == 47) then load_map("+Dsl.Numbers["M_AB"]+", 0);\n   else display_msg(message_str(NAME, 140 + story));\n   gfade_in(600);\n   bo_on := 1;\n   add_timer_event(self_obj, 10, 60);\nend\n");
+  sb.Append("procedure timed_event_p_proc begin\n   variable n;\n   if (fixed_param >= 70) then begin\n      rm_timer_event(self_obj);\n      call bo_go(fixed_param - 70);\n      return;\n   end\n   if (fixed_param == 60) then begin\n      add_timer_event(self_obj, 5, 60);\n      if ((elevation(dude_obj) == elevation(self_obj)) and (combat_is_initialized == 0)) then begin\n         n := tile_distance_objs(self_obj, dude_obj);\n         if (n > 2) then bo_on := 0;\n         if (((n <= 1) and (bo_on == 0)) or ((get_sfall_global_int(\"boliftgo\") == 1) and (n < 12))) then begin\n            set_sfall_global(\"boliftgo\", 0);\n            bo_on := 1;\n            dialogue_system_enter;\n         end\n      end\n   end\nend\n"); return sb.ToString(); }
+ public const string Frame="\nprocedure start;\nprocedure use_p_proc;\nprocedure description_p_proc;\n\nprocedure start begin\nend\n\nprocedure use_p_proc begin\n   script_overrides;\n   set_sfall_global(\"boliftgo\", 1);\nend\n\nprocedure description_p_proc begin\n   script_overrides;\n   display_msg(message_str(NAME, 100));\nend\n";
+ public static readonly string[] Floors={"Niveau 4. Quartiers.¦Level 4. Living quarters.","Niveau 5. Le couloir s'arrête sur un éboulement, et quelqu'un a balayé devant.¦Level 5. The corridor ends in a cave-in, and somebody has swept in front of it.","Niveau 6. Il fait chaud, et c'est vert au bout du tunnel.¦Level 6. It's hot, and it's green at the end of the tunnel.","","Niveau 8. Des dizaines d'écrans allumés, devant des chaises vides. Au bout du couloir, quelqu'un tourne des pages.¦Level 8. Dozens of lit screens, in front of empty chairs. At the end of the corridor, somebody is turning pages.","L'autre côté de l'éboulement. Les bureaux des docteurs.¦The other side of the cave-in. The doctors' offices."};
  /// The round platform down: it opens as soon as one steps on it, when the level has given what it asks for.
  public static string Down(){ int f1=Dsl.Numbers["M_F1"], f2=Dsl.Numbers["M_F2"]; var sb=new StringBuilder("\nprocedure start;\nprocedure use_p_proc;\nprocedure map_enter_p_proc;\nprocedure timed_event_p_proc;\nprocedure description_p_proc;\nvariable bo_on := 1;\n\nprocedure bo_level begin\n   if (cur_map_index == "+f1+") then return elevation(self_obj);\n   return elevation(self_obj) + 3;\nend\n\nprocedure bo_open begin\n   variable n;\n   n := bo_level();\n");
   for(int i=0;i<4;i++) sb.Append("   if (n == "+i+") then return ("+V(Gate[i])+" == 1);\n"); sb.Append("   return 0;\nend\n\nprocedure bo_try begin\n   if (elevation(dude_obj) != elevation(self_obj)) then return;\n   if (bo_open()) then begin\n      bo_on := 1;\n      rm_timer_event(self_obj);\n      add_timer_event(self_obj, 1, 61);\n   end\n   else display_msg(message_str(NAME, 101 + bo_level()));\nend\n\nprocedure start begin\nend\n\nprocedure map_enter_p_proc begin\n   bo_on := 1;\n   rm_timer_event(self_obj);\n   add_timer_event(self_obj, 10, 60);\nend\n\nprocedure use_p_proc begin\n   script_overrides;\n   call bo_try;\nend\n\n");

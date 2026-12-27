@@ -43,7 +43,7 @@ def two(f,n,s):
 COND=re.compile(r'^(\$[A-Z0-9]+|[mlst]\d+|i%?\w+|c)(>=|<=|!=|=|<|>)(-?\d+)$')
 SETQ=re.compile(r'^\$([A-Z]+)(=|!=|<)(-?\d+)\?(\d+)$'); SET=re.compile(r'^(\$[A-Z0-9]+|[ml]\d+):=(-?\d+)$')
 WORDS={'hostile','fight','heal','healher','fade','vanish','vanish1','embuscade','charge','down','gate','join','waitf','leavef','near','far','barter'}
-WORDS=set(WORDS)|{'fond','vannes'}
+WORDS=set(WORDS)|{'fond','vannes','etage'}
 def is_cond(w): return w.startswith('x(') or w.startswith('ou(') or re.match(r'^b\d+(>=|<=|!=|=|<|>)\d+$',w) or w in('met','room','room=0') or w.startswith('fresh ') or re.match(r'^area \d',w) or COND.match(w)
 def known(f,n,w):
     for v in re.findall(r'\$([A-Z_]+)',w):
@@ -55,7 +55,7 @@ def words(f,n,body,tests):
     out=[w.strip() for w in body.split(';') if w.strip()]
     for w in out:
         known(f,n,w); a=w.split(' ')
-        ok=is_cond(w) or SETQ.match(w) or SET.match(w) or re.match(r'^x\$[A-Z]+:=today$',w) or re.match(r'^\$SF[A-Z]+\+\d+$',w) or w in WORDS or a[0] in('msg','iq') or (a[0]=='rep' and len(a)==3) or (a[0]=='hurt' and len(a)==2) or (a[0] in('xp','caps','karma','mark','go','barter') and len(a)==2) or (a[0] in('give','take','once') and len(a)==3) or (a[0]=='area' and a[1][0]=='$')
+        ok=is_cond(w) or SETQ.match(w) or SET.match(w) or re.match(r'^x\$[A-Z]+:=today$',w) or re.match(r'^\$SF[A-Z]+\+\d+$',w) or w in WORDS or a[0] in('msg','iq','etage') or (a[0]=='rep' and len(a)==3) or (a[0]=='hurt' and len(a)==2) or (a[0] in('xp','caps','karma','mark','go','barter') and len(a)==2) or (a[0] in('give','take','once') and len(a)==3) or (a[0]=='area' and a[1][0]=='$')
         if not ok: err(f,n,'incompris : '+w)
         if tests and not is_cond(w) and a[0]!='iq': err(f,n,'effet dans une condition : '+w)
     return out
@@ -240,7 +240,7 @@ for m in re.finditer(r'd\.(?:N|Line|R|Roll)\("[^"]*","((?:[^"\\]|\\.)*)"',open('
     if m.group(1).replace('\\"','"') not in TR: err('Content.cs',0,'pas d\'anglais : '+m.group(1)[:70])
 # ---- parties au hasard
 OPS={'>=':lambda a,b:a>=b,'<=':lambda a,b:a<=b,'=':lambda a,b:a==b,'!=':lambda a,b:a!=b,'<':lambda a,b:a<b,'>':lambda a,b:a>b}
-MAPS={'M_DB':170,'M_AB':171,'M_BE':172,'M_VV':173,'M_PR':174,'M_PE':175,'M_RI':176,'M_ZE':177,'M_PA':178,'M_BK':179,'M_NC':180,'M_RL':181,'M_AV':182,'M_EG':183,'M_ST':184,'M_F1':185,'M_F2':186}; HERE={61:170,62:171,63:172,64:173,65:174,66:175,67:179,68:180,69:181,70:182,71:183}
+MAPS={'M_DB':170,'M_AB':171,'M_BE':172,'M_VV':173,'M_PR':174,'M_PE':175,'M_RI':176,'M_ZE':177,'M_PA':178,'M_BK':179,'M_NC':180,'M_RL':181,'M_AV':182,'M_EG':183,'M_ST':184,'M_F1':185,'M_F2':186,'M_FA':185,'M_FB':186}; HERE={61:170,62:171,63:172,64:173,65:174,66:175,67:179,68:180,69:181,70:182,71:183}
 def evalx(st,w):
     w=re.sub(r'\$(M_[A-Z]+)',lambda m:str(MAPS[m.group(1)]),w).replace('cur_map_index',str(HERE.get(st['area'],0)))
     e=re.sub(r'\$(SF[A-Z]+)',lambda m:str(st.get('$'+m.group(1),0)),w[1:]); e=re.sub(r'\$([A-Z]+)',lambda m:str(G[m.group(1)]),e)
@@ -271,7 +271,7 @@ for p in npcs.values():
 # ---- une variable d'histoire lue doit etre posee quelque part (dialogue ou code)
 ALL=''.join(open(f,encoding='utf-8').read() for f in glob.glob('content/[0-9]*.txt'))
 for v in sorted({x for x in re.findall(r'&([A-Z]+)(?= ?[=!<>])',ALL)}):
-    if re.match(r'(BAN|REP)[A-Z]{2}$|EC[A-Z]{4}$',v): continue   # posees par gl_boulon (src/Fame.cs), ou par les cartes (src/Echo.cs)
+    if re.match(r'(BAN|REP)[A-Z]{2}$|EC[A-Z]{4}$|FOND[AC]$',v): continue   # posees par gl_boulon (src/Fame.cs), ou par les cartes (src/Echo.cs)
     if not re.search(r'&%s(:=|\+|[=!<]+-?\d+\?)'%v,ALL) and not re.search(r'(Key|Knows)\("%s"\)|set_sfall_global\(""bo%s_*""'%(v,v.lower()),SRC): err('content',0,'variable lue mais jamais posee : &'+v)
 WIDE={}; gain=collections.defaultdict(collections.Counter); states=collections.defaultdict(set)
 def effect(st,w,who,key,got):
