@@ -31,3 +31,47 @@ Le cadran est bloqué, et l'air pique encore le nez. Il faudra revenir demain, a
 = ouvert
 Le coffre est vide, à part le papier : "Trois bières, au Bicentenaire, à Neuf-Cents." | The chest is empty, except for the paper: "Three beers, at the Bicentennial, in Nine Hundred."
 - . {iq 0} [Refermer.] | [Close it.]
+
+@ BOARDOI | Marguerite, candidate recalée | Marguerite, failed candidate | ... | ... | none | Marguerite | Marguerite
+! Une femme en armure rapiécée, avec une ardoise pendue au cou. Elle écrit vite, et elle appuie fort. | A woman in patched armor, with a slate hanging from her neck. She writes fast, and she presses hard.
+* accord {&RECALE=1}
+* retour {met}
+* accueil
+= accueil {met}
+Elle te barre le chemin et lève son ardoise : LE DISQUE. Elle efface avec sa manche, et elle écrit encore : IL EST A NOUS. ON A PAYE. Puis elle montre sa gorge. Derrière elle, trois autres hochent la tête, la main sur leur arme. | She blocks your path and holds up her slate: THE DISK. She wipes it with her sleeve and writes again: IT'S OURS. WE PAID. Then she points to her throat. Behind her, three others nod, with their hands on their weapons.
+= retour
+Elle lève l'ardoise. Elle n'a pas effacé : LE DISQUE. | She holds up the slate. She hasn't wiped it: THE DISK.
+% Elle attend, la craie en l'air. | She waits, with the chalk in the air.
++ accueil,retour
+- qui {} Qui êtes-vous ? | Who are you people?
+~ gorge/gorge_non 7 -10 {} Laissez-moi regarder votre gorge. Un gaz comme celui-là, ça se soigne. | Let me look at your throat. A gas like that can be treated.
+~ ensemble/ensemble_non 14 -20 {} Venez avec moi. Je dirai au gardien que nous avons compté à cinq. | Come with me. I'll tell the guard that five of us did the counting.
+- payer {c>=400; caps -400} Quatre cents dollars, et vous me laissez passer. | Four hundred dollars, and you let me through.
+- menace {} Poussez-vous. Le disque est à moi. | Get out of the way. The disk is mine.
+- . {} [Reculer lentement, les mains bien visibles.] | [Back away slowly, with your hands in plain sight.]
+= qui
+Elle écrit longtemps, en petit. CANDIDATS. J'AI DIT 60. LUI 18. EUX 62 ET 59. LE GAZ. Elle retourne l'ardoise : TROIS MOIS DEVANT CETTE PORTE. Le plus jeune lève sa propre ardoise, où il a juste écrit : 59, C'ETAIT PRESQUE. | She writes for a long time, in small letters. CANDIDATES. I SAID 60. HE SAID 18. THEY SAID 62 AND 59. THE GAS. She turns the slate over: THREE MONTHS OUTSIDE THIS DOOR. The youngest holds up his own slate, on which he has simply written: 59 WAS CLOSE.
+- retour {iq 0} C'était presque, en effet. | It was close, indeed.
+= gorge {&RECALE:=1; xp 700; karma 15}
+Tu les fais asseoir, l'un après l'autre. Ce n'est pas perdu : la brûlure est ancienne, il manquait seulement quelqu'un pour nettoyer. Le plus jeune essaie le premier. "Cinquante-neuf", dit-il, d'une voix de vieille porte. Les autres se mettent à pleurer, et ça aussi, ça fait du bruit, maintenant. | You sit them down, one after another. It isn't beyond hope: the burn is an old one, and all it needed was somebody to clean it. The youngest tries first. "Fifty-nine," he says, in a voice like an old door. The others start crying, and now that makes a sound too.
+- . {iq 0} Evitez de chanter pendant une semaine. | No singing for a week.
+= gorge_non
+Elle te laisse regarder, puis elle repousse ta main et referme son col. Elle écrit : ON NOUS A DEJA DIT QUE CA PASSERAIT. | She lets you look, then pushes your hand away and does up her collar. She writes: THEY ALREADY TOLD US IT WOULD PASS.
+- retour {iq 0} Je reviendrai avec de quoi faire mieux. | I'll come back with something better.
+= ensemble {&RECALE:=1; xp 600; karma 10}
+Elle regarde les trois autres. Ils comptent sur leurs doigts, pour vérifier. Elle écrit : CINQ. Elle le souligne deux fois. Puis elle s'écarte, et elle fait signe de passer devant, parce que c'est toi qui sais parler. | She looks at the three others. They count on their fingers, to make sure. She writes: FIVE. She underlines it twice. Then she steps aside and waves you on ahead, because you're the one who can talk.
+- . {iq 0} Restez derrière moi, et ayez l'air savants. | Stay behind me, and look learned.
+= ensemble_non
+Elle écrit : LE DERNIER A DIT PAREIL. En dessous, elle ajoute, après avoir réfléchi : ON L'A ENTERRE POLIMENT. | She writes: THE LAST ONE SAID THE SAME. Underneath, after some thought, she adds: WE BURIED HIM POLITELY.
+- retour {iq 0} C'est tout à votre honneur. | That does you credit.
+= payer {&RECALE:=1; xp 200}
+Elle compte les billets, elle en fait quatre tas bien égaux, puis elle écrit : CA FAIT BEAUCOUP DE CRAIE. Et ils te laissent passer. | She counts the bills, makes four even piles, and then writes: THAT WILL BUY A LOT OF CHALK. And they let you through.
+- . {iq 0} Bonne continuation. | All the best.
+= menace
+Elle hoche la tête, sans colère. Elle écrit : DOMMAGE. Puis elle pose son ardoise par terre, bien à plat, pour ne pas la casser. | She nods, without anger. She writes: PITY. Then she lays her slate on the ground, nice and flat, so as not to break it.
+- . {&RECALE:=2} [Te battre.] | [Fight.]
+- retour {iq 0} Attendez. On peut discuter. Enfin, moi, je peux. | Wait. We can talk. Well, I can.
+- . {} [Reculer.] | [Back away.]
+= accord
+Elle lève le pouce, et elle range sa craie. | She gives you a thumbs-up, and puts away her chalk.
+- . {} [Lui rendre son signe.] | [Return the gesture.]
