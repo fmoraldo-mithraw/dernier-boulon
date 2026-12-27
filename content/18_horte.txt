@@ -22,6 +22,7 @@ Vous n'avez toujours pas choisi de numéro ? Vous devriez vous méfier. Les gens
 ? {$PROG=17} Tout le monde a entendu la voix dans les poutres : un abri nous montait contre les Impairs, depuis le début. On est venu me demander si c'était vrai. J'ai répondu que oui, et que les Impairs le savaient. Du coup, tout est rentré dans l'ordre. | Everybody heard the voice in the beams: a Vault had been setting us against the Odds from the very beginning. People came and asked me if it was true. I said yes, and that the Odds knew about it. So everything went back to normal.
 % Quoi encore ? Et restez bien au milieu pour me parler. | What now? And stay right in the middle when you talk to me.
 + accueil,retour
+- accuse {$LETTRES=1; &SUSPEC=1} J'ai un nom à vous donner, pour les lettres. | I have a name to give you, about the letters.
 - rancon {&VUODET=1; $CAGE=1; &RANCPA=0} Odette est dans la cage de Malor, et vous avez laissé faire. | Odette is in Malor's cage, and you let it happen.
 - pourquoi {} Pourquoi est-ce si important, d'être pair ou impair ? | Why does it matter so much, being even or odd?
 - lettres {$LETTRES=0} C'est quoi, ce papier que vous serrez dans la main ? | What's that paper you're clutching in your hand?
@@ -56,8 +57,8 @@ Vus de mes yeux ? Non, mais c'est écrit. Tous les mardis, nous recevons une let
 Tenez, lisez : "Un ami vous prévient : les Impairs comptent vos poules." Et le pire, c'est que c'est vrai ! Quand nous regardons par-dessus la clôture pour les surveiller, nous les voyons qui nous surveillent ! | Here, read it: "A friend warns you: the Odds are counting your hens." And the worst of it is, it's true! When we look over the fence to keep an eye on them, we see them keeping an eye on us!
 - enquete {} Et vous savez qui écrit ces lettres ? | And do you know who writes these letters?
 - retour {} C'est troublant, en effet. | That is disturbing, indeed.
-= enquete
-Un ami, puisque c'est marqué dessus. Si jamais vous découvrez son nom, remerciez-le de ma part. | A friend, since that's what it says. If you ever find out his name, do thank him for me.
+= enquete {&SUSPEC:=1}
+Un ami, puisque c'est marqué dessus. Il n'y a que trois personnes, chez nous, qui sachent écrire sans faute. Siméon, qui tient le compte des poules. La veuve Armande, qui écrivait des poèmes. Et Célestin, mais lui, il distribue, il ne peut pas tout faire. Si vous trouvez un nom, donnez-le-moi à moi, et ne vous trompez pas : ici, une accusation, ça part le soir même. | A friend, since that's what it says. There are only three people on our side who can write without mistakes. Siméon, who keeps count of the hens. The widow Armande, who used to write poems. And Célestin, but he does the delivering, he can't do everything. If you find a name, bring it to me, and don't get it wrong: around here, an accusation goes out the same evening.
 - retour {iq 0} Un ami qui oublie de signer. Je vois. | A friend who forgets to sign. I see.
 - . {} Je vais me renseigner. | I'll look into it.
 = sait
@@ -122,3 +123,23 @@ Elle te regarde faire. En face, un rideau bouge. Au bout de deux minutes, elle d
 D'après le chien, oui. C'est le seul d'entre nous qui ait mangé à sa faim, ce jour-là. | According to the dog, yes. He's the only one of us who ate his fill that day.
 - retour {} Au moins, la dispute aura profité à quelqu'un. | At least somebody got something out of the quarrel.
 - . {} Je vais y aller. | I'm off.
+= accuse
+Elle regarde autour d'elle, et elle ouvre son carnet à une page déjà prête. Le titre est écrit : "Le coupable". Il ne manque que la ligne du dessous. "Je vous écoute. Réfléchissez bien, parce que monsieur Malor passe ce soir, et qu'il ne fait pas les échanges." | She looks around, and she opens her notebook to a page that's already prepared. The heading is written: "The culprit." Only the line below is missing. "I'm listening. Think carefully, because Mister Malor is coming by tonight, and he doesn't do exchanges."
+- accuse_oui {x((&ENCRE + &INDACH + &INDPER) >= 2)} Célestin, le facteur. J'ai de quoi le prouver. | Célestin, the postman. I can prove it.
+- accuse_flou {x((&ENCRE + &INDACH + &INDPER) < 2)} Célestin, le facteur. C'est une intuition. | Célestin, the postman. It's a hunch.
+- accuse_sim {&ACCUSE=0} Siméon. Il compte déjà vos poules. | Siméon. He already counts your hens.
+- accuse_arm {&ACCUSE=0} La veuve Armande. Elle écrivait des poèmes. | The widow Armande. She used to write poems.
+- retour {} Je préfère en être <sûr^sûre>. Plus tard. | I'd rather be sure. Later.
+= accuse_oui {$LETTRES:=2; xp 700; rep PA 5}
+Tu alignes ce que tu sais : l'encre, la même phrase des deux côtés de la route, et les deux autres qui n'ont pas pu. Elle t'écoute jusqu'au bout, et elle referme son carnet sans rien y écrire. "Vous avez très bien travaillé. C'est ennuyeux." | You lay out what you know: the ink, the same sentence on both sides of the road, the other two who couldn't have done it. She hears you out, and closes her notebook without writing anything in it. "You've done very good work. That's a nuisance."
+- sait {} Vous n'avez pas l'air surprise. | You don't look surprised.
+- . {iq 0} Je vous laisse réfléchir. | I'll let you think it over.
+= accuse_flou
+Une intuition ? Mon pauvre ami, ici, les intuitions, c'est moi qui les ai. Pour accuser le seul homme que les deux côtés laissent passer, il me faut autre chose. Au moins deux choses, même. | A hunch? My poor friend, around here I'm the one who has the hunches. To accuse the only man both sides let through, I need something more. At least two things, in fact.
+- retour {iq 0} Je vais chercher. | I'll go and look.
+= accuse_sim {&ACCUSE:=1; karma -20; rep PA -20; fade}
+Le soir même, on vient chercher Siméon. Il croit que c'est pour les poules. Il emporte son boulier, il demande si on sera rentré pour le comptage, et on lui dit que oui. Le mardi suivant, la lettre arrive, comme d'habitude. Hortense la lit deux fois. "C'est curieux", dit-elle. | That very evening, they come for Siméon. He thinks it's about the hens. He takes his abacus along, he asks if they'll be back in time for the count, and they tell him yes. The following Tuesday the letter arrives, as usual. Hortense reads it twice. "How odd," she says.
+- . {iq 0} Alors ce n'était pas lui. | So it wasn't him.
+= accuse_arm {&ACCUSE:=2; karma -20; rep PA -20; fade}
+Le soir même, on vient chercher la veuve Armande. Elle a cru qu'on venait enfin l'écouter, et elle a pris ses poèmes. Malor en a lu un à voix haute, sur la route, et il a voulu la rendre. Le mardi suivant, la lettre arrive, comme d'habitude. Hortense la plie en quatre. "Il va falloir chercher encore." | That very evening, they come for the widow Armande. She thought they had finally come to listen to her, and she brought her poems. Malor read one aloud on the road, and tried to give her back. The following Tuesday the letter arrives, as usual. Hortense folds it in four. "You'll have to keep looking."
+- . {iq 0} Je me suis trompé<^e>. | I was wrong.

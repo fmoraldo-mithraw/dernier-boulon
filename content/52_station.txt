@@ -1,0 +1,52 @@
+@ BOSTATI | Sous-station 61 | Substation 61 | ERREUR. | ERROR. | none | Sous-station 61 | Substation 61
+! Un terminal de Vault-Tec. L'écran est propre. Quelqu'un, ou quelque chose, l'essuie encore. | A Vault-Tec terminal. The screen is clean. Somebody, or something, still wipes it.
+* ouvert {&PUISOU=1}
+* bloque {x((game_time / 864000) == &STAJOU)}
+* accueil
+= accueil
+SOUS-STATION 61. BONJOUR, OPERATEUR. DERNIERE RELEVE : IL Y A 24 ANS. SUJETS PREVUS : 61. SUJETS TRAITES : 61. POUR OUVRIR LE PUITS, CONFIRMEZ LE NOMBRE DE SUJETS ENTENDUS CETTE NUIT. | SUBSTATION 61. GOOD MORNING, OPERATOR. LAST SHIFT CHANGE: 24 YEARS AGO. SUBJECTS EXPECTED: 61. SUBJECTS PROCESSED: 61. TO OPEN THE SHAFT, CONFIRM THE NUMBER OF SUBJECTS HEARD TONIGHT.
+- faux {} [Taper 0.] | [Type 0.]
+- juste {} [Taper 1.] | [Type 1.]
+- faux {} [Taper 61.] | [Type 61.]
+~ juste/faux 12 -50 {} [Contourner la question par le menu d'entretien.] | [Get around the question through the maintenance menu.]
+= faux {x&STAJOU:=today; hurt 15}
+REPONSE INCORRECTE. L'OPERATEUR EST FATIGUE. Une décharge te remonte dans le bras, juste assez forte pour réveiller quelqu'un. REPOS OBLIGATOIRE JUSQU'A DEMAIN. | INCORRECT ANSWER. THE OPERATOR IS TIRED. A jolt runs up your arm, just strong enough to wake somebody up. MANDATORY REST UNTIL TOMORROW.
+- . {iq 0} [Secouer la main.] | [Shake your hand.]
+= juste {&PUISOU:=1; &STAOFF:=1; xp 900}
+CONFIRME. UN SUJET. IL FAIT DU CAFE A 6 H, IL LIT UNE LISTE A 21 H. ECART SIGNALE AU SIEGE CHAQUE NUIT DEPUIS 24 ANS. REPONSE DU SIEGE : NEANT. TOURELLE : VEILLE. PUITS : OUVERT. BONNE GARDE, OPERATEUR. | CONFIRMED. ONE SUBJECT. HE MAKES COFFEE AT 6 AM, HE READS A LIST AT 9 PM. DISCREPANCY REPORTED TO HEADQUARTERS EVERY NIGHT FOR 24 YEARS. REPLY FROM HEADQUARTERS: NONE. TURRET: STANDBY. SHAFT: OPEN. HAVE A GOOD SHIFT, OPERATOR.
+- . {iq 0} [Laisser la machine écouter.] | [Leave the machine listening.]
+= bloque
+REPOS OBLIGATOIRE. UN OPERATEUR FATIGUE COMPTE MAL. REVENEZ DEMAIN. | MANDATORY REST. A TIRED OPERATOR MISCOUNTS. COME BACK TOMORROW.
+- . {iq 0} [Attendre demain.] | [Wait for tomorrow.]
+= ouvert
+SOUS-STATION 61. PUITS OUVERT. TOURELLE EN VEILLE. SUJETS ENTENDUS : 1. IL TOUSSE UN PEU, CES TEMPS-CI. | SUBSTATION 61. SHAFT OPEN. TURRET ON STANDBY. SUBJECTS HEARD: 1. HE HAS BEEN COUGHING A LITTLE LATELY.
+= chorale {&SUCHOR:=1}
+PROGRAMME D'AMBIANCE : CHORALE DU VILLAGE, ENREGISTREE UN LUNDI. DIFFUSEE CHAQUE NUIT A 21 H PAR LE SOL, POUR RASSURER LES SUJETS PENDANT L'OPERATION. AUCUN ORDRE D'ARRET RECU. | AMBIENCE PROGRAM: VILLAGE CHOIR, RECORDED ON A MONDAY. BROADCAST THROUGH THE GROUND EVERY NIGHT AT 9 PM, TO REASSURE THE SUBJECTS DURING THE OPERATION. NO ORDER TO STOP RECEIVED.
+? {&CHORAL>=1} PROGRAMME D'AMBIANCE : MODIFIE PAR L'OPERATEUR. MERCI DE VOTRE INITIATIVE. | AMBIENCE PROGRAM: MODIFIED BY THE OPERATOR. THANK YOU FOR YOUR INITIATIVE.
+- cho_stop {&CHORAL=0} [Arrêter la chorale.] | [Stop the choir.]
+- cho_noms {&CHORAL=0} [Laisser chanter, et y ajouter les soixante et un noms du registre.] | [Let it sing, and add the sixty-one names from the register.]
+- . {} [Ne toucher à rien.] | [Touch nothing.]
+= cho_stop {&CHORAL:=1; xp 300; karma 5}
+ARRET CONFIRME. Pour la première fois depuis vingt-quatre ans, le sol se tait. Tu ne savais pas que tu l'entendais. | STOP CONFIRMED. For the first time in twenty-four years, the ground falls silent. You didn't know you were hearing it.
+- . {iq 0} [Remonter.] | [Go back up.]
+= cho_noms {&CHORAL:=2; xp 500; karma 10; rep BE 15}
+LECTURE DU REGISTRE. Une voix de machine commence : "Augustine. Berthe. Clémence." Elle les lit comme des numéros de série, et derrière elle, tous ensemble, ils chantent faux. | READING THE REGISTER. A machine voice begins: "Augustine. Bertha. Clemence." It reads them like serial numbers, and behind it, all together, they sing off key.
+- . {iq 0} [Ecouter jusqu'au bout.] | [Listen to the end.]
+= stock {&SUCOUV:=1}
+RESERVISTE 9 : 4 CUVES PLEINES. COUVERTURES, LOT 1 : UTILISE. LOT 2 : 183 UNITES, CONTAMINEES, CEDEES A PROVIDENCE A TITRE CHARITABLE. SOUCHE DU REMEDE : ABANDONNEE AU NIVEAU INFERIEUR. NE PAS NOURRIR. | AGENT 9: 4 FULL TANKS. BLANKETS, BATCH 1: USED. BATCH 2: 183 UNITS, CONTAMINATED, DONATED TO PROVIDENCE AS A CHARITABLE GESTURE. REMEDY STRAIN: ABANDONED ON THE LOWER LEVEL. DO NOT FEED.
+- . {iq 0} "Ne pas nourrir" ? | "Do not feed"?
++ accueil,ouvert
+- chorale {} [Lire : "Programme d'ambiance".] | [Read: "Ambience program."]
+- stock {} [Lire : "Stock restant".] | [Read: "Remaining stock."]
+- . {} [Eteindre l'écran.] | [Turn off the screen.]
+
+@ BOCAHIE | Cahier de quart | Watch log | ... | ... | none | Cahier | Log
+! Un cahier d'écolier, posé bien droit sur le bureau. | A school notebook, set very straight on the desk.
+* accueil
+= accueil
+"Semaine 1. Tout est calme en haut. Semaine 3. Le compteur affiche 1. Le chef dit que c'est le chauffage. Semaine 9. Le chauffage fait du café. On ne le note pas dans le rapport, sinon il faudra remonter." La suite des pages a été arrachée proprement. | "Week 1. All quiet up there. Week 3. The counter says 1. The chief says it's the heating. Week 9. The heating makes coffee. We're not putting it in the report, or somebody will have to go back up." The rest of the pages have been neatly torn out.
+- suite {} [Tourner la page.] | [Turn the page.]
+- . {} [Reposer le cahier bien droit.] | [Put the notebook back, very straight.]
+= suite
+Au dos de la couverture, d'une autre écriture : "La moisissure du bas a mangé Lucien. Elle pousse bien. C'est la seule chose de cette station qui aura soigné quelqu'un." | On the back of the cover, in another hand: "The mold downstairs ate Lucien. It's growing well. It's the only thing in this station that will ever have cured anybody."
+- . {iq 0} [Reposer le cahier.] | [Put the notebook back.]

@@ -28,6 +28,7 @@ Vous revoilà. Je veux bien vous écouter, mais d'une seule oreille. Avec les de
 ? {x(global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 17 or global_var($PROG) == 19)} Il paraît qu'un abri nous montait contre les Pairs. C'était l'Abri 47. Quarante-sept, vous vous rendez compte ? Un nombre impair ! J'ai toujours dit que nous étions du bon côté. | I hear a Vault was setting us against the Evens. It was Vault 47. Forty-seven, can you imagine? An odd number! I always said we were on the right side.
 % Posez-moi vos questions, mais une seule à la fois. | Ask me your questions, but only one at a time.
 + accueil,retour
+- lettre_i {$LETTRES=1; &INDACH=0} En face, ils reçoivent des lettres anonymes. Et vous ? | Across the road they get anonymous letters. Do you?
 - pourquoi {$VIS<3} Qu'est-ce que vous reprochez aux Pairs, au juste ? | What do you have against the Evens, exactly?
 - hortense {$VIS<3; &DITPUI=1} Hortense dit que c'est vous qui empoisonnez le puits. | Hortense says you're the ones who poison the well.
 - couple {$VIS<3; x(global_var($SEPA) == 1 or global_var($SEPA) == 2)} Zéphyrin quitte sa Paire, et il a besoin d'argent. | Zéphyrin is leaving his Even, and he needs money.
@@ -116,3 +117,6 @@ Il s'appelait Caporal. L'hiver d'avant, il avait ramené la petite de la mine, e
 Que nous buvons du café ? Jamais de la vie ! Ils croient que nous négocions. | That we drink coffee? Never in a million years! They think we're negotiating.
 - retour {} Négocier, c'est plus grave que le café. Compris. | Negotiating is worse than coffee. Understood.
 - . {} Je m'en vais. | I'm leaving.
+= lettre_i {&INDACH:=1; xp 150}
+Bien sûr que non, ces choses-là n'arrivent que chez eux ! Il tire de sa poche un papier plié. "Ca, c'est différent, c'est un renseignement. 'Un ami vous prévient : les Pairs comptent vos poules.' Il a une très belle écriture, notre ami. Les P sont bouclés." | Of course not, that sort of thing only happens over there! He takes a folded piece of paper out of his pocket. "This is different, this is intelligence. 'A friend warns you: the Evens are counting your hens.' He has very fine handwriting, our friend. The P's have loops."
+- retour {iq 0} Le même ami a donc le droit de traverser la route. | So the same friend is allowed to cross the road.

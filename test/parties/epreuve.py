@@ -24,9 +24,9 @@ def duel():
 cmd('sk 14 10'); r=duel(); print('sans talent, gagne :',r); cmd('days 1'); cmd('heal')
 cmd('sk 14 280'); cmd('sets boviotru 1'); check(duel(),'duel gagne avec le secret de Violette'); gv(376,3)
 cmd('sets boepreuv 3'); cmd('god') if False else None
-go(182,93,104,0); time.sleep(3); shot('epr_recales'); n=len(log()); cmd('who 0',wait=1.5); check('Candidat' in log()[n:],'les recales attendent')
+go(182,93,104,0); time.sleep(3); shot('epr_recales'); n=len(log()); cmd('who 0',wait=1.5); check(log()[n:].count('Candidat')==4,'quatre recales attendent')
 for i in range(4): slay('Candidat',0)
-cmd('heal'); time.sleep(1); meet('Gontran',0); shot('epr_rend'); pick('Voil'); shot('epr_admis'); leave(); OPEN[0]=0; check((gv(376,4) or True),'admis')
+cmd('heal'); key('Return'); key('Return'); time.sleep(3); shot('epr_apres'); meet('Gontran',0); shot('epr_rend'); pick('Voil'); shot('epr_admis'); leave(); OPEN[0]=0; check((gv(376,4) or True),'admis')
 usex(99,95,0,33554450); time.sleep(1); shot('epr_ouverte')
 # les deux dames des bars
 cmd('caps 500') if False else cmd('give 41 500'); go(183,130,100,0); meet('Violette',0); shot('dame_violette'); pick('Vingt dollars'); pick('Bernard'); time.sleep(2); shot('dame_nuit'); pick('historique'); pick('Pradel est'); pick('beau'); leave(); close(); OPEN[0]=0

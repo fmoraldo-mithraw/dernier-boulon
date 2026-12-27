@@ -129,6 +129,38 @@ public static class Quarters {
   var abbey=T.Map("ABBEY.MAP"); for(int y=Y0&~1;y<=Y1;y+=2) for(int x=X0&~1;x<=114;x+=2) t.M.Tiles[0][Sq(x+DX,y+DY)]=abbey.Tiles[0][Sq(x,y)];   // floor and roof, up to the east wall: beyond it the Abbey's ground is in shadow
   t.S(658,114,83); Many(t,true,(383,86,120));
   return t; }
+ /// The pumping station of the vault, under Harmony: where Protocol 9 was carried out, twenty-four years ago. Level 0: the ladder, the watchers' dormitory, the gas, the machine that
+ /// still counts to sixty-one, the shaft. Level 1: the flooded gallery where the mold of the remedy has gone wild.
+ public static MapObject StationUp, StationHole, StationLadder, StationNotes, StationMachine, Strain; public static int StationCave;
+ public static Town Station(){ var t=Ground("STATION.MAP",131,100,118,new[]{(66,70,3)},new (string,int,int)[0]);
+  foreach(var o in t.M.Objects[0].ToList()) t.M.RemoveObject(o); for(int i=0;i<t.M.Tiles[0].Length;i++) t.M.Tiles[0][i]=0x10001;
+  t.E=0; t.House("vault",74,76,126,120); Wall(t,74,92,126,92); Wall(t,74,104,126,104); foreach(int x in new[]{92,110}) Wall(t,x,76,x,92); Wall(t,98,104,98,120);
+  foreach(int x in new[]{82,101,119}) t.Door(x,92); foreach(int x in new[]{86,113}) t.Door(x,104);
+  StationUp=t.S(139,118,107,0); 
+  // the watchers' dormitory: three beds made, a desk, a basin, and Lucien
+  foreach(int x in new[]{80,84}) t.S(680,x,77); t.S(206,86,83); t.Put(0,188,88,77); t.Put(0,188,90,77); StationNotes=t.S(604,79,85); Many(t,true,(53,81,88),(615,90,82),(309,90,86)); Many(t,false,(82,83,84),(279,84,89),(1250,87,82));
+  // the gas: four tanks, one of them leaks
+  foreach(int x in new[]{95,99,103,107}) t.S(2002,x,79); Many(t,true,(835,94,84),(835,95,86),(835,94,88),(179,108,84),(178,108,87),(805,104,86)); Many(t,false,(985,99,84),(987,103,83),(84,97,88),(278,106,89));
+  // the machine: it has kept its lights on
+  StationMachine=t.S(632,117,78); Many(t,true,(161,112,78),(805,114,78),(161,120,78),(806,122,78),(424,125,81),(425,125,84),(606,117,86),(54,115,87),(53,119,87),(803,112,85),(805,118,82),(806,121,82),(424,115,82)); Many(t,false,(82,120,89),(280,113,89),(987,123,87),(279,119,84),(1250,116,84));
+  // the corridor
+  Many(t,true,(425,86,94),(424,88,94),(606,100,97),(54,98,99),(75,121,101),(835,106,102),(835,104,102),(179,92,102),(835,95,94),(179,124,95),(80,75,95),(178,108,94),(179,110,94)); Many(t,false,(83,96,99),(987,103,96),(279,88,97),(278,113,99),(82,82,100),(280,120,101));
+  // the way in
+  t.Put(0,188,102,106); t.Put(0,188,104,106); Many(t,true,(2321,107,106),(178,111,110),(179,111,112),(424,113,111),(805,121,111),(615,99,109),(2323,99,114),(178,124,107),(425,124,110),(606,107,112),(54,105,113),(53,109,113),(835,101,111),(835,100,113)); Many(t,false,(82,113,114),(278,104,117),(279,121,116),(1250,117,116));
+  // the shaft room: the pumps
+  Many(t,true,(656,78,108),(805,90,106),(806,93,106),(835,96,110),(835,96,112),(179,95,107),(81,94,117),(656,78,113),(805,86,108),(178,91,113),(835,81,108)); Many(t,false,(82,92,115),(987,89,109),(1250,86,117),(84,88,114),(985,79,115),(280,90,111));
+  // the shaft
+  StationHole=t.S(584,84,112,0,false);
+  for(int i=0;i<t.M.Tiles[0].Length;i++) t.M.Tiles[0][i]=t.M.Tiles[0][i]&0xFFFF|0x10000;
+  // level 1
+  t.M.EnsureElevation(1); var plan=new CavePlan(); void P(int gx,int gy,int n)=>plan.PaintCells(gx,gy,n,CavePlan.Floor);
+  P(5,9,2); P(6,8,1); P(7,8,1); P(8,7,2); P(9,6,1); P(10,6,1); P(8,9,1); P(8,10,1); P(9,11,2); P(11,10,1); P(12,9,1); P(12,8,1); P(12,6,3);
+  var caves=TownBuild.Caves??(TownBuild.Caves=CaveBrush.Learn(T.Vfs,T.Db,T.Art)); var up=caves.Mouths.First(m=>m.Way!=null&&T.Db.SubtypeOf(m.Way.Pid)==3); plan.PlaceEntrance(up,30,48);
+  var style=caves.Styles.First(z=>z.Maps.Contains("CAVE6")); int es=t.M.EnteringTile,ee=t.M.EnteringElevation; t.Log.Add(CaveGenerator.Generate(t.M,1,T.Db,CaveGenerator.PrepareModules(caves,style,T.Db),plan,11,caves.Mouths,out StationCave,T.Art)); t.M.EnteringTile=es; t.M.EnteringElevation=ee; t.Log.Add("cave start "+BuildingGeometry.Hx(StationCave)+","+BuildingGeometry.Hy(StationCave)+" "+string.Join(";",plan.Problems()));
+  // the gallery: the mold has done very well, and so has what it feeds
+  t.E=1; Many(t,false,(985,104,116),(987,98,113),(985,101,120),(84,108,117),(82,103,112),(83,122,84),(82,86,66),(84,76,72),(82,82,94),(888,97,117),(889,106,120),(888,110,113),(889,84,98),(888,78,84),(889,120,95),(888,134,84),(987,121,81),(985,109,72),(82,100,64),(84,92,58),(987,80,80),(83,70,66),(888,113,70),(889,95,62),(82,134,90),(84,86,99),(987,76,90)); Many(t,true,(835,107,112),(835,109,115),(178,99,110),(835,138,86)); Strain=t.S(888,103,118,0,false); t.E=0;
+  StationLadder=t.M.Objects[1].First(o=>T.Db.SubtypeOf(o.Pid)==3); t.E=0; t.M.EnteringTile=H(118,110); t.M.EnteringElevation=0; return t; }
+ public static void Look(){ Prog.Learn(); TownBuild.Street=Prog.Kit.Streets.Kinds().FirstOrDefault(k=>Prog.Kit.Streets.Best(k,0).Worn); var t=Station(); foreach(var l in t.Log) Console.WriteLine(l); Shots(t,0,"st0",100,98); Shots(t,1,"st1",100,98); Reach(t,(0,t.M.EnteringTile),(1,StationCave)); }
  public static Town Outpost(){ var t=Ground("AVANT.MAP",103,60,110,new[]{(70,64,2),(140,84,3),(128,138,2)},new[]{("Tent, DESERT5",98,88),("Tent, COAST10 1",112,88),("Shed, DESRT11 1",124,96),("Junk, DESERT7",118,112)},(40,106,150,106));
   Many(t,true,(401,108,96),(402,110,97),(396,94,96),(612,102,95),(4,98,93),(234,96,94),(234,99,91),(401,109,94),(402,112,95),(402,106,92),(398,92,93),(157,104,97),(398,91,97),(397,93,98),(401,114,97),(402,112,98));   // a checkpoint, not a village: water in barrels, no well, and a load of crates by the road, ready to move on
   return t; }

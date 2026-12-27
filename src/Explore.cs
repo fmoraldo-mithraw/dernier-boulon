@@ -38,7 +38,7 @@ public static partial class Prog { static int Far(int a,int b){ int dx=Math.Abs(
    int y0=a.Length>3?int.Parse(a[3])/2:0, y1=a.Length>4?int.Parse(a[4])/2:99; Console.WriteLine("rows: y/2 from "+y0+" ; columns: x/2 from 0 to 99");
    for(int sy=y0;sy<=y1;sy++){ var sb=new System.Text.StringBuilder(); for(int sx=0;sx<100;sx++) sb.Append(letter[ids[sy*100+(99-sx)]]); Console.WriteLine((sy*2).ToString("000")+" "+sb); } break; }
   case "streets": Learn(); foreach(var k in Kit.Streets.Kinds()){ var b=Kit.Streets.Best(k,0); Console.WriteLine(k+" | "+b.Label+" span "+b.Span+" worn "+b.Worn+" line "+b.Line);} break;
-  case "make": Make.All(); break; case "acces": Gates.Again(a.Skip(1).ToArray()); break; case "audit": Audit.Run(a.Skip(1).ToArray()); break;
+  case "make": Make.All(); break; case "station": Quarters.Look(); break; case "acces": Gates.Again(a.Skip(1).ToArray()); break; case "audit": Audit.Run(a.Skip(1).ToArray()); break;
   case "get": foreach(string f in a.Skip(1)){ var d=T.Vfs.ReadFile(f); if(d==null) Console.WriteLine("- none "+f); else { Directory.CreateDirectory("work/get"); File.WriteAllBytes("work/get/"+f.Replace("/","_"),d); Console.WriteLine(f+" "+d.Length); } } break;
   case "vault": VaultBuild.Run(a); break; case "slides": Slides.Show(int.Parse(a[1]),int.Parse(a[2])); break; case "bonent": Goodwill.Run(); break; case "quarters": Quarters.Run(); break; case "villages": Villages.Run(); break;
   // town ou CARTE... : chaque personnage qui parle, sous un toit ou dehors, et les decors a moins de 6 cases

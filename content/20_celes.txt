@@ -25,10 +25,10 @@ Il en faut même deux, à vrai dire : il n'y a qu'un village, mais ça fait deux
 - . {} N'agitez pas trop votre drapeau. | Don't wave that flag of yours too much.
 = lettres {$LETTRES=0?1}
 Je ne peux rien vous dire, c'est le secret professionnel. Et puis, ces lettres sont anonymes : s'il y avait un nom à connaître, vous pensez bien qu'il serait écrit dessus. | I can't tell you anything, it's professional secrecy. Besides, those letters are anonymous: if there were a name to know, you can be sure it would be written on them.
-- aveu {&ENCRE=1} Firmin vous vend deux bouteilles d'encre par mois. Il vous salue. | Firmin sells you two bottles of ink a month. He says hello.
-- aveu {t1>=7} Il y en a une dans votre sacoche, et elle n'est pas finie. | There's one in your satchel, and it isn't finished.
-~ aveu/niet 14 0 {} C'est vous. Vous avez de l'encre jusqu'aux coudes. | It's you. You've got ink up to your elbows.
-~ aveu/niet 12 0 {} [Comparer l'encre des lettres avec celle de ses doigts.] | [Compare the ink on the letters with the ink on his fingers.]
+- aveu {x((&ENCRE + &INDACH + &INDPER) >= 2)} L'encre, la même phrase des deux côtés, et les autres qui n'ont pas pu. Il ne reste que vous. | The ink, the same sentence on both sides, and the others who couldn't have done it. You're the only one left.
+- aveu {t1>=9} Il y en a une dans votre sacoche, et elle n'est pas finie. | There's one in your satchel, and it isn't finished.
+~ aveu/niet 14 -30 {x((&ENCRE + &INDACH + &INDPER) >= 1)} C'est vous. Vous avez de l'encre jusqu'aux coudes. | It's you. You've got ink up to your elbows.
+~ aveu/niet 12 -30 {} [Comparer l'encre des lettres avec celle de ses doigts.] | [Compare the ink on the letters with the ink on his fingers.]
 - retour {} Tant pis, n'en parlons plus. | Too bad, let's say no more about it.
 - . {} Au revoir. | Goodbye.
 = niet
@@ -96,3 +96,4 @@ Quelqu'un qui habite loin, qui soit riche et qui sente le savon. Je ne donne pas
 - retour {} Du savon... Ca réduit la liste. | Soap... That narrows it down.
 + q1,q2
 - . {} Je m'en vais. | I'm leaving.
+
