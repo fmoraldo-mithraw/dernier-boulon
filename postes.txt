@@ -1,17 +1,47 @@
 # Ou se tient chacun, et vers quoi il se tourne. Applique apres les retouches, a chaque fabrication (src/Stage.cs) ; les memes lignes
 # deplacent aussi les gens dans une partie deja commencee. Les cases de gauche sont celles du personnage apres les retouches.
 # SCRIPT x y > x y REGARD [dessin]    REGARD : @x,y (vers une case) ou 0 a 5 (0 haut droite, puis dans le sens des aiguilles)
+# x numero x y                        un decor enleve avec ses blocs invisibles ; > numero x y nx ny : deplace avec eux
 # SCRIPT x y = dessin                 seulement un autre dessin
 # + numero x y                        un meuble en plus ; - : un decor enleve ; ~ : une enseigne ou une affiche sur un mur, sans bloc invisible ; _ : pose au sol, on marche dessus. 3:numero = un mur
 # Dernier Boulon
 [BOULON2 0]
+x 884 137 90
+x 884 139 91
+x 884 139 91
+x 279 136 92
+# le massif plante dans le trottoir, et le lit que le mur de devant coupait en deux
+x 739 137 90
+x 738 139 91
+x 742 135 91
+x 746 137 92
+x 740 137 92
+x 738 137 92
+x 745 136 92
+x 738 136 92
+x 739 135 92
+x 943 135 92
+x 943 137 93
+x 741 136 93
+x 738 136 93
+x 943 135 93
+x 943 134 93
+x 943 137 94
+x 943 135 94
+x 313 138 95
+x 314 137 95
+x 946 137 95
+x 943 136 95
+x 943 135 95
+x 943 134 95
+x 681 85 116
+x 681 85 118
 # la ville-usine : le magasin, le danger, les pieces devant la presse
 ~ 598 93 98
 ~ 1233 126 98
 + 255 104 95
 + 254 107 96
 + 257 65 98
-+ 663 113 109
 BOBASIL 72 99 > 72 99 @52,103
 BOFERDI 77 111 > 70 109 @62,103
 BOVILLA 79 113 > 73 110 @70,109
@@ -34,15 +64,26 @@ BOPATR2 104 72 > 102 71 1
 BOPATR2 88 72 > 92 71 4
 # Les Rivets
 [RIVETS 0]
+# un seul panneau par poteau, la tente de Clovis visible, les tables cachees enlevees
+x 298 94 48
+x 946 65 108
+x 946 66 110
+x 946 63 110
+x 946 67 112
+x 945 61 111
+x 946 61 111
+x 3 78 63
+x 663 77 64
+x 3 78 99
+x 663 77 100
 # la cite ouvriere : l'etal d'iguane, la ferraille, la mallette de Blaise, les croix
-+ 253 90 90
-+ 271 91 72
++ 253 94 93
++ 271 93 75
 _ 1635 109 105
-+ 1237 95 124
-+ 1240 93 122
++ 1237 88 134
++ 1240 73 136
 + 1538 106 69
 + 322 93 86
-+ 322 107 108
 # le Dernier Verre : le comptoir recule pour laisser la salle aux clients, deux tables, le neon BAR a cote de la porte
 - 3:467 114 117
 - 3:468 114 118
@@ -155,6 +196,19 @@ BORESID 141 108 > 141 108 @136,103
 BORESID 88 100 > 88 100 @86,96
 # Bonne-Entente : Moise et Narcisse se disputent le cimetiere
 [BONENT 0]
+# sur le trottoir, pas sur la route ; la porte des cabinets degagee ; ce que les murs de devant cachaient
+> 257 62 100 62 98
+> 202 58 100 58 98
+x 947 66 140
+x 946 69 140
+x 946 71 141
+x 947 67 141
+x 946 69 142
+x 946 64 140
+x 681 106 84
+x 681 106 86
+x 666 107 91
+x 4 107 92
 # le village mort : la salle commune est fermee ; une fleur par tombe
 ~ 1155 88 96
 _ 359 101 117
@@ -179,6 +233,9 @@ BOMOISE 94 111 > 94 111 @96,110
 BONARCI 96 110 > 96 110 @94,111
 # Vis-a-Vis : les deux chefs face a face, de part et d'autre de la cloture
 [VISAVIS 0]
+> 681 114 114 120 114
+x 663 72 90
+x 3 97 91
 # deux camps : un 2 bleu, un 1 rouge, et une ligne de chaque couleur
 ~ 1631 78 96
 ~ 1630 68 118
@@ -216,7 +273,7 @@ BOIMPA 104 109 > 104 109 @108,109
 BOIMPA 114 109 > 107 109 @104,109 nmbrlp
 BOIMPA 96 109 > 96 109 @94,106 nmoldd
 BOIMPA 88 110 > 88 110 @93,107
-BOIMPA 118 118 > 118 118 @116,120
+BOIMPA 118 118 > 117 119 @114,120
 BOIMPA 75 119 > 75 119 @78,120 nmoldd
 BOANICE 78 120 > 78 120 @76,112
 BOIMPA 77 121 > 77 121 @76,119
@@ -224,6 +281,13 @@ BOIMPA 100 138 > 100 138 @102,132 nmoldd
 BOPERPE 133 105 > 133 105 @129,102 nfasia
 # Providence : le maire a une mairie
 [PROVID 0]
+# les arbres qui cachaient le camp de Lazare, une table qu'on ne voyait pas
+x 946 55 119
+x 947 55 122
+x 947 54 122
+x 946 53 121
+> 4 79 119 77 115
+x 663 78 120
 # riche et propre : le magasin, la mairie, les fanions de l'avenue
 ~ 2202 79 99
 ~ 1633 134 99
@@ -267,6 +331,12 @@ BOPROV 118 121 > 118 121 @115,120
 BOLAZAR 60 115 > 60 115 @66,108
 # Le Peage : Prudence tient son guichet, deux hommes tiennent la barriere
 [PEAGE 0]
+# plus de baignoire sur la route ; le poste de garde se voit
+x 326 120 100
+x 1 114 69
+x 396 98 122
+x 663 101 122
+> 4 102 121 106 117
 # le pillage organise : on encaisse, et on ne rembourse pas
 + 1626 87 108
 + 4 91 105
@@ -274,6 +344,7 @@ BOLAZAR 60 115 > 60 115 @66,108
 BOPRUDE 92 103 > 93 104 @84,103
 BOIMPR 87 98 > 87 101 @80,103
 BOIMPR 87 107 > 87 106 @80,103
+BOIMPR 104 119 > 104 119 @106,117
 BOIMPR 94 94 > 94 94 @92,91
 BOIMPR 100 96 > 100 96 @112,98
 BOIMPR 78 86 > 78 86 @70,96
@@ -308,6 +379,9 @@ BOENFAN 72 120 > 72 120 @72,124
 BOZERO 72 124 > 72 124 @72,120 nftrmp
 # Les Pas-Encore : la file regarde la porte
 [PASENC 0]
+x 947 60 94
+x 403 107 77
+x 220 97 78
 # les places de la file, peintes au sol ; la cinquieme est vide
 - 890 102 94
 + 890 102 97
@@ -342,15 +416,11 @@ BOPASE 125 86 > 125 86 @123,84
 BOPASE 76 84 = nftrmp
 # Le bunker et le Tribut
 [BUNKER 0]
-# le tribut : des bannieres jusqu'au puits, et ce qu'on doit livrer
-+ 157 90 102
-+ 157 103 105
-+ 157 96 111
-+ 157 107 113
-+ 275 107 97
-+ 276 109 95
-+ 2062 111 97
-+ 2063 112 99
+# le tribut : ce qu'on doit livrer a la Confrerie
++ 275 114 99
++ 276 116 98
++ 2062 117 101
++ 2063 113 102
 BOONESI 112 110 > 112 110 @109,99
 BOTRIBU 110 112 > 110 112 @112,110
 BOLEONA 101 116 > 101 116 @103,117
@@ -374,6 +444,9 @@ BOTRIBU 119 112 > 119 112 @124,111
 BOTRIBU 124 111 > 124 111 @119,112
 BOCARAV 79 116 > 79 116 @81,115
 [BUNKER 1]
+x 4 84 120
+x 663 82 121
+x 5 92 121
 BOARMUR 107 79 > 107 79 @104,86
 BOINFIR 121 112 > 121 112 @116,112
 BOBRULE 116 112 > 116 112 @121,112
@@ -381,6 +454,7 @@ BOINSTR 78 88 > 78 88 @82,80
 BOYSOLD 101 114 > 101 114 @101,104
 BOCOLAS 104 110 > 104 110 @101,104
 [BUNKER 2]
+x 604 86 88
 BOMELIS 84 82 > 84 82 @81,89
 BOFORTE 115 88 > 120 72 @121,87
 BOFORTE 126 88 > 128 82 @121,87
@@ -389,6 +463,12 @@ BOPALAD 102 112 > 102 112 @101,104
 BOSCRIB 84 113 > 82 113 @80,115
 # Neuf-Cents
 [NEUFCENT 0]
+x 5 136 87
+x 493 131 90
+x 666 132 88
+x 667 130 89
+x 3 112 123
+x 663 111 124
 # la banlieue de 2077 : ses publicites, son garage, son motel
 ~ 893 115 92
 + 559 97 103
@@ -420,14 +500,47 @@ BONEUF 123 80 > 123 80 @124,82
 BOPRADE 121 86 > 121 86 @130,79
 BONEUF 74 124 > 72 122 @75,122
 BONEUF 75 124 > 75 122 @72,122
-BONEUF 114 124 > 114 124 @117,120
+BONEUF 114 124 > 113 122 @113,126
+BONEUF 129 88 > 131 86 @131,82
+BONEUF 135 88 > 135 85 @133,81
 BONEUF 105 143 > 105 143 @103,144
 BONEUF 100 145 > 100 145 @102,144
 BOBLAI2 92 111 > 92 111 @90,117
 # Le Relais : Carmin a sa table et ses deux gardes
 [RELAIS 0]
+x 884 71 112
+x 884 73 113
+x 884 73 113
+x 279 70 114
+x 279 67 115
+# le massif plante dans le trottoir
+x 739 71 112
+x 738 73 113
+x 742 69 113
+x 746 71 114
+x 740 71 114
+x 738 71 114
+x 745 70 114
+x 738 70 114
+x 739 69 114
+x 943 69 114
+x 943 71 115
+x 741 70 115
+x 738 70 115
+x 943 69 115
+x 943 68 115
+x 944 67 115
+x 943 71 116
+x 943 69 116
+x 313 72 117
+x 314 71 117
+x 946 71 117
+x 943 70 117
+x 943 69 117
+x 943 68 117
+x 1141 119 84
 # le butin : des caisses eventrees et une enseigne volee
-+ 222 107 97
++ 222 96 102
 + 276 95 93
 + 273 110 104
 ~ 869 113 107
@@ -442,7 +555,7 @@ BOCOUPE 112 104 > 112 104 @114,100
 [EGLISE 0]
 # le pelerinage : des braseros et des offrandes jusqu'a l'eglise
 + 1916 109 113
-+ 1916 118 111
++ 1916 117 113
 + 1916 106 119
 + 2061 113 112
 + 2064 111 114
@@ -456,3 +569,35 @@ BOZELOT 100 114 > 100 114 @100,104 nmbpea
 BOZELOT 110 116 > 110 116 @116,105
 BOZELOT 76 114 > 76 114 @82,110
 BOCLEME 119 121 > 119 121 @113,116
+[AVANT 0]
+> 0:243 118 113 116 94
+x 884 119 110
+x 884 121 111
+x 884 121 111
+x 279 118 112
+x 279 115 113
+# le massif plante au milieu de la route
+x 739 119 110
+x 738 121 111
+x 742 117 111
+x 746 119 112
+x 740 119 112
+x 738 119 112
+x 745 118 112
+x 738 118 112
+x 739 117 112
+x 943 117 112
+x 943 119 113
+x 741 118 113
+x 738 118 113
+x 943 117 113
+x 943 116 113
+x 944 115 113
+x 943 119 114
+x 943 117 114
+x 313 120 115
+x 314 119 115
+x 946 119 115
+x 943 118 115
+x 943 117 115
+x 943 116 115

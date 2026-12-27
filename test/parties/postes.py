@@ -8,7 +8,7 @@ for l in open(os.path.join(HERE,'../../postes.txt'),encoding='utf-8'):
     if not l: continue
     if l[0]=='[': m,e=l.strip('[]').split(); continue
     p=l.split()
-    if p[0] in '+-~_' or p[3]=='=': continue
+    if p[0] in '+-~_x>' or p[3]=='=': continue
     want.setdefault((m,int(e)),[]).append((p[0],int(p[4]),int(p[5]),int(p[1]),int(p[2])))
 new()
 # personnes que l'histoire cache au debut : leur absence n'est pas une faute
@@ -18,8 +18,8 @@ for (m,e),l in want.items():
     if m!=last: go(n,x,y,0); last=m
     cmd('tele %d %d'%(h(x,y),e),wait=1.5) if e else None
     got=[(p[1],p[2]) for p in folk(e)]; old=[z for z in l if (z[1],z[2]) not in got and (z[3],z[4]) in got]; far=[z for z in l if (z[1],z[2]) not in got and (z[3],z[4]) not in got]
-    print(('   OK ' if not old else '!!! ')+m,e,'%d/%d a leur poste'%(len(l)-len(old)-len(far),len(l)),'restes en arriere :',old,'| absents ou en marche :',far)
-    if old: FAIL.append(m)
+    print(('   OK ' if not old and got and len(far)*2<len(l) else '!!! ')+m,e,'%d/%d a leur poste'%(len(l)-len(old)-len(far),len(l)),'restes en arriere :',old,'| absents ou en marche :',far)
+    if old or not got or len(far)*2>=len(l): FAIL.append(m)
     shot('poste_%s%d'%(m,e))
 for m,x,y,n in ((179,113,118,'bar_rivets'),(183,128,87,'bar_neufcent')): go(m,x,y,0); time.sleep(1); shot(n)
 n=len(log()); go(174,104,88,0); cmd('tele %d 1'%h(89,92),wait=1.5); shot('auguste'); meet('Auguste',1); shot('auguste2'); leave()
