@@ -85,7 +85,7 @@ def run(name,quiet=False,fix=False):
     lost=[0]
     def meet(who,e=0,n=0):
         lost[0]=0
-        q=[x for x in SHOW if who in x]
+        q=sorted([x for x in SHOW if who in x],key=lambda x:('?' in x,x!=who))      # la copie du niveau 7 s'appelle « Basile ? »
         if not q: quiet or print('  (foule ou inconnu)',who); cur[0]=None; return False
         return begin(npcs[SHOW[q[0]][min(n,len(SHOW[q[0]])-1)]])
     def seek(t):

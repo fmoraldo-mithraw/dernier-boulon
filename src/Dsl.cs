@@ -32,6 +32,7 @@ public static class Dsl {
    else if(w=="embuscade") p.Do.Add(Run("variable all; variable n; variable o; variable left;\n   if ((get_sfall_global_int(\""+Key("EMBUS")+"\") >= 1) and (get_sfall_global_int(\""+Key("EMBUS")+"\") < 4)) then begin\n      left := 0; n := 0; all := list_as_array(0);\n      while (n < len_array(all)) do begin\n         o := all[n]; n := n + 1;\n         if ((has_trait(1, o, 6) == 237) and ((critter_state(o) bwand 1) == 0)) then left := left + 1;\n      end\n      if (left == 0) then set_sfall_global(\""+Key("EMBUS")+"\", 4);\n   end"));
    else if(w=="vanish1") p.Do.Add(Run("add_timer_event(self_obj, 1, 52);"));
    else if(a[0]=="xp") p.Do.Add(A.Xp(int.Parse(a[1]))); else if(a[0]=="caps") p.Do.Add(A.Caps(int.Parse(a[1]))); else if(a[0]=="karma") p.Do.Add(A.Karma(int.Parse(a[1])));
+   else if(w=="fond") p.Do.Add(Run("add_timer_event(self_obj, 1, 55);")); else if(w=="vannes") p.Do.Add(Run(Depths.Valves()));
    else if(a[0]=="hurt") p.Do.Add(Run("if (get_critter_stat(dude_obj, 35) > ("+a[1]+" + (get_critter_stat(dude_obj, 7) / 10))) then critter_dmg(dude_obj, "+a[1]+" + (get_critter_stat(dude_obj, 7) / 10), 0); else if (get_critter_stat(dude_obj, 35) > 1) then critter_dmg(dude_obj, get_critter_stat(dude_obj, 35) - 1, 0);"));   // it costs something, at any level
    else if(a[0]=="rep") p.Do.Add(Run(Fame.Change(a[1],int.Parse(a[2]))));
    else if(a[0]=="give") p.Do.Add(A.Give(Pid(a[1]),int.Parse(a[2]))); else if(a[0]=="take") p.Do.Add(A.Take(Pid(a[1]),int.Parse(a[2])));
@@ -57,7 +58,7 @@ public static class Dsl {
  static readonly HashSet<string> Freely=new HashSet<string>{"BOGASPA.des_perd","BOGASPA.part_non","BOCLEME.verite"};
  static string Lock(string who,string node){ uint h=2166136261; foreach(char c in who+"."+node) h=(h^c)*16777619; return "br"+(h&0xffffff).ToString("x6"); }
  /// Some stories live in sfall's globals, which neither the Pip-Boy nor the endings can read: each has a global variable of the game, free in the Restoration Project, that follows it. Set in the talk, and again on entering any map (older saves).
- public static readonly string[] Followed={"RAVIT","RELAIS","CABINE","DOCTEU","MAIRE","COMPTE","CORDES","SEAU","TROIS","SEPT","ACCRE","DOCTR","EPREUV","INSPEC","ARTICL","GRISAI","PATROU","RELIQU","OFFICE","MURPRO","CAISSV","COLONN","RANCON"};
+ public static readonly string[] Followed={"RAVIT","RELAIS","CABINE","DOCTEU","MAIRE","COMPTE","CORDES","SEAU","TROIS","SEPT","ACCRE","DOCTR","EPREUV","INSPEC","ARTICL","GRISAI","PATROU","RELIQU","OFFICE","MURPRO","CAISSV","COLONN","RANCON","FINALE"};
  public static string Follow(string name){ string S(string n)=>Sg(n); string If(string when,int gvar,string to)=>"   if ("+when+") then set_global_var("+gvar+", "+to+");\n"; string r=S("RELAIS"); switch(name){
    case "RAVIT": return If(S("RAVIT")+" > 0",495,S("RAVIT")); case "MAIRE": return If(S("MAIRE")+" > 0",727,S("MAIRE")); case "SEAU": return If(S("SEAU")+" > 0",515,S("SEAU")); case "TROIS": return If(S("TROIS")+" > 0",297,S("TROIS"));
    // 1 told to be voted in, 2 accredited, 3 the Windows won, 4 the Doors won; a fallen bunker has no more politics
@@ -71,6 +72,7 @@ public static class Dsl {
    case "INSPEC": return If(S("INSPEC")+" > 0",93,S("INSPEC")); case "ARTICL": return If(S("ARTICL")+" > 0",96,S("ARTICL")); case "GRISAI": return If(S("GRISAI")+" > 0",98,S("GRISAI"));
    case "PATROU": return If("("+S("PATROU")+" > 0) and ("+S("PATROU")+" != 5)",171,S("PATROU"))+If(S("PATROU")+" == 5",171,"3"); case "RELIQU": return If(S("RELIQU")+" > 0",239,S("RELIQU")); case "OFFICE": return If(S("OFFICE")+" > 0",378,S("OFFICE"));
    case "MURPRO": return If(S("MURPRO")+" > 0",94,S("MURPRO")); case "CAISSV": return If(S("CAISSV")+" > 0",95,S("CAISSV")); case "COLONN": return If(S("COLONN")+" > 0",97,S("COLONN")); case "RANCON": return If(S("RANCON")+" > 0",91,S("RANCON"));
+   case "FINALE": return If("("+S("ECFINA")+" == 1) and ("+S("FINALE")+" == 0)",90,"1")+If(S("FINALE")+" > 0",90,"2"); 
    default: return ""; } }
  public static string FollowAll()=>string.Concat(Followed.Where(n=>n!="DOCTEU"&&n!="CORDES"&&n!="DOCTR").Select(Follow));
  public static DialogueAction Knows(string name)=>new DialogueAction{Kind=ActionKind.SharedValue,Text=Key(name),Value=1};

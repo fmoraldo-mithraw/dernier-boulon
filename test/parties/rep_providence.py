@@ -34,5 +34,5 @@ if gv(94,1): pass
 meet('Fulgence',0); pick("Qu'est-ce qu'il reste"); pick('policiers par quel bout') if False else pick('Apprendre aux policiers'); bye()
 meet('Fulgence',0); pick("Qu'est-ce qu'il reste"); pick('Providence est pr'); shot('mur4'); pick('Sortir'); bye(); up(70,103,0); time.sleep(12); shot('mur5'); k=len(team(235)); print('assaillants',k); check(k==4,'quatre assaillants, deux preparations')
 cmd('heal'); wipe(235); time.sleep(3); gv(94,3); shot('mur6'); go(173,100,103,0); go(177,130,96,0); meet('Fulgence',0); pick("C'est fini"); shot('mur7'); pick("C'est votre village"); bye(); gv(94,4)
-cmd('days 8'); n=len(log()); go(173,100,103,0); go(177,60,110,0); shot('mur8'); check(seen('huit pas',n),'le chantier')
+go(173,100,103,0); cmd('days 8'); n=len(log()); go(177,60,110,0); shot('mur8'); check(seen('huit pas',n),'le chantier')
 print("ECHECS",FAIL)

@@ -14,6 +14,7 @@ Il y a trois boutons, un lecteur de badges et une petite musique douce, qui n'a 
 - . {iq -3; x(elevation(self_obj) != 0); go 0} [Appuyer sur le bouton du haut.] | [Top button.]
 - . {iq -3; x(elevation(self_obj) != 1); go 1} [Appuyer sur le bouton du milieu.] | [Middle button.]
 - . {iq -3; x(elevation(self_obj) != 2); go 2} [Appuyer sur le bouton du bas.] | [Bottom button.]
+- quatre {&ECFINA=1} [Le quatrième bouton. Il n'était pas là hier.] | [The fourth button. It wasn't there yesterday.]
 - . {} [Rester à cet étage.] | [Stay here.]
 = nobadge {&CHEFSE=0?1; &PASSE=0?1}
 Une voix douce sort du haut-parleur : "Pour ce niveau, un badge de visiteur est nécessaire. Veuillez vous adresser au chef de la sécurité, au niveau 1. Si vous ne le faites pas, c'est lui qui s'adressera à vous." | A gentle voice comes from the speaker: "A visitor badge is required for this level. Please apply to the head of security, on level 1. If you do not, he will apply to you."
@@ -31,3 +32,8 @@ Tu relies deux contacts derrière le lecteur. L'ascenseur réfléchit un moment,
 Le lecteur s'allume et te donne une note : "Tentative d'effraction : trois sur dix." Très loin, une sonnerie retentit, poliment. Personne n'accourt. On t'a simplement ajouté<^e> à une liste, au bureau de la sécurité. | The reader lights up and gives you a grade: "Break-in attempt: three out of ten." Very far away, a bell rings, politely. Nobody comes running. You've simply been added to a list, in the security office.
 - accueil {} [Revenir aux boutons.] | [Back to the buttons.]
 - . {} [Sortir de l'ascenseur.] | [Step out.]
+= quatre
+C'est un bouton rond, sans chiffre, usé au milieu, comme si on avait appuyé dessus tous les jours pendant cent soixante-quatre ans. La petite musique s'arrête. L'indicateur d'étage affiche 4, puis 957. | It's a round button, with no number, worn down in the middle, as if somebody had pressed it every day for a hundred and sixty-four years. The gentle music stops. The floor indicator reads 4, then 957.
+? {&FINALE>=1} Le bouton est tiède. La petite musique hésite, puis elle s'arrête. | The button is warm. The gentle music hesitates, then stops.
+- . {fond} [Appuyer.] | [Press it.]
+- accueil {} [Revenir aux autres boutons.] | [Back to the other buttons.]

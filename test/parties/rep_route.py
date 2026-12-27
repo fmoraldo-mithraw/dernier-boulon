@@ -31,7 +31,7 @@ n=len(log()); cmd('hours 14'); go(182,83,113,0); go(184,95,79,0); shot('rem1'); 
 go(182,83,113,0); meet('obald',0); shot('the3'); bye()
 cmd('sets borancon 1'); cmd('sets boranmer 0'); meet('obald',0); pick('la m'); pick('envoy'); shot('col2'); pick('Le puits'); bye()
 go(184,99,102,0); meet('Carmin',0); pick("J'ai l'itin"); shot('col3'); pick('Nulle part'); pick('Mentir'); shot('col4'); bye(); gv(97,4)
-cmd('days 3'); n=len(log()); go(182,83,113,0); go(184,99,102,0); shot('col5'); check(seen('trois lignes',n),'trois hommes de moins')
+go(182,83,113,0); cmd('days 3'); n=len(log()); go(184,99,102,0); shot('col5'); check(seen('trois lignes',n),'trois hommes de moins')
 print('=== la caravane'); cmd('sets bocolonn 3','sets borancon 1'); go(182,100,103,0); cmd('days 3'); go(184,99,102,0); n=len(log()); go(182,83,114,0); shot('car1'); check(seen('assiettes propres',n),'plus de chariots')
 go(184,99,102,0); meet('Carmin',0); pick('Qui paie'); shot('car2'); pick('Aller le lui dire'); bye(); meet('mi',0); shot('car3'); pick('vendu son itin'); shot('car4'); bye()
 print("ECHECS",FAIL)

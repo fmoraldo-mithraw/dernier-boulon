@@ -235,8 +235,12 @@ Tout au sud, de l'autre côté des montagnes. C'est tellement secret qu'ils ont 
 ? {x(global_var(694) == 5)} Tout au sud, de l'autre côté des montagnes, sous un village qui s'appelle le Tribut. Il paraît que plus personne ne répond, en bas. Je peux donc te le montrer, je ne vois pas à qui ça pourrait encore faire du tort. | All the way south, on the far side of the mountains, under a village called Tribute. I hear nobody answers down there anymore. So I can show you: I don't see who it could still hurt.
 - lieux2 {iq 0; x(global_var(694) != 5)} Firmin. C'est noté. | Firmin. Got it.
 - lieux2 {iq 0; x(global_var(694) == 5)} A personne, en effet. | Nobody, indeed.
+= enveloppe
+Il la tient par un coin, comme un rat. "Moi aussi, j'en ai eu une. Elle disait seulement : lu." Il regarde la route, et il se gratte la nuque. "Je n'aime pas beaucoup l'idée que tu redescendes là-dedans, maintenant que c'est vide. Un endroit vide qui t'écrit, moi, je n'irais pas." Il fouille dans sa veste. "Tiens. On a fait une quête, à l'usine. Il y en a qui ont mis un bouton, mais les autres ont mis des stimulants." | He holds it by one corner, like a rat. "I got one too. All it said was: read." He looks at the road and scratches the back of his neck. "I don't much like the idea of you going back down there, now that it's empty. An empty place that writes to you, I wouldn't go." He digs in his jacket. "Here. We passed the hat around at the factory. Some of them put in a button, but the rest put in stimpaks."
+- retour {&COLIS:=3; give 40 5; iq 0} Merci, Basile. Dis merci aux boutons aussi. | Thanks, Basile. Say thanks to the buttons too.
 + accueil,retour
 - lieux {} Qu'est-ce qu'il y a à voir, autour de Dernier Boulon ? | What's there to see around Last Bolt?
+- enveloppe {$PROG=14; &ECFINA=1; &FINALE=0; &COLIS=0} J'ai trouvé une enveloppe grise dans ma poche. | I found a gray envelope in my pocket.
 +Firmin
 %
 = abri

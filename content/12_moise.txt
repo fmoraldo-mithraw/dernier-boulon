@@ -5,6 +5,8 @@
 * accueil
 = accueil {&CHAMOI=0?1; met}
 Bienvenue à Bonne-Entente. Je m'appelle Moïse. Avant, nous étions soixante-deux à vivre ici, et maintenant il n'y a plus que moi. Dis-moi, est-ce que tu viens de l'abri ? C'est pour ma chambre ? | Welcome to Harmony. My name is Moses. There used to be sixty-two of us living here, and now there's only me. Tell me, do you come from the Vault? Is it about my room?
+? {x(&ARTICL == 4 or &ARTICL == 7)} Bienvenue à Bonne-Entente. Je m'appelle Moïse. Avant, nous étions soixante-deux à vivre ici, et pendant longtemps il n'y a plus eu que moi. Maintenant, j'ai un voisin, Odilon. Il vient de l'abri, et il compte tout, même les cuillères. Et toi, tu viens de l'abri aussi ? C'est pour ma chambre ? | Welcome to Harmony. My name is Moses. There used to be sixty-two of us living here, and for a long time there was only me. Now I've got a neighbor, Odilon. He comes from the Vault, and he counts everything, even the spoons. And you, do you come from the Vault too? Is it about my room?
+? {&TOMBE=4} Bienvenue à Bonne-Entente. Je m'appelle Moïse. Avant, nous étions soixante-deux à vivre ici, et pendant longtemps il n'y a plus eu que moi. Maintenant, nous sommes deux, avec Narcisse. Il est venu pour les tombes, et il est resté pour le café. Et toi, tu viens de l'abri ? C'est pour ma chambre ? | Welcome to Harmony. My name is Moses. There used to be sixty-two of us living here, and for a long time there was only me. Now there are two of us, with Narcisse. He came for the graves, and he stayed for the coffee. And you, do you come from the Vault? Is it about my room?
 = retour {&CHAMOI=0?1}
 Oui, je suis toujours là. Où veux-tu que j'aille ? Tous les gens que je connais sont ici, au cimetière. | Yes, I'm still here. Where would I go? All the people I know are here, in the graveyard.
 ? {x(&ARTICL == 4 or &ARTICL == 7)} J'ai un voisin, maintenant ! Odilon. Il vient de l'abri, et il compte tout. Il m'a dit qu'il y avait soixante et une tombes, et je lui ai répondu : je sais. Il était si heureux que quelqu'un soit d'accord avec lui qu'il a recompté pour me faire plaisir. | I've got a neighbor now! Odilon. He comes from the Vault, and he counts everything. He told me there were sixty-one graves, and I answered: I know. He was so happy to have somebody agree with him that he counted them again to please me.
@@ -18,7 +20,8 @@ Oui, je suis toujours là. Où veux-tu que j'aille ? Tous les gens que je connai
 % Reste un peu, si tu veux. Tu peux me poser des questions, j'ai tout mon temps, et le café est encore chaud. | Stay a while, if you like. You can ask me questions, I have all the time in the world, and the coffee's still hot.
 + accueil,retour
 - lits {$LITS=1; &CHAMBR=0} Je connais soixante goules qui cherchent des lits. | I know sixty ghouls who are looking for beds.
-- voix {&CHORAL=0; &SUCHOR=0; $LITS!=7} Tu n'as pas peur, tout seul, la nuit ? | Aren't you afraid, all alone, at night?
+- voix {&CHORAL=0; &SUCHOR=0; $LITS!=7; &TOMBE!=4; x(&ARTICL != 4 and &ARTICL != 7)} Tu n'as pas peur, tout seul, la nuit ? | Aren't you afraid, all alone, at night?
+- voix {&CHORAL=0; &SUCHOR=0; $LITS!=7; x(&TOMBE == 4 or &ARTICL == 4 or &ARTICL == 7)} Et la nuit, vous dormez bien, tous les deux ? | And at night, do the two of you sleep well?
 - voix_dit {&SUCHOR=1; &CHORAL=0} La chorale que tu entends, c'est une machine, sous le puits. | The choir you hear, it's a machine, under the well.
 - quoi {} Qu'est-ce qui s'est passé, ici ? | What happened here?
 + accueil
@@ -138,6 +141,7 @@ Il pose sa tasse. "J'ai soixante et un lits. Ils sont faits, je change les draps
 - retour {iq 0} C'est encore trop tôt, Moïse. | It's still too soon, Moses.
 = voix
 Seul ? Mais je ne suis pas seul. A neuf heures, ils chantent. Toute la chorale, sous la terre, près du puits. Il y a une trappe, là-bas, dans l'herbe, mais je ne l'ouvre pas. S'ils avaient voulu que je descende, ils ne m'auraient pas laissé en haut. | Alone? But I'm not alone. At nine o'clock, they sing. The whole choir, under the ground, by the well. There's a hatch over there, in the grass, but I don't open it. If they'd wanted me to come down, they wouldn't have left me up here.
+? {x(&TOMBE == 4 or &ARTICL == 4 or &ARTICL == 7)} Très bien, mais jamais avant neuf heures. A neuf heures, ils chantent. Toute la chorale, sous la terre, près du puits. Mon voisin dit qu'il n'entend rien, et il se bouche les oreilles en le disant. Il y a une trappe, là-bas, dans l'herbe, mais je ne l'ouvre pas. S'ils avaient voulu que je descende, ils ne m'auraient pas laissé en haut. | Very well, but never before nine o'clock. At nine, they sing. The whole choir, under the ground, by the well. My neighbor says he can't hear anything, and he covers his ears while he says it. There's a hatch over there, in the grass, but I don't open it. If they'd wanted me to come down, they wouldn't have left me up here.
 - retour {iq 0} J'irai peut-être voir. | I may go and take a look.
 = voix_dit {karma -5}
 Il t'écoute très poliment. "Une machine", répète-t-il. "Oui. C'est ce qu'on m'avait dit pour l'eau chaude, aussi." Il regarde l'heure. "Tu restes ce soir ? Le numéro 3 fait un solo." | He listens to you very politely. "A machine," he repeats. "Yes. That's what they told me about the hot water too." He checks the time. "Are you staying tonight? Number 3 has a solo."

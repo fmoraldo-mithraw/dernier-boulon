@@ -16,6 +16,9 @@ def h(x,y): return y*200+199-x
 def shot(n,crop=None):
     subprocess.run(['import','-window','root',f'{W}/{n}.png'],env=ENV)
     subprocess.run(['convert',f'{W}/{n}.png']+(['-crop',crop,'+repage'] if crop else [])+['-quality','88',f'{W}/{n}.jpg'])
+    # un ecran noir ne fait echouer aucune condition : c'est ici qu'on le voit
+    r=subprocess.run(['convert',f'{W}/{n}.png','-colorspace','Gray','-format','%[fx:255*mean]','info:'],capture_output=True,text=True).stdout
+    if r and float(r)<3: print('!!! ecran noir',n,r[:5]); FAIL.append(('noir',n))
 def options():
     t=log(); i=t.rfind('[REPLY]'); b=t[i:]; return dict((int(m[0]),m[1][2:]) for m in re.findall(r'\[OPT\] (\d+) (.*)',b)),b
 def talk(x,y,e=0,near=None):

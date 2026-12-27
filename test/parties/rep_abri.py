@@ -22,7 +22,7 @@ print('=== article 43'); up(132,112,2); meet('Vasseur',2); pick('vous inqui'); s
 up(101,97,1); meet('Odilon',1); shot('art2'); pick('gle'); pick('quarante-trois'); pick('dix ans'); pick('Vasseur veut votre mort'); pick('Mourir sur le papier'); bye()
 up(114,69,0); meet('Sol',0); pick('certificat de d'); pick('Merci'); bye()
 up(101,97,1); meet('Odilon',1); pick('Voil'); shot('art3'); pick('Mettez un chapeau'); bye(); time.sleep(3); gv(96,4); n=len(log()); cmd('who 1',wait=1.5); check(not re.search(r'Odilon[^\n]*hidden 0',log()[n:]),'Odilon est parti')
-print('=== gris'); up(120,126,2); meet('Bruno',2); pick('manque quelque chose'); pick('Je vais voir'); bye(); go(187,118,112,0); n=len(log()); up(100,113,0); usex(101,111,0,S+835); shot('futs'); check(seen('sac',n),'le pigment')
+print('=== gris'); up(120,126,2); meet('Bruno',2); pick('manque quelque chose'); pick('Je vais voir'); bye(); go(187,118,112,0); n=len(log()); up(100,113,0); usex(102,109,0,S+835); shot('futs'); check(seen('sac',n),'le pigment')
 go(174,104,88,0); up(120,126,2); meet('Bruno',2); pick('de quoi peindre'); pick('poudre grise'); shot('gris'); bye(); gv(98,2)
 print('=== suites'); cmd('days 6'); n=len(log()); go(173,112,104,0); shot('soleil'); check(seen('combinaison bleue',n),'les trois reclasses'); n=len(log()); go(174,104,88,0); check(seen('trois lits',n),'trois lits vides')
 n=len(log()); go(175,100,112,0); meet('Mo',0); shot('voisin'); check(seen('Odilon',n),'le voisin'); bye()
