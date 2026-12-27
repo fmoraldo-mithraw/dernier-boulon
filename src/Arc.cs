@@ -1145,7 +1145,7 @@ end
   if(!flat) foreach(int h in Hexes(pid,t)) if(BuildingGeometry.Hy(h)>72) sb.Append(Make1(67,h)); sb.Append("         end\n"); }
  static List<int> Hexes(int pid,int t){ if(Dry||!T.Db.TryGet(2<<24|pid,out var p)) return new List<int>(); if(bare==null) bare=T.Map("DESERT3.MAP"); return SceneryBlockers.Hexes(MapObjectFactory.CreateFromProto(bare,p,t,0,0,false),T.Db,T.Art,out _).Distinct().ToList(); }
  static FalloutMap bare;
- public static readonly (int x,int y) ChestAt=(131,84);
+ public static readonly (int x,int y) ChestAt=(127,87);   // at the foot of the bed; in the corner the wall cut it
  /// The chest of the trial, for a game where Harmony was already seen.
  static string Chest(string flag,int x,int y)=>"   if (get_sfall_global_int(\""+flag+"\") == 0) then begin\n      if (map_first_run) then set_sfall_global(\""+flag+"\", 1);\n      else if (get_sfall_global_int(\"bocofsid\") > 0) then begin\n         set_sfall_global(\""+flag+"\", 1);\n         if (create_object_sid(128, "+BuildingGeometry.Tile(x,y)+", 0, get_sfall_global_int(\"bocofsid\")) == 0) then debug_msg(\"no chest\");\n      end\n   end\n";
  /// The bunker: whoever already had business inside keeps the door; the door gets its script in an older game; with the disk in hand, the failed candidates are waiting on the way.

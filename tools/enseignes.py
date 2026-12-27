@@ -141,10 +141,6 @@ q=Image.new('RGBA',(30,34)); d=ImageDraw.Draw(q)
 for y in (4,8,18):
     for t in range(2): d.arc((5,y-3+t,22,y+3+t),15,165,fill=((116,102,76),(64,54,40))[t]+(255,))
 d.line((20,18,22,27),fill=(94,82,60,255)); save(897,q,dx=-16,dy=-28)
-# the boot of the widow's husband
-b=Image.new('RGBA',(22,24)); d=ImageDraw.Draw(b); d.polygon([(4,1),(12,1),(12,12),(19,15),(20,20),(3,20),(4,12)],fill=(84,54,32,255)); d.rectangle((3,20,20,22),fill=(34,26,20,255)); d.line((4,1,12,1),fill=(140,98,62,255)); d.line((5,3,5,18),fill=(116,78,48,255)); d.line((12,3,12,12),fill=(54,34,22,255))
-for y in (4,7,10): d.line((8,y,12,y),fill=(178,150,108,255))
-save(1634,b)
 # the stands of the Funfair: f + a place of scenery.lst that nothing uses (Drawn.cs)
 save('f26',posts(lean(board(['THE FUNFAIR','FREE ADMISSION'],12,(168,26,18),(204,176,92),(120,34,24),random.Random(26),5),FRONT),26))
 save('f27',posts(lean(board(['3 THROWS','1 PRIZE'],9,(168,26,18),(204,176,92),(120,34,24),random.Random(27),4),FRONT),20))

@@ -6,7 +6,7 @@ def check(ok,what):
     if not ok: FAIL.append(what)
 def sg(n):
     k=len(log()); cmd('gets '+n,wait=1); import re; m=re.findall(r'gets \S+ = (-?\d+)',log()[k:]); return int(m[-1]) if m else None
-CX,CY=131,84
+CX,CY=127,87
 new(); cmd('days 3'); go(182,93,104,0); shot('epr_porte')
 n=len(log()); usex(99,95,0,33554450); shot('epr_fermee'); check('ferm' in log()[n:],'la porte refuse')
 meet('Gontran',0); pick('en quoi consiste') if False else pick('preuve du disque'); shot('epr_gontran'); pick("J'y vais"); check((gv(376,1) or True),'epreuve donnee')
