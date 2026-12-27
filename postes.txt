@@ -2,9 +2,16 @@
 # deplacent aussi les gens dans une partie deja commencee. Les cases de gauche sont celles du personnage apres les retouches.
 # SCRIPT x y > x y REGARD [dessin]    REGARD : @x,y (vers une case) ou 0 a 5 (0 haut droite, puis dans le sens des aiguilles)
 # SCRIPT x y = dessin                 seulement un autre dessin
-# + numero x y                        un meuble en plus
+# + numero x y                        un meuble en plus ; - : un decor enleve ; ~ : une enseigne ou une affiche sur un mur, sans bloc invisible ; _ : pose au sol, on marche dessus. 3:numero = un mur
 # Dernier Boulon
 [BOULON2 0]
+# la ville-usine : le magasin, le danger, les pieces devant la presse
+~ 598 93 98
+~ 1233 126 98
++ 255 104 95
++ 254 107 96
++ 257 65 98
++ 663 113 109
 BOBASIL 72 99 > 72 99 @52,103
 BOFERDI 77 111 > 70 109 @62,103
 BOVILLA 79 113 > 73 110 @70,109
@@ -27,6 +34,56 @@ BOPATR2 104 72 > 102 71 1
 BOPATR2 88 72 > 92 71 4
 # Les Rivets
 [RIVETS 0]
+# la cite ouvriere : l'etal d'iguane, la ferraille, la mallette de Blaise, les croix
++ 253 90 90
++ 271 91 72
+_ 1635 109 105
++ 1237 95 124
++ 1240 93 122
+# le Dernier Verre : le comptoir recule pour laisser la salle aux clients, deux tables, le neon BAR a cote de la porte
+- 3:467 114 117
+- 3:468 114 118
+- 3:469 114 119
+- 3:476 119 120
+- 3:474 117 120
+- 3:472 115 120
+- 3:471 114 120
+- 3:475 118 121
+- 3:473 116 121
+- 3:622 119 119
+- 3:622 117 119
+- 3:622 115 119
+- 3:622 120 120
+- 3:622 118 120
+- 3:622 116 120
+- 3:622 120 121
+- 3:622 114 121
++ 3:467 114 113
++ 3:468 114 114
++ 3:469 114 115
++ 3:476 119 116
++ 3:474 117 116
++ 3:472 115 116
++ 3:471 114 116
++ 3:475 118 117
++ 3:473 116 117
++ 3:622 119 115
++ 3:622 117 115
++ 3:622 115 115
++ 3:622 120 116
++ 3:622 118 116
++ 3:622 116 116
++ 3:622 120 117
++ 3:622 114 117
++ 4 123 114
++ 666 121 115
++ 663 125 114
++ 4 122 120
++ 666 120 121
++ 663 124 120
++ 248 124 110
+~ 1872 110 121
+~ 1228 121 124
 BOBERTI 109 71 > 109 71 @107,76
 BORIVF 108 74 > 108 74 @109,71 nftrmp
 BORIVE 106 75 > 106 75 @109,71
@@ -34,11 +91,12 @@ BORIVE 107 78 > 107 78 @108,74
 BOSIMON 106 92 > 107 93 @113,98
 BOBLAIS 119 104 > 121 100 @113,97
 BOCLOVI 72 100 > 72 100 @84,104
-BOGASTO 119 113 > 119 113 @116,116 nmfatt
-BORIVE 115 114 > 115 114 @118,113
-BORIVF 119 117 > 119 117 @119,113 nftrmp
-BORIVE 122 119 > 122 119 @118,120
-BORIVE 117 121 > 117 121 @122,119 nmbrlp
+BOGASTO 119 113 > 118 113 @118,122 nmfatt
+BOMARCE 117 112 > 121 117 @118,116
+BORIVE 115 114 > 122 112 @123,114
+BORIVF 119 117 > 124 117 @122,120 nftrmp
+BORIVE 122 119 > 124 122 @122,120
+BORIVE 117 121 > 116 119 @117,116 nmbrlp
 BORIVE 109 118 > 109 118 @112,116
 BOROSAL 117 134 > 117 134 @108,126
 BOANSEL 92 130 > 92 130 @99,126
@@ -57,18 +115,36 @@ BORIVE 80 98 > 80 98 @79,96
 BORIVE 122 119 = nmpeas
 # L'Abri 47
 [ABRI47 0]
+# une plaque pour chaque chose
+~ 1661 124 72
+~ 186 97 70
 BOBRAND 120 75 > 120 75 @110,72
 [ABRI47 1]
-+ 607 90 107
-BOAUGUS 89 107 > 89 104 @96,112
+~ 187 98 113
+# le bureau d'Auguste, dans la chambre derriere l'ascenseur : le lit s'en va, les archives arrivent
+- 37 92 91
+- 51 90 90
+- 67 90 91
+- 67 93 92
+- 67 91 92
+- 67 90 92
+- 67 94 93
+- 67 92 93
+- 67 90 93
++ 2319 88 85
++ 404 89 90
++ 2323 94 92
+BOAUGUS 89 107 > 87 88 @91,95
 BORESID 99 86 > 99 86 @103,87
-BORESID 77 84 > 77 84 @80,87
-BORESID 89 86 > 89 86 @92,90
+BORESID 77 84 > 77 84 @75,87
+BORESID 89 86 > 75 87 @77,84
 BORESID 110 87 > 110 87 @113,86
 BORESID 108 90 > 108 90 @110,87
 BORESID 113 121 > 113 121 @111,118
 BORESID 96 122 > 96 122 @95,119
 [ABRI47 2]
+~ 188 89 86
+~ 1186 99 106
 BORECLA 108 88 > 108 88 @102,90
 BOPAULI 105 86 > 105 86 @107,91
 BORESID 133 120 > 133 120 @136,126
@@ -76,10 +152,50 @@ BORESID 141 108 > 141 108 @136,103
 BORESID 88 100 > 88 100 @86,96
 # Bonne-Entente : Moise et Narcisse se disputent le cimetiere
 [BONENT 0]
+# le village mort : plus rien n'est ouvert, sauf chez Moise ; une fleur par tombe
+~ 1155 126 96
+~ 1155 110 96
+~ 1155 66 96
+_ 359 101 117
+_ 359 98 117
+_ 359 95 117
+_ 359 88 117
+_ 359 85 117
+_ 359 82 117
+_ 359 99 122
+_ 359 95 122
+_ 359 92 122
+_ 359 89 122
+_ 359 86 122
+_ 359 82 122
+_ 359 100 127
+_ 359 96 127
+_ 359 93 127
+_ 359 90 127
+_ 359 86 127
+_ 359 83 127
 BOMOISE 94 111 > 94 111 @96,110
 BONARCI 96 110 > 96 110 @94,111
 # Vis-a-Vis : les deux chefs face a face, de part et d'autre de la cloture
 [VISAVIS 0]
+# deux camps : un 2 bleu, un 1 rouge, et une ligne de chaque couleur
+~ 1631 78 96
+~ 1630 68 118
+_ 1627 70 98
+_ 1627 74 98
+_ 1627 78 98
+_ 1627 82 98
+_ 1627 86 98
+_ 1627 90 98
+_ 1656 70 107
+_ 1656 74 107
+_ 1656 78 107
+_ 1656 82 107
+_ 1656 86 107
+_ 1656 90 107
+~ 1634 118 96
++ 365 131 106
++ 365 135 106
 BOHORTE 78 99 > 78 99 @79,107
 BOACHIL 78 109 > 80 107 @79,99
 BOCELES 95 104 > 95 104 @88,102
@@ -107,6 +223,23 @@ BOIMPA 100 138 > 100 138 @102,132 nmoldd
 BOPERPE 133 105 > 133 105 @129,102 nfasia
 # Providence : le maire a une mairie
 [PROVID 0]
+# riche et propre : le magasin, la mairie, les fanions de l'avenue
+~ 598 78 99
+~ 1633 136 99
++ 1394 88 100
+~ 1393 85 99
+~ 1396 91 99
++ 1394 119 99
+~ 1393 116 98
+~ 1396 122 98
++ 943 108 88
++ 944 109 88
++ 943 110 88
++ 944 111 88
++ 943 112 88
++ 944 113 88
++ 943 114 88
++ 944 115 88
 BOMAIRE 107 92 > 134 88 @131,98
 BOPOLIC 105 93 > 127 99 2
 BOPOLIC 109 93 > 133 99 2
@@ -133,6 +266,9 @@ BOPROV 118 121 > 118 121 @115,120
 BOLAZAR 60 115 > 60 115 @66,108
 # Le Peage : Prudence tient son guichet, deux hommes tiennent la barriere
 [PEAGE 0]
+# le pillage organise : on previent, puis on encaisse
++ 1165 74 98
++ 1626 87 108
 + 4 91 105
 + 663 93 107
 BOPRUDE 92 103 > 93 104 @84,103
@@ -150,6 +286,10 @@ BOFILE 74 106 > 75 105 @84,103
 BOCOLIN 76 103 > 76 101 @78,104
 # Le Zero
 [ZERO 0]
+# ni pair ni impair
+~ 1632 87 96
++ 1621 57 98
++ 1625 61 98
 BOGEDEO 80 92 > 82 92 @86,91
 BOZERO 85 91 > 85 91 @82,92
 BOZERO 87 92 > 87 92 @82,92 nftrmp
@@ -168,11 +308,25 @@ BOENFAN 72 120 > 72 120 @72,124
 BOZERO 72 124 > 72 124 @72,120 nftrmp
 # Les Pas-Encore : la file regarde la porte
 [PASENC 0]
-BOPASE 102 88 > 102 88 @103,82
+# les places de la file, peintes au sol ; la cinquieme est vide
+- 890 102 94
++ 890 102 97
+_ 357 102 91
+_ 358 102 94
+_ 488 102 97
+_ 576 102 100
+_ 1547 102 103
+_ 577 102 106
+_ 578 102 109
+_ 579 102 112
+_ 580 102 115
+_ 1546 102 118
++ 360 97 113
+BOPASE 102 88 > 102 115 @103,82
 BOPASE 102 91 > 102 91 @103,82 nftrmp
 BOPLACI 102 94 > 102 94 @102,97
-BOAGATH 102 97 > 102 97 @103,82
-BOPASE 102 103 > 102 103 @103,82
+BOAGATH 102 97 > 102 100 @103,82
+BOPASE 102 103 > 102 118 @103,82
 BOPASE 102 106 > 102 106 @103,82 nmbpea
 BOPASE 102 109 > 102 109 @103,82 nmbrlp
 BOPASE 102 112 > 102 112 @103,82 nftrmp
@@ -188,6 +342,15 @@ BOPASE 125 86 > 125 86 @123,84
 BOPASE 76 84 = nftrmp
 # Le bunker et le Tribut
 [BUNKER 0]
+# le tribut : des bannieres jusqu'au puits, et ce qu'on doit livrer
++ 157 90 102
++ 157 103 105
++ 157 96 111
++ 157 107 113
++ 275 107 97
++ 276 109 95
++ 2062 111 97
++ 2063 112 99
 BOONESI 112 110 > 112 110 @109,99
 BOTRIBU 110 112 > 110 112 @112,110
 BOLEONA 101 116 > 101 116 @103,117
@@ -226,6 +389,17 @@ BOPALAD 102 112 > 102 112 @101,104
 BOSCRIB 84 113 > 82 113 @80,115
 # Neuf-Cents
 [NEUFCENT 0]
+# la banlieue de 2077 : ses publicites, son garage, son motel
++ 893 104 90
++ 876 118 106
+~ 1232 91 92
+~ 887 116 128
+~ 898 121 92
++ 257 73 93
+# le Bicentenaire : le neon a cote de la porte, le drapeau de 2076
+~ 566 129 92
++ 1637 130 75
++ 248 137 77
 BOHECTO 70 88 > 67 84 @74,83
 BOHERMI 71 89 > 74 83 @67,84
 BOTICKE 74 99 > 75 95 @68,99
@@ -253,6 +427,11 @@ BONEUF 100 145 > 100 145 @102,144
 BOBLAI2 92 111 > 92 111 @90,117
 # Le Relais : Carmin a sa table et ses deux gardes
 [RELAIS 0]
+# le butin : des caisses eventrees et une enseigne volee
++ 222 107 97
++ 276 95 93
++ 273 110 104
+~ 869 116 107
 + 4 99 101
 BOCARMI 100 98 > 101 99 @90,112
 BOCOUPE 96 104 > 97 98 @90,112
@@ -262,6 +441,15 @@ BOCOUPE 110 94 > 109 96 @104,108
 BOCOUPE 112 104 > 112 104 @114,100
 # Church-City
 [EGLISE 0]
+# le pelerinage : des braseros et des offrandes jusqu'a l'eglise
++ 1916 109 113
++ 1916 118 111
++ 1916 106 119
++ 2061 113 112
++ 2064 111 114
+_ 359 114 113
+_ 359 116 112
++ 600 96 119
 BOZELOT 118 94 = nmbrlp
 BOZELOT 114 96 = nfbrlp
 BOZELOT 88 118 > 88 118 @85,118 nfbrlp

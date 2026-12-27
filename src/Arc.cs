@@ -17,6 +17,7 @@ public static partial class Make {
   // sfall reads this file instead for a heroine (FemaleDialogMsgs in ddraw.ini).
   if(doc.Entries.Any(e=>Sexes.IsMatch(e.Text??""))){ woman=true; try { Both(en=>GameList.Write(Fs,"text/english/dialog_female/"+name.ToLowerInvariant()+".msg",Side(doc,name,en),false,false)); } finally { woman=false; } } }
  /// Texts of the game's own lists, in both languages.
+ public static void Name(string file,int id,string name,string about)=>Lists(file,new Dictionary<int,string>{{id,name},{id+1,about}});
  static void Lists(string file,IDictionary<int,string> texts){ Both(en=>GameList.SetTexts(Fs,"text/english/game/"+file+".msg",texts.ToDictionary(t=>t.Key,t=>{var w=Two(t.Value); return en?w.en:w.fr;}))); }
  static void Fresh()=>T.Db=ProtoDatabase.Load(GameFileSystem.Open(T.Root));
 
@@ -177,7 +178,9 @@ end
  /// People who once stood where their words made no sense: in a game already begun they go to their new place when the map is entered (old x, y; new x, y).
  static readonly Dictionary<string,(int e,int x,int y,int nx,int ny)[]> Moved=new Dictionary<string,(int,int,int,int,int)[]>{ ["BOMARCE"]=new[]{(0,92,71,117,112)}, ["BODOLOR"]=new[]{(0,97,99,100,106)}, ["BOLEONA"]=new[]{(0,106,111,101,116)}, ["BOFORTE"]=new[]{(1,119,95,117,92),(1,123,95,123,92),(1,92,98,97,92),(1,97,99,103,92),(2,96,98,97,92),(2,97,99,103,92),(2,111,97,117,92)}, ["BOGEDEO"]=new[]{(0,84,94,80,92)}, ["BOARMUR"]=new[]{(1,106,86,107,79)} };
  /// Which way they look when the map is entered: the faithful face the Box, Horace turns his back on it, Tibere carries his bowl to it (0 to 5, from the upper right, clockwise).
- static readonly Dictionary<string,int> Facing=new Dictionary<string,int>{ ["BOZELOT"]=5, ["BOHORAC"]=2, ["BOTIBER"]=4 };
+ static readonly Dictionary<string,int> Facing=new Dictionary<string,int>{ ["BOHORAC"]=2, ["BOTIBER"]=4 };
+ /// The old moves first, then the post of today.
+ public static string Before(string n)=>Moved.TryGetValue(n.ToUpperInvariant(),out var all)?string.Concat(all.Select(p=>"   if ((elevation(self_obj) == "+p.e+") and (tile_num(self_obj) == "+BuildingGeometry.Tile(p.x,p.y)+")) then move_to(self_obj, "+BuildingGeometry.Tile(p.nx,p.ny)+", "+p.e+");\n")):"";
  static string Moves(string n,string extra){ string go=""; if(Moved.TryGetValue(n,out var all)) go=string.Concat(all.Select(p=>"   if ((elevation(self_obj) == "+p.e+") and (tile_num(self_obj) == "+BuildingGeometry.Tile(p.x,p.y)+")) then move_to(self_obj, "+BuildingGeometry.Tile(p.nx,p.ny)+", "+p.e+");\n")); if(Facing.TryGetValue(n,out int f)) go+="   anim(self_obj, 1000, "+f+");\n"; if(go.Length==0) return extra; const string at="procedure map_enter_p_proc begin\n"; int i=extra.IndexOf(at); return i<0?extra+"\n"+at+go+"end\n":extra.Insert(i+at.Length,go); }
  static void Voice(Talker who){ { var d=who.D; string n=d.Name,extra="",shown=who.Shown.StartsWith("Console")||who.Shown.StartsWith("Interphone")||who.Shown.StartsWith("Ascenseur")?null:who.Shown; Func<string,string> change=null; string p9=Var(P9);
    switch(who.Kind){
@@ -921,7 +924,7 @@ end
   ["NEUFCENT"]=new[]{(0,402,124,73,130,73,new (int,int)[0])}, ["RIVETS"]=new (int,int,int,int,int,int,(int,int)[])[0], ["BOULON2"]=new (int,int,int,int,int,int,(int,int)[])[0] };
  static readonly (int pid,int x,int y)[] Presses={(588,116,92),(588,108,92),(589,118,93),(589,110,93)};
  /// The furniture of postes.txt, for a game where the map was already seen.
- static string Posted(string map){ var all=Stage.All.Where(p=>p.Map==map&&p.Pid>0).ToList(); if(all.Count==0) return ""; string flag="\"bopst"+map.Substring(0,3).ToLowerInvariant()+"\""; var sb=new StringBuilder("   if (get_sfall_global_int("+flag+") == 0) then begin\n      set_sfall_global("+flag+", 1);\n      if (not map_first_run) then begin\n"); foreach(var p in all) New(sb,p.Pid,p.E,p.X,p.Y,false); return sb+"      end\n   end\n"; }
+ static string Posted(string map){ var all=Stage.All.Where(p=>p.Map==map&&p.Pid>0).ToList(); if(all.Count==0) return ""; string flag="\"bopst"+map.Substring(0,3).ToLowerInvariant()+"\""; var sb=new StringBuilder("   if (get_sfall_global_int("+flag+") == 0) then begin\n      set_sfall_global("+flag+", 1);\n      if (not map_first_run) then begin\n"); foreach(var p in all.Where(p=>p.Off)){ string at=BuildingGeometry.Tile(p.X,p.Y)+", "+p.E+", "+p.Pid; sb.Append("         if (tile_contains_pid_obj("+at+") != 0) then destroy_object(tile_contains_pid_obj("+at+"));\n"); } foreach(var p in all.Where(p=>!p.Off)) New(sb,p.Pid,p.E,p.X,p.Y,p.Flat); return sb+"      end\n   end\n"; }
  static string Tidy(string map){ if(!Shifts.TryGetValue(map,out var all)) return ""; string flag="\"botid"+map.Substring(0,3).ToLowerInvariant()+"\""; var sb=new StringBuilder("   if (get_sfall_global_int("+flag+") == 0) then begin\n      set_sfall_global("+flag+", 1);\n      if (not map_first_run) then begin\n");
   void Go(int pid,int e,int x,int y,int nx,int ny){ string o="tile_contains_pid_obj("+BuildingGeometry.Tile(x,y)+", "+e+", "+(2<<24|pid)+")"; sb.Append("         if ("+o+" != 0) then move_to("+o+", "+BuildingGeometry.Tile(nx,ny)+", "+e+");\n"); }
   void Gone(int pid,int e,int x,int y){ string o="tile_contains_pid_obj("+BuildingGeometry.Tile(x,y)+", "+e+", "+(2<<24|pid)+")"; sb.Append("         if ("+o+" != 0) then destroy_object("+o+");\n"); }
@@ -932,7 +935,7 @@ end
   if(map=="BUNKER") foreach(var (e,pid,x,y) in new[]{(1,65,97,117),(2,63,121,113)}){ string o="tile_contains_pid_obj("+BuildingGeometry.Tile(x,y)+", "+e+", "+(1<<24|pid)+")"; sb.Append("         if (("+o+" != 0) and (get_sfall_global_int(\"boscrsid\") > 0)) then set_script("+o+", get_sfall_global_int(\"boscrsid\"));\n"); }
   return sb+"      end\n   end\n"; }
  /// A piece of furniture made by the map script, with the blocks the editor would lay round it.
- static void New(StringBuilder sb,int pid,int e,int x,int y,bool flat){ int t=BuildingGeometry.Tile(x,y); string Make1(int p,int h)=>"         if (create_object_sid("+(2<<24|p)+", "+h+", "+e+", -1) == 0) then debug_msg(\"no object\");\n"; sb.Append(Make1(pid,t));
+ static void New(StringBuilder sb,int pid,int e,int x,int y,bool flat){ int t=BuildingGeometry.Tile(x,y); string Make1(int p,int h)=>"         if (create_object_sid("+(p>>24==0?2<<24|p:p)+", "+h+", "+e+", -1) == 0) then debug_msg(\"no object\");\n"; sb.Append(Make1(pid,t));
   if(!flat) foreach(int h in Hexes(pid,t)) if(BuildingGeometry.Hy(h)>72) sb.Append(Make1(67,h)); }
  static List<int> Hexes(int pid,int t){ if(Dry||!T.Db.TryGet(2<<24|pid,out var p)) return new List<int>(); if(bare==null) bare=T.Map("DESERT3.MAP"); return SceneryBlockers.Hexes(MapObjectFactory.CreateFromProto(bare,p,t,0,0,false),T.Db,T.Art,out _).Distinct().ToList(); }
  static FalloutMap bare;
