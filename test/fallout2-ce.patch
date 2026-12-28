@@ -22,6 +22,37 @@ index 2bf74ae..5452799 100644
      int entryOffset = gAutomapHeader.offsets[map][elevation];
      if (entryOffset < 0) {
          return 0;
+diff --git a/src/combat.cc b/src/combat.cc
+index 825a573..8efcbd1 100644
+--- a/src/combat.cc
++++ b/src/combat.cc
+@@ -104,6 +104,8 @@ static void _combat_sequence_init(Object* attacker, Object* defender);
+ static void _combat_sequence();
+ static void combatAttemptEnd();
+ static int _combat_input();
++extern int gTestAuto;
++int testAutoTurn();
+ static void _combat_set_move_all();
+ static int _combat_turn(Object* a1, bool a2);
+ static bool _combat_should_end();
+@@ -3222,6 +3224,8 @@ static void _combat_set_move_all()
+ }
+ 
+ // 0x42299C
++Object** testCombatList(int* n) { *n = _list_com; return _combat_list; }
++void testCombatStop() { gCombatState |= 0x08; }
+ static int _combat_turn(Object* obj, bool a2)
+ {
+     _combat_turn_obj = obj;
+@@ -3282,7 +3286,7 @@ static int _combat_turn(Object* obj, bool a2)
+                     _combat_outline_on();
+                 }
+ 
+-                if (_combat_input() == -1) {
++                if ((gTestAuto ? testAutoTurn() : _combat_input()) == -1) {
+                     gameUiDisable(1);
+                     gameMouseSetCursor(MOUSE_CURSOR_WAIT_WATCH);
+                     obj->data.critter.combat.damageLastTurn = 0;
 diff --git a/src/combat_ai.cc b/src/combat_ai.cc
 index 5d7dd0f..0db759b 100644
 --- a/src/combat_ai.cc
@@ -75,6 +106,21 @@ index 977c029..b3fea25 100644
      if (!gDisplayMonitorInitialized) {
          return;
      }
+diff --git a/src/fps_limiter.cc b/src/fps_limiter.cc
+index 7b62137..fe2692b 100644
+--- a/src/fps_limiter.cc
++++ b/src/fps_limiter.cc
+@@ -15,8 +15,10 @@ void FpsLimiter::mark()
+     _ticks = SDL_GetTicks();
+ }
+ 
++extern int gTestFast;
+ void FpsLimiter::throttle() const
+ {
++    if (gTestFast > 1) return;
+     if (1000 / _fps > SDL_GetTicks() - _ticks) {
+         SDL_Delay(1000 / _fps - (SDL_GetTicks() - _ticks));
+     }
 diff --git a/src/game_dialog.cc b/src/game_dialog.cc
 index ff98814..5ae294c 100644
 --- a/src/game_dialog.cc
@@ -112,7 +158,7 @@ index a80ec3c..39b6445 100644
  }
  
 diff --git a/src/input.cc b/src/input.cc
-index 33acd6e..6ce886c 100644
+index 33acd6e..ed6383c 100644
 --- a/src/input.cc
 +++ b/src/input.cc
 @@ -181,9 +181,11 @@ void get_input_position(int* x, int* y)
@@ -127,11 +173,29 @@ index 33acd6e..6ce886c 100644
  
      tickersExecute();
  
+@@ -511,7 +513,8 @@ void screenshotHandlerConfigure(int keyCode, ScreenshotHandler* handler)
+ // 0x4C9370
+ unsigned int getTicks()
+ {
+-    return SDL_GetTicks();
++    extern int gTestFast;
++    return SDL_GetTicks() * (gTestFast > 1 ? gTestFast : 1);
+ }
+ 
+ // 0x4C937C
 diff --git a/src/loadsave.cc b/src/loadsave.cc
-index f352c35..3b77250 100644
+index f352c35..f391070 100644
 --- a/src/loadsave.cc
 +++ b/src/loadsave.cc
-@@ -2459,6 +2459,7 @@ static int _GameMap2Slot(File* stream)
+@@ -360,6 +360,7 @@ void _ResetLoadSave()
+ 
+ // SaveGame
+ // 0x47B88C
++void testQuick(int slot) { _quick_done = true; _slot_cursor = slot; }
+ int lsgSaveGame(int mode)
+ {
+     ScopedGameMode gm(GameMode::kSaveGame);
+@@ -2459,6 +2460,7 @@ static int _GameMap2Slot(File* stream)
          snprintf(_str0, sizeof(_str0), "%s\\%s\\%s", _patches, critterItemPath, path);
          snprintf(_str1, sizeof(_str1), "%s\\%s\\%s%.2d\\%s\\%s", _patches, "SAVEGAME", "SLOT", _slot_cursor + 1, critterItemPath, path);
          if (fileCopyCompressed(_str0, _str1) == -1) {
@@ -357,12 +421,27 @@ index af0122d..9033680 100644
      interpreterRegisterOpcode(0x8210, opGetVersionMajor);
      interpreterRegisterOpcode(0x8211, opGetVersionMinor);
      interpreterRegisterOpcode(0x8212, opGetVersionPatch);
+diff --git a/src/svga.cc b/src/svga.cc
+index 8acca96..7bb79cc 100644
+--- a/src/svga.cc
++++ b/src/svga.cc
+@@ -407,8 +407,10 @@ void handleWindowSizeChanged()
+     createRenderer(screenGetWidth(), screenGetHeight());
+ }
+ 
++extern int gTestFast;
+ void renderPresent()
+ {
++    static int skipped = 0; if (gTestFast > 1 && ++skipped % 40) return;
+     SDL_UpdateTexture(gSdlTexture, nullptr, gSdlTextureSurface->pixels, gSdlTextureSurface->pitch);
+     SDL_RenderClear(gSdlRenderer);
+     SDL_RenderCopy(gSdlRenderer, gSdlTexture, nullptr, nullptr);
 diff --git a/src/testhook.cc b/src/testhook.cc
 new file mode 100644
-index 0000000..d2b5693
+index 0000000..43138a3
 --- /dev/null
 +++ b/src/testhook.cc
-@@ -0,0 +1,85 @@
+@@ -0,0 +1,111 @@
 +#include <stdio.h>
 +#include <string.h>
 +#include <unistd.h>
@@ -377,6 +456,7 @@ index 0000000..d2b5693
 +#include "interpreter.h"
 +#include "inventory.h"
 +#include "item.h"
++#include "loadsave.h"
 +#include "map.h"
 +#include "object.h"
 +#include "party_member.h"
@@ -391,8 +471,26 @@ index 0000000..d2b5693
 +namespace fallout {
 +extern int gTestEnter; extern int gTestWorld; bool wmTestInCar(); extern int gTestClick; extern int gTestBtn; void _mouse_set_position(int x, int y); int lsgSaveGame(int mode); int lsgLoadGame(int mode);
 +static Object* at(int tile, int elev, int type, int pid = 0) { for (Object* o = objectFindFirstAtElevation(elev); o; o = objectFindNextAtElevation()) if (o->tile == tile && o != gDude && (type < 0 || PID_TYPE(o->pid) == type) && (!pid || o->pid == pid)) return o; return nullptr; }
++void testQuick(int slot);
++int gTestAuto = 0; int gTestFast = 1; static int gAutoFloor = 0; static int gAutoRound = 0; static int gAutoStim = 0;
++Object** testCombatList(int* n); void testCombatStop();
++static void autoEnd(const char* how) { int n = 0, left = 0; Object** l = testCombatList(&n); for (int k = 0; k < n; k++) if (l[k] != gDude && !objectIsPartyMember(l[k]) && !critterIsDead(l[k]) && !(l[k]->data.critter.combat.maneuver & CRITTER_MANUEVER_FLEEING) && l[k]->data.critter.combat.team != gDude->data.critter.combat.team && (l[k]->data.critter.combat.maneuver & CRITTER_MANEUVER_ENGAGING)) left++;
++    fprintf(stderr, "[T] BATAILLE %s tours %d pv %d/%d soins %d restent %d\n", how, gAutoRound, critterGetHitPoints(gDude) - gAutoFloor, critterGetStat(gDude, STAT_MAXIMUM_HIT_POINTS) - gAutoFloor, gAutoStim, left); for (int k = 0; k < n; k++) if (l[k] != gDude && (l[k]->data.critter.combat.maneuver & CRITTER_MANEUVER_ENGAGING)) fprintf(stderr, "[T] engage %s equipe %d %s\n", critterGetName(l[k]), l[k]->data.critter.combat.team, critterIsDead(l[k]) ? "mort" : "debout"); fflush(stderr); gTestAuto = 0; if (isInCombat()) testCombatStop(); }
++/// The bench plays the turns of the player: heals under 45 %, else fights as the game's own rangers do. Its real hit points stand on a floor, so that a defeat is read instead of ending the game.
++int testAutoTurn() {
++    gAutoRound++; int hp = critterGetHitPoints(gDude) - gAutoFloor, top = critterGetStat(gDude, STAT_MAXIMUM_HIT_POINTS) - gAutoFloor;
++    if (hp <= 0) { autoEnd("PERDUE"); return -1; }
++    if (gAutoRound > 25) { autoEnd("LONGUE"); return -1; }
++    if (hp * 100 < top * 45) for (int pid : { 144, 40 }) { Object* s = objectGetCarriedObjectByPid(gDude, pid); if (!s) continue; int k = 0; while (k < 3 && hp * 100 < top * 70 && (s = objectGetCarriedObjectByPid(gDude, pid))) { itemRemove(gDude, s, 1); _item_d_take_drug(gDude, s); _obj_destroy(s); hp = critterGetHitPoints(gDude) - gAutoFloor; k++; gAutoStim++; } gDude->data.critter.combat.ap = gDude->data.critter.combat.ap > 4 ? gDude->data.critter.combat.ap - 4 : 0; break; }
++    Object* best = nullptr; int near = 9999, n = 0; Object** l = testCombatList(&n);
++    for (int k = 0; k < n; k++) { Object* o = l[k]; if (o == gDude || objectIsPartyMember(o) || critterIsDead(o) || o->data.critter.combat.team == gDude->data.critter.combat.team || !((o->data.critter.combat.maneuver & CRITTER_MANEUVER_ENGAGING) || o->data.critter.combat.whoHitMe == gDude)) continue; int d = objectGetDistanceBetween(gDude, o); if (d < near) { near = d; best = o; } }
++    static int routed = 0; if (gAutoRound == 1) routed = 0; bool all = best != nullptr; for (int k = 0; k < n; k++) { Object* o = l[k]; if (o != gDude && !objectIsPartyMember(o) && !critterIsDead(o) && o->data.critter.combat.team != gDude->data.critter.combat.team && (o->data.critter.combat.maneuver & CRITTER_MANEUVER_ENGAGING) && !(o->data.critter.combat.maneuver & CRITTER_MANUEVER_FLEEING)) all = false; } routed = all ? routed + 1 : 0;
++    if (!best || routed >= 4) { autoEnd("GAGNEE"); return -1; }
++    gDude->data.critter.combat.maneuver &= ~CRITTER_MANUEVER_FLEEING; if (gDude->data.critter.combat.ap > 0) _combat_ai(gDude, best);
++    return 0; }
 +void testHookPoll() {
 +    static bool busy = false; if (busy) return;
++    if (gTestAuto && gAutoRound > 0 && !isInCombat()) { autoEnd("GAGNEE"); fflush(stderr); }
 +    const char* path = "/tmp/f2cmd"; if (access(path, R_OK) != 0) return;
 +    busy = true; FILE* f = fopen(path, "r"); char lines[64][128]; int n = 0; while (n < 64 && fgets(lines[n], 128, f)) n++; fclose(f); unlink(path);
 +    for (int i = 0; i < n; i++) { char c[32] = ""; int a = 0, b = 0, d = 0; sscanf(lines[i], "%31s %d %d %d", c, &a, &b, &d);
@@ -411,8 +509,15 @@ index 0000000..d2b5693
 +        else if (!strcmp(c, "stat")) { critterSetBaseStat(gDude, a, b); }
 +        else if (!strcmp(c, "killrats")) { int k = 0; for (int guard = 0; guard < 40; guard++) { Object* o = objectFindFirstAtElevation(a); while (o && !(PID_TYPE(o->pid) == OBJ_TYPE_CRITTER && o != gDude && !critterIsDead(o) && ((o->pid & 0xFFFF) == 11 || ((o->pid & 0xFFFF) >= 110 && (o->pid & 0xFFFF) <= 113)))) o = objectFindNextAtElevation(); if (!o) break; { scriptSetObjects(o->sid, gDude, nullptr); scriptExecProc(o->sid, SCRIPT_PROC_DESTROY); critterKill(o, -1, true); } k++; } fprintf(stderr, "[T] killed %d\n", k); }
 +        else if (!strcmp(c, "hp")) { fprintf(stderr, "[T] hp %d xp %d lvl %d\n", critterGetHitPoints(gDude), pcGetStat(PC_STAT_EXPERIENCE), pcGetStat(PC_STAT_LEVEL)); }
++        else if (!strcmp(c, "auto")) { gTestAuto = 1; gAutoRound = gAutoStim = 0; gAutoFloor = a; gDude->data.critter.combat.aiPacket = b ? b : 127; if (a) { int m = critterGetStat(gDude, STAT_MAXIMUM_HIT_POINTS); if (m < a) { critterSetBonusStat(gDude, STAT_MAXIMUM_HIT_POINTS, critterGetBonusStat(gDude, STAT_MAXIMUM_HIT_POINTS) + a); critterAdjustHitPoints(gDude, a); } } fprintf(stderr, "[T] auto pv %d ca %d pa %d\n", critterGetHitPoints(gDude) - a, critterGetStat(gDude, STAT_ARMOR_CLASS), critterGetStat(gDude, STAT_MAXIMUM_ACTION_POINTS)); }
++        else if (!strcmp(c, "cree")) { int x, y, e, team, gun, ammo, armor; char art[32] = "-"; sscanf(lines[i], "%*s %d %d %d %d %d %d %d %d %31s", &a, &x, &y, &e, &team, &gun, &ammo, &armor, art); Object* o; if (objectCreateWithPid(&o, 0x1000000 | a) == 0) { objectSetLocation(o, y * 200 + 199 - x, e, nullptr); o->data.critter.combat.team = team; Object* w; if (gun && objectCreateWithPid(&w, gun) == 0) { itemAdd(o, w, 1); _obj_disconnect(w, nullptr); } if (ammo && objectCreateWithPid(&w, ammo) == 0) { itemAdd(o, w, 3); _obj_disconnect(w, nullptr); } if (gun) _inven_wield(o, w = objectGetCarriedObjectByPid(o, gun), 1); fprintf(stderr, "[T] cree %s pv %d\n", critterGetName(o), critterGetHitPoints(o)); } }
++        else if (!strcmp(c, "bagarre")) { Object* first = nullptr; int n2 = 0, near = 9999; for (Object* o = objectFindFirstAtElevation(gElevation); o; o = objectFindNextAtElevation()) if (PID_TYPE(o->pid) == OBJ_TYPE_CRITTER && o != gDude && !critterIsDead(o) && !(o->flags & OBJECT_HIDDEN) && o->data.critter.combat.team == a && (!b || objectGetDistanceBetween(o, gDude) <= b)) { o->data.critter.combat.maneuver |= CRITTER_MANEUVER_ENGAGING; o->data.critter.combat.whoHitMe = gDude; n2++; int d2 = objectGetDistanceBetween(o, gDude); if (d2 < near) { near = d2; first = o; } } fprintf(stderr, "[T] bagarre %d ennemis\n", n2); if (first) { CombatStartData g; memset(&g, 0, sizeof(g)); g.attacker = first; g.defender = gDude; g.maxDamage = 30000; scriptsRequestCombat(&g); } }
++        else if (!strcmp(c, "garde")) { testQuick(a); fprintf(stderr, "[T] garde rc %d\n", lsgSaveGame(LOAD_SAVE_MODE_QUICK)); }
++        else if (!strcmp(c, "reprend")) { testQuick(a); fprintf(stderr, "[T] reprend rc %d\n", lsgLoadGame(LOAD_SAVE_MODE_QUICK)); }
++        else if (!strcmp(c, "vite")) { gTestFast = a; }
++        else if (!strcmp(c, "encombat")) { fprintf(stderr, "[T] encombat %d\n", isInCombat() ? 1 : 0); }
 +        else if (!strcmp(c, "heal")) { critterAdjustHitPoints(gDude, 500); }
-+        else if (!strcmp(c, "porte") || !strcmp(c, "arme")) { bool worn = !strcmp(c, "porte"); for (Object* o = objectFindFirst(); o; o = objectFindNext()) if (PID_TYPE(o->pid) == OBJ_TYPE_CRITTER && (o->pid & 0xffffff) == a) { Object* old = worn ? critterGetArmor(o) : critterGetItem2(o); if (old) { if (worn) old->flags &= ~OBJECT_WORN; else _inven_unwield(o, 1); } if (b) { Object* it; if (objectCreateWithPid(&it, b) == 0) { itemAdd(o, it, 1); _obj_disconnect(it, nullptr); if (worn) it->flags |= OBJECT_WORN; else _inven_wield(o, it, 1); } } fprintf(stderr, "[T] habille %s\n", objectGetName(o)); break; } }
++        else if (!strcmp(c, "porte") || !strcmp(c, "arme")) { bool worn = !strcmp(c, "porte"); for (Object* o = objectFindFirst(); o; o = objectFindNext()) if (PID_TYPE(o->pid) == OBJ_TYPE_CRITTER && (o->pid & 0xffffff) == a) { Object* old = worn ? critterGetArmor(o) : critterGetItem2(o); if (old) { if (worn) old->flags &= ~OBJECT_WORN; else _inven_unwield(o, 1); } if (b) { Object* it; if (objectCreateWithPid(&it, b) == 0) { itemAdd(o, it, 1); _obj_disconnect(it, nullptr); if (worn) { it->flags |= OBJECT_WORN; if (o == gDude) _adjust_ac(o, old, it); } else _inven_wield(o, it, 1); } } fprintf(stderr, "[T] habille %s\n", objectGetName(o)); break; } }
 +        else if (!strcmp(c, "dessin")) { for (Object* o = objectFindFirst(); o; o = objectFindNext()) if (PID_TYPE(o->pid) == OBJ_TYPE_CRITTER && (o->pid & 0xffffff) == a) { char nm[64] = ""; artCopyFileName(OBJ_TYPE_CRITTER, o->fid & 0xFFF, nm); fprintf(stderr, "[T] dessin %d %d %s\n", o->fid & 0xFFF, (o->fid & 0xF000) >> 12, nm); break; } }
 +        else if (!strcmp(c, "who")) { for (Object* o = objectFindFirstAtElevation(a); o; o = objectFindNextAtElevation()) if (PID_TYPE(o->pid) == OBJ_TYPE_CRITTER) fprintf(stderr, "[T] %s tile %d (%d,%d) dead %d hidden %d team %d hp %d\n", critterGetName(o), o->tile, 199 - o->tile % 200, o->tile / 200, critterIsDead(o), (o->flags & OBJECT_HIDDEN) != 0, o->data.critter.combat.team, critterGetHitPoints(o)); }
 +        else if (!strcmp(c, "see")) { for (Object* o = objectFindFirstAtElevation(a); o; o = objectFindNextAtElevation()) if (PID_TYPE(o->pid) == OBJ_TYPE_CRITTER && o != gDude) { Object* ob = nullptr; _make_straight_path(o, o->tile, gDude->tile, nullptr, &ob, 16); Script* sc = nullptr; scriptGetScript(o->sid, &sc); fprintf(stderr, "[T] see %s (%d,%d) dist %d within %d obst %s %x sid %x scr %d combat %d\n", critterGetName(o), 199 - o->tile % 200, o->tile / 200, objectGetDistanceBetween(o, gDude), isWithinPerception(o, gDude), ob ? objectGetName(ob) : "-", ob ? ob->pid : 0, o->sid, sc ? sc->index : -1, isInCombat()); } }
