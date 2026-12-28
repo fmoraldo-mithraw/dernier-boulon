@@ -1,6 +1,6 @@
 @ BOPALAD | Paladin Durance, Confrérie de l'Acier | Paladin Durance, Brotherhood of Steel | Escouade ! Protégez ce civil contre lui-même ! | Squad! Protect the civilian from the civilian! | bos | Paladin Durance | Paladin Durance
 ! Une super-armure de la Confrérie de l'Acier. Il y a sûrement quelqu'un dedans. | A suit of Brotherhood of Steel power armor. There must be somebody inside it.
-* tombe {x(global_var(694) == 5); $BOS<3; &SILENC=0}
+* tombe {x((global_var(694) == 5 or (&CHUTE >= 3 and &CHUTE <= 8))); $BOS<3; &SILENC=0}
 * prise {$BOS=8; $PLAN=2}
 * site6 {$BOS=9}
 * fini {$BOS>=3}
@@ -183,12 +183,12 @@ Vous revoilà, civil. Nous cherchons toujours cet abri. Quelque chose vous serai
 - . {} Non, rien pour l'instant. | No, nothing for now.
 = fini
 La Confrérie n'oublie jamais ceux qui l'ont aidée, civil. Leur nom est classé, avec la date et le montant. | The Brotherhood never forgets those who have helped it, civilian. Their names are on file, with the date and the amount.
-? {$BOS=10; x(global_var(694) == 5)} J'ai frappé à la porte de mon propre bunker, civil, doucement, comme vous me l'avez appris. Et ensuite, j'ai attendu. Personne n'est venu ouvrir. Je crois que cette porte-là, il aurait fallu l'enfoncer. | I knocked at the door of my own bunker, civilian, gently, as you taught me. And then I waited. Nobody came to open it. I think that is the one door I should have broken down.
+? {$BOS=10; x((global_var(694) == 5 or (&CHUTE >= 3 and &CHUTE <= 8)))} J'ai frappé à la porte de mon propre bunker, civil, doucement, comme vous me l'avez appris. Et ensuite, j'ai attendu. Personne n'est venu ouvrir. Je crois que cette porte-là, il aurait fallu l'enfoncer. | I knocked at the door of my own bunker, civilian, gently, as you taught me. And then I waited. Nobody came to open it. I think that is the one door I should have broken down.
 ? {$BOS=10} J'ai frappé à une porte, ce matin, comme vous me l'avez appris. Une vieille dame a ouvert, et elle m'a demandé si je venais pour l'évier. J'ai répondu que oui. Je ne sais pas réparer un évier, civil. Mais elle m'a fait du thé, et j'y retourne demain. | I knocked at a door this morning, as you taught me. An old lady opened it, and she asked me if I had come about the sink. I said yes. I do not know how to fix a sink, civilian. But she made me tea, and I'm going back tomorrow.
 ? {$BOS=4; area 63} Nous sommes à quatre mètres de profondeur, et nous n'avons toujours pas trouvé l'abri. C'est excellent, civil : cela prouve qu'il est très bien caché. | We are thirteen feet down, and we still haven't found the Vault. That is excellent, civilian: it proves that it is very well hidden.
 ? {$BOS=8; area 62} L'abri est à nous, civil. J'ai demandé au scribe de compter les occupants. Il s'est arrêté à vingt et il m'a dit qu'il avait mal à la main. Je ne savais pas que l'on pouvait avoir mal à la main en comptant. | The Vault is ours, civilian. I asked the scribe to count the occupants. He stopped at twenty and told me his hand hurt. I did not know that counting could make a man's hand hurt.
 ? {$BOS=3; area 62} Tout est dans des caisses, civil. Si l'humanité se montre sage pendant cent ans, nous envisagerons de lui dire que ces caisses existent. Ce qu'elles contiennent, ce sera pour les cent ans d'après. | Everything is in crates, civilian. If mankind behaves itself for a hundred years, we will consider telling it that these crates exist. What they contain will be for the next hundred years.
-- . {$BOS=10; x(global_var(694) != 5)} Demandez à Ysolde. Elle doit bien avoir un joint quelque part. | Ask Ysolde. She must have a gasket somewhere.
+- . {$BOS=10; x((global_var(694) != 5 and (&CHUTE < 3 or &CHUTE > 8)))} Demandez à Ysolde. Elle doit bien avoir un joint quelque part. | Ask Ysolde. She must have a gasket somewhere.
 - . {x(global_var($BOS) != 10 and global_var($BOS) != 4 and global_var($BOS) != 8)} Classez-moi à la lettre A, comme "ami<^e>". | File me under F, as in "friend."
 - . {} Au revoir, paladin. | Goodbye, Paladin.
 = tombe {&SILENC:=1; &ACCRE:=9; $BOS=0?1}

@@ -135,7 +135,7 @@ q('689','Paulin\'s skewers','Paulin, the cook (level 3)',[
   ('Have Bertille deliver, if she has stopped cooking the dead: “Forty-three meals, delivered under the factory. Would that interest you?”','$250, 340 XP'),
   ('“Here are three skewers. [Don\'t tell him who\'s in them.]”','$200, 300 XP, karma -40')])
 q('690','The Harmony log','Auguste, archivist (level 2)',[
- 'Ask him: “Deliberating all alone, have you never had doubts about a case?”, then “I can go and have a look, if you like.”',
+ 'Ask him: “Has a case ever made you doubt?”, then “I can go and have a look, if you like.”',
  'Moses, the last resident of Harmony, has the log. He gives it for $300, for a promise (a true one, if Vasseur gave you the key to his room), or for the sake of his dead (Speech). Narcisse, at the cemetery, sells it for $60.',
  'Bring it to Auguste: “I\'ve found the observer\'s log from Harmony.”'],
  [('To Auguste','530 XP, karma +20, and the key to Vasseur\'s cabinet'),('To Vasseur, for $700','230 XP, karma -30')])
@@ -166,7 +166,7 @@ q('98','The gray paint','Bruno (level 3)',[
  'Gray powder sits in the drums of substation 61, under Harmony. Firmin sells yellow pigment, for $150.',
  'Bring Bruno what you found.'],
  [('The gray powder','$200, 680 XP, karma -5'),('The yellow','$100, 830 XP, karma +5'),('Redo the seal so that nobody ever has to paint again (Repair, very hard)','1050 XP, karma +10')])
-q('90','The fourth button','a gray envelope, seven days after the end of the program',[
+q('90','The fourth button','a black envelope, seven days after the end of the program',[
  '**Warning, huge spoiler: play this quest before you read on.** In the Vault 47 elevator: “[The fourth button. It wasn\'t there yesterday.]”, then “[Press it.]”',
  '**Level 4.** The dormitory chief, the ghoul who glows, has the key. He sleeps in the corner room, at the far left end.',
  '**Level 5.** At the end of the corridor, behind the broken window, a single lectern is lit. Pick “[The last one. It has your name on it.]” A wrong answer hurts and locks you out until the next day.',
@@ -338,9 +338,20 @@ page('relais','The Roadcutters\' Relay','Far to the southeast. Onésime, in Trib
 q('694','The caravans held up','Onésime, then Carmin',[
  '“And the Brotherhood, can\'t it feed itself?” Onésime tells you about the Roadcutters.',
  'Go to the Relay and talk to Carmin.',
- '**To poison the bunker**, Carmin wants proof (two suits of power armor, or the forward post emptied), then a poison with no smell. Corbin makes it overnight, with three radscorpion tails; a very good Doctor can do without him. Give Carmin the vial.',
+ '**To bring down the bunker**, see the next quest.',
  'Go back to Onésime. **If you killed Carmin, his men attack Tribute**: stay and fight.'],
- [('Kill Carmin and fight off the revenge','$300, 450 XP, karma +15'),('Send him to rob the Tollhouse: “Up north some raiders run a tollhouse, and they hand out receipts.” (Barter)','380 + 380 XP, $150'),('Bring down the bunker with a poisoned brahmin','600 XP, then $700 and a weapon, or $600 from Brandt; karma -40')])
+ [('Kill Carmin and fight off the revenge','$300, 450 XP, karma +15'),('Send him to rob the Tollhouse: “Up north some raiders run a tollhouse, and they hand out receipts.” (Barter)','380 + 380 XP, $150')])
+q('chute','The fall of the bunker','Carmin, at the Relay',[
+ 'Carmin wants proof: two suits of power armor, or the forward post emptied. Then a poison with no smell: Corbin makes it overnight, with three radscorpion tails (a very good Doctor can do without him).',
+ 'Onésime takes the animal: $200, a favor done, or a roll (Speech, Doctor).',
+ '**Lambert checks the meat before the others.** Convince him (Doctor or Speech, hard), or have Célestin write a certificate ($200, or Speech). It\'s also the time to confess everything.',
+ 'Three days later, half the bunker is dead. **Guibert** is looking for the culprit: Speech, Doctor, Lambert\'s certificate, or a false accusation.',
+ 'Three acts of sabotage, as you choose, before you go back to Carmin. **The turrets**, with Gontran (Traps, or Speech). **The armory**: jam its locks (Lockpick, Traps or Repair on the door). **The radio**, on the lowest level (Repair or Science). A failed roll can be tried again the next day.',
+ '“It\'s time.” Six of Carmin\'s people wait for you outside the bunker. Clear all three levels.',
+ 'Decide what becomes of Hautmont.',
+ 'Carmin wants to keep everything: Barter, all three acts of sabotage, or handing over Hautmont will get you your share.'],
+ [('For yourself','about 4500 XP, $700 and a weapon; karma -40 at least'),('For Vault 47','the same, and $600 from Brandt'),('Ask Carmin for nothing','1130 XP, karma +10'),('**Tell Lambert everything**','900 XP, karma +60; the Brotherhood thanks you, Carmin much less')],
+ 'If the radio still works, four paladins from Lost Hills show up behind you. If the armory isn\'t jammed, the survivors keep their big guns.')
 q('97','The third column','Carmin',[
  '“Do your two columns always add up?” He wants Théobald\'s route.',
  'Théobald is in Tribute. Steal the sheet from him (Steal, hard), or warn him: “Carmin sent me to take it from you.”',
@@ -407,32 +418,44 @@ q('446','The four quarters of the poster','Suzon, in Last Bolt',[
 
 NOMS=dict(registre4='The dormitory screen',sous_station='The station machine',terminal_porte='The great door terminal',sacoche='The postman\'s satchel',coffre_seraphin='Séraphin\'s strongbox',BOCHEFD='The dormitory chief',BOBASIL='Basile, the mayor',BOFIRMI='Firmin, the merchant',BOODILE='Odile, at the factory',BONINO='Nino',BOJOSET='Josette',BOLEO='Léo, in the tunnels',BORAT='The cellar rats',BORATG='Big Mama',BOPOLIC='A Providence policeman',BODEBOU='Number 3',BOPRADE='Mister Pradel',BOANSEL='Anselme, the gravedigger',BOTABLO='The booby-trapped stand',
  trappe_interphone='The hatch intercom',generatrice='The generator',caisse_piece='The metal crate',caisse_nino='The crate at Nino\'s place',presse='One of the factory presses',puits_boulon='The Last Bolt well',console='The program console',ascenseur='The elevator, level 1',armoire_vasseur='Vasseur\'s cabinet',trappe_bonne_entente='The hatch, near the well',coffre_disque='The disc chest',souche='The right strain',futs='The drums of gray powder',echelle_station='The substation ladder',manne='The Manna',brouette='The wheelbarrow',pompe_rivets='The broken pump',relique='Relic 214',pupitre='The lit lectern',terminal_pause='The break room terminal',valves='The screen of the four villages',coffre_poste1='The filling station chest',coffre_poste2='The Scrapyard chest',coffre_poste3='The farm chest',pompes='One of the three pumps')
+q('201','The Ringmaster\'s list','The Ringmaster, once you\'re in the troupe',[
+ 'Take your place in the troupe (win two games), then ask: “Do you have any work for me?” The four names come in order, and each can be betrayed.',
+ '**Pipo**, in Nine Hundred: kill him, or bring back a proof he gives you himself.',
+ '**Blaise**, in the Rivets: kidnap him (Speech, $100 or Sneak), or warn him and bring back his jar (Speech or Science).',
+ '**Suzon**, in Last Bolt: take her, or send her away and show her coin to the Ringmaster.',
+ '**Malor**, at the Zero: kill him, or make him run (Speech or Barter).'],
+ [('**Obey**','$4500 and 1950 XP; about -400 karma'),('**Cheat**','from $1700 to $3400, more XP; everybody gets away'),('Finish the list','$1000, combat armor, 1130 XP')],
+ 'If you put an end to the troupe afterward, talk to the people you had taken there: they\'ll leave.')
 page('compagnons','The companions','Iris, Sidonie, Blandine and Filing Unit 9 each have something to settle. It starts when you talk to them while they follow you. Romance only comes after friendship, at least a day later, and with one person only.')
 q('87','The stairs','Iris, while she follows you',[
  'Ask her: “You\'ve been somewhere else since this morning. What is it?”',
- '**Auguste**, in the Vault\'s archives, keeps the register and the stamp. If he\'s gone, the Vault\'s console holds the same record.',
+ '**Auguste**, in the Vault\'s archives, keeps the register and the stamp. He denies it at first: press him (Speech), steal the record (Steal), or come with Iris and 7 Charisma. If he\'s gone, the Vault\'s console holds the same record.',
  '**Moses**, in Harmony, remembers the last woman to arrive.',
  'Go down into the station under Harmony: the microphone in the tree kept everything.',
- 'Give her the tape, and choose what you tell her about her grandfather.'],
+ '**On the way out, four Vault agents** want the tape back. Fight, hand over a blank tape (Steal), prove the tape no longer exists (Speech, hard), or let Iris talk to Rolande.',
+ 'Outdoors, give Iris the tape, and choose what you tell her about her grandfather.'],
  [('Tell her the truth','750 XP, karma +5; she writes to Auguste'),('Protect Auguste','750 XP'),('**Romance**, as a man or a woman: the next day, then outdoors, in the evening after nine','450 XP')])
 q('341','The first receipt','Sidonie, while she follows you',[
  '“That pan that clangs when you run, where did it come from?” There\'s a mark engraved on the bottom.',
  '**Marcel**, at the Last Glass, knows his own work. If he\'s dead, ask Gaston.',
- 'At the Tollhouse, with her, you have to dig under the parking lot: at night, with a lie (Speech), for $200, or once nobody is left.',
+ 'At the Tollhouse, with her, you have to dig under the parking lot: at night and quietly (Sneak), with a lie (Speech), for $200, or once nobody is left.',
+ '**At the slightest noise, or if you paid**, four inspectors show up. Fight, pay $300, or let Sidonie quote them the regulations (Barter).',
  '**Anselme**, in the Rivets, gives the seller a grave ($50), or dig it yourselves.',
- 'Take Sidonie to talk to Marcel, then talk to her again.'],
+ 'Take Sidonie to talk to Marcel. If you keep quiet, he raises the bottle: calm him down (Speech), step between them, or let her answer for it.'],
  [('Without the book, or with a properly filled receipt','1500 XP in all, karma +15; she stops deducting her $15 a day'),('**Romance**, as a man: the next day, then outdoors, in the evening after nine','450 XP')])
 q('178','Tick, tick, tick','Blandine, while she follows you',[
  '“You stopped again, on the way up.” First, she has to be talked into it.',
  '**Solène**, in the Vault, or **Lambert**, in the bunker, will say what it takes. With 75 in Doctor, you can listen to it yourself.',
  'You need a watch that\'s never wrong. In Nine Hundred, somebody is very punctual; otherwise Hubert has one for $500.',
  '**Hubert** connects it with a small energy cell, and needs a night. With Repair, do it yourself.',
- 'Have Solène or Lambert operate (three stimpaks, or a Doctor roll), or do it yourself (Doctor, hard).'],
+ '**At Hubert\'s, the watch is stolen overnight.** Aristide and his men are at the end of the street: fight, pay $600, steal it back, or talk to him about the time that\'s left. During that fight Blandine\'s heart stops: protect her.',
+ 'Have Solène or Lambert operate (three stimpaks, or a Doctor roll), or do it yourself (Doctor, hard). Her heart stops in the middle of the operation: keep a small energy cell or a super stimpak.'],
  [('Her heart no longer stops','from 1050 to 1200 XP; she gains 25 hit points'),('**Romance**, as a man who told her he isn\'t the Doctor: the next day, then outdoors, in the evening after nine','450 XP')])
 q('287','Late','Filing Unit 9, while he follows you',[
  '“Do you really have no name? Apart from Nine?” Remember what he remembers.',
  'The screen sealed into the wall, on the dormitory floor where he was found, keeps the mail room\'s list.',
  'Three names: only one fits his memories. A mistake costs a day.',
+ 'He needs proof: his badge stayed on the floor where you found him. **Unit 8** is wearing it, and thinks it\'s Raymond. Tell it its real name (Speech), unplug it (Repair), or fight.',
  'Take him to **Nine Hundred**, to the Bicentennial, then talk to him again.'],
  [('He gets his name back, and better','1800 XP in all, karma +15')],
  'If he lost his memories during the repair, the quest works all the same.')

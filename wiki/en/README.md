@@ -93,7 +93,7 @@ A square on the world map is one square of the grid. Last Bolt shows from the st
 | [The inspector](vault-47.md#the-inspector) | Auguste (level 2) |
 | [The man who counts](vault-47.md#the-man-who-counts) | Vasseur (level 3) |
 | [The gray paint](vault-47.md#the-gray-paint) | Bruno (level 3) |
-| [The fourth button](vault-47.md#the-fourth-button) | a gray envelope, seven days after the end of the program |
+| [The fourth button](vault-47.md#the-fourth-button) | a black envelope, seven days after the end of the program |
 | [Filing Unit 9](vault-47.md#filing-unit-9) | a robot (becomes a companion) |
 
 ### [Loggerheads and the Zero](loggerheads.md)
@@ -148,6 +148,7 @@ A square on the world map is one square of the grid. Last Bolt shows from the st
 | Quest | Who gives it |
 |---|---|
 | [The caravans held up](relay.md#the-caravans-held-up) | Onésime, then Carmin |
+| [The fall of the bunker](relay.md#the-fall-of-the-bunker) | Carmin, at the Relay |
 | [The third column](relay.md#the-third-column) | Carmin |
 | [Rémi, page nine](relay.md#rémi-page-nine) | Théobald (Tribute) |
 
@@ -174,6 +175,7 @@ A square on the world map is one square of the grid. Last Bolt shows from the st
 | Quest | Who gives it |
 |---|---|
 | [The four quarters of the poster](funfair.md#the-four-quarters-of-the-poster) | Suzon, in Last Bolt |
+| [The Ringmaster's list](funfair.md#the-ringmasters-list) | The Ringmaster, once you're in the troupe |
 
 ### [The companions](companions.md)
 

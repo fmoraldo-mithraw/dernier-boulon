@@ -49,6 +49,25 @@ On y entre par la trappe, au fond des galeries de Dernier Boulon. Le badge et l'
 | <b>Livrer l'abri à la Confrérie</b>, ou l'attaquer avec elle | voir la page du bunker |
 | <b>Voler le Coeur d'écoute</b>, demandé par la Confrérie | voir la page du bunker |
 
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| La dirigeante Vasseur : C&#x27;est d&#x27;accord. Où est-ce que je signe ? | Dernier Boulon -50, L'Abri 47 +40 |
+| La dirigeante Vasseur : Auguste a réuni le comité d&#x27;éthique, et le comité vote contre. | L'Abri 47 +30, Dernier Boulon +30 |
+| La dirigeante Vasseur : Signez, et le dossier sur le silence du siège retourne à la cave. | L'Abri 47 +30, Dernier Boulon +30 |
+| La dirigeante Vasseur : Un sujet payé, lui, ne viendra pas vous tirer dessus. Mesurez donc ça. | L'Abri 47 +30, Dernier Boulon +30 |
+| La dirigeante Vasseur : [Lui montrer l&#x27;erreur de sa courbe.] Vous ne leur avez jamais demandé leur avis. | L'Abri 47 +30, Dernier Boulon +30 |
+| Brandt, chef de la sécurité : Allez-y, mais n&#x27;oubliez pas ma part. | L'Abri 47 -50 |
+| Console du programme : Gros bouton ! | L'Abri 47 -60, Dernier Boulon +30 |
+| Console du programme : [Oui.] | L'Abri 47 -60, Dernier Boulon +30 |
+| Console du programme : [Donner le micro à Iris.] | L'Abri 47 -60, Dernier Boulon +30 |
+| Console du programme : [Lire le bilan toi-même.] | L'Abri 47 -60, Dernier Boulon +30 |
+|  : C&#x27;est un abri. Des gens y vivent, et ils vous étudient depuis des générations. | Dernier Boulon +15, L'Abri 47 -15 |
+| Paladin Durance, Confrérie de l'Acier : J&#x27;ai mieux que l&#x27;adresse : voici leur Coeur d&#x27;écoute. | La Confrérie +25, L'Abri 47 -25 |
+| Paladin Durance, Confrérie de l'Acier : J&#x27;en suis certain. Où est-ce que je retire mon armure ? | La Confrérie +30, L'Abri 47 -50 |
+| Paladin Durance, Confrérie de l'Acier : Allez-y. Et commencez par les inviter à sortir. | La Confrérie +30, L'Abri 47 -50 |
+
 💡 Quelle que soit la fin choisie, l'histoire continue sept jours plus tard. Voir [Le quatrième bouton](#le-quatrième-bouton), mais joue-le avant de le lire.
 
 [Haut de la page](#labri-47)
@@ -72,6 +91,17 @@ On y entre par la trappe, au fond des galeries de Dernier Boulon. Le badge et l'
 | Lui montrer que son étude ne vaut rien : « Vos deux groupes, le traité et le témoin, boivent au même puits. » | 560 XP, karma +20 |
 | La verser dans le café de Vis-à-Vis | 530 XP, karma -30 ; voir les lettres anonymes |
 
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| Le docteur Corbin : C&#x27;est fait, j&#x27;ai versé la fiole dans le puits. | Dernier Boulon -50, L'Abri 47 +20 |
+| Le docteur Corbin : C&#x27;est fait, j&#x27;ai versé la fiole dans le puits. [Mentir.] | Dernier Boulon +10 |
+| Le docteur Corbin : C&#x27;est fait. Demandez donc à votre capteur. | Dernier Boulon +10 |
+| Le docteur Corbin : Vos deux groupes, le traité et le témoin, boivent au même puits. | L'Abri 47 +10, Dernier Boulon +10 |
+|  : On m&#x27;a payé pour verser ça dans ton puits. Ca rend les gens contents de tout. | Dernier Boulon +20 |
+| Achille, côté impair : Jeudi, c&#x27;est moi qui ferai le café. [Y verser la Sérénité-7.] | Les Pairs -25, Les Impairs -25 |
+
 [Haut de la page](#labri-47)
 
 ## Le dossier de Vasseur
@@ -93,6 +123,18 @@ On y entre par la trappe, au fond des galeries de Dernier Boulon. Le badge et l'
 | À Vasseur, contre 600 $ | 300 XP |
 | À Vasseur, gratuitement | 380 XP, karma +5 |
 | S'en servir pour obtenir le pacte | voir le programme Bon Voisin |
+
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| La dirigeante Vasseur : Signez, et le dossier sur le silence du siège retourne à la cave. | L'Abri 47 +30, Dernier Boulon +30 |
+| La dirigeante Vasseur : Il vous en coûtera six cents dollars. | L'Abri 47 -5 |
+| La dirigeante Vasseur : Tenez, reprenez-le. Ils n&#x27;ont pas besoin de savoir. | L'Abri 47 +20 |
+| Brandt, chef de la sécurité : Voilà le dossier de Vasseur que vous vouliez. [Lui donner le faux.] | L'Abri 47 +5 |
+| Brandt, chef de la sécurité : Voilà le dossier de Vasseur que vous vouliez. | L'Abri 47 +5 |
+| Brandt, chef de la sécurité : Vous tombez bien, je l&#x27;ai déjà sur moi. | L'Abri 47 +5 |
+| Brandt, chef de la sécurité : Justement, le voilà, votre dossier. | L'Abri 47 +5 |
 
 [Haut de la page](#labri-47)
 
@@ -157,6 +199,15 @@ On y entre par la trappe, au fond des galeries de Dernier Boulon. Le badge et l'
 | Faire livrer Bertille, si elle ne cuisine plus de morts : « Quarante-trois repas, livrés sous l'usine. Ca t'intéresse ? » | 250 $, 340 XP |
 | « Voilà trois brochettes. [Ne pas lui dire qui il y a dedans.] » | 200 $, 300 XP, karma -40 |
 
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| Paulin, le cuisinier : J&#x27;ai mieux que trois brochettes : quelqu&#x27;un qui en cuisine. | L'Abri 47 +10, Les Rivets +5 |
+| Paulin, le cuisinier : Voilà trois iguanes en brochette. Ils sont encore tièdes. | L'Abri 47 +10 |
+| Paulin, le cuisinier : Voilà trois brochettes. [Ne pas lui dire qui il y a dedans.] | L'Abri 47 -50 |
+| Paulin, le cuisinier : J&#x27;ai de l&#x27;iguane des profondeurs. [Lui vendre des rats de la cave.] | L'Abri 47 +5 |
+
 [Haut de la page](#labri-47)
 
 ## Le journal de Bonne-Entente
@@ -166,7 +217,7 @@ On y entre par la trappe, au fond des galeries de Dernier Boulon. Le badge et l'
 **Qui la donne :** Auguste, archiviste (niveau 2).
 
 <table>
-<tr><td width="250" valign="top"><img src="images/BOAUGUS.jpg" width="230" alt="Auguste Delmas, archiviste"><br><sub>Auguste Delmas, archiviste</sub><br></td><td valign="top"><b>1.</b> Demande-lui : « En délibérant tout seul, vous n'avez jamais eu un doute sur un dossier ? », puis « Je peux aller voir sur place, si vous voulez. »</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOAUGUS.jpg" width="230" alt="Auguste Delmas, archiviste"><br><sub>Auguste Delmas, archiviste</sub><br></td><td valign="top"><b>1.</b> Demande-lui : « Un dossier vous a déjà fait douter ? », puis « Je peux aller voir sur place, si vous voulez. »</td></tr>
 <tr><td width="250" valign="top"><img src="images/BOMOISE.jpg" width="230" alt="Moïse, de Bonne-Entente"><br><sub>Moïse, de Bonne-Entente</sub><br><img src="images/BONARCI.jpg" width="230" alt="Narcisse, récupérateur"><br><sub>Narcisse, récupérateur</sub><br></td><td valign="top"><b>2.</b> Le journal est chez Moïse, le dernier habitant de Bonne-Entente. Il le donne contre 300 $, une promesse (vraie, si tu as la clé de sa chambre par Vasseur), ou un appel à ses morts (Discours). Narcisse, au cimetière, le vend 60 $.</td></tr>
 <tr><td width="250" valign="top"><img src="images/BOAUGUS.jpg" width="230" alt="Auguste Delmas, archiviste"><br><sub>Auguste Delmas, archiviste</sub><br></td><td valign="top"><b>3.</b> Rapporte-le à Auguste : « J'ai trouvé le journal de l'observateur de Bonne-Entente. »</td></tr>
 </table>
@@ -175,6 +226,17 @@ On y entre par la trappe, au fond des galeries de Dernier Boulon. Le badge et l'
 |---|---|
 | À Auguste | 530 XP, karma +20, et la clé du placard de Vasseur |
 | À Vasseur, pour 700 $ | 230 XP, karma -30 |
+
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| La dirigeante Vasseur : J&#x27;ai le journal de votre observateur. J&#x27;en veux sept cents dollars. | Bonne-Entente -25, L'Abri 47 +10 |
+| Auguste Delmas, archiviste : J&#x27;ai trouvé le journal de l&#x27;observateur de Bonne-Entente. | L'Abri 47 +10 |
+| Moïse, de Bonne-Entente : La dirigeante m&#x27;a donné ta clé. Je te l&#x27;échange contre le journal. | Bonne-Entente +20 |
+| Moïse, de Bonne-Entente : La dirigeante m&#x27;a dit que ta chambre était prête. [Mentir.] | Bonne-Entente -15 |
+| Moïse, de Bonne-Entente : L&#x27;abri t&#x27;a utilisé, puis oublié. Donne-moi ce journal, que quelqu&#x27;un sache au moins ce qui est arrivé à tes morts. | Bonne-Entente +10 |
+| Narcisse, récupérateur : Tu n&#x27;aurais pas trouvé un holodisque ? J&#x27;en donne 60 $. | Bonne-Entente -10 |
 
 [Haut de la page](#labri-47)
 
@@ -197,6 +259,15 @@ On y entre par la trappe, au fond des galeries de Dernier Boulon. Le badge et l'
 | Le vendre à Vasseur, 1500 $ | 450 XP, karma -40 |
 | Le rendre à Auguste après la fin du programme | 230 XP |
 
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| La dirigeante Vasseur : J&#x27;en veux mille cinq cents dollars. | Dernier Boulon -25, L'Abri 47 +15 |
+| Auguste Delmas, archiviste : Voilà les deux rapports qui vous manquaient. | L'Abri 47 +10 |
+| Console du programme : [Donner le micro à Iris.] | L'Abri 47 -60, Dernier Boulon +30 |
+| Console du programme : [Lire le bilan toi-même.] | L'Abri 47 -60, Dernier Boulon +30 |
+
 💡 Le bilan lui-même rapporte 900 XP.
 
 [Haut de la page](#labri-47)
@@ -216,6 +287,16 @@ On y entre par la trappe, au fond des galeries de Dernier Boulon. Le badge et l'
 | Lire les deux brouillons (Science) | 300 XP : ils découvrent qu'on les a copiés |
 | « J'ai coupé les caisses, et toujours pas de merci. » (après avoir détourné la Manne de Providence) | 380 XP |
 | Donner raison à l'un, à l'autre ou à personne | 150 XP |
+
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| Docteur Edmée, sociologue : Signez en premier : E vient avant O. | L'Abri 47 +5 |
+| Docteur Edmée, sociologue : [Lire les deux brouillons.] | L'Abri 47 +15 |
+| Docteur Edmée, sociologue : Signez comme vous voulez. Qui va lire cet article ? | L'Abri 47 -5 |
+| Docteur Edmée, sociologue : J&#x27;ai coupé les caisses, et toujours pas de merci. | L'Abri 47 +5, Providence -5 |
+| Docteur Octave, sociologue : Signez en premier, docteur. Les idées passent avant les lettres. | L'Abri 47 +5 |
 
 [Haut de la page](#labri-47)
 
@@ -240,6 +321,15 @@ On y entre par la trappe, au fond des galeries de Dernier Boulon. Le badge et l'
 | « Ecrivez que l'inspecteur n'est jamais venu, et que personne ne viendra. » | l'abri apprend la vérité |
 | Deux erreurs | on te reconnaît, la quête est perdue |
 
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| Auguste Delmas, archiviste : Je crois qu&#x27;on m&#x27;a reconnu. | L'Abri 47 -15 |
+| Auguste Delmas, archiviste : Conforme. Changez vos ampoules. | L'Abri 47 +25 |
+| Auguste Delmas, archiviste : Trois postes sont inutiles. Je coche la case. | L'Abri 47 -10 |
+| Auguste Delmas, archiviste : Ecrivez que l&#x27;inspecteur n&#x27;est jamais venu, et que personne ne viendra. | L'Abri 47 +5 |
+
 [Haut de la page](#labri-47)
 
 ## L'homme qui compte
@@ -262,6 +352,19 @@ On y entre par la trappe, au fond des galeries de Dernier Boulon. Le badge et l'
 | Le tuer discrètement (Réparation ou Docteur), puis toucher la prime | 800 $, 1050 XP, karma -50 |
 | Après l'avoir sauvé, faire croire à sa mort (Discours, très difficile) | 800 $, 600 XP |
 
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| La dirigeante Vasseur : Odilon s&#x27;est éteint. Naturellement. | L'Abri 47 +15 |
+| La dirigeante Vasseur : Elle l&#x27;aimait bien. Tout l&#x27;abri l&#x27;aimait bien. | L'Abri 47 +10 |
+| La dirigeante Vasseur : Prenez-le comme vous voulez. | L'Abri 47 -5 |
+| Odilon, vérificateur : Vasseur voulait votre mort. C&#x27;est fini, maintenant. | L'Abri 47 +10 |
+| Odilon, vérificateur : La porte est arrangée. Venez, et ne comptez pas à voix haute. | L'Abri 47 -5, Bonne-Entente +15 |
+| Odilon, vérificateur : [Dévisser juste ce qu&#x27;il faut.] | L'Abri 47 -15 |
+| Odilon, vérificateur : [Doubler la dose dans le flacon, sans changer la couleur.] | L'Abri 47 -15 |
+| Odilon, vérificateur : Quarante-trois articles. Tout est appliqué. | L'Abri 47 +10 |
+
 [Haut de la page](#labri-47)
 
 ## La peinture grise
@@ -282,13 +385,21 @@ On y entre par la trappe, au fond des galeries de Dernier Boulon. Le badge et l'
 | Le jaune | 100 $, 830 XP, karma +5 |
 | Refaire le joint pour ne plus jamais repeindre (Réparation, très difficile) | 1050 XP, karma +10 |
 
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| Bruno, technicien du réacteur : C&#x27;est de la poudre grise. Ne demandez pas d&#x27;où elle vient. | L'Abri 47 +20 |
+| Bruno, technicien du réacteur : C&#x27;est jaune. C&#x27;est tout ce qu&#x27;il y avait. | L'Abri 47 +10 |
+| Bruno, technicien du réacteur : Laissez-moi refaire ce joint pour de bon. | L'Abri 47 +10 |
+
 [Haut de la page](#labri-47)
 
 ## Le quatrième bouton
 
 > *Le siège a répondu. Il y a un quatrième bouton dans l'ascenseur de l'abri.*
 
-**Qui la donne :** une enveloppe grise, sept jours après la fin du programme.
+**Qui la donne :** une enveloppe noire, sept jours après la fin du programme.
 
 <table>
 <tr><td width="250" valign="top"><img src="images/ascenseur.jpg" width="230" alt="L&#x27;ascenseur, niveau 1"><br><sub>L&#x27;ascenseur, niveau 1</sub><br></td><td valign="top"><b>1.</b> <b>Attention, énorme révélation : joue cette quête avant de lire la suite.</b> Dans l'ascenseur de l'Abri 47 : « [Le quatrième bouton. Il n'était pas là hier.] », puis « [Appuyer.] »</td></tr>
@@ -306,6 +417,17 @@ On y entre par la trappe, au fond des galeries de Dernier Boulon. Le badge et l'
 | <b>T'asseoir</b> : les quatre sont sauvés | « Comment allez-vous ? » : karma +30 ; « Continuez. » : 2000 $, karma -40 ; 3000 XP |
 | <b>Appeler celui qui tient l'abri</b> | les quatre sont sauvés ; impossible après le Protocole 9 ; 2630 XP |
 | <b>Sacrifier un village</b> | les trois autres vivent ; karma -20 à -50 ; 2250 XP |
+
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| Console de clôture : Dernier Boulon. | Dernier Boulon -100, Les Rivets -60, L'Abri 47 +10 |
+| Console de clôture : Bonne-Entente. Encore. | Bonne-Entente -100, L'Abri 47 +10 |
+| Console de clôture : Vis-à-Vis. | Les Pairs -100, Les Impairs -100, Le Zéro -60, L'Abri 47 +10 |
+| Console de clôture : Providence. | Providence -100, Les Pas-Encore -60, L'Abri 47 +10 |
+| Console de clôture : [Répondre : &quot;Comment allez-vous ?&quot;] | Dernier Boulon +15, Les Rivets +15, Bonne-Entente +15, Les Pairs +15, Les Impairs +15, Providence +15, Neuf-Cents +15, L'Abri 47 +15 |
+| Console de clôture : [Répondre : &quot;Continuez.&quot;] | L'Abri 47 +15 |
 
 💡 À chaque refus de la cabine, tu peux forcer son panneau en Réparation ou en Science. C'est difficile.
 
@@ -330,5 +452,11 @@ On y entre par la trappe, au fond des galeries de Dernier Boulon. Le badge et l'
 | Imiter un directeur (Discours, très difficile) | 680 XP, karma -5 |
 | Vider sa mémoire (Science) | 530 XP, karma -10 |
 | Il te suit | 380 XP |
+
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| Ginette, patronne du Bicentenaire : Quelqu&#x27;un voudrait vous voir. Il est en retard. | Neuf-Cents +15 |
 
 [Haut de la page](#labri-47)

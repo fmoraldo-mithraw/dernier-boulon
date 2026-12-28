@@ -35,6 +35,16 @@ Deux moitiés de village de chaque côté d'une route : les Pairs et les Impairs
 | Se taire contre 200 $ | 190 XP, karma -15 |
 | Verser la fiole de Corbin dans le café du jeudi | 530 XP, karma -30 |
 
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| Hortense, côté pair : Je peux me taire, mais ça vous coûtera deux cents dollars. | Les Pairs -15 |
+| Hortense, côté pair : Je vais dire la vérité à tout le village. | Les Pairs +10 |
+| Hortense, côté pair : Célestin, le facteur. J&#x27;ai de quoi le prouver. | Les Pairs +5 |
+| Achille, côté impair : Jeudi, c&#x27;est moi qui ferai le café. [Y verser la Sérénité-7.] | Les Pairs -25, Les Impairs -25 |
+| Achille, côté impair : Celle de détester Providence, tous ensemble. | Les Pairs +15, Les Impairs +15 |
+
 [Haut de la page](#vis-à-vis-et-le-zéro)
 
 ## La séparation de Zoé et Zéphyrin
@@ -54,6 +64,14 @@ Deux moitiés de village de chaque côté d'une route : les Pairs et les Impairs
 |---|---|
 | « Voilà la récolte : deux cents pour vous, cent pour moi. » | 380 XP, karma +10, et 100 $ pour toi |
 | Tout garder | 300 $, 150 XP, karma -15 |
+
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| BOZOE | : Voilà vos deux cents dollars, ma part est déjà partie. | Le Zéro +15 |
+| BOZOE | : Voilà la récolte : deux cents pour vous, cent pour moi. | Le Zéro +15 |
+| BOZOE | : Hortense et Achille n&#x27;ont rien voulu donner. [Tout garder.] | Le Zéro -25 |
 
 [Haut de la page](#vis-à-vis-et-le-zéro)
 
@@ -75,6 +93,20 @@ Deux moitiés de village de chaque côté d'une route : les Pairs et les Impairs
 | « Je prends les deux. Ouvre la cage. [601 $] » (400 $ si tu es esclavagiste) | 530 XP, karma +30 |
 | Voler la clé, dévisser la charnière (Pièges), monter son associé contre lui ou lui faire peur (Discours) | 530 XP, karma +15 à +30 |
 | Le combattre | possible, mais dangereux |
+
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| Malor, esclavagiste : Leurs voisins les rachètent, et ils s&#x27;excusent. [601 $] | Les Pairs +15, Les Impairs +15 |
+| Malor, esclavagiste : Je prends les deux. Ouvre la cage. [601 $] | Les Pairs +5, Les Impairs +5 |
+| Malor, esclavagiste : La Confrérie patrouille, et elle confisque ce qui brille. | Les Pairs +5, Les Impairs +5 |
+| Malor, esclavagiste : Et pour un collègue de la Guilde, ce serait combien ? [400 $] | Les Pairs +5, Les Impairs +5 |
+| Malor, esclavagiste : [Prendre la clé pendant qu&#x27;il compte ses dents.] | Les Pairs +5, Les Impairs +5 |
+| Malor, esclavagiste : [Dévisser la charnière de la cage, par derrière.] | Les Pairs +5, Les Impairs +5 |
+| Malor, esclavagiste : Et ton associé, derrière toi, il vaudrait combien ? | Les Pairs +5, Les Impairs +5 |
+| Malor, esclavagiste : Rien. Ils t&#x27;offrent une place au milieu du stand de tir. Tu as une heure d&#x27;avance. | Les Pairs +5, Les Impairs +5 |
+| Malor, esclavagiste : Mille cinq cents. Mais pour six cents de ta poche, je suis en retard. | Les Pairs +5, Les Impairs +5 |
 
 [Haut de la page](#vis-à-vis-et-le-zéro)
 
@@ -98,6 +130,16 @@ Deux moitiés de village de chaque côté d'une route : les Pairs et les Impairs
 | Convaincre la veuve de les accueillir (Discours) | 300 XP |
 | Leur vendre 60 $ | 150 XP |
 
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| Anicet, l'aîné des trois frères : J&#x27;ai la botte de la veuve, et une autre que m&#x27;a donnée le fossoyeur. Ca vous en fait cinq. | Les Impairs +10, Les Pairs +10 |
+| Anicet, l'aîné des trois frères : Je vous ai rapporté la quatrième botte. La voilà. | Les Pairs +15, Les Impairs -10 |
+| Anicet, l'aîné des trois frères : J&#x27;ai la quatrième botte. Donnez-moi 60 $, et personne ne la reverra jamais. | Les Impairs +5, Les Pairs -10 |
+| Léonie, veuve : [Prendre la botte pendant qu&#x27;elle époussette.] | Les Pairs -10 |
+| Léonie, veuve : Les trois frères d&#x27;en face ont trois bottes. Avec la vôtre, ça vous ferait deux paires. | Les Pairs +10, Les Impairs -5 |
+
 [Haut de la page](#vis-à-vis-et-le-zéro)
 
 ## On est sept
@@ -119,5 +161,25 @@ Deux moitiés de village de chaque côté d'une route : les Pairs et les Impairs
 | Demander l'avis du chien | 380 XP, karma +10 |
 | Payer 150 $ | 300 XP, karma +10 |
 | Livrer deux habitants | 300 $, karma -40 |
+
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| Gédéon, qui compte : Vous n&#x27;avez qu&#x27;à m&#x27;inscrire sur votre ardoise. Avec moi, ça fait huit. | Le Zéro +10 |
+| Gédéon, qui compte : Pour n&#x27;être plus que six, il suffirait que l&#x27;un de vous disparaisse avant jeudi. | Le Zéro -25 |
+| Gédéon, qui compte : Est-ce que vous avez pensé à compter le chien ? | Le Zéro +10 |
+| Gédéon, qui compte : [Siffler le chien et le faire asseoir à côté des autres.] | Le Zéro +10 |
+| Casimir, la corde des Impairs : Il est chez Malor, l&#x27;esclavagiste. Dans la cage. | Le Zéro +5 |
+| Casimir, la corde des Impairs : Voilà cent cinquante dollars, pour ses trois jours de travail. | Le Zéro +15 |
+| Casimir, la corde des Impairs : Voilà cent cinquante dollars, pour les trois jours de travail d&#x27;Anatole. | Le Zéro +15 |
+| Casimir, la corde des Impairs : Et la corde, elle appartient à qui ? A lui, ou à vous ? | Le Zéro +15 |
+| Casimir, la corde des Impairs : [Couper la corde pendant qu&#x27;il parle.] | Le Zéro +15, Les Impairs -10 |
+| Casimir, la corde des Impairs : [Attraper l&#x27;autre bout de la corde, et tirer.] | Le Zéro +15, Les Impairs -10 |
+| Casimir, la corde des Impairs : D&#x27;accord. Prenez les deux qui dorment au fond. | Le Zéro -50, Les Impairs +15 |
+| Casimir, la corde des Impairs : C&#x27;est tout compté. [Se battre.] | Le Zéro +15, Les Impairs -20 |
+| Casimir, la corde des Impairs : Demandez-lui donc ce qu&#x27;il en pense. | Le Zéro +15 |
+| Casimir, la corde des Impairs : Demandez au chien ce qu&#x27;il en pense. | Le Zéro +15 |
+| Casimir, la corde des Impairs : Votre filleul Zéphyrin vous invite à rester dîner. | Le Zéro +15, Les Impairs +5 |
 
 [Haut de la page](#vis-à-vis-et-le-zéro)

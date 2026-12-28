@@ -31,6 +31,16 @@
 | « Je n'ouvrirai pas cette Cabine. Ils ont l'air heureux comme ça. » | 150 XP |
 | Devenir le Docteur : compétence Docteur, ou mensonge (Discours) | 230 XP |
 
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| Frère Horace, gardien de la Cabine : Je soigne les gens. Est-ce que ça suffit pour être docteur ? | Church-City +15 |
+| Frère Horace, gardien de la Cabine : Le Docteur, c&#x27;est moi. Vous voyez bien : je suis revenu. | Church-City +5 |
+| Soeur Clémence, qui a mesuré : Je n&#x27;ouvrirai pas cette Cabine. Ils ont l&#x27;air heureux comme ça. | Church-City +10 |
+| Soeur Clémence, qui a mesuré : Vas-y, dis-leur la vérité. | Church-City -20 |
+| Soeur Clémence, qui a mesuré : Attends. Et si on leur disait plutôt que c&#x27;est immense ? | Church-City +5 |
+
 💡 Tu peux aussi leur envoyer Octave, le sociologue de l'abri.
 
 [Haut de la page](#church-city)
@@ -52,6 +62,14 @@
 | Clémence branche le fil à l'envers | 680 XP, karma +20, et la salle d'écoute de l'abri se vide |
 | « Le haut-parleur est en place, à Church-City. » | 800 $, 450 XP, karma -25 |
 
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| La dirigeante Vasseur : Le haut-parleur est en place, à Church-City. | Church-City -25, L'Abri 47 +20 |
+| Frère Horace, gardien de la Cabine : [Glisser le haut-parleur dans la Cabine.] | L'Abri 47 +5 |
+| Soeur Clémence, qui a mesuré : Vingt personnes avec un casque, qui écoutent toute la vallée. | Church-City +20, L'Abri 47 -25 |
+
 [Haut de la page](#church-city)
 
 ## Le Docteur de Blandine
@@ -69,6 +87,19 @@
 |---|---|
 | Elle te reconnaît | 600 XP, karma +5 |
 | Elle part avec toi | 380 XP |
+
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| L'infirmière Solène : [Masser son coeur avec deux doigts, au rythme de la montre.] | L'Abri 47 +5 |
+| L'infirmière Solène : [Lui donner une décharge, avec une petite cellule à énergie.] | L'Abri 47 +5 |
+| L'infirmière Solène : [Planter un super stimpak droit dedans.] | L'Abri 47 +5 |
+| Frère Lambert, infirmier : [Masser son coeur avec deux doigts, au rythme de la montre.] | La Confrérie +5 |
+| Frère Lambert, infirmier : [Lui donner une décharge, avec une petite cellule à énergie.] | La Confrérie +5 |
+| Frère Lambert, infirmier : [Planter un super stimpak droit dedans.] | La Confrérie +5 |
+| Blandine, prête à partir : [L&#x27;examiner, sans rien lui demander.] | Church-City +5 |
+| Blandine, prête à partir : [Lui expliquer comment une boîte peut être plus grande à l&#x27;intérieur.] | Church-City +5 |
 
 💡 Elle est forte en science et en armes à énergie, et elle a un pistolet à plasma.
 

@@ -57,14 +57,14 @@ Oh, les reçus, on ne s'en sépare jamais. ... Vous direz à Basile, à Dernier 
 Elle va chercher une boîte en fer et elle la vide devant toi. "Voilà six cents dollars. C'est tout ce qu'on a : la première fois, ces places nous avaient déjà coûté la maison." Elle te regarde longuement. "Vous me rappelez quelqu'un, tiens. Le monsieur qui nous les avait vendues. Il avait une plus jolie cravate." | She goes and gets a tin box and empties it in front of you. "Here's six hundred dollars. It's everything we have: the first time, those spots had already cost us the house." She takes a good long look at you. "You know, you remind me of somebody. The gentleman who sold them to us. He had a nicer tie."
 - retour {iq 0} Pensez à garder le reçu. | Remember to keep the receipt.
 - . {} [Prendre les billets et partir.] | [Take the money and leave.]
-= lits_morts {$LITS:=4; xp 530}
+= lits_morts {$LITS:=4; xp 530; rep NC 10}
 "Libres ? Mais les gens qui dormaient dedans... Tous ?" Elle compte sur ses doigts, et il lui en manque trois. "Alors il va falloir quarante-trois tartes. On n'entre pas chez les gens les mains vides, même quand ils ne sont plus là pour ouvrir." | "Free? But the people who used to sleep in them... All of them?" She counts on her fingers, and she's three short. "Then it's going to take forty-three pies. You don't walk into people's homes empty-handed, even when they're not there anymore to open the door."
 - lits_morts2 {} Vous ne me demandez pas comment ils sont morts ? | Aren't you going to ask how they died?
 - . {} Ils ne vous ont même pas ouvert, en 2077. | They never even opened the door for you.
 = lits_morts2
 <Mon petit^Ma petite>, à mon âge, on ne demande plus comment, et on ne demande surtout plus qui. On demande à quelle heure est l'enterrement, et si on doit apporter une chaise. | My dear, at my age you don't ask how anymore, and you certainly don't ask who. You ask what time the funeral is, and whether you should bring a chair.
 - retour {iq 0} Pour l'enterrement, ne vous pressez pas : ils sont déjà sous terre. | No rush for the funeral: they're already underground.
-= lits_pris {$LITS:=6; xp 150}
+= lits_pris {$LITS:=6; xp 150; rep NC -5}
 Des gens en armure ? Dans NOS lits ? ... Et ils ont un reçu, au moins, ces gens-là ? | People in armor? In OUR beds? ... Do they at least have a receipt?
 - retour {iq 0} Non, ils ont des lasers. | No, they have lasers.
 = voisins
@@ -226,7 +226,8 @@ La presse saute, et le cuivre fondu passe entre vous deux. Hubert regarde le pla
 + accueil,retour,fini
 - regul {&AMIBLA=3} Vous sauriez brancher une montre sur un coeur ? | Could you connect a watch to a heart?
 - regul_achat {&AMIBLA=2; c>=500; caps -500} Il me faut une montre qui ne se trompe jamais. J'en donne 500 $. | I need a watch that's never wrong. I'll give $500 for it.
-- regul_pret {&AMIBLA=4; x((game_time / 864000) > &BLAAMI)} Mon régulateur, il est prêt ? | Is my regulator ready?
+- regul_vole {&MONVOL=0; &AMIBLA=4; x((game_time / 864000) > &BLAAMI)} Mon régulateur, il est prêt ? | Is my regulator ready?
+- regul_pret {&AMIBLA=4; x(&VOLEUR == 1 or &VOLEUR == 3)} Voilà la montre. Elle est intacte. | Here's the watch. It's in one piece.
 = regul_achat {&AMIBLA:=3}
 Il fouille dans une caisse, puis dans une autre, et il en sort une montre d'homme enveloppée dans un torchon. "Je la gardais pour le jour où je serais en retard quelque part." Il la regarde encore un peu. "Remarquez, je n'ai jamais été attendu." | He rummages through one crate, then another, and pulls out a man's watch wrapped in a dishcloth. "I was keeping it for the day I'd be late for something." He looks at it a while longer. "Mind you, nobody's ever been expecting me."
 - regul {iq 0} Et vous sauriez la brancher sur un coeur ? | And could you connect it to a heart?
@@ -240,7 +241,11 @@ Il fouille dans une caisse, puis dans une autre, et il en sort une montre d'homm
 - . {iq 0} A demain, Hubert. | See you tomorrow, Hubert.
 = regul_pret {&AMIBLA:=5; xp 200}
 Il te le donne dans un petit sac en tissu, encore tiède. "La pompe s'est arrêtée à quatre heures. Lui, non." Il a gravé quelque chose derrière, tout petit. Ce n'est pas son nom. C'est : "En cas de panne, venir me voir." | He gives it to you in a little cloth bag, still warm. "The pump stopped at four o'clock. This didn't." He's engraved something on the back, very small. It isn't his name. It says: "In case of breakdown, come and see me."
+? {&MONVOL=1} Il ouvre le boîtier, il souffle dessus, et il branche la cellule sans trembler. "Ils ne l'ont même pas remontée", dit-il, indigné. Il a gravé quelque chose derrière, tout petit. Ce n'est pas son nom. C'est : "En cas de panne, venir me voir." | He opens the case, blows on it, and connects the cell without a tremor. "They didn't even wind it," he says, outraged. He's engraved something on the back, very small. It isn't his name. It says: "In case of breakdown, come and see me."
 - . {iq 0} Elle viendra vous dire merci. | She'll come and say thank you.
+= regul_vole {&MONVOL:=1; bande VOLEUR}
+Il a un oeil fermé, et ce n'est pas celui d'hier. "Elle battait bien. On l'entendait depuis la rue. C'est ça, l'ennui." La porte ne tient plus que par un gond. "Ils sont venus à quatre. Il y en a un qui collectionne l'heure. Ils sont encore au bout de la rue : il est trop content, il n'arrive pas à marcher et à écouter en même temps." | One of his eyes is shut, and it isn't the same one as yesterday. "It was beating fine. You could hear it from the street. That's the trouble." The door is hanging by one hinge. "Four of them came. One of them collects time. They're still at the end of the street: he's too happy, he can't walk and listen at the same time."
+- . {iq 0} Je vais lui donner l'heure. | I'll give him the time.
 @ BOTICKE | Monsieur Quarante-Quatre | Mister Forty-Four | Après vous, je vous en prie ! | After you, I insist! | town | Monsieur 44 | Mister 44
 ! Une goule qui se tient très droite, avec un chapeau et un ticket encadré qui porte le numéro 44. | A ghoul with very good posture, a hat, and a framed ticket: "No. 44".
 * lit {$LITS=2}
@@ -291,7 +296,7 @@ Il enlève son chapeau, et une mèche part avec. "Vraiment ? Et alors, est-ce qu
 = vide
 Il n'y a plus personne ? ... Alors, je suis le seul au monde à savoir ce que j'ai fait. C'est lourd à porter tout seul, une bonne action. | There's nobody left? ... Then I'm the only one in the world who knows what I did. A good deed is a heavy thing to carry all alone.
 - retour {iq 0} On est deux à le savoir, maintenant. | There are two of us who know, now.
-= verite
+= verite {rep NC 5}
 "Bousculé ?" Il remet son chapeau, à l'envers. "Alors, dans leur histoire, je n'ai pas été galant. J'ai été lent." Il regarde longtemps son ticket. "C'est drôle. Pendant cent soixante ans, j'ai cru que j'avais bien agi, et ça me tenait chaud. Vous auriez pu attendre encore un peu avant de me le dire." | "Shoved me aside?" He puts his hat back on, backwards. "Then in their story, I wasn't gallant. I was slow." He looks at his ticket for a long time. "It's funny. For a hundred and sixty years I thought I'd done the right thing, and it kept me warm. You could have waited a little longer before telling me."
 - retour {iq 0} Vous vouliez savoir la vérité. | You wanted to know the truth.
 - retour {iq 0} Vous avez bien agi. C'est leur histoire qui est fausse. | You did do the right thing. It's their story that's wrong.

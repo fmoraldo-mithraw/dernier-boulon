@@ -28,7 +28,7 @@ La Cabine n'a toujours pas bougé, et le Docteur n'est toujours pas sorti. Avez-
 C'est plus grand à l'intérieur qu'à l'extérieur. C'est ce que disent nos textes. Personne n'est allé vérifier, parce que vérifier, c'est douter. Soeur Clémence, elle, a mesuré l'extérieur, une nuit, avec une ficelle : un mètre vingt. Nous ne l'avons pas punie, bien sûr. Mais maintenant, elle dort sous la tente du fond. | It's bigger on the inside than on the outside. That's what our texts say. Nobody's gone to check, because to check is to doubt. Sister Clémence did measure the outside, one night, with a piece of string: four feet. We didn't punish her, of course. But now she sleeps in the tent at the far end.
 - retour {} Un mètre vingt. Je vois. | Four feet. I see.
 - . {} Je vous laisse attendre. | I'll leave you to your waiting.
-= medecin {&DOCTEU:=2; xp 230}
+= medecin {&DOCTEU:=2; xp 230; rep EG 15}
 Tu lui montres ta trousse. Il la regarde, puis il te regarde, puis il se tourne vers la Cabine. "Un docteur, mais dehors... Alors, il y en aurait deux ? Ou bien, vous êtes sorti<^e> par-derrière sans que nous vous voyions." Dans le doute, il s'agenouille. Tous les autres l'imitent aussitôt. | You show him your kit. He looks at it, then he looks at you, then he turns toward the Box. "A doctor, but outside... So would there be two of them? Or else you came out the back way without our seeing you." To be on the safe side, he kneels. All the others do the same at once.
 - retour {iq 0} Relevez-vous. Enfin, c'est comme vous voulez. | Get up. Well, it's up to you.
 - . {} Surtout, continuez à respirer. Je reviens. | Just keep breathing. I'll be right back.
@@ -67,7 +67,7 @@ Un certain docteur Octave viendra nous voir samedi. Il paraît qu'il ne soigne p
 - tibere {&TIBERE=1; &CABINE!=2} Votre bedeau, Tibère, mange les repas du Docteur. | Your sexton, Tibère, is eating the Doctor's meals.
 - . {} J'espère qu'il viendra. Bonne attente. | I hope he comes. Happy waiting.
 
-= pose {&SEPT:=2; xp 150}
+= pose {&SEPT:=2; xp 150; rep AB 5}
 Tu demandes si tu peux poser la main sur la Cabine. Derrière ton dos, tu branches deux fils, tu fixes une grille, et on entend un petit clic. Horace ferme les yeux. "J'ai entendu un bruit", murmure-t-il en tremblant. "Un tout petit bruit, à l'intérieur. Il est là. Il a bougé." | You ask if you may lay your hand on the Box. Behind your back you connect two wires, you fasten a grille, and there's a little click. Horace shuts his eyes. "I heard a sound," he murmurs, trembling. "A very small sound, inside. He's there. He moved."
 - . {} [Retourner voir Vasseur.] | [Go back to Vasseur.]
 - . {} Vous devez avoir raison, frère Horace. | You must be right, Brother Horace.
@@ -95,7 +95,7 @@ C'est toujours un mètre vingt, je l'ai encore mesurée cette nuit. Ce que je re
 - . {} On verra ça plus tard. | Later.
 = ouvre
 La serrure cède. A l'intérieur, il y a un balai, un téléphone dont le fil ne mène nulle part, et une odeur de renfermé vieille de cent soixante-quatre ans. Clémence tend sa ficelle d'un mur à l'autre. "Un mètre dix-huit. C'est plus PETIT à l'intérieur !" Elle est ravie, et elle se tourne déjà vers les tentes pour les réveiller. | The lock gives. Inside there's a broom, a telephone whose cord leads nowhere, and a stale smell a hundred and sixty-four years old. Clémence stretches her string from one wall to the other. "Three foot eleven. It's SMALLER on the inside!" She's delighted, and she's already turning toward the tents to wake them up.
-- verite {} Vas-y, dis-leur la vérité. | Go on, tell them the truth.
+- verite {rep EG -20} Vas-y, dis-leur la vérité. | Go on, tell them the truth.
 ~ grand/verite 14 -10 {} Attends. Et si on leur disait plutôt que c'est immense ? | Wait. What if we told them it's enormous instead?
 = verite {&CABINE:=2; xp 380}
 Elle le dit à tout le village, et il se fait un grand silence. Puis frère Horace prend la parole : "C'est plus petit à l'intérieur, et pourtant, il y tient. Le miracle est donc encore plus grand." La moitié du village reste avec lui. L'autre moitié demande à Clémence de lui couper des bouts de ficelle, et partira avec elle. | She tells the whole village, and there's a great silence. Then Brother Horace speaks up: "It's smaller on the inside, and yet he fits. So the miracle is even greater." Half the village stays with him. The other half asks Clémence to cut them lengths of string, and will leave with her.
@@ -108,7 +108,7 @@ Clémence te regarde longtemps. "Immense, hein ?" Elle range sa ficelle dans sa 
 Le crochet casse dans la serrure avec un bruit affreux. Sous les tentes, quelqu'un se réveille, et se met à imiter le bruit. Un autre l'imite aussi, puis tous. Clémence soupire. "Bravo. Maintenant, ils ont un deuxième miracle à fêter." | The pick snaps in the lock with a dreadful noise. In the tents somebody wakes up, and starts imitating the noise. Somebody else imitates him, and then all of them do. Clémence sighs. "Well done. Now they've got a second miracle to celebrate."
 - retour {} Au moins, ils sont contents. | At least they're pleased.
 - . {} On réessaiera plus tard. | We'll try again later.
-= refus {&CABINE:=4; xp 150}
+= refus {&CABINE:=4; xp 150; rep EG 10}
 "Heureux, oui. C'est exactement ce que je leur reproche." Elle reprend sa ficelle, et elle te mesure le tour de la tête. Elle regarde le résultat, puis elle te regarde, mais elle ne fait aucun commentaire. | "Happy, yes. That's exactly what I hold against them." She picks up her string again, and measures you around the head. She looks at the result, then she looks at you, but she makes no comment.
 - refus2 {} Et ça donne combien ? | And what does it come to?
 - . {} Au revoir, Clémence. | Goodbye, Clémence.

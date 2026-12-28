@@ -35,7 +35,7 @@ Je vous écoute, mais faites vite. J'ai un inventaire à finir. | I'm listening.
 - salaire {$PRUD=1} Et ça paie bien, le pillage ? | Does raiding pay well?
 - rendre {$PRUD=3; c>=900} Voilà les neuf cents dollars qu'on vous devait. | Here's the nine hundred dollars you were owed.
 - garder {$PRUD=3; $PRUD:=5; xp 150; karma -10; rep PE -25; rep AB -10} L'abri refuse de payer. [Garder l'argent.] | The Vault refuses to pay. [Keep the money.]
-- garder {$PRUD=2; x(global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19); $PRUD:=5; xp 150} Vous ne serez jamais payés. L'abri a fermé pour de bon. | You'll never be paid. The Vault's closed for good.
+- garder {$PRUD=2; x(global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19); $PRUD:=5; xp 150; rep PE -5} Vous ne serez jamais payés. L'abri a fermé pour de bon. | You'll never be paid. The Vault's closed for good.
 - commande {$RAID=0; x(global_var($CONH) == 1 or global_var($CONA) == 1)} J'ai une commande de Vis-à-Vis. | I've got an order from Loggerheads.
 - poteau {$TROI=1} Je voulais vous parler de l'homme du poteau. | I wanted to talk to you about the man tied to the post.
 - bos {$BOS=1} Vous avez vu les paladins, sur la route ? | Have you seen the paladins?
@@ -48,7 +48,7 @@ Un abri, au nord d'ici. Il commande et nous livrons : un raid à tel endroit, un
 - . {} C'est impressionnant. | Impressive.
 = salaire {$PRUD:=2}
 Quand on nous paie, oui. L'abri qui nous emploie a trois mois de retard, et ça fait neuf cents dollars. Mes hommes parlent de se mettre en grève, et des pillards en grève, c'est très mauvais pour la région : les gens ne sauraient plus à quoi s'attendre. Allez voir la dirigeante, à l'Abri 47. Elle vous écoutera peut-être. | When we get paid, yes. The Vault that hires us is three months behind, and that makes nine hundred dollars. My men are talking about going on strike, and raiders on strike are very bad for the region: people wouldn't know what to expect anymore. Go see the Overseer, in Vault 47. Maybe she'll listen to you.
-- garder {x(global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19); $PRUD:=5; xp 150} L'abri a fermé pour de bon. Vous ne serez jamais payés. | The Vault has closed for good. You'll never be paid.
+- garder {x(global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19); $PRUD:=5; xp 150; rep PE -5} L'abri a fermé pour de bon. Vous ne serez jamais payés. | The Vault has closed for good. You'll never be paid.
 - . {} Je vais plaider votre cause. | I'll plead your case.
 = rendre {caps -900; $PRUD:=4; xp 530; karma 10; rep PE 25}
 Le compte y est. Vous êtes la première personne honnête que je rencontre, et je vous avoue que ça me met très mal à l'aise. Pour vous remercier, je vous laisse choisir notre prochaine catastrophe. Le planning est vide, et c'est la maison qui offre. | It's all there. You're the first honest person I've ever met, and I confess it makes me very uncomfortable. To thank you, I'll let you choose our next disaster. The schedule is empty, and it's on the house.
@@ -118,7 +118,7 @@ Le compte y est, vous pouvez le détacher ! ... Non, attendez, il lui faut un re
 ? {$APPR=3} Le compte y est, vous pouvez le détacher ! ... Non, attendez, il lui faut un reçu. Et que quelqu'un prévienne le père de Colin. Il avait déjà repassé sa chemise propre. | It's all there. Untie him! ... No, wait, he needs a receipt. And tell Colin's father he can change. He'd already ironed his clean shirt.
 - retour {iq 0} Il a eu de la chance que je passe. | He was lucky I came by.
 - . {} Je vais le détacher moi-même, si ça ne vous fait rien. | I'll untie him myself, if it's all the same to you.
-= poteau_nom {$TROI:=3; xp 380; karma -10}
+= poteau_nom {$TROI:=3; xp 380; karma -10; rep PE 5}
 Vous savez LIRE ? Attendez, montrez-moi du doigt... Bon. Je vois ce qui s'est passé : le vrai Morel habite tout en haut d'une côte, et mes hommes se sont arrêtés à la maison d'avant. Vous pouvez détacher celui-là. Colin ! Tu montes chercher l'autre ! | You can READ? Wait, show me with your finger... Right. I see what happened: the real Morel lives at the very top of a hill, and my men stopped at the house before. You can untie this one. Colin! Go up and fetch the other!
 ? {$APPR=3} Vous savez LIRE ? Attendez, montrez-moi du doigt... Bon. Je vois ce qui s'est passé : le vrai Morel habite tout en haut d'une côte, et mes hommes se sont arrêtés à la maison d'avant. Vous pouvez détacher celui-là. Et dites au père de Colin de ne pas ranger son fusil. | You can READ? Wait, show me with your finger... Right. I see what happened: the real Morel lives at the very top of a hill, and my men stopped at the house before. You can untie this one. And tell Colin's father not to put his rifle away.
 - retour {iq 0} Pour celui-ci, au moins, justice est faite. | For this one, at least, justice is done.
@@ -159,7 +159,7 @@ La catastrophe a été livrée à l'heure et à la bonne adresse, et j'ai tampon
 - salaire {$PRUD=1} Et l'abri, il vous paie bien ? | Does the Vault pay you well?
 - rendre {$PRUD=3; c>=900} Voilà les neuf cents dollars qu'on vous devait. | Here's the nine hundred dollars you were owed.
 - garder {$PRUD=3; $PRUD:=5; xp 150; karma -10; rep PE -25; rep AB -10} L'abri refuse de payer. [Garder l'argent.] | The Vault refuses to pay. [Keep the money.]
-- garder {$PRUD=2; x(global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19); $PRUD:=5; xp 150} Vous ne serez jamais payés. L'abri a fermé pour de bon. | You'll never be paid. The Vault has closed for good.
+- garder {$PRUD=2; x(global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19); $PRUD:=5; xp 150; rep PE -5} Vous ne serez jamais payés. L'abri a fermé pour de bon. | You'll never be paid. The Vault has closed for good.
 - annule {$RAID=5; x(global_var($CONH) == 1 or global_var($CONA) == 1); $CONH=1?3; $CONA=1?3} J'avais une commande de Vis-à-Vis. Je suppose que c'est trop tard ? | I had an order from Loggerheads. I suppose it's too late?
 - commande {$RAID!=5; x(global_var($CONH) == 1 or global_var($CONA) == 1)} J'ai une autre commande de Vis-à-Vis. | I've got another order from Loggerheads.
 - poteau {$TROI=1} Je voulais vous parler de l'homme du poteau. | I wanted to talk to you about the man tied to the post.
@@ -238,10 +238,10 @@ Sidonie ? Mais c'est elle qui tient le registre des morts ! Savez-vous combien d
 - sid_du {$PRUD=4} Je vous ai rapporté neuf cents dollars. L'armure, vous pouvez me l'offrir. | I brought you nine hundred dollars. You can throw in the armor.
 ~ sid_du/sid_non 15 -20 {$PRUD=2} L'abri vous doit trois mois, et vous, vous les lui devez à elle. On est quittes. | The Vault owes you three months, and you owe them to her. Let's call it even.
 - . {} Je vais y réfléchir. | I'll think it over.
-= sid_paie {&SIDONI:=3; xp 230}
+= sid_paie {&SIDONI:=3; xp 230; rep PE 5}
 Le compte y est. Elle remplit un certificat, elle le tamponne, et elle s'arrête au moment de le donner. "Dites-lui que je le savais, pour les trois. Je l'entends la nuit, ma tente est à côté. J'aurais dû lui acheter un carnet plus épais." Elle referme la caisse. "Et dites-lui que non, pour le café. Mais qu'elle peut continuer à demander." | It's all there. She fills out a certificate, stamps it, and stops just as she's about to hand it over. "Tell her I knew about the three of them. I hear her at night, my tent is next to hers. I should have bought her a thicker book." She closes the cash box. "And tell her no, for the coffee. But she can keep on asking."
 - . {iq 0} Je le lui dirai. | I'll tell her.
-= sid_du {&SIDONI:=3; xp 300}
+= sid_du {&SIDONI:=3; xp 300; rep PE 5}
 Elle fait le calcul sur son carnet, elle le refait à l'envers, et elle tombe deux fois sur zéro. "C'est exact. Je déteste quand c'est exact." Elle signe le certificat. Dans la case "observations", elle écrit "bonne", elle barre, et elle écrit "la meilleure". Puis elle plie la feuille très vite. | She does the math in her book, does it again backward, and gets zero both times. "That's correct. I hate it when it's correct." She signs the certificate. In the box for "remarks," she writes "good," crosses it out, and writes "the best." Then she folds the sheet very quickly.
 - . {iq 0} [Prendre la feuille.] | [Take the sheet.]
 = sid_non

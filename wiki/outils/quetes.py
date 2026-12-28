@@ -135,7 +135,7 @@ q('689','Les brochettes de Paulin','Paulin, le cuisinier (niveau 3)',[
   ('Faire livrer Bertille, si elle ne cuisine plus de morts : « Quarante-trois repas, livrés sous l\'usine. Ca t\'intéresse ? »','250 $, 340 XP'),
   ('« Voilà trois brochettes. [Ne pas lui dire qui il y a dedans.] »','200 $, 300 XP, karma -40')])
 q('690','Le journal de Bonne-Entente','Auguste, archiviste (niveau 2)',[
- ('Demande-lui : « En délibérant tout seul, vous n\'avez jamais eu un doute sur un dossier ? », puis « Je peux aller voir sur place, si vous voulez. »',['BOAUGUS']),
+ ('Demande-lui : « Un dossier vous a déjà fait douter ? », puis « Je peux aller voir sur place, si vous voulez. »',['BOAUGUS']),
  ('Le journal est chez Moïse, le dernier habitant de Bonne-Entente. Il le donne contre 300 $, une promesse (vraie, si tu as la clé de sa chambre par Vasseur), ou un appel à ses morts (Discours). Narcisse, au cimetière, le vend 60 $.',['BOMOISE','BONARCI']),
  ('Rapporte-le à Auguste : « J\'ai trouvé le journal de l\'observateur de Bonne-Entente. »',['BOAUGUS'])],
  [('À Auguste','530 XP, karma +20, et la clé du placard de Vasseur'),('À Vasseur, pour 700 $','230 XP, karma -30')])
@@ -167,7 +167,7 @@ q('98','La peinture grise','Bruno (niveau 3)',[
  ('Rapporte ce que tu as trouvé à Bruno.',['BOBRUNO'])],
  [('La poudre grise','200 $, 680 XP, karma -5'),('Le jaune','100 $, 830 XP, karma +5'),('Refaire le joint pour ne plus jamais repeindre (Réparation, très difficile)','1050 XP, karma +10')])
 
-q('90','Le quatrième bouton','une enveloppe grise, sept jours après la fin du programme',[
+q('90','Le quatrième bouton','une enveloppe noire, sept jours après la fin du programme',[
  ('**Attention, énorme révélation : joue cette quête avant de lire la suite.** Dans l\'ascenseur de l\'Abri 47 : « [Le quatrième bouton. Il n\'était pas là hier.] », puis « [Appuyer.] »',['ascenseur']),
  ('**Niveau 4.** Le chef de dortoir, la goule qui brille, a la clé. Elle dort dans la chambre du coin, tout au fond à gauche.',['BOCHEFD']),
  ('**Niveau 5.** Au bout du couloir, derrière la vitre brisée, un seul pupitre est allumé. Reprends « Le dernier. Il porte ton nom. » Une mauvaise réponse blesse et bloque jusqu\'au lendemain.',['pupitre']),
@@ -339,9 +339,20 @@ page('relais','Le Relais des Coupe-Route','Loin au sud-est. Onésime, au Tribut,
 q('694','Les caravanes bloquées','Onésime, puis Carmin',[
  ('« Et la Confrérie, elle n\'a pas de quoi se nourrir toute seule ? » Onésime parle des Coupe-Route.',['BOONESI']),
  ('Va au Relais et parle à Carmin.',['BOCARMI']),
- ('**Pour empoisonner le bunker**, Carmin veut une preuve (deux super-armures, ou le poste avancé vidé), puis un poison sans odeur. Corbin le fabrique en une nuit, avec trois queues de radscorpion ; un très bon Docteur peut s\'en passer. Donne la fiole à Carmin.',['BOCARMI','BOCORBI']),
+ ('**Pour faire tomber le bunker**, vois la fiche suivante.',['BOCARMI']),
  ('Reviens voir Onésime. **Si tu as tué Carmin, ses hommes attaquent le Tribut** : reste te battre.',['BOONESI'])],
- [('Tuer Carmin et repousser la vengeance','300 $, 450 XP, karma +15'),('L\'envoyer piller le Péage : « Au nord, des pillards tiennent un péage, et donnent des reçus. » (Troc)','380 + 380 XP, 150 $'),('Faire tomber le bunker avec une brahmine empoisonnée','600 XP, puis 700 $ et une arme, ou 600 $ de Brandt ; karma -40')])
+ [('Tuer Carmin et repousser la vengeance','300 $, 450 XP, karma +15'),('L\'envoyer piller le Péage : « Au nord, des pillards tiennent un péage, et donnent des reçus. » (Troc)','380 + 380 XP, 150 $')])
+q('chute','La chute du bunker','Carmin, au Relais',[
+ ('Carmin veut une preuve : deux super-armures, ou le poste avancé vidé. Puis un poison sans odeur : Corbin le fabrique en une nuit, avec trois queues de radscorpion (un très bon Docteur s\'en passe).',['BOCARMI','BOCORBI']),
+ ('Onésime accepte la bête : 200 $, un service rendu, ou un jet (Discours, Docteur).',['BOONESI']),
+ ('**Lambert goûte la viande avant les autres.** Convaincs-le (Docteur ou Discours, difficiles), ou fais écrire un certificat par Célestin (200 $, ou Discours). C\'est aussi le moment de tout avouer.',['BOINFIR','BOCELES']),
+ ('Trois jours plus tard, la moitié du bunker est morte. **Guibert** cherche le coupable : Discours, Docteur, le certificat de Lambert, ou une fausse accusation.',['BOINSTR']),
+ ('Trois sabotages, au choix, avant de revenir voir Carmin. **Les tourelles**, avec Gontran (Pièges, ou Discours). **L\'armurerie** : bouche ses serrures (Crochetage, Pièges ou Réparation sur la porte). **La radio**, au dernier niveau (Réparation ou Sciences). Un jet raté se retente le lendemain.',['BOINITI']),
+ ('« C\'est le moment. » Six hommes de Carmin t\'attendent devant le bunker. Nettoie les trois niveaux.',['BOCARMI']),
+ ('Décide du sort de Hautmont.',['BOANCIE']),
+ ('Carmin veut tout garder : Troc, les trois sabotages, ou Hautmont livré te rendent ta part.',['BOCARMI'])],
+ [('Pour toi','environ 4500 XP, 700 $ et une arme ; karma -40 au moins'),('Pour l\'Abri 47','la même chose, et 600 $ de Brandt'),('Ne rien demander à Carmin','1130 XP, karma +10'),('**Tout dire à Lambert**','900 XP, karma +60 ; la Confrérie te remercie, Carmin beaucoup moins')],
+ 'Sans la radio coupée, quatre paladins des Collines Perdues arrivent dans ton dos. Sans l\'armurerie bouchée, les survivants gardent leurs grosses armes.')
 q('97','La troisième colonne','Carmin',[
  ('« Vos deux colonnes, elles tombent toujours juste ? » Il veut l\'itinéraire de Théobald.',['BOCARMI']),
  ('Théobald est au Tribut. Vole-lui la feuille (Vol, difficile), ou préviens-le : « Carmin m\'a envoyé vous la prendre. »',['BOTHEOB']),
@@ -405,32 +416,44 @@ q('446','Les quatre quarts de l\'affiche','Suzon, à Dernier Boulon',[
  ('Le camp apparaît alors sur ta carte. Monsieur Loyal propose des jeux.',['BOLOYAL'])],
  [('**Gagner deux jeux**, puis demander « Les prisonniers. »','1500 XP, karma +40'),('**Le combat** contre toute la troupe','karma pour chaque pillard tué ; libère ensuite chaque prisonnier en lui parlant'),('**Faire sauter le tonneau de poudre**, au bord du camp','1880 XP'),('Prendre la tête de la troupe','karma -300')],
  'Le couteau : vise la corde. Le barillet se joue à la chance. L\'arène est un vrai combat.')
+q('201','La liste de Monsieur Loyal','Monsieur Loyal, une fois dans la troupe',[
+ ('Prends la tête de la troupe (deux jeux gagnés), puis demande : « Vous avez du travail pour moi ? » Les quatre noms viennent dans l\'ordre, et chacun peut être trahi.',['BOLOYAL']),
+ ('**Pipo**, à Neuf-Cents : tue-le, ou rapporte une preuve qu\'il te donne lui-même.',['BOPIPOO']),
+ ('**Blaise**, aux Rivets : enlève-le (Discours, 100 $ ou Discrétion), ou préviens-le et rapporte son bocal (Discours ou Sciences).',['BOBLAIS']),
+ ('**Suzon**, à Dernier Boulon : emmène-la, ou fais-la partir et montre sa pièce à Monsieur Loyal.',['BOSUZON']),
+ ('**Malor**, au Zéro : tue-le, ou fais-le fuir (Discours ou Troc).',['BOMALOR'])],
+ [('**Obéir**','4500 $ et 1950 XP ; karma d\'environ -400'),('**Tricher**','de 1700 à 3400 $, davantage d\'XP ; chacun s\'en sort'),('Finir la liste','1000 $, une armure de combat, 1130 XP')],
+ 'Si tu arrêtes ensuite la troupe, parle à ceux que tu as fait emmener : ils repartent.')
 page('compagnons','Les compagnons','Iris, Sidonie, Blandine et Classeur 9 ont chacun quelque chose à régler. On commence en leur parlant pendant qu\'ils te suivent. La romance ne vient qu\'après l\'amitié, au moins un jour plus tard, et avec une seule personne.')
 q('87','L\'escalier','Iris, quand elle te suit',[
  ('Demande-lui : « Vous êtes ailleurs, depuis ce matin. Qu\'est-ce qu\'il y a ? »',['BOIRIS']),
- ('**Auguste**, aux archives de l\'abri, tient le registre et le tampon. S\'il n\'est plus là, la console de l\'abri garde la même fiche.',['BOAUGUS']),
+ ('**Auguste**, aux archives de l\'abri, tient le registre et le tampon. Il commence par nier : insiste (Discours), vole-lui la fiche (Vol), ou viens avec Iris et 7 en Charisme. S\'il n\'est plus là, la console de l\'abri garde la même fiche.',['BOAUGUS']),
  ('**Moïse**, à Bonne-Entente, se souvient de la dernière arrivée.',['BOMOISE']),
  ('Descends dans la station sous Bonne-Entente : le micro de l\'arbre a tout gardé.',['sous_station']),
- ('Donne-lui la bande, et choisis ce que tu lui dis de son grand-père.',['BOIRIS'])],
+ ('**À la sortie, quatre agents de l\'abri** veulent récupérer la bande. Bats-toi, donne-leur une bande vierge (Vol), prouve que la bande n\'existe plus (Discours, difficile), ou laisse Iris parler à Rolande.',['BORELEV']),
+ ('Dehors, donne la bande à Iris, et choisis ce que tu lui dis de son grand-père.',['BOIRIS'])],
  [('Lui dire la vérité','750 XP, karma +5 ; elle écrit à Auguste'),('Protéger Auguste','750 XP'),('**Romance**, homme ou femme : le lendemain, puis dehors, le soir après neuf heures','450 XP')])
 q('341','Le premier reçu','Sidonie, quand elle te suit',[
  ('« Cette casserole qui sonne quand vous courez, elle vient d\'où ? » Une marque est gravée dessous.',['BOSIDON']),
  ('**Marcel**, au Dernier Verre, reconnaît son ouvrage. S\'il est mort, demande à Gaston.',['BOMARCE','BOGASTO']),
- ('Au Péage, avec elle, il faut creuser sous le parking : de nuit, en rusant (Discours), pour 200 $, ou quand il n\'y a plus personne.',['BOSIDON']),
+ ('Au Péage, avec elle, il faut creuser sous le parking : de nuit et sans bruit (Discrétion), en rusant (Discours), pour 200 $, ou quand il n\'y a plus personne.',['BOSIDON']),
+ ('**Au moindre bruit, ou si tu as payé**, quatre contrôleurs arrivent. Bats-toi, paie 300 $, ou laisse Sidonie leur opposer le règlement (Troc).',['BOINSPE']),
  ('**Anselme**, aux Rivets, donne une tombe au marchand (50 $), ou creusez-la vous-mêmes.',['BOANSEL']),
- ('Emmène Sidonie parler à Marcel, puis reparle-lui.',['BOMARCE','BOSIDON'])],
+ ('Emmène Sidonie parler à Marcel. Si tu te tais, il lève la bouteille : calme-le (Discours), mets-toi entre eux, ou laisse-la répondre.',['BOMARCE','BOSIDON'])],
  [('Sans le carnet, ou avec un reçu bien rempli','1500 XP en tout, karma +15 ; elle ne te prélève plus ses 15 $ par jour'),('**Romance**, avec un homme : le lendemain, puis dehors, le soir après neuf heures','450 XP')])
 q('178','Tac, tac, tac','Blandine, quand elle te suit',[
  ('« Vous vous êtes encore arrêtée, dans la montée. » Il faut d\'abord la convaincre.',['BOBLAND']),
  ('**Solène**, dans l\'abri, ou **Lambert**, au bunker, disent ce qu\'il lui faut. Avec 75 en Docteur, tu peux l\'écouter toi-même.',['BOSOLEN','BOINFIR']),
  ('Il faut une montre qui ne se trompe jamais. À Neuf-Cents, quelqu\'un est très ponctuel ; sinon, Hubert en a une à 500 $.',['BOTICKE','BOHUBER']),
  ('**Hubert** la branche avec une petite cellule à énergie, et il lui faut une nuit. Avec de la Réparation, fais-le toi-même.',['BOHUBER']),
- ('Fais-la opérer par Solène ou Lambert (trois stimpaks, ou un jet de Docteur), ou opère-la toi-même (Docteur, difficile).',['BOSOLEN','BOINFIR'])],
+ ('**Chez Hubert, la montre est volée pendant la nuit.** Aristide et ses hommes sont au bout de la rue : bats-toi, paie 600 $, vole-la, ou parle-lui du temps qui reste. Pendant ce combat, le coeur de Blandine s\'arrête : protège-la.',['BOVOLEU']),
+ ('Fais-la opérer par Solène ou Lambert (trois stimpaks, ou un jet de Docteur), ou opère-la toi-même (Docteur, difficile). Son coeur s\'arrête en pleine opération : garde une petite cellule à énergie ou un super stimpak.',['BOSOLEN','BOINFIR'])],
  [('Son coeur ne s\'arrête plus','de 1050 à 1200 XP ; elle gagne 25 points de vie'),('**Romance**, avec un homme qui lui a dit qu\'il n\'est pas le Docteur : le lendemain, puis dehors, le soir après neuf heures','450 XP')])
 q('287','En retard','Classeur 9, quand il te suit',[
  ('« Vous n\'avez vraiment aucun nom ? A part Neuf ? » Retiens bien ce dont il se souvient.',['BOCLASS']),
  ('L\'écran scellé dans le mur, à l\'étage des dortoirs où on l\'a trouvé, garde la liste du courrier.',['registre4']),
  ('Trois noms : un seul va avec ses souvenirs. Une erreur coûte un jour.',['BOCLASS']),
+ ('Il lui faut une preuve : son badge est resté à l\'étage où tu l\'as trouvé. **L\'Unité 8** le porte, et elle croit être Raymond. Dis-lui son vrai nom (Discours), débranche-la (Réparation), ou bats-toi.',['BOUNITE']),
  ('Emmène-le à **Neuf-Cents**, au Bicentenaire, puis reparle-lui.',['BOGINET','BOCLASS'])],
  [('Il retrouve son nom, et mieux','1800 XP en tout, karma +15')],
  'S\'il a perdu ses souvenirs pendant la réparation, la quête se fait quand même.')

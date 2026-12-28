@@ -353,7 +353,8 @@ On arrive quelque part, on change quelque chose dans la vie des gens, et on s'en
 + suit
 - ami {&AMIRIS=0; $IRIS=3} Vous êtes ailleurs, depuis ce matin. Qu'est-ce qu'il y a ? | You've been somewhere else since this morning. What is it?
 - ami_point {&AMIRIS>=1; &AMIRIS<4} A propos de votre mère... | About your mother...
-- ami_bande {&AMIRIS=4} J'ai retrouvé la voix de votre mère. | I've found your mother's voice.
+- ami_bande {&AMIRIS=4; x(cur_map_index != $M_ST); x(global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 19 or &AGENTS == 1 or &AGENTS == 3)} J'ai retrouvé la voix de votre mère. | I've found your mother's voice.
+- ami_attend {&AMIRIS=4; x(cur_map_index == $M_ST or not (global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 19 or &AGENTS == 1 or &AGENTS == 3))} J'ai retrouvé la voix de votre mère. | I've found your mother's voice.
 - rom {&AMIRIS=5; &ROMIRI=0; &AMOUR=0; x((game_time / 864000) > &AMIJOU)} Le soir, vous attendez toujours que je parle <le premier^la première>. | In the evening, you always wait for me to speak first.
 - rom2 {&ROMIRI=1; x((game_time / 864000) > &AMIJOU); x((game_time_hour >= 2100) or (game_time_hour < 500)); x(elevation(dude_obj) == 0 and cur_map_index != $M_AB and cur_map_index != $M_ST and cur_map_index != $M_F1 and cur_map_index != $M_F2 and cur_map_index != $M_F3)} Il est neuf heures passées, Iris. | It's past nine, Iris.
 - rom3 {&ROMIRI=2; x((game_time / 864000) > &AMIJOU); x((game_time_hour >= 2100) or (game_time_hour < 500)); x(elevation(dude_obj) == 0 and cur_map_index != $M_AB and cur_map_index != $M_ST and cur_map_index != $M_F1 and cur_map_index != $M_F2 and cur_map_index != $M_F3)} Bonne nuit, Iris. | Good night, Iris.
@@ -403,3 +404,6 @@ Au matin, elle a la tête sur ton épaule, et son casque est resté dans le sac.
 = rom3 {x&AMIJOU:=today; heal; fade}
 "Bonne nuit", répond-elle, et elle a toujours l'air aussi étonnée que ça marche. | "Good night," she answers, and she still looks just as surprised that it works.
 - . {iq 0} [Dormir un peu.] | [Get some sleep.]
+= ami_attend
+Elle prend la bande, elle la serre, et elle ne la met pas dans l'appareil. "Pas ici. Pas sous la terre. Et il y a des gens, là-haut : quatre, dont une qui marche comme si elle avait une fiche à la main. L'abri vient reprendre ce qui lui appartient. Sortons d'abord. Je veux l'entendre avec du ciel." | She takes the tape, holds it tight, and doesn't put it in the machine. "Not here. Not underground. And there are people up there: four of them, and one walks as if she had a form in her hand. The Vault is coming to take back what's its own. Let's get out first. I want to hear it with some sky."
+- suit {iq 0} Restez derrière moi. | Stay behind me.

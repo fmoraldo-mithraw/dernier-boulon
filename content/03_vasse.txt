@@ -282,7 +282,7 @@ Elle va fermer la porte. "Cinquante-huit mille rapports envoyés, et pas un seul
 - rendu {take %DOSSIER 1; $DOSSIER!=3?4; caps 600; xp 300} Il vous en coûtera six cents dollars. | It'll cost you six hundred dollars.
 - rendu_g {take %DOSSIER 1; $DOSSIER!=3?4; xp 380; karma 5; rep AB 20} Tenez, reprenez-le. Ils n'ont pas besoin de savoir. | Here, take it back. They don't need to know.
 - retour {} Pas tout de suite. | Not just yet.
-= rendu
+= rendu {rep AB -5}
 Marché conclu. Je sais que Brandt vous en aurait donné quatre cents. Il paie moins parce qu'il ne lit pas, et qu'il ne sait donc jamais ce qu'il achète. | Done. I know Brandt would have given you four hundred for it. He pays less because he doesn't read, so he never knows what he's buying.
 - retour {} Vous, au moins, vous connaissez le prix du silence. | You, at least, know what silence costs.
 - . {} Brandt va être déçu. Tant pis pour lui. | Brandt will be disappointed. Too bad for him.
@@ -312,7 +312,7 @@ Delmas ? Elle est capable d'écrire neuf pages sur un marchand qui balaie son ma
 Deux fois. Il n'y a pas un chiffre utilisable, et pourtant je pourrais vous dire de quel côté il commence à balayer. Elle referme le dossier. "Une observatrice qui s'attache à ses sujets, c'est une perte pour le programme. Partez vite, avant que je ne la remplace par quelqu'un de compétent." | Twice. There isn't one usable figure in them, and yet I could tell you which side he starts sweeping from. She closes the folder. "An observer who grows attached to her subjects is a loss to the Program. Go quickly, before I replace her with somebody competent."
 - divers2 {} On dirait presque que vous l'enviez. | You almost sound like you envy her.
 - . {} Nous partons. | We're going.
-= ferdi {$FERDI:=5; xp 110}
+= ferdi {$FERDI:=5; xp 110; rep AB 10; rep DB -15}
 Je suis au courant, et cela nous arrange : nous n'avons pas besoin de le payer. De plus, il augmente ses prix chaque fois que la vieille dame tousse davantage. De tous nos instruments de mesure, c'est le plus fiable. | I'm aware of it, and it suits us: it means we don't have to pay him. What's more, he raises his prices whenever the old lady coughs harder. Of all our measuring instruments, he's the most reliable.
 - divers2 {} Evidemment. J'aurais dû m'en douter. | Of course. I should have known.
 - divers2 {} La vieille dame, elle, elle paie deux fois. | The old lady is the one who pays twice.

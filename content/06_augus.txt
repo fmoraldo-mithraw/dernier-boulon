@@ -29,18 +29,18 @@ Il tamponne, puis il garde le tampon en l'air. "En cinquante ans, je n'ai jamais
 + accueil,retour
 - delmas {&DELMAS=1; &FINALE>=1; &AUGDEL=0} J'ai lu une note, en bas. Signée E. Delmas, archiviste en chef. | I read a note, down there. Signed E. Delmas, head archivist.
 - enveloppe {&ECFINA=1; &FINALE=0; &COLIS=0} Le siège a répondu. J'ai reçu une enveloppe. | Headquarters has answered. I got an envelope.
-- insp {&INSPEC=0; $PROG<12} Et Vault-Tec ? Ils ne contrôlent jamais ce que vous faites ici ? | And Vault-Tec? Don't they ever check on what you do here?
+- insp {&INSPEC=0; $PROG<12} Et Vault-Tec, ils ne vous contrôlent jamais ? | What about Vault-Tec? Don't they ever inspect you?
 - insp_lire {&INSPEC=1} Relisez-moi ce que doit savoir un inspecteur. | Read me again what an inspector has to know.
 - insp_bilan {&INSPEC=1; &INSPAU=1; &INSBRU=1; &INSCOR=1} L'inspection est terminée. | The inspection is over.
 - insp_rate {&INSPEC=1; &INSERR>=2} Je crois qu'on m'a reconnu<^e>. | I think they saw through me.
 - tampons {x((global_var($IRIS) == 1 and &PARENT == 1) or (&ACCRE == 1 and &LETTRE == 0 and &ORDREC >= 1) or (&SUTAMP == 1 and &RECLAM == 1 and &TAMPON == 0) or global_var($DIVORCE) == 1 or (global_var($PLAN) == 3 and global_var($BOS) == 1 and &SITEOR == 0) or &AMIRIS == 1)} Vous avez bien un tampon officiel, ici ? | You do have an official stamp here, don't you?
 + accueil
-- comite {&INSPEC!=1} Il y a un comité d'éthique, dans cet abri ? | There's an ethics committee in this Vault?
+- comite {&INSPEC!=1; &AMIRIS!=1; $DOSSIER!=1} Il y a un comité d'éthique, dans cet abri ? | There's an ethics committee in this Vault?
 + retour
-- comite {&INSPEC!=1} A quoi sert votre comité d'éthique, au juste ? | What is your ethics committee for, exactly?
+- comite {&INSPEC!=1; &AMIRIS!=1; $DOSSIER!=1} A quoi sert votre comité d'éthique, au juste ? | What is your ethics committee for, exactly?
 + accueil,retour
 - reacteur {&BANAB=1; &TECH=0; $PROG<12} Plus personne ne me parle, dans cet abri. Il me faudrait le réacteur en veille. | Nobody in this Vault will talk to me anymore. I need the reactor on standby.
-- demande {$LOG=0} En délibérant tout seul, vous n'avez jamais eu un doute sur un dossier ? | Deliberating all alone, have you never had doubts about a case?
+- demande {$LOG=0} Un dossier vous a déjà fait douter ? | Has a case ever made you doubt?
 - donne {i%LOG>=1; $LOG<3} J'ai trouvé le journal de l'observateur de Bonne-Entente. | I've found the observer's log from Harmony.
 - rappel {$LOG=1} Où se trouve Bonne-Entente, déjà ? | Where is Harmony, again?
 - cle {$DOSSIER=1; i%CLE=0; i%DOSSIER=0} Il paraît que vous avez la clé de l'armoire des archives. | I hear you have the key to the cabinet in the archives.
@@ -160,7 +160,7 @@ En tout, il y avait quatre sites, et j'ai signé quatre fois "aucun inconvénien
 C'est moi qui devais vérifier. Le règlement dit que le comité approuve l'expérience, puis qu'il contrôle que l'expérience a bien été approuvée. J'ai toujours trouvé que nous avions d'excellents résultats, sur ce point. | I was the one who was supposed to check. The rules say the Committee approves the experiment, then verifies that the experiment has indeed been approved. I always thought our results on that point were excellent.
 - retour {} Cette fois, on va vérifier pour de bon. | This time, we're going to check for real.
 - . {} Je pars chercher vos rapports. | I'm off to get your reports.
-= bilan_ok {give %BILAN 1; $BILAN:=2; xp 900}
+= bilan_ok {give %BILAN 1; $BILAN:=2; xp 900; rep AB 10}
 Il étale les cahiers. "A Dernier Boulon, on leur prend tout, et ils se volent entre eux. A Providence, on leur donne tout, et ils deviennent odieux. A Vis-à-Vis, on les divise, et ils se haïssent. Et à Bonne-Entente..." Il tourne la page, puis il revient en arrière. "C'était le groupe témoin. On ne leur faisait rien du tout, et ils étaient heureux." | He spreads out the notebooks. "In Last Bolt, they have everything taken from them, and they steal from one another. In Providence, they're given everything, and they turn hateful. In Loggerheads, they're divided, and they loathe each other. And in Harmony..." He turns the page, then goes back. "That was the control group. Nothing at all was done to them, and they were happy."
 - bilan2 {} Et c'est pour ça qu'on les a tués ? | And that's why they were killed?
 = bilan2
@@ -252,7 +252,7 @@ Il range le tampon dans son étui, et il n'arrive pas à fermer l'étui. "Elle �
 "J'ai coché 'sans objection'. Je la coche toujours. J'ai lu la page deux le soir, en la classant." Il pose les mains à plat sur la table. "Ensuite, je suis allé lire une histoire à Iris. Ne lui dites rien. Ou dites-lui tout. Je n'ai jamais su laquelle de ces deux cases était la bonne." | "I checked 'no objection.' I always check it. I read page two that evening, as I was filing it." He lays his hands flat on the table. "Then I went and read Iris a story. Don't tell her anything. Or tell her everything. I've never known which of those two boxes was the right one."
 - . {iq 0} Je vais à Bonne-Entente. | I'm going to Harmony.
 + tampons,tampons2
-- claire {&AMIRIS=1} Vous avez tamponné un autre escalier, il y a vingt-quatre ans. Claire Delmas. | You stamped another staircase, twenty-four years ago. Claire Delmas.
+- claire_nie {&AMIRIS=1} Vous avez tamponné un autre escalier, il y a vingt-quatre ans. Claire Delmas. | You stamped another staircase, twenty-four years ago. Claire Delmas.
 - ordre {$PLAN=3; $BOS=1; &SITEOR=0} Pouvez-vous rédiger un ordre de la Confrérie ? Un ordre absurde. | Could you draw up a Brotherhood order? An absurd one.
 - mission {&PARENT=1; $IRIS=1} Votre petite-fille veut sortir, et il suffirait d'un tampon. | Your granddaughter wants to leave, and one stamp would do it.
 - lettre {&ACCRE=1; &LETTRE=0; &ORDREC>=1} Vous sauriez fabriquer une lettre du siège de la Confrérie ? | Would you know how to make up a letter from Brotherhood headquarters?
@@ -331,7 +331,7 @@ Il relit la ligne trois fois, et il passe le doigt sur le cachet. "Cent soixante
 + apres
 - delmas {&DELMAS=1; &FINALE>=1; &AUGDEL=0} J'ai lu une note, en bas. Signée E. Delmas, archiviste en chef. | I read a note, down there. Signed E. Delmas, head archivist.
 - enveloppe {&ECFINA=1; &FINALE=0; &COLIS=0} Le siège a répondu. J'ai reçu une enveloppe. | Headquarters has answered. I got an envelope.
-- insp {&INSPEC=0; $PROG<12} Et Vault-Tec ? Ils ne contrôlent jamais ce que vous faites ici ? | And Vault-Tec? Don't they ever check on what you do here?
+- insp {&INSPEC=0; $PROG<12} Et Vault-Tec, ils ne vous contrôlent jamais ? | What about Vault-Tec? Don't they ever inspect you?
 - insp_lire {&INSPEC=1} Relisez-moi ce que doit savoir un inspecteur. | Read me again what an inspector has to know.
 - insp_bilan {&INSPEC=1; &INSPAU=1; &INSBRU=1; &INSCOR=1} L'inspection est terminée. | The inspection is over.
 - insp_rate {&INSPEC=1; &INSERR>=2} Je crois qu'on m'a reconnu<^e>. | I think they saw through me.
@@ -342,3 +342,12 @@ Il relit la ligne trois fois, et il passe le doigt sur le cachet. "Cent soixante
 "Une demande de relève ? De 2151 ?" Il ouvre le tiroir du bas, il écarte des bonbons, et il en sort une chemise grise. Elle est à la bonne date, et personne ne l'a jamais ouverte. "Mon grand-père avait écrit dessus : 'Rien ne presse.'" Il cherche un stylo, il signe, puis il hésite devant une case. "Le motif... Il n'y a que du règlement, dans la liste. Attendez." Il écrit un seul mot, en s'appliquant, et il le regarde sécher. "Je ne savais pas qu'on avait le droit de le mettre." | "A request for relief? From 2151?" He opens the bottom drawer, pushes some candy aside, and takes out a gray folder. It has the right date, and nobody has ever opened it. "My grandfather wrote on it: 'No hurry.'" He looks for a pen, signs, then hesitates over one of the boxes. "The reason... There's nothing on the list but regulations. Wait." He writes a single word, taking great care, and watches it dry. "I didn't know we were allowed to put that."
 - . {iq 0} [Lire le mot : "Fatigue."] | [Read the word: "Fatigue."]
 - . {iq 0; karma 5} Il y a un deuxième formulaire, dans la chemise. Il est pour vous. | There's a second form in the folder. It's for you.
+= claire_nie
+"Delmas, Claire. Chute, escalier." Il le récite sans regarder le registre, et trop vite. "C'est un dossier clos. Je ne rouvre pas les dossiers clos. Celui-là surtout." Il a posé la main à plat sur un tiroir. | "Delmas, Claire. Fall, stairs." He recites it without looking at the register, and too fast. "It's a closed file. I don't reopen closed files. That one least of all." He's laid his hand flat on a drawer.
+~ claire/claire_non 14 -20 {} Vous le savez par coeur. Vous l'avez donc relu. | You know it by heart. So you've read it again.
+~ claire/claire_non 10 -20 {} [Lui prendre la fiche dans le tiroir, pendant qu'il cherche ses lunettes.] | [Take the file from the drawer while he looks for his glasses.]
+- claire {x(party_member_obj(%IRISPID) != 0); t3>=7} Elle est derrière moi, monsieur. Elle vous écoute respirer. | She's behind me, sir. She's listening to you breathe.
+- . {iq 0} Je reviendrai. | I'll be back.
+= claire_non
+"Clos", répète-t-il. Il range ses lunettes, puis il les ressort, et il ne sait plus pourquoi. "Revenez demain. Demain, je serai peut-être quelqu'un d'autre." | "Closed," he repeats. He puts his glasses away, then takes them out again, and no longer knows why. "Come back tomorrow. Tomorrow I may be somebody else."
+- . {iq 0} A demain, Auguste. | See you tomorrow, Auguste.

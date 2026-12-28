@@ -20,6 +20,17 @@ def shot(nom,carte,niv,x,y,haut):
         for t in range(3): d.ellipse((cx-rx-t-k*.6,cy-ry-t-k*.6,cx+rx+t+k*.6,cy+ry+t+k*.6),outline=c)
     ty=cy-ry-8; d.polygon([(cx-9,ty-20),(cx+9,ty-20),(cx,ty-3)],fill=(255,214,40),outline=(20,20,20)); im.save(OUT+'/'+nom+'.jpg',quality=82,optimize=True); return None
 # Ceux qu'un script pose quand l'histoire le demande ne sont pas sur les cartes : ils viennent des captures des parties d'essai (nom : capture, x, y, hauteur).
+# Ceux qu'un script fait venir : la vue de l'endroit, et leur dessin debout colle dessus (carte, niveau, x, y, dessin, sens).
+POSES={'BORELEV':('BONENT',0,107,113,'nmprmb',2),'BOINSPE':('PEAGE',0,68,112,'hmlthr',2),'BOVOLEU':('NEUFCENT',0,81,104,'hmmetl',2),'BOUNITE':('FOND1',1,109,84,'marobo',2)}
+def pose(nom,carte,niv,x,y,art,sens):
+    import struct
+    d=tempfile.mkdtemp(); src=R+'/work/game/mods/dernier_boulon/art/critters/'+art+'aa.frm'
+    if not os.path.exists(src): subprocess.run([W,'cat',d,'art/critters/'+art+'aa.frm'],stdout=subprocess.DEVNULL); src=d+'/'+art+'aa.frm'
+    b=open(src,'rb').read(); o=struct.unpack('>6I',b[34:58])[sens]+62; w,h=struct.unpack('>HH',b[o:o+4]); px=b[o+12:o+12+w*h]
+    i=Image.frombytes('P',(w,h),px); i.putpalette([min(255,v*4) for v in open(R+'/work/combinaison/color.pal','rb').read()[:768]]); m=Image.frombytes('L',(w,h),bytes(255 if v else 0 for v in px)); z=1.5
+    e=shot(nom,carte,niv,x,y,26)
+    if e: return e
+    f=OUT+'/'+nom+'.jpg'; im=Image.open(f).convert('RGB'); i=i.convert('RGB').resize((int(w*z),int(h*z)),0); im.paste(i,(230-i.width//2,165+6-i.height),m.resize(i.size,0)); im.save(f,quality=85,optimize=True); return None
 CAPTURES={'BOIMPAT':('obst_a/a0',848,250,26),'BOCOMIT':('obst_b/cx',1040,252,26),'sacoche':('obst_b/d1',600,329,8),'coffre_seraphin':('obst_b/e0',662,338,14),'BOSUZON':('kermesse/k2',529,310,26),'BOPIPOO':('kermesse/k6',688,238,26),'BOTABLO':('kermesse/k10',752,382,26),'BOTROMP':('kermesse/k14',911,214,26),'trappe_bonne_entente':('station/trappe',560,292,6)}
 def capture(nom,f,x,y,haut):
     f=R+'/test/vues/'+f+'.jpg'
@@ -37,4 +48,5 @@ if __name__=='__main__':
     vus=set(sys.argv[1:]); todo=[(n,)+v for n,v in list(OBJETS.items())+list(gens.items()) if v[2] and (not vus or n in vus)]
     with cf.ThreadPoolExecutor(8) as ex: pb=[r for r in ex.map(lambda t:shot(*t),todo) if r]
     pb+=[r for r in (capture(n,*v) for n,v in CAPTURES.items() if not vus or n in vus) if r]
+    pb+=[r for r in (pose(n,*v) for n,v in POSES.items() if not vus or n in vus) if r]
     print(len(todo),'images ;',pb)

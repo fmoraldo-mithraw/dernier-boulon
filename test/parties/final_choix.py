@@ -51,6 +51,6 @@ for prog,who in ((12,'Auguste'),(15,'paladin'),(17,'Vasseur'),(16,'Brandt')):
     console(prog); pick('Appeler celui'); check(who in log()[-1500:],'la chaise a '+who); pick('Laisser la chaise'); shot('liv%d'%prog); pick('Remonter'); pick('Bonne'); pick('Vis-'); pick('Providence'); pick('Et toi'); pick('Reprendre'); bye()
 print('=== le sacrifice'); console(12); pick('Envoyer la charge'); pick('Ne pas choisir'); pick('Envoyer la charge'); pick('Vis-'); shot('ch10'); pick('Ne rien'); pick('Bonne'); pick('Vis-'); check('au milieu de la route' in log()[-1500:],'Vis-a-Vis est mort'); pick('Providence'); pick('Et toi'); pick('Reprendre'); bye()
 n=len(log()); go(176,93,100,0); shot('ch11'); print([p for p in folk(0)][:5]); print(log()[n:][:600]); go(177,102,102,0); check(len(folk(0))>5,'Providence vit'); shot('ch12')
-print('=== les colis'); cmd('setg 685 14','sets bofinale 0','sets bocolis_ 0','sets boecfina 1'); go(173,72,103,0); meet('Basile',0); pick('enveloppe grise'); shot('ch13'); pick('Merci, Basile'); bye()
+print('=== les colis'); cmd('setg 685 14','sets bofinale 0','sets bocolis_ 0','sets boecfina 1'); go(173,72,103,0); meet('Basile',0); pick('enveloppe noire'); shot('ch13'); pick('Merci, Basile'); bye()
 cmd('setg 685 12','sets bocolis_ 0','sets borelais 7'); go(174,104,88,0); cmd('tele %d 1'%h(90,109)); meet('Auguste',1); pick('Le si'); check('Carmin' in log()[-1800:],'le sac de Carmin'); shot('ch14'); pick('sac de Carmin'); bye()
 print("ECHECS",FAIL)

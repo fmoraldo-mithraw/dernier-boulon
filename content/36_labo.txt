@@ -22,7 +22,7 @@ La question est : "La gratitude diminue-t-elle quand les dons augmentent ?" Depu
 ? {$MANNE>=3} La question est : "La gratitude diminue-t-elle quand les dons augmentent ?" Pendant vingt ans, on a envoyé à Providence tout ce qu'ils demandaient, et ils n'ont jamais dit merci. Il paraît que les caisses n'arrivent plus, mais la conclusion est déjà tapée. Octave a eu la même idée que moi. Seulement, il l'a eue un mardi, et moi, la veille. | The question is: "Does gratitude decrease as gifts increase?" For twenty years we sent Providence everything it asked for, and they never said thank you. I hear the crates have stopped arriving, but the conclusion is already typed. Octave had the same idea as I did. Only, he had it on a Tuesday, and I had it the day before.
 = lui {&EDMDIT=0?1; &QAGRAT=0?1}
 Il dit que je lui ai volé son idée. Mais nous partageons le même bureau depuis onze ans, et nous étudions le même village, parce que c'est le seul qui ne dise jamais merci ! Forcément, nous finissons par penser la même chose. J'avais bien proposé d'en fabriquer un deuxième, mais on m'a refusé le budget. | He says I stole his idea. But we've shared the same office for eleven years, and we study the same village, because it's the only one that never says thank you! Naturally we end up thinking the same thing. I did suggest making a second one, but I was refused the budget.
-= pour_e
+= pour_e {rep AB 5}
 Enfin quelqu'un de raisonnable ! Je vais l'annoncer tout de suite au comité. Et pour consoler Octave, je lui laisserai le bureau près de la fenêtre. Bien sûr, à cette profondeur, la fenêtre est une affiche, mais il y tient beaucoup. | Somebody reasonable at last! I'm going to tell the Committee right away. And to console Octave, I'll leave him the desk by the window. Of course, at this depth, the window is a poster, but he's very attached to it.
 - double {&LECTEU=1; $FICHE=1} Dites-moi, que fait le docteur Corbin des rapports d'Iris Delmas ? | Tell me, what does Dr. Corbin do with Iris Delmas's reports?
 - . {} Félicitations, docteur. | Congratulations, Doctor.
@@ -38,15 +38,15 @@ Vous tenez la page à l'envers. Non, ne vous excusez pas : le docteur Octave la 
 - retour {} [Retourner la page.] | [Turn the page the right way up.]
 + quoi,lui,lire_non
 - . {} Au revoir, docteur. | Goodbye, Doctor.
-= meme {$LABO:=4; xp 300}
+= meme {$LABO:=4; xp 300; rep AB 15}
 Tu poses les deux brouillons côte à côte. C'est le même texte, mot pour mot, avec les mêmes fautes. Et en bas de chacun, il y a la même note : "D'après une idée du docteur Corbin, 2219." Edmée relit trois fois. "Octave, viens voir ! On nous a volé notre idée, à tous les deux ! Et il l'a fait avant qu'on l'ait eue !" | You lay the two drafts side by side. It's the same text, word for word, with the same mistakes. And at the bottom of each one there's the same note: "From an idea by Dr. Corbin, 2219." Edmée reads it three times. "Octave, come and look! Our idea was stolen, from both of us! And he did it before we'd had it!"
 - retour {iq 0} Bonne chance au docteur Corbin. | Good luck to Dr. Corbin.
 - . {iq 0} [Sortir avant que Corbin n'arrive.] | [Leave before Corbin arrives.]
-= personne
+= personne {rep AB -5}
 "Qui va le lire ? Mais enfin, il y a..." Elle compte sur ses doigts, et elle s'arrête à deux. "Il y a Octave et moi. Et encore, Octave ne lit que son nom." Elle pose le dossier. "Dans ce cas, après nos deux noms, on ajoutera 'et al.'. Ca veut dire 'et les autres'. On aura l'air plus nombreux." | "Who's going to read it? Why, there's..." She counts on her fingers, and stops at two. "There's Octave and me. And even then, Octave only reads his own name." She puts down the folder. "In that case, after our two names, we'll add 'et al.' It means 'and the others.' We'll look like more people."
 - retour {iq 0} Voilà, vous êtes déjà une équipe. | There, you're a team already.
 - . {iq 0} Je peux être un des autres, si ça vous arrange. | I can be one of the others, if it helps.
-= experience
+= experience {rep AB 5; rep PR -5}
 "Vous avez tout coupé ? Sans protocole ? Sans groupe témoin ?" Elle est déjà en train d'écrire. "Les sujets ne disent merci ni quand on leur donne, ni quand on leur reprend. Donc, la gratitude n'existe pas." Elle relève la tête, tout émue. "C'est le premier article de cet abri qui contienne un vrai résultat. C'est zéro, mais il est vrai." | "You cut off everything? Without a protocol? Without a control group?" She is already writing. "The subjects say thank you neither when they're given things nor when things are taken back. Therefore gratitude does not exist." She looks up, quite moved. "It's the first paper in this Vault that contains a real result. The result is zero, but it's real."
 - exp_merci {iq 0} Vous pourriez me dire merci, pour l'exemple. | You could say thank you to me, just to set an example.
 - . {iq 0} N'oubliez pas de me citer dans les remerciements. | Don't forget to mention me in the acknowledgments.
@@ -107,7 +107,7 @@ D'elle ? Cette idée, je l'ai eue un mardi, et devant témoin ! Bon, le témoin,
 - retour {} Une idée, deux témoins, et chacun est celui de l'autre. | One idea, two witnesses, and each is the other's.
 + quoi,elle
 - . {} Au revoir, docteur. | Goodbye, Doctor.
-= pour_o
+= pour_o {rep AB 5}
 Voilà qui est bien parlé. Je vais tout de suite l'annoncer au comité. Et pour consoler le docteur Edmée, je lui laisse la tasse. C'est la mienne, il y a mon nom dessus, mais je suis beau joueur. | Now that's well said. I'm going to tell the Committee right away. And to console Dr. Edmée, I'm leaving her the mug. It's mine, it has my name on it, but I'm a good sport.
 - retour {iq 0} Félicitations, docteur. | Congratulations, Doctor.
 - . {iq 0} Prévenez-la vous-même. Moi, je sors. | You tell her yourself. I'm leaving.

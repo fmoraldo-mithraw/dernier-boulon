@@ -32,6 +32,19 @@ The Contingencies, raiders under contract, hold the road and hand out receipts. 
 | Keep it all: “The Vault refuses to pay. [Keep the money.]” | $900, 150 XP, karma -10 |
 | Let Brandt pay them in bottles of Serenity-7 | 380 XP, karma -10 |
 
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Brandt, head of security : Bottles it is. They were thirsty anyway. | The Tollhouse -25 |
+| Captain Prudence : Here&#x27;s the nine hundred dollars you were owed. | The Tollhouse +25 |
+| Captain Prudence : The Vault refuses to pay. [Keep the money.] | The Tollhouse -25, Vault 47 -10 |
+| Captain Prudence : You&#x27;ll never be paid. The Vault&#x27;s closed for good. | The Tollhouse -5 |
+| Captain Prudence : The Vault has closed for good. You&#x27;ll never be paid. | The Tollhouse -5 |
+| Captain Prudence : You&#x27;ll never be paid. The Vault has closed for good. | The Tollhouse -5 |
+| Carmin, boss of the Roadcutters : It&#x27;s a deal. | The Relay +10, The Tollhouse -10 |
+| Ferréol, three months overdue : Here, take it all. I don&#x27;t want any trouble. | The Tollhouse -15 |
+
 [Back to top](#the-tollhouse)
 
 ## Colin's first holdup
@@ -49,6 +62,14 @@ The Contingencies, raiders under contract, hold the road and hand out receipts. 
 | “[Put your hands up and give him $10.]” | 190 XP, karma +5 |
 | “You know the Brotherhood's recruiting? They supply the armor.” (if Hautmont is looking for a recruit) | 300 XP; also settles the recruit |
 | Steal his gun (Steal, easy) | 230 XP, karma -5 |
+
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Colin, apprentice raider : [Put your hands up and give him $10.] | The Tollhouse +5 |
+| Colin, apprentice raider : [Steal his pistol while he&#x27;s talking.] | The Tollhouse -10 |
+| Colin, apprentice raider : You know the Brotherhood&#x27;s recruiting? They supply the armor. | The Brotherhood +5, The Tollhouse -5 |
 
 [Back to top](#the-tollhouse)
 
@@ -71,6 +92,17 @@ The Contingencies, raiders under contract, hold the road and hand out receipts. 
 | Prove they have the wrong man (Speech): another takes his place | 380 XP, karma -10 |
 | Watch | 110 XP, karma -30 |
 
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Captain Prudence : He has an employer now. Here&#x27;s his advance. [$150] | The Tollhouse +5 |
+| Captain Prudence : Here&#x27;s a hundred and fifty dollars, to pay for his three reminders. | The Tollhouse +10 |
+| Captain Prudence : I read his form. Are you sure you tied up the right man? | The Tollhouse +5 |
+| Captain Prudence : One seat, please. [Stay until morning. $10] | The Tollhouse +5 |
+| Fulbert, three reminders : [Cut the rope while they&#x27;re counting the people in line.] | The Tollhouse -15 |
+| Fulbert, three reminders : [Cut the rope. Nobody&#x27;s watching the line anymore.] | The Tollhouse -15 |
+
 [Back to top](#the-tollhouse)
 
 ## The three signatures
@@ -92,5 +124,18 @@ The Contingencies, raiders under contract, hold the road and hand out receipts. 
 | Three real signatures | 680 XP, karma +10 |
 | Three forged ones, by Célestin, $150 (then a lie, Speech) | 230 XP, karma -10 |
 | She joins you | 380 XP |
+
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Captain Prudence : Here&#x27;s three hundred dollars for the armor. | The Tollhouse +5 |
+| Captain Prudence : I brought you nine hundred dollars. You can throw in the armor. | The Tollhouse +5 |
+| Captain Prudence : The Vault owes you three months, and you owe them to her. Let&#x27;s call it even. | The Tollhouse +5 |
+| Anselme, the gravedigger : I have somebody to bury. His name is Lucien. [$50] | The Rivets +5 |
+| Marcel, retired from the press : He kept your share for you, Marcel. Don&#x27;t spend it like this. | The Rivets +15 |
+| Marcel, retired from the press : [Pick up the pieces.] | The Rivets +15 |
+| Marcel, retired from the press : [Push a chair toward her.] | The Rivets +15 |
+| Sidonie, receipts : The three receipts are signed. Here they are. | The Tollhouse +5 |
 
 [Back to top](#the-tollhouse)

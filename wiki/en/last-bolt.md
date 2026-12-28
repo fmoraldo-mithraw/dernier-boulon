@@ -117,6 +117,13 @@ Last Bolt is south of the Den, and shows on the world map from the start. The Ri
 | “It's a Vault. There are people living in it, and they've been studying you for generations.” | $100, 230 XP, karma +15 |
 | “Just an old storeroom, completely empty. [Lie.]” | $50, 80 XP, karma -10; you must lie to become Vasseur's agent |
 
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+|  : It&#x27;s a Vault. There are people living in it, and they&#x27;ve been studying you for generations. | Last Bolt +15, Vault 47 -15 |
+|  : Just an old storeroom, completely empty. [Lie.] | Last Bolt -10, Vault 47 +10 |
+
 [Back to top](#last-bolt-and-the-rivets)
 
 ## Ferdinand's remedies
@@ -138,6 +145,17 @@ Last Bolt is south of the Den, and shows on the world map from the start. The Ri
 | “We split it fifty-fifty, and I didn't hear a thing.” | $150, 110 XP, karma -20 |
 | Report him to Vasseur: “Ferdinand is selling the remedies you give him.” | 110 XP |
 
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Ferdinand, the trader : Josette is cured. You can pack up your powders. | Last Bolt +10 |
+| Ferdinand, the trader : We split it fifty-fifty, and I didn&#x27;t hear a thing. | Last Bolt -25 |
+| Ferdinand, the trader : What if I told Basile how you make a living off Josette&#x27;s cough? People get hanged for less. | Last Bolt +15 |
+| Ferdinand, the trader : Here&#x27;s a hundred dollars for your trouble. But she doesn&#x27;t pay for anything anymore. | Last Bolt +15 |
+| Ferdinand, the trader : All right then, we split it fifty-fifty. | Last Bolt -25 |
+| Overseer Vasseur : Ferdinand is selling the remedies you give him. | Vault 47 +10, Last Bolt -15 |
+
 [Back to top](#last-bolt-and-the-rivets)
 
 ## Josette's cough
@@ -157,6 +175,13 @@ Last Bolt is south of the Den, and shows on the world map from the start. The Ri
 | How to finish | What you get |
 |---|---|
 | Josette recovers | 260 XP, karma +25 |
+
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+|  : Drink this. It&#x27;s the real remedy, this time. | Last Bolt +15 |
+|  : Drink this, it&#x27;s for your cough. | Last Bolt +15 |
 
 💡 Keep a dose if you also want to treat Lazare or the sick of Providence.
 
@@ -180,6 +205,13 @@ Last Bolt is south of the Den, and shows on the world map from the start. The Ri
 | He reads the nine pages | 750 XP, karma +10 |
 | “Don't say anything. It would ease your mind more than his.” | 230 XP, and the quest ends there |
 
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+|  : There&#x27;s somebody here who&#x27;d like to talk to you. | Last Bolt +10 |
+|  : Iris is here. She brought the nine pages. | Last Bolt +5 |
+
 [Back to top](#last-bolt-and-the-rivets)
 
 ## Anselme's dead
@@ -201,6 +233,18 @@ Last Bolt is south of the Den, and shows on the world map from the start. The Ri
 | Talk her into serving rat (Speech) | 450 XP, karma +20 |
 | “Give me three hundred dollars, and I didn't see a thing.” | $300, 150 XP, karma -30 |
 
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Anselme, the gravedigger : I found your dead. At Bertille&#x27;s. On a stick. | The Rivets +15 |
+| Anselme, the gravedigger : Your dead are at Bertille&#x27;s. On a stick. | The Rivets +15 |
+| Bertille, iguana-on-a-stick : Tribute can deliver you twenty geckos a month, for some nails and a chair. | The Rivets +15, Tribute +15 |
+| Bertille, iguana-on-a-stick : Give me three hundred dollars, and I didn&#x27;t see a thing. | The Rivets -25 |
+| Bertille, iguana-on-a-stick : What about serving rat? It&#x27;s free, and it&#x27;s got no next of kin. | The Rivets +10 |
+| Bertille, iguana-on-a-stick : The factory&#x27;s full of rats. They&#x27;re free, and they&#x27;ve got no next of kin. | The Rivets +10 |
+| Bertille, iguana-on-a-stick : The factory&#x27;s full of dead rats. They&#x27;re free, and they&#x27;ve got no next of kin left. | The Rivets +10 |
+
 [Back to top](#last-bolt-and-the-rivets)
 
 ## Blaise, the ghoul
@@ -219,6 +263,19 @@ Last Bolt is south of the Den, and shows on the world map from the start. The Ri
 | “It's because you glow at night.”, then to Simone: “In the Den, people would pay to have a street with lighting.” | he becomes the street lamp: $100, 380 XP, karma +20 |
 | “Your customers are still alive, in Nine Hundred.” (if you know about the ghouls of Nine Hundred) | he goes to join them: 380 XP, karma +10 |
 | “They're paying me to make you leave. Pack your suitcase.” | $100, 150 XP, karma -20 |
+
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Simone, the neighbor : In the Den, people would pay to have a street with lighting. | The Rivets +15 |
+| Blaise, a ghoul : Your customers are still alive, in Nine Hundred. | Nine Hundred +10 |
+| Blaise, a ghoul : They&#x27;re paying me to make you leave. Pack your suitcase. | The Rivets +5, Nine Hundred -15 |
+| Blaise, a ghoul : Your customers are still alive. In Nine Hundred, behind the mountain. | Nine Hundred +10 |
+| Blaise, a ghoul : A star. You&#x27;ll be above everybody else, every night. | Nine Hundred -15 |
+| Blaise, a ghoul : A star. Here&#x27;s a hundred dollars in advance. | Nine Hundred -15 |
+| Blaise, a ghoul : [Slip a sack over his head, from behind.] | Nine Hundred -15 |
+| Blaise, a ghoul : They&#x27;re looking for a lantern. With a hook. | Nine Hundred +10 |
 
 [Back to top](#last-bolt-and-the-rivets)
 
@@ -241,6 +298,16 @@ Last Bolt is south of the Den, and shows on the world map from the start. The Ri
 | “I know some empty beds, and nobody screams there.” (if the bunker needs a recruit) | 450 XP, karma +10; also settles the Brotherhood's recruit |
 | “Wait. At the factory, somebody always ends up screaming.” | 80 XP |
 
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Clovis, in the tent : I know some empty beds, and nobody screams there. | The Brotherhood +10 |
+| Clovis, in the tent : I saw an empty shack, the last one on the left. Move in. | The Rivets +5 |
+| Clovis, in the tent : I could put in a word for you with the factory boss. | The Rivets +10 |
+| Clovis, in the tent : The press has a safety catch, and Odile&#x27;s hiring. | The Rivets +10 |
+| Clovis, in the tent : Wait. At the factory, somebody always ends up screaming. | The Rivets -10 |
+
 [Back to top](#last-bolt-and-the-rivets)
 
 ## Rosalie's water
@@ -259,5 +326,13 @@ Last Bolt is south of the Den, and shows on the world map from the start. The Ri
 | Fix the pump yourself, or send Hubert, from Nine Hundred: “The pump in the Rivets has broken down, and they're out of water.” | 300 XP, karma +10 with Hubert |
 | Become her partner for $100, and come back the next day | your share: $250, 150 XP, karma -10 |
 | “And the factory, does it let you sell the street's water?” (Barter) | Odile takes half: 230 XP |
+
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Hubert, repairman : The pump in the Rivets has broken down, and they&#x27;re out of water. | The Rivets +10 |
+| Rosalie, a dollar a bucket : And the factory, does it let you sell the street&#x27;s water? | The Rivets +5 |
+| Rosalie, a dollar a bucket : [Take your cut.] | The Rivets -15 |
 
 [Back to top](#last-bolt-and-the-rivets)

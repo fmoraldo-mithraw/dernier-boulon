@@ -37,6 +37,20 @@ Tribute is the village on the surface. The bunker is underneath. The armored pat
 | All three items | $300, 750 XP and a gift for each one, then 1130 XP |
 | <b>The other way</b>, the old trial: the chest in the last house of Harmony (code <b>61</b>, the number of graves), then Ginette, in Nine Hundred, then the failed candidates outside the door | 450 + 900 + 600 XP |
 
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Initiate Gontran : Everything is back where it belongs. All three. | The Brotherhood +15 |
+| Initiate Gontran : Here is your disk. | The Brotherhood +15 |
+| Initiate Gontran : Then that makes three. | The Brotherhood +15 |
+| Initiate Gontran : That was the last one. | The Brotherhood +15 |
+| Ginette, owner of the Bicentennial : Hubert pressed a copy for you. You get to keep your Saturdays. | Nine Hundred +15 |
+| Ginette, owner of the Bicentennial : [Drink.] | Nine Hundred +10 |
+| Ginette, owner of the Bicentennial : Mister Pradel? Miss Violette is waiting for you. And it isn&#x27;t Saturday. | Nine Hundred +10 |
+| Ginette, owner of the Bicentennial : [Look him in the eye and stay perfectly still until he blinks.] | Nine Hundred +10 |
+| Ginette, owner of the Bicentennial : [Switch the two glasses while everybody is holding their breath.] | Nine Hundred +10 |
+
 💡 The last survivor of each post carries the key to the chest. Killing Carmin counts as one of the three.
 
 [Back to top](#the-brotherhood-bunker-and-tribute)
@@ -66,6 +80,20 @@ Tribute is the village on the surface. The bunker is underneath. The armored pat
 | Bring him the Council's vote: no more breaking down doors | 900 XP, karma +25 |
 | Storm the Vault, once everything is ready | $1500, a suit of armor, karma -100 |
 
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Paladin Durance, Brotherhood of Steel : I have something better than the address: here&#x27;s their Listening Core. | The Brotherhood +25, Vault 47 -25 |
+| Paladin Durance, Brotherhood of Steel : Under the Last Bolt plant. After you. [Betray them.] | The Brotherhood -50, Vault 47 +30 |
+| Paladin Durance, Brotherhood of Steel : The Vault is under Harmony. Dig deep. [Lie.] | Vault 47 +20, The Brotherhood -10 |
+| Paladin Durance, Brotherhood of Steel : [Tamper with their detector: it will point to Harmony.] | Vault 47 +20, The Brotherhood -10 |
+| Paladin Durance, Brotherhood of Steel : I have something better: a Vault-Tec crate, still sealed. | Vault 47 +20, The Brotherhood -10 |
+| Paladin Durance, Brotherhood of Steel : The Council has voted: we don&#x27;t break down other people&#x27;s doors anymore. | Vault 47 +20 |
+| Paladin Durance, Brotherhood of Steel : Certain. Where do I pick up my armor? | The Brotherhood +30, Vault 47 -50 |
+| Paladin Durance, Brotherhood of Steel : Go ahead. And start by inviting them to leave. | The Brotherhood +30, Vault 47 -50 |
+| Paladin Durance, Brotherhood of Steel : I bring an order from the Council: we don&#x27;t break down other people&#x27;s doors anymore. | Vault 47 +20 |
+
 [Back to top](#the-brotherhood-bunker-and-tribute)
 
 ## The Doors and the Windows
@@ -91,6 +119,16 @@ Tribute is the village on the surface. The bunker is underneath. The armored pat
 | <b>The Windows</b>: open up (with Ysolde or Mélisande) | 1130 XP, karma +30 |
 | <b>The Doors</b>: lock down (with Aldric or Berthe) | $600, 900 XP, karma -25 |
 
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Elder Hautmont : I&#x27;ve got my four votes. | The Brotherhood +20 |
+| Elder Hautmont : I have three, and Aldric is one of them. You said he counts double. | The Brotherhood +20 |
+| Elder Hautmont : I have a letter from Lost Hills. [Hand him Auguste&#x27;s forged letter.] | The Brotherhood -15 |
+| Elder Hautmont : Open up. Out there, people are short of everything you keep in here. | The Brotherhood +20, Tribute +15 |
+| Elder Hautmont : Close it. Your door is the only thing in this valley still standing. | The Brotherhood +20, Tribute -25 |
+
 [Back to top](#the-brotherhood-bunker-and-tribute)
 
 ## Relic 213
@@ -109,6 +147,13 @@ Tribute is the village on the surface. The bunker is underneath. The armored pat
 | Return it to Mélisande | $250, 380 XP |
 | “Keep it. But remember to open a window.” | 380 XP, karma +10 |
 
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Scribe Mélisande, archivist : I found your number 213. [Give back the toaster.] | The Brotherhood +15 |
+| Initiate Colas : Keep it. But remember to open a window. | The Brotherhood +5 |
+
 [Back to top](#the-brotherhood-bunker-and-tribute)
 
 ## A recruit
@@ -126,6 +171,13 @@ Tribute is the village on the surface. The bunker is underneath. The armored pat
 | How to finish | What you get |
 |---|---|
 | One recruit | $300, ammunition, 450 XP |
+
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Colin, apprentice raider : You know the Brotherhood&#x27;s recruiting? They supply the armor. | The Brotherhood +5, The Tollhouse -5 |
+| Clovis, in the tent : I know some empty beds, and nobody screams there. | The Brotherhood +10 |
 
 [Back to top](#the-brotherhood-bunker-and-tribute)
 
@@ -147,6 +199,16 @@ Tribute is the village on the surface. The bunker is underneath. The armored pat
 | Make the Council vote again: “[Slip behind Taillefer's chair, and speak for him.]” (Sneak) | 600 XP, karma +15 |
 | Sell the story to Vasseur | $600, 300 XP, karma -10 |
 
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Overseer Vasseur : Men in black armor burned a brother from the Brotherhood. | Vault 47 +10, The Brotherhood -10 |
+| Elder Hautmont : [Slip behind Taillefer&#x27;s chair, and speak for him.] | The Brotherhood +15 |
+| Brother Lambert, medic : A nurse from the Vault sends you this. A thin layer, morning and night. | The Brotherhood +15 |
+| Brother Lambert, medic : That&#x27;s a plasma burn. Give me a clean blade and some water. [Treat him.] | The Brotherhood +15 |
+| Brother Lambert, medic : [Give a super stimpak for Brother Josse.] | The Brotherhood +15 |
+
 [Back to top](#the-brotherhood-bunker-and-tribute)
 
 ## The missing patrol
@@ -166,6 +228,19 @@ Tribute is the village on the surface. The bunker is underneath. The armored pat
 |---|---|
 | Bring him back | $500, two super stimpaks, 680 XP, karma +10; +530 XP if you cured him |
 | Leave him there | 380 XP, karma -5, then $200 and 380 XP |
+
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Elder Hautmont : I brought back one of your brothers. | The Brotherhood +25 |
+| Elder Hautmont : Your patrol is dead. All three of them. | The Brotherhood +10 |
+| Brother Anselin : Hautmont sent me. He&#x27;s kept your plate. | The Brotherhood +5 |
+| Brother Anselin : Come on, Brother Anselin. I&#x27;m taking you back to your bunker. | The Brotherhood +5 |
+| Brother Anselin : Come on. We&#x27;re going home. | The Brotherhood +5 |
+| Brother Anselin : [Take his weapon and set it down out of his reach.] Stay where you are. Listen to the end. | The Brotherhood -5 |
+| Brother Anselin : [Take his weapon.] Stay where you are. Listen to the end. | The Brotherhood -5 |
+| Brother Anselin : Come on. I&#x27;m taking you back to your bunker. | The Brotherhood +5 |
 
 💡 Bringing him back untreated has consequences, a few days later.
 
@@ -188,6 +263,16 @@ Tribute is the village on the surface. The bunker is underneath. The armored pat
 | Send it to teach school in Loggerheads (Speech, or if the bunker is open) | 900 XP, karma +10 |
 | “What if the pupils came here, at night?” | 680 XP |
 
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Scribe Mélisande, archivist : Then write it down in the register of births. | The Brotherhood +10, The Odds +10, The Evens +10 |
+| Scribe Mélisande, archivist : The Council opened the window. Let something through. | The Brotherhood +10, The Odds +10, The Evens +10 |
+| Scribe Mélisande, archivist : What if the pupils came here, at night? | The Brotherhood +15 |
+| Relic 214 : Yes. All twenty-eight. On October 23. | The Brotherhood +5 |
+| Relic 214 : No. One of them has the flu. | The Brotherhood +5 |
+
 💡 One wrong answer and you stand in the corner until the next day. Passing the exam is worth 750 XP.
 
 [Back to top](#the-brotherhood-bunker-and-tribute)
@@ -208,5 +293,14 @@ Tribute is the village on the surface. The bunker is underneath. The armored pat
 | Bring back the brahmin | 680 XP, karma +10 |
 | Ten gecko pelts | 380 XP, karma +10 |
 | Talk Berthe into entering one that doesn't exist (Barter) | 230 XP |
+
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Elder Hautmont : Open up. Out there, people are short of everything you keep in here. | The Brotherhood +20, Tribute +15 |
+| Knight Berthe, quartermaster : The village&#x27;s tribute will be one brahmin short on Monday. | Tribute +10, The Brotherhood -5 |
+| Onésime, elder of Tribute : Here she is. She walked the whole way without complaining. | Tribute +15 |
+| Onésime, elder of Tribute : As it happens I&#x27;ve got ten gecko pelts. Here they are. | Tribute +10 |
 
 [Back to top](#the-brotherhood-bunker-and-tribute)

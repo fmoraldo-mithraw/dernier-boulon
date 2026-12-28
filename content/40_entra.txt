@@ -1,5 +1,7 @@
 @ BOINSTR | Chevalier Guibert, instructeur | Knight Guibert, drill instructor | Recrues ! Ceci n'est PAS un exercice ! Enfin ! | Recruits! This is NOT a drill! At last! | fort | Chevalier Guibert | Knight Guibert
 ! Un chevalier en armure de combat, les mains dans le dos. Il compte à voix basse les coups que donnent ses recrues, et il se trompe exprès pour qu'elles recommencent. | A knight in combat armor, hands behind his back. He counts the recruits' blows under his breath, and miscounts on purpose so they start over.
+* enquete {&CHUTE=3}
+* apres {&CHUTE=4}
 * fini {&ENTRA>=2}
 * retour {met}
 * accueil
@@ -59,6 +61,39 @@ Il te regarde les pieds. Il regarde toujours les pieds des gens, et tu comprends
 = ton_salut
 Sa main fait un tout petit mouvement, comme pour arranger la veste du mannequin, mais il ne finit pas son geste. "Repos", dit-il. Tu ne sais pas très bien à qui il parle. | His hand makes a very small movement, as if to straighten the dummy's jacket, but he doesn't finish the gesture. "At ease," he says. You don't really know who he's talking to.
 - retour {} Il a l'air solide, votre mannequin. | He looks sturdy, that dummy of yours.
+= enquete
+Il est assis au milieu des tapis, tout seul, et il ouvre une boîte de conserve avec son couteau. "Treize. J'ai compté deux fois. Ils ont mangé lundi, et moi, je mange dans des boîtes depuis 2211, parce que je n'ai jamais fait confiance à un cuisinier." Il pose le couteau à plat, la pointe vers toi. "Dans tout le bunker, il n'y a qu'une seule personne qui n'est pas d'ici. Alors parlez, civil. Et tenez-vous droit<^e>." | He's sitting alone in the middle of the mats, opening a can with his knife. "Thirteen. I counted twice. They ate on Monday, and I've been eating out of cans since 2211, because I never trusted a cook." He lays the knife flat, its point toward you. "In this whole bunker, there's only one person who isn't from here. So talk, civilian. And stand up straight."
+~ enq_ok/enq_non 14 -30 {} Je suis arrivé<^e> ce matin. Si c'était moi, je serais loin. | I got here this morning. If it were me, I'd be far away.
+~ enq_ok/enq_non 7 -20 {} [Examiner un des morts.] Langue noire, mâchoire serrée. C'est du botulisme. Une boîte bombée, à la cuisine. | [Examine one of the dead.] Black tongue, clenched jaw. It's botulism. A bulging can, in the kitchen.
+- enq_faux {&CHUCER=2} Le frère Lambert a signé, sur la foi d'un certificat. Lisez son registre. | Brother Lambert signed, on the strength of a certificate. Read his register.
+- enq_berthe {} Et la chevalière Berthe ? Elle compte tout ce qui entre, et elle est vivante. | What about Knight Berthe? She counts everything that comes in, and she's alive.
+- enq_moi {} C'était moi. | It was me.
+- . {iq 0} Laissez-moi un moment. | Give me a moment.
+= enq_non
+"Vous avez cligné des yeux", dit-il. "Mes recrues clignaient des yeux, avant de mentir. Elles ne le feront plus." Il mange une cuillerée, sans te lâcher du regard. "Vous ne touchez à rien, et vous revenez demain. Je veux entendre la même histoire deux fois." | "You blinked," he says. "My recruits used to blink before they lied. They won't be doing that anymore." He eats a spoonful without taking his eyes off you. "You don't touch anything, and you come back tomorrow. I want to hear the same story twice."
+- . {iq 0} Ce sera la même. | It'll be the same one.
+= enq_ok {&CHUTE:=4; xp 600}
+Il réfléchit, et il repousse la boîte, à moitié pleine. "Alors c'est personne", dit-il. "Trente ans que j'attends l'ennemi, et il passe par la cuisine." Il se remet debout, et sa voix redevient celle d'un sergent. "Restez, si vous voulez être utile. On manque de bras. On manque surtout de gens qui respirent." | He thinks it over, and pushes away the can, half full. "Then it's nobody," he says. "Thirty years I've been waiting for the enemy, and it comes in through the kitchen." He gets to his feet, and his voice turns back into a sergeant's. "Stay, if you want to make yourself useful. We're short of hands. Mostly, we're short of people who are breathing."
+- . {iq 0} Je vais voir ce que je peux faire. | I'll see what I can do.
+= enq_faux {&CHUTE:=4; xp 450; karma -15}
+Il lit le registre, la page du dimanche, avec le doigt. "Docteur Célestin. Vis-à-Vis." Il referme. "Lambert m'a soigné une cheville, une fois. Il s'est trompé de cheville." Il ne dit plus rien pendant longtemps. "On ne fait pas de procès à un mort. Il l'a mangée aussi, sa signature." | He reads the register, Sunday's page, following with his finger. "Doctor Célestin. Loggerheads." He closes it. "Lambert treated my ankle once. He got the wrong ankle." He says nothing for a long time. "You don't put a dead man on trial. He ate it too, that signature of his."
+- . {iq 0} Il voulait bien faire. | He meant well.
+= enq_berthe
+"Berthe." Il regarde vers l'armurerie, et sa main se ferme. "Elle a compté chaque boulon de ce bunker pendant trente ans. Elle s'endort en comptant." Il se lève lentement. "Mais elle a compté la viande, lundi, et elle n'en a pas mangé. Si vous me dites que c'est elle, je vais y aller. Je n'ai pas de cellule, civil. J'ai seulement un pistolet." | "Berthe." He looks toward the armory, and his hand closes. "She's counted every bolt in this bunker for thirty years. She falls asleep counting." He gets up slowly. "But she counted the meat on Monday, and she didn't eat any. If you tell me it was her, I'm going to go over there. I don't have a cell, civilian. I only have a pistol."
+- enq_berthe2 {} C'est elle. | It was her.
+- enquete {iq 0} Attendez. Je me trompe peut-être. | Wait. I might be wrong.
+= enq_berthe2 {&CHUACC:=1; &CHUTE:=4; xp 300; karma -80}
+Il traverse le couloir, et tu l'entends poser une question. Tu entends Berthe répondre par un chiffre. Puis il y a un seul coup de feu. Quand il revient, il a l'air d'avoir cent ans. "Elle a dit que le compte était bon", dit-il. "Elle n'a rien dit d'autre." | He crosses the corridor, and you hear him ask a question. You hear Berthe answer with a number. Then there's a single shot. When he comes back, he looks a hundred years old. "She said the count was right," he says. "She didn't say anything else."
+- . {iq 0} [Ne pas répondre.] | [Don't answer.]
+= enq_moi
+Il hoche la tête, comme si tu venais de lui rendre un service. "Bien. Voilà quelqu'un qui se tient droit." Il ramasse son arme, sans se presser. "Je vais compter jusqu'à trois. La dernière fois, je n'ai pas eu le temps de finir." | He nods, as if you'd just done him a favor. "Good. There's somebody who stands up straight." He picks up his weapon, in no hurry. "I'm going to count to three. Last time, I didn't get to finish."
+- . {&CHUTE:=5; m7:=1; fight; rep CO -50} Un. [Te battre, sans renforts.] | One. [Fight, with no backup.]
+- enquete {iq 0} Je voulais voir si vous m'écoutiez. | I wanted to see if you were listening.
+= apres
+"Une, deux. Une, deux." Il n'y a plus personne en face de lui. "Ne vous arrêtez pas pour moi, civil. Il faut bien que quelqu'un garde la cadence." | "One, two. One, two." There's nobody in front of him anymore. "Don't stop on my account, civilian. Somebody has to keep time."
+? {&CHUACC=1} "Vingt-neuf ans", dit-il sans te regarder. "Elle me gardait les boîtes de pêches." | "Twenty-nine years," he says without looking at you. "She used to save me the canned peaches."
+- . {iq 0} Reposez-vous, chevalier. | Get some rest, Knight.
+- enq_moi {iq 0} C'était moi, Guibert. | It was me, Guibert.
 @ BORECRU | Recrue à l'entraînement | Recruit in training | Chevalier ! Il rend les coups ! | Knight! It's hitting back! | fort | Recrue | Recruit
 ! Une recrue en armure de combat. Elle frappe le vide avec beaucoup d'application, et le vide encaisse bien. | A recruit in combat armor, punching thin air with great care. The air takes it well.
 * accueil

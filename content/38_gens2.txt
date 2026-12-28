@@ -121,11 +121,11 @@ Il tient toujours debout. On le recale tous les matins, avec un bâton dans le d
 - famille {&TROIS=1; &FOSSO=1; &FOSSO:=2; &TROIS:=3; xp 450; karma 20; rep NY 15} Quelqu'un de la famille est venu chercher le numéro 3. | Somebody from the family has come for number 3.
 - laisse {&TROIS=1; $FILA!=5; &TROIS:=4; xp 80} Laissez-le où il est. Il attend mieux que vous tous. | Leave him where he is. He waits better than any of you.
 - . {} Je n'ai rien vu. | I didn't see a thing.
-= dire
+= dire {rep NY 10; rep PR 5}
 "Vous n'allez pas faire ça..." Il te regarde, et il soupire. "Bon. Le petit est gentil, au moins. Il dit bonjour. Je vais juste l'entendre dire bonjour pendant soixante ans." Il se tourne vers le numéro 3 et lui remet son chapeau bien droit. "Désolé, mon vieux. On aura tenu quatre jours." | "You're not going to do that..." He looks at you, and he sighs. "Fine. The boy's nice, at least. He says good morning. I'll just be hearing him say good morning for sixty years." He turns to number 3 and sets his hat straight. "Sorry, old man. We made it four days."
 - retour {iq 0} C'est la règle. | Rules are rules.
 - . {} [Aller voir Dame Charité sans se retourner.] | [Go to Sister Charity without looking back.]
-= nuit {&TROIS:=3; xp 300}
+= nuit {&TROIS:=3; xp 300; rep NY 15}
 La nuit venue, tu le portes derrière la Réserve. Il ne pèse presque rien. Le matin, la file a avancé d'un pas, et personne ne demande pourquoi. Agathe est numéro 3, maintenant. Elle pleure de joie, mais sans faire de bruit, parce qu'elle a peur qu'on lui dise de sortir du rang. | After dark you carry him behind the storehouse. He weighs almost nothing. In the morning the line has moved up one step, and nobody asks why. Agathe is number 3 now. She's crying for joy, but without making a sound, because she's afraid of being told to step out of line.
 ? {$FILA=5} La nuit venue, tu le portes derrière la Réserve. Il ne pèse presque rien. Le matin, il ne reste plus personne dans la file, pour la première fois depuis onze ans. A l'endroit où il se tenait, quelqu'un a posé son chapeau, pour que la place reste sèche. | After dark you carry him behind the storehouse. He weighs next to nothing. In the morning there's nobody left in the line, for the first time in eleven years. On the spot where he stood somebody has put down a hat, to keep it dry.
 - . {} [Ne rien dire.] | [Say nothing.]
@@ -133,7 +133,7 @@ La nuit venue, tu le portes derrière la Réserve. Il ne pèse presque rien. Le 
 Tu le prends sous les bras, et son chapeau tombe. Toute la file se retourne. Puis, d'un seul coup, tout le monde se met à regarder ailleurs, avec beaucoup d'application. Tu le remets debout, et tu lui rends son chapeau. | You take him under the arms, and his hat falls off. The whole line turns around. Then, all at once, everybody starts looking somewhere else, with great concentration. You stand him back up, and you give him back his hat.
 ? {$FILA=5} Tu le prends sous les bras, et son chapeau tombe. Dans les tentes, des gens lèvent la tête. Puis, d'un seul coup, tout le monde se met à regarder ailleurs, avec beaucoup d'application. Tu le remets debout, et tu lui rends son chapeau. | You take him under the arms, and his hat falls off. In the tents, heads come up. Then, all at once, everybody starts looking somewhere else, with great concentration. You stand him back up, and you give him back his hat.
 - retour {iq 0} [Reculer comme si de rien n'était.] | [Step back as if nothing had happened.]
-= laisse
+= laisse {rep NY -5}
 Ca, c'est vrai. Il ne se plaint pas, il ne tousse pas, et il ne demande jamais l'heure. Hier, Dame Charité l'a même cité en exemple. Alors d'accord, on continue. Si jamais il se met à pleuvoir, je lui prêterai mon parapluie. | That's true. He doesn't complain, he doesn't cough, and he never asks what time it is. Yesterday Sister Charity even held him up as an example. So all right, we'll carry on. If it ever starts to rain, I'll lend him my umbrella.
 - retour {iq 0} C'est un modèle pour tout le monde. | He's an example to us all.
 = fini

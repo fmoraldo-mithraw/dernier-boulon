@@ -12,7 +12,7 @@ Alors, tu as réfléchi à mon affaire ? Soixante et une combinaisons à quarant
 % Tu voulais autre chose ? Vas-y, parle, je creuse mieux quand on me tient compagnie. | Did you want something else? Go on, talk, I dig better when I've got company.
 ? {&TOMBE=4} Tu voulais autre chose ? Vas-y, parle, j'attends que le café soit prêt. | Did you want something else? Go on, talk, I'm waiting for the coffee.
 + accueil,retour
-- journal {$LOG=1; c>=60; caps -60; $HLOG:=1; $LOG:=2; give %LOG 1; m3:=2; &ARDOIS:=1; xp 190} Tu n'aurais pas trouvé un holodisque ? J'en donne 60 $. | You wouldn't have turned up a holodisk? I'll give you $60 for it.
+- journal {$LOG=1; c>=60; caps -60; $HLOG:=1; $LOG:=2; give %LOG 1; m3:=2; &ARDOIS:=1; xp 190; rep BE -10} Tu n'aurais pas trouvé un holodisque ? J'en donne 60 $. | You wouldn't have turned up a holodisk? I'll give you $60 for it.
 - bottes {} Comment est-ce qu'on en vient à faire un métier pareil ? | How does a person end up in this line of work?
 - chasse {&TOMBE=1; &TOMBE:=2; xp 230; karma 10; rep BE 15; vanish1} Pose cette pelle et va-t'en, avant que je me fâche. | Put down that shovel and get out of here, before I get angry.
 - marche {&TOMBE=1; &PELLE=0; $HLOG=0; &PELLE:=1} J'occupe le vieux, toi, tu creuses, et on partage. Ca te va ? | I keep the old man busy, you dig, and we split it. How's that?
@@ -41,7 +41,7 @@ Du café ? J'ai plus de deux mille dollars de toile sous les pieds, et toi, tu v
 = fini
 Ce matin, j'ai posé ma tasse à côté de la sienne, et ça l'a fait sourire. Il m'a donné la chambre du numéro 9. Il paraît que le 9 ronflait, et comme je ronfle aussi, le vieux dit qu'il dort mieux depuis que je suis là. J'ai plus touché aux tombes. | This morning I set my cup down next to his, and that made him smile. He gave me number 9's room. It seems number 9 snored, and since I snore too, the old man says he's been sleeping better since I got here. I haven't touched the graves again.
 ? {&TOMBE=3} J'en ai fait douze, il m'en reste quarante-neuf. Tu pourrais me l'occuper encore, demain ? Tu lui parles de sa femme, il en a pour la journée. Elle, je la garde pour la fin. On peut dire ce qu'on veut, mais moi, j'ai du respect. | I've done twelve of them, I've got forty-nine left. Could you keep him busy for me again tomorrow? You talk to him about his wife, and he's good for the whole day. Her, I'm saving for last. Say what you like, but me, I've got respect.
-- journal {$LOG=1; c>=60; caps -60; $HLOG:=1; $LOG:=2; give %LOG 1; m3:=2; &ARDOIS:=1; xp 190} Tu n'aurais pas trouvé un holodisque ? J'en donne 60 $. | You wouldn't have turned up a holodisk? I'll give you $60 for it.
+- journal {$LOG=1; c>=60; caps -60; $HLOG:=1; $LOG:=2; give %LOG 1; m3:=2; &ARDOIS:=1; xp 190; rep BE -10} Tu n'aurais pas trouvé un holodisque ? J'en donne 60 $. | You wouldn't have turned up a holodisk? I'll give you $60 for it.
 - . {} A demain, Narcisse. | See you tomorrow, Narcisse.
 = rebouche {&TOMBE:=2; xp 300; karma 10; rep BE 15; vanish1}
 Trois nuits de suite, tu rebouches les trous qu'il a creusés dans la journée. Le quatrième matin, Narcisse trouve la terre bien lisse et, posée dessus, une tasse de café qui fume encore. Il croit que ce sont les morts qui l'invitent. Il part en courant, et il laisse derrière lui sa pelle et une de ses bottes. | Three nights in a row, you fill in the holes he dug during the day. On the fourth morning Narcisse finds the dirt perfectly smooth and, sitting on top of it, a cup of coffee, still steaming. He thinks it's the dead inviting him. He takes off at a run, and he leaves behind his shovel and one of his boots.
@@ -80,14 +80,14 @@ Nous sommes toujours sept. J'ai même recompté en commençant par la fin, au ca
 ~ chien/chien_non 14 10 {&COMPTE=1} Est-ce que vous avez pensé à compter le chien ? | Did you think of counting the dog?
 ~ chien/chien_non 17 0 {&COMPTE=1} [Siffler le chien et le faire asseoir à côté des autres.] | [Whistle for the dog and have him sit next to the others.]
 - . {} Bon courage pour jeudi. | Good luck on Thursday.
-= huit
+= huit {rep ZE 10}
 "Vous voudriez habiter ici ? ... Non, ne répondez pas, vous pourriez changer d'avis." Il écrit ton nom sur l'ardoise, en très gros. "Voilà, nous sommes huit, et les Impairs n'ont plus de raison de venir." Puis il s'arrête. "Seulement, huit, c'est pair. Alors ce sont les Pairs qui vont nous réclamer. Avec des cordes, eux aussi." | "You'd want to live here? ... No, don't answer, you might change your mind." He writes your name on the slate, in very big letters. "There, that makes eight of us, and the Odds have no reason to come anymore." Then he stops. "Only, eight is even. So it's the Evens who are going to claim us. With ropes, too."
 - retour {iq 0} Alors je serai là jeudi, moi aussi. | Then I'll be here on Thursday too.
 = six
 "Que l'un de nous disparaisse", répète-t-il. Il regarde le vieil Anatole, qui tousse près du feu, puis la cage où Malor garde les gens qu'il a achetés. Il efface le sept avec sa manche. "Je n'ai rien entendu, et vous, vous n'avez rien dit. Quant à Anatole, il est un peu sourd." | "For one of us to disappear," he repeats. He looks at old Anatole, who's coughing by the fire, then at the cage where Malor keeps the people he's bought. He rubs out the seven with his sleeve. "I didn't hear anything, and you didn't say anything. As for Anatole, he's a little deaf."
 - retour {iq 0} C'est entendu, je n'ai rien dit. | Agreed, I didn't say anything.
 - . {} C'est vous qui avez effacé le sept. Pas moi. | You're the one who rubbed out the seven. Not me.
-= chien {&COMPTE:=4; x&JEUDI:=today; xp 150}
+= chien {&COMPTE:=4; x&JEUDI:=today; xp 150; rep ZE 10}
 "Mais oui, le chien ! Il mange ici, il dort ici, et il mord les Pairs comme les Impairs, sans préférence. C'est tout à fait quelqu'un du Zéro." Il écrit sur l'ardoise : "8. Le chien." Il réfléchit un peu, et il ajoute en dessous : "A le droit de vote." | "Why yes, the dog! He eats here, he sleeps here, and he bites Evens and Odds alike, with no preference. He's one of the Zero, all right." He writes on the slate: "8. The dog." He thinks for a moment, and he adds underneath: "Has the right to vote."
 - retour {iq 0} Félicitez-le de ma part. | Congratulate him for me.
 - . {} [Serrer la patte du numéro 8.] | [Shake number 8's paw.]

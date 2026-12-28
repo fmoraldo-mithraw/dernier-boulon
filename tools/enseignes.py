@@ -38,10 +38,47 @@ def rimmed(im,c):   # a pale edge around painted letters, so that they show on b
         for dy in range(5):
             if (dx-2)**2+(dy-2)**2<=5: o.paste(m,(dx,dy),a)
     o.alpha_composite(im,(2,2)); return o
-def word(t,size,color,name='DejaVuSansCondensed-Bold.ttf'):
+# Letters painted by hand, one stroke of the brush after the other (Fabien: a computer's font is too clean for the wasteland, and its words stand too close)
+def _c(cx,cy,rx,ry,a,b,n=12):
+    import math
+    return [(cx+rx*math.cos(math.radians(a+(b-a)*k/n)),cy+ry*math.sin(math.radians(a+(b-a)*k/n))) for k in range(n+1)]
+BRUSH={'A':[[(0,1),(.48,0)],[(.48,0),(1,1)],[(.2,.66),(.82,.62)]],'B':[[(0,0),(0,1)],[(0,0)]+_c(.45,.24,.42,.24,-90,90)+[(0,.48)],[(0,.48)]+_c(.45,.74,.5,.26,-90,90)+[(0,1)]],'C':[_c(.55,.5,.55,.5,-45,-315,16)],
+ 'D':[[(0,0),(0,1)],[(0,0)]+_c(.35,.5,.62,.5,-90,90)+[(0,1)]],'E':[[(0,0),(0,1)],[(0,0),(.9,.02)],[(0,.48),(.7,.5)],[(0,1),(.95,.98)]],'F':[[(0,0),(0,1)],[(0,.02),(.92,0)],[(0,.47),(.7,.5)]],
+ 'G':[_c(.52,.5,.52,.5,-40,-345,16)+[(1,.55)],[(.55,.56),(1.02,.55)]],'H':[[(0,0),(.02,1)],[(.95,0),(.97,1)],[(0,.52),(.97,.48)]],'I':[[(.1,0),(.12,1)]],'J':[[(.7,0),(.7,.75)]+_c(.38,.75,.32,.25,0,170)],'K':[[(0,0),(0,1)],[(.88,0),(.05,.55)],[(.3,.42),(.95,1)]],
+ 'L':[[(0,0),(.02,1)],[(.02,.98),(.85,1)]],'M':[[(0,1),(.08,0)],[(.08,0),(.52,.72)],[(.52,.72),(.98,0)],[(.98,0),(1.05,1)]],'N':[[(0,1),(0,0)],[(0,0),(.88,1)],[(.88,1),(.9,0)]],'O':[_c(.5,.5,.52,.5,-100,265,18)],
+ 'P':[[(0,0),(0,1)],[(0,.02)]+_c(.45,.28,.46,.27,-90,90)+[(0,.56)]],'R':[[(0,0),(0,1)],[(0,.02)]+_c(.42,.26,.45,.25,-90,90)+[(0,.52)],[(.38,.52),(.95,1)]],'S':[_c(.47,.27,.42,.26,-25,-250,10)+_c(.45,.74,.46,.26,-75,160,12)],
+ 'T':[[(0,.03),(1,0)],[(.5,0),(.52,1)]],'U':[[(0,0),(0,.62)]+_c(.45,.62,.45,.38,180,0)+[(.92,0)]],'V':[[(0,0),(.48,1)],[(.48,1),(.98,0)]],'W':[[(0,0),(.26,1)],[(.26,1),(.55,.28)],[(.55,.28),(.84,1)],[(.84,1),(1.12,0)]],'Y':[[(0,0),(.48,.5)],[(.98,0),(.48,.5)],[(.48,.5),(.46,1)]],'Z':[[(0,.02),(.92,0)],[(.92,0),(0,1)],[(0,.98),(.95,1)]],
+ '0':[_c(.5,.5,.48,.5,-95,270,18)],'1':[[(.12,.24),(.5,0)],[(.5,0),(.5,1)],[(.15,1),(.88,.98)]],'2':[_c(.46,.3,.44,.3,-165,25,10)+[(.02,.98)],[(.02,.98),(.95,1)]],'3':[_c(.42,.26,.42,.26,-160,85,10),_c(.42,.74,.48,.27,-85,155,10)],'4':[[(.62,0),(0,.66)],[(0,.66),(1,.64)],[(.68,.3),(.7,1)]],
+ '5':[[(.88,0),(.12,.02)],[(.12,.02),(.08,.45)],[(.08,.45)]+_c(.42,.7,.48,.3,-80,150,12)],'6':[[(.78,.02),(.2,.45)],_c(.48,.7,.46,.3,-180,180,16)],'7':[[(0,.02),(.95,0)],[(.95,0),(.35,1)]],'8':[_c(.5,.26,.38,.25,-90,270,14),_c(.5,.74,.47,.26,-90,270,14)],'9':[_c(.48,.3,.44,.3,0,360,16),[(.92,.3),(.62,1)]]}
+WIDE={'I':.22,'1':.5,'M':.82,'W':.86,'L':.52,'J':.5}
+def typed(t,size,color,name='DejaVuSansCondensed-Bold.ttf'):   # the numbers of Loggerheads, Zero and the queue: Fabien likes them as they are, do not touch them
     f=font(size,name); x0,y0,x1,y1=f.getbbox(t); im=Image.new('RGBA',(x1-x0+2,y1-y0+2)); d=ImageDraw.Draw(im); d.fontmode='1'; d.text((1-x0,1-y0),t,font=f,fill=color+(255,)); return im
+def word(t,size,color,name=None,brush=None,wild=1.0):
+    """one line of text, painted: no two letters alike"""
+    import math
+    if name or t.strip() in ('1','2'): return typed(t,size,color,name or 'DejaVuSansCondensed-Bold.ttf')
+    t=t.strip(); r=random.Random(sum((k+3)*ord(c) for k,c in enumerate(t))*7+size); H=size*.98 if size<20 else size*.80; b=brush or (max(1.55,H*.17) if size<20 else H*.17); Z=6; room=int(H*1.2*len(t))+40; m=Image.new('L',(room*Z,int((H*1.5+8)*Z)),0); d=ImageDraw.Draw(m); x=4.0; drift=0
+    for c in t:
+        if c==' ': x+=H*.72; continue
+        g=BRUSH[c]; h=H*(1+r.uniform(-.07,.07)*wild); w=H*WIDE.get(c,.60)*(1+r.uniform(-.10,.10)*wild); drift=max(-1,min(1,drift+r.uniform(-.6,.6)*wild)); y=4+H*.12+drift*H*.035+r.uniform(-.3,.3)*wild; turn=math.radians(r.uniform(-4,4)*wild); lean_=r.uniform(-.05,.09)*wild
+        for st in g:
+            e=[(r.uniform(-.035,.035)*wild,r.uniform(-.03,.03)*wild) for _ in st]; pts=[]
+            for (u,v),(du,dv) in zip(st,e):
+                X=(u+du-(v-.5)*lean_)*w; Y=(v+dv)*h; pts.append((x+X*math.cos(turn)-(Y-h/2)*math.sin(turn),y+h/2+X*math.sin(turn)*.6+(Y-h/2)*math.cos(turn)))
+            full=b*r.uniform(.86,1.14); n=0; L=sum(math.dist(p,q) for p,q in zip(pts,pts[1:])) or 1; run=0
+            for p,q in zip(pts,pts[1:]):   # the brush is loaded at the start of a stroke and dry at its end
+                k=max(1,int(math.dist(p,q)*2.5))
+                for a in range(k+1):
+                    f=(run+math.dist(p,q)*a/k)/L; rr=full*(1.10-.34*f+r.uniform(-.07,.07)*wild)/2; X=p[0]+(q[0]-p[0])*a/k; Y=p[1]+(q[1]-p[1])*a/k; d.ellipse(((X-rr)*Z,(Y-rr*.94)*Z,(X+rr)*Z,(Y+rr*.94)*Z),fill=255)
+                run+=math.dist(p,q)
+        x+=w+b*.9+H*.11*(1+r.uniform(-.3,.5)*wild)
+    a=m.resize((m.width//Z,m.height//Z),Image.BOX); im=Image.new('RGBA',a.size); A=a.load(); o=im.load()
+    for y in range(a.height):
+        for q in range(a.width):
+            if A[q,y]>112: o[q,y]=tuple(int(v*(1 if A[q,y]>200 else .88)) for v in color)+(255,)
+    return im.crop(im.getbbox())
 def board(lines,size,ink,wood,edge,rnd,pad=4,cross=None,age=.55,rust=None):   # age: 0 for a sign somebody still polishes
-    ws=[word(l,size,ink) for l in lines]; tag=sum(map(ord,''.join(lines)));
+    ws=[word(l,size+(0 if l.strip() in ('1','2') else 1),ink) for l in lines]; tag=sum(map(ord,''.join(lines)));
     if age: ws=[old(i,tag+k,.006*age/.55,.4,0).crop((0,0,i.width,i.height)) for k,i in enumerate(ws)]
     w=max(i.width for i in ws)+pad*2; h=sum(i.height+2 for i in ws)+pad*2-2; im=Image.new('RGBA',(w,h),wood+(255,)); d=ImageDraw.Draw(im)
     for y in range(h):
@@ -112,7 +149,29 @@ save(1631,lean(old(rimmed(word('2',48,(48,82,168),'DejaVuSans-Bold.ttf'),(190,18
 for slot,n in ((1879,'3'),(1881,'5')): save('f%d'%slot,lean(old(rimmed(word(n,46,(176,44,30),'DejaVuSans-Bold.ttf'),(190,180,158)),slot),LEFT,.8),dy=-48)
 for slot,n in ((1880,'4'),(1882,'6')): save('f%d'%slot,lean(old(rimmed(word(n,48,(48,82,168),'DejaVuSans-Bold.ttf'),(190,180,158)),slot),FRONT),dy=-32)   # the other houses of Loggerheads
 save(1632,lean(old(word('0',50,WHITE,'DejaVuSans-Bold.ttf'),1632,.2,.8),FRONT),dy=-30)
-save(1633,lean(board(['TOWN HALL'],11,(222,196,120),(58,40,28),(150,120,60),R,5,age=.18),FRONT),dy=-52)   # somebody polishes it
+# the same slab letters in relief as the GENERAL STORE of the game (Fabien), drawn here
+RELIEF={'T':"######### ######### ##.###.## #..###..# ...###... ...###... ...###... ...###... ...###... ...###... ..#####.. ..#####..",
+ 'O':"..#####.. .#######. ###...### ###...### ###...### ###...### ###...### ###...### ###...### ###...### .#######. ..#####..",
+ 'W':"####.###.#### ####.###.#### .##..###..##. .##..###..##. .##.##.##.##. .##.##.##.##. .##.##.##.##. .####...####. ..###...###.. ..###...###.. ..##.....##.. ..##.....##..",
+ 'N':"####...#### ####...#### .####...##. .####...##. .##.##..##. .##.##..##. .##..##.##. .##..##.##. .##...####. .##...####. ####...###. ####....##.",
+ 'H':"#####.##### #####.##### .###...###. .###...###. .###...###. .#########. .#########. .###...###. .###...###. .###...###. #####.##### #####.#####",
+ 'A':"....###.... ....###.... ...#####... ...##.##... ...##.##... ..###.###.. ..##...##.. ..#######.. .#########. .##.....##. ####...#### ####...####",
+ 'L':"#####.... #####.... .###..... .###..... .###..... .###..... .###..... .###..... .###...## .###...## ######### #########"}
+def relief(lines,seed=5):
+    r=random.Random(seed); rows=[[RELIEF[c].split() for c in l] for l in lines]; wide=max(sum(len(g[0])+1 for g in l) for l in rows); im=Image.new('RGBA',(wide+3,len(rows)*15+3),(0,0,0,0))
+    for layer in (1,0):   # the shadow on the wall first, then the letters
+        for k,l in enumerate(rows):
+            x=(wide-sum(len(g[0])+1 for g in l))//2
+            for g in l:
+                for y,row in enumerate(g):
+                    for a,c in enumerate(row):
+                        if c!='#': continue
+                        if layer: [im.putpixel((x+a+q,k*15+y+q),(26,30,28,255)) for q in (1,2)]
+                        else:
+                            t=y/11; e=r.randint(-14,10); top=y==0 or g[y-1][a]!='#'; low=y==11 or g[y+1][a]!='#'; col=[int(u*(1-t)+v*t)+e+(16 if top else -26 if low else 0) for u,v in zip((176,170,160),(152,124,96))]; im.putpixel((x+a,k*15+y),tuple(max(0,min(255,z)) for z in col)+(255,))
+                x+=len(g[0])+1
+    return im
+save(1633,lean(relief(['TOWN','HALL']),FRONT),dy=-52)
 save(1621,posts(lean(board([' 1 '],24,RED,(150,130,100),(80,62,44),R,4,(30,26,22)),FRONT),20))
 save(1625,posts(lean(board([' 2 '],24,BLUE,(150,130,100),(80,62,44),R,4,(30,26,22)),FRONT),20))
 save(1626,posts(lean(board(['PAY HERE','NO REFUNDS'],9,(150,30,20),(196,186,160),(80,62,44),R,4),FRONT),22))
@@ -167,7 +226,29 @@ def soap():
                 d.polygon([at(a0,b0,h1),at(a1,b0,h1),at(a1,b1,h1),at(a0,b1,h1)],fill=shade(c,u*1.08)); d.polygon([at(a0,b0,h0),at(a1,b0,h0),at(a1,b0,h1),at(a0,b0,h1)],fill=shade(c,u*.84)); d.polygon([at(a0,b0,h0),at(a0,b1,h0),at(a0,b1,h1),at(a0,b0,h1)],fill=shade(c,u*.58))
                 d.line([at(a0,b0,h0),at(a1,b0,h0)],fill=shade(c,.5)); d.line([at(a1,b0,h0),at(a1,b0,h1)],fill=shade(c,.56)); d.line([at(a0,b0,h1),at(a1,b0,h1)],fill=shade(c,1.0))
     return im.crop(im.getbbox())
-save(360,grime(soap(),360,None,.3))
+def melt(im,seed):   # three years of rain on soap: the joints close, the corners round off, some of it runs down, and dust sticks to what is wet
+    r=random.Random(seed); m=noise(seed+3); w,h=im.size; a=im.load(); o=im.copy(); b=o.load(); solid=lambda x,y:0<=x<w and 0<=y<h and a[x,y][3]>200
+    for y in range(h):
+        for x in range(w):
+            if not solid(x,y): continue
+            near=[(x+i,y+j) for i in (-1,0,1) for j in (-1,0,1) if solid(x+i,y+j)]; k=.30+.45*m(x,y); mean=tuple(sum(a[q][c] for q in near)/len(near) for c in range(3)); b[x,y]=tuple(int(u*(1-k)+v*k) for u,v in zip(a[x,y][:3],mean))+(255,)
+            if len(near)<=5 and not solid(x,y-1) and r.random()<.62: b[x,y]=(0,0,0,0)   # an edge that has gone
+    a=o.copy().load(); im2=o.copy(); b=o.load()
+    for _ in range(26):   # what ran down the front, thick at the top, and dried
+        x=r.randrange(3,w-3); top=next((y for y in range(h) if a[x,y][3]>200),None)
+        if top is None: continue
+        y=top+r.randint(2,26); 
+        if not (y<h and a[x,y][3]>200): continue
+        c=a[x,y][:3]; n=r.randint(4,13)
+        for q in range(n):
+            for i in ((0,1) if q<n*.4 else (0,)):
+                if x+i<w and y+q<h and a[x+i,y+q][3]>200: b[x+i,y+q]=mix(a[x+i,y+q][:3],tuple(min(255,int(v*1.06)) for v in c),.62-.03*q)+(255,)
+    for y in range(h):
+        for x in range(w):
+            if b[x,y][3]<200: continue
+            k=max(0,(m(x+40,y+9)-.44)*1.5)+max(0,(y/h-.55))*.42; b[x,y]=mix(b[x,y][:3],(96,80,58),min(.5,k))+(255,)
+    return o
+save(360,grime(melt(soap(),360),360,None,.36))
 if len(sys.argv)>2:
     im=Image.new('RGB',(900,420),(96,80,64)); x=y=8; m=0
     for id,i in made:

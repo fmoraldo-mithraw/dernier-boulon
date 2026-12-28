@@ -6,6 +6,7 @@
 * accueil
 = accueil {met; &KERMES=0?1}
 "Vous avez cinq minutes ? Il faut que je vous raconte quelque chose, et il faut que vous m'écoutiez jusqu'au bout. Je dois le raconter à dix personnes. J'en suis à sept. S'il vous plaît, si je n'arrive pas à dix, ils reviennent." | "Have you got five minutes? I have to tell you something, and you have to listen all the way to the end. I have to tell it to ten people. I'm at seven. Please, if I don't get to ten, they come back."
+- k_suz {&KERMES=4; &KSUZON=1} Monsieur Loyal veut vous revoir, Suzon. | The Ringmaster wants to see you again, Suzon.
 - rassure {&KERMES>=5} Ils ne reviendront pas, Suzon. La Kermesse est finie. | They won't be coming back, Suzon. The Funfair is finished.
 - recit1 {&KERMES<5} Asseyez-vous. Je vous écoute. | Sit down. I'm listening.
 - qui {} Qui ça, "ils" ? | Who's "they"?
@@ -13,6 +14,7 @@
 = retour
 "Vous êtes revenu<^e>. C'est gentil. Les autres, quand ils me voient, ils changent de trottoir, et il n'y a qu'un trottoir." | "You came back. That's kind. When other people see me, they cross the street, and there's only the one street."
 % Elle recompte ses doigts. "Je suis toujours à sept", dit-elle. | She counts her fingers again. "I'm still at seven," she says.
+- k_suz {&KERMES=4; &KSUZON=1} Monsieur Loyal veut vous revoir, Suzon. | The Ringmaster wants to see you again, Suzon.
 - rassure {&KERMES>=5; &SUZDIX=0} Ils ne reviendront pas, Suzon. La Kermesse est finie. | They won't be coming back, Suzon. The Funfair is finished.
 - recit1 {&SUZDIX=0; &KERMES<5} Racontez-moi tout, depuis le début. | Tell me everything, from the beginning.
 - qui {&SUZQUI=0} Qui vous oblige à raconter ? | Who's making you tell it?
@@ -23,6 +25,7 @@
 - retour {iq 0} [Lui laisser le temps de respirer.] | [Give her time to breathe.]
 = troupe
 Elle voit l'affiche neuve qui dépasse de ta poche, et elle recule jusqu'au mur. "Pile", dit-elle tout bas. "C'était pile." | She sees the new poster sticking out of your pocket, and she backs away until she hits the wall. "Heads," she says very quietly. "It was heads."
+- k_suz {&KERMES=4; &KSUZON=1} Monsieur Loyal veut vous revoir, Suzon. | The Ringmaster wants to see you again, Suzon.
 - . {} [Cacher l'affiche.] | [Hide the poster.]
 = rassure {&SUZDIX:=2; xp 230; karma 10}
 Elle te demande de le répéter. Puis elle te demande qui l'a vu, et combien ils étaient, et si le tambour s'est arrêté avant ou après. Tu racontes jusqu'au bout. C'est elle qui écoute, cette fois, et elle ne compte pas. | She asks you to say it again. Then she asks who saw it, and how many there were, and whether the drum stopped before or after. You tell it all the way to the end. This time she's the one listening, and she isn't counting.
@@ -66,10 +69,23 @@ Suzon te fait un petit signe. Elle ne compte plus. | Suzon gives you a little wa
 ? {&KERMES>=5} "On m'a dit, pour la Kermesse", dit Suzon. "Je l'ai raconté à onze personnes, celle-là. Personne ne m'avait obligée." | "They told me about the Funfair," says Suzon. "I told that one to eleven people. Nobody made me."
 ? {&KERMES=4} Elle voit l'affiche neuve qui dépasse de ta poche, et elle recule. "Pile", dit-elle tout bas. "C'était pile." | She sees the new poster sticking out of your pocket, and she backs away. "Heads," she says very quietly. "It was heads."
 ? {&SUZDIX=1; &KERMES<4} Suzon te fait un petit signe, et elle recompte aussitôt ses doigts. Elle n'est pas encore arrivée à dix. | Suzon gives you a little wave, and goes right back to counting her fingers. She hasn't made it to ten yet.
+- k_suz {&KERMES=4; &KSUZON=1} Monsieur Loyal veut vous revoir, Suzon. | The Ringmaster wants to see you again, Suzon.
 - pistes {&KERPIS=0; &KERMES<4} Où sont les trois autres morceaux de l'affiche ? | Where are the other three pieces of the poster?
 - dix {&SUZDIX=1; &KERMES<4} Comptez-moi pour trois personnes. Vous êtes à dix. C'est fini, Suzon. | Count me as three people. You're at ten. It's over, Suzon.
 - . {} Au revoir, Suzon. | Goodbye, Suzon.
 
+= k_suz
+Elle ne crie pas. Elle ferme sa main, d'un coup, sur les doigts qu'elle était en train de compter. "Il a dit mon prénom ? Il s'en souvient ?" Elle réfléchit, et tu vois que quelque chose, là-dedans, tient encore debout. "Et celui de ma soeur, il l'a dit ?" | She doesn't scream. She closes her hand, all at once, on the fingers she was counting. "He said my name? He remembers it?" She thinks, and you can see that something in there is still standing. "And my sister's, did he say it?"
+- k_suz_livre {} Vous le lui demanderez vous-même. Venez. | You can ask him yourself. Come on.
+- k_suz_part {} Non. Il l'a oublié. Partez cette nuit, et loin. | No. He's forgotten it. Leave tonight, and go far.
+- . {} [Ne pas répondre.] | [Don't answer.]
+= k_suz_livre
+Elle se lève. Elle n'essaie pas de courir, elle met seulement sa main dans la tienne, comme une petite fille devant une école. "J'ai une question à lui poser", dit-elle. "Une seule. Après, il fera ce qu'il voudra." Sa main ne tremble pas. | She gets up. She doesn't try to run, she just puts her hand in yours, like a little girl in front of a school. "I have a question to ask him," she says. "Only one. After that, he can do what he likes." Her hand isn't shaking.
+- . {&KSUZON:=2; karma -150; rep DB -40; fade; vanish1} [L'emmener au camp.] | [Take her to the camp.]
+- k_suz_part {iq 0} [Lâcher sa main.] Non. Partez. Tout de suite. | [Let go of her hand.] No. Go. Right now.
+= k_suz_part {&KSUZON:=3; xp 380; karma 20; rep DB 5}
+"Elle s'appelait Madeleine", dit Suzon. "Si quelqu'un vous le demande." Elle fouille dans sa poche, et elle te donne une pièce. "C'est celle du jeu. Je l'ai ramassée, après. Regardez les deux côtés." Les deux côtés sont pareils. "Il dit partout qu'il tient parole. Je n'ai raconté cette partie-là à personne. Ca aurait trop fait pleurer." | "Her name was Madeleine," says Suzon. "In case anybody asks." She digs in her pocket and gives you a coin. "It's the one from the game. I picked it up, afterward. Look at both sides." Both sides are the same. "He tells everybody he keeps his word. I never told anyone that part. It would have made them cry too much."
+- . {iq 0; vanish1} Bonne route, Suzon. | Safe travels, Suzon.
 @ BOPIPOO | Pipo | Pipo | Vous êtes avec eux ! | You're with them! | town | Pipo | Pipo
 ! Un homme maigre, assis dos au mur, face à la porte. Il lui manque deux doigts, et il a gardé la manie de regarder les gens à hauteur des oreilles. | A thin man, sitting with his back to the wall, facing the door. He's missing two fingers, and he still has a habit of looking at people around ear level.
 * tranquille {&AFFB=2}
@@ -78,12 +94,14 @@ Suzon te fait un petit signe. Elle ne compte plus. | Suzon gives you a little wa
 * accueil
 = accueil {met; &KERMES=0?1}
 "Cette chaise est prise", dit l'homme. Il n'y a personne sur la chaise. "Je garde de la place. Si quelqu'un s'assoit là, je le vois arriver, et j'ai le temps de sortir par derrière." | "That chair's taken," says the man. There's nobody in the chair. "I'm keeping some room. If somebody sits there, I see them coming, and I have time to go out the back."
+- k_loyal {&KERMES=4; &KPIPO=1} C'est Monsieur Loyal qui m'envoie. | The Ringmaster sent me.
 - qui {} Vous vous cachez de qui ? | Who are you hiding from?
 - pipo {x(&AFFA == 2 or &KERPIS == 1)} Vous êtes Pipo. Vous lanciez les couteaux. | You're Pipo. You used to throw the knives.
 - . {} Je prendrai une autre chaise. | I'll take another chair.
 = retour
 "Encore vous." Il regarde derrière toi avant de te regarder, toi. | "You again." He looks behind you before he looks at you.
 % "Parlez moins fort", dit-il. | "Keep your voice down," he says.
+- k_loyal {&KERMES=4; &KPIPO=1} C'est Monsieur Loyal qui m'envoie. | The Ringmaster sent me.
 - qui {&AFFB=0} De qui est-ce que vous avez peur ? | Who are you afraid of?
 - pipo {&AFFB=0; x(&AFFA == 2 or &KERPIS == 1)} Vous êtes Pipo. Vous lanciez les couteaux à la Kermesse. | You're Pipo. You threw knives at the Funfair.
 - chasse {&AFFB=1} Vos anciens amis sont dehors ? | Are your old friends outside?
@@ -135,8 +153,25 @@ Il réfléchit, puis il pose un papier plié sur la table. "C'est le quart avec 
 = tranquille
 Pipo est assis au milieu de la salle, le dos à la porte. Il a l'air de trouver ça fatigant, et merveilleux. | Pipo is sitting in the middle of the room, with his back to the door. He seems to find it exhausting, and wonderful.
 ? {&KERMES>=5} "Ginette m'a raconté", dit Pipo. "J'ai demandé qui était au premier rang. Elle ne savait pas." Il fait tourner son couteau sur la table, et il le pose à plat. | "Ginette told me," says Pipo. "I asked who was in the front row. She didn't know." He spins his knife on the table, and lays it flat.
+- k_loyal {&KERMES=4; &KPIPO=1} C'est Monsieur Loyal qui m'envoie. | The Ringmaster sent me.
 - . {} Bonne soirée, Pipo. | Good evening, Pipo.
 
+= k_loyal
+Il pose sa tasse très doucement, pour qu'elle ne fasse pas de bruit. "C'est vous, alors. J'avais imaginé quelqu'un de plus gai." Il regarde la porte, puis la fenêtre, puis tes oreilles. "Il veut quoi, cette fois ? Un doigt, ou le reste ?" | He puts down his cup very gently, so it won't make a sound. "So it's you. I'd imagined somebody more cheerful." He looks at the door, then the window, then your ears. "What does he want this time? A finger, or the rest?"
+- k_tuer {} Le reste. | The rest.
+- k_faux {} Il veut une preuve. Il n'a pas dit que vous deviez être mort. | He wants proof. He didn't say you had to be dead.
+- . {} Je n'ai pas encore décidé. | I haven't decided yet.
+= k_tuer
+"Je vous préviens", dit-il, et il a déjà quelque chose dans la main. "Je lance toujours aussi bien. C'est à côté, que je ne sais plus." | "I'm warning you," he says, and there's already something in his hand. "I throw as well as I ever did. It's missing people I can't do anymore."
+- . {hostile} [Te battre.] | [Fight.]
+- k_loyal {iq 0} [Montrer tes mains vides.] | [Show him your empty hands.]
+= k_faux
+"Il connaît mes doigts. Il en a deux dans une boîte, il les sort à Noël." Pipo étale ses mains sur la table, et il les regarde comme on choisit un fruit. "Le petit, je ne m'en sers que pour tenir ma tasse. Donnez-moi une minute, et ne m'aidez pas. Si quelqu'un d'autre tient le couteau, je recommence à trembler." | "He knows my fingers. He's got two in a box, he takes them out at Christmas." Pipo spreads his hands on the table and looks at them as if he were choosing fruit. "The little one, I only use it to hold my cup. Give me a minute, and don't help. If somebody else holds the knife, I start shaking again."
+- k_doigt {iq 0} [Regarder ailleurs.] | [Look away.]
+- k_loyal {iq 0} Attendez. Il y a peut-être un autre moyen. | Wait. Maybe there's another way.
+= k_doigt {&KPIPO:=3; give 4 1; xp 380; karma 15; rep NC 3}
+Il y a un bruit sec, un seul. "Pile où je visais", dit Pipo, tout blanc, et pour la première fois, il sourit. Il enveloppe le doigt dans une serviette du bar, et il te donne aussi un de ses couteaux. "Il me faudra moins de place, là où je vais. Sept, c'est un beau chiffre." | There's a crack, just the one. "Right where I was aiming," says Pipo, white as a sheet, and for the first time he smiles. He wraps the finger in a napkin from the bar, and gives you one of his knives as well. "I won't need as much room where I'm going. Seven's a good number."
+- . {iq 0; vanish1} Bonne route, Pipo. | Safe travels, Pipo.
 @ BOTABLO | Le stand de la route | The roadside stand | ... | ... | none | Chamboule-tout | Knock-'em-down
 ! Un stand de foire. Les boîtes de conserve ont été remplacées. Au-dessus, un papier peint à la main dit : "3 lancers, 1 gros lot". | A fairground stand. The tin cans have been replaced. Above it, a hand-painted sheet says: "3 throws, 1 grand prize."
 * vide {&AFFC=2}
@@ -288,13 +323,18 @@ Il te donne la caisse entière. Les billets collent un peu. Derrière toi, un de
 "Une place !" Il est ému, et il t'embrasse sur les deux joues. "Alors il faut choisir la prochaine ville. C'est la tradition. Le nouveau choisit, comme ça, il ne peut plus jamais rentrer chez lui." | "A place!" He's moved, and he kisses you on both cheeks. "Then you have to pick the next town. It's tradition. The new one picks, and that way they can never go home again."
 - troupe_ok {&KERLOT:=1; &KERMES:=4; &KERCIB:=1; karma -300; rep DB -60} Dernier Boulon. | Last Bolt.
 - troupe_ok {&KERLOT:=1; &KERMES:=4; &KERCIB:=2; karma -300; rep PR -60} Providence. | Providence.
-- troupe_ok {&KERLOT:=1; &KERMES:=4; &KERCIB:=3; karma -300} Church-City. | Church-City.
+- troupe_ok {&KERLOT:=1; &KERMES:=4; &KERCIB:=3; karma -300; rep EG -60} Church-City. | Church-City.
 - lot {iq 0} J'ai changé d'avis. | I've changed my mind.
 = troupe_ok {give %AFFICHE 1; xp 750}
 On te donne une affiche neuve, entière, et un pot de colle. "Collez-la vous-même", dit Monsieur Loyal. "Les gens aiment voir un visage connu." Quelqu'un bat déjà le tambour. Dans quelques jours, tu n'auras plus besoin de demander où est tout le monde. | They give you a brand new poster, a whole one, and a pot of glue. "Put it up yourself," says the Ringmaster. "People like to see a familiar face." Somebody is already beating the drum. In a few days, you won't need to ask where everybody is.
 - . {iq 0} [Prendre la colle.] | [Take the glue.]
 = troupe
 "Notre <petit nouveau^petite nouvelle> !" dit Monsieur Loyal. "La tournée se prépare. Il y a de la soupe, et n'écoutez pas ceux qui vous disent ce qu'il y a dedans." | "Our new recruit!" says the Ringmaster. "The tour is coming along. There's soup, and don't listen to people who tell you what's in it."
+? {&KCONTR=2} "Notre vedette !" dit Monsieur Loyal. Il y a ton nom en haut de l'affiche. Il est écrit sans faute, et c'est presque le plus inquiétant. | "Our star!" says the Ringmaster. Your name is at the top of the poster. It's spelled correctly, and that's almost the most disturbing part.
+? {&KCONTR=1} "Alors ?" dit Monsieur Loyal. Il sort une liste de sa manche, et un crayon de derrière son oreille. Ce n'est pas forcément la sienne. | "Well?" says the Ringmaster. He pulls a list out of his sleeve, and a pencil from behind an ear. It isn't necessarily his own.
+- contrats {&KCONTR=0} Vous avez du travail pour moi ? | Do you have any work for me?
+- liste {&KCONTR=1; &KBLAIS<4} Reparlons de la liste. | Let's talk about the list.
+- liste2 {&KCONTR=1; &KBLAIS>=4} Reparlons de la liste. | Let's talk about the list.
 - fin {} Je démissionne. | I quit.
 - . {} [Manger la soupe.] | [Eat the soup.]
 = fin
@@ -302,6 +342,94 @@ On te donne une affiche neuve, entière, et un pot de colle. "Collez-la vous-mê
 - . {hostile} [Te battre.] | [Fight.]
 - retour {iq 0} Je plaisantais. | I was joking.
 
+= contrats {&KCONTR=0?1}
+"Du travail ! Vous entendez, vous autres ? Voilà quelqu'un qui en demande !" Il déplie une petite liste. "Une tournée, c'est surtout de l'organisation. Il nous manque toujours quelqu'un. J'ai quatre noms, et je les veux dans l'ordre, parce que je suis superstitieux. Quand vous aurez fini, le vôtre sera en haut de l'affiche." | "Work! You hear that, all of you? Here's somebody asking for it!" He unfolds a small list. "A tour is mostly organization. We're always missing somebody. I have four names, and I want them in order, because I'm superstitious. When you're done, yours will be at the top of the poster."
+- k_pipo {&KPIPO=0} Quel est le premier nom ? | What's the first name?
+- troupe {iq 0} Gardez votre liste pour l'instant. | Hold on to your list for now.
+= liste
+"La liste, toujours la liste. J'aime les gens consciencieux." Il la déplie sur son genou, et il la lisse du plat de la main. | "The list, always the list. I do like conscientious people." He unfolds it on his knee and smooths it with the flat of his hand.
+- k_pipo {&KCONTR=1; &KPIPO=0} Quel est le premier nom ? | What's the first name?
+- k_pipo_fait {&KCONTR=1; &KPIPO=2} C'est fait, pour Pipo. | It's done. Pipo's dead.
+~ k_pipo_doigt/k_pipo_doute 14 -15 {&KCONTR=1; &KPIPO=3} [Poser le doigt de Pipo sur la table, et prendre l'air fatigué.] | [Put Pipo's finger on the table, and look tired.]
+- k_pipo_doigt {&KCONTR=1; &KPIPO=3; i4>=1; take 4 1} [Poser le doigt de Pipo, et son couteau à côté.] | [Put down Pipo's finger, with his knife next to it.]
+- k_blaise {&KCONTR=1; &KPIPO>=4; &KBLAIS=0; x(global_var($GOUL) != 3 and global_var($GOUL) != 5)} Quel est le deuxième nom ? | What's the second name?
+- k_blaise_fait {&KBLAIS=2} Votre lanterne est arrivée. | Your lantern's here.
+~ k_blaise_bocal/k_blaise_doute 14 -15 {&KBLAIS=3} [Poser le bocal qui brille.] Il s'est débattu. Voilà ce qui reste. | [Put down the glowing jar.] He struggled. This is what's left.
+~ k_blaise_bocal/k_blaise_doute 12 -10 {&KBLAIS=3} [Poser le bocal.] Au-delà de cent rads, une goule s'évapore. C'est connu. | [Put down the jar.] Over a hundred rads, a ghoul evaporates. Everybody knows that.
+- k_blaise_perdu {&KCONTR=1; &KPIPO>=4; &KBLAIS<=1; x(global_var($GOUL) == 3 or global_var($GOUL) == 5)} L'homme qui brille a quitté les Rivets. | The man who glows has left the Rivets.
+- troupe {iq 0} J'y travaille. | I'm working on it.
+= liste2
+"La liste, toujours la liste. J'aime les gens consciencieux." Il la déplie sur son genou, et il la lisse du plat de la main. | "The list, always the list. I do like conscientious people." He unfolds it on his knee and smooths it with the flat of his hand.
+- k_suzon {&KCONTR=1; &KBLAIS>=4; &KSUZON=0} Quel est le troisième nom ? | What's the third name?
+- k_suzon_fait {&KSUZON=2} Suzon est au premier rang. | Suzon's in the front row.
+- k_suzon_piece {&KSUZON=3} [Faire tourner la pièce de Suzon sur la table.] | [Spin Suzon's coin on the table.]
+- k_suzon_vide {&KSUZON=3} Elle était partie. Sa chambre est vide. | She was gone. Her room's empty.
+- k_malor {&KCONTR=1; &KSUZON>=4; &KMALOR=0; x(global_var($CAGE) < 2)} Quel est le dernier nom ? | What's the last name?
+- k_malor_fait {&KMALOR=2} Malor ne vendra plus personne. | Malor won't be selling anybody else.
+- k_malor_couru {&KMALOR=3} Malor a couru. Il court peut-être encore. | Malor ran. He may still be running.
+- k_malor_perdu {&KCONTR=1; &KSUZON>=4; &KMALOR<=1; x(global_var($CAGE) >= 2)} Malor a déjà quitté le métier. | Malor's already out of the business.
+- k_fin {&KCONTR=1; &KMALOR>=4} La liste est finie. | The list is finished.
+- troupe {iq 0} J'y travaille. | I'm working on it.
+= k_pipo
+"Pipo. Notre lanceur de couteaux. Il nous a quittés sans dire au revoir, et il se cache dans un bar, à Neuf-Cents, chez des gens qui n'ont plus d'oreilles : pour un lanceur, c'est du gâchis. Tuez-le, et rapportez-moi quelque chose de lui. Je ne vous demande pas quoi, je suis curieux." | "Pipo. Our knife thrower. He left us without saying goodbye, and he's hiding in a bar in Nine Hundred, among people who've lost their ears: for a knife thrower, that's a waste. Kill him, and bring me back something of his. I won't tell you what. I'm curious."
+- . {iq 0; &KPIPO:=1} J'y vais. | I'm on my way.
+- troupe {iq 0} Pas celui-là. Pas maintenant. | Not that one. Not now.
+= k_pipo_fait {&KPIPO:=4; caps 800; karma -100; xp 450}
+"Il a visé où ?" demande Monsieur Loyal. Il regarde tes oreilles, l'une après l'autre, et il hoche la tête. "Il était déjà parti, alors. Dans sa tête, je veux dire." Il fait une croix sur la liste, et toute la troupe observe une minute de silence. Au bout de dix secondes, quelqu'un pouffe. | "Where did he aim?" asks the Ringmaster. He looks at your ears, one after the other, and nods. "So he was already gone. In his head, I mean." He draws a cross on the list, and the whole troupe observes a minute of silence. After ten seconds, somebody snorts.
+- troupe {iq 0} [Compter l'argent.] | [Count the money.]
+= k_pipo_doigt {&KPIPO:=5; caps 800; xp 600}
+Il prend le doigt, il le compare avec deux autres, dans une boîte, et il est ému. "C'est bien lui. Le petit doigt, il le levait toujours avant de lancer." Il fait une croix sur la liste. "Voilà. Maintenant, on en a trois. Il en manque sept, mais je ne suis pas collectionneur." | He takes the finger, compares it with two others in a box, and is moved. "It's him, all right. That little finger, he always raised it before a throw." He draws a cross on the list. "There. Now we have three. There are seven missing, but I'm no collector."
+- troupe {iq 0} [Refermer la boîte.] | [Close the box.]
+= k_pipo_doute
+Il le fait rouler sur la table, d'avant en arrière. "Il est coupé bien droit", dit-il. "Quand on ne veut pas, on bouge. C'est joli, chez vous, cette main qui ne tremble pas." Il te le rend. "Réfléchissez à votre histoire, et racontez-la-moi demain. Mieux." | He rolls it back and forth across the table. "It's cut very straight," he says. "When people don't want to, they move. How nice, that steady hand of yours." He gives it back. "Think about your story, and tell it to me tomorrow. Better."
+- troupe {iq 0} Il dormait. | He was asleep.
+= k_blaise
+"Le soir, on n'y voit rien, et le public rate des détails. Aux Rivets, à Dernier Boulon, il y a une goule qui brille dans le noir, un monsieur Blaise. Ramenez-le-moi vivant. On le suspendra au-dessus de la scène, avec un bon crochet. Il paraît qu'il adore rencontrer des gens." | "In the evening you can't see a thing, and the audience misses the details. In the Rivets, in Last Bolt, there's a ghoul who glows in the dark, a Mister Blaise. Bring him to me alive. We'll hang him above the stage, on a good strong hook. I hear he loves meeting people."
+? {&KPIPO=7} "Le premier nom, je l'ai barré : on me dit que Pipo est mort, et sans spectateurs. Passons." Il soupire. "Le soir, on n'y voit rien, et le public rate des détails. Aux Rivets, à Dernier Boulon, il y a une goule qui brille dans le noir. Ramenez-la-moi vivante. On la suspendra au-dessus de la scène." | "I've crossed off the first name: they tell me Pipo's dead, and with no audience. Moving on." He sighs. "In the evening you can't see a thing, and the audience misses the details. In the Rivets, in Last Bolt, there's a ghoul who glows in the dark. Bring him to me alive. We'll hang him above the stage."
+- . {iq 0; &KBLAIS:=1} J'y vais. | I'm on my way.
+- troupe {iq 0} Pas celui-là. Pas maintenant. | Not that one. Not now.
+= k_blaise_fait {&KBLAIS:=4; caps 1000; karma -50; xp 450}
+"Quelle merveille !" On l'a pendu par la ceinture, au-dessus de la scène, et il éclaire jusqu'au dernier rang. "Il nous vend des abris depuis qu'il est là-haut", dit Monsieur Loyal. "Il croit que c'est ça, le numéro. Personne n'a eu le coeur de lui dire. Enfin, si, moi, mais il n'a pas écouté." | "What a marvel!" They've hung him by his belt above the stage, and he lights things up all the way to the back row. "He's been selling us shelters ever since he went up," says the Ringmaster. "He thinks that's the act. Nobody had the heart to tell him. Well, I did, but he wasn't listening."
+- troupe {iq 0} [Ne pas lever les yeux.] | [Don't look up.]
+= k_blaise_bocal {&KBLAIS:=5; caps 500; xp 600}
+Il approche le bocal de son oeil, et son sourire devient tout vert. "Il ne reste que ça ? Et ça ne parle pas ?" Il le secoue. Ca brille davantage. "Finalement, j'aime mieux. Une lampe qui vous raconte sa vie, à la longue, c'est lassant." Il te donne la moitié du prix, et il a l'air content de son affaire. | He holds the jar up to his eye, and his smile turns all green. "This is all that's left? And it doesn't talk?" He shakes it. It glows brighter. "On reflection, I prefer it. A lamp that tells you its life story gets tiresome after a while." He gives you half the price, and seems pleased with the deal.
+- troupe {iq 0} Il faut le secouer de temps en temps. | You have to shake it now and then.
+= k_blaise_doute
+"Des ongles", dit-il. "C'est un bocal d'ongles." Il te regarde longtemps, sans cligner des yeux. "Vous savez, je ne me fâche jamais contre un artiste qui essaie. Je lui demande seulement de recommencer." Autour de toi, la troupe a cessé de rire. "Demain." | "Fingernails," he says. "It's a jar of fingernails." He looks at you for a long time, without blinking. "You know, I never get angry at a performer who tries. I only ask them to do it again." Around you, the troupe has stopped laughing. "Tomorrow."
+- troupe {iq 0} C'est tout ce que j'ai retrouvé. | It's all I could find.
+= k_blaise_perdu {&KBLAIS:=6}
+"Parti ? Quand on brille, on ne devrait pas avoir le droit de partir." Il barre le nom, contrarié. "Tant pis. On continuera avec des torches. On perd le visage des gens, mais ils crient plus fort." | "Left? When you glow, you shouldn't be allowed to leave." He crosses out the name, annoyed. "Too bad. We'll carry on with torches. You lose people's faces, but they scream louder."
+- troupe {iq 0} Passons au suivant. | Next, then.
+= k_suzon
+"La troisième raconte mal. Suzon, à Dernier Boulon. Je lui ai demandé de parler de nous à dix personnes, et on me dit qu'elle pleure en racontant. Elle fait fuir le public. Ramenez-la-moi. Vivante, j'insiste : elle va répéter. Tous les soirs, jusqu'à ce que ce soit drôle." | "The third one tells it badly. Suzon, in Last Bolt. I asked her to tell ten people about us, and I hear she cries when she tells it. She's scaring off the audience. Bring her back to me. Alive, I insist: she's going to rehearse. Every night, until it's funny."
+- . {iq 0; &KSUZON:=1} J'y vais. | I'm on my way.
+- troupe {iq 0} Pas celui-là. Pas maintenant. | Not that one. Not now.
+= k_suzon_fait {&KSUZON:=4; caps 1200; karma -100; xp 450}
+"Elle m'a posé une question en arrivant. Elle voulait savoir comment s'appelait sa soeur. C'était pour voir si je m'en souvenais." Il compte les billets, et il se trompe, ce qui ne lui arrive jamais. "J'ai dit un prénom au hasard. Depuis, elle est assise au premier rang, et elle ne raconte plus rien. Elle me regarde. C'est très désagréable, un public qui ne compte plus." | "She asked me a question when she arrived. She wanted to know her sister's name. It was to see if I remembered." He counts the bills and gets it wrong, which never happens to him. "I said a name at random. Ever since, she's been sitting in the front row, and she doesn't tell anything anymore. She looks at me. It's very unpleasant, an audience that's stopped counting."
+- troupe {iq 0} [Prendre l'argent. Ne pas regarder le premier rang.] | [Take the money. Don't look at the front row.]
+= k_suzon_piece {&KSUZON:=5; caps 1200; xp 750}
+Elle tourne longtemps, et elle tombe. Il ne regarde pas de quel côté, puisqu'il le sait. "Ah", dit-il. "Elle l'avait ramassée." Derrière lui, la grosse caisse s'est arrêtée. La troupe croit beaucoup à sa parole : elle n'a que ça. Il pose sa main sur la pièce, puis une liasse sur sa main. "Suzon a donc disparu. C'est bien triste. N'en parlons plus jamais." | It spins for a long time, then falls. He doesn't look to see which side, since he knows. "Ah," he says. "So she picked it up." Behind him, the bass drum has stopped. The troupe believes very strongly in his word: it's all they have. He puts his hand over the coin, then a wad of bills over his hand. "So Suzon has disappeared. How very sad. Let's never speak of it again."
+- troupe {iq 0} Vous êtes un homme de parole. | You're a man of your word.
+= k_suzon_vide {&KSUZON:=5; xp 300}
+"Elle court toujours aussi bien, alors." Il sourit, et il barre le nom avec un peu de regret. "Je ne vous paie pas, évidemment. Mais je suis flatté. Une spectatrice qui déménage à cause de nous, c'est une critique." | "So she still runs as well as ever." He smiles, and crosses out the name with a touch of regret. "I won't be paying you, of course. But I'm flattered. A spectator who moves away because of us, now that's a review."
+- troupe {iq 0} Passons au suivant. | Next, then.
+= k_malor
+"Le dernier, c'est un confrère, et c'est une question de principe. Malor, au Zéro, au bout du champ de Vis-à-Vis. Il met des gens en cage, comme nous, et il ne les fait même pas jouer. Il les vend ! Il y a un prix écrit dessus !" Il est vraiment choqué. "Tuez-moi ça. Ces gens-là donnent une mauvaise image du métier." | "The last one is a colleague, and it's a matter of principle. Malor, at the Zero, at the end of the field in Loggerheads. He puts people in cages, like us, and he doesn't even make them play. He sells them! There's a price written on them!" He's genuinely shocked. "Kill him for me. People like that give the profession a bad name."
+- . {iq 0; &KMALOR:=1} J'y vais. | I'm on my way.
+- troupe {iq 0} Pas celui-là. Pas maintenant. | Not that one. Not now.
+= k_malor_fait {&KMALOR:=4; caps 1500; xp 600}
+"Vous voyez ? On peut faire le bien, aussi." Il a l'air sincère, et c'est difficile à supporter. "Et ses deux pensionnaires ? Ah, non, ne me dites rien. Je vais encore vouloir les inviter." | "You see? We can do good, too." He seems sincere, and it's hard to bear. "And his two boarders? Ah, no, don't tell me. I'll only want to invite them."
+- troupe {iq 0} Ne les invitez pas. | Don't invite them.
+= k_malor_couru {&KMALOR:=5; caps 900; xp 600}
+"Il a couru ?" Monsieur Loyal ferme les yeux pour mieux voir. "Un homme qui vendait des chaînes, et il a couru... Et personne pour regarder." Il te donne une partie de la somme. "Je retiens six cents dollars pour le public. C'est lui qui a été volé." | "He ran?" The Ringmaster closes his eyes to picture it better. "A man who sold chains, and he ran... And nobody there to watch." He gives you part of the sum. "I'm keeping back six hundred dollars for the audience. They're the ones who were robbed."
+- troupe {iq 0} Il courait plutôt bien. | He ran rather well.
+= k_malor_perdu {&KMALOR:=6}
+"Avant même qu'on le lui demande ? Voilà enfin un homme qui a du tact." Il barre le dernier nom, un peu déçu, et il souffle sur son crayon comme sur une bougie. | "Before we even asked? There's a man with tact at last." He crosses out the last name, slightly disappointed, and blows on his pencil as if it were a candle.
+- troupe {iq 0} Alors la liste est finie. | Then the list is finished.
+= k_fin {&KCONTR:=2; caps 1000; give 17 1; xp 1130}
+"Quatre noms." Il retourne la liste. Il y en avait un cinquième, au dos, et c'est le tien. Il l'efface avec son pouce, soigneusement. "C'est une tradition : on finit toujours par le nouveau. Mais vous m'avez trop fait rire." Derrière toi, quelqu'un range une corde, à regret. On te donne un costume de scène : c'est une armure de combat, et elle a déjà servi. | "Four names." He turns the list over. There was a fifth one, on the back, and it's yours. He rubs it out with his thumb, carefully. "It's a tradition: we always finish with the new one. But you made me laugh too much." Behind you, somebody puts away a rope, reluctantly. They give you a stage costume: it's combat armor, and it's been used before.
+? {x(((&KPIPO == 5) + (&KBLAIS == 5) + (&KSUZON == 5) + (&KMALOR == 5)) >= 2)} "Je sais compter, vous savez. Un doigt trop bien coupé, un bocal, une chambre vide, un homme qui court." Il parle tout bas, pour que la troupe n'entende pas. "Vous m'avez menti en me regardant dans les yeux, et plusieurs soirs de suite. C'est le meilleur numéro de la saison. Je ne le dirai à personne : ils voudraient vous applaudir, et ils font ça avec des pierres." | "I can count, you know. A finger cut a little too well, a jar, an empty room, a man running." He speaks very low, so the troupe won't hear. "You lied to me, looking me straight in the eye, several nights running. It's the best act of the season. I won't tell anybody: they'd want to applaud, and they do that with rocks."
+- troupe {iq 0} [Regarder qui range la corde.] | [Look at who's putting the rope away.]
 @ BOCOLOS | Petit Paul | Little Paul | C'est l'heure de dormir. | Bedtime. | colosse | Petit Paul | Little Paul
 ! Un super-mutant assis dans la poussière, avec une couverture d'enfant sur les genoux. Il la plie, il la déplie, et il recommence. | A super mutant sitting in the dust, with a child's blanket on his knees. He folds it, unfolds it, and starts again.
 * sait {&KPAUL=2}

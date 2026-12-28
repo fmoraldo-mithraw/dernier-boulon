@@ -33,6 +33,14 @@ The town of the ghouls. Basile's petition points to it, among other things.
 | Bring back the ghouls' answer | 150 + 450 XP, karma +15 |
 | Take $200 and lie to Basile | 230 XP, karma -20 |
 
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+|  : Your well&#x27;s stopped running, hasn&#x27;t it? | Nine Hundred +20 |
+|  : I&#x27;m bringing back the answer from the ghouls of Nine Hundred. | Last Bolt +10, Nine Hundred +10 |
+| Dolores, mayor of Nine Hundred : Give me two hundred dollars, and I&#x27;ll tell them you&#x27;ve left. | Nine Hundred -25 |
+
 [Back to top](#nine-hundred)
 
 ## Who fixes the pump?
@@ -50,6 +58,12 @@ The town of the ghouls. Basile's petition points to it, among other things.
 | How to finish | What you get |
 |---|---|
 | The truth is out | $100, a tool kit, 530 XP, karma +10 |
+
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Hubert, repairman : Firmin knows the pump is your work. They unplugged it for three hours. | Nine Hundred +10, Last Bolt +5 |
 
 [Back to top](#nine-hundred)
 
@@ -69,6 +83,16 @@ The town of the ghouls. Basile's petition points to it, among other things.
 |---|---|
 | The letter, the hat that was kept, or a kind lie | 300 XP, karma +15 |
 | Vasseur's truth | 300 XP |
+
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Mister Forty-Four : She wrote the very next day to ask your name. She wanted to thank you. | Nine Hundred +10 |
+| Mister Forty-Four : She kept her green hat until she died. Nobody ever knew why. | Nine Hundred +10 |
+| Mister Forty-Four : In her family, they say she shoved you aside. They&#x27;re very proud of it. | Nine Hundred +5 |
+| Mister Forty-Four : She talked about it all her life. | Nine Hundred +10 |
+| Mister Forty-Four : Yes, sir. They still talked about you. | Nine Hundred +10 |
 
 [Back to top](#nine-hundred)
 
@@ -92,6 +116,17 @@ The town of the ghouls. Basile's petition points to it, among other things.
 | The Vault is open: let them in | 680 XP, karma +25 |
 | Sell them the Vault a second time | $600, 380 XP, karma -30 |
 
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Overseer Vasseur : Sixty ghouls have a Vault-Tec receipt for a place in here. | Nine Hundred +20, Vault 47 +10 |
+| Dolores, mayor of Nine Hundred : Vault 47 has 43 free beds: everybody who lived there is dead. | Nine Hundred +10 |
+| Dolores, mayor of Nine Hundred : You&#x27;d better forget about Vault 47. The Brotherhood took it. | Nine Hundred -5 |
+| Dolores, mayor of Nine Hundred : The door&#x27;s open. Keep the receipts, you never know. | Nine Hundred +25 |
+| Dolores, mayor of Nine Hundred : That&#x27;ll be six hundred dollars for the lot of you. [Sell them the Vault a second time.] | Nine Hundred -50 |
+| Dolores, mayor of Nine Hundred : I&#x27;ve found you sixty-one beds, in Harmony. | Nine Hundred +30 |
+
 [Back to top](#nine-hundred)
 
 ## The divorce
@@ -112,5 +147,14 @@ The town of the ghouls. Basile's petition points to it, among other things.
 | Auguste's stamp | 380 XP |
 | Talk them into staying together (Speech) | 230 XP |
 | “Officially, you both died in 2077. So your marriage is over.” | 230 XP |
+
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Hector, married since 2077 : [Hand each of them an end of the ribbon.] I declare this marriage closed. | Nine Hundred +15 |
+| Hector, married since 2077 : Here&#x27;s your paper. Vault 47 stamped your divorce. | Nine Hundred +10 |
+| Hector, married since 2077 : Officially, you both died in 2077. So your marriage is over. | Nine Hundred +10 |
+| Hector, married since 2077 : You&#x27;ve held out for a hundred and sixty-four years, and you&#x27;re quitting this close to the end? | Nine Hundred +15 |
 
 [Back to top](#nine-hundred)

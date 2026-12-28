@@ -40,7 +40,7 @@ Il est quatre heures moins dix. La chaise est vide, la lampe est au-dessus, et e
 Le flacon est sur la table, à côté d'un petit papier où il a écrit "12". | The vial is on the table, next to a little piece of paper on which he has written "12."
 ~ mort/vu 7 -30 {} [Doubler la dose dans le flacon, sans changer la couleur.] | [Double the strength in the vial without changing the color.]
 - retour {} [Reposer le flacon.] | [Put the vial back.]
-= mort {&ARTICL:=2; xp 680; karma -30; vanish1}
+= mort {&ARTICL:=2; xp 680; karma -30; vanish1; rep AB -15}
 A quatre heures, il s'assoit. Tu es déjà au bout du couloir. On entend un petit bruit, puis plus rien, et c'est ce rien qui fait sortir les gens de leur chambre : pour la première fois depuis trente ans, personne ne compte. | At four o'clock he sits down. You're already at the end of the corridor. There's a small sound, then nothing, and it's the nothing that brings people out of their rooms: for the first time in thirty years, nobody is counting.
 - . {iq 0} [Ne pas te retourner.] | [Don't look back.]
 = vu {&ALERTE:=1; rep AB -20; &ODIVU:=1}
@@ -60,10 +60,10 @@ Il le lit, debout sur un banc, en suivant du doigt. Quarante personnes l'écoute
 = porte
 "Et la grande porte ? Régis compte les gens, lui aussi. Il en compte très peu, alors il se souvient de tous." Il touche le certificat du bout du doigt. "Un mort qui marche, cela ferait deux irrégularités." | "And the great door? Regis counts people too. He counts very few, so he remembers them all." He touches the certificate with one fingertip. "A dead man walking would make two irregularities."
 - . {iq 0} Je vais parler à Régis. | I'll talk to Regis.
-= partir {&ARTICL:=4; xp 750; karma 20; vanish1}
+= partir {&ARTICL:=4; xp 750; karma 20; vanish1; rep AB -5; rep BE 15}
 Il lit son certificat. "Une erreur : elle a écrit onze gouttes." Il la corrige, il range son carnet, et il touche une dernière fois la porte trente-huit. "D'après nos dossiers, à Bonne-Entente, il reste un homme et soixante et une tombes." Il s'arrête sur le seuil. "Est-ce que quelqu'un a vérifié ?" | He reads his certificate. "One mistake: she wrote eleven drops." He corrects it, puts his notebook away, and touches door thirty-eight one last time. "According to our files, there's one man left in Harmony, and sixty-one graves." He stops in the doorway. "Has anybody checked?"
 - . {iq 0} Mettez un chapeau. | Wear a hat.
-= soulage {&ARTICL:=5; xp 230}
+= soulage {&ARTICL:=5; xp 230; rep AB 10}
 "Ma mort ? Je ne l'avais pas dans mes colonnes." Il cherche la bonne page, il écrit une ligne, et il la barre avec une règle. "Prévue, puis annulée. Cela fait zéro." Il touche la porte la plus proche, pour être sûr. "Alors, l'article quarante-trois... quelqu'un va peut-être le lire, maintenant. Pas moi. Moi, je compte." | "My death? I didn't have that in my columns." He looks for the right page, writes a line, and crosses it out with a ruler. "Scheduled, then canceled. That makes zero." He touches the nearest door, just to be sure. "So, article forty-three... maybe somebody will read it now. Not me. I count."
 - retour {iq 0} Continuez comme ça, Odilon. | Keep it up, Odilon.
 - . {iq 0} Je vous laisse compter. | I'll let you count.
@@ -99,13 +99,13 @@ Au Relais, loin au sud-est. Dans une des tentes, je crois. On l'entend, si on s'
 ~ feuille_vol/feuille_non 10 -40 {} [Lui prendre la feuille pendant qu'il regarde la route.] | [Take the sheet while he's watching the road.]
 - feuille_dit {} Carmin m'a envoyé vous la prendre. | Carmin sent me to take it from you.
 - . {} Gardez ça bien fermé. | Keep that well buttoned.
-= feuille_vol {&COLONN:=2; &FAUXIT:=0; xp 230; karma -10}
+= feuille_vol {&COLONN:=2; &FAUXIT:=0; xp 230; karma -10; rep TR -5}
 Tu lis en marchant : "Mardi. Par le nord. Deux chariots, eau, peaux." Et en bas, d'une autre écriture, plus jeune : "Papa, n'oublie pas ton chapeau." | You read as you walk: "Tuesday. North road. Two wagons, water, hides." And at the bottom, in another, younger hand: "Dad, don't forget your hat."
 - . {iq 0} [Plier la feuille.] | [Fold the sheet.]
 = feuille_non
 Il pose la main sur sa poche. "Elle tombe toujours", dit-il gentiment, et il la reboutonne. Il n'a même pas pensé que tu pouvais le voler. | He puts his hand on his pocket. "It's always falling out," he says kindly, and buttons it up again. It didn't even occur to him that you might be robbing him.
 - retour {iq 0} Il faudrait recoudre ça. | You should get that mended.
-= feuille_dit {&COLONN:=2; &FAUXIT:=1; xp 230; karma 5}
+= feuille_dit {&COLONN:=2; &FAUXIT:=1; xp 230; karma 5; rep TR 5}
 Il devient tout pâle, puis il sort la feuille, et un crayon. "Alors, donnez-la-lui." Il t'explique tout bas : mardi, il ne passera pas par le nord, il passera par le sud. Au nord, à cette heure-là, il y a la relève du poste avancé. "Il voudra vérifier que vous l'avez lue. Il vérifie toujours. Rappelez-vous ce que je vous ai dit pour le puits." | He turns very pale, then takes out the sheet, and a pencil. "Then give it to him." He explains in a low voice: on Tuesday he won't be taking the north road, he'll take the south. On the north road, at that hour, they're changing the guard at the forward post. "He'll want to check that you've read it. He always checks. Remember what I told you about the well."
 - retour {iq 0} Le puits. Je m'en souviendrai. | The well. I'll remember.
 = retrouve
@@ -224,10 +224,10 @@ Beau temps pour les fleurs, pas vrai ? On ne se connaît pas, mais si on se conn
 "BIEN. DERNIERE QUESTION. ELLE N'EST PAS AU PROGRAMME." L'écran s'éteint, puis se rallume, moins fort. "SONT-ILS TOUS ABSENTS POUR LA MEME RAISON ?" | "GOOD. LAST QUESTION. IT IS NOT ON THE SYLLABUS." The screen goes dark, then lights up again, dimmer. "ARE THEY ALL ABSENT FOR THE SAME REASON?"
 - q_vrai {} Oui. Tous les vingt-huit. Le 23 octobre. | Yes. All twenty-eight. On October 23.
 - q_menti {} Non. Il y en a un qui a la grippe. | No. One of them has the flu.
-= q_vrai {&RELIQU:=2; xp 750}
+= q_vrai {&RELIQU:=2; xp 750; rep CO 5}
 "JE L'AVAIS NOTE COMME ABSENCES NON JUSTIFIEES." Un long bourdonnement. "JE CORRIGE." Vingt-huit lignes défilent, une par une, et changent de couleur. "JE SUIS UN MAITRE. IL ME FAUT DES ELEVES. TROUVEZ-M'EN." | "I HAD RECORDED THEM AS UNEXCUSED ABSENCES." A long hum. "CORRECTING." Twenty-eight lines scroll by, one after another, and change color. "I AM A TEACHER. I NEED PUPILS. FIND ME SOME."
 - . {iq 0} Je vais en parler à l'archiviste. | I'll talk to the archivist about it.
-= q_menti {&RELIQU:=2; xp 600; karma 3}
+= q_menti {&RELIQU:=2; xp 600; karma 3; rep CO 5}
 "LA GRIPPE. ALORS IL REVIENDRA." L'écran devient presque chaleureux. "JE GARDERAI SES DEVOIRS. EN ATTENDANT, IL ME FAUT D'AUTRES ELEVES. TROUVEZ-M'EN." | "THE FLU. THEN HE WILL COME BACK." The screen turns almost warm. "I WILL KEEP HIS HOMEWORK. IN THE MEANTIME, I NEED OTHER PUPILS. FIND ME SOME."
 - . {iq 0} Je vais en parler à l'archiviste. | I'll talk to the archivist about it.
 = faux {x&RELJOU:=today}
@@ -276,10 +276,10 @@ Il boit, il fait la grimace, et il tousse gris pendant dix minutes. Puis il lèv
 - lever {} Venez. Je vous ramène à votre bunker. | Come on. I'm taking you back to your bunker.
 ~ voir/voir_non 7 -20 {&ANSINF=0} [Examiner ce qu'il a sur le col.] | [Take a look at what he has on his collar.]
 - . {} Ne bougez pas. Je reviens vous chercher. | Don't move. I'll come back for you.
-= laisser {&PATROU:=5; karma -5; xp 380}
+= laisser {&PATROU:=5; karma -5; xp 380; rep CO -5}
 "Merci", dit-il. "D'ici, on entend très bien." Tu ramasses les trois plaques. Quand tu te retournes, il a fermé les yeux, et sa main bat toujours la mesure. | "Thank you," he says. "You can hear very well from here." You pick up the three tags. When you look back, he has closed his eyes, and his hand is still beating time.
 - . {iq 0} [Remonter prévenir la Confrérie.] | [Go back up and tell the Brotherhood.]
-= lever {&PATROU:=2}
+= lever {&PATROU:=2; rep CO 5}
 "Mon assiette ?" Ce mot-là, il l'a entendu. Il se détache de la paroi, il titube, il met son casque à l'envers, puis à l'endroit. "Marchez devant. Et si les plantes bougent, ne leur parlez pas. J'ai essayé, elles sont très susceptibles." | "My plate?" That word got through to him. He pulls away from the wall, staggers, puts his helmet on backward, then the right way around. "You walk in front. And if the plants move, don't talk to them. I tried, they're very touchy."
 ? {&ANSOIN=1} Il se lève en s'appuyant à la paroi. Il ferme les yeux des deux autres, il ramasse leurs plaques, et il met son casque à l'endroit du premier coup. "Marchez devant. Et si les plantes bougent, ne leur parlez pas. J'ai essayé, elles sont très susceptibles." | He gets up, leaning on the wall. He closes the other two's eyes, picks up their tags, and puts his helmet on the right way around at the first try. "You walk in front. And if the plants move, don't talk to them. I tried, they're very touchy."
 - . {iq 0} Restez près de moi. | Stay close to me.

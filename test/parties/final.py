@@ -37,7 +37,7 @@ def lift(x,y,e,text,wait=5):      # l'ascenseur : on clique, on choisit
     usex(x,y,e,S+1293); shot('l%d%d'%(x,e)); r=pick(text); time.sleep(wait); OPEN[0]=0; return r
 new(); cmd('days 3'); cmd('give 41 6000')
 for k in (6,7,8,9,10,11,12,13,14,15): cmd('sk %d 280'%k)
-cmd('setg 685 12','sets boacces_ 2'); go(175,100,112,0); cmd('days 9'); time.sleep(4); n=0; go(177,102,102,0); check(seen('enveloppe grise',n),'la lettre'); shot('lettre')
+cmd('setg 685 12','sets boacces_ 2'); go(175,100,112,0); cmd('days 9'); time.sleep(4); n=0; go(177,102,102,0); check(seen('enveloppe noire',n),'la lettre'); shot('lettre')
 go(174,104,88,0); cmd('tele %d 1'%h(90,109)); meet('Auguste',1); shot('aug1'); pick('Le si'); shot('aug2'); check('Berthe' in log()[-1800:],'le colis de Berthe'); pick('paquet de Berthe'); bye()
 print('=== les dortoirs'); n=len(log()); usex(95,69,0,S+421); shot('bouton'); pick('Le quatri'); shot('bouton2'); pick('Appuyer'); time.sleep(5); OPEN[0]=0; p=at(); print(p); check(p[0]==188 and p[1]==0,'le quatrieme bouton mene au niveau 4'); shot('n4a'); cmd('stat 7 900','heal'); print('goules',len(team(241,0)))
 cmd('heal'); wipe(241,0); time.sleep(3); check(seen('chef de dortoir s',n),'le chef avait la cle'); cmd('sets bofonda_ 0'); usex(95,114,0,S+1293); shot('l4'); pick('Niveau 5'); check('CHEF DE DORTOIR' in log()[-1500:],'il faut la cle'); shot('l4b'); bye(); time.sleep(3); check(not options()[0] or 'cabine est' not in log()[-300:],'le panneau ne se rouvre pas'); cmd('sets bofonda_ 1')

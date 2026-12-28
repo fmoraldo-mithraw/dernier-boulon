@@ -41,6 +41,9 @@ public static class Dsl {
    else if(a[0]=="hurt") p.Do.Add(Run("if (get_critter_stat(dude_obj, 35) > ("+a[1]+" + (get_critter_stat(dude_obj, 7) / 10))) then critter_dmg(dude_obj, "+a[1]+" + (get_critter_stat(dude_obj, 7) / 10), 0); else if (get_critter_stat(dude_obj, 35) > 1) then critter_dmg(dude_obj, get_critter_stat(dude_obj, 35) - 1, 0);"));   // it costs something, at any level
    else if(w=="coeurneuf") p.Do.Add(Run("variable bo_her;\n   bo_her := party_member_obj("+Items["BLANPID"]+");\n   if (bo_her != 0) then begin\n      if (set_critter_stat(bo_her, 7, 25) == 0) then critter_heal(bo_her, 200);\n   end"));   // the watch: twenty-five more hit points
    else if(a[0]=="bande") p.Do.Add(Run(Trials.Come(a[1])));   // they come while one is still talking (Trials.cs)
+   else if(a[0]=="treve") p.Do.Add(Run(Fame.Truce(a[1])));   // whoever has reasons to hate the player does not know them yet
+   else if(w=="relance") p.Do.Add(Run("set_sfall_global(\"bochugar\", 0);"));   // Carmin's people come at the next visit of the bunker
+   else if(w=="meurt") p.Do.Add(Run("add_timer_event(self_obj, 2, 53);"));
    else if(a[0]=="rep") p.Do.Add(Run(Fame.Change(a[1],int.Parse(a[2]))));
    else if(a[0]=="give") p.Do.Add(A.Give(Pid(a[1]),int.Parse(a[2]))); else if(a[0]=="take") p.Do.Add(A.Take(Pid(a[1]),int.Parse(a[2])));
    else if(a[0]=="msg") p.Do.Add(A.Msg(w.Substring(4).Replace("^","¦")));
@@ -67,7 +70,7 @@ public static class Dsl {
  static string Lock(string who,string node){ uint h=2166136261; foreach(char c in who+"."+node) h=(h^c)*16777619; return "br"+(h&0xffffff).ToString("x6"); }
  /// Some stories live in sfall's globals, which neither the Pip-Boy nor the endings can read: each has a global variable of the game, free in the Restoration Project, that follows it. Set in the talk, and again on entering any map (older saves).
  public static string Ssl(string x)=>Pids(Shared(Var(x)));
- public static readonly string[] Followed={"RAVIT","RELAIS","CABINE","DOCTEU","MAIRE","COMPTE","CORDES","SEAU","TROIS","SEPT","ACCRE","DOCTR","EPREUV","INSPEC","ARTICL","GRISAI","PATROU","RELIQU","OFFICE","MURPRO","CAISSV","COLONN","RANCON","FINALE","KERMES","SIDONI","SIDDIT","CLASSE","CLAPUR","BLANDI","BLAVRA","AMIRIS","AMISID","AMIBLA","AMICLA"};
+ public static readonly string[] Followed={"RAVIT","RELAIS","CABINE","DOCTEU","MAIRE","COMPTE","CORDES","SEAU","TROIS","SEPT","ACCRE","DOCTR","EPREUV","INSPEC","ARTICL","GRISAI","PATROU","RELIQU","OFFICE","MURPRO","CAISSV","COLONN","RANCON","FINALE","KERMES","KCONTR","KSUZON","SIDONI","SIDDIT","CLASSE","CLAPUR","BLANDI","BLAVRA","AMIRIS","AMISID","AMIBLA","AMICLA"};
  public static string Follow(string name){ string S(string n)=>Sg(n); string If(string when,int gvar,string to)=>"   if ("+when+") then set_global_var("+gvar+", "+to+");\n"; string r=S("RELAIS"); switch(name){
    case "RAVIT": return If(S("RAVIT")+" > 0",495,S("RAVIT")); case "MAIRE": return If(S("MAIRE")+" > 0",727,S("MAIRE")); case "SEAU": return If(S("SEAU")+" > 0",515,S("SEAU")); case "TROIS": return If(S("TROIS")+" > 0",297,S("TROIS"));
    // 1 told to be voted in, 2 accredited, 3 the Windows won, 4 the Doors won; a fallen bunker has no more politics
@@ -83,7 +86,8 @@ public static class Dsl {
    case "MURPRO": return If(S("MURPRO")+" > 0",94,S("MURPRO")); case "CAISSV": return If(S("CAISSV")+" > 0",95,S("CAISSV")); case "COLONN": return If(S("COLONN")+" > 0",97,S("COLONN")); case "RANCON": return If(S("RANCON")+" > 0",91,S("RANCON"));
    case "FINALE": return If("("+S("ECFINA")+" == 1) and ("+S("FINALE")+" == 0)",90,"1")+If(S("FINALE")+" > 0",90,"2"); 
    // 1 heard of, 2 the camp is on the map, 3 one of them, 4 dead one by one, 5 all at once
-   case "KERMES": { string k=S("KERMES"); return If(k+" == 1",446,"1")+If("("+k+" == 2) or ("+k+" == 3)",446,"2")+If(k+" == 4",446,"3")+If(k+" == 5",446,"4")+If(k+" == 6",446,"5"); }
+   case "KCONTR": return If(S("KCONTR")+" > 0",201,S("KCONTR"))+If("("+S("KCONTR")+" == 1) and ("+S("KERMES")+" >= 5)",201,"2");
+   case "KERMES": case "KSUZON": { string k=S("KERMES"); return If(k+" == 1",446,"1")+If("("+k+" == 2) or ("+k+" == 3)",446,"2")+If(k+" == 4",446,"3")+If(k+" == 5",446,"4")+If(k+" == 6",446,"5")+If("("+k+" == 4) and ("+S("KSUZON")+" == 2 or "+S("KSUZON")+" == 4)",446,"6"); }
    // the two companions: 1 asked, 2 free to go, 3 lied to (or emptied), 4 dead
    case "SIDONI": case "SIDDIT": return If("("+S("SIDONI")+" >= 1) and ("+S("SIDONI")+" <= 2)",351,"1")+If("("+S("SIDONI")+" >= 3) and ("+S("SIDONI")+" <= 6)",351,"2")+If("("+S("SIDDIT")+" == 2) and ("+S("SIDONI")+" >= 3)",351,"3")+If(S("SIDONI")+" == 7",351,"4");
    case "BLANDI": case "BLAVRA": return If("("+S("BLANDI")+" >= 1) and ("+S("BLANDI")+" <= 2)",372,"1")+If("("+S("BLANDI")+" >= 4) and ("+S("BLANDI")+" <= 6)",372,"2")+If("("+S("BLAVRA")+" == 1) and ("+S("BLANDI")+" >= 4)",372,"3")+If(S("BLANDI")+" == 7",372,"4");
@@ -94,7 +98,7 @@ public static class Dsl {
    case "AMIBLA": case "ROMBLA": return If(S("AMIBLA")+" >= 1",178,"1")+If(S("AMIBLA")+" >= 7 or ("+S("AMIBLA")+" >= 1 and "+S("BLANDI")+" >= 7)",178,"2")+If("("+S("AMIBLA")+" >= 7)"+" and ("+S("BLANDI")+" <= 6)",372,"5")+If("("+S("AMIBLA")+" >= 7) and ("+S("ROMBLA")+" == 1 or "+S("ROMBLA")+" == 2)"+" and ("+S("BLANDI")+" <= 6)",372,"6");
    case "AMICLA": return If(S("AMICLA")+" >= 1",287,"1")+If(S("AMICLA")+" >= 5 or ("+S("AMICLA")+" >= 1 and "+S("CLASSE")+" >= 7)",287,"2")+If("("+S("AMICLA")+" >= 5)"+" and ("+S("CLASSE")+" <= 6)",447,"4");
    default: return ""; } }
- public static string FollowAll()=>string.Concat(Followed.Where(n=>n!="DOCTEU"&&n!="CORDES"&&n!="DOCTR"&&n!="SIDDIT"&&n!="CLAPUR"&&n!="BLAVRA").Select(Follow));
+ public static string FollowAll()=>string.Concat(Followed.Where(n=>n!="DOCTEU"&&n!="CORDES"&&n!="DOCTR"&&n!="SIDDIT"&&n!="CLAPUR"&&n!="BLAVRA"&&n!="KSUZON").Select(Follow));
  public static DialogueAction Knows(string name)=>new DialogueAction{Kind=ActionKind.SharedValue,Text=Key(name),Value=1};
  static string To(string t)=>t=="."?null:t;
  /// "% phrase" sous "= retour" : ce que dit le personnage quand on revient au menu pendant la conversation (noeud "suite"). "%" seul : le noeud existe deja dans Content.cs. "retour!" designe le seul retour.
@@ -123,7 +127,7 @@ public static class Dsl {
     else if(s[0]=='-'){ var p=Read(body,false); plain.Add((d,head)); d.R(attach,Both(text),To(head),p.All,p.Iq!=int.MinValue?p.Iq:head=="."?0:4); }
     else if(s[0]=='~'){ var h=head.Split(' '); var t=h[0].Split('/'); var p=Read(body,false); if(!Freely.Contains(d.G.ScriptName+"."+t[1])){ p.If.Add(new DialogueCondition{Kind=CondKind.Script,Text="("+"get_sfall_global_int(\""+Lock(d.G.ScriptName,t[1])+"\") != ((game_time / 864000) + 1))"}); failed.Add((d,t[1])); } d.Roll(attach,Both(text),int.Parse(h[1]),int.Parse(h[2]),To(t[0]),To(t[1]),p.All); }
     else throw new Exception("line?"); } catch(Exception e){ throw new Exception(file+":"+line+": "+e.Message+"\n"+s+"\n"+e.StackTrace); } }
-   foreach(var x in failed){ var n=x.d.ids[x.id]; bool chosen=plain.Contains(x); n.OnEnter.Add(Run("set_sfall_global(\""+Lock(x.d.G.ScriptName,x.id)+"\", (game_time / 864000) + 1);")); if(!chosen) n.OnEnter.Add(A.Msg("Raté. Tu pourras réessayer demain.¦You failed. You can try again tomorrow.")); }
+   foreach(var x in failed){ var n=x.d.ids[x.id]; bool chosen=plain.Contains(x); n.OnEnter.Add(Run("set_sfall_global(\""+Lock(x.d.G.ScriptName,x.id)+"\", (game_time / 864000) + 1);")); if(!chosen) n.OnEnter.Add(A.Msg(Rolls.Tomorrow)); }
    // Answers added to a node that has its goodbye go above it.
    foreach(var n in added){ var bye=n.Replies.FirstOrDefault(r=>r.Conditions.Count==0&&r.Actions.Count==0&&r.Check==CheckKind.None&&n.Replies.IndexOf(r)<n.Replies.Count-1); var home=all.Select(z=>z.D).First(z=>z.ids.ContainsValue(n)); if(bye!=null) home.Later(()=>{ if(bye.Target==-1){ n.Replies.Remove(bye); n.Replies.Add(bye); } }); }
    // In a talk that already was there the goodbye stays last.

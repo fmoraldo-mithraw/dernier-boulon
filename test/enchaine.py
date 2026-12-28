@@ -139,7 +139,7 @@ for p in npcs.values():
 for p in npcs.values():
     if ONLY and p.name not in ONLY: continue
     for k,nd in p.nodes.items():
-        if nd['rep'] and all(r['to']=='.' and not r.get('no') for r in nd['rep'] if not any(w.startswith('iq -') for w in r['b'])) and not any(k==z[1] for z in p.starts) and not any(w in('hostile','fight','down','gate','vanish','vanish1','leavef','fond','fade') or re.match(r'm\d+:=1$',w) for r in nd['rep'] for w in r['b']+nd['eff']) and p.kind!='none': S.append(('SORTIE SEULE',f"{p.name}.{k} {nd['text'][0][-90:]} / {' / '.join(r['t'][0] for r in nd['rep'])[:120]}"))
+        if nd['rep'] and all(r['to']=='.' and not r.get('no') for r in nd['rep'] if not any(w.startswith('iq -') for w in r['b'])) and not any(k==z[1] for z in p.starts) and not any(w in('hostile','fight','down','gate','vanish','vanish1','meurt','relance','leavef','fond','fade') or re.match(r'm\d+:=1$',w) for r in nd['rep'] for w in r['b']+nd['eff']) and p.kind!='none': S.append(('SORTIE SEULE',f"{p.name}.{k} {nd['text'][0][-90:]} / {' / '.join(r['t'][0] for r in nd['rep'])[:120]}"))
         V=sum(VIS[(p.name,k,v)] for v in range(-1,len(nd['lines'])))
         if not nd.get('old') or nd['lines']:
             for v in [*range(len(nd['lines'])),-1]:

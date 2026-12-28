@@ -147,6 +147,7 @@ Alors, tu achètes ? Dépêche-toi, je pars demain. Remarque, ça fait trois sem
 ? {$VIS=4} Depuis qu'ils boivent leur café, ils montent dans la cage tout seuls. Il y en a même un qui m'a tenu la porte. Je n'ai pas baissé mes prix pour autant. Mais j'y ai pensé, et ça m'a fait peur. | Ever since they started drinking their coffee, they climb into the cage all by themselves. One of them even held the door for me. I didn't lower my prices for all that. But I thought about it, and it scared me.
 % Autre chose ? Tu peux regarder, c'est gratuit. | Anything else? Looking is free.
 + accueil,retour
+- k_mal {&KERMES=4; &KMALOR=1} La Kermesse m'envoie. Tu gâches le métier, il paraît. | The Funfair sent me. They say you're ruining the trade.
 - clients {} Et ces gens, tu les vends à qui ? | And who do you sell these people to?
 - honte {} Tu n'as pas honte de vendre des gens ? | Aren't you ashamed of selling people?
 - nino {x(global_var(683) == 3)} Tu n'aurais pas croisé un jeune qui s'appelle Nino ? | You wouldn't have come across a kid called Nino?
@@ -235,6 +236,22 @@ A New Reno. Je l'ai vendu à un monsieur qui cherchait quelqu'un aux doigts agil
 "Lui ? Il est de la famille." Malor a répondu trop vite, et l'associé a l'air ému. Il lui pose la main sur l'épaule. Tu viens de les rapprocher. | "Him? He's family." Malor answered too quickly, and the partner looks touched. He puts a hand on his shoulder. You've just brought them closer together.
 - retour {iq 0} C'est touchant. | That's touching.
 - . {iq 0} [T'en aller avant qu'ils s'embrassent.] | [Leave before they hug.]
+= k_mal
+Il ne rit plus, et son associé regarde soudain derrière toi, comme s'il y avait un tambour. "La Kermesse", répète Malor. "Moi, je fais du commerce. Eux, ils..." Il ne finit pas, parce qu'il en a rencontré un, une fois. "Combien ils te donnent ?" | He's not laughing anymore, and his partner suddenly looks behind you, as if there were a drum. "The Funfair," Malor repeats. "Me, I do business. Those people, they..." He doesn't finish, because he met one of them once. "How much are they giving you?"
+~ k_mal_fuit/k_mal_non 14 -20 {} Rien. Ils t'offrent une place au milieu du stand de tir. Tu as une heure d'avance. | Nothing. They're offering you a spot in the middle of the shooting stand. You've got an hour's head start.
+~ k_mal_paye/k_mal_non 15 -15 {} Mille cinq cents. Mais pour six cents de ta poche, je suis en retard. | Fifteen hundred. But for six hundred out of your pocket, I'll be running late.
+- combat {iq 0} Assez pour que ça vaille la peine. | Enough to make it worth my while.
+- retour {iq 0} Je voulais voir ta tête. | I wanted to see your face.
+= k_mal_fuit {&KMALOR:=3; $CAGE:=3; xp 530; karma 20; rep PA 5; rep IM 5}
+Il part sans son sac, sans son associé, et sans la clé, qui est restée sur la cage. Tu l'entends encore courir longtemps après ne plus le voir. L'associé regarde la clé, puis il te regarde, toi. "Moi", dit-il, "je n'ai jamais aimé ce travail." Et il court dans l'autre sens. | He leaves without his bag, without his partner, and without the key, which is still in the cage. You can hear him running long after you can't see him anymore. The partner looks at the key, then at you. "Me," he says, "I never liked this job." And he runs the other way.
+- . {iq 0; vanish1} [Ouvrir la cage.] | [Open the cage.]
+= k_mal_paye {&KMALOR:=3; $CAGE:=3; caps 600; xp 530; karma 5; rep PA 5; rep IM 5}
+Il compte six cents dollars avec des doigts qui collent, et il ne discute pas : c'est la première fois de sa vie. "Et les deux, dans la cage ?" demande-t-il, par habitude. Puis il entend sa propre question, il te jette la clé, et il s'en va très vite. | He counts out six hundred dollars with sticky fingers, and doesn't haggle: it's the first time in his life. "And the two in the cage?" he asks, out of habit. Then he hears his own question, throws you the key, and leaves very fast.
+- . {iq 0; vanish1} [Ouvrir la cage.] | [Open the cage.]
+= k_mal_non
+Il te regarde des pieds à la tête, et la couleur lui revient. "Tu n'as pas de nez rouge", dit-il. "Et tu clignes des yeux. Eux, ils ne clignent pas." | He looks you up and down, and the color comes back to his face. "You don't have a red nose," he says. "And you blink. Those people don't blink."
+- k_mal {iq 0} Je débute. | I'm new.
+- retour {iq 0} Tant pis pour toi. | Your loss.
 @ BOODETT | Odette, une Paire en cage | Odette, an Even in a cage | Pas moi ! Lui ! | Not me! Him! | town | Odette | Odette
 ! Une Paire, assise du côté pair de la cage. | An Even, sitting on the even side of the cage.
 * vend {&ECODET=1; &BEAUFR=0}

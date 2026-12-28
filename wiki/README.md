@@ -93,7 +93,7 @@ Une case de la carte du monde fait un carreau du quadrillage. Dernier Boulon se 
 | [L'inspecteur](abri-47.md#linspecteur) | Auguste (niveau 2) |
 | [L'homme qui compte](abri-47.md#lhomme-qui-compte) | Vasseur (niveau 3) |
 | [La peinture grise](abri-47.md#la-peinture-grise) | Bruno (niveau 3) |
-| [Le quatrième bouton](abri-47.md#le-quatrième-bouton) | une enveloppe grise, sept jours après la fin du programme |
+| [Le quatrième bouton](abri-47.md#le-quatrième-bouton) | une enveloppe noire, sept jours après la fin du programme |
 | [Classeur 9](abri-47.md#classeur-9) | un robot (devient un compagnon) |
 
 ### [Vis-à-Vis et le Zéro](vis-a-vis.md)
@@ -148,6 +148,7 @@ Une case de la carte du monde fait un carreau du quadrillage. Dernier Boulon se 
 | Quête | Qui la donne |
 |---|---|
 | [Les caravanes bloquées](relais.md#les-caravanes-bloquées) | Onésime, puis Carmin |
+| [La chute du bunker](relais.md#la-chute-du-bunker) | Carmin, au Relais |
 | [La troisième colonne](relais.md#la-troisième-colonne) | Carmin |
 | [Rémi, page neuf](relais.md#rémi-page-neuf) | Théobald (Tribut) |
 
@@ -174,6 +175,7 @@ Une case de la carte du monde fait un carreau du quadrillage. Dernier Boulon se 
 | Quête | Qui la donne |
 |---|---|
 | [Les quatre quarts de l'affiche](kermesse.md#les-quatre-quarts-de-laffiche) | Suzon, à Dernier Boulon |
+| [La liste de Monsieur Loyal](kermesse.md#la-liste-de-monsieur-loyal) | Monsieur Loyal, une fois dans la troupe |
 
 ### [Les compagnons](compagnons.md)
 

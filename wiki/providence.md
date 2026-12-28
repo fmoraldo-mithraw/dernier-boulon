@@ -36,6 +36,14 @@ Un village riche qui reçoit tout, et, sur la colline, ceux qui attendent d'y en
 | « [Régler l'aiguille sur Vis-à-Vis.] » | 600 XP |
 | « [Arracher le cadran.] » | 380 XP |
 
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| La Manne : [Régler l&#x27;aiguille sur Dernier Boulon.] | Dernier Boulon +25, Providence -50 |
+| La Manne : [Régler l&#x27;aiguille sur Vis-à-Vis.] | Les Pairs +20, Les Impairs +20, Providence -50 |
+| La Manne : [Arracher le cadran.] | Providence -50, L'Abri 47 -15 |
+
 💡 Deux jours plus tard, Providence n'a plus de caisses : fais ses autres quêtes avant.
 
 [Haut de la page](#providence-et-les-pas-encore)
@@ -58,6 +66,17 @@ Un village riche qui reçoit tout, et, sur la colline, ceux qui attendent d'y en
 | Soigner Lazare | 300 XP, karma +25 |
 | Vendre le remède à Félicité, 600 $ | 230 XP, karma -5 |
 
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| Dame Félicité, de Providence : Le voilà, pour six cents dollars. | Providence -5 |
+| Dame Félicité, de Providence : Vous reprenez Lazare, ou bien c&#x27;est moi qui tousserai à votre place, très fort, au milieu de l&#x27;office. | Providence +15 |
+| Dame Félicité, de Providence : [L&#x27;ausculter devant tout le monde.] Je vous le donne si vous reprenez Lazare. | Providence +15 |
+| Lazare, chassé de Providence : Le Zéro vous garde une place. On y tousse quand on veut. | Le Zéro +5 |
+| Lazare, chassé de Providence : Buvez ça, c&#x27;est un remède contre la toux. | Providence +5, Les Pas-Encore +5 |
+| Lazare, chassé de Providence : Buvez ça, et taisez-vous. | Providence +5, Les Pas-Encore +5 |
+
 [Haut de la page](#providence-et-les-pas-encore)
 
 ## Le bouton du maire
@@ -77,6 +96,15 @@ Un village riche qui reçoit tout, et, sur la colline, ceux qui attendent d'y en
 | « Lazare m'a parlé de la caisse, et du trou sous la poche. » | 400 $, 380 XP, karma -10 |
 | « Dame Félicité est d'accord pour élire le costume, sans vous. » | 260 XP, karma +5 |
 | « Dites donc que ce bouton, vous l'avez donné à un pauvre. » (Discours) | 260 XP |
+
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| Fulgence, maire de Providence : Dites donc que ce bouton, vous l&#x27;avez donné à un pauvre. | Providence +10 |
+| Fulgence, maire de Providence : Je vous ai trouvé un bouton en cuivre, d&#x27;avant-guerre. | Providence +15 |
+| Fulgence, maire de Providence : Dame Félicité est d&#x27;accord pour élire le costume, sans vous. | Providence +5 |
+| Fulgence, maire de Providence : Lazare m&#x27;a parlé de la caisse, et du trou sous la poche. | Providence -15 |
 
 [Haut de la page](#providence-et-les-pas-encore)
 
@@ -99,6 +127,16 @@ Un village riche qui reçoit tout, et, sur la colline, ceux qui attendent d'y en
 | Refuser | 750 XP, karma +20 |
 | « Et si on ajoutait une treizième chaise ? » (8 en Charisme) | 980 XP, karma +15 |
 
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| Dame Félicité, de Providence : Voilà les trois offrandes. Le compte y est. | Providence +10 |
+| Dame Félicité, de Providence : &quot;Et si tout cela était parfait, c&#x27;est que nous étions là.&quot; | Providence +15 |
+| Dame Félicité, de Providence : [S&#x27;asseoir.] | Providence +25, Les Pas-Encore -15 |
+| Dame Félicité, de Providence : Gardez votre chaise, Evariste. | Providence -10, Les Pas-Encore +15 |
+| Dame Félicité, de Providence : Et si on ajoutait une treizième chaise ? | Providence +5 |
+
 💡 Offrandes : 450 XP. Lecture : 900 XP.
 
 [Haut de la page](#providence-et-les-pas-encore)
@@ -119,6 +157,13 @@ Un village riche qui reçoit tout, et, sur la colline, ceux qui attendent d'y en
 |---|---|
 | Victoire | 500 $, 680 XP, karma +10, plus 230 à 300 XP par préparation |
 | Leur envoyer 400 $ | 380 XP |
+
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| Fulgence, maire de Providence : C&#x27;est fini. Ils ne reviendront pas. | Providence +25 |
+| Fulgence, maire de Providence : Et si on leur envoyait quatre cents dollars, plutôt que des balles ? | Providence +5, Le Péage +10 |
 
 [Haut de la page](#providence-et-les-pas-encore)
 
@@ -141,6 +186,16 @@ Un village riche qui reçoit tout, et, sur la colline, ceux qui attendent d'y en
 | Séraphin | 80 XP, karma -5 |
 | Barnabé, qui n'a rien fait | 80 XP, karma -25 |
 
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| Honorine, registre du Mérite : Barnabé. | Les Pas-Encore -20, Providence +5 |
+| Honorine, registre du Mérite : Séraphin. | Providence -15 |
+| Honorine, registre du Mérite : Le brigadier Hilaire. Des bottes à clous, et un chariot qui part au Péage avant l&#x27;aube. | Providence +15, Les Pas-Encore +10, Le Péage -10 |
+| Honorine, registre du Mérite : Le brigadier Hilaire. Des bottes à clous, et du sucre dessus. | Providence +15, Les Pas-Encore +10, Le Péage -10 |
+| Brigadier Hilaire : J&#x27;aime beaucoup les fleurs. | Le Péage +10 |
+
 [Haut de la page](#providence-et-les-pas-encore)
 
 ## La Réserve qui n'ouvre jamais
@@ -160,6 +215,14 @@ Un village riche qui reçoit tout, et, sur la colline, ceux qui attendent d'y en
 | Charité ouvre elle-même : « Faites-le. Et enlevez aussi l'autre gant. » | 530 XP, karma +25 |
 | Le crier à toute la file | 300 XP, karma +15 |
 | Se taire contre 60 $ | 150 XP, karma -5 |
+
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| Agathe, numéro 4 : [Crier à toute la file que c&#x27;est ouvert.] | Les Pas-Encore +20, Providence -10 |
+| Agathe, numéro 4 : Et si je me tais, ça vaut combien ? | Les Pas-Encore -25 |
+| Dame Charité : Faites-le. Et enlevez aussi l&#x27;autre gant. | Les Pas-Encore +25 |
 
 💡 La découverte rapporte déjà 230 XP.
 
@@ -182,6 +245,14 @@ Un village riche qui reçoit tout, et, sur la colline, ceux qui attendent d'y en
 | « Partez d'ici. A l'usine de Dernier Boulon, on se salit, mais on est payé. » | 300 XP, karma +15 |
 | « C'est ça, ou elles ne donneront plus rien. Voilà de la boue. » | 150 $, 150 XP, karma -15 |
 
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| Barnabé, un pauvre : Faites-les payer. Dix dollars la visite. | Les Pas-Encore +10 |
+| Barnabé, un pauvre : C&#x27;est ça, ou elles ne donneront plus rien. Voilà de la boue. | Les Pas-Encore +5, Providence -15 |
+| Barnabé, un pauvre : Partez d&#x27;ici. A l&#x27;usine de Dernier Boulon, on se salit, mais on est payé. | Les Pas-Encore +10 |
+
 [Haut de la page](#providence-et-les-pas-encore)
 
 ## Le numéro 3
@@ -202,5 +273,14 @@ Un village riche qui reçoit tout, et, sur la colline, ceux qui attendent d'y en
 | « [L'emmener cette nuit, sans que personne le voie.] » (Discrétion) | 300 XP |
 | « Un mort, ça se déclare. Je vais prévenir Dame Charité. » | 150 XP |
 | « Laissez-le où il est. Il attend mieux que vous tous. » | 80 XP |
+
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| Placide, numéro 2 : Un mort, ça se déclare. Je vais prévenir Dame Charité. | Les Pas-Encore +10, Providence +5 |
+| Placide, numéro 2 : [L&#x27;emmener cette nuit, sans que personne le voie.] | Les Pas-Encore +15 |
+| Placide, numéro 2 : Quelqu&#x27;un de la famille est venu chercher le numéro 3. | Les Pas-Encore +15 |
+| Placide, numéro 2 : Laissez-le où il est. Il attend mieux que vous tous. | Les Pas-Encore -5 |
 
 [Haut de la page](#providence-et-les-pas-encore)

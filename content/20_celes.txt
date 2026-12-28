@@ -12,6 +12,7 @@ Je n'ai toujours rien pour vous. Si ça vous manque, je peux vous écrire une le
 ? {$PROG=17; $LETTRES>=2} Maintenant, tout le monde sait que les premières lettres venaient d'un abri. Ils sont venus me demander lesquelles étaient de moi. Je leur ai dit que l'abri avait écrit les plus mauvaises, et ils m'ont félicité pour toutes les autres. | Now everybody knows that the first letters came from a Vault. They came and asked me which ones were mine. I told them the Vault had written the worst ones, and they congratulated me on all the rest.
 % Il y a autre chose ? J'ai tout mon temps, ma tournée fait quarante mètres. | Is there something else? I have all the time in the world, my route is forty yards long.
 + accueil,retour
+- vete {&CHUTE=1; &CHULAM=1; &CHUCER=0} Vous sauriez écrire comme un vétérinaire ? | Could you write like a veterinarian?
 - copie {$DOSSIER=1; $PROG<11; $LETTRES>=2; &FAUXDO=0; c>=100; caps -100} Il me faudrait un faux dossier sur une nommée Vasseur. [100 $] | I need a fake file on somebody named Vasseur. [$100]
 - copie {$LETTRES=1; $DOSSIER=1; $PROG<11; &FAUXDO=0; c>=200; caps -200} Avec toute cette encre, vous me feriez un faux dossier ? Sur une nommée Vasseur. [200 $] | With all that ink, could you make me a fake file? On somebody named Vasseur. [$200]
 - metier {} C'est tout petit, ici. Il faut vraiment un facteur ? | This is a tiny place. Does it really need a postman?
@@ -103,3 +104,14 @@ Quelqu'un qui habite loin, qui soit riche et qui sente le savon. Je ne donne pas
 "Une veuve, un fossoyeur et une patronne de bar ? C'est un très bel exercice." Il change trois fois de plume et deux fois de chaise. Pour la veuve, il pleure un peu, parce que ça se voit dans les boucles. "Ne les montrez pas à quelqu'un qui lit pour de vrai", dit-il en soufflant sur l'encre. "Les gens regardent. Ils ne lisent presque jamais." | "A widow, a gravedigger and a bar owner? That's a lovely exercise." He changes pens three times and chairs twice. For the widow, he cries a little, because it shows in the loops. "Don't show them to anybody who really reads," he says, blowing on the ink. "People look. They hardly ever read."
 - . {iq 0} Quelqu'un va les lire, justement. | Somebody is going to read them, actually.
 - . {iq 0} [Prendre les trois feuilles.] | [Take the three sheets.]
+= vete
+"Un vétérinaire ? Je sais écrire comme une veuve, comme un colonel et comme deux maris." Il regarde à gauche, puis à droite. "C'est pour quelqu'un que ça rendra heureux ? Parce que je ne fais que des lettres qui font plaisir." | "A veterinarian? I can write like a widow, like a colonel, and like two husbands." He looks left, then right. "Is it for somebody it'll make happy? Because I only write letters that please people."
+- vete_ok {c>=200; caps -200; iq 0} Il sera soulagé. [Payer 200 $.] | He'll be relieved. [Pay $200.]
+~ vete_ok/vete_non 14 -10 {} C'est une lettre pour qu'un homme inquiet dorme mieux. | It's a letter to help a worried man sleep better.
+- retour {iq 0} Laissez tomber. | Never mind.
+= vete_ok {&CHUCER:=1; xp 150}
+Il mouille sa plume. "Veuillez agréer, cher confrère, l'expression de ma gratitude bovine." Il signe "Docteur Célestin", avec un paraphe magnifique, et il le regarde longtemps. "Mon père aurait voulu que je sois quelque chose", dit-il. Il ne te demande pas à quoi ça sert. | He wets his nib. "Please accept, dear colleague, the expression of my bovine gratitude." He signs "Doctor Célestin," with a magnificent flourish, and looks at it for a long time. "My father wanted me to be something," he says. He doesn't ask you what it's for.
+- retour {iq 0} [Plier la lettre.] | [Fold the letter.]
+= vete_non
+"Un homme inquiet, il faut le laisser s'inquiéter un peu", dit Célestin. "C'est peut-être qu'il a raison." | "A worried man should be allowed to worry a little," says Célestin. "Maybe it's because he's right."
+- retour {iq 0} Peut-être. | Maybe.

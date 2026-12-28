@@ -21,10 +21,11 @@ Iris, Sidonie, Blandine and Filing Unit 9 each have something to settle. It star
 
 <table>
 <tr><td width="250" valign="top"><img src="../images/BOIRIS.jpg" width="230" alt="Iris Delmas"><br><sub>Iris Delmas</sub><br></td><td valign="top"><b>1.</b> Ask her: “You've been somewhere else since this morning. What is it?”</td></tr>
-<tr><td width="250" valign="top"><img src="../images/BOAUGUS.jpg" width="230" alt="Auguste Delmas, archivist"><br><sub>Auguste Delmas, archivist</sub><br></td><td valign="top"><b>2.</b> <b>Auguste</b>, in the Vault's archives, keeps the register and the stamp. If he's gone, the Vault's console holds the same record.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOAUGUS.jpg" width="230" alt="Auguste Delmas, archivist"><br><sub>Auguste Delmas, archivist</sub><br></td><td valign="top"><b>2.</b> <b>Auguste</b>, in the Vault's archives, keeps the register and the stamp. He denies it at first: press him (Speech), steal the record (Steal), or come with Iris and 7 Charisma. If he's gone, the Vault's console holds the same record.</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BOMOISE.jpg" width="230" alt="Moses, of Harmony"><br><sub>Moses, of Harmony</sub><br></td><td valign="top"><b>3.</b> <b>Moses</b>, in Harmony, remembers the last woman to arrive.</td></tr>
 <tr><td width="250" valign="top"><img src="../images/sous_station.jpg" width="230" alt="The station machine"><br><sub>The station machine</sub><br></td><td valign="top"><b>4.</b> Go down into the station under Harmony: the microphone in the tree kept everything.</td></tr>
-<tr><td width="250" valign="top"><img src="../images/BOIRIS.jpg" width="230" alt="Iris Delmas"><br><sub>Iris Delmas</sub><br></td><td valign="top"><b>5.</b> Give her the tape, and choose what you tell her about her grandfather.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BORELEV.jpg" width="230" alt="Rolande, recovery"><br><sub>Rolande, recovery</sub><br></td><td valign="top"><b>5.</b> <b>On the way out, four Vault agents</b> want the tape back. Fight, hand over a blank tape (Steal), prove the tape no longer exists (Speech, hard), or let Iris talk to Rolande.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOIRIS.jpg" width="230" alt="Iris Delmas"><br><sub>Iris Delmas</sub><br></td><td valign="top"><b>6.</b> Outdoors, give Iris the tape, and choose what you tell her about her grandfather.</td></tr>
 </table>
 
 | How to finish | What you get |
@@ -44,15 +45,29 @@ Iris, Sidonie, Blandine and Filing Unit 9 each have something to settle. It star
 <table>
 <tr><td width="250" valign="top"><img src="../images/BOSIDON.jpg" width="230" alt="Sidonie, receipts"><br><sub>Sidonie, receipts</sub><br></td><td valign="top"><b>1.</b> “That pan that clangs when you run, where did it come from?” There's a mark engraved on the bottom.</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BOMARCE.jpg" width="230" alt="Marcel, retired from the press"><br><sub>Marcel, retired from the press</sub><br><img src="../images/BOGASTO.jpg" width="230" alt="Gaston, owner of the Last Glass"><br><sub>Gaston, owner of the Last Glass</sub><br></td><td valign="top"><b>2.</b> <b>Marcel</b>, at the Last Glass, knows his own work. If he's dead, ask Gaston.</td></tr>
-<tr><td width="250" valign="top"><img src="../images/BOSIDON.jpg" width="230" alt="Sidonie, receipts"><br><sub>Sidonie, receipts</sub><br></td><td valign="top"><b>3.</b> At the Tollhouse, with her, you have to dig under the parking lot: at night, with a lie (Speech), for $200, or once nobody is left.</td></tr>
-<tr><td width="250" valign="top"><img src="../images/BOANSEL.jpg" width="230" alt="Anselme, the gravedigger"><br><sub>Anselme, the gravedigger</sub><br></td><td valign="top"><b>4.</b> <b>Anselme</b>, in the Rivets, gives the seller a grave ($50), or dig it yourselves.</td></tr>
-<tr><td width="250" valign="top"><img src="../images/BOMARCE.jpg" width="230" alt="Marcel, retired from the press"><br><sub>Marcel, retired from the press</sub><br><img src="../images/BOSIDON.jpg" width="230" alt="Sidonie, receipts"><br><sub>Sidonie, receipts</sub><br></td><td valign="top"><b>5.</b> Take Sidonie to talk to Marcel, then talk to her again.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOSIDON.jpg" width="230" alt="Sidonie, receipts"><br><sub>Sidonie, receipts</sub><br></td><td valign="top"><b>3.</b> At the Tollhouse, with her, you have to dig under the parking lot: at night and quietly (Sneak), with a lie (Speech), for $200, or once nobody is left.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOINSPE.jpg" width="230" alt="Modeste, ground inspector"><br><sub>Modeste, ground inspector</sub><br></td><td valign="top"><b>4.</b> <b>At the slightest noise, or if you paid</b>, four inspectors show up. Fight, pay $300, or let Sidonie quote them the regulations (Barter).</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOANSEL.jpg" width="230" alt="Anselme, the gravedigger"><br><sub>Anselme, the gravedigger</sub><br></td><td valign="top"><b>5.</b> <b>Anselme</b>, in the Rivets, gives the seller a grave ($50), or dig it yourselves.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOMARCE.jpg" width="230" alt="Marcel, retired from the press"><br><sub>Marcel, retired from the press</sub><br><img src="../images/BOSIDON.jpg" width="230" alt="Sidonie, receipts"><br><sub>Sidonie, receipts</sub><br></td><td valign="top"><b>6.</b> Take Sidonie to talk to Marcel. If you keep quiet, he raises the bottle: calm him down (Speech), step between them, or let her answer for it.</td></tr>
 </table>
 
 | How to finish | What you get |
 |---|---|
 | Without the book, or with a properly filled receipt | 1500 XP in all, karma +15; she stops deducting her $15 a day |
 | <b>Romance</b>, as a man: the next day, then outdoors, in the evening after nine | 450 XP |
+
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Captain Prudence : Here&#x27;s three hundred dollars for the armor. | The Tollhouse +5 |
+| Captain Prudence : I brought you nine hundred dollars. You can throw in the armor. | The Tollhouse +5 |
+| Captain Prudence : The Vault owes you three months, and you owe them to her. Let&#x27;s call it even. | The Tollhouse +5 |
+| Anselme, the gravedigger : I have somebody to bury. His name is Lucien. [$50] | The Rivets +5 |
+| Marcel, retired from the press : He kept your share for you, Marcel. Don&#x27;t spend it like this. | The Rivets +15 |
+| Marcel, retired from the press : [Pick up the pieces.] | The Rivets +15 |
+| Marcel, retired from the press : [Push a chair toward her.] | The Rivets +15 |
+| Sidonie, receipts : The three receipts are signed. Here they are. | The Tollhouse +5 |
 
 [Back to top](#the-companions)
 
@@ -67,13 +82,27 @@ Iris, Sidonie, Blandine and Filing Unit 9 each have something to settle. It star
 <tr><td width="250" valign="top"><img src="../images/BOSOLEN.jpg" width="230" alt="Nurse Solène"><br><sub>Nurse Solène</sub><br><img src="../images/BOINFIR.jpg" width="230" alt="Brother Lambert, medic"><br><sub>Brother Lambert, medic</sub><br></td><td valign="top"><b>2.</b> <b>Solène</b>, in the Vault, or <b>Lambert</b>, in the bunker, will say what it takes. With 75 in Doctor, you can listen to it yourself.</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BOTICKE.jpg" width="230" alt="Mister Forty-Four"><br><sub>Mister Forty-Four</sub><br><img src="../images/BOHUBER.jpg" width="230" alt="Hubert, repairman"><br><sub>Hubert, repairman</sub><br></td><td valign="top"><b>3.</b> You need a watch that's never wrong. In Nine Hundred, somebody is very punctual; otherwise Hubert has one for $500.</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BOHUBER.jpg" width="230" alt="Hubert, repairman"><br><sub>Hubert, repairman</sub><br></td><td valign="top"><b>4.</b> <b>Hubert</b> connects it with a small energy cell, and needs a night. With Repair, do it yourself.</td></tr>
-<tr><td width="250" valign="top"><img src="../images/BOSOLEN.jpg" width="230" alt="Nurse Solène"><br><sub>Nurse Solène</sub><br><img src="../images/BOINFIR.jpg" width="230" alt="Brother Lambert, medic"><br><sub>Brother Lambert, medic</sub><br></td><td valign="top"><b>5.</b> Have Solène or Lambert operate (three stimpaks, or a Doctor roll), or do it yourself (Doctor, hard).</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOVOLEU.jpg" width="230" alt="Aristide, watches and jewelry"><br><sub>Aristide, watches and jewelry</sub><br></td><td valign="top"><b>5.</b> <b>At Hubert's, the watch is stolen overnight.</b> Aristide and his men are at the end of the street: fight, pay $600, steal it back, or talk to him about the time that's left. During that fight Blandine's heart stops: protect her.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOSOLEN.jpg" width="230" alt="Nurse Solène"><br><sub>Nurse Solène</sub><br><img src="../images/BOINFIR.jpg" width="230" alt="Brother Lambert, medic"><br><sub>Brother Lambert, medic</sub><br></td><td valign="top"><b>6.</b> Have Solène or Lambert operate (three stimpaks, or a Doctor roll), or do it yourself (Doctor, hard). Her heart stops in the middle of the operation: keep a small energy cell or a super stimpak.</td></tr>
 </table>
 
 | How to finish | What you get |
 |---|---|
 | Her heart no longer stops | from 1050 to 1200 XP; she gains 25 hit points |
 | <b>Romance</b>, as a man who told her he isn't the Doctor: the next day, then outdoors, in the evening after nine | 450 XP |
+
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Nurse Solène : [Massage her heart with two fingers, in time with the watch.] | Vault 47 +5 |
+| Nurse Solène : [Give it a shock, with a small energy cell.] | Vault 47 +5 |
+| Nurse Solène : [Stick a super stimpak straight into it.] | Vault 47 +5 |
+| Brother Lambert, medic : [Massage her heart with two fingers, in time with the watch.] | The Brotherhood +5 |
+| Brother Lambert, medic : [Give it a shock, with a small energy cell.] | The Brotherhood +5 |
+| Brother Lambert, medic : [Stick a super stimpak straight into it.] | The Brotherhood +5 |
+| Blandine, ready to go : [Examine her, without asking her anything.] | Church-City +5 |
+| Blandine, ready to go : [Explain to her how a box can be bigger on the inside.] | Church-City +5 |
 
 [Back to top](#the-companions)
 
@@ -87,12 +116,19 @@ Iris, Sidonie, Blandine and Filing Unit 9 each have something to settle. It star
 <tr><td width="250" valign="top"><img src="../images/BOCLASS.jpg" width="230" alt="Filing Unit 9"><br><sub>Filing Unit 9</sub><br></td><td valign="top"><b>1.</b> “Do you really have no name? Apart from Nine?” Remember what he remembers.</td></tr>
 <tr><td width="250" valign="top"><img src="../images/registre4.jpg" width="230" alt="The dormitory screen"><br><sub>The dormitory screen</sub><br></td><td valign="top"><b>2.</b> The screen sealed into the wall, on the dormitory floor where he was found, keeps the mail room's list.</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BOCLASS.jpg" width="230" alt="Filing Unit 9"><br><sub>Filing Unit 9</sub><br></td><td valign="top"><b>3.</b> Three names: only one fits his memories. A mistake costs a day.</td></tr>
-<tr><td width="250" valign="top"><img src="../images/BOGINET.jpg" width="230" alt="Ginette, owner of the Bicentennial"><br><sub>Ginette, owner of the Bicentennial</sub><br><img src="../images/BOCLASS.jpg" width="230" alt="Filing Unit 9"><br><sub>Filing Unit 9</sub><br></td><td valign="top"><b>4.</b> Take him to <b>Nine Hundred</b>, to the Bicentennial, then talk to him again.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOUNITE.jpg" width="230" alt="Unit 8"><br><sub>Unit 8</sub><br></td><td valign="top"><b>4.</b> He needs proof: his badge stayed on the floor where you found him. <b>Unit 8</b> is wearing it, and thinks it's Raymond. Tell it its real name (Speech), unplug it (Repair), or fight.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOGINET.jpg" width="230" alt="Ginette, owner of the Bicentennial"><br><sub>Ginette, owner of the Bicentennial</sub><br><img src="../images/BOCLASS.jpg" width="230" alt="Filing Unit 9"><br><sub>Filing Unit 9</sub><br></td><td valign="top"><b>5.</b> Take him to <b>Nine Hundred</b>, to the Bicentennial, then talk to him again.</td></tr>
 </table>
 
 | How to finish | What you get |
 |---|---|
 | He gets his name back, and better | 1800 XP in all, karma +15 |
+
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Ginette, owner of the Bicentennial : There&#x27;s somebody here to see you. He&#x27;s late. | Nine Hundred +15 |
 
 💡 If he lost his memories during the repair, the quest works all the same.
 

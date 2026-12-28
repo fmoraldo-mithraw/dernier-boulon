@@ -62,6 +62,7 @@ public static partial class Prog { static int Far(int a,int b){ int dx=Math.Abs(
   // town invisibles cartes... : les personnages que le jeu ne dessinera pas (leur dessin ne sait pas tenir leur arme)
   case "invisibles": foreach(string f in a.Skip(1)) Make.Ghosts(T.Map(f+".MAP"),f); break;
   // town grille CARTE etage x y [rayon] : les cases autour d'un point : # bloquee, P quelqu'un, . accessible, ? hors d'atteinte (les gens comptent comme des obstacles, les portes sont ouvertes)
+  case "bandes": foreach(string f in new[]{"PEAGE","NEUFCENT","BONENT","FOND1"}) Trials.Reach(f,T.Map(f+".MAP")); break;   // everybody of the bands of Trials.cs can be reached on foot
   case "grille": Make.Plan(T.Map(a[1]+".MAP"),int.Parse(a[2]),int.Parse(a[3]),int.Parse(a[4]),a.Length>5?int.Parse(a[5]):8); break;
   // town abords cartes... : ceux a qui on parle et que le joueur ne peut pas approcher, les passants comptant comme des obstacles
   case "abords": foreach(string f in a.Skip(1)) Make.Around(T.Map(f+".MAP"),f); break;

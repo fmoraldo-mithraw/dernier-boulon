@@ -27,7 +27,7 @@ new(); cmd('sk 9 0'); go(173,112,121,0); n=len(log()); o=[l for l in cmd('find 1
 # --- Odilon
 new(); cmd('sets boarticl 1','sets boodifau 2','sets boacces_ 2','setg 684 3','setg 685 1','sk 7 250'); go(174,101,97,1); meet('Odilon',1); pick('certificat de décès'); shot('g0'); bye(); n=len(log()); go(174,104,90,0); attend(n,8) and bye(); meet('Régis',0); check(pick('Il est dans un sac'),'un mort a sortir'); pick('très contagieux'); shot('g1'); bye(); check(sg('boodifau')==3,'Regis regardera le mur'); go(174,101,97,1); meet('Odilon',1); check(pick('ne comptez pas'),'il part'); bye(); check(sg('boarticl')==4,'il est parti')
 # --- le Pip-Boy
-new(); go(173,66,110,0); cmd('setg 684 1','setg 679 1','setg 691 1','setg 654 2','setg 666 1','sets bosuspec 1','setg 665 3','sets boaccess 1','setg 685 1','sets boacces_ 1','setg 690 1','sets borepdb_ 30','sets boreppr_ -30','sets boreppe_ -60',wait=1); time.sleep(6)
+new(); go(173,66,110,0); cmd('setg 694 1','sets borelais 1','setg 684 1','setg 679 1','setg 691 1','setg 654 2','setg 666 1','sets bosuspec 1','setg 665 3','sets boaccess 1','setg 685 1','sets boacces_ 1','setg 690 1','sets borepdb_ 30','sets boreppr_ -30','sets boreppe_ -60',wait=1); time.sleep(6)
 for g,v in ((13,1),(15,1),(16,1),(17,2),(73,2),(298,2),(19,2),(36,1),(392,15)): gv(g,v)
 cmd('sets bosouche 1'); time.sleep(3); gv(16,2); cmd('setg 691 3'); time.sleep(3); gv(16,0); cmd('setg 691 1'); time.sleep(3)
 key('p',wait=2); shot('h0'); 

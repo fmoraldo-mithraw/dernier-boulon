@@ -37,6 +37,20 @@ Le Tribut est le village en surface. Le bunker est en dessous. La patrouille en 
 | Les trois objets | 300 $, 750 XP et un cadeau pour chacun, puis 1130 XP |
 | <b>L'autre voie</b>, l'ancienne épreuve : le coffre de la dernière maison de Bonne-Entente (code <b>61</b>, le nombre de tombes), puis Ginette, à Neuf-Cents, puis les candidats recalés devant la porte | 450 + 900 + 600 XP |
 
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| Initié Gontran : Tout est revenu à sa place. Les trois. | La Confrérie +15 |
+| Initié Gontran : Voilà ton disque. | La Confrérie +15 |
+| Initié Gontran : Alors ça fait trois. | La Confrérie +15 |
+| Initié Gontran : C&#x27;était le dernier. | La Confrérie +15 |
+| Ginette, patronne du Bicentenaire : Hubert vous a gravé une copie. Vous garderez vos samedis. | Neuf-Cents +15 |
+| Ginette, patronne du Bicentenaire : [Boire.] | Neuf-Cents +10 |
+| Ginette, patronne du Bicentenaire : Monsieur Pradel ? Mademoiselle Violette vous attend. Et on n&#x27;est pas samedi. | Neuf-Cents +10 |
+| Ginette, patronne du Bicentenaire : [Le regarder dans les yeux et ne plus bouger, jusqu&#x27;à ce qu&#x27;il cligne.] | Neuf-Cents +10 |
+| Ginette, patronne du Bicentenaire : [Echanger les deux verres pendant que tout le monde retient son souffle.] | Neuf-Cents +10 |
+
 💡 Le dernier survivant de chaque poste porte la clé du coffre. Tuer Carmin compte pour un des trois.
 
 [Haut de la page](#le-bunker-de-la-confrérie-et-le-tribut)
@@ -66,6 +80,20 @@ Le Tribut est le village en surface. Le bunker est en dessous. La patrouille en 
 | Apporter le vote du Conseil : on n'enfonce plus les portes | 900 XP, karma +25 |
 | Prendre l'abri d'assaut, une fois tout préparé | 1500 $, une armure, karma -100 |
 
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| Paladin Durance, Confrérie de l'Acier : J&#x27;ai mieux que l&#x27;adresse : voici leur Coeur d&#x27;écoute. | La Confrérie +25, L'Abri 47 -25 |
+| Paladin Durance, Confrérie de l'Acier : Sous l&#x27;usine de Dernier Boulon. Après vous. [Les trahir.] | La Confrérie -50, L'Abri 47 +30 |
+| Paladin Durance, Confrérie de l'Acier : L&#x27;abri est sous Bonne-Entente. Creusez profond. [Mentir.] | L'Abri 47 +20, La Confrérie -10 |
+| Paladin Durance, Confrérie de l'Acier : [Dérégler leur détecteur : il indiquera Bonne-Entente.] | L'Abri 47 +20, La Confrérie -10 |
+| Paladin Durance, Confrérie de l'Acier : J&#x27;ai mieux : une caisse Vault-Tec, encore sous scellés. | L'Abri 47 +20, La Confrérie -10 |
+| Paladin Durance, Confrérie de l'Acier : Le Conseil a voté : on n&#x27;enfonce plus les portes des autres. | L'Abri 47 +20 |
+| Paladin Durance, Confrérie de l'Acier : J&#x27;en suis certain. Où est-ce que je retire mon armure ? | La Confrérie +30, L'Abri 47 -50 |
+| Paladin Durance, Confrérie de l'Acier : Allez-y. Et commencez par les inviter à sortir. | La Confrérie +30, L'Abri 47 -50 |
+| Paladin Durance, Confrérie de l'Acier : J&#x27;apporte un ordre du Conseil : on n&#x27;enfonce plus les portes des autres. | L'Abri 47 +20 |
+
 [Haut de la page](#le-bunker-de-la-confrérie-et-le-tribut)
 
 ## Les Portes et les Fenêtres
@@ -91,6 +119,16 @@ Le Tribut est le village en surface. Le bunker est en dessous. La patrouille en 
 | <b>Les Fenêtres</b> : ouvrir (avec Ysolde ou Mélisande) | 1130 XP, karma +30 |
 | <b>Les Portes</b> : fermer (avec Aldric ou Berthe) | 600 $, 900 XP, karma -25 |
 
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| L'Ancien Hautmont : J&#x27;ai réuni mes quatre voix. | La Confrérie +20 |
+| L'Ancien Hautmont : J&#x27;en ai trois, et Aldric est du nombre. Vous avez dit qu&#x27;il comptait double. | La Confrérie +20 |
+| L'Ancien Hautmont : J&#x27;ai une lettre des Collines Perdues. [Tendre la fausse lettre d&#x27;Auguste.] | La Confrérie -15 |
+| L'Ancien Hautmont : Ouvrez. Dehors, des gens manquent de tout ce que vous rangez ici. | La Confrérie +20, Le Tribut +15 |
+| L'Ancien Hautmont : Fermez. Votre porte est la seule chose de cette vallée qui tienne encore debout. | La Confrérie +20, Le Tribut -25 |
+
 [Haut de la page](#le-bunker-de-la-confrérie-et-le-tribut)
 
 ## La relique 213
@@ -109,6 +147,13 @@ Le Tribut est le village en surface. Le bunker est en dessous. La patrouille en 
 | Le rendre à Mélisande | 250 $, 380 XP |
 | « Gardez-le. Mais pensez à ouvrir une fenêtre. » | 380 XP, karma +10 |
 
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| Scribe Mélisande, archiviste : J&#x27;ai retrouvé votre numéro 213. [Rendre le grille-pain.] | La Confrérie +15 |
+| Initié Colas : Gardez-le. Mais pensez à ouvrir une fenêtre. | La Confrérie +5 |
+
 [Haut de la page](#le-bunker-de-la-confrérie-et-le-tribut)
 
 ## Une recrue
@@ -126,6 +171,13 @@ Le Tribut est le village en surface. Le bunker est en dessous. La patrouille en 
 | Comment finir | Ce que tu gagnes |
 |---|---|
 | Une recrue | 300 $, des munitions, 450 XP |
+
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| Colin, apprenti pillard : Tu sais que la Confrérie recrute ? Elle fournit l&#x27;armure. | La Confrérie +5, Le Péage -5 |
+| Clovis, sous la tente : Je connais des lits vides, et là-bas, personne ne crie. | La Confrérie +10 |
 
 [Haut de la page](#le-bunker-de-la-confrérie-et-le-tribut)
 
@@ -147,6 +199,16 @@ Le Tribut est le village en surface. Le bunker est en dessous. La patrouille en 
 | Faire revoter le Conseil : « [Te glisser derrière le fauteuil de Taillefer et parler à sa place.] » (Discrétion) | 600 XP, karma +15 |
 | Vendre l'histoire à Vasseur | 600 $, 300 XP, karma -10 |
 
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| La dirigeante Vasseur : Des hommes en armure noire ont brûlé un frère de la Confrérie. | L'Abri 47 +10, La Confrérie -10 |
+| L'Ancien Hautmont : [Te glisser derrière le fauteuil de Taillefer et parler à sa place.] | La Confrérie +15 |
+| Frère Lambert, infirmier : Une infirmière de l&#x27;abri vous envoie ça. Une couche fine, matin et soir. | La Confrérie +15 |
+| Frère Lambert, infirmier : C&#x27;est une brûlure au plasma. Donnez-moi une lame propre et de l&#x27;eau. [Le soigner.] | La Confrérie +15 |
+| Frère Lambert, infirmier : [Donner un super stimpak pour le frère Josse.] | La Confrérie +15 |
+
 [Haut de la page](#le-bunker-de-la-confrérie-et-le-tribut)
 
 ## La patrouille disparue
@@ -166,6 +228,19 @@ Le Tribut est le village en surface. Le bunker est en dessous. La patrouille en 
 |---|---|
 | Le ramener | 500 $, deux super stimpaks, 680 XP, karma +10 ; +530 XP si tu l'as soigné |
 | Le laisser là | 380 XP, karma -5, puis 200 $ et 380 XP |
+
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| L'Ancien Hautmont : J&#x27;ai ramené un de vos frères. | La Confrérie +25 |
+| L'Ancien Hautmont : Votre patrouille est morte. Tous les trois. | La Confrérie +10 |
+| Frère Anselin : Hautmont m&#x27;envoie. Il a gardé votre assiette. | La Confrérie +5 |
+| Frère Anselin : Venez, frère Anselin. Je vous ramène à votre bunker. | La Confrérie +5 |
+| Frère Anselin : Venez. On rentre. | La Confrérie +5 |
+| Frère Anselin : [Lui prendre son arme et la poser loin de lui.] Restez là. Ecoutez la fin. | La Confrérie -5 |
+| Frère Anselin : [Lui prendre son arme.] Restez là. Ecoutez la fin. | La Confrérie -5 |
+| Frère Anselin : Venez. Je vous ramène à votre bunker. | La Confrérie +5 |
 
 💡 Le ramener sans le soigner a des suites, quelques jours plus tard.
 
@@ -188,6 +263,16 @@ Le Tribut est le village en surface. Le bunker est en dessous. La patrouille en 
 | L'envoyer faire l'école à Vis-à-Vis (Discours, ou si le bunker est ouvert) | 900 XP, karma +10 |
 | « Et si les élèves venaient ici, la nuit ? » | 680 XP |
 
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| Scribe Mélisande, archiviste : Alors écrivez-la dans le registre des naissances. | La Confrérie +10, Les Impairs +10, Les Pairs +10 |
+| Scribe Mélisande, archiviste : Le Conseil a ouvert la fenêtre. Laissez passer quelque chose. | La Confrérie +10, Les Impairs +10, Les Pairs +10 |
+| Scribe Mélisande, archiviste : Et si les élèves venaient ici, la nuit ? | La Confrérie +15 |
+| Relique 214 : Oui. Tous les vingt-huit. Le 23 octobre. | La Confrérie +5 |
+| Relique 214 : Non. Il y en a un qui a la grippe. | La Confrérie +5 |
+
 💡 Une mauvaise réponse et tu vas au coin jusqu'au lendemain. Le bon examen rapporte 750 XP.
 
 [Haut de la page](#le-bunker-de-la-confrérie-et-le-tribut)
@@ -208,5 +293,14 @@ Le Tribut est le village en surface. Le bunker est en dessous. La patrouille en 
 | Ramener la brahmine | 680 XP, karma +10 |
 | Dix peaux de gecko | 380 XP, karma +10 |
 | Convaincre Berthe d'en inscrire une fausse (Troc) | 230 XP |
+
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| L'Ancien Hautmont : Ouvrez. Dehors, des gens manquent de tout ce que vous rangez ici. | La Confrérie +20, Le Tribut +15 |
+| Chevalière Berthe, intendante : Il manquera une brahmine dans le tribut du village, lundi. | Le Tribut +10, La Confrérie -5 |
+| Onésime, doyen du Tribut : La voilà. Elle a marché tout le long sans se plaindre. | Le Tribut +15 |
+| Onésime, doyen du Tribut : J&#x27;ai justement dix peaux de gecko. Les voilà. | Le Tribut +10 |
 
 [Haut de la page](#le-bunker-de-la-confrérie-et-le-tribut)

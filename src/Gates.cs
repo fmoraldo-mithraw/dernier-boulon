@@ -10,10 +10,10 @@ public static class Gates {
  // The engine reads the number of the hex the player left by again while it loads the next map: if there is a grid on it there too, it takes
  // it for a new exit and forgets where to put him. So a grid never has the number of a grid of the map it leads to: Patch moves those hexes to the nearest number that is free there.
  public static readonly Dictionary<string,Place> Of=new Dictionary<string,Place>{
-  {"BOULON2",P(56,103,1,62,107,World('L',43,104),World('R',145,97),Way('B',66,141,"RIVETS",104,53,3))},
+  {"BOULON2",P(56,103,1,54,106,World('L',43,104),World('R',145,97),Way('B',66,141,"RIVETS",104,53,3))},
   {"BONENT",P(57,103,1,66,104,World('L',43,104),World('R',145,97))},
-  {"VISAVIS",P(57,103,1,60,109,World('L',43,104),Way('R',145,97,"ZERO",56,106,1))},
-  {"PROVID",P(57,103,1,63,105,World('L',44,103),World('R',142,102),Way('T',112,45,"PASENC",92,134,0))},
+  {"VISAVIS",P(57,103,1,55,97,World('L',43,104),Way('R',145,97,"ZERO",56,106,1))},
+  {"PROVID",P(57,103,1,67,101,World('L',44,103),World('R',142,102),Way('T',112,45,"PASENC",92,134,0))},
   {"PEAGE",P(57,103,1,59,116,World('L',43,104),World('R',145,97))},
   {"RIVETS",P(102,138,0,104,128,World('B',93,154),Way('T',102,41,"BOULON2",74,126,0))},
   {"ZERO",P(55,116,0,59,108,World('B',42,130),Way('L',43,104,"VISAVIS",131,99,4,2))},

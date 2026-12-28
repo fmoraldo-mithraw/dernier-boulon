@@ -35,6 +35,16 @@ Two halves of a village on either side of a road: the Evens and the Odds. The Ze
 | Keep quiet for $200 | 190 XP, karma -15 |
 | Pour Corbin's vial in the Thursday coffee | 530 XP, karma -30 |
 
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Hortense, the Even side : I can keep quiet, but it&#x27;ll cost you two hundred dollars. | The Evens -15 |
+| Hortense, the Even side : I&#x27;m going to tell the whole village the truth. | The Evens +10 |
+| Hortense, the Even side : Célestin, the postman. I can prove it. | The Evens +5 |
+| Achille, the Odd side : Thursday, I&#x27;ll make the coffee. [Pour the Serenity-7 into it.] | The Evens -25, The Odds -25 |
+| Achille, the Odd side : The one about hating Providence, all together. | The Evens +15, The Odds +15 |
+
 [Back to top](#loggerheads-and-the-zero)
 
 ## Zoé and Zéphyrin's breakup
@@ -54,6 +64,14 @@ Two halves of a village on either side of a road: the Evens and the Odds. The Ze
 |---|---|
 | “Here's the take: two hundred for you, a hundred for me.” | 380 XP, karma +10, and $100 for you |
 | Keep it all | $300, 150 XP, karma -15 |
+
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| BOZOE | : Here&#x27;s your two hundred dollars. My share&#x27;s already gone. | The Zero +15 |
+| BOZOE | : Here&#x27;s the take: two hundred for you, a hundred for me. | The Zero +15 |
+| BOZOE | : Hortense and Achille wouldn&#x27;t give a thing. [Keep it all.] | The Zero -25 |
 
 [Back to top](#loggerheads-and-the-zero)
 
@@ -75,6 +93,20 @@ Two halves of a village on either side of a road: the Evens and the Odds. The Ze
 | “I'll take both. Open the cage. [$601]” ($400 if you are a slaver) | 530 XP, karma +30 |
 | Steal the key, unscrew the hinge (Traps), turn his partner against him or scare him (Speech) | 530 XP, karma +15 to +30 |
 | Fight him | possible, but dangerous |
+
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Malor, slaver : Their neighbors are buying them back, and they apologize. [$601] | The Evens +15, The Odds +15 |
+| Malor, slaver : I&#x27;ll take both. Open the cage. [$601] | The Evens +5, The Odds +5 |
+| Malor, slaver : The Brotherhood is on patrol, and it confiscates anything shiny. | The Evens +5, The Odds +5 |
+| Malor, slaver : And for a colleague from the Guild, how much would that be? [$400] | The Evens +5, The Odds +5 |
+| Malor, slaver : [Take the key while he&#x27;s counting his teeth.] | The Evens +5, The Odds +5 |
+| Malor, slaver : [Unscrew the hinge at the back of the cage.] | The Evens +5, The Odds +5 |
+| Malor, slaver : And your partner, behind you, how much would he be worth? | The Evens +5, The Odds +5 |
+| Malor, slaver : Nothing. They&#x27;re offering you a spot in the middle of the shooting stand. You&#x27;ve got an hour&#x27;s head start. | The Evens +5, The Odds +5 |
+| Malor, slaver : Fifteen hundred. But for six hundred out of your pocket, I&#x27;ll be running late. | The Evens +5, The Odds +5 |
 
 [Back to top](#loggerheads-and-the-zero)
 
@@ -98,6 +130,16 @@ Two halves of a village on either side of a road: the Evens and the Odds. The Ze
 | Talk the widow into taking them in (Speech) | 300 XP |
 | Sell it to them for $60 | 150 XP |
 
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Anicet, eldest of the three brothers : I&#x27;ve got the widow&#x27;s boot, and another the gravedigger gave me. With yours that makes five. | The Odds +10, The Evens +10 |
+| Anicet, eldest of the three brothers : I brought you the fourth boot. Here it is. | The Evens +15, The Odds -10 |
+| Anicet, eldest of the three brothers : I&#x27;ve got the fourth boot. Give me sixty dollars and nobody will ever see it again. | The Odds +5, The Evens -10 |
+| Léonie, widow : [Take the boot while she&#x27;s dusting.] | The Evens -10 |
+| Léonie, widow : The three brothers across the road have three boots. With yours, you&#x27;d have two pairs. | The Evens +10, The Odds -5 |
+
 [Back to top](#loggerheads-and-the-zero)
 
 ## Seven of us
@@ -119,5 +161,25 @@ Two halves of a village on either side of a road: the Evens and the Odds. The Ze
 | Ask the dog what it thinks | 380 XP, karma +10 |
 | Pay $150 | 300 XP, karma +10 |
 | Hand over two residents | $300, karma -40 |
+
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Gédéon, who counts : Just put me down on your slate. With me, that makes eight. | The Zero +10 |
+| Gédéon, who counts : To get down to six, all it would take is for one of you to disappear before Thursday. | The Zero -25 |
+| Gédéon, who counts : Did you think of counting the dog? | The Zero +10 |
+| Gédéon, who counts : [Whistle for the dog and have him sit next to the others.] | The Zero +10 |
+| Casimir, rope man for the Odds : He&#x27;s with Malor, the slaver. In the cage. | The Zero +5 |
+| Casimir, rope man for the Odds : Here&#x27;s a hundred and fifty dollars, for his three days&#x27; work. | The Zero +15 |
+| Casimir, rope man for the Odds : Here&#x27;s a hundred and fifty dollars, for Anatole&#x27;s three days&#x27; work. | The Zero +15 |
+| Casimir, rope man for the Odds : And the rope, who does it belong to? Him, or you? | The Zero +15 |
+| Casimir, rope man for the Odds : [Cut the rope while he&#x27;s talking.] | The Zero +15, The Odds -10 |
+| Casimir, rope man for the Odds : [Grab the other end of the rope, and pull.] | The Zero +15, The Odds -10 |
+| Casimir, rope man for the Odds : All right. Take the two who sleep at the back. | The Zero -50, The Odds +15 |
+| Casimir, rope man for the Odds : I&#x27;ve already counted. [Fight.] | The Zero +15, The Odds -20 |
+| Casimir, rope man for the Odds : Why don&#x27;t you ask him what he thinks? | The Zero +15 |
+| Casimir, rope man for the Odds : Ask the dog what he thinks about it. | The Zero +15 |
+| Casimir, rope man for the Odds : Your godson Zéphyrin invites you to stay for dinner. | The Zero +15, The Odds +5 |
 
 [Back to top](#loggerheads-and-the-zero)

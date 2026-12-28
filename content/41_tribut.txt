@@ -34,8 +34,10 @@ Il est accroupi derrière une caisse, et il ne crie pas le moindre compliment. "
 - fait {&DEMREL=1; &RELAIS=2; &EMBUS=0; &EMBUS:=1} Le chef des Coupe-Route est mort. Ils n'arrêteront plus vos caravanes. | The Roadcutters' chief is dead. They won't be stopping your caravans anymore.
 - fait_ok {&RELAIS=2; &EMBUS>=4} C'est fini. Ceux qui m'avaient suivi<^e> ne se relèveront pas. | It's over. The ones who followed me won't be getting up.
 - fait3 {&DEMREL=1; &RELAIS=3} Les Coupe-Route sont partis piller quelqu'un d'autre. | The Roadcutters have gone off to rob somebody else.
-- poison {&RELAIS=4; x(&POISON == 0 or &POISON >= 4)} Carmin, des Coupe-Route, vous offre une brahmine pour lundi. | Carmin, of the Roadcutters, is giving you a brahmin for Monday.
-- poison {&RELAIS=5; x(&POISON == 0 or &POISON >= 4)} Carmin, des Coupe-Route, vous offre une brahmine pour lundi. | Carmin, of the Roadcutters, is giving you a brahmin for Monday.
+- chute_o {&CHUTE>=1; &CHUTE<=2} La brahmine est descendue ? | Has the brahmin gone down?
+- chute_o3 {&CHUTE>=3; &CHUTE<=6} Vous avez entendu quelque chose, en bas ? | Have you heard anything from down there?
+- poison {&RELAIS=4; &CHUTE=0; x(&POISON == 0 or &POISON >= 4)} Carmin, des Coupe-Route, vous offre une brahmine pour lundi. | Carmin, of the Roadcutters, is giving you a brahmin for Monday.
+- poison {&RELAIS=5; &CHUTE=0; x(&POISON == 0 or &POISON >= 4)} Carmin, des Coupe-Route, vous offre une brahmine pour lundi. | Carmin, of the Roadcutters, is giving you a brahmin for Monday.
 - . {} Je vous laisse. Gardez le sourire. | I'll leave you to it. Keep smiling.
 = vie
 "PRISONNIERS ? PROTEGES, VOUS VOULEZ DIRE !" Puis, plus bas : "Et puis un prisonnier, on le nourrit. Nous, c'est nous qui les nourrissons. J'y pense souvent, et je crois qu'il n'y a pas de mot pour ce qu'on est." | "PRISONERS? PROTECTED, YOU MEAN!" Then, lower: "Besides, a prisoner gets fed. With us, we're the ones who feed them. I often think about it, and I don't believe there's a word for what we are."
@@ -77,7 +79,7 @@ Les caravanes qui viennent des Collines Perdues n'arrivent plus. Ce sont des pil
 - retour {iq 0; &MORTS>=1; caps -100} Prenez les cent dollars, pour les planches. | Take the hundred dollars, for the planks.
 - retour {iq 0; &MORTS=0} Merci. Remerciez tout le village. | Thank you. And thank the whole village for me.
 - retour {iq 0; &MORTS>=1; karma -10; rep TR -25} Je suis désolé<^e>, mais je garde les trois cents. | I'm sorry, but I'm keeping the three hundred.
-= fait3 {&RELAIS:=9; caps 150; xp 380}
+= fait3 {&RELAIS:=9; caps 150; xp 380; rep TR 15; rep PE -5}
 "Ailleurs", répète-t-il tout bas, et on dirait qu'il parle de la mer. "C'est le plus bel endroit du monde, ailleurs. Tenez, voilà cent cinquante dollars. S'ils étaient morts, on vous aurait donné le double. Mais vous comprenez, les gens se sont cotisés, et ils auraient bien aimé voir quelque chose." | "Somewhere else," he repeats, very low, as if he were talking about the sea. "It's the most beautiful place in the world, somewhere else. Here, take a hundred and fifty dollars. If they were dead, we'd have given you double. But you understand, people chipped in, and they would have liked to see something."
 - retour {iq 0} Je comprends. | I understand.
 = poison
@@ -90,10 +92,9 @@ Il fait encore une fois le tour de la bête, la main posée sur son flanc, et el
 - poison_ok {&RAVIT>=2} Je vous ai tiré d'affaire pour le tribut. A votre tour. | I got you out of trouble over the tribute. Your turn.
 - poison_ok {c>=200; caps -200} Voilà deux cents dollars. Vous n'avez rien remarqué. | Here's two hundred dollars. You didn't notice a thing.
 - . {} Oubliez ce que je vous ai dit. | Forget it.
-= poison_ok {&RELAIS=4?6; &RELAIS=5?7; xp 600; karma -40; rep TR -50; rep CO -50; rep RE 40}
-Il finit par prendre la corde. "Je leur dirai que c'est la meilleure bête qu'on ait jamais eue. Ce ne sera même pas un mensonge, vu ce que les autres nous ont rapporté." Le lundi, le tribut descend par l'ascenseur. Le mardi, personne ne remonte, et tout le village écoute. | In the end he takes the rope. "I'll tell them it's the best animal we ever had. It won't even be a lie, considering what the others got us." On Monday the tribute goes down in the elevator. On Tuesday nobody comes back up, and the whole village listens.
-- . {} [Attendre avec eux.] | [Wait with them.]
-- . {} [Partir sans les regarder.] | [Leave without looking at them.]
+= poison_ok {&CHUTE:=1; treve CO; xp 300; karma -20; rep TR -20}
+Il finit par prendre la corde, et il enroule le bout deux fois autour de sa main. "Je dirai que c'est la meilleure qu'on ait jamais eue. Ce ne sera même pas un mensonge. Seulement, ce n'est pas moi que ça regarde. Le dimanche, le frère Lambert remonte exprès pour voir la bête. Il lui ouvre la bouche, il lui prend le pouls, et il renvoie tout ce qui tousse." Il sourit, par habitude. "Et moi avec, je suppose." | In the end he takes the rope, and winds it twice around his hand. "I'll say she's the best one we've ever had. It won't even be a lie. Only, it isn't me you have to worry about. On Sundays, Brother Lambert comes up specially to look at the animal. He opens her mouth, takes her pulse, and sends back anything that coughs." He smiles, out of habit. "And me along with it, I suppose."
+- . {iq 0} Je m'occupe du frère Lambert. | I'll take care of Brother Lambert.
 = poison_non
 Non. Ils sont lents, ils sont sourds et ils nous prennent tout. Mais au moins, depuis trente ans, je sais ce qu'ils nous prennent. Ceux qui vous envoient, je ne sais pas encore ce qu'ils nous prendraient. | No. They're slow, they're deaf and they take everything we have. But at least, after thirty years, I know what they take. The people who sent you, I don't know yet what they'd take.
 - poison2 {} Réfléchissez encore, Onésime. | Think it over some more, Onésime.
@@ -109,6 +110,13 @@ Il ne crie plus, mais il a gardé l'habitude de surveiller les tourelles. "Ce so
 "QUELLE EXCELLENTE IDEE !" Puis, plus bas : "Il nous reste les vieux, ceux que la Confrérie refuse. La viande est dure, mais c'est du vrai gecko. On pourrait vous en livrer vingt par mois, et en échange, il nous faudrait des clous et une chaise. La Confrérie a pris les nôtres. Elle a dit qu'on souriait mieux debout." | "WHAT A SPLENDID IDEA!" Then, lower: "We've still got the old ones, the ones the Brotherhood turns down. The meat's tough, but it's real gecko. We could deliver twenty a month, and in return we'd need some nails and a chair. The Brotherhood took ours. It said people smile better standing up."
 - . {&GECKOS:=1; xp 150} Marché conclu. Je vais le dire à Bertille. | It's a deal. I'll go tell Bertille.
 - retour {iq 0} Je vais d'abord lui en parler. | I'll talk to her about it first.
+= chute_o
+Il tapote le flanc de la bête, et la bête tousse. "Pas tant que le frère Lambert n'a pas dit oui. Il est à l'infirmerie, au premier niveau. C'est un homme doux. J'aurais préféré qu'il soit méchant." | He pats the animal's flank, and the animal coughs. "Not until Brother Lambert says yes. He's in the infirmary, on the first level. He's a gentle man. I'd have preferred it if he were a mean one."
+? {&CHUTE=2} "Lundi. Elle est entrée toute seule dans l'ascenseur, elle a cru qu'il y avait de l'ombre." Il compte sur ses doigts. "Trois jours, vous disiez. Je n'ai jamais autant regardé une porte." | "Monday. She walked into the elevator all by herself, she thought there was shade in there." He counts on his fingers. "Three days, you said. I've never looked at a door so much."
+- . {iq 0} Ne regardez pas trop la porte. | Don't look at the door too much.
+= chute_o3
+"D'abord on a entendu des chaises. Puis plus rien. Depuis, une voix compte, en bas, toute seule : une, deux, une, deux." Il ne sourit plus du tout. "Il en reste, vous comprenez ? Et ceux qui restent, ce sont ceux qui ne nous ont jamais rien demandé, parce qu'ils mangeaient dans des boîtes." | "First we heard chairs. Then nothing. Ever since, there's been a voice counting, down there, all alone: one, two, one, two." He's not smiling at all anymore. "There are some left, you understand? And the ones left are the ones who never asked us for anything, because they ate out of cans."
+- . {iq 0} Gardez les enfants loin de la porte. | Keep the children away from the door.
 @ BOLEONA | Léonard, à la pompe | Léonard, at the pump | Pas la pompe ! Elle est déjà cassée ! | Not the pump! It's already broken! | town | Léonard | Léonard
 ! Un homme à genoux devant une pompe. Il lui parle doucement, et elle ne lui répond pas. | A man on his knees in front of a pump. He talks to it gently. It doesn't answer.
 * mort {x(global_var(694) == 5)}
@@ -176,12 +184,14 @@ Il me dépassait déjà d'une tête, quand ils l'ont emmené. Il se tait un mome
 Je suis Carmin, et c'est moi qui commande ici. Dans la première colonne, j'écris ce qui passe sur cette route : des caisses, pour un bunker qui ne les ouvre même pas. Dans la deuxième, j'écris ce qui n'arrive jamais. Quand les deux colonnes sont égales, je suis content. Vous, je ne sais pas encore où vous mettre. Qui vous envoie ? | I'm Carmin, and I'm in charge here. In the first column I write what goes by on this road: crates, for a bunker that doesn't even open them. In the second I write what never arrives. When the two columns are equal, I'm happy. You, I don't know yet where to put you. Who sent you?
 = retour
 Je vous ai noté<^e> au crayon, dans mon carnet. Ca veut dire que je peux encore vous effacer. Alors, qu'est-ce que vous vouliez me dire ? | I've got you down in pencil, in my notebook. That means I can still rub you out. So, what did you want to tell me?
+? {&CHUTE=9} "Quelqu'un a parlé." Son crayon est cassé en deux, bien rangé devant lui. "La brahmine est morte avant d'être mangée, et le bunker a doublé sa garde. J'ai rayé votre nom, puis j'ai réfléchi : un traître vivant, c'est une information. Un traître mort, ce n'est qu'une ligne." Il ne sourit pas. "Qu'est-ce que vous me vendez, aujourd'hui ?" | "Somebody talked." His pencil is snapped in two, neatly arranged in front of him. "The brahmin died before anybody ate her, and the bunker has doubled its guard. I crossed out your name, and then I thought about it: a live traitor is information. A dead traitor's only a line." He isn't smiling. "What are you selling me today?"
 ? {&COLONN=3} La troisième colonne est remplie. Tout ce qui devait passer est passé, par ici. Vous êtes à l'encre, maintenant. L'encre, ça ne se gomme pas, vous savez. Dans les deux sens. | The third column is full. Everything that was due to pass has passed, this way. You're in ink now. Ink doesn't rub out, you know. That goes both ways.
 ? {&COLONN=4} J'ai envoyé trois hommes attendre une caravane, mardi, au bon endroit. Il y avait des armures. Trois lignes que j'ai dû barrer. Je refais mes calculs depuis ce matin, et je tombe toujours sur la même réponse : c'était de la malchance. Je n'aime pas cette réponse. | I sent three men to wait for a caravan, on Tuesday, in the right place. There were suits of armor. Three lines I had to cross out. I've been redoing my sums since this morning, and I keep getting the same answer: bad luck. I don't like that answer.
 ? {&COLONN=5} J'ai une ligne vide, à votre nom. Je l'ai gommée, mais on voit encore la trace. Qu'est-ce que vous vouliez me dire ? | I have an empty line where your name was. I rubbed it out, but you can still see the mark. What did you want to tell me?
 ? {&PREUVE=2} Je vous ai à l'encre, maintenant. Il reste une case vide, à côté de votre nom. Qu'est-ce que vous vouliez me dire ? | I have you down in ink now. There's one empty box next to your name. What did you want to tell me?
 % C'est noté. Quoi d'autre ? | It's written down. What else?
 + accueil,retour
+- combat {&CHUTE=9} C'est moi qui ai parlé à Lambert. | I'm the one who talked to Lambert.
 - colonne {&COLONN=0; &RELAIS=1} Vos deux colonnes, elles tombent toujours juste ? | Do your two columns always add up?
 - colonne_rend {&COLONN=2} J'ai l'itinéraire de Théobald. | I've got Théobald's route.
 - otage {&RANCON=1; &COLONN!=3} Vous gardez un jeune homme, Rémi. | You're holding a young man, Rémi.
@@ -193,7 +203,7 @@ Je vous ai noté<^e> au crayon, dans mon carnet. Ca veut dire que je peux encore
 ~ peage/peage_non 15 0 {$PRUD>=1; &RELAIS=1} Au nord, des pillards tiennent un péage, et donnent des reçus. | Up north some raiders run a tollhouse, and they hand out receipts.
 - bunker {&RELAIS=1; &PREUVE=0} Et le bunker où vont ces caisses, vous y avez pensé ? | And the bunker those crates are going to, have you thought about it?
 - bunker2 {&RELAIS=1; &PREUVE=1} Reparlons de votre idée, pour le bunker. | About that idea of yours, for the bunker.
-- pour {&RELAIS=1; &PREUVE=2} Reparlons du bunker. Vous vouliez savoir pour qui vous travaillez. | About the bunker. You wanted to know who you'd be working for.
+- pour {&RELAIS=1; &PREUVE=2; &CHUTE!=9} Reparlons du bunker. Vous vouliez savoir pour qui vous travaillez. | About the bunker. You wanted to know who you'd be working for.
 + accueil
 - . {} Personne. Je ne faisais que passer. | Nobody. Just passing.
 + retour
@@ -206,7 +216,7 @@ Je vous ai noté<^e> au crayon, dans mon carnet. Ca veut dire que je peux encore
 - retour {x(not (&COLONN == 3 or &COLONN == 4 or &PREUVE == 2)); iq 0} Gommez. Je voulais voir si vous aviez peur. | Rub it out. I wanted to see if you'd be scared.
 - retour {iq 0; x(&COLONN == 3 or &COLONN == 4 or &PREUVE == 2)} Faites semblant. Je voulais voir si vous aviez peur. | Pretend, then. I wanted to see if you were scared.
 - . {iq 0} [Partir sans lui tourner le dos.] | [Leave without turning your back on him.]
-= peage {&RELAIS:=3; xp 380}
+= peage {&RELAIS:=3; xp 380; rep RE 10; rep PE -10}
 "Des reçus ? Vous voulez dire qu'il y a des pillards, là-bas, qui tiennent une caisse, avec de la monnaie dedans, au même endroit tous les jours ?" Il referme son carnet, et c'est la première fois qu'il sourit. "Les gars ! On lève le camp. On va leur apprendre le métier, ou alors le leur prendre." | "Receipts? You mean there are raiders over there who keep a till, with change in it, in the same spot every day?" He shuts his notebook, and for the first time he smiles. "Boys! We're breaking camp. We're going to teach them the trade, or else take it off their hands."
 - . {} Bonne route. | Safe travels.
 - . {} Ne leur dites pas que c'est moi qui vous envoie. | Don't tell them I'm the one who sent you.
@@ -238,10 +248,10 @@ Je ne prends jamais rien sans savoir qui paie. Alors dites-moi : pour qui est-ce
 - pacte_abri {$PROG>=1; &CHEFSE=1; x(global_var($PROG) < 12 or global_var($PROG) == 13 or global_var($PROG) == 17 or global_var($PROG) == 18); &RELAIS:=4} Pour l'Abri 47. Leur chef de la sécurité vous paiera. | For Vault 47. Its head of security will pay.
 - pacte_moi {&RELAIS:=5} Pour moi. Je veux la moitié de l'armurerie. | For me. Half the armory.
 - . {} Je vous le dirai plus tard. | I'll tell you later.
-= pacte_abri
+= pacte_abri {rep RE 10}
 Encore des gens qui vivent sous la terre ? Mais cette vallée est un vrai gruyère ! Enfin, du moment qu'ils paient. Maintenant, la maladie. En 2238, j'ai mis de la mort-aux-rats, et leur cuisinier l'a sentie depuis l'ascenseur. Il me faut quelque chose qui ne sente rien, et qui attende trois jours. Ca ne se trouve pas au bord d'une route. Ca se fabrique, chez des gens qui ont des blouses. | More people living under the ground? This valley's a real honeycomb! Well, as long as they pay. Now, the disease. In 2238 I used rat poison, and their cook smelled it from the elevator. I need something that doesn't smell of anything, and that waits three days. You don't find that by the side of a road. It gets made, by people who wear lab coats.
 - . {iq 0; &POISON=0?1} Je connais peut-être quelqu'un. | I may know somebody.
-= pacte_moi
+= pacte_moi {rep RE 15}
 La moitié, d'accord. Mais c'est moi qui compte, et je me sers en premier. Maintenant, la maladie. En 2238, j'ai mis de la mort-aux-rats, et leur cuisinier l'a sentie depuis l'ascenseur. Il me faut quelque chose qui ne sente rien, et qui attende trois jours. Ca ne se trouve pas au bord d'une route. Ca se fabrique, chez des gens qui ont des blouses. | Half, agreed. But I'm the one who counts, and I help myself first. Now, the disease. In 2238 I used rat poison, and their cook smelled it from the elevator. I need something that doesn't smell of anything, and that waits three days. You don't find that by the side of a road. It gets made, by people who wear lab coats.
 - . {iq 0; &POISON=0?1} Je connais peut-être quelqu'un. | I may know somebody.
 = poison_donne {&POISON:=4; xp 200}
@@ -257,15 +267,25 @@ Ca sent. Il ne dit rien, il pousse seulement la gamelle du pied, et une mouche t
 Le doyen du Tribut n'a toujours pas reçu ma brahmine. Conduisez-la-lui avant lundi, et ne traînez pas. Avec ce que je lui ai donné, elle ne vivra pas jusqu'à mercredi. | The elder of Tribute still hasn't received my brahmin. Take her to him before Monday, and don't dawdle. With what I've given her, she won't live till Wednesday.
 ? {&POISON=1} La brahmine se porte très bien, et c'est justement le problème. Il me faut quelque chose qui ne sente rien, et qui attende trois jours. Votre abri a bien un laboratoire ? Les gens qui vivent sous terre ont toujours un laboratoire. | The brahmin is in excellent health, and that's exactly the problem. I need something that doesn't smell of anything, and that waits three days. That Vault of yours has a laboratory, doesn't it? People who live underground always have a laboratory.
 ? {&POISON=2} Demain, dites-vous ? J'ai attendu trois ans. J'écris "demain". | Tomorrow, you say? I've waited three years. I'll write "tomorrow."
-? {&RELAIS=7} Ils l'ont mangée. Le mardi, on est entrés en marchant, sans tirer un seul coup de feu. Il y avait un très vieil homme qui dormait encore, entre deux fauteuils. On l'a laissé finir. J'ai mis votre moitié de côté. Comme prévu, j'ai compté en premier. | They ate her. On Tuesday we walked in, without firing a single shot. There was a very old man still asleep, between two armchairs. We let him finish. I set your half aside. As agreed, I counted first.
+? {&CHUTE=1} Le doyen a la bête, c'est bien. Mais il paraît qu'ils ont un infirmier qui regarde les dents. En 2238, je n'avais pas prévu l'infirmier. Occupez-vous de lui, et ne le tuez pas trop fort. | The elder has the animal, good. But I hear they have a medic who looks at teeth. In 2238, I hadn't planned for the medic. Take care of him, and don't kill him too loudly.
+? {&CHUTE=2} Lundi, ils mangent. J'ai fait une croix au lundi, et une autre trois jours plus tard. Entre les deux, je n'écris rien. J'attends, c'est une dépense. | They eat on Monday. I've put a cross on Monday, and another three days later. In between, I'm not writing anything. I'm waiting. It's an expense.
+? {&CHUTE=3} L'ascenseur ne remonte plus. J'ai un homme dans les buissons, avec une longue-vue : il a compté sept casques qui bougent encore. Allez voir, vous. Ils vous connaissent. | The elevator isn't coming back up. I've got a man in the bushes with a spyglass: he's counted seven helmets still moving. You go and look. They know you.
+? {&CHUTE=4} Sept debout, et tous en super-armure. Ceux qui mangeaient à table sont morts, et il nous reste ceux qui mangeaient tout seuls. J'ai six volontaires. Enfin, six numéros. Quand est-ce qu'on y va ? | Seven standing, all in power armor. The ones who ate at the table are dead, which leaves us the ones who ate alone. I've got six volunteers. Well, six numbers. When do we go?
+? {&CHUTE=5; &CHUALL=1} Mes six sont partis devant. Ils vous attendent dans les buissons, à côté de la porte. Je leur ai mis un numéro sur le casque, pour savoir lequel je barre. | My six have gone ahead. They're waiting for you in the bushes, by the door. I've put a number on their helmets, so I'll know which one to cross out.
+? {&CHUTE=5; &CHUALL=0} On tire, au bunker, et ce n'est pas nous. C'est vous ? Tout<^e> seul<^e> ? Je ne sais pas dans quelle colonne ça va. | There's shooting at the bunker, and it isn't us. Is it you? All alone? I don't know which column that goes in.
+? {&CHUTE=6} Il ne reste que le vieux ? Terminez. Un compte, ça se ferme par le bas. | Only the old man's left? Finish it. An account gets closed from the bottom up.
+? {&RELAIS=7} On tient le bunker. On a mis les morts d'un côté et les armes de l'autre, et c'est moi qui ai fait la séparation. Votre moitié est prête. Comme prévu, j'ai compté en premier. | We hold the bunker. We put the dead on one side and the weapons on the other, and I'm the one who did the sorting. Your half's ready. As agreed, I counted first.
 ? {&RELAIS=6} On tient le bunker. Allez le dire au chef de la sécurité de votre abri, et dites-lui aussi que la facture est en route. Elle arrive à pied, avec vous. | We hold the bunker. Go tell the head of security of your Vault, and tell him too that the bill is on its way. It's coming on foot, with you.
 ? {&RELAIS>=10} On est très bien, là-dessous. Il y a de la lumière jour et nuit, mais personne n'ose l'éteindre. On a peur de ne pas savoir la rallumer. | We're very comfortable down there. There's light day and night, but nobody dares switch it off. We're afraid we wouldn't know how to switch it back on.
+- assaut {&CHUTE=4} C'est le moment. | It's time.
+- renfort_c {&CHUTE=5; &CHUALL=0} Il me faut vos hommes. | I need your people.
+- partage {&CHUTE=7} Le bunker est vide. Parlons du partage. | The bunker's empty. Let's talk about shares.
 - poison_donne {&POISON=3} [Lui donner la fiole de Corbin.] | [Give him Corbin's vial.]
 ~ poison_soi/poison_rate 7 -25 {&POISON=1; i92>=3} J'ai trois queues de radscorpion. Je peux le préparer moi-même. | I have three radscorpion tails. I can make it myself.
 - vivants {&RELAIS>=6; &RELAIS!=8; &RELAIS!=9; x(global_var($BOS) < 3 or global_var($BOS) == 5 or global_var($BOS) == 10)} Personne ne s'en est sorti ? | Nobody made it out?
 - part {&RELAIS=7; &RELAIS:=11; caps 700; xp 600; give 23 1; give 36 2} [Prendre ta moitié.] | [Take your half.]
 - . {} A bientôt, Carmin. | See you, Carmin.
-= part
+= part {rep RE 5}
 Ta moitié, ce sont sept cents dollars et un fusil qui n'a jamais tiré. Il sent encore la graisse, celle que Berthe y passait tous les mardis. Carmin te regarde compter les billets jusqu'au bout. Puis il les recompte derrière toi. | Your half is seven hundred dollars and a rifle that has never been fired. It still smells of the grease Berthe rubbed on it every Tuesday. Carmin watches you count the bills to the very end. Then he counts them again after you.
 - . {} [Partir avec ta part.] | [Leave with your share.]
 - . {} [Passer un doigt sur la crosse, et partir.] | [Run a finger along the stock, and leave.]
@@ -332,9 +352,37 @@ Il reprend le crayon, très doucement. "Non", dit-il, avec une vraie tristesse. 
 = otage_paie {&RANCON:=3; xp 680; karma 15; rep TR 10; rep RE 10}
 Il compte, il tamponne, et il siffle. On t'amène un grand garçon maigre, avec un trait de crayon sur le front : 600. Carmin humecte son pouce et l'efface. "Page neuf, soldée." | He counts, stamps, and whistles. They bring you a tall, skinny boy with pencil marks on his forehead: 600. Carmin wets his thumb and rubs it out. "Page nine, settled."
 - . {iq 0} Rentrez au Tribut, Rémi. | Go back to Tribute, Rémi.
-= orphelin {&RANCON:=6; xp 300}
+= orphelin {&RANCON:=6; xp 300; rep RE -5}
 Il tourne la page neuf, il la relit, et il pose son crayon. "Personne. Colonne une : un fils. Colonne deux : rien." Il réfléchit. "Il mange trois dollars par jour. Prenez-le. Je ne fais pas de cadeau, c'est une dépense que j'arrête." | He turns to page nine, reads it over, and puts down his pencil. "Nobody. Column one: a son. Column two: nothing." He thinks about it. "He eats three dollars a day. Take him. It's not a gift, it's an expense I'm cutting."
 - . {iq 0} [Aller le lui dire.] | [Go and tell him.]
 + part3,part9,pacte
 - otage {&RANCON=1; &COLONN!=3} Vous gardez un jeune homme, Rémi. | You're holding a young man, Rémi.
 - orphelin {&RANCON=1; &COLONN=3} Le père de Rémi est mort. Qui paie, maintenant ? | Rémi's father is dead. Who pays now?
+= assaut
+"Le moment, ça se prépare." Il tourne son carnet vers toi. Il y a un petit dessin du bunker, et trois cases vides à côté. "Il y a des tourelles à l'entrée. Il y a une armurerie, avec de quoi nous faire fondre. Et il y a une radio, qui appelle les Collines Perdues tous les soirs. Je ne vous demande pas ce que vous avez fait. Je vous demande si on part." | "Timing takes preparation." He turns his notebook toward you. There's a little drawing of the bunker, and three empty boxes next to it. "There are turrets at the entrance. There's an armory, with enough in it to melt us. And there's a radio that calls Lost Hills every night. I'm not asking what you've done. I'm asking whether we're leaving."
+- assaut_oui {x(&SABTOU == 1 and &SABARM == 1 and &SABRAD == 1)} Les trois cases sont cochées. On part. | All three boxes are checked. Let's go.
+- assaut_oui {x(not (&SABTOU == 1 and &SABARM == 1 and &SABRAD == 1))} Tant pis pour les cases. On part. | Never mind the boxes. Let's go.
+- . {iq 0} Laissez-moi encore un jour en bas. | Give me one more day down there.
+= renfort_c {&CHUALL:=1; xp 80}
+"Vous avez commencé sans moi", dit-il, vexé. Il appelle six noms, et il leur écrit un numéro sur le casque. "Ils seront dans les buissons. La prochaine fois, prévenez. J'avais prévu ça pour jeudi." | "You started without me," he says, offended. He calls six names, and writes a number on each helmet. "They'll be in the bushes. Next time, give me some notice. I had this down for Thursday."
+- . {relance; iq 0} On se retrouve là-bas. | See you there.
+= assaut_oui {&CHUTE:=5; &CHUALL:=1; xp 150; rep CO -50; rep RE 20}
+Il appelle six noms. Il en vient six, et il leur écrit un numéro sur le casque, au crayon, en leur tenant le menton. "Ils seront dans les buissons, à côté de la porte. Moi, je reste. Un chef qui meurt, c'est une page blanche." Il hésite. "Ramenez-m'en le plus possible. J'ai horreur de recopier." | He calls six names. Six people come, and he pencils a number on each helmet, holding them by the chin. "They'll be in the bushes, by the door. I'm staying here. A boss who dies is a blank page." He hesitates. "Bring back as many as you can. I hate copying things out again."
+- . {iq 0} Taillez votre crayon. | Sharpen your pencil.
+= partage
+"Vide." Il savoure le mot. Il a déjà fait faire l'inventaire, et tu vois que la page est très longue. "J'ai relu notre accord. Il a été passé avant que je voie l'armurerie. Vous savez ce que c'est, un prix : ça dépend de ce qu'on a vu." Autour de vous, on a arrêté de jouer aux cartes. "Je crois que je vais tout garder." | "Empty." He savors the word. He's already had the inventory done, and you can see that the page is very long. "I've been rereading our agreement. It was made before I saw the armory. You know how it is with prices: they depend on what you've seen." Around you, people have stopped playing cards. "I think I'm going to keep all of it."
+~ part_ok/part_non 15 -25 {} Relisez la deuxième ligne. C'est votre écriture. | Read the second line again. It's your handwriting.
+- part_ok {&CHUHAU=3} Je vous ai livré Hautmont. Ca vaut bien une signature. | I delivered Hautmont to you. That's worth a signature.
+- part_ok {x(&SABTOU == 1 and &SABARM == 1 and &SABRAD == 1)} Comptez vos hommes. S'il en reste, c'est parce que j'ai coché vos trois cases. | Count your people. If there are any left, it's because I checked your three boxes.
+- part_rien {} Gardez tout. Je ne voulais pas de leurs fusils. | Keep it all. I didn't want their guns.
+- combat {iq 0} Alors on va refaire les comptes. | Then we'll do the accounts again.
+= part_non
+"C'est mon écriture", admet-il. "Mais c'est du crayon." Il sort sa gomme, il la pose à côté du carnet, et il attend. "Repassez demain. Je suis de meilleure humeur quand j'ai dormi sur un tas de munitions." | "It's my handwriting," he admits. "But it's in pencil." He takes out his eraser, sets it down next to the notebook, and waits. "Come back tomorrow. I'm in a better mood when I've slept on a pile of ammunition."
+- partage {iq 0} Reprenons depuis le début. | Let's start over from the beginning.
+- . {iq 0} A demain. | See you tomorrow.
+= part_ok {&CHUTE:=8; &RELAIS=4?6; &RELAIS=5?7; xp 900; rep RE 20; rep TR -20}
+Il relit, il remue les lèvres, et il soupire comme un homme qui paie. "Bon. C'est écrit." Il repasse la ligne à l'encre, sous tes yeux. "Voilà. Le bunker de la Confrérie, colonne deux : n'arrive plus jamais. Ca fait trois ans que je voulais écrire cette phrase." | He reads it again, moving his lips, and sighs like a man who's paying. "All right. It's written." He goes over the line in ink, right in front of you. "There. The Brotherhood's bunker, column two: never arrives again. I've been wanting to write that sentence for three years."
+- pacte {iq 0} Et la suite ? | And now what?
+= part_rien {&CHUTE:=8; &RELAIS:=11; xp 1130; karma 10; rep RE 30; rep TR -20}
+Il te regarde comme une addition fausse. "Rien ? Vous avez tué trente personnes, et vous ne prenez rien ?" Il cherche la colonne, il ne la trouve pas, et il finit par en tracer une nouvelle, avec ton nom tout en haut. Il laisse le titre en blanc. | He looks at you as if you were a sum that doesn't add up. "Nothing? You killed thirty people, and you're not taking anything?" He looks for the column, can't find one, and ends up drawing a new one, with your name at the very top. He leaves the heading blank.
+- . {iq 0} Vous trouverez. | You'll think of something.

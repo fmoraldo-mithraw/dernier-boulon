@@ -158,7 +158,8 @@ Monsieur Pradel lit le papier, il ôte son chapeau, et il va prendre le verre su
 "Gustave ? Mais il est toujours en retard. En 2101, il a eu neuf ans de retard, et il s'est excusé tout de suite." Elle rajoute une goutte dans le verre. | "Gustave? But he's always late. In 2101 he was nine years late, and he apologized right away." She adds a drop to the glass.
 - . {iq 0} Je repasserai. | I'll come by again.
 + accueil,retour
-- pere {&AMICLA=3; x(party_member_obj(%CLASPID) != 0)} Quelqu'un voudrait vous voir. Il est en retard. | There's somebody here to see you. He's late.
+- pere {&AMICLA=3; x(&HUITEM == 1 or &HUITEM == 3); x(party_member_obj(%CLASPID) != 0)} Quelqu'un voudrait vous voir. Il est en retard. | There's somebody here to see you. He's late.
+- pere_non {&AMICLA=3; x(&HUITEM != 1 and &HUITEM != 3); x(party_member_obj(%CLASPID) != 0)} Quelqu'un voudrait vous voir. Il est en retard. | There's somebody here to see you. He's late.
 - pere_seul {&AMICLA=3; x(party_member_obj(%CLASPID) == 0)} Votre père travaillait au courrier, chez Vault-Tec ? | Did your father work in the mail room, at Vault-Tec?
 = pere_seul
 Le chiffon s'arrête. "Raymond Lenoir. Il partait en courant tous les matins, avec sa tartine. Le dernier jour, il est parti sans." Elle regarde la porte, comme les gens qui tiennent un bar la regardent toujours. "Pourquoi est-ce que vous me parlez de lui au présent ?" | The cloth stops. "Raymond Lenoir. He left at a run every morning, with his toast. The last day, he left without it." She looks at the door, the way people who run bars always look at it. "Why are you talking about him as if he were still around?"
@@ -166,3 +167,6 @@ Le chiffon s'arrête. "Raymond Lenoir. Il partait en courant tous les matins, av
 = pere {&AMICLA:=4; xp 600; karma 15; rep NC 15}
 Elle essuie le même verre, longtemps. Classeur 9 s'est arrêté devant le comptoir, et dans le bocal, le cerveau s'est tourné vers elle. "Ginette", dit-il. "Je crois que j'ai raté le bus." Toute la salle s'est tue. "Cent soixante-quatre ans, Raymond", dit-elle. "Ton café est froid." Et elle en pose un, brûlant, devant la vitre. | She wipes the same glass for a long time. Filing Unit 9 has stopped at the bar, and in the jar, the brain has turned toward her. "Ginette," he says. "I think I missed the bus." The whole room has gone quiet. "A hundred and sixty-four years, Raymond," she says. "Your coffee's cold." And she sets one down, piping hot, in front of the glass.
 - . {iq 0} [Aller t'asseoir plus loin.] | [Go and sit farther away.]
+= pere_non
+Elle regarde le bocal, puis elle te regarde, toi, et son chiffon s'arrête. "Vous êtes le quatrième, Peaudouce. En cent soixante-quatre ans, on m'a déjà amené trois pères. Ils voulaient boire à l'oeil." Elle reprend son verre. "Le mien avait un badge, écrit de travers, parce qu'il l'avait rempli en courant. Le jour où quelqu'un me le montrera, je fermerai le bar." | She looks at the jar, then at you, and her cloth stops. "You're the fourth, Smoothskin. In a hundred and sixty-four years, I've already been brought three fathers. They wanted to drink for free." She goes back to her glass. "Mine had a badge, written crooked, because he'd filled it out on the run. The day somebody shows it to me, I'll close the bar."
+- . {iq 0} Je vous l'apporterai. | I'll bring it to you.

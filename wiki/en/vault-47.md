@@ -49,6 +49,25 @@ You get in through the hatch, at the far end of the Last Bolt tunnels. The first
 | <b>Hand the Vault to the Brotherhood</b>, or attack it with them | see the bunker page |
 | <b>Steal the Listening Core</b>, which the Brotherhood wants | see the bunker page |
 
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Overseer Vasseur : It&#x27;s a deal. Where do I sign? | Last Bolt -50, Vault 47 +40 |
+| Overseer Vasseur : Auguste convened the Ethics Committee, and it votes against. | Vault 47 +30, Last Bolt +30 |
+| Overseer Vasseur : Sign, and the file about Headquarters&#x27; silence goes back to the cellar. | Vault 47 +30, Last Bolt +30 |
+| Overseer Vasseur : A paid subject, at least, won&#x27;t come and shoot at you. Go ahead and measure that. | Vault 47 +30, Last Bolt +30 |
+| Overseer Vasseur : [Show her the error in her curve.] You never asked them what they thought. | Vault 47 +30, Last Bolt +30 |
+| Brandt, head of security : Go ahead, but don&#x27;t forget my cut. | Vault 47 -50 |
+| Program console : Big button! | Vault 47 -60, Last Bolt +30 |
+| Program console : [Yes.] | Vault 47 -60, Last Bolt +30 |
+| Program console : [Give Iris the microphone.] | Vault 47 -60, Last Bolt +30 |
+| Program console : [Read out the findings yourself.] | Vault 47 -60, Last Bolt +30 |
+|  : It&#x27;s a Vault. There are people living in it, and they&#x27;ve been studying you for generations. | Last Bolt +15, Vault 47 -15 |
+| Paladin Durance, Brotherhood of Steel : I have something better than the address: here&#x27;s their Listening Core. | The Brotherhood +25, Vault 47 -25 |
+| Paladin Durance, Brotherhood of Steel : Certain. Where do I pick up my armor? | The Brotherhood +30, Vault 47 -50 |
+| Paladin Durance, Brotherhood of Steel : Go ahead. And start by inviting them to leave. | The Brotherhood +30, Vault 47 -50 |
+
 💡 Whichever ending you choose, the story goes on seven days later. See [The fourth button](#the-fourth-button), but play it before you read it.
 
 [Back to top](#vault-47)
@@ -72,6 +91,17 @@ You get in through the hatch, at the far end of the Last Bolt tunnels. The first
 | Show him his study is worthless: “Your two groups, the treated one and the control, drink from the same well.” | 560 XP, karma +20 |
 | Pour it in the coffee at Loggerheads | 530 XP, karma -30; see the anonymous letters |
 
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Doctor Corbin : It&#x27;s done, I poured the vial into the well. | Last Bolt -50, Vault 47 +20 |
+| Doctor Corbin : It&#x27;s done, I poured the vial into the well. [Lie.] | Last Bolt +10 |
+| Doctor Corbin : It&#x27;s done. Go ahead, ask your sensor. | Last Bolt +10 |
+| Doctor Corbin : Your two groups, the treated one and the control, drink from the same well. | Vault 47 +10, Last Bolt +10 |
+|  : I was paid to pour this in your well. It makes people happy with everything. | Last Bolt +20 |
+| Achille, the Odd side : Thursday, I&#x27;ll make the coffee. [Pour the Serenity-7 into it.] | The Evens -25, The Odds -25 |
+
 [Back to top](#vault-47)
 
 ## Vasseur's file
@@ -93,6 +123,18 @@ You get in through the hatch, at the far end of the Last Bolt tunnels. The first
 | To Vasseur, for $600 | 300 XP |
 | To Vasseur, for free | 380 XP, karma +5 |
 | Use it to get the pact | see the Good Neighbor Program |
+
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Overseer Vasseur : Sign, and the file about Headquarters&#x27; silence goes back to the cellar. | Vault 47 +30, Last Bolt +30 |
+| Overseer Vasseur : It&#x27;ll cost you six hundred dollars. | Vault 47 -5 |
+| Overseer Vasseur : Here, take it back. They don&#x27;t need to know. | Vault 47 +20 |
+| Brandt, head of security : Here&#x27;s that file on Vasseur you wanted. [Give him the fake.] | Vault 47 +5 |
+| Brandt, head of security : Here&#x27;s that file on Vasseur you wanted. | Vault 47 +5 |
+| Brandt, head of security : As it happens, I already have it on me. | Vault 47 +5 |
+| Brandt, head of security : As it happens, here&#x27;s your file. | Vault 47 +5 |
 
 [Back to top](#vault-47)
 
@@ -157,6 +199,15 @@ You get in through the hatch, at the far end of the Last Bolt tunnels. The first
 | Have Bertille deliver, if she has stopped cooking the dead: “Forty-three meals, delivered under the factory. Would that interest you?” | $250, 340 XP |
 | “Here are three skewers. [Don't tell him who's in them.]” | $200, 300 XP, karma -40 |
 
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Paulin, the cook : I&#x27;ve got better than three skewers: somebody who makes them. | Vault 47 +10, The Rivets +5 |
+| Paulin, the cook : Here are three iguanas on a stick. They&#x27;re still warm. | Vault 47 +10 |
+| Paulin, the cook : Here are three skewers. [Don&#x27;t tell him who&#x27;s in them.] | Vault 47 -50 |
+| Paulin, the cook : I have deep-cave iguana. [Sell him the rats from the cellar.] | Vault 47 +5 |
+
 [Back to top](#vault-47)
 
 ## The Harmony log
@@ -166,7 +217,7 @@ You get in through the hatch, at the far end of the Last Bolt tunnels. The first
 **Who gives it:** Auguste, archivist (level 2).
 
 <table>
-<tr><td width="250" valign="top"><img src="../images/BOAUGUS.jpg" width="230" alt="Auguste Delmas, archivist"><br><sub>Auguste Delmas, archivist</sub><br></td><td valign="top"><b>1.</b> Ask him: “Deliberating all alone, have you never had doubts about a case?”, then “I can go and have a look, if you like.”</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOAUGUS.jpg" width="230" alt="Auguste Delmas, archivist"><br><sub>Auguste Delmas, archivist</sub><br></td><td valign="top"><b>1.</b> Ask him: “Has a case ever made you doubt?”, then “I can go and have a look, if you like.”</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BOMOISE.jpg" width="230" alt="Moses, of Harmony"><br><sub>Moses, of Harmony</sub><br><img src="../images/BONARCI.jpg" width="230" alt="Narcisse, scavenger"><br><sub>Narcisse, scavenger</sub><br></td><td valign="top"><b>2.</b> Moses, the last resident of Harmony, has the log. He gives it for $300, for a promise (a true one, if Vasseur gave you the key to his room), or for the sake of his dead (Speech). Narcisse, at the cemetery, sells it for $60.</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BOAUGUS.jpg" width="230" alt="Auguste Delmas, archivist"><br><sub>Auguste Delmas, archivist</sub><br></td><td valign="top"><b>3.</b> Bring it to Auguste: “I've found the observer's log from Harmony.”</td></tr>
 </table>
@@ -175,6 +226,17 @@ You get in through the hatch, at the far end of the Last Bolt tunnels. The first
 |---|---|
 | To Auguste | 530 XP, karma +20, and the key to Vasseur's cabinet |
 | To Vasseur, for $700 | 230 XP, karma -30 |
+
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Overseer Vasseur : I have your observer&#x27;s log. I want seven hundred dollars for it. | Harmony -25, Vault 47 +10 |
+| Auguste Delmas, archivist : I&#x27;ve found the observer&#x27;s log from Harmony. | Vault 47 +10 |
+| Moses, of Harmony : The Overseer gave me your key. I&#x27;ll trade it to you for the log. | Harmony +20 |
+| Moses, of Harmony : The Overseer told me your room was ready. [Lie.] | Harmony -15 |
+| Moses, of Harmony : The Vault used you, then forgot you. Give me that journal, so somebody at least knows what happened to your dead. | Harmony +10 |
+| Narcisse, scavenger : You wouldn&#x27;t have turned up a holodisk? I&#x27;ll give you $60 for it. | Harmony -10 |
 
 [Back to top](#vault-47)
 
@@ -197,6 +259,15 @@ You get in through the hatch, at the far end of the Last Bolt tunnels. The first
 | Sell them to Vasseur, $1500 | 450 XP, karma -40 |
 | Give them back to Auguste once the program is over | 230 XP |
 
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Overseer Vasseur : I want fifteen hundred dollars for them. | Last Bolt -25, Vault 47 +15 |
+| Auguste Delmas, archivist : Here are the two reports you were missing. | Vault 47 +10 |
+| Program console : [Give Iris the microphone.] | Vault 47 -60, Last Bolt +30 |
+| Program console : [Read out the findings yourself.] | Vault 47 -60, Last Bolt +30 |
+
 💡 The findings themselves are worth 900 XP.
 
 [Back to top](#vault-47)
@@ -216,6 +287,16 @@ You get in through the hatch, at the far end of the Last Bolt tunnels. The first
 | Read both drafts (Science) | 300 XP: they find out somebody copied them |
 | “I cut off the crates, and still no thank you.” (after redirecting Providence's Manna) | 380 XP |
 | Side with one, the other or neither | 150 XP |
+
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Doctor Edmée, sociologist : You sign first. E comes before O. | Vault 47 +5 |
+| Doctor Edmée, sociologist : [Read both drafts.] | Vault 47 +15 |
+| Doctor Edmée, sociologist : Sign however you like. Who&#x27;s going to read this paper? | Vault 47 -5 |
+| Doctor Edmée, sociologist : I cut off the crates, and still no thank you. | Vault 47 +5, Providence -5 |
+| Doctor Octave, sociologist : You sign first, Doctor. Ideas come before letters. | Vault 47 +5 |
 
 [Back to top](#vault-47)
 
@@ -240,6 +321,15 @@ You get in through the hatch, at the far end of the Last Bolt tunnels. The first
 | “Write that the inspector never came, and that nobody is coming.” | the Vault learns the truth |
 | Two mistakes | you are found out, and the quest is lost |
 
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Auguste Delmas, archivist : I think they saw through me. | Vault 47 -15 |
+| Auguste Delmas, archivist : Compliant. Change your light bulbs. | Vault 47 +25 |
+| Auguste Delmas, archivist : Three positions are redundant. I&#x27;m checking the box. | Vault 47 -10 |
+| Auguste Delmas, archivist : Write that the inspector never came, and that nobody is coming. | Vault 47 +5 |
+
 [Back to top](#vault-47)
 
 ## The man who counts
@@ -262,6 +352,19 @@ You get in through the hatch, at the far end of the Last Bolt tunnels. The first
 | Kill him quietly (Repair or Doctor), then collect the bounty | $800, 1050 XP, karma -50 |
 | After saving him, make her believe he died (Speech, very hard) | $800, 600 XP |
 
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Overseer Vasseur : Odilon has passed away. Naturally. | Vault 47 +15 |
+| Overseer Vasseur : She was fond of him. The whole Vault was fond of him. | Vault 47 +10 |
+| Overseer Vasseur : Take it however you like. | Vault 47 -5 |
+| Odilon, auditor : Vasseur wanted you dead. That&#x27;s over now. | Vault 47 +10 |
+| Odilon, auditor : The door is taken care of. Come on, and don&#x27;t count out loud. | Vault 47 -5, Harmony +15 |
+| Odilon, auditor : [Unscrew it just enough.] | Vault 47 -15 |
+| Odilon, auditor : [Double the strength in the vial without changing the color.] | Vault 47 -15 |
+| Odilon, auditor : Forty-three articles. Everything is being applied. | Vault 47 +10 |
+
 [Back to top](#vault-47)
 
 ## The gray paint
@@ -282,13 +385,21 @@ You get in through the hatch, at the far end of the Last Bolt tunnels. The first
 | The yellow | $100, 830 XP, karma +5 |
 | Redo the seal so that nobody ever has to paint again (Repair, very hard) | 1050 XP, karma +10 |
 
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Bruno, reactor technician : It&#x27;s gray powder. Don&#x27;t ask where it comes from. | Vault 47 +20 |
+| Bruno, reactor technician : It&#x27;s yellow. It&#x27;s all they had. | Vault 47 +10 |
+| Bruno, reactor technician : Let me fix that seal properly. | Vault 47 +10 |
+
 [Back to top](#vault-47)
 
 ## The fourth button
 
 > *Headquarters has answered. There is a fourth button in the Vault's lift.*
 
-**Who gives it:** a gray envelope, seven days after the end of the program.
+**Who gives it:** a black envelope, seven days after the end of the program.
 
 <table>
 <tr><td width="250" valign="top"><img src="../images/ascenseur.jpg" width="230" alt="The elevator, level 1"><br><sub>The elevator, level 1</sub><br></td><td valign="top"><b>1.</b> <b>Warning, huge spoiler: play this quest before you read on.</b> In the Vault 47 elevator: “[The fourth button. It wasn't there yesterday.]”, then “[Press it.]”</td></tr>
@@ -306,6 +417,17 @@ You get in through the hatch, at the far end of the Last Bolt tunnels. The first
 | <b>Sit down</b>: all four are saved | “How are you?”: karma +30; “Carry on.”: $2000, karma -40; 3000 XP |
 | <b>Call whoever runs the Vault</b> | all four are saved; impossible after Protocol 9; 2630 XP |
 | <b>Sacrifice a village</b> | the other three live; karma -20 to -50; 2250 XP |
+
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Closing console : Last Bolt. | Last Bolt -100, The Rivets -60, Vault 47 +10 |
+| Closing console : Harmony. Again. | Harmony -100, Vault 47 +10 |
+| Closing console : Loggerheads. | The Evens -100, The Odds -100, The Zero -60, Vault 47 +10 |
+| Closing console : Providence. | Providence -100, The Not-Yets -60, Vault 47 +10 |
+| Closing console : [Answer: &quot;How are you?&quot;] | Last Bolt +15, The Rivets +15, Harmony +15, The Evens +15, The Odds +15, Providence +15, Nine Hundred +15, Vault 47 +15 |
+| Closing console : [Answer: &quot;Carry on.&quot;] | Vault 47 +15 |
 
 💡 Whenever the lift refuses, you can force its panel with Repair or Science. It's hard.
 
@@ -330,5 +452,11 @@ You get in through the hatch, at the far end of the Last Bolt tunnels. The first
 | Imitate a director (Speech, very hard) | 680 XP, karma -5 |
 | Wipe its memory (Science) | 530 XP, karma -10 |
 | It joins you | 380 XP |
+
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Ginette, owner of the Bicentennial : There&#x27;s somebody here to see you. He&#x27;s late. | Nine Hundred +15 |
 
 [Back to top](#vault-47)

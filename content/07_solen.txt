@@ -138,12 +138,17 @@ Un coeur qui oublie ? Elle pose sa compresse. "Il lui faudrait quelqu'un, à cô
 - . {iq 0} Quelque chose qui ne se trompe jamais. Bien. | Something that's never wrong. Right.
 = opere
 Elle regarde Blandine, puis ses propres mains. "Je n'ai jamais soigné quelqu'un qui n'était pas sur ma liste", dit-elle. Elle ferme la porte à clé, et elle sort les instruments qu'elle garde pour elle. "Aidez-moi. J'ai dormi deux heures." | She looks at Blandine, then at her own hands. "I've never treated anybody who wasn't on my list," she says. She locks the door, and takes out the instruments she keeps for herself. "Help me. I've had two hours' sleep."
-~ opere_ok/opere_non 7 -5 {} [Tenir la lampe, et compter les battements à voix haute.] | [Hold the lamp, and count the beats out loud.]
-- opere_ok {i40>=3; take 40 3} [Poser trois stimpaks sur la table, au cas où.] | [Put three stimpaks on the table, just in case.]
+~ opere_arret/opere_non 7 -10 {} [Tenir la lampe, et compter les battements à voix haute.] | [Hold the lamp, and count the beats out loud.]
+- opere_arret {i40>=3; take 40 3} [Poser trois stimpaks sur la table, au cas où.] | [Put three stimpaks on the table, just in case.]
 - retour {iq 0} Pas encore. Elle a besoin d'un moment. | Not yet. She needs a moment.
-= opere_ok {&AMIBLA:=6; coeurneuf; xp 750; karma 10; fade}
+= opere_ok {&AMIBLA:=6; coeurneuf; xp 750; karma 10; fade; rep AB 5}
 Il y a un silence, puis un autre, trop long. Et puis un tout petit bruit, régulier, têtu. Tac. Tac. Tac. Solène s'appuie au mur, et elle rit, ou elle pleure, elle ne sait plus bien. "Je n'en ai pas perdu un seul", dit-elle. "Vous vous rendez compte ? Aujourd'hui, je n'en ai pas perdu un seul." | There's a silence, then another, too long. And then a very small sound, steady, stubborn. Tick. Tick. Tick. Solène leans against the wall, and she's laughing, or crying, she's not quite sure anymore. "I didn't lose a single one," she says. "Do you realize? Today I didn't lose a single one."
 - . {iq 0} [Lui rendre ses chaussures.] | [Give her back her shoes.]
 = opere_non
 La lampe bouge, le compte se perd, et Solène repose ses instruments. "Non. Pas comme ça. On la referait, elle, mais pas deux fois." Elle tire le drap jusqu'au menton de Blandine. "Revenez demain. Tous les trois, on aura dormi." | The lamp moves, the count is lost, and Solène puts down her instruments. "No. Not like this. We'd get one try at her, not two." She pulls the sheet up to Blandine's chin. "Come back tomorrow. All three of us will have slept."
 - . {iq 0} Demain. | Tomorrow.
+= opere_arret
+Tout se passe bien, et c'est justement là que ça s'arrête. Une seconde. Deux. Trois. "Il repart, d'habitude", dit Solène. Quatre. Cinq. Le régulateur est prêt, il bat tout seul dans la cuvette, et personne n'est à l'autre bout. | Everything's going well, and that's exactly when it stops. One second. Two. Three. "It usually starts again," says Solène. Four. Five. The regulator is ready, beating by itself in the dish, and there's nobody at the other end.
+~ opere_ok/opere_non 7 -25 {} [Masser son coeur avec deux doigts, au rythme de la montre.] | [Massage her heart with two fingers, in time with the watch.]
+- opere_ok {i38>=1; take 38 1} [Lui donner une décharge, avec une petite cellule à énergie.] | [Give it a shock, with a small energy cell.]
+- opere_ok {i144>=1; take 144 1} [Planter un super stimpak droit dedans.] | [Stick a super stimpak straight into it.]

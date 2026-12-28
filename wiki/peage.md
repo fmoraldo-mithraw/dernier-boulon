@@ -32,6 +32,18 @@ Les Imprévus, des pillards sous contrat, tiennent la route et donnent des reçu
 | Tout garder : « L'abri refuse de payer. [Garder l'argent.] » | 900 $, 150 XP, karma -10 |
 | Laisser Brandt les payer en bouteilles de Sérénité-7 | 380 XP, karma -10 |
 
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| Brandt, chef de la sécurité : Va pour les bouteilles. Ils avaient soif, de toute façon. | Le Péage -25 |
+| La capitaine Prudence : Voilà les neuf cents dollars qu&#x27;on vous devait. | Le Péage +25 |
+| La capitaine Prudence : L&#x27;abri refuse de payer. [Garder l&#x27;argent.] | Le Péage -25, L'Abri 47 -10 |
+| La capitaine Prudence : Vous ne serez jamais payés. L&#x27;abri a fermé pour de bon. | Le Péage -5 |
+| La capitaine Prudence : L&#x27;abri a fermé pour de bon. Vous ne serez jamais payés. | Le Péage -5 |
+| Carmin, chef des Coupe-Route : Marché conclu. | Le Relais +10, Le Péage -10 |
+| Ferréol, trois mois de retard : Tenez, prenez tout. Je ne veux pas d&#x27;ennuis. | Le Péage -15 |
+
 [Haut de la page](#le-péage)
 
 ## La première attaque de Colin
@@ -49,6 +61,14 @@ Les Imprévus, des pillards sous contrat, tiennent la route et donnent des reçu
 | « [Lever les mains et lui donner 10 $.] » | 190 XP, karma +5 |
 | « Tu sais que la Confrérie recrute ? Elle fournit l'armure. » (si Hautmont cherche une recrue) | 300 XP ; règle aussi la recrue |
 | Lui voler son pistolet (Vol, facile) | 230 XP, karma -5 |
+
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| Colin, apprenti pillard : [Lever les mains et lui donner 10 $.] | Le Péage +5 |
+| Colin, apprenti pillard : [Lui voler son pistolet pendant qu&#x27;il parle.] | Le Péage -10 |
+| Colin, apprenti pillard : Tu sais que la Confrérie recrute ? Elle fournit l&#x27;armure. | La Confrérie +5, Le Péage -5 |
 
 [Haut de la page](#le-péage)
 
@@ -71,6 +91,17 @@ Les Imprévus, des pillards sous contrat, tiennent la route et donnent des reçu
 | Prouver l'erreur de nom (Discours) : un autre prend sa place | 380 XP, karma -10 |
 | Regarder | 110 XP, karma -30 |
 
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| La capitaine Prudence : Il a un patron, maintenant. Voilà son avance. [150 $] | Le Péage +5 |
+| La capitaine Prudence : Voilà cent cinquante dollars, pour payer ses trois rappels. | Le Péage +10 |
+| La capitaine Prudence : J&#x27;ai lu son formulaire. Vous êtes sûre d&#x27;avoir attaché le bon ? | Le Péage +5 |
+| La capitaine Prudence : Une place assise. [Rester jusqu&#x27;au matin. 10 $] | Le Péage +5 |
+| Fulbert, trois rappels : [Couper la corde pendant qu&#x27;ils comptent la file.] | Le Péage -15 |
+| Fulbert, trois rappels : [Couper la corde. Plus personne ne surveille la file.] | Le Péage -15 |
+
 [Haut de la page](#le-péage)
 
 ## Les trois signatures
@@ -92,5 +123,18 @@ Les Imprévus, des pillards sous contrat, tiennent la route et donnent des reçu
 | Trois vraies signatures | 680 XP, karma +10 |
 | Trois fausses, par Célestin, 150 $ (puis un mensonge, Discours) | 230 XP, karma -10 |
 | Elle te suit | 380 XP |
+
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| La capitaine Prudence : Voilà trois cents dollars pour l&#x27;armure. | Le Péage +5 |
+| La capitaine Prudence : Je vous ai rapporté neuf cents dollars. L&#x27;armure, vous pouvez me l&#x27;offrir. | Le Péage +5 |
+| La capitaine Prudence : L&#x27;abri vous doit trois mois, et vous, vous les lui devez à elle. On est quittes. | Le Péage +5 |
+| Anselme, le fossoyeur : J&#x27;ai quelqu&#x27;un à enterrer. Il s&#x27;appelle Lucien. [50 $] | Les Rivets +5 |
+| Marcel, retraité de la presse : Il t&#x27;a gardé ta part, Marcel. Ne la dépense pas comme ça. | Les Rivets +15 |
+| Marcel, retraité de la presse : [Ramasser les morceaux.] | Les Rivets +15 |
+| Marcel, retraité de la presse : [Pousser une chaise vers elle.] | Les Rivets +15 |
+| Sidonie, aux reçus : Les trois reçus sont signés. Les voilà. | Le Péage +5 |
 
 [Haut de la page](#le-péage)

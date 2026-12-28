@@ -101,8 +101,8 @@ Tu descends dans le trou, et tu en remontes assez vite. Un corps, ça ne dit pas
 - . {iq 0} [Reboucher.] | [Fill it back in.]
 
 + accueil,retour,fini,tait,rats
-- lucien {&AMISID=4; c>=50; caps -50} J'ai quelqu'un à enterrer. Il s'appelle Lucien. [50 $] | I have somebody to bury. His name is Lucien. [$50]
-= lucien {&AMISID:=5; xp 200; karma 5}
+- lucien {&AMISID=4; x(&FOUVU == 0 or &FOUILL == 1 or &FOUILL == 3); c>=50; caps -50} J'ai quelqu'un à enterrer. Il s'appelle Lucien. [50 $] | I have somebody to bury. His name is Lucien. [$50]
+= lucien {&AMISID:=5; xp 200; karma 5; rep RI 5}
 "Avec un nom ? Un vrai, donné par quelqu'un ?" Il enlève sa casquette, et il choisit une place qui n'est pas en pente. "D'habitude, on m'amène des 'inconnu, grand' et des 'inconnu, petit'." Il creuse bien droit, il grave bien lentement, et il fait un L magnifique. "Celui-là, on ne me le volera pas. Je dormirai dessus, s'il le faut." | "With a name? A real one, that somebody gave him?" He takes off his cap, and picks a spot that isn't on a slope. "Usually they bring me 'unknown, tall' and 'unknown, short.'" He digs good and straight, he carves good and slow, and makes a magnificent L. "Nobody's going to steal this one from me. I'll sleep on top of him if I have to."
 - . {iq 0} Il aurait aimé ça, je crois. | He'd have liked that, I think.
 @ BOBERTI | Bertille, brochettes d'iguane | Bertille, iguana-on-a-stick | Touche pas à ma broche ! | Hands off my spit! | town | Bertille | Bertille
@@ -270,6 +270,7 @@ Vous êtes toujours en vie ? Félicitations ! Moi aussi, comme vous voyez. Si un
 ? {$PROG=14} On m'a dit que l'abri était vide. On me l'a dit doucement, mais je l'ai très bien compris. Je leur avais promis qu'ils seraient en sécurité là-dedans. C'était écrit dans la brochure, et c'est moi qui l'avais relue. | They told me the Vault was empty. They told me gently, but I understood perfectly well. I'd promised them they would be safe in there. It was written in the brochure, and I was the one who'd proofread it.
 % Avez-vous d'autres questions ? Toutes les questions sont bonnes à poser. C'est la première chose qu'on nous apprenait. | Do you have any other questions? Any question is a good question. It's the first thing they taught us.
 + accueil,retour
+- k_lampe {&KERMES=4; &KBLAIS=1} Des forains cherchent quelqu'un qui brille. | Some fairground people are looking for somebody who glows.
 - samedi {} Il y a une vente que vous regrettez ? | Is there a sale you regret?
 - registre {$BILL=1} Le ticket 43 : une dame en chapeau vert. Vous vous souvenez ? | Ticket 43: a lady in a green hat. Do you remember her?
 - clients {x(global_var($LITS) >= 1 or global_var($BILL) >= 1); $GOUL=2} Vos clients sont toujours en vie, à Neuf-Cents. | Your customers are still alive, in Nine Hundred.
@@ -323,6 +324,7 @@ Sa main se met à trembler, et il doit la remettre en place. "Vivants ? Tous ? E
 - . {} Ils ont eu le temps de préparer leurs réclamations. | They've had time to prepare their complaints.
 = lampe
 Je suis utile ! Ils m'ont installé au carrefour, et le soir, les gens viennent lire à côté de moi. Il y a surtout un homme qui vient toujours s'asseoir là. Il ne sait pas lire, mais il reste quand même. | I'm useful! They've put me at the crossroads, and in the evening people come and read beside me. There's one man in particular who always comes and sits there. He can't read, but he stays all the same.
+- k_lampe {&KERMES=4; &KBLAIS=1} Des forains cherchent quelqu'un qui brille. | Some fairground people are looking for somebody who glows.
 - registre {$BILL=1} Le ticket 43 : une dame en chapeau vert. Vous vous souvenez ? | Ticket 43: a lady in a green hat. Do you remember her?
 - vendait {} Et avant ça, vous vendiez des abris ? | And before that, you sold Vaults?
 - . {} Continuez de briller. | Keep on shining.
@@ -348,3 +350,25 @@ Lui ? Oui, il l'avait payée de sa poche, plein tarif, alors que nous avions dro
 = registre2
 Le 25, oui, le jour même où je l'ai reçu. J'ai mis : "Madame, nous n'avons pas trouvé ce client, mais soyez sûre qu'il est satisfait." C'est la seule fois de ma carrière où j'ai menti par écrit. | On the 25th, yes, the very day I got it. I put: "Madam, we have not located this customer, but rest assured that he is satisfied." It's the only time in my career that I lied in writing.
 - retour {iq 0} Moi, je sais où il habite. | Me, I know where he lives.
+= k_lampe
+"Des forains !" Il se redresse, et un peu de lui reste sur la chaise. "Il y a donc un public ? J'ai vendu neuf cents places dans ma vie, et jamais une seule devant un public. Qu'est-ce qu'ils cherchent, exactement ? Un vendeur ?" | "Fairground people!" He sits up straight, and a little of him stays on the chair. "So there's an audience? I've sold nine hundred places in my life, and never a single one in front of an audience. What are they looking for, exactly? A salesman?"
+~ k_vedette/k_vedette_non 14 -10 {} Une vedette. Vous serez au-dessus de tout le monde, tous les soirs. | A star. You'll be above everybody else, every night.
+- k_vedette {c>=100; caps -100} Une vedette. Voilà cent dollars d'avance. | A star. Here's a hundred dollars in advance.
+~ k_sac/k_sac_non 8 -20 {} [Lui passer un sac sur la tête, par derrière.] | [Slip a sack over his head, from behind.]
+- k_prevenir {} Ils cherchent une lanterne. Avec un crochet. | They're looking for a lantern. With a hook.
+- . {} Je me renseigne, et je repasse. | I'll find out more and come back.
+= k_vedette {&KBLAIS:=2; $GOUL:=3; xp 300; karma -60; rep NC -15}
+"Au-dessus de tout le monde", répète-t-il. Il met sa cravate, il prend ses brochures, et il demande à quelle heure on commence. Sur le seuil, il se retourne vers sa petite pièce. "Je laisse la lumière allumée ?" Puis il comprend, et il rit tout seul de sa plaisanterie. | "Above everybody else," he repeats. He puts on his tie, picks up his brochures, and asks what time it starts. On the doorstep he turns back toward his little room. "Should I leave the light on?" Then he gets it, and laughs at his own joke, all by himself.
+- . {iq 0; vanish1} C'est au sud-ouest de Providence. On vous attend. | It's southwest of Providence. They're expecting you.
+= k_vedette_non
+"Au-dessus ?" Il sort un petit carnet. "Au-dessus comment ? Il y a une assurance ? Un escalier ?" Il a vendu des abris pendant vingt ans, et il sait reconnaître une phrase qui cache quelque chose. "Revenez demain avec un contrat, je le lirai." | "Above?" He takes out a little notebook. "Above how? Is there a guarantee? A staircase?" He sold shelters for twenty years, and he knows a sentence that's hiding something when he hears one. "Come back tomorrow with a contract, and I'll read it."
+- k_lampe {iq 0} Je vais voir ce que je peux faire. | I'll see what I can do.
+= k_sac {&KBLAIS:=2; $GOUL:=3; xp 380; karma -80; rep NC -15}
+Le sac s'allume de l'intérieur, comme un abat-jour. "Est-ce que c'est la visite surprise ?" demande la voix, très intéressée. Il ne se débat pas. Pendant tout le chemin, il te décrit la ventilation. | The sack lights up from the inside, like a lampshade. "Is this the surprise tour?" asks the voice, very interested. He doesn't struggle. All the way there, he describes the ventilation to you.
+- . {iq 0; fade; vanish1} [Le porter jusqu'au camp.] | [Carry him to the camp.]
+= k_sac_non
+Il se retourne juste au moment où tu lèves le sac. "Oh, un échantillon !" Il tâte la toile, il hoche la tête, et il te le rend. "C'est solide, mais ça n'arrêtera pas les radiations. Croyez-moi, j'ai essayé pire." | He turns around just as you're raising the sack. "Oh, a sample!" He feels the cloth, nods, and hands it back to you. "It's sturdy, but it won't stop radiation. Believe me, I've tried worse."
+- k_lampe {iq 0} Merci du conseil. | Thanks for the advice.
+= k_prevenir {&KBLAIS:=3; $GOUL:=5; xp 380; karma 20; rep NC 10}
+Il perd son sourire, et c'est la première fois que tu vois son vrai visage. "J'ai déjà attendu des gens qui ne sont pas venus. Je ne suis pas obligé d'attendre ceux-là." Il fait sa valise en deux minutes. Puis il pose un bocal dans tes mains : des ongles, soixante ans d'ongles, et ça brille comme une veilleuse. "S'ils veulent de la lumière, donnez-leur ça. On m'a parlé d'une ville, dans la montagne, où tout le monde me ressemble." | He loses his smile, and it's the first time you see his real face. "I've already waited for people who never came. I'm not obliged to wait for these." He packs his suitcase in two minutes. Then he puts a jar in your hands: fingernails, sixty years of fingernails, glowing like a nightlight. "If they want light, give them that. I've heard of a town in the mountains where everybody looks like me."
+- . {iq 0; vanish1} Neuf-Cents. Mettez une écharpe. | Nine Hundred. Wear a scarf.

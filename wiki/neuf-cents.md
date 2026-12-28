@@ -33,6 +33,14 @@ La ville des goules. La pétition de Basile l'indique, entre autres.
 | Rapporter la réponse des goules | 150 + 450 XP, karma +15 |
 | Prendre 200 $ et mentir à Basile | 230 XP, karma -20 |
 
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+|  : Ton puits ne coule plus ? | Neuf-Cents +20 |
+|  : Je rapporte la réponse des goules de Neuf-Cents. | Dernier Boulon +10, Neuf-Cents +10 |
+| Dolorès, mairesse de Neuf-Cents : Donnez-moi deux cents dollars, et je leur dirai que vous êtes partis. | Neuf-Cents -25 |
+
 [Haut de la page](#neuf-cents)
 
 ## Qui répare la pompe ?
@@ -50,6 +58,12 @@ La ville des goules. La pétition de Basile l'indique, entre autres.
 | Comment finir | Ce que tu gagnes |
 |---|---|
 | La vérité est dite | 100 $, une boîte à outils, 530 XP, karma +10 |
+
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| Hubert, réparateur : Firmin sait que c&#x27;est vous, la pompe. Ils l&#x27;ont débranchée pendant trois heures. | Neuf-Cents +10, Dernier Boulon +5 |
 
 [Haut de la page](#neuf-cents)
 
@@ -69,6 +83,16 @@ La ville des goules. La pétition de Basile l'indique, entre autres.
 |---|---|
 | La lettre, le chapeau gardé, ou un mensonge doux | 300 XP, karma +15 |
 | La vérité de Vasseur | 300 XP |
+
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| Monsieur Quarante-Quatre : Elle a écrit dès le lendemain pour demander votre nom. Elle voulait vous remercier. | Neuf-Cents +10 |
+| Monsieur Quarante-Quatre : Elle a gardé son chapeau vert jusqu&#x27;à sa mort. Personne n&#x27;a jamais su pourquoi. | Neuf-Cents +10 |
+| Monsieur Quarante-Quatre : Dans sa famille, on raconte qu&#x27;elle vous a bousculé. Ils en sont très fiers. | Neuf-Cents +5 |
+| Monsieur Quarante-Quatre : Elle en a parlé toute sa vie. | Neuf-Cents +10 |
+| Monsieur Quarante-Quatre : Oui, monsieur. Ils parlaient encore de vous. | Neuf-Cents +10 |
 
 [Haut de la page](#neuf-cents)
 
@@ -92,6 +116,17 @@ La ville des goules. La pétition de Basile l'indique, entre autres.
 | L'abri est ouvert : les laisser entrer | 680 XP, karma +25 |
 | Leur vendre l'abri une deuxième fois | 600 $, 380 XP, karma -30 |
 
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| La dirigeante Vasseur : Soixante goules ont un reçu de Vault-Tec pour une place ici. | Neuf-Cents +20, L'Abri 47 +10 |
+| Dolorès, mairesse de Neuf-Cents : L&#x27;Abri 47 a 43 lits libres : tous ses habitants sont morts. | Neuf-Cents +10 |
+| Dolorès, mairesse de Neuf-Cents : L&#x27;Abri 47, il faut l&#x27;oublier. La Confrérie l&#x27;a pris. | Neuf-Cents -5 |
+| Dolorès, mairesse de Neuf-Cents : La porte est ouverte, entrez. Et gardez vos reçus, on ne sait jamais. | Neuf-Cents +25 |
+| Dolorès, mairesse de Neuf-Cents : Ce sera six cents dollars pour tout le monde. [Leur vendre l&#x27;abri une deuxième fois.] | Neuf-Cents -50 |
+| Dolorès, mairesse de Neuf-Cents : Je vous ai trouvé soixante et un lits, à Bonne-Entente. | Neuf-Cents +30 |
+
 [Haut de la page](#neuf-cents)
 
 ## Le divorce
@@ -112,5 +147,14 @@ La ville des goules. La pétition de Basile l'indique, entre autres.
 | Le tampon d'Auguste | 380 XP |
 | Les convaincre de rester (Discours) | 230 XP |
 | « Officiellement, vous êtes morts tous les deux en 2077. Votre mariage est donc terminé. » | 230 XP |
+
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| Hector, marié depuis 2077 : [Leur tendre à chacun un bout du ruban.] Je déclare ce mariage fermé. | Neuf-Cents +15 |
+| Hector, marié depuis 2077 : Voilà votre papier. L&#x27;Abri 47 a tamponné votre divorce. | Neuf-Cents +10 |
+| Hector, marié depuis 2077 : Officiellement, vous êtes morts tous les deux en 2077. Votre mariage est donc terminé. | Neuf-Cents +10 |
+| Hector, marié depuis 2077 : Vous avez tenu cent soixante-quatre ans, et vous abandonnez si près du but ? | Neuf-Cents +15 |
 
 [Haut de la page](#neuf-cents)

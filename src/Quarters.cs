@@ -138,7 +138,7 @@ public static class Quarters {
   Many(t,true,(612,87,120)); Many(t,false,(82,84,122),(1326,89,123));
   FairKeg=t.S(396,Fair.PowderX,Fair.PowderY); Many(t,true,(178,71,121),(179,73,122),(403,79,121));
   return t; }
- public static readonly (int x,int y) FairStand=(75,106), FairRing=(95,106);
+ public static readonly (int x,int y) FairStand=(77,98), FairRing=(95,106);
  static readonly (string,int,int)[] FairLots={("Tent, DESRT10 4",78,84),("Tent, DESERT7 4",122,104),("Tent, DESRT10 1",84,132),("Tent, MOUNTN4",98,132),("Junk, COAST9",116,126),("Shed, DESRT11 1",54,132)};
  /// Church-City: the church is the Abbey's own building (ABBEY.MAP of the Restoration Project), ground floor only: no stairs, no ladders,
  /// nobody of the Abbey. Canvas tents around it, a well; the blue police box stands where the altar was.
@@ -278,7 +278,7 @@ public static class Quarters {
  /// The Unleaded: an old filling station across the road, cars pulled over it to make a gate.
  public static Town PostA(){ Kind=null; var t=Ground("POSTE1.MAP",211,60,110,new[]{(66,72,3),(134,84,3),(128,136,3),(70,138,2)},new[]{("Tent, DESERT7 1",112,84),("Shed, DESRT11 1",124,92),("Junk, DESERT7",76,92),("Junk, CITY5",110,118)},(40,106,150,106));
   House(t,"ware",90,86,104,97,97,97); Chest(t,0); t.Put(0,188,93,86); t.S(4,95,91); t.S(666,97,92,0,false); t.S(94,99,87);
-  Many(t,true,(1243,91,101),(1294,95,101),(1244,99,101),(1246,86,102),(227,84,104),(225,83,110),(7,86,108),(7,81,106),(224,112,111),(1,88,113),(1,103,102),(396,105,99),(398,107,100)); Many(t,false,(101,90,112),(101,80,113),(1326,85,114));
+  Many(t,true,(1243,91,101),(1294,95,101),(1244,99,101),(1246,86,102),(227,84,104),(225,83,110),(7,86,108),(7,88,109),(224,112,111),(1,88,113),(1,103,102),(396,105,99),(398,107,100)); Many(t,false,(101,90,112),(101,80,113),(1326,85,114));
   return t; }
  /// The scrapyard: no house, only what fell off everything else, piled in a ring.
  public static Town PostB(){ Kind=null; Trail=new[]{(46,108,92,112),(86,98,108,114)}; var t=Ground("POSTE2.MAP",223,60,110,new[]{(64,78,3),(140,90,3),(118,140,3),(60,136,2)},new[]{("Tent, DESRT10 2",96,80),("Wreck, CITY6",80,92),("Wreck, CITY7",112,92),("Junk, CITY2",112,106),("Junk, CITY8",98,120),("Junk, COAST9",80,120),("Shed, DESRT11 1",124,112)});

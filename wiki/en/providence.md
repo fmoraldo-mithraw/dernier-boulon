@@ -36,6 +36,14 @@ A rich village that is given everything, and, on the hill, those who are waiting
 | “[Set the needle on Loggerheads.]” | 600 XP |
 | “[Rip out the dial.]” | 380 XP |
 
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| The Manna : [Set the needle on Last Bolt.] | Last Bolt +25, Providence -50 |
+| The Manna : [Set the needle on Loggerheads.] | The Evens +20, The Odds +20, Providence -50 |
+| The Manna : [Rip out the dial.] | Providence -50, Vault 47 -15 |
+
 💡 Two days later, Providence gets no more crates: do its other quests first.
 
 [Back to top](#providence-and-the-not-yets)
@@ -58,6 +66,17 @@ A rich village that is given everything, and, on the hill, those who are waiting
 | Cure Lazare | 300 XP, karma +25 |
 | Sell the remedy to Felicity, $600 | 230 XP, karma -5 |
 
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Sister Felicity, of Providence : Here it is, for six hundred dollars. | Providence -5 |
+| Sister Felicity, of Providence : You take Lazare back, or I&#x27;ll do your coughing for you, very loudly, in the middle of the service. | Providence +15 |
+| Sister Felicity, of Providence : [Examine her in front of everybody.] I&#x27;ll give it to you if you take Lazare back. | Providence +15 |
+| Lazare, driven out of Providence : They&#x27;re keeping you a place at the Zero. You can cough when you like. | The Zero +5 |
+| Lazare, driven out of Providence : Drink this, it&#x27;s a remedy for the cough. | Providence +5, The Not-Yets +5 |
+| Lazare, driven out of Providence : Drink this. And be quiet. | Providence +5, The Not-Yets +5 |
+
 [Back to top](#providence-and-the-not-yets)
 
 ## The mayor's button
@@ -77,6 +96,15 @@ A rich village that is given everything, and, on the hill, those who are waiting
 | “Lazare told me about the crate, and about the hole under the pocket.” | $400, 380 XP, karma -10 |
 | “Sister Felicity agrees to elect the suit, without you.” | 260 XP, karma +5 |
 | “Just say you gave that button to a poor man.” (Speech) | 260 XP |
+
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Fulgence, mayor of Providence : Just say you gave that button to a poor man. | Providence +10 |
+| Fulgence, mayor of Providence : I found you a brass button, from before the War. | Providence +15 |
+| Fulgence, mayor of Providence : Sister Felicity agrees to elect the suit, without you. | Providence +5 |
+| Fulgence, mayor of Providence : Lazare told me about the crate, and about the hole under the pocket. | Providence -15 |
 
 [Back to top](#providence-and-the-not-yets)
 
@@ -99,6 +127,16 @@ A rich village that is given everything, and, on the hill, those who are waiting
 | Refuse | 750 XP, karma +20 |
 | “What if we added a thirteenth chair?” (8 Charisma) | 980 XP, karma +15 |
 
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Sister Felicity, of Providence : Here are the three offerings. It&#x27;s all there. | Providence +10 |
+| Sister Felicity, of Providence : &quot;And if all of this was perfect, it is because we were here.&quot; | Providence +15 |
+| Sister Felicity, of Providence : [Sit down.] | Providence +25, The Not-Yets -15 |
+| Sister Felicity, of Providence : Keep your chair, Evariste. | Providence -10, The Not-Yets +15 |
+| Sister Felicity, of Providence : What if we added a thirteenth chair? | Providence +5 |
+
 💡 Offerings: 450 XP. Reading: 900 XP.
 
 [Back to top](#providence-and-the-not-yets)
@@ -119,6 +157,13 @@ A rich village that is given everything, and, on the hill, those who are waiting
 |---|---|
 | Victory | $500, 680 XP, karma +10, plus 230 to 300 XP per preparation |
 | Send them $400 | 380 XP |
+
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Fulgence, mayor of Providence : It&#x27;s over. They won&#x27;t be back. | Providence +25 |
+| Fulgence, mayor of Providence : What if we sent them four hundred dollars instead of bullets? | Providence +5, The Tollhouse +10 |
 
 [Back to top](#providence-and-the-not-yets)
 
@@ -141,6 +186,16 @@ A rich village that is given everything, and, on the hill, those who are waiting
 | Séraphin | 80 XP, karma -5 |
 | Barnabé, who did nothing | 80 XP, karma -25 |
 
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Honorine, keeper of the Merit ledger : Barnabé. | The Not-Yets -20, Providence +5 |
+| Honorine, keeper of the Merit ledger : Séraphin. | Providence -15 |
+| Honorine, keeper of the Merit ledger : Sergeant Hilaire. Hobnailed boots, and a cart that leaves for the Tollhouse before dawn. | Providence +15, The Not-Yets +10, The Tollhouse -10 |
+| Honorine, keeper of the Merit ledger : Sergeant Hilaire. Hobnailed boots, with sugar on them. | Providence +15, The Not-Yets +10, The Tollhouse -10 |
+| Sergeant Hilaire : I&#x27;m very fond of flowers. | The Tollhouse +10 |
+
 [Back to top](#providence-and-the-not-yets)
 
 ## The storehouse that never opens
@@ -160,6 +215,14 @@ A rich village that is given everything, and, on the hill, those who are waiting
 | Charity opens it herself: “Do it. And take off the other glove too.” | 530 XP, karma +25 |
 | Shout it to the whole line | 300 XP, karma +15 |
 | Keep quiet for $60 | 150 XP, karma -5 |
+
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Agathe, number 4 : [Shout to the whole line that it&#x27;s open.] | The Not-Yets +20, Providence -10 |
+| Agathe, number 4 : And if I keep quiet, what&#x27;s it worth? | The Not-Yets -25 |
+| Sister Charity : Do it. And take off the other glove too. | The Not-Yets +25 |
 
 💡 Finding out is already worth 230 XP.
 
@@ -182,6 +245,14 @@ A rich village that is given everything, and, on the hill, those who are waiting
 | “Leave this place. At the factory in Last Bolt you get dirty, but they pay you.” | 300 XP, karma +15 |
 | “It's that, or they won't give anything anymore. Here's some mud.” | $150, 150 XP, karma -15 |
 
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Barnabé, a poor man : Charge them. Ten dollars a visit. | The Not-Yets +10 |
+| Barnabé, a poor man : It&#x27;s that, or they won&#x27;t give anything anymore. Here&#x27;s some mud. | The Not-Yets +5, Providence -15 |
+| Barnabé, a poor man : Leave this place. At the factory in Last Bolt you get dirty, but they pay you. | The Not-Yets +10 |
+
 [Back to top](#providence-and-the-not-yets)
 
 ## Number 3
@@ -202,5 +273,14 @@ A rich village that is given everything, and, on the hill, those who are waiting
 | “[Take him away tonight, without anybody seeing.]” (Sneak) | 300 XP |
 | “A death has to be reported. I'm going to tell Sister Charity.” | 150 XP |
 | “Leave him where he is. He waits better than any of you.” | 80 XP |
+
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Placide, number 2 : A death has to be reported. I&#x27;m going to tell Sister Charity. | The Not-Yets +10, Providence +5 |
+| Placide, number 2 : [Take him away tonight, without anybody seeing.] | The Not-Yets +15 |
+| Placide, number 2 : Somebody from the family has come for number 3. | The Not-Yets +15 |
+| Placide, number 2 : Leave him where he is. He waits better than any of you. | The Not-Yets -5 |
 
 [Back to top](#providence-and-the-not-yets)

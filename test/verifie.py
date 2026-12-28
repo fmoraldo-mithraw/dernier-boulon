@@ -46,7 +46,7 @@ def two(f,n,s):
     return a.strip(),b.strip()
 COND=re.compile(r'^(\$[A-Z0-9]+|[mlst]\d+|i%?\w+|c)(>=|<=|!=|=|<|>)(-?\d+)$')
 SETQ=re.compile(r'^\$([A-Z]+)(=|!=|<)(-?\d+)\?(\d+)$'); SET=re.compile(r'^(\$[A-Z0-9]+|[ml]\d+):=(-?\d+)$')
-WORDS={'hostile','fight','heal','healher','solde','fade','vanish','vanish1','embuscade','charge','down','gate','join','waitf','leavef','near','far','barter'}
+WORDS={'hostile','fight','heal','healher','solde','fade','vanish','vanish1','meurt','relance','embuscade','charge','down','gate','join','waitf','leavef','near','far','barter'}
 WORDS=set(WORDS)|{'coeurneuf','fond','vannes','etage','cede'}
 def is_cond(w): return w.startswith('x(') or w.startswith('ou(') or re.match(r'^b\d+(>=|<=|!=|=|<|>)\d+$',w) or w in('met','room','room=0','sans_quart') or w.startswith('fresh ') or re.match(r'^area \d',w) or COND.match(w)
 def known(f,n,w):
@@ -59,7 +59,7 @@ def words(f,n,body,tests):
     out=[w.strip() for w in body.split(';') if w.strip()]
     for w in out:
         known(f,n,w); a=w.split(' ')
-        ok=is_cond(w) or SETQ.match(w) or SET.match(w) or re.match(r'^x\$[A-Z]+:=today$',w) or re.match(r'^\$SF[A-Z]+\+\d+$',w) or w in WORDS or a[0] in('msg','iq','bande','etage','tue','meche','blesse') or (a[0]=='rep' and len(a)==3) or (a[0]=='hurt' and len(a)==2) or (a[0] in('xp','caps','karma','mark','go','barter') and len(a)==2) or (a[0] in('give','take','once') and len(a)==3) or (a[0]=='area' and a[1][0]=='$')
+        ok=is_cond(w) or SETQ.match(w) or SET.match(w) or re.match(r'^x\$[A-Z]+:=today$',w) or re.match(r'^\$SF[A-Z]+\+\d+$',w) or w in WORDS or a[0] in('msg','iq','bande','etage','tue','meche','blesse') or (a[0]=='rep' and len(a)==3) or (a[0]=='treve' and len(a)==2) or (a[0]=='hurt' and len(a)==2) or (a[0] in('xp','caps','karma','mark','go','barter') and len(a)==2) or (a[0] in('give','take','once') and len(a)==3) or (a[0]=='area' and a[1][0]=='$')
         if not ok: err(f,n,'incompris : '+w)
         if tests and not is_cond(w) and a[0]!='iq': err(f,n,'effet dans une condition : '+w)
     return out
@@ -250,12 +250,13 @@ def evalx(st,w):
     e=re.sub(r'\$(SF[A-Z]+)',lambda m:str(st.get('$'+m.group(1),0)),w[1:]); e=re.sub(r'\$([A-Z]+)',lambda m:str(G[m.group(1)]),e)
     e=re.sub(r'global_var\((\d+)\)',lambda m:str(st.get('$'+INV.get(int(m.group(1)),m.group(1)),0)),e)
     e=re.sub(r'obj_is_carrying_obj_pid\(dude_obj, %([A-Z]+)\)',lambda m:str(st.get('i%'+m.group(1),0)),e)
-    e=e.replace('(game_time / 864000)',str(st['day'])).replace('party_member_obj(%IRISPID) == self_obj','0').replace('party_member_obj(%SIDOPID)',str(st.get('pBOSIDON',0))).replace('party_member_obj(%CLASPID)',str(st.get('pBOCLASS',0))).replace('item_caps_total(dude_obj)',str(st.get('c',0))).replace('party_member_obj(%IRISPID)',str(st.get('party',0)))
+    e=e.replace('(game_time / 864000)',str(st['day'])).replace('party_member_obj(%IRISPID) == self_obj','0').replace('party_member_obj(%SIDOPID)',str(st.get('pBOSIDON',0))).replace('party_member_obj(%CLASPID)',str(st.get('pBOCLASS',0))).replace('party_member_obj(%BLANPID)',str(st.get('pBOBLAND',0))).replace('item_caps_total(dude_obj)',str(st.get('c',0))).replace('party_member_obj(%IRISPID)',str(st.get('party',0)))
     e=re.sub(r'party_member_obj\(\d+\)','0',e).replace('critter_inven_obj(dude_obj, 0)',str(st['armor'])).replace('elevation(self_obj)','0').replace('bwand','&')
     e=re.sub(r'&([A-Z]+)',lambda m:str(st.get('$SF'+m.group(1),0)),e)
     e=re.sub(r'has_skill\(dude_obj, \d+\)',str(st.get('skill',60)),e)
     e=re.sub(r'map_var\((\d+)\)',lambda m:str(st.get('m'+m.group(1),0)),e)
     e=e.replace('game_time_hour >= 2100 or game_time_hour < 500',str(st['day']%2==1)).replace('game_time_hour < 2100 and game_time_hour >= 500',str(st['day']%2==0))
+    e=e.replace('game_time_hour',str(2200 if st['day']%2 else 1000))
     if 'critter' in e: return False
     return bool(eval(e))
 def cond(st,w,who):
@@ -278,7 +279,7 @@ for p in npcs.values():
 ALL=''.join(open(f,encoding='utf-8').read() for f in glob.glob('content/[0-9]*.txt'))
 for v in sorted({x for x in re.findall(r'&([A-Z]+)(?= ?[=!<>])',ALL)}):
     if re.match(r'(BAN|REP)[A-Z]{2}$|EC[A-Z]{4}$|FOND[AC]$',v): continue   # posees par gl_boulon (src/Fame.cs), ou par les cartes (src/Echo.cs)
-    if v not in("BROUIL","CADVU","CLARAN","BLASOI","RASPOA","RASPOB","RASPOC","GINMOR","MARMOR") and not re.search(r'&%s(:=|\+|[=!<]+-?\d+\?)'%v,ALL) and not re.search(r'(Key|Knows)\("%s"\)|set_sfall_global\(""bo%s_*""'%(v,v.lower()),SRC): err('content',0,'variable lue mais jamais posee : &'+v)
+    if v not in("BROUIL","CADVU","CLARAN","BLASOI","RASPOA","RASPOB","RASPOC","GINMOR","MARMOR","CARMOR","GUIMOR","SABRAD") and not re.search(r'&%s(:=|\+|[=!<]+-?\d+\?)'%v,ALL) and not re.search(r'(Key|Knows)\("%s"\)|set_sfall_global\(""bo%s_*""'%(v,v.lower()),SRC): err('content',0,'variable lue mais jamais posee : &'+v)
 WIDE={}; gain=collections.defaultdict(collections.Counter); states=collections.defaultdict(set)
 def effect(st,w,who,key,got):
     a=w.split(' ')
@@ -412,7 +413,7 @@ def play(seed,steps=400):
                 if (iq<0)==smart and iq!=0: continue
                 if all(cond(st,w,p.name) for w in r['b'] if is_cond(w)): opts.append(r)
             if cur in('suite','retour') and len(opts)>1 and not any('.' in (r['to'],r.get('no')) for r in opts): STUCK[(p.name,cur)]=STUCK.get((p.name,cur),0)+1      # un menu qui revient doit toujours laisser partir
-            n=sum(max(1,-(-len(r['t'][0])//62)) for r in opts); w=WIDE.setdefault((p.name,cur),[0,0,0]); w[0]+=1; w[1]+=n>8; w[2]=max(w[2],n)   # une fenetre montre huit lignes de reponses
+            n=sum(max(1,-(-len(r['t'][0])//62)) for r in opts); w=WIDE.setdefault((p.name,cur),[0,0,0]); w[0]+=1; w[1]+=n>8; (n>8 and p.name=='BOAUGUS' and __import__('os').environ.get('LONG') and print([r['t'][0][:70] for r in opts])); w[2]=max(w[2],n)   # une fenetre montre huit lignes de reponses
             if not opts:
                 if smart and nd['rep']: warn(nd['file'],nd['line'],'plus aucune reponse dans '+cur)
                 break

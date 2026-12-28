@@ -199,10 +199,10 @@ Tu parles pendant quatre minutes. Puis tu attends. Les voyants s'éteignent, l'u
 - ep_db {iq 0} [Regarder le premier voyant.] | [Look at the first light.]
 = sacrifier
 "CHOISISSEZ LE SITE." Les quatre noms clignotent en même temps, poliment. | "CHOOSE THE SITE." The four names blink at the same time, politely.
-- sacr_ok {&FINALE:=2; &MORTDB:=1; karma -50} Dernier Boulon. | Last Bolt.
-- sacr_ok {&FINALE:=2; &MORTBE:=1; karma -20} Bonne-Entente. Encore. | Harmony. Again.
-- sacr_ok {&FINALE:=2; &MORTVV:=1; karma -50} Vis-à-Vis. | Loggerheads.
-- sacr_ok {&FINALE:=2; &MORTPR:=1; karma -50} Providence. | Providence.
+- sacr_ok {&FINALE:=2; &MORTDB:=1; karma -50; rep DB -100; rep RI -60; rep AB 10} Dernier Boulon. | Last Bolt.
+- sacr_ok {&FINALE:=2; &MORTBE:=1; karma -20; rep BE -100; rep AB 10} Bonne-Entente. Encore. | Harmony. Again.
+- sacr_ok {&FINALE:=2; &MORTVV:=1; karma -50; rep PA -100; rep IM -100; rep ZE -60; rep AB 10} Vis-à-Vis. | Loggerheads.
+- sacr_ok {&FINALE:=2; &MORTPR:=1; karma -50; rep PR -100; rep NY -60; rep AB 10} Providence. | Providence.
 - accueil {} [Ne pas choisir. Pas encore.] | [Don't choose. Not yet.]
 = sacr_ok {xp 2250}
 Trois voyants s'éteignent. Le quatrième devient très blanc. "MERCI", dit l'écran. "RAPPORT A SUIVRE ?" Pour la première fois en cent soixante-quatre ans, il y a un point d'interrogation. | Three lights go out. The fourth turns very white. "THANK YOU," says the screen. "REPORT TO FOLLOW?" For the first time in a hundred and sixty-four years, there is a question mark.
@@ -214,10 +214,10 @@ La chaise est à ta taille. Les quatre voyants repassent au vert, et un tube, au
 - chaise_oui {&FINALE:=3} [Répondre : "Comment allez-vous ?"] | [Answer: "How are you?"]
 - chaise_non {&FINALE:=4} [Répondre : "Continuez."] | [Answer: "Carry on."]
 - accueil {} [Te relever d'un bond.] | [Leap to your feet.]
-= chaise_oui {xp 3000; karma 30}
+= chaise_oui {xp 3000; karma 30; rep DB 15; rep RI 15; rep BE 15; rep PA 15; rep IM 15; rep PR 15; rep NC 15; rep AB 15}
 Il n'y a plus de bruit dans le tube pendant très longtemps. Puis il en tombe quatre réponses, puis quarante, puis il faut un seau. Les gens ont des tas de choses à dire, quand on leur demande. Tu remontes au matin. Tu as laissé un magnétophone sur la chaise, et une seule phrase dessus, avec ta voix. | There's no sound in the tube for a very long time. Then four answers fall out of it, then forty, then you need a bucket. People have plenty to say, when they're asked. You go back up in the morning. You've left a tape recorder on the chair, with a single sentence on it, in your voice.
 - ep_db {iq 0} [Remonter.] | [Go back up.]
-= chaise_non {xp 3000; karma -40; caps 2000}
+= chaise_non {xp 3000; karma -40; caps 2000; rep AB 15}
 "CONTINUEZ", écris-tu, et tu sens, très loin au-dessus, quatre villages reprendre leur souffle et leur place. Ils ne sauront pas pourquoi ils ont obéi. C'est très calme, ici. On t'a déjà écrit trois fois pour te demander ce que tu voulais manger. Tu remontes quand tu veux. Tu redescends, aussi. | "CARRY ON," you write, and you feel, very far above, four villages catch their breath and take their places again. They won't know why they obeyed. It's very quiet down here. They've already written to you three times to ask what you'd like to eat. You go back up whenever you like. You come back down, too.
 - ep_db {iq 0} [Remonter, pour cette fois.] | [Go back up, this time.]
 = livrer

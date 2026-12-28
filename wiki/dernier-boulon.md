@@ -117,6 +117,13 @@ Dernier Boulon est au sud de la Fosse, visible dès le début sur la carte du mo
 | « C'est un abri. Des gens y vivent, et ils vous étudient depuis des générations. » | 100 $, 230 XP, karma +15 |
 | « Rien qu'un vieux dépôt, complètement vide. [Mentir.] » | 50 $, 80 XP, karma -10 ; il faut mentir pour devenir l'agent de Vasseur |
 
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+|  : C&#x27;est un abri. Des gens y vivent, et ils vous étudient depuis des générations. | Dernier Boulon +15, L'Abri 47 -15 |
+|  : Rien qu&#x27;un vieux dépôt, complètement vide. [Mentir.] | Dernier Boulon -10, L'Abri 47 +10 |
+
 [Haut de la page](#dernier-boulon-et-les-rivets)
 
 ## Les remèdes de Ferdinand
@@ -138,6 +145,17 @@ Dernier Boulon est au sud de la Fosse, visible dès le début sur la carte du mo
 | « On partage moitié-moitié, et je n'ai rien entendu. » | 150 $, 110 XP, karma -20 |
 | Le dénoncer à Vasseur : « Ferdinand revend les remèdes que vous lui donnez. » | 110 XP |
 
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| Ferdinand, le caravanier : Josette est guérie. Tu peux remballer tes poudres. | Dernier Boulon +10 |
+| Ferdinand, le caravanier : On partage moitié-moitié, et je n&#x27;ai rien entendu. | Dernier Boulon -25 |
+| Ferdinand, le caravanier : Et si je racontais à Basile comment tu gagnes ta vie sur la toux de Josette ? On pend des gens pour moins que ça. | Dernier Boulon +15 |
+| Ferdinand, le caravanier : Voilà cent dollars pour ta peine. Mais elle, elle ne paie plus rien. | Dernier Boulon +15 |
+| Ferdinand, le caravanier : Très bien, alors on partage moitié-moitié. | Dernier Boulon -25 |
+| La dirigeante Vasseur : Ferdinand revend les remèdes que vous lui donnez. | L'Abri 47 +10, Dernier Boulon -15 |
+
 [Haut de la page](#dernier-boulon-et-les-rivets)
 
 ## La toux de Josette
@@ -157,6 +175,13 @@ Dernier Boulon est au sud de la Fosse, visible dès le début sur la carte du mo
 | Comment finir | Ce que tu gagnes |
 |---|---|
 | Josette guérit | 260 XP, karma +25 |
+
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+|  : Buvez ça. C&#x27;est le vrai remède, cette fois. | Dernier Boulon +15 |
+|  : Buvez ça, c&#x27;est pour votre toux. | Dernier Boulon +15 |
 
 💡 Garde une dose si tu veux aussi soigner Lazare ou les malades de Providence.
 
@@ -180,6 +205,13 @@ Dernier Boulon est au sud de la Fosse, visible dès le début sur la carte du mo
 | Il lit les neuf pages | 750 XP, karma +10 |
 | « Ne dites rien. Ca vous soulagerait plus que lui. » | 230 XP, et la quête s'arrête là |
 
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+|  : Il y a là quelqu&#x27;un qui voudrait te parler. | Dernier Boulon +10 |
+|  : Iris est là. Elle a apporté les neuf pages. | Dernier Boulon +5 |
+
 [Haut de la page](#dernier-boulon-et-les-rivets)
 
 ## Les morts d'Anselme
@@ -201,6 +233,18 @@ Dernier Boulon est au sud de la Fosse, visible dès le début sur la carte du mo
 | La convaincre de servir du rat (Discours) | 450 XP, karma +20 |
 | « Donne-moi trois cents dollars, et je n'ai rien vu. » | 300 $, 150 XP, karma -30 |
 
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| Anselme, le fossoyeur : J&#x27;ai retrouvé vos morts : chez Bertille, en brochettes. | Les Rivets +15 |
+| Anselme, le fossoyeur : Vos morts sont chez Bertille, en brochettes. | Les Rivets +15 |
+| Bertille, brochettes d'iguane : Le Tribut peut te livrer vingt geckos par mois, contre des clous et une chaise. | Les Rivets +15, Le Tribut +15 |
+| Bertille, brochettes d'iguane : Donne-moi trois cents dollars, et je n&#x27;ai rien vu. | Les Rivets -25 |
+| Bertille, brochettes d'iguane : Et si tu servais du rat ? C&#x27;est gratuit, et ça n&#x27;a pas de famille. | Les Rivets +10 |
+| Bertille, brochettes d'iguane : L&#x27;usine est pleine de rats. Ils sont gratuits, et ils n&#x27;ont pas de famille. | Les Rivets +10 |
+| Bertille, brochettes d'iguane : L&#x27;usine est pleine de rats morts. Ils sont gratuits, et ils n&#x27;ont plus de famille. | Les Rivets +10 |
+
 [Haut de la page](#dernier-boulon-et-les-rivets)
 
 ## Blaise, la goule
@@ -219,6 +263,19 @@ Dernier Boulon est au sud de la Fosse, visible dès le début sur la carte du mo
 | « C'est parce que vous brillez la nuit. », puis à Simone : « A la Fosse, les gens paieraient pour avoir une rue éclairée. » | il devient le lampadaire : 100 $, 380 XP, karma +20 |
 | « Vos clients sont toujours en vie, à Neuf-Cents. » (si tu connais les goules de Neuf-Cents) | il va les rejoindre : 380 XP, karma +10 |
 | « Ils me paient pour vous faire partir. Prenez votre valise. » | 100 $, 150 XP, karma -20 |
+
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| Simone, la voisine : A la Fosse, les gens paieraient pour avoir une rue éclairée. | Les Rivets +15 |
+| Blaise, une goule : Vos clients sont toujours en vie, à Neuf-Cents. | Neuf-Cents +10 |
+| Blaise, une goule : Ils me paient pour vous faire partir. Prenez votre valise. | Les Rivets +5, Neuf-Cents -15 |
+| Blaise, une goule : Vos clients sont toujours en vie, à Neuf-Cents, derrière la montagne. | Neuf-Cents +10 |
+| Blaise, une goule : Une vedette. Vous serez au-dessus de tout le monde, tous les soirs. | Neuf-Cents -15 |
+| Blaise, une goule : Une vedette. Voilà cent dollars d&#x27;avance. | Neuf-Cents -15 |
+| Blaise, une goule : [Lui passer un sac sur la tête, par derrière.] | Neuf-Cents -15 |
+| Blaise, une goule : Ils cherchent une lanterne. Avec un crochet. | Neuf-Cents +10 |
 
 [Haut de la page](#dernier-boulon-et-les-rivets)
 
@@ -241,6 +298,16 @@ Dernier Boulon est au sud de la Fosse, visible dès le début sur la carte du mo
 | « Je connais des lits vides, et là-bas, personne ne crie. » (s'il faut une recrue au bunker) | 450 XP, karma +10 ; règle aussi la recrue de la Confrérie |
 | « Attendez. Quelqu'un finit toujours par crier. » | 80 XP |
 
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| Clovis, sous la tente : Je connais des lits vides, et là-bas, personne ne crie. | La Confrérie +10 |
+| Clovis, sous la tente : J&#x27;ai vu une baraque vide, la dernière à gauche. Installez-vous. | Les Rivets +5 |
+| Clovis, sous la tente : Je pourrais parler de vous à la patronne de l&#x27;usine. | Les Rivets +10 |
+| Clovis, sous la tente : La presse a un cran de sécurité, et Odile embauche. | Les Rivets +10 |
+| Clovis, sous la tente : Attendez. Quelqu&#x27;un finit toujours par crier. | Les Rivets -10 |
+
 [Haut de la page](#dernier-boulon-et-les-rivets)
 
 ## L'eau de Rosalie
@@ -259,5 +326,13 @@ Dernier Boulon est au sud de la Fosse, visible dès le début sur la carte du mo
 | Réparer la pompe toi-même, ou envoyer Hubert, de Neuf-Cents : « La pompe des Rivets est en panne, et ils n'ont plus d'eau. » | 300 XP, karma +10 avec Hubert |
 | Devenir son associé pour 100 $, et revenir le lendemain | ta part : 250 $, 150 XP, karma -10 |
 | « Et l'usine, elle te laisse vendre l'eau de la rue ? » (Troc) | Odile prend la moitié : 230 XP |
+
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| Hubert, réparateur : La pompe des Rivets est en panne, et ils n&#x27;ont plus d&#x27;eau. | Les Rivets +10 |
+| Rosalie, un dollar le seau : Et l&#x27;usine, elle te laisse vendre l&#x27;eau de la rue ? | Les Rivets +5 |
+| Rosalie, un dollar le seau : [Prendre ta part.] | Les Rivets -15 |
 
 [Haut de la page](#dernier-boulon-et-les-rivets)

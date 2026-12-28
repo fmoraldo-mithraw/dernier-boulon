@@ -18,11 +18,11 @@ Tu as vu la veuve d'en face ? C'est elle qui a la quatrième botte, elle la gard
 Parce que quatre bottes, ça ferait deux paires. Tu veux qu'on nous pende ? Il nous en faudrait cinq d'un coup. Ou alors, il faudrait que l'un de nous trois perde une jambe. On a tiré ça à la courte paille, mais on a triché tous les trois, alors on n'a pas pu désigner de volontaire. | Because four boots would make two pairs. You want us hanged? We'd need five of them all at once. Or else one of the three of us would have to lose a leg. We drew straws for it, but all three of us cheated, so we couldn't pick a volunteer.
 - retour {} Cinq bottes, ou rien. J'ai compris. | Five boots or nothing. I get it.
 - . {} Je comprends. Bonne marche. | I understand. Walk well.
-= donne
+= donne {rep PA 15; rep IM -10}
 Il la regarde longtemps, et ses deux frères reculent. "Avec celle-là, ça fait quatre. Ca fait deux paires. On est devenus des Pairs." Il s'assoit. "Ca fait vingt ans qu'on leur jette des pierres, et ils ont toujours mieux visé que nous. Au fond, on va enfin se retrouver du bon côté des pierres." | He looks at it for a long time, and his two brothers step back. "With that one, that makes four. That makes two pairs. We've turned into Evens." He sits down. "Twenty years we've been throwing stones at them, and they always aimed better than us. When you think about it, we'll finally be on the right side of the stones."
 - retour {iq 0} Alors bienvenue de l'autre côté de la route. | Then welcome to the other side of the road.
 - . {} Vous pourriez aussi marcher tous au milieu. | You could also all walk down the middle.
-= garde
+= garde {rep IM 5; rep PA -10}
 Tu veux soixante dollars pour qu'on ne l'ait PAS ? ... C'est honnête. Les voilà, et maintenant, brûle-la. Non, attends, enterre-la plutôt. Mais pas chez nous, hein ? Si quelqu'un la trouve ici, on est des hommes morts. | You want sixty dollars so we WON'T have it? ... That's fair. Here you go, and now burn it. No, wait, bury it instead. But not on our side, all right? If anybody finds it here, we're dead men.
 - retour {iq 0} Marché conclu. | It's a deal.
 = fini
@@ -59,7 +59,7 @@ Elle époussette le chandelier de gauche, puis celui de droite. Entre les deux, 
 = vol_non
 Bas les pattes ! Vous vouliez me la voler, et vous êtes venu<^e> <seul^seule> pour ça, en plus. Les Impairs font toujours leurs mauvais coups à un, c'est comme ça qu'on les reconnaît. | Hands off! You meant to steal it from me, and you came for it all alone, too. The Odds always do their dirty work one at a time, that's how you can tell them.
 - retour {iq 0} Je ne suis pas d'ici, je suis de passage. | I'm not from here, I'm just passing through.
-= troc {$BOTTE:=4; xp 300}
+= troc {$BOTTE:=4; xp 300; rep PA 10; rep IM -5}
 "Deux paires..." Elle compte sur ses doigts, deux par deux. "Allez leur dire que je les prends. Je parle des bottes, pas des frères. Eux, je leur laisse leurs pieds : ils en ont six à trois, et comme ils ne les ont jamais comptés, ça ne les gênera pas." | "Two pairs..." She counts on her fingers, two by two. "Go tell them I'll take them. I'm talking about the boots, not the brothers. They can keep their feet: they've got six between the three of them, and since they've never counted them, it won't bother them."
 - retour {iq 0} Ils vont marcher pieds nus, alors. | Then they'll be walking barefoot.
 - . {} Je vais leur annoncer la nouvelle. | I'll go break the news to them.
@@ -121,18 +121,18 @@ Dis, est-ce que quelqu'un a... Non, laisse. J'allais te demander si t'avais ente
 C'est les gars de l'usine, avec leur nom, et à côté, c'est le nombre de doigts qui leur reste. C'est pas pour... Au début, je notais juste les prénoms, pour pouvoir leur dire bonjour. Et puis un jour, j'ai ajouté la colonne des doigts. Je sais même pas quand. | It's the factory guys, with their names, and next to that is the number of fingers they've got left. It's not so I can... At first I only wrote down their first names, so I could say good morning. And then one day I added the fingers column. I don't even know when.
 - retour {} Il y a des façons plus moches de compter les gens. | There are uglier ways of counting people.
 - . {} Je vous souhaite bon courage. | I wish you luck.
-= vide
+= vide {rep RI 5}
 La baraque à Raymond ? Elle est vide ? Et lui, alors, il est où ? ... Non, me le dis pas. Bertille vend ses brochettes juste en face, et j'en ai mangé deux hier, alors j'aime mieux pas savoir. Je la prends. Merci. Je crois que je dois te dire merci. | Raymond's shack? It's empty? Then where is he? ... No, don't tell me. Bertille sells her skewers right across the street, and I ate two of them yesterday, so I'd rather not know. I'll take it. Thanks. I think I'm supposed to say thanks.
 - . {iq 0} Il a laissé ses bottes sous le lit, si vous en avez besoin. | He left his boots under the bed, if you need them.
 - . {iq 0} Dormez bien, Clovis. | Sleep well, Clovis.
-= odile {$LISTE:=3; xp 300}
+= odile {$LISTE:=3; xp 300; rep RI 10}
 Tu lui parlerais de moi ? A Odile ? Alors dis-lui que j'ai dix doigts. Insiste bien là-dessus, parce que des gens qui savent se servir d'une presse, elle en trouve, mais des gens qui ont encore leurs dix doigts, ça devient rare. Moi, j'ai jamais rien fait d'autre, mais ça, je l'ai. | You'd talk to her about me? To Odile? Then tell her I've got ten fingers. Be sure and stress that, because people who know how to run a press, she can find those, but people who still have all ten fingers, they're getting scarce. I've never done anything else, but that, I've got.
 - odile2 {} Et ces dix doigts, vous voulez vraiment les risquer ? | And you really want to risk those ten fingers?
 - . {} Dix doigts, c'est noté. Je vais lui dire. | Ten fingers, got it. I'll go tell her.
 = odile_non
 Odile, elle m'a déjà vu. Elle m'a dit que j'étais trop pressé de commencer, et que la presse, c'est toujours les pressés qu'elle attrape en premier. Si tu lui en reparles, elle va croire que j'insiste. | Odile, she's already seen me. She told me I was in too much of a hurry to start, and that it's always the ones in a hurry the press gets first. If you bring me up again, she'll think I'm pushing.
 - retour {iq 0} Elle n'a pas tort. | She's not wrong.
-= attendre
+= attendre {rep RI -10}
 Dis pas ça, s'il te plaît. ... Et tu crois que ce serait quand ? Non. Me réponds pas. J'ai honte de l'avoir demandé. | Don't say that, please. ... And when do you think it would be? No. Don't answer me. I'm ashamed I asked.
 - . {iq 0} A demain, Clovis. | See you tomorrow, Clovis.
 - . {iq 0} [Lui serrer l'épaule et partir.] | [Squeeze his shoulder and go.]
@@ -179,14 +179,14 @@ Est-ce que vous nous avez trouvé un juge ? Un tampon ? N'importe quoi fera l'af
 Elle dit que je mâche trop fort. Je n'ai plus de lèvres ! Aucun de nous n'en a plus, tout le monde mâche fort, à Neuf-Cents ! Elle m'a supporté sans rien dire du temps où j'avais un nez, et c'est maintenant qu'elle fait la difficile. | She says I chew too loud. I don't have lips anymore! None of us do, everybody chews loud in Nine Hundred! She put up with me without a word back when I had a nose, and now she decides to get picky.
 - retour {} C'est vrai qu'on vous entend de la rue. | It's true, you can be heard from the street.
 - . {} Je vais voir ce que je peux faire. | I'll see what I can do.
-= papier
+= papier {rep NC 10}
 Un tampon ! Et un vrai, avec de l'encre ! Hermine, tu m'entends ? On est divorcés ! ... Vous avez vu ? Elle ne me répond pas. C'est vrai qu'elle ne me parlait déjà plus avant. C'est fou comme ça ne change rien. | A stamp! And a real one, with ink! Hermine, do you hear me? We're divorced! ... You see that? She's not answering me. It's true she'd already stopped talking to me before. It's crazy how it doesn't change a thing.
 - retour {iq 0} Tous mes voeux, Hector. | My best wishes, Hector.
 - papier2 {} C'est ce que vous vouliez, non ? | It's what you wanted, isn't it?
-= morts
+= morts {rep NC 10}
 "Morts ? Tous les deux ? Mais alors, je suis veuf !" Il réfléchit. "Et elle aussi." Il se tourne vers la cuisine et il crie : "Hermine ! Toutes mes condoléances !" Une voix lui répond : "Les miennes aussi, Hector !" Ils n'avaient pas été aussi polis l'un avec l'autre depuis la guerre. | "Dead? Both of us? But then I'm a widower!" He thinks about it. "And so is she. A widow, I mean." He turns toward the kitchen and shouts: "Hermine! My deepest sympathy!" A voice answers him: "And mine to you, Hector!" They hadn't been this polite to each other since the war.
 - retour {iq 0} Reposez en paix. | Rest in peace.
-= reste {$DIVORCE:=4; xp 230}
+= reste {$DIVORCE:=4; xp 230; rep NC 15}
 Si près du but ? Vous croyez vraiment qu'il y en a un ? Hermine, tu entends ça ? On me dit qu'on y est presque ! ... Elle demande où, exactement. Je vais lui dire que c'est une surprise. Ca devrait nous faire encore une dizaine d'années. | This close to the end? You really think there is one? Hermine, do you hear that? I'm told we're almost there! ... She wants to know where, exactly. I'm going to tell her it's a surprise. That ought to get us another ten years or so.
 - retour {iq 0} Tenez bon, tous les deux. | Hang in there, both of you.
 = reste_non
