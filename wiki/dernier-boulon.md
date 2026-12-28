@@ -1,3 +1,5 @@
+![Dernier Boulon et les Rivets](images/bandeau_dernier-boulon.png)
+
 # Dernier Boulon et les Rivets
 
 [Accueil du wiki](README.md)

@@ -1,3 +1,5 @@
+![Le bunker de la Confrérie et le Tribut](images/bandeau_bunker.png)
+
 # Le bunker de la Confrérie et le Tribut
 
 [Accueil du wiki](README.md)

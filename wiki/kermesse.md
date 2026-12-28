@@ -1,3 +1,5 @@
+![La Kermesse](images/bandeau_kermesse.png)
+
 # La Kermesse
 
 [Accueil du wiki](README.md)

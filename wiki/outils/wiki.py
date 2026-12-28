@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """Fabrique le wiki des quetes (wiki/*.md) depuis quetes.py, et le controle : images presentes, reponses citees mot pour mot, les 65 quetes du Pip-Boy.
 python3 wiki/outils/wiki.py"""
-import os,re,glob,html
+import os,re,glob,html,sys
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import site_abri as site
 I=os.path.dirname(os.path.abspath(__file__)); W=os.path.dirname(I); R=os.path.dirname(W); exec(open(I+'/quetes.py',encoding='utf-8').read())
 norme=lambda t:re.sub(r'<([^<>^]*)\^[^<>]*>',r'\1',t).replace('\\"','"').lower()
 tout=norme('\n'.join(l.split(' | ')[0] for f in glob.glob(R+'/content/*.txt') for l in open(f,encoding='utf-8'))+open(R+'/src/Content.cs',encoding='utf-8').read()+open(R+'/src/Arc.cs',encoding='utf-8').read())
@@ -21,7 +22,8 @@ ancre=lambda s:re.sub(r'[^\w\- ]','',s.lower()).replace(' ','-')
 s=open(R+'/src/Make.cs',encoding='utf-8').read(); i=s.index('var qs=new[]{'); pip={('680' if g=='Q.Rats' else '681' if g=='Q.Leo' else '682' if g=='Q.Gen' else '683' if g=='Q.Vol' else g):t.split('¦')[0] for g,t in re.findall(r'\(area(?:\+\d+)?,([\w.]+),\d+,"((?:[^"\\]|\\.)*)"\)',s[i:s.index('};',i)])}
 total=0
 for k,p in enumerate(P):
-    o=['# '+p['titre'],'','[Accueil du wiki](README.md)','','<!-- Page fabriquee par wiki/outils/wiki.py : modifier wiki/outils/quetes.py -->','',p['intro'],'']
+    site.bandeau(W+'/images/bandeau_'+p['cle']+'.png',p['titre'],'%d quêtes'%len(p['q']) if len(p['q'])>1 else '1 quête')
+    o=['![%s](images/bandeau_%s.png)'%(p['titre'],p['cle']),'','# '+p['titre'],'','[Accueil du wiki](README.md)','','<!-- Page fabriquee par wiki/outils/wiki.py : modifier wiki/outils/quetes.py -->','',p['intro'],'']
     for x in p['q']: o.append('- [%s](#%s)'%(x['titre'],ancre(x['titre'])))
     for x in p['q']:
         total+=1; vus.add(x['num']); ou=p['cle']+'/'+x['titre']
@@ -37,7 +39,8 @@ for k,p in enumerate(P):
         if x['note']: o+=['','💡 '+md(x['note'],ou)]
         o+=['','[Haut de la page](#%s)'%ancre(p['titre'])]
     open(W+'/'+p['cle']+'.md','w',encoding='utf-8').write('\n'.join(o)+'\n')
-o=['# Le wiki des quêtes de Dernier Boulon','','Les %d quêtes du mod, étape par étape, avec une image de chaque personne à qui parler et de chaque objet à cliquer (entouré en jaune).'%total,'','⚠️ **Tout est dévoilé**, y compris les fins.','','- Les images montrent la ville sans ses toits, pour voir l\'intérieur des maisons.','- « Discours, difficile » : un jet de compétence. S\'il rate, il revient le lendemain.','- Les gains sont ceux du mod. Une compétence ou une réputation peuvent ouvrir d\'autres réponses.','','## Par où commencer','','1. [Les rats de la cave](dernier-boulon.md#%s), puis [la trappe des galeries](dernier-boulon.md#%s) : l\'histoire principale commence là.'%(ancre('Les rats de la cave'),ancre('La trappe des galeries')),'2. [Le programme Bon Voisin](abri-47.md#%s) : comment entrer dans l\'abri, et les huit façons de décider de son sort.'%ancre('Le programme Bon Voisin'),'3. Sept jours après, [le quatrième bouton](abri-47b.md#%s).'%ancre('Le quatrième bouton'),'','## Toutes les quêtes, par lieu']
+site.bandeau(W+'/images/bandeau_accueil.png','Le wiki des quêtes','Dernier Boulon, manuel du résident'); site.page(W,P,pip,nom,ancre)
+o=['![Le wiki des quêtes](images/bandeau_accueil.png)','','# Le wiki des quêtes de Dernier Boulon','','Les %d quêtes du mod, étape par étape, avec une image de chaque personne à qui parler et de chaque objet à cliquer (entouré en jaune).'%total,'','⚠️ **Tout est dévoilé**, y compris les fins.','','- Les images montrent la ville sans ses toits, pour voir l\'intérieur des maisons.','- « Discours, difficile » : un jet de compétence. S\'il rate, il revient le lendemain.','- Les gains sont ceux du mod. Une compétence ou une réputation peuvent ouvrir d\'autres réponses.','','## Par où commencer','','1. [Les rats de la cave](dernier-boulon.md#%s), puis [la trappe des galeries](dernier-boulon.md#%s) : l\'histoire principale commence là.'%(ancre('Les rats de la cave'),ancre('La trappe des galeries')),'2. [Le programme Bon Voisin](abri-47.md#%s) : comment entrer dans l\'abri, et les huit façons de décider de son sort.'%ancre('Le programme Bon Voisin'),'3. Sept jours après, [le quatrième bouton](abri-47b.md#%s).'%ancre('Le quatrième bouton'),'','## Toutes les quêtes, par lieu']
 for p in P: o+=['','### [%s](%s.md)'%(p['titre'],p['cle']),'','| Quête | Qui la donne |','|---|---|']+['| [%s](%s.md#%s) | %s |'%(x['titre'],p['cle'],ancre(x['titre']),x['qui']) for x in p['q']]
 o+=['','---','','*Pages fabriquées par `wiki/outils/wiki.py` depuis `wiki/outils/quetes.py`. Les images viennent des cartes du mod (`wiki/outils/images.py`).*']
 open(W+'/README.md','w',encoding='utf-8').write('\n'.join(o)+'\n')

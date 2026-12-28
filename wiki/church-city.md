@@ -1,3 +1,5 @@
+![Church-City](images/bandeau_church-city.png)
+
 # Church-City
 
 [Accueil du wiki](README.md)

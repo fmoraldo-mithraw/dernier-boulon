@@ -1,3 +1,5 @@
+![Providence et les Pas-Encore](images/bandeau_providence.png)
+
 # Providence et les Pas-Encore
 
 [Accueil du wiki](README.md)

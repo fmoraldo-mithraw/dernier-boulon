@@ -1,3 +1,5 @@
+![Le Péage](images/bandeau_peage.png)
+
 # Le Péage
 
 [Accueil du wiki](README.md)

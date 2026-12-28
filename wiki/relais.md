@@ -1,3 +1,5 @@
+![Le Relais des Coupe-Route](images/bandeau_relais.png)
+
 # Le Relais des Coupe-Route
 
 [Accueil du wiki](README.md)

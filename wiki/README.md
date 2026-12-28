@@ -1,3 +1,5 @@
+![Le wiki des quêtes](images/bandeau_accueil.png)
+
 # Le wiki des quêtes de Dernier Boulon
 
 Les 65 quêtes du mod, étape par étape, avec une image de chaque personne à qui parler et de chaque objet à cliquer (entouré en jaune).

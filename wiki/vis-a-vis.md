@@ -1,3 +1,5 @@
+![Vis-à-Vis et le Zéro](images/bandeau_vis-a-vis.png)
+
 # Vis-à-Vis et le Zéro
 
 [Accueil du wiki](README.md)

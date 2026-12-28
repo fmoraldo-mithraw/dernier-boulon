@@ -1,3 +1,5 @@
+![L'Abri 47](images/bandeau_abri-47.png)
+
 # L'Abri 47
 
 [Accueil du wiki](README.md)

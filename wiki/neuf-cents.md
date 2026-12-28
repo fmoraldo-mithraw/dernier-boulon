@@ -1,3 +1,5 @@
+![Neuf-Cents](images/bandeau_neuf-cents.png)
+
 # Neuf-Cents
 
 [Accueil du wiki](README.md)
