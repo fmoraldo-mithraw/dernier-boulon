@@ -3,12 +3,15 @@ using System; using System.Linq; using System.Text; using System.Collections.Gen
 /// The robobrain wears nothing: the game has no such drawing.
 static class Wear{
  static readonly (string art,int[] pids)[] kinds={ ("hfmaxx",new[]{74,265}), ("hflthr",new[]{1,379}), ("hfmetl",new[]{2,240,380}), ("hfcmbt",new[]{17,239,381}), ("hapowr",new[]{3,232}), ("hanpwr",new[]{348,349}), ("harobe",new[]{113,524}) };
+ /// The same armors with a run of her own for Blandine, arms in the air (Fabien): drawn at every build by tools/bras_leves.py, in places of the game's list that nothing uses.
+ static readonly Dictionary<string,(string name,int slot)> raised=new(){ ["hfmaxx"]=("nmltbb",131), ["hflthr"]=("nmmetb",132), ["hfmetl"]=("nmmypa",133), ["hfcmbt"]=("nmmyca",134), ["hapowr"]=("nmcalj",135), ["hanpwr"]=("nmcana",138), ["harobe"]=("nmcmbt",151) };
+ public static void Check(){ foreach(var r in raised.Values) Slots.Check(r.name,r.slot); }
  /// Their own clothes, and what they can hold in them: 1 knife, 2 club, 3 sledge, 4 spear, 5 pistol, 6 submachine gun, 7 rifle, 8 big gun, 9 minigun, 10 rocket launcher.
  static readonly Dictionary<string,(string art,int[] hands)> own=new(StringComparer.OrdinalIgnoreCase){ ["BOIRIS"]=(Suits.Woman,null), ["BOSIDON"]=("hflthr",null), ["BOBLAND"]=("nfbrlp",new[]{0,5,7}) };
  public static string Script(string name,string ssl){ if(!own.TryGetValue(name,out var me)) return ssl; ssl=ssl.Replace("\r",""); const string at="procedure critter_p_proc begin\n"; int i=ssl.IndexOf(at); if(i<0) throw new Exception("Wear: "+name);
   int Art(string a)=>Make.ArtNumber(a)&0xfff; var sb=new StringBuilder("// L'armure se voit sur elle (src/Wear.cs).\nprocedure bo_wear begin\n   variable worn; variable pid := 0; variable want := "+Art(me.art)+"; variable now; variable hand;\n   if ((critter_state(self_obj) bwand 1) == 1) then return;\n   worn := critter_inven_obj(self_obj, 0);\n   if (worn != 0) then pid := obj_pid(worn);\n");
-  foreach(var k in kinds) sb.Append("   if ("+string.Join(" or ",k.pids.Select(p=>"pid == "+p))+") then want := "+Art(k.art)+";\n");
-  if(name=="BOBLAND") sb.Append("   // she runs with her arms in the air, and only her own dress has that picture: the armor shows when the fighting starts, or all the time if the player asks (Fabien)\n   if ((combat_is_initialized == 0) and (get_sfall_global_int(\"boblarob\") != 1)) then want := "+Art(me.art)+";\n");
+  foreach(var k in kinds) sb.Append("   if ("+string.Join(" or ",k.pids.Select(p=>"pid == "+p))+") then want := "+Art(k.art)+";\n"+(name=="BOBLAND"?"   if ((want == "+Art(k.art)+") and (combat_is_initialized == 0)) then want := "+raised[k.art].slot+";\n":""));
+  if(name=="BOBLAND") sb.Append("   // her armors run with their arms in the air like her dress (tools/bras_leves.py), and she takes the game's own picture to fight; the player can ask for the dress on top, outside of fights\n   if ((combat_is_initialized == 0) and (get_sfall_global_int(\"boblarob\") == 2)) then want := "+Art(me.art)+";\n");
   sb.Append("   now := obj_art_fid(self_obj);\n   if ((now bwand 4095) == want) then return;\n   hand := (now / 4096) bwand 15;\n");
   if(me.hands!=null) sb.Append("   if ((want == "+Art(me.art)+") and not ("+string.Join(" or ",me.hands.Select(h=>"hand == "+h))+")) then begin   // no such drawing in her own clothes\n      metarule(43, self_obj);\n   end\n");
   sb.Append("   metarule3(107, self_obj, 16777216 + want, 0);   // the weapon in hand stays\nend\n\n"); ssl=ssl.Insert(i+at.Length,"   call bo_wear;\n").Insert(i,sb.ToString());

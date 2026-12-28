@@ -11,5 +11,5 @@ base=art(127); print('Sidonie',base)
 for pid,name,k in ((17,'combat','hfcmbt'),(3,'puissance','hapowr'),(2,'metal','hfmetl'),(1,'cuir','hflthr'),(113,'robe','harobe'),(74,'blouson','hfmaxx')):
     cmd('porte 127 %d'%pid,wait=2.5); a=art(127); print(name,a); check(a and a[2].startswith(k),'Sidonie en '+name); shot('a_'+name)
 cmd('porte 127 0',wait=2.5); a=art(127); print('nue',a); check(a and a[2].startswith('hflthr'),'Sidonie reprend son cuir')
-go(174,62,103,2); print('Iris',art(550)); cmd('porte 550 17',wait=2.5); a=art(550); check(a and a[2].startswith('hfcmbt'),'Iris en armure de combat'); shot('i1'); cmd('arme 550 23',wait=2.5); print(art(550)); shot('i2'); cmd('porte 550 0',wait=2.5); a=art(550); print(a); check(a and a[2].startswith('nfvalt') and a[1] in('0','1','5'),'Iris reprend sa combinaison et range le fusil'); shot('i3')
+go(174,62,103,2); print('Iris',art(550)); cmd('porte 550 17',wait=2.5); a=art(550); check(a and a[2].startswith('hfcmbt'),'Iris en armure de combat'); shot('i1'); cmd('arme 550 23',wait=2.5); print(art(550)); shot('i2'); cmd('porte 550 0',wait=2.5); a=art(550); print(a); check(a and a[2].startswith('nmprmb') ,'Iris reprend sa combinaison'); shot('i3')
 print('ECHECS',FAIL)

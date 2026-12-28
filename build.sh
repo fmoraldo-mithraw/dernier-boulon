@@ -7,4 +7,7 @@ dotnet build -v q -nologo dernier-boulon.csproj
 if [ "${1:-make}" = make ]; then
  h=$(md5sum < tools/combinaison.py | cut -c1-8); [ -f "work/combi47/$h" ] || { rm -rf work/combi47; python3 tools/combinaison.py work/combi47 && touch "work/combi47/$h"; }
  mkdir -p work/game/mods/dernier_boulon/art/critters; cp work/combi47/*.fr? work/game/mods/dernier_boulon/art/critters/; echo "combinaisons du 47 : $(ls work/combi47 | grep -c nm) fichiers"
+ # Blandine court les bras leves dans chaque armure (meme principe)
+ h=$(md5sum < tools/bras_leves.py | cut -c1-8); [ -f "work/bras_leves/$h" ] || { rm -rf work/bras_leves; python3 tools/bras_leves.py work/bras_leves && touch "work/bras_leves/$h"; }
+ cp work/bras_leves/*.fr? work/game/mods/dernier_boulon/art/critters/; echo "armures aux bras leves : $(ls work/bras_leves | grep -c nm) fichiers"
 fi

@@ -547,8 +547,8 @@ Elle fait trois pas, elle se retourne vers la Cabine, et elle lui fait un petit 
 - suit {iq 0} Ne bougez plus. | Hold still.
 = ordres
 "Une consigne ? Dites vite, avant que je pose une question." | "An instruction? Say it quick, before I ask a question."
-- armure {&BLAROB=0} Gardez votre armure visible, même quand il ne se passe rien. | Keep your armor showing, even when nothing's going on.
-- robe {&BLAROB=1} Vous pouvez remettre votre robe par-dessus. | You can put your dress back on over it.
+- armure {&BLAROB=2} Gardez votre armure visible, même quand il ne se passe rien. | Keep your armor showing, even when nothing's going on.
+- robe {&BLAROB!=2} Mettez votre robe par-dessus, quand on ne se bat pas. | Wear your dress over it when we're not fighting.
 - . {waitf} Attendez-moi ici. | Wait for me here.
 - . {near} Restez près de moi. | Stay close to me.
 - . {far} Gardez vos distances quand on se bat. | Keep your distance when we fight.
@@ -691,8 +691,8 @@ Tu démontes la montre sur un mouchoir, et Blandine retient sa respiration pour 
 Il te reste une vis. Il ne devrait pas te rester de vis. Tu défais tout, et Blandine te la tend sans rien dire. Demain, avec plus de lumière. | You have one screw left over. You shouldn't have any screws left over. You undo everything, and Blandine hands it to you without a word. Tomorrow, with better light.
 - . {iq 0} [Tout remballer.] | [Pack it all up.]
 = armure {&BLAROB:=1}
-"D'accord. Mais on lève moins bien les bras, là-dedans." Elle essaie. L'armure grince, et elle les laisse retomber. "Vous voyez ? On court, mais on ne s'envole pas." | "All right. But it's harder to raise your arms in this." She tries. The armor creaks, and she lets them drop. "See? You can run, but you can't take off."
+"D'accord." Elle plie la robe, elle lève les deux bras, et l'armure grince de partout. "Vous entendez ? On dirait une porte qui est contente." | "All right." She folds up the dress, raises both arms, and the armor creaks all over. "Hear that? It sounds like a door that's happy."
 - . {iq 0} C'est plus prudent. | It's safer.
-= robe {&BLAROB:=0}
+= robe {&BLAROB:=2}
 Elle tire la robe par-dessus les plaques, elle lève les deux bras, et elle fait le tour de toi en courant. "Là ! Comme ça, si on tombe, on tombe dans le bon sens." | She pulls the dress on over the plates, raises both arms, and runs a circle around you. "There! This way, if you fall, you fall in the right direction."
 - . {iq 0} [La regarder courir.] | [Watch her run.]

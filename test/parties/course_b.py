@@ -25,9 +25,11 @@ def nuit():      # il est neuf heures passees
 def sac(): n=len(log()); cmd('inv',wait=1); return log()[n:]
 def art(pid): n=len(log()); cmd('dessin %d'%pid,wait=.6); m=re.findall(r'dessin (\d+) (\d+) (\S+)',log()[n:]); return m[-1] if m else ('','','')
 new(); cmd('stat 7 900','heal','give 41 3000','sk 7 130','sets boaccuei 1')
-print('=== Blandine a decouvert'); go(186,112,92,0); meet('Blandine',0); pick("L'examiner"); pick('deux'); pick('souvent nécessaire'); pick('Alors, courez'); bye(); go(185,84,112,0); time.sleep(2); cmd('porte 131 17',wait=2)
+print('=== Blandine a decouvert'); go(186,112,92,0); meet('Blandine',0); pick("L'examiner"); pick('deux'); pick('souvent nécessaire'); pick('Alors, courez'); bye(); go(185,84,112,0); time.sleep(2)
 def court(p,a,b):
     cmd('tele %d 0'%h(*a),wait=1); time.sleep(3); mate(131); dit("J'ai une consigne"); dit('Attendez-moi ici'); bye(); time.sleep(1); meet('Blandine',0); cmd('tele %d 0'%h(*b),wait=1); dit('On repart'); OPEN[0]=0
-    for k in range(20): shot('%s%02d'%(p,k)); 
-court('r',(84,112),(106,107)); time.sleep(2); cmd('sets boblarob 1'); time.sleep(2); court('a',(84,112),(106,107))
+    for k in range(9): shot('%s%02d'%(p,k)); 
+    time.sleep(1)
+for p,q,a in (('c',17,'nmmyca'),('p',3,'nmcalj'),('m',2,'nmmypa')):
+    cmd('porte 131 %d'%q,wait=2.5); n=len(log()); cmd('dessin 131',wait=.8); check(a in log()[n:],'armure %d : son dessin aux bras leves'%q); court(p,(84,112),(106,107))
 print('ECHECS',FAIL)
