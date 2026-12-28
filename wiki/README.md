@@ -174,3 +174,12 @@ Une case de la carte du monde fait un carreau du quadrillage. Dernier Boulon se 
 | Quête | Qui la donne |
 |---|---|
 | [Les quatre quarts de l'affiche](kermesse.md#les-quatre-quarts-de-laffiche) | Suzon, à Dernier Boulon |
+
+### [Les compagnons](compagnons.md)
+
+| Quête | Qui la donne |
+|---|---|
+| [L'escalier](compagnons.md#lescalier) | Iris, quand elle te suit |
+| [Le premier reçu](compagnons.md#le-premier-reçu) | Sidonie, quand elle te suit |
+| [Tac, tac, tac](compagnons.md#tac-tac-tac) | Blandine, quand elle te suit |
+| [En retard](compagnons.md#en-retard) | Classeur 9, quand il te suit |

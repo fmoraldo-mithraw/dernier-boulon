@@ -23,9 +23,9 @@ using Microsoft.Win32;
 [assembly: AssemblyTitle("Dernier Boulon - installateur")]
 [assembly: AssemblyProduct("Dernier Boulon (Last Bolt)")]
 [assembly: AssemblyDescription("Mod pour Fallout 2 + Restoration Project")]
-[assembly: AssemblyInformationalVersion("alpha 1")]
-[assembly: AssemblyVersion("0.1.0.1")]
-[assembly: AssemblyFileVersion("0.1.0.1")]
+[assembly: AssemblyInformationalVersion("alpha 2")]
+[assembly: AssemblyVersion("0.1.0.2")]
+[assembly: AssemblyFileVersion("0.1.0.2")]
 
 class Refus : Exception { public Refus(string m) : base(m) { } }
 
@@ -45,7 +45,7 @@ static class T {
 }
 
 static class Moteur {
-  public const string Version = "alpha 1", Mod = "dernier_boulon", Anciens = "_anciens_mods";
+  public const string Version = "alpha 2", Mod = "dernier_boulon", Anciens = "_anciens_mods";
   // Le Restoration Project avec lequel le mod est fabrique et essaye.
   public const string RpuNom = "rpu_v2.4.34.exe", RpuSha = "226b2252840a9230bb4ced1550becb2bd69d3580c15ee5c2148d5dc0a750f898",
     RpuUrl = "https://github.com/BGforgeNet/Fallout2_Restoration_Project/releases/download/v2.4.34/rpu_v2.4.34.exe",

@@ -47,7 +47,7 @@ def two(f,n,s):
 COND=re.compile(r'^(\$[A-Z0-9]+|[mlst]\d+|i%?\w+|c)(>=|<=|!=|=|<|>)(-?\d+)$')
 SETQ=re.compile(r'^\$([A-Z]+)(=|!=|<)(-?\d+)\?(\d+)$'); SET=re.compile(r'^(\$[A-Z0-9]+|[ml]\d+):=(-?\d+)$')
 WORDS={'hostile','fight','heal','healher','solde','fade','vanish','vanish1','embuscade','charge','down','gate','join','waitf','leavef','near','far','barter'}
-WORDS=set(WORDS)|{'fond','vannes','etage','cede'}
+WORDS=set(WORDS)|{'coeurneuf','fond','vannes','etage','cede'}
 def is_cond(w): return w.startswith('x(') or w.startswith('ou(') or re.match(r'^b\d+(>=|<=|!=|=|<|>)\d+$',w) or w in('met','room','room=0','sans_quart') or w.startswith('fresh ') or re.match(r'^area \d',w) or COND.match(w)
 def known(f,n,w):
     for v in re.findall(r'\$([A-Z_]+)',w):
@@ -278,7 +278,7 @@ for p in npcs.values():
 ALL=''.join(open(f,encoding='utf-8').read() for f in glob.glob('content/[0-9]*.txt'))
 for v in sorted({x for x in re.findall(r'&([A-Z]+)(?= ?[=!<>])',ALL)}):
     if re.match(r'(BAN|REP)[A-Z]{2}$|EC[A-Z]{4}$|FOND[AC]$',v): continue   # posees par gl_boulon (src/Fame.cs), ou par les cartes (src/Echo.cs)
-    if v not in("BROUIL","CADVU","CLARAN","BLASOI","RASPOA","RASPOB","RASPOC") and not re.search(r'&%s(:=|\+|[=!<]+-?\d+\?)'%v,ALL) and not re.search(r'(Key|Knows)\("%s"\)|set_sfall_global\(""bo%s_*""'%(v,v.lower()),SRC): err('content',0,'variable lue mais jamais posee : &'+v)
+    if v not in("BROUIL","CADVU","CLARAN","BLASOI","RASPOA","RASPOB","RASPOC","GINMOR","MARMOR") and not re.search(r'&%s(:=|\+|[=!<]+-?\d+\?)'%v,ALL) and not re.search(r'(Key|Knows)\("%s"\)|set_sfall_global\(""bo%s_*""'%(v,v.lower()),SRC): err('content',0,'variable lue mais jamais posee : &'+v)
 WIDE={}; gain=collections.defaultdict(collections.Counter); states=collections.defaultdict(set)
 def effect(st,w,who,key,got):
     a=w.split(' ')

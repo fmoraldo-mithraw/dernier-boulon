@@ -11,15 +11,20 @@ Coincé dans une quête ? **[Le wiki des quêtes](wiki/README.md)** : les quête
 
 ## Installer
 
-[Dernier-Boulon-alpha-1.exe](https://github.com/fmoraldo-mithraw/dernier-boulon/releases/tag/alpha-1) (Windows 10 ou 11) trouve Fallout 2, vérifie que le
-[Restoration Project](https://github.com/BGforgeNet/Fallout2_Restoration_Project) (RPU 2.4.34, qui apporte sfall) est là, propose de le télécharger s'il manque (980 Mo), puis pose le mod.
-Il ne supprime rien : l'ancienne version et les réglages modifiés sont gardés dans `_anciens_mods`. Son interface existe en dix langues.
+[Les deux installateurs](https://github.com/fmoraldo-mithraw/dernier-boulon/releases/tag/alpha-2) trouvent Fallout 2, vérifient que le
+[Restoration Project](https://github.com/BGforgeNet/Fallout2_Restoration_Project) (RPU 2.4.34, qui apporte sfall) est là, proposent de le télécharger s'il manque, puis posent le mod.
+Ils ne suppriment rien : l'ancienne version et les réglages modifiés sont gardés dans `_anciens_mods`. Leur interface existe en dix langues.
 
-### Fabriquer l'installateur
+- **Windows 10 ou 11** : `Dernier-Boulon-alpha-2.exe`.
+- **Linux et Steam Deck** : `Dernier-Boulon-alpha-2-linux.run`, qui demande Python 3. `chmod +x`, puis un double clic (fenêtres de zenity ou de kdialog) ou le terminal (`--help` pour les options).
+  Fallout 2 y tourne avec Proton ou Wine, qui ne chargent sfall que si on le leur dit : l'installateur propose de faire ce réglage, sinon il faut mettre `WINEDLLOVERRIDES="ddraw=n,b" %command%` dans les options de lancement. Fallout 2 CE ne suffit pas : le mod a besoin de sfall.
+
+### Fabriquer les installateurs
 
 1. Dans WSL : `./installateur/paquet.sh`. Il fabrique le mod **sans** le dessin tiré de Fallout 1 et range tout dans `work/installateur/`.
-2. Copier `work/installateur/` et `installateur/` dans un dossier de Windows, puis `powershell -ExecutionPolicy Bypass -File compile.ps1 -Paquet <dossier> -Sortie Dernier-Boulon-alpha-1.exe` (compilateur livré avec Windows).
-3. Refaire `./build.sh` pour retrouver sa propre version.
+2. Linux : `./installateur/paquet_linux.sh Dernier-Boulon-alpha-2-linux.run`.
+3. Windows : copier `work/installateur/` et `installateur/` dans un dossier de Windows, puis `powershell -ExecutionPolicy Bypass -File compile.ps1 -Paquet <dossier> -Sortie Dernier-Boulon-alpha-2.exe` (compilateur livré avec Windows).
+4. Refaire `./build.sh` pour retrouver sa propre version.
 
 ## Fabriquer
 

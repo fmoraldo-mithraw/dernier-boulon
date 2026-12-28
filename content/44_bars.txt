@@ -54,6 +54,11 @@ Elle vient de la Fosse, de chez Becky. Elle dit que c'est elle qui la fait, dans
 - retour {x(global_var(101) >= 3)} Je lui ferai la commission. | I'll give him the message.
 - retour {x(global_var(101) < 3)} Alors continue à cligner de l'oeil. | Then keep winking.
 - . {} A plus tard, Gaston. | See you later, Gaston.
++ accueil,retour
+- poele {&AMISID=1; &MARMOR=1} Tu sais qui a fait cette casserole ? "Presse 2. M." | Do you know who made this pan? "Press 2. M."
+= poele {&AMISID:=3; xp 200}
+Il pose son verre, et c'est la première fois que tu le vois sans. "Presse deux. C'est Marcel. Il les faisait, et Lucien les vendait, sur la route du sud. Un jeudi, Lucien n'est pas rentré. Marcel a dit à tout le monde que c'était un voleur, et il a bu là-dessus pendant onze ans." Il regarde le tabouret vide. "Ne me dis pas que c'en était pas un." | He puts down his glass, and it's the first time you've seen him without it. "Press two. That's Marcel. He made them, and Lucien sold them, down the south road. One Thursday Lucien didn't come home. Marcel told everybody he was a thief, and he drank on it for eleven years." He looks at the empty stool. "Don't tell me he wasn't one."
+- . {iq 0} Il est mort au Péage. Il n'a rien volé. | He died at the Tollhouse. He didn't steal a thing.
 @ BOGINET | Ginette, patronne du Bicentenaire | Ginette, owner of the Bicentennial | Mes verres de 2076 ! | My 2076 glasses! | town | Ginette | Ginette
 ! Une goule derrière un comptoir bien ciré. Elle a mis du rouge à lèvres, là où elle se souvient d'avoir eu des lèvres. | A ghoul behind a well-waxed counter. She has put on lipstick, where she remembers having had lips.
 * retour {met}
@@ -62,6 +67,7 @@ Elle vient de la Fosse, de chez Becky. Elle dit que c'est elle qui la fait, dans
 Bienvenue au Bicentenaire. Je suis Ginette, et j'ai ouvert ce bar en 2076, pour fêter les deux cents ans du pays. Le pays a tenu une année de plus. Le bar, lui, est toujours là. Asseyez-vous donc, Peaudouce. Ici, on sert tout le monde. Il se peut seulement qu'on vous regarde un peu plus longtemps que les autres. | Welcome to the Bicentennial. I'm Ginette, and I opened this bar in 2076, to celebrate the country's two hundredth birthday. The country lasted one more year. The bar is still here. Do sit down, smoothskin. We serve everybody here. It's just that people may stare at you a little longer than at the others.
 = retour
 Je vous sers comme d'habitude ? Vous n'êtes pas encore <un habitué^une habituée>, je sais bien, mais ne vous inquiétez pas. Ici, ça vient très vite, et après, on en a pour un siècle. | The usual for you? You're not a regular yet, I know, but don't you worry. Around here it happens very fast, and after that you're in for a century.
+? {&AMICLA>=4} La même chose que d'habitude ? Pour vous, c'est la maison qui offre. J'ai enlevé le mot de la porte. "Ouverture à midi", vous vous rappelez ? Je le gardais pour qu'il sache à quelle heure rentrer. | The usual? For you, it's on the house. I took the note off the door. "Open at noon," remember? I was keeping it so he'd know what time to come home.
 ? {&PRADEL=1} Vous regardez l'ardoise de Monsieur Pradel, vous aussi ? Elle en est à cent soixante-cinq dollars. Il me propose toujours de payer avec ses tickets de rationnement de 2077, et moi, je lui réponds toujours qu'ils ne sont plus valables. C'est devenu notre façon de nous dire bonsoir. | Are you looking at Mister Pradel's slate too? It's up to a hundred and sixty-five dollars. He always offers to pay me with his ration stamps from 2077, and I always tell him they're no longer valid. It's become our way of saying good evening.
 ? {&PRADEL=2} Monsieur Pradel vient encore tous les soirs. Avant, il s'asseyait au fond et il commandait en regardant son verre. Depuis que vous avez payé son ardoise, il commande debout, au comptoir. Il est très bel homme, finalement, pour une goule. | Mister Pradel still comes every night. He used to sit at the back and order while staring at his glass. Since you paid his tab, he orders standing up, at the counter. He's a very handsome man, when you come right down to it, for a ghoul.
 % Qu'est-ce qu'il vous faudrait d'autre, Peaudouce ? Prenez votre temps, on n'a jamais fermé. | What else can I get you, smoothskin? Take your time, we've never closed.
@@ -151,3 +157,12 @@ Monsieur Pradel lit le papier, il ôte son chapeau, et il va prendre le verre su
 = gine_non
 "Gustave ? Mais il est toujours en retard. En 2101, il a eu neuf ans de retard, et il s'est excusé tout de suite." Elle rajoute une goutte dans le verre. | "Gustave? But he's always late. In 2101 he was nine years late, and he apologized right away." She adds a drop to the glass.
 - . {iq 0} Je repasserai. | I'll come by again.
++ accueil,retour
+- pere {&AMICLA=3; x(party_member_obj(%CLASPID) != 0)} Quelqu'un voudrait vous voir. Il est en retard. | There's somebody here to see you. He's late.
+- pere_seul {&AMICLA=3; x(party_member_obj(%CLASPID) == 0)} Votre père travaillait au courrier, chez Vault-Tec ? | Did your father work in the mail room, at Vault-Tec?
+= pere_seul
+Le chiffon s'arrête. "Raymond Lenoir. Il partait en courant tous les matins, avec sa tartine. Le dernier jour, il est parti sans." Elle regarde la porte, comme les gens qui tiennent un bar la regardent toujours. "Pourquoi est-ce que vous me parlez de lui au présent ?" | The cloth stops. "Raymond Lenoir. He left at a run every morning, with his toast. The last day, he left without it." She looks at the door, the way people who run bars always look at it. "Why are you talking about him as if he were still around?"
+- . {iq 0} Je reviens. Ne fermez pas. | I'll be back. Don't close up.
+= pere {&AMICLA:=4; xp 600; karma 15; rep NC 15}
+Elle essuie le même verre, longtemps. Classeur 9 s'est arrêté devant le comptoir, et dans le bocal, le cerveau s'est tourné vers elle. "Ginette", dit-il. "Je crois que j'ai raté le bus." Toute la salle s'est tue. "Cent soixante-quatre ans, Raymond", dit-elle. "Ton café est froid." Et elle en pose un, brûlant, devant la vitre. | She wipes the same glass for a long time. Filing Unit 9 has stopped at the bar, and in the jar, the brain has turned toward her. "Ginette," he says. "I think I missed the bus." The whole room has gone quiet. "A hundred and sixty-four years, Raymond," she says. "Your coffee's cold." And she sets one down, piping hot, in front of the glass.
+- . {iq 0} [Aller t'asseoir plus loin.] | [Go and sit farther away.]

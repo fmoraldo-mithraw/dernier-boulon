@@ -405,3 +405,32 @@ q('446','Les quatre quarts de l\'affiche','Suzon, à Dernier Boulon',[
  ('Le camp apparaît alors sur ta carte. Monsieur Loyal propose des jeux.',['BOLOYAL'])],
  [('**Gagner deux jeux**, puis demander « Les prisonniers. »','1500 XP, karma +40'),('**Le combat** contre toute la troupe','karma pour chaque pillard tué ; libère ensuite chaque prisonnier en lui parlant'),('**Faire sauter le tonneau de poudre**, au bord du camp','1880 XP'),('Prendre la tête de la troupe','karma -300')],
  'Le couteau : vise la corde. Le barillet se joue à la chance. L\'arène est un vrai combat.')
+page('compagnons','Les compagnons','Iris, Sidonie, Blandine et Classeur 9 ont chacun quelque chose à régler. On commence en leur parlant pendant qu\'ils te suivent. La romance ne vient qu\'après l\'amitié, au moins un jour plus tard, et avec une seule personne.')
+q('87','L\'escalier','Iris, quand elle te suit',[
+ ('Demande-lui : « Vous êtes ailleurs, depuis ce matin. Qu\'est-ce qu\'il y a ? »',['BOIRIS']),
+ ('**Auguste**, aux archives de l\'abri, tient le registre et le tampon. S\'il n\'est plus là, la console de l\'abri garde la même fiche.',['BOAUGUS']),
+ ('**Moïse**, à Bonne-Entente, se souvient de la dernière arrivée.',['BOMOISE']),
+ ('Descends dans la station sous Bonne-Entente : le micro de l\'arbre a tout gardé.',['sous_station']),
+ ('Donne-lui la bande, et choisis ce que tu lui dis de son grand-père.',['BOIRIS'])],
+ [('Lui dire la vérité','750 XP, karma +5 ; elle écrit à Auguste'),('Protéger Auguste','750 XP'),('**Romance**, homme ou femme : le lendemain, puis dehors, le soir après neuf heures','450 XP')])
+q('341','Le premier reçu','Sidonie, quand elle te suit',[
+ ('« Cette casserole qui sonne quand vous courez, elle vient d\'où ? » Une marque est gravée dessous.',['BOSIDON']),
+ ('**Marcel**, au Dernier Verre, reconnaît son ouvrage. S\'il est mort, demande à Gaston.',['BOMARCE','BOGASTO']),
+ ('Au Péage, avec elle, il faut creuser sous le parking : de nuit, en rusant (Discours), pour 200 $, ou quand il n\'y a plus personne.',['BOSIDON']),
+ ('**Anselme**, aux Rivets, donne une tombe au marchand (50 $), ou creusez-la vous-mêmes.',['BOANSEL']),
+ ('Emmène Sidonie parler à Marcel, puis reparle-lui.',['BOMARCE','BOSIDON'])],
+ [('Sans le carnet, ou avec un reçu bien rempli','1500 XP en tout, karma +15 ; elle ne te prélève plus ses 15 $ par jour'),('**Romance**, avec un homme : le lendemain, puis dehors, le soir après neuf heures','450 XP')])
+q('178','Tac, tac, tac','Blandine, quand elle te suit',[
+ ('« Vous vous êtes encore arrêtée, dans la montée. » Il faut d\'abord la convaincre.',['BOBLAND']),
+ ('**Solène**, dans l\'abri, ou **Lambert**, au bunker, disent ce qu\'il lui faut. Avec 75 en Docteur, tu peux l\'écouter toi-même.',['BOSOLEN','BOINFIR']),
+ ('Il faut une montre qui ne se trompe jamais. À Neuf-Cents, quelqu\'un est très ponctuel ; sinon, Hubert en a une à 500 $.',['BOTICKE','BOHUBER']),
+ ('**Hubert** la branche avec une petite cellule à énergie, et il lui faut une nuit. Avec de la Réparation, fais-le toi-même.',['BOHUBER']),
+ ('Fais-la opérer par Solène ou Lambert (trois stimpaks, ou un jet de Docteur), ou opère-la toi-même (Docteur, difficile).',['BOSOLEN','BOINFIR'])],
+ [('Son coeur ne s\'arrête plus','de 1050 à 1200 XP ; elle gagne 25 points de vie'),('**Romance**, avec un homme qui lui a dit qu\'il n\'est pas le Docteur : le lendemain, puis dehors, le soir après neuf heures','450 XP')])
+q('287','En retard','Classeur 9, quand il te suit',[
+ ('« Vous n\'avez vraiment aucun nom ? A part Neuf ? » Retiens bien ce dont il se souvient.',['BOCLASS']),
+ ('L\'écran scellé dans le mur, à l\'étage des dortoirs où on l\'a trouvé, garde la liste du courrier.',['registre4']),
+ ('Trois noms : un seul va avec ses souvenirs. Une erreur coûte un jour.',['BOCLASS']),
+ ('Emmène-le à **Neuf-Cents**, au Bicentenaire, puis reparle-lui.',['BOGINET','BOCLASS'])],
+ [('Il retrouve son nom, et mieux','1800 XP en tout, karma +15')],
+ 'S\'il a perdu ses souvenirs pendant la réparation, la quête se fait quand même.')

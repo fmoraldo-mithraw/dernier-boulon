@@ -130,3 +130,20 @@ Du plasma ? Et il tient encore debout ? ... Non, ne me dites pas dans quel camp 
 = odil
 Elle pose ses deux mains sur la table. "Odilon ? Il vient tous les matins me dire combien j'ai de compresses. Il ne se trompe jamais, et il a l'air si content." Elle sort une feuille. "Je signe des avis de décès pour des gens que nous avons tués. Je peux bien en signer un pour quelqu'un que nous n'avons pas tué." | She lays both hands on the table. "Odilon? He comes every morning to tell me how many compresses I have. He's never wrong, and he looks so pleased about it." She takes out a sheet of paper. "I sign death notices for people we've killed. I can surely sign one for somebody we haven't."
 - . {iq 0; &ODIFAU:=2} Merci, Solène. Il sera content, là-haut. | Thank you, Solène. He'll be happy up there.
++ accueil,retour
+- battement {&AMIBLA=1} Un coeur qui oublie de battre, deux secondes, puis trois. Ca se soigne ? | A heart that forgets to beat, for two seconds, then three. Can it be treated?
+- opere {&AMIBLA=5; x(party_member_obj(%BLANPID) != 0)} J'ai le régulateur, et elle est là. Vous pouvez l'opérer ? | I have the regulator, and she's here. Can you operate?
+= battement {&AMIBLA:=2; xp 150; area $A_NC}
+Un coeur qui oublie ? Elle pose sa compresse. "Il lui faudrait quelqu'un, à côté, qui batte la mesure. Quelque chose de petit, et qui ne se trompe jamais. Une montre. Pas une d'ici, elles sont toutes à l'heure de la dirigeante. Une d'avant. Et puis un bon mécanicien, pour lui apprendre à parler à un coeur." | A heart that forgets? She puts down her compress. "It would need somebody beside it, beating time. Something small, that's never wrong. A watch. Not one of ours, they're all set to the Overseer's time. One from before. And then a good mechanic, to teach it how to talk to a heart."
+- . {iq 0} Quelque chose qui ne se trompe jamais. Bien. | Something that's never wrong. Right.
+= opere
+Elle regarde Blandine, puis ses propres mains. "Je n'ai jamais soigné quelqu'un qui n'était pas sur ma liste", dit-elle. Elle ferme la porte à clé, et elle sort les instruments qu'elle garde pour elle. "Aidez-moi. J'ai dormi deux heures." | She looks at Blandine, then at her own hands. "I've never treated anybody who wasn't on my list," she says. She locks the door, and takes out the instruments she keeps for herself. "Help me. I've had two hours' sleep."
+~ opere_ok/opere_non 7 -5 {} [Tenir la lampe, et compter les battements à voix haute.] | [Hold the lamp, and count the beats out loud.]
+- opere_ok {i40>=3; take 40 3} [Poser trois stimpaks sur la table, au cas où.] | [Put three stimpaks on the table, just in case.]
+- retour {iq 0} Pas encore. Elle a besoin d'un moment. | Not yet. She needs a moment.
+= opere_ok {&AMIBLA:=6; coeurneuf; xp 750; karma 10; fade}
+Il y a un silence, puis un autre, trop long. Et puis un tout petit bruit, régulier, têtu. Tac. Tac. Tac. Solène s'appuie au mur, et elle rit, ou elle pleure, elle ne sait plus bien. "Je n'en ai pas perdu un seul", dit-elle. "Vous vous rendez compte ? Aujourd'hui, je n'en ai pas perdu un seul." | There's a silence, then another, too long. And then a very small sound, steady, stubborn. Tick. Tick. Tick. Solène leans against the wall, and she's laughing, or crying, she's not quite sure anymore. "I didn't lose a single one," she says. "Do you realize? Today I didn't lose a single one."
+- . {iq 0} [Lui rendre ses chaussures.] | [Give her back her shoes.]
+= opere_non
+La lampe bouge, le compte se perd, et Solène repose ses instruments. "Non. Pas comme ça. On la referait, elle, mais pas deux fois." Elle tire le drap jusqu'au menton de Blandine. "Revenez demain. Tous les trois, on aura dormi." | The lamp moves, the count is lost, and Solène puts down her instruments. "No. Not like this. We'd get one try at her, not two." She pulls the sheet up to Blandine's chin. "Come back tomorrow. All three of us will have slept."
+- . {iq 0} Demain. | Tomorrow.

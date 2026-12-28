@@ -165,6 +165,7 @@ Elle hésite, puis elle tourne le carnet jusqu'à la dernière page. C'est un re
 - parle2 {iq 0} Je me le demande aussi. | I wonder, too.
 = iris
 "Elle écoutait les gens, et moi, je les rayais. Un soir, on a comparé nos papiers. On avait onze noms en commun. Les siens s'arrêtaient au milieu d'une phrase." Elle range son crayon. "Depuis, elle me garde toujours une place près du feu. Je ne sais pas si c'est de la gentillesse ou de l'archivage." | "She listened to people, and I crossed them out. One evening we compared our papers. We had eleven names in common. Hers stopped in the middle of a sentence." She puts her pencil away. "Ever since, she's kept me a place by the fire. I don't know if it's kindness or filing."
+? {&AMOUR=1} Je lui ai demandé comment elle avait fait. Elle m'a dit : "J'ai enlevé le casque." Moi, je n'ai rien d'autre à enlever que mes crayons. Je suis contente pour vous deux. Je l'ai écrit, c'est donc officiel. | I asked her how she did it. She said: "I took off the headset." I don't have anything to take off but my pencils. I'm happy for you both. I wrote it down, so it's official.
 - parle2 {iq 0} Peut-être un peu des deux. | Maybe a little of both.
 = robot
 "C'est le premier collègue qui me rende mes papiers dans l'ordre. Hier, il a classé mes balles par date de péremption. Je ne savais même pas que ça se périmait. Maintenant, je tire les vieilles d'abord." | "He's the first coworker who ever gave me my papers back in order. Yesterday he filed my bullets by expiration date. I didn't even know they expired. Now I shoot the old ones first."
@@ -183,6 +184,78 @@ Elle feuillette son registre, elle s'arrête, elle revient en arrière. "Non. Ic
 - suit {iq 0} Vous avez une mémoire effrayante. | Your memory is frightening.
 - suit {iq 0} [Regarder autour de toi autrement.] | [Look around differently.]
 
++ suit
+- ami {x(not (&SIDFAU == 1 and &SIDDIT == 0 and cur_map_index == $M_VV)); &AMISID=0; &SIDONI=4} Cette casserole qui sonne quand vous courez, elle vient d'où ? | That pan that clangs when you run, where did it come from?
+- ami_point {x(not (&SIDFAU == 1 and &SIDDIT == 0 and cur_map_index == $M_VV)); &AMISID>=1; &AMISID<5; x(not (&AMISID == 3 and cur_map_index == $M_PE))} A propos du marchand de casseroles... | About the pan seller...
+- fosse {&AMISID=3; x(cur_map_index == $M_PE)} Où est-ce qu'ils l'ont mis, votre marchand ? | Where did they put him, your pan seller?
+- ami_fin {x(not (&SIDFAU == 1 and &SIDDIT == 0 and cur_map_index == $M_VV)); &AMISID=5} Il a une tombe, avec son nom. Il faut que Marcel l'apprenne de vous. | He has a grave, with his name on it. Marcel has to hear it from you.
+- ami_apres {x(not (&SIDFAU == 1 and &SIDDIT == 0 and cur_map_index == $M_VV)); &AMISID=7} Vous n'avez rien écrit depuis les Rivets. | You haven't written anything since the Rivets.
+- rom {x(not (&SIDFAU == 1 and &SIDDIT == 0 and cur_map_index == $M_VV)); &AMISID=8; &ROMSID=0; &AMOUR=0; x(get_critter_stat(dude_obj, 34) == 0); x((game_time / 864000) > &SIAJOU); x(elevation(dude_obj) == 0 and cur_map_index != $M_AB and cur_map_index != $M_ST and cur_map_index != $M_F1 and cur_map_index != $M_F2 and cur_map_index != $M_F3)} Vous vous êtes assise plus près du feu que d'habitude. | You're sitting closer to the fire than usual.
+- rom2 {x(not (&SIDFAU == 1 and &SIDDIT == 0 and cur_map_index == $M_VV)); &ROMSID=1; x((game_time / 864000) > &SIAJOU); x((game_time_hour >= 2100) or (game_time_hour < 500)); x(elevation(dude_obj) == 0 and cur_map_index != $M_AB and cur_map_index != $M_ST and cur_map_index != $M_F1 and cur_map_index != $M_F2 and cur_map_index != $M_F3)} Ca sent bon. Vous faites la cuisine ? | Something smells good. Are you cooking?
+- rom3 {x(not (&SIDFAU == 1 and &SIDDIT == 0 and cur_map_index == $M_VV)); &ROMSID=2; x((game_time / 864000) > &SIAJOU); x((game_time_hour >= 2100) or (game_time_hour < 500)); x(elevation(dude_obj) == 0 and cur_map_index != $M_AB and cur_map_index != $M_ST and cur_map_index != $M_F1 and cur_map_index != $M_F2 and cur_map_index != $M_F3)} Il est tard, Sidonie. Posez ce crayon. | It's late, Sidonie. Put that pencil down.
+= ami {&AMISID:=1}
+"De mon premier reçu. Le marchand. J'aurais pu la jeter cent fois." Elle la sort de son sac, et elle la tient par le bord. "Pour les cent deux autres, j'ai écrit un nom. Pour lui, j'ai écrit 'casseroles'. Je ne le lui ai même pas demandé. Il y a quelque chose de gravé dessous : 'Presse 2. M.' Je fais semblant de ne pas l'avoir lu depuis onze ans." Elle te la tend. | "From my first receipt. The seller. I could have thrown it away a hundred times." She takes it out of her bag and holds it by the rim. "For the hundred and two others, I wrote a name. For him, I wrote 'pans.' I didn't even ask him. There's something engraved on the bottom: 'Press 2. M.' I've been pretending I never read it for eleven years." She holds it out to you.
+- suit {iq 0} Une presse, et un M. Je vais chercher. | A press, and an M. I'll look into it.
+= ami_point
+"Presse 2. M. Des presses, je n'en connais qu'une usine, et elle est à Dernier Boulon. Quelqu'un qui a longtemps travaillé dessus reconnaîtrait son ouvrage." | "Press 2. M. I only know of one factory with presses, and it's in Last Bolt. Somebody who worked on one for a long time would know his own work."
+? {&AMISID=2} "Marcel. Avec un M." Elle l'écrit, puis elle barre, parce que ce n'est pas un reçu. "Est-ce qu'il a demandé qui l'avait tué ?" | "Marcel. With an M." She writes it down, then crosses it out, because it isn't a receipt. "Did he ask who killed him?"
+? {&AMISID=3} "Je sais où il est. C'est moi qui tenais le plan. Emmenez-moi au Péage, et je vous montrerai." | "I know where he is. I'm the one who kept the plan. Take me to the Tollhouse, and I'll show you."
+? {&AMISID=4} "Il y a un fossoyeur, aux Rivets. Il m'a déjà rendu un nom, celui-là." | "There's a gravedigger in the Rivets. That one has already given me a name back."
+- creuser {&AMISID=4; x(cur_map_index == $M_RI)} [L'enterrer vous-mêmes, au bord du cimetière.] | [Bury him yourselves, at the edge of the graveyard.]
+- suit {iq 0} J'y travaille. | I'm working on it.
+= fosse
+"Sous le parking. Rangée B, troisième place." Elle ne regarde pas dans cette direction. "Le gardien dit que le sol est mou. Il est mou parce qu'on l'a creusé. Il nous faut une heure, et que personne ne nous voie. C'est interdit de creuser sans formulaire, et le formulaire, c'est moi qui l'ai écrit." | "Under the parking lot. Row B, third space." She doesn't look that way. "The attendant says the ground is soft. It's soft because it was dug up. We need an hour, and nobody watching. Digging without a form is forbidden, and I'm the one who wrote the form."
+- fosse_ok {&RASPEA>=1} [Creuser. Il n'y a plus personne pour l'interdire.] | [Dig. There's nobody left to forbid it.]
+- fosse_ok {&RASPEA<1; x((game_time_hour >= 2100) or (game_time_hour < 500))} [Creuser sans bruit, pendant que le gardien dort.] | [Dig quietly, while the attendant sleeps.]
+~ fosse_ok/fosse_non 14 -15 {&RASPEA<1} [Dire au gardien que ça sent le gaz, rangée B.] | [Tell the attendant you smell gas, row B.]
+- fosse_ok {&RASPEA<1; c>=200; caps -200} [Louer la rangée B pour la soirée, 200 $.] | [Rent row B for the evening, $200.]
+- suit {iq 0} Pas maintenant. | Not now.
+= fosse_ok {&AMISID:=4; xp 300; fade}
+Il ne reste pas grand-chose. Une ceinture, des os, une chaussure ressemelée. Et sous la ceinture, une petite bourse en toile, cousue par quelqu'un qui ne savait pas coudre. Dedans, il y a quarante dollars, et un papier plié : "Part de Marcel." Sidonie le lit deux fois. "Ils ont fouillé tout le reste", dit-elle. | There isn't much left. A belt, bones, a resoled shoe. And under the belt, a small canvas purse, sewn by somebody who couldn't sew. Inside there are forty dollars, and a folded piece of paper: "Marcel's share." Sidonie reads it twice. "They searched everything else," she says.
+- . {iq 0} [Tout remettre dans un drap.] | [Put everything in a sheet.]
+= fosse_non
+Le gardien renifle. "Du gaz ? Y a pas de gaz, ici. Y a pas de rangée B non plus, le samedi." Il s'assoit dessus. | The attendant sniffs. "Gas? There's no gas here. There's no row B either, on Saturdays." He sits down on it.
+- . {iq 0} On reviendra. | We'll be back.
+= ami_fin
+Elle ouvre le carnet. Le reçu est prêt, il est même très beau : le nom, la date, l'heure. Dans la case "motif", elle n'a rien mis. "Je n'ai jamais parlé à une famille", dit-elle. "D'habitude, on glisse le papier sous la porte. Je ne sais pas ce qu'on fait de ses mains." | She opens the book. The receipt is ready, it's even a very handsome one: the name, the date, the time. In the box marked "reason," she's put nothing. "I've never spoken to a family," she says. "Usually you slip the paper under the door. I don't know what you do with your hands."
+- . {&MARMOR=0; &AMISID:=6; &SIDPAP:=1} Laissez le carnet ici. On va seulement lui parler. | Leave the book here. We're just going to talk to him.
+- ami_tombe {&MARMOR=1} Marcel est mort. Alors venez, on va le dire à Lucien. | Marcel is dead. So come on, we'll tell Lucien instead.
+- . {&MARMOR=0; &AMISID:=6; &SIDPAP:=2} Donnez-lui le reçu. Mais remplissez la case. | Give him the receipt. But fill in the box.
+= ami_apres {&AMISID:=8; x&SIAJOU:=today; xp 750}
+"Non." Elle feuillette le carnet jusqu'à la dernière page. Le reçu à son nom est toujours là, prêt depuis longtemps. Elle le détache, elle le regarde, et elle le plie en bateau. "Je ne vous prélèverai plus rien, le matin. On ne facture pas les gens à qui on a montré ses mains." Elle pose le bateau dans une flaque, et il flotte. "C'est la première chose que je fais avec un reçu." | "No." She leafs through the book to the last page. The receipt in her own name is still there, long since ready. She tears it out, looks at it, and folds it into a boat. "I won't be deducting anything from you in the mornings anymore. You don't bill people you've shown your hands to." She sets the boat down in a puddle, and it floats. "It's the first thing I've ever made with a receipt."
+- . {iq 0} Il est très réussi. | It came out very well.
+= rom
+"J'ai cherché le formulaire." Elle parle au feu. "Pour ce que j'ai. Je pense à vous en dehors des heures de travail. J'ai regardé à 'Divers', à 'Réclamations', et même à 'Accidents'. Il n'y en a pas. Alors je ne sais pas si c'est autorisé." | "I looked for the form." She's talking to the fire. "For what I have. I think about you outside working hours. I looked under 'Miscellaneous,' under 'Complaints,' even under 'Accidents.' There isn't one. So I don't know whether it's allowed."
+- rom_oui {} Alors ne l'écrivez nulle part. Venez. | Then don't write it down anywhere. Come here.
+- rom_non {&ROMSID:=9} Vous comptez beaucoup pour moi, Sidonie. Mais pas comme ça. | You mean a lot to me, Sidonie. But not like that.
+- suit {iq 0} Laissez-moi y réfléchir. | Let me think about it.
+= rom_oui {&ROMSID:=1; &AMOUR:=2; x&SIAJOU:=today; xp 150}
+Elle retire le crayon de son oreille gauche. Puis celui de l'oreille droite. Elle les pose l'un à côté de l'autre, bien parallèles, comme elle pose son fusil quand elle fait grève. "Je vous préviens", dit-elle, "je garde tout. Pendant sept ans au moins." | She takes the pencil from behind her left ear. Then the one from behind her right. She lays them side by side, perfectly parallel, the way she lays down her rifle when she goes on strike. "I'm warning you," she says, "I keep everything. For at least seven years."
+- . {iq 0} J'espérais davantage. | I was hoping for longer.
+= rom_non
+Elle hoche la tête, plusieurs fois. "Motif accepté." Elle remue le feu, qui n'en avait pas besoin. "C'est très clair, et c'est dit gentiment. D'habitude, avec moi, les gens crient." Elle ne se recule pas pour autant. "Je vous garde quand même à la lettre A. C'est là qu'il fait le plus chaud." | She nods, several times. "Reason accepted." She pokes the fire, which didn't need it. "It's very clear, and kindly put. Usually, with me, people scream." She doesn't move away, all the same. "I'm keeping you under F anyway. It's the warmest drawer."
+- . {iq 0} J'y suis très bien. | I'm very comfortable there.
+= rom2
+"J'ai acheté une casserole. Une neuve. Personne n'est mort dedans." Elle soulève le couvercle, elle goûte, et elle rajoute du sel avec une précision de comptable. "Il y en a pour deux. Je l'ai fait exprès. D'ordinaire, je prépare une portion, au cas où l'autre ne reviendrait pas." | "I bought a pan. A new one. Nobody's died in it." She lifts the lid, tastes, and adds salt with an accountant's precision. "There's enough for two. I did it on purpose. As a rule I make one portion, in case the other person doesn't come back."
+- rom2b {} Je suis revenu. | I came back.
+= rom2b {&ROMSID:=2; x&SIAJOU:=today; xp 300; fade}
+Au matin, la casserole est lavée, le fusil aussi, et le carnet est ouvert à une page neuve. Elle n'y a écrit que la date. "C'est pour m'en souvenir", dit-elle. "Il n'y a pas de motif, il n'y a pas de montant. Je crois que c'est la première fois que mes comptes tombent juste." | In the morning, the pan is washed, and so is the rifle, and the book is open at a clean page. She's written nothing on it but the date. "It's so I'll remember," she says. "There's no reason, there's no amount. I think it's the first time my books have ever balanced."
+- . {iq 0} Gardez-la plus de sept ans, celle-là. | Keep that one longer than seven years.
+= rom3 {x&SIAJOU:=today; heal; fade}
+Elle le pose. Elle en garde un derrière l'autre oreille, mais elle a le tact de ne pas s'en servir. | She puts it down. She keeps one behind the other ear, but has the tact not to use it.
+- . {iq 0} [Dormir un peu.] | [Get some sleep.]
+= creuser {&AMISID:=5; xp 200; karma 5; fade}
+Vous creusez à deux, et ce n'est pas très droit. Sidonie grave la planche avec son couteau. Elle a une belle écriture, même dans le bois. "LUCIEN", et rien d'autre, parce qu'elle a trouvé que ça suffisait. | The two of you dig, and it isn't very straight. Sidonie carves the board with her knife. She has good handwriting, even in wood. "LUCIEN," and nothing else, because she felt that was enough.
+- . {iq 0} Ca suffit, oui. | It is enough, yes.
+= ami_tombe {&AMISID:=7; xp 600; karma 10}
+Elle parle à une planche, debout, sans rien dans les mains. Elle dit le jeudi, l'heure, la question qu'elle n'a pas posée. Elle dit que Marcel l'attendait, et que maintenant ils sont du même côté. Puis elle pose la bourse sur la terre, et personne, aux Rivets, n'y touchera : c'est la seule tombe dont on connaît le montant. | She talks to a board, standing, with nothing in her hands. She tells it about the Thursday, the hour, the question she didn't ask. She says Marcel was waiting for him, and that now they're both on the same side. Then she sets the purse on the ground, and nobody in the Rivets will touch it: it's the only grave whose exact amount is known.
+- . {iq 0} [Attendre qu'elle ait fini.] | [Wait until she's done.]
++ parle,parle2
+- blandine {x(party_member_obj(%BLANPID) != 0)} Et Blandine ? | And Blandine?
+= blandine
+Elle m'a demandé à quoi servait un reçu. J'ai répondu : "A se souvenir." Elle m'a demandé pourquoi je n'écrivais jamais les bons jours. Depuis, j'ai laissé une page blanche au milieu du carnet, et ça me gêne beaucoup. | She asked me what a receipt was for. I said, "To remember." She asked me why I never wrote down the good days. Ever since, I've kept a blank page in the middle of the book, and it bothers me a great deal.
+? {&AMOUR=3} Elle m'a demandé si c'était normal d'être heureuse le matin, avant le café. Je lui ai dit que je n'avais pas de formulaire. Faites attention à elle. Je tiens toujours un registre, vous savez. | She asked me if it was normal to be happy in the morning, before coffee. I told her I didn't have a form for that. Take care of her. I do still keep a register, you know.
+- parle2 {iq 0} Ne la remplissez pas trop vite. | Don't be in too much of a hurry to fill it.
 @ BOCLASS | Classeur 9 | Filing Unit 9 | CE DOCUMENT N'EST PAS CONFORME. | THIS DOCUMENT IS NOT IN ORDER. | mate | Classeur 9 | Filing Unit 9
 ! Un robo-cerveau des archives, avec un tampon soudé au bout d'un bras. Le cerveau, dans le bocal, a l'air de chercher un mot. | A robobrain from the archives, with a rubber stamp welded to the end of one arm. The brain in the jar looks as if it's trying to think of a word.
 * parti {&CLASSE=5}
@@ -330,6 +403,7 @@ Il roule jusqu'à la porte, il s'arrête, il revient redresser un papier, et il 
 - parle2 {iq 0} Il lisait beaucoup. | He read a lot.
 = iris
 "Mademoiselle Delmas ? Elle écrivait très bien. Elle a mis trois fois 'triste' dans le même rapport, une fois, et le règlement n'en permet qu'un. J'aurais dû le renvoyer. Je l'ai classé dans ma poche. Je n'ai pas de poche, c'est une façon de parler." | "Miss Delmas? She wrote very well. Once she put 'sad' three times in the same report, and the regulations only allow one. I should have sent it back. I filed it in my pocket. I don't have a pocket, it's a figure of speech."
+? {&AMOUR=1} Mademoiselle Delmas et vous. J'ai cherché où le ranger. Ni à "Personnel", ni à "Incidents". J'ai ouvert un tiroir neuf, et j'y ai laissé la clé. | Miss Delmas and you. I looked for a place to file it. Not under "Staff," not under "Incidents." I opened a new drawer, and I left the key in it.
 - parle2 {iq 0} Vous devriez le lui dire. | You should tell her that.
 = sidonie
 "Elle a une excellente écriture, mais elle classe par date. Moi, je classe par nom. Nous en avons parlé pendant deux nuits. Nous avons décidé que les gens auraient les deux, et qu'il fallait donc deux fois plus de papier. Elle a souri. Je crois que c'était un sourire." | "Her handwriting is excellent, but she files by date. I file by name. We talked about it for two nights. We decided people should have both, and so twice as much paper would be needed. She smiled. I believe it was a smile."
@@ -349,6 +423,40 @@ Il roule jusqu'à la porte, il s'arrête, il revient redresser un papier, et il 
 - suit {iq 0} Merci, Classeur. | Thank you, Nine.
 - suit {iq 0} [Regarder autour de toi autrement.] | [Look around differently.]
 
++ suit
+- ami {&AMICLA=0; &CLASSE=4} Vous n'avez vraiment aucun nom ? A part Neuf ? | Do you really have no name? Apart from Nine?
+- ami_point {&AMICLA=1} Je cherche toujours votre nom. | I'm still looking for your name.
+- ami_noms {&AMICLA=2; x(&CLANOM == 0 or (game_time / 864000) > &CLANOM)} J'ai trois noms. L'un des trois est le vôtre. | I have three names. One of the three is yours.
+- ami_elle {&AMICLA=3} Je connais une Ginette. Elle tient un bar, à Neuf-Cents. | I know a Ginette. She runs a bar in Nine Hundred.
+- ami_fin {&AMICLA=4} Alors, ce café ? | So, how was that coffee?
+= ami {&AMICLA:=1}
+"Il y en avait un sur mon badge. Le badge est resté sur la veste, et la veste est restée sur la chaise. J'ai cherché sous N, comme Nom, pendant un siècle." Le cerveau tourne un peu sur lui-même. "J'étais au courrier. Je partais toujours en courant, et une petite fille me disait que j'allais être en retard. C'est tout ce que j'ai. C'est un dossier très mince." | "There was one on my badge. The badge stayed on the jacket, and the jacket stayed on the chair. I looked under N, for Name, for a century." The brain turns slightly on itself. "I worked in the mail room. I always left at a run, and a little girl used to tell me I was going to be late. That's all I have. It's a very thin file."
+? {&CLAPUR=1} "Neuf. C'est écrit sur mon bras." Il le lit, il le relit. "Avant Neuf, il n'y a rien. Mais quelquefois, quand quelqu'un court, j'ai peur d'être en retard. Est-ce que c'est un nom, ça ?" | "Nine. It's written on my arm." He reads it, then reads it again. "Before Nine, there's nothing. But sometimes, when somebody runs, I'm afraid of being late. Is that a name?"
+- suit {iq 0} C'est un début. L'abri doit avoir une liste. | It's a start. The Vault must have a list.
+= ami_point
+"Le personnel était recensé au niveau des dortoirs, sur l'écran scellé dans le mur. Je n'ai jamais osé demander. Un archiviste qui se cherche, c'est une faute de classement." | "Staff were registered on the dormitory level, on the screen sealed into the wall. I never dared ask. An archivist looking for himself is a filing error."
+- suit {iq 0} J'irai regarder. | I'll go and look.
+= ami_noms
+"Trois." Tous ses tiroirs se ferment en même temps, et il se tient très droit. "Dites-les un par un, s'il vous plaît. Et si vous vous trompez, attendez demain pour le suivant. Je voudrais avoir le temps de les ranger." | "Three." All his drawers close at once, and he holds himself very straight. "Say them one at a time, please. And if you're wrong, wait until tomorrow for the next. I'd like time to put them away."
+- ami_faux {} Emile Pons. | Emile Pons.
+- ami_juste {} Raymond Lenoir. | Raymond Lenoir.
+- ami_faux {} Robert Marchal. | Robert Marchal.
+- suit {iq 0} Attendez, je relis mes notes. | Wait, let me go over my notes.
+= ami_faux {x&CLANOM:=today}
+Il l'essaie, comme on essaie le manteau d'un autre. "Non", dit-il au bout d'un moment. "Il est très bien, ce nom, mais il ne ferme pas devant." Il le range avec soin, sous une lettre que tu ne vois pas. | He tries it on, the way you'd try on somebody else's coat. "No," he says after a moment. "It's a very nice name, but it doesn't button up in front." He files it carefully, under a letter you can't see.
+- . {iq 0} On réessaiera demain. | We'll try again tomorrow.
+= ami_juste {&AMICLA:=3; xp 450}
+Rien ne bouge. Puis le bras au tampon se met à trembler. "Raymond", dit-il. "Raymond, tu vas être en retard. C'est elle. Elle m'appelait Raymond et pas papa, parce que ça me faisait rire." Un tiroir s'ouvre tout seul, un que tu n'avais jamais vu, et il est vide. "Ginette. Elle s'appelait Ginette. Je n'ai pas eu le temps de lui dire où j'allais." | Nothing moves. Then the arm with the stamp begins to tremble. "Raymond," he says. "Raymond, you're going to be late. That's her. She called me Raymond, not Dad, because it made me laugh." A drawer opens by itself, one you'd never seen, and it's empty. "Ginette. Her name was Ginette. I didn't have time to tell her where I was going."
+- ami_elle {iq 0} Ginette... J'en connais une. | Ginette... I know one.
+- . {iq 0} [Fermer doucement le tiroir.] | [Close the drawer gently.]
+= ami_elle
+"C'est un prénom très répandu", dit-il aussitôt. "Il y en avait quatorze au siège." Il fait trois tours sur place. "Est-ce que ma vitre est propre ?" | "It's a very common name," he says at once. "There were fourteen of them at headquarters." He goes around in a circle three times. "Is my glass clean?"
+? {&GINMOR=1} "Elle est morte", dit-il, avant toi. "Vous avez hésité entre 'connais' et 'connaissais'." Il tourne une fois sur lui-même. "Alors elle ne m'attend plus. C'est la première fois depuis cent soixante-quatre ans que je ne suis pas en retard." | "She's dead," he says, before you can. "You hesitated between 'know' and 'knew.'" He goes around once in a circle. "Then she isn't waiting for me anymore. It's the first time in a hundred and sixty-four years that I'm not late."
+- . {&GINMOR=0} [Lui essuyer la vitre avec ta manche.] | [Wipe his glass with your sleeve.]
+- . {&GINMOR=1; &AMICLA:=5; xp 300} Je suis désolé<^e>, Raymond. | I'm sorry, Raymond.
+= ami_fin {&AMICLA:=5; xp 750}
+"Je ne peux pas le boire. Je l'ai regardé refroidir, et elle aussi. C'était excellent." Il roule un moment sans rien dire. "Elle m'a dit d'aller travailler. Que j'allais être en retard." Un petit bruit sort du bocal, et cette fois, tu es sûr<^e> que c'est un rire. "Vous n'êtes plus sous 'Vous'. Je vous ai mis<^e> sous A. J'ai dû déplacer 'Ampoules'." | "I can't drink it. I watched it get cold, and so did she. It was excellent." He rolls along for a while without a word. "She told me to go to work. That I was going to be late." A small sound comes from the jar, and this time you're sure it's a laugh. "You're no longer under 'You.' I've put you under F. I had to move 'Fuses.'"
+- . {iq 0} En route, Raymond. | Let's go, Raymond.
 @ BOBLAND | Blandine, prête à partir | Blandine, ready to go | Docteur ! Derrière vous ! | Doctor! Behind you! | mate | Blandine | Blandine
 ! Une jeune femme en robe de toile, debout face à la Cabine. Elle est la seule, ici, à avoir déjà mis ses chaussures de marche. | A young woman in a burlap dress, standing in front of the Box. She's the only one here who already has her walking shoes on.
 * laissee {&BLANDI=5}
@@ -466,6 +574,7 @@ Elle hoche la tête, plusieurs fois, comme quelqu'un qui connaît déjà cette p
 - parle2 {iq 0} Ne cherchez pas trop. | I wouldn't look into it too much.
 = coeur2
 "Il fait ce qu'il peut. Quand il y a du danger, il s'arrête un peu, pour voir. Après, il repart, et il rattrape." Elle te prend le poignet, et elle compte. "Le vôtre va trop vite. Vous devriez voir quelqu'un." | "It does what it can. When there's danger, it stops for a bit, to see. Then it starts up again, and catches up." She takes your wrist and counts. "Yours is too fast. You should see somebody."
+? {&AMIBLA>=6} "A l'heure !" Elle te colle la montre sur l'oreille, à travers elle. "Le soir, je la remonte, et je dis bonne nuit au monsieur qui me l'a donnée. Je ne sais pas s'il m'entend. Il a dit que ce n'était pas pressé." | "On time!" She presses the watch to your ear, through herself. "In the evening I wind it, and I say good night to the gentleman who gave it to me. I don't know if he can hear me. He said there was no hurry."
 - parle2 {iq 0} Vous avez quelqu'un à me conseiller ? | Is there anybody you'd recommend?
 = reel
 "C'est plus sale, et il y a plus de monde qui veut nous tuer. Mais je m'étais préparée à des choses beaucoup plus grosses." Elle réfléchit. "Des poubelles qui parlent, par exemple. Maman avait très peur des poubelles." | "It's dirtier, and there are more people who want to kill us. But I'd gotten ready for much bigger things." She thinks. "Garbage cans that talk, for instance. Mom was very scared of garbage cans."
@@ -477,12 +586,14 @@ Elle hoche la tête, plusieurs fois, comme quelqu'un qui connaît déjà cette p
 - parle2 {iq 0; &CABINE!=2} Au fond à droite. | At the back, on the right.
 = iris
 "Elle connaît toutes les histoires, et moi, toutes les questions. On s'est demandé pourquoi on n'avait pas grandi dans le même village. Elle dit que c'était prévu : ils avaient mis une fiche 'curieuse' dans chaque." | "She knows all the stories, and I know all the questions. We wondered why we hadn't grown up in the same village. She says it was planned that way: they'd put one 'curious' card in each."
+? {&AMOUR=1} Le soir, elle vous dit bonne nuit, et vous répondez, et elle sourit dans le noir. Je le sais, parce que je lui ai demandé. Elle m'a dit que ça s'entend, un sourire. C'est vrai, ça ? | At night she says good night to you, and you answer, and she smiles in the dark. I know, because I asked her. She told me you can hear a smile. Is that true?
 - parle2 {iq 0} Il en aurait fallu davantage. | There should have been more of them.
 = robot
 "Au début, si. Un métal qui parle, dans les textes, c'est toujours mauvais signe. Et puis il m'a demandé si j'étais 'à classer sous B ou sous Départs'. Je lui ai dit Départs. Il a mis un trombone sur ma manche." | "At first I was. In the texts, metal that talks is always a bad sign. And then he asked me if I should be 'filed under B or under Departures.' I said Departures. He put a paper clip on my sleeve."
 - parle2 {iq 0} Gardez-le bien. | Hold on to it.
 = sidonie
 "Elle m'a fait mon reçu, au cas où. Je lui ai demandé ce qu'elle avait mis, dans le motif. Elle a écrit 'curiosité'. Je crois que c'est la chose la plus gentille qu'on ait jamais écrite sur moi." | "She wrote up my receipt, just in case. I asked her what she'd put under 'reason.' She wrote 'curiosity.' I think it's the nicest thing anybody ever wrote about me."
+? {&AMOUR=2} Elle m'a appris à compter les battements par écrit. Le soir, elle vous regarde dormir, et elle ne compte pas. J'ai vérifié : la page est blanche. C'est bien, ou c'est grave ? | She taught me how to count beats on paper. At night she watches you sleep, and she doesn't count. I checked: the page is blank. Is that good, or is it serious?
 - parle2 {iq 0} Venant d'elle, c'est beaucoup. | Coming from her, that's a lot.
 = lieu
 "Qu'est-ce que c'est ?" Elle a déjà le nez en l'air. "Non, laissez, je trouve toute seule. C'est... un endroit. Avec des gens dedans. J'adore." | "What is it?" She's already looking up. "No, wait, I'll figure it out myself. It's... a place. With people in it. I love it."
@@ -498,3 +609,72 @@ Elle hoche la tête, plusieurs fois, comme quelqu'un qui connaît déjà cette p
 ? {area 71} Elle regarde l'église, de loin. "C'est tout petit, vu d'ici", dit-elle. "Et à l'intérieur, il y a ma mère, ma grand-mère et tous les jours de ma vie. Il avait raison, finalement. C'est plus grand dedans." | She looks at the church from a distance. "It's tiny, from here," she says. "And inside, there's my mother, my grandmother, and every day of my life. So he was right after all. It is bigger on the inside."
 - suit {iq 0} C'est une bonne question. | That's a good question.
 - suit {iq 0} [Regarder autour de toi autrement.] | [Look around differently.]
++ suit
+- ami {&AMIBLA=0; &BLANDI>=4; &BLANDI<7} Vous vous êtes encore arrêtée, dans la montée. | You stopped again, on the way up.
+- ami_point {&AMIBLA>=1; &AMIBLA<5} Pour votre coeur, j'ai avancé. | About your heart, I've made some progress.
+- ami_opere {&AMIBLA=5} J'ai le régulateur. Il faut vous opérer. | I have the regulator. You need an operation.
+- ami_fin {&AMIBLA=6} Comment ça va, là-dedans ? | How are things, in there?
+- rom {&AMIBLA=7; &BLAVRA=1; &ROMBLA=0; &AMOUR=0; x(get_critter_stat(dude_obj, 34) == 0); x((game_time / 864000) > &BLAAMI)} Vous n'avez posé aucune question depuis une heure. | You haven't asked a single question for an hour.
+- rom2 {&ROMBLA=1; x((game_time / 864000) > &BLAAMI); x((game_time_hour >= 2100) or (game_time_hour < 500)); x(elevation(dude_obj) == 0 and cur_map_index != $M_AB and cur_map_index != $M_ST and cur_map_index != $M_F1 and cur_map_index != $M_F2 and cur_map_index != $M_F3)} Vous n'avez pas mis vos chaussures, ce soir. | You're not wearing your shoes tonight.
+- rom3 {&ROMBLA=2; x((game_time / 864000) > &BLAAMI); x((game_time_hour >= 2100) or (game_time_hour < 500)); x(elevation(dude_obj) == 0 and cur_map_index != $M_AB and cur_map_index != $M_ST and cur_map_index != $M_F1 and cur_map_index != $M_F2 and cur_map_index != $M_F3)} Vous avez encore une question ? | Do you have one more question?
+= ami
+"Trois secondes. D'habitude, c'est deux." Elle sourit trop vite. "C'est long, vous savez, trois secondes. On a le temps de penser à maman. J'avais seize ans. Dix ans après, j'y pense encore à chaque fois. Elle, un jour, son coeur n'est pas reparti. Elle était debout, devant la Cabine. On a mis un moment à s'en apercevoir, parce qu'elle attendait déjà." | "Three seconds. It's usually two." She smiles too quickly. "Three seconds is a long time, you know. There's time to think about Mom. I was sixteen. Ten years later I still think of it every time. One day, hers didn't start again. She was standing in front of the Box. It took us a while to notice, because she was already waiting."
+- ami2 {} Il faut vous soigner, Blandine. | You need treatment, Blandine.
+= ami2
+"Non !" C'est la première fois que tu l'entends crier autre chose qu'une question. "Si on me le répare, je n'aurai plus qu'un coeur. Comme tout le monde. Les gens qui en ont deux, on revient les chercher. Les autres..." Elle regarde ses chaussures. "Les autres, ils attendent, et puis c'est tout." | "No!" It's the first time you've heard her shout anything but a question. "If somebody fixes it, I'll only have one heart. Like everybody else. People with two, somebody comes back for them. The others..." She looks at her shoes. "The others wait, and that's all there is to it."
+- . {&AMIBLA:=1} Ce n'est pas un coeur que je suis venu<^e> chercher. C'est vous. | It isn't a heart I came back for. It's you.
+- . {&AMIBLA:=1} Votre mère aurait voulu que vous alliez plus loin que le puits. | Your mother would have wanted you to get farther than the well.
+= ami_point
+"D'accord", dit-elle. "Mais c'est vous qui demandez. Moi, si je pose la question, j'aurai la réponse." Une infirmière saurait. Il y en a une dans l'abri, et un frère, au bunker. | "All right," she says. "But you ask. If I ask the question, I'll get the answer." A nurse would know. There's one in the Vault, and a brother in the bunker.
+? {&AMIBLA=2} "Une montre ? Dans moi ?" Elle a l'air ravie, puis inquiète. "Il faudra qu'elle soit très ponctuelle. Vous connaissez quelqu'un de ponctuel ?" | "A watch? Inside me?" She looks delighted, then worried. "It'll have to be very punctual. Do you know anybody punctual?"
+? {&AMIBLA=3} "Elle est belle." Elle la porte à son oreille, et sa main libre se pose sur sa poitrine, pour comparer. "C'est elle qui a raison", dit-elle. Il faut maintenant quelqu'un qui répare les pompes. | "It's beautiful." She holds it to her ear, and lays her free hand on her chest, to compare. "The watch is right," she says. Now it takes somebody who fixes pumps.
+? {&AMIBLA=4} "Il l'aura finie demain ? J'ai demandé à mon coeur de patienter. Il a fait oui." | "He'll have it finished tomorrow? I asked my heart to hold on. It said yes."
+- ami_docteur {&AMIBLA=1; s7>=75} [L'écouter toi-même, l'oreille contre son dos.] | [Listen to it yourself, with your ear against her back.]
+~ ami_montre/ami_montre_non 13 -30 {&AMIBLA=3; i38>=1} [Fabriquer le régulateur toi-même, avec une petite cellule à énergie.] | [Build the regulator yourself, with a small energy cell.]
+- suit {iq 0} Tenez bon. | Hang in there.
+= ami_opere
+Elle est toute pâle, et elle a déjà enlevé ses chaussures. Elle les a posées bien à côté l'une de l'autre, la pointe vers la porte. "Solène, ou le frère de l'infirmerie, ils savent. Ou alors vous. Je préférerais que ce soit quelqu'un qui l'a déjà fait. Mais si c'est vous, je dirai oui aussi." | She's very pale, and she's already taken off her shoes. She's set them neatly side by side, toes to the door. "Solène, or the brother in the infirmary, they know how. Or else you. I'd rather it was somebody who's done it before. But if it's you, I'll say yes too."
+~ ami_moi/ami_moi_non 7 -30 {} [L'opérer toi-même, ici, à la lampe.] | [Operate on her yourself, here, by lamplight.]
+- suit {iq 0} On va trouver quelqu'un qui l'a déjà fait. | We'll find somebody who's done it before.
+= ami_moi {&AMIBLA:=6; coeurneuf; xp 900; fade}
+Tu ne te rappelles pas tout. Tu te rappelles le silence, celui de trop, et le petit déclic qui l'a arrêté. Tac. Tac. Tac. Elle ouvre les yeux avant que tu aies fini de recoudre. "C'est vous qui faites ce bruit ?" demande-t-elle. | You don't remember all of it. You remember the silence, the one that went on too long, and the little click that ended it. Tick. Tick. Tick. She opens her eyes before you've finished stitching. "Is that you making that noise?" she asks.
+- . {iq 0} Non. C'est vous. | No. It's you.
+= ami_moi_non
+Tu as les mains qui tremblent, et elle le voit. Elle te reprend le scalpel, très doucement, comme à un enfant. "Demain", dit-elle. "Vous avez trop peur pour moi. C'est gentil, mais ça bouge." | Your hands are shaking, and she sees it. She takes the scalpel back from you, very gently, as if from a child. "Tomorrow," she says. "You're too scared for me. It's sweet, but it wobbles."
+- . {iq 0} Demain. | Tomorrow.
+= ami_fin
+"Il ne s'arrête plus !" Elle prend ta main et elle la pose dessus. "J'ai monté une colline en une fois. En haut, je ne savais pas quoi faire, d'habitude je m'assois." Puis elle baisse la voix. "Je n'en ai plus qu'un, alors ? Je ne suis plus personne de spécial ?" | "It doesn't stop anymore!" She takes your hand and lays it there. "I went up a hill all in one go. At the top I didn't know what to do, usually I sit down." Then she lowers her voice. "So I only have one left? I'm not anybody special anymore?"
+- ami_fin2 {} Vous êtes Blandine. Je n'en connais qu'une. | You're Blandine. I only know one of those.
+- ami_fin2 {} Vous êtes la seule personne au monde qui se remonte le soir. | You're the only person in the world who gets wound up at bedtime.
+= ami_fin2 {&AMIBLA:=7; x&BLAAMI:=today; xp 300; karma 10}
+Elle réfléchit, et tu vois la question arriver, faire le tour, et repartir sans qu'elle la pose. "Quatre générations", dit-elle. "Elles attendaient quelqu'un qui aurait deux coeurs. Moi, j'ai attendu, et j'ai eu <un ami^une amie>." Elle remet ses chaussures. Elle ne les lace pas. | She thinks, and you see the question arrive, look around, and leave again without her asking it. "Four generations," she says. "They were waiting for somebody with two hearts. I waited, and I got a friend." She puts her shoes back on. She doesn't lace them.
+- . {iq 0} Vos lacets, Blandine. | Your laces, Blandine.
+= rom
+"J'en ai une. Une seule, mais elle prend toute la place." Elle tourne autour de toi, comme elle tournait autour de la Cabine. "Pourquoi est-ce qu'il va plus vite quand c'est vous qui parlez ? J'ai vérifié. La montre, elle, ne change pas. C'est donc que ça vient de moi." | "I have one. Just one, but it takes up all the room." She walks around you, the way she used to walk around the Box. "Why does it go faster when you're the one talking? I checked. The watch doesn't change. So it must be coming from me."
+- rom_oui {} Le mien fait la même chose, quand c'est vous. | Mine does the same thing, when it's you.
+- rom_non {&ROMBLA:=9} Parce que vous êtes vivante, et que je suis votre ami. | Because you're alive, and I'm your friend.
+- suit {iq 0} Laissez-moi chercher la réponse. | Let me look for the answer.
+= rom_oui {&ROMBLA:=1; &AMOUR:=3; x&BLAAMI:=today; xp 150}
+Elle pose l'oreille contre toi pour contrôler, parce qu'elle contrôle toujours. Elle compte jusqu'à vingt. "C'est vrai", dit-elle, et elle est toute rouge. "Ils ne sont pas du tout ensemble." Elle réfléchit. "Mais si on attend un peu, il y a un moment où ils tombent juste." | She puts her ear against you to check, because she always checks. She counts to twenty. "It's true," she says, and she's bright red. "They're not together at all." She thinks it over. "But if you wait a while, there's a moment when they land at the same time."
+- . {iq 0} Attendons, alors. | Then let's wait.
+= rom_non
+"Ah. C'est une bonne réponse aussi." Elle hoche la tête, et elle avale quelque chose de plus gros qu'une question. "Maman disait qu'on ne choisit pas qui vient. Mais on choisit de mettre ses chaussures." Elle te prend le bras. "On y va ? J'ai plein d'autres questions. Des plus petites." | "Oh. That's a good answer too." She nods, and swallows something bigger than a question. "Mom used to say you don't choose who comes. But you do choose to put your shoes on." She takes your arm. "Shall we go? I have lots of other questions. Smaller ones."
+- . {iq 0} Commencez par la plus petite. | Start with the smallest.
+= rom2
+Ses chaussures sont près du feu, délacées, vides. Tu ne les avais jamais vues sans elle dedans. "C'est la première nuit que je les enlève", dit-elle. "Si on venait me chercher maintenant, je ne serais pas prête." Elle a l'air de trouver ça très drôle, et très grave. "Je n'ai pas envie d'être prête." | Her shoes are by the fire, unlaced, empty. You'd never seen them without her in them. "It's the first night I've taken them off," she says. "If somebody came for me now, I wouldn't be ready." She seems to find that very funny, and very serious. "I don't want to be ready."
+- rom2b {} Alors restez. | Then stay.
+= rom2b {&ROMBLA:=2; x&BLAAMI:=today; xp 300; fade}
+Au matin, elle est assise dans l'herbe, pieds nus, et elle remonte sa montre avec beaucoup de sérieux. "Bonjour, vous", dit-elle. Elle ne dit pas Docteur. "J'ai eu une question, cette nuit, et puis j'ai eu la réponse avant de la poser. Ca ne m'était jamais arrivé. C'est très bien. C'est un peu effrayant." | In the morning she's sitting in the grass, barefoot, winding her watch with great seriousness. "Hello, you," she says. She doesn't say Doctor. "I had a question last night, and then I got the answer before I could ask it. That's never happened to me before. It's very nice. It's a little frightening."
+- . {iq 0} Bonjour, Blandine. | Hello, Blandine.
+= rom3 {x&BLAAMI:=today; heal; fade}
+"Toujours." Elle enlève ses chaussures. | "Always." She takes off her shoes.
+- . {iq 0} [Dormir un peu.] | [Get some sleep.]
+= ami_docteur {&AMIBLA:=2; xp 150; area $A_NC}
+Deux secondes. Trois. Il repart comme quelqu'un qui a sursauté. Il ne manque rien à ce coeur, sauf quelqu'un à côté qui batte la mesure. Une montre d'avant la guerre, une vraie, qui n'ait jamais pris de retard. Il doit rester des gens assez vieux pour en porter une. | Two seconds. Three. It starts up again like somebody waking with a jolt. There's nothing missing in this heart, except somebody beside it to beat time. A watch from before the War, a real one, that's never run slow. There must be people left who are old enough to wear one.
+- . {iq 0} Rhabillez-vous. J'ai une idée. | Get dressed. I have an idea.
+= ami_montre {take 38 1; &AMIBLA:=5; xp 200}
+Tu démontes la montre sur un mouchoir, et Blandine retient sa respiration pour ne rien souffler. Quand tu refermes le boîtier, il bat deux fois plus fort qu'avant. "On dirait qu'elle a pris un café", chuchote-t-elle. | You take the watch apart on a handkerchief, and Blandine holds her breath so as not to blow anything away. When you close the case, it beats twice as loud as before. "It sounds like it's had a coffee," she whispers.
+- . {iq 0} Il reste le plus difficile. | Now comes the hard part.
+= ami_montre_non
+Il te reste une vis. Il ne devrait pas te rester de vis. Tu défais tout, et Blandine te la tend sans rien dire. Demain, avec plus de lumière. | You have one screw left over. You shouldn't have any screws left over. You undo everything, and Blandine hands it to you without a word. Tomorrow, with better light.
+- . {iq 0} [Tout remballer.] | [Pack it all up.]

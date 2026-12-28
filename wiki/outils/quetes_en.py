@@ -405,5 +405,34 @@ q('446','The four quarters of the poster','Suzon, in Last Bolt',[
  [('**Win two games**, then ask for “The prisoners.”','1500 XP, karma +40'),('**Fight** the whole troupe','karma for each raider killed; then free each prisoner by talking to them'),('**Blow up the powder keg**, at the edge of the camp','1880 XP'),('Take over the troupe','karma -300')],
  'Knife throwing: aim for the rope. The barrel is a game of chance. The arena is a real fight.')
 
-NOMS=dict(terminal_porte='The great door terminal',sacoche='The postman\'s satchel',coffre_seraphin='Séraphin\'s strongbox',BOCHEFD='The dormitory chief',BOBASIL='Basile, the mayor',BOFIRMI='Firmin, the merchant',BOODILE='Odile, at the factory',BONINO='Nino',BOJOSET='Josette',BOLEO='Léo, in the tunnels',BORAT='The cellar rats',BORATG='Big Mama',BOPOLIC='A Providence policeman',BODEBOU='Number 3',BOPRADE='Mister Pradel',BOANSEL='Anselme, the gravedigger',BOTABLO='The booby-trapped stand',
+NOMS=dict(registre4='The dormitory screen',sous_station='The station machine',terminal_porte='The great door terminal',sacoche='The postman\'s satchel',coffre_seraphin='Séraphin\'s strongbox',BOCHEFD='The dormitory chief',BOBASIL='Basile, the mayor',BOFIRMI='Firmin, the merchant',BOODILE='Odile, at the factory',BONINO='Nino',BOJOSET='Josette',BOLEO='Léo, in the tunnels',BORAT='The cellar rats',BORATG='Big Mama',BOPOLIC='A Providence policeman',BODEBOU='Number 3',BOPRADE='Mister Pradel',BOANSEL='Anselme, the gravedigger',BOTABLO='The booby-trapped stand',
  trappe_interphone='The hatch intercom',generatrice='The generator',caisse_piece='The metal crate',caisse_nino='The crate at Nino\'s place',presse='One of the factory presses',puits_boulon='The Last Bolt well',console='The program console',ascenseur='The elevator, level 1',armoire_vasseur='Vasseur\'s cabinet',trappe_bonne_entente='The hatch, near the well',coffre_disque='The disc chest',souche='The right strain',futs='The drums of gray powder',echelle_station='The substation ladder',manne='The Manna',brouette='The wheelbarrow',pompe_rivets='The broken pump',relique='Relic 214',pupitre='The lit lectern',terminal_pause='The break room terminal',valves='The screen of the four villages',coffre_poste1='The filling station chest',coffre_poste2='The Scrapyard chest',coffre_poste3='The farm chest',pompes='One of the three pumps')
+page('compagnons','The companions','Iris, Sidonie, Blandine and Filing Unit 9 each have something to settle. It starts when you talk to them while they follow you. Romance only comes after friendship, at least a day later, and with one person only.')
+q('87','The stairs','Iris, while she follows you',[
+ 'Ask her: “You\'ve been somewhere else since this morning. What is it?”',
+ '**Auguste**, in the Vault\'s archives, keeps the register and the stamp. If he\'s gone, the Vault\'s console holds the same record.',
+ '**Moses**, in Harmony, remembers the last woman to arrive.',
+ 'Go down into the station under Harmony: the microphone in the tree kept everything.',
+ 'Give her the tape, and choose what you tell her about her grandfather.'],
+ [('Tell her the truth','750 XP, karma +5; she writes to Auguste'),('Protect Auguste','750 XP'),('**Romance**, as a man or a woman: the next day, then outdoors, in the evening after nine','450 XP')])
+q('341','The first receipt','Sidonie, while she follows you',[
+ '“That pan that clangs when you run, where did it come from?” There\'s a mark engraved on the bottom.',
+ '**Marcel**, at the Last Glass, knows his own work. If he\'s dead, ask Gaston.',
+ 'At the Tollhouse, with her, you have to dig under the parking lot: at night, with a lie (Speech), for $200, or once nobody is left.',
+ '**Anselme**, in the Rivets, gives the seller a grave ($50), or dig it yourselves.',
+ 'Take Sidonie to talk to Marcel, then talk to her again.'],
+ [('Without the book, or with a properly filled receipt','1500 XP in all, karma +15; she stops deducting her $15 a day'),('**Romance**, as a man: the next day, then outdoors, in the evening after nine','450 XP')])
+q('178','Tick, tick, tick','Blandine, while she follows you',[
+ '“You stopped again, on the way up.” First, she has to be talked into it.',
+ '**Solène**, in the Vault, or **Lambert**, in the bunker, will say what it takes. With 75 in Doctor, you can listen to it yourself.',
+ 'You need a watch that\'s never wrong. In Nine Hundred, somebody is very punctual; otherwise Hubert has one for $500.',
+ '**Hubert** connects it with a small energy cell, and needs a night. With Repair, do it yourself.',
+ 'Have Solène or Lambert operate (three stimpaks, or a Doctor roll), or do it yourself (Doctor, hard).'],
+ [('Her heart no longer stops','from 1050 to 1200 XP; she gains 25 hit points'),('**Romance**, as a man who told her he isn\'t the Doctor: the next day, then outdoors, in the evening after nine','450 XP')])
+q('287','Late','Filing Unit 9, while he follows you',[
+ '“Do you really have no name? Apart from Nine?” Remember what he remembers.',
+ 'The screen sealed into the wall, on the dormitory floor where he was found, keeps the mail room\'s list.',
+ 'Three names: only one fits his memories. A mistake costs a day.',
+ 'Take him to **Nine Hundred**, to the Bicentennial, then talk to him again.'],
+ [('He gets his name back, and better','1800 XP in all, karma +15')],
+ 'If he lost his memories during the repair, the quest works all the same.')

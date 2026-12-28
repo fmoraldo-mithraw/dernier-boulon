@@ -174,3 +174,12 @@ A square on the world map is one square of the grid. Last Bolt shows from the st
 | Quest | Who gives it |
 |---|---|
 | [The four quarters of the poster](funfair.md#the-four-quarters-of-the-poster) | Suzon, in Last Bolt |
+
+### [The companions](companions.md)
+
+| Quest | Who gives it |
+|---|---|
+| [The stairs](companions.md#the-stairs) | Iris, while she follows you |
+| [The first receipt](companions.md#the-first-receipt) | Sidonie, while she follows you |
+| [Tick, tick, tick](companions.md#tick-tick-tick) | Blandine, while she follows you |
+| [Late](companions.md#late) | Filing Unit 9, while he follows you |

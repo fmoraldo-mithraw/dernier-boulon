@@ -42,6 +42,7 @@ TENTATIVE D'ACCES NON AUTORISEE. LE TECHNICIEN DE SERVICE A ETE PREVENU. LE TECH
 = menu
 BIENVENUE, TECHNICIEN BRUNO. VOUS ETES CONNECTE DEPUIS 4 112 JOURS SANS INTERRUPTION. QUE SOUHAITEZ-VOUS FAIRE ? | WELCOME, TECHNICIAN BRUNO. YOU HAVE BEEN LOGGED IN FOR 4,112 DAYS WITHOUT INTERRUPTION. WHAT WOULD YOU LIKE TO DO?
 - sites {} [Consulter la liste des sites.] | [View the list of sites.]
+- claire {&AMIRIS=1} [Registre : chercher "Delmas, Claire".] | [Register: search for "Delmas, Claire."]
 - courrier {} [Lire le courrier du siège.] | [Read the mail from Headquarters.]
 - valid {$PROG<12} [Voir ce qu'il faut pour arrêter le programme.] | [See what it takes to stop the Program.]
 - stop {$PROG<12; &TECH>=1; &CODE>=1; &SALLE>=1} [Arrêter le programme.] | [Stop the Program.]
@@ -129,3 +130,8 @@ Tu débranches les vingt casques l'un après l'autre, avec un petit clic à chaq
 Au troisième casque, tu tires trop fort et la prise claque. Une opératrice se retourne, te regarde de haut en bas, puis rebranche elle-même les trois casques. "Le ménage, c'est le jeudi", dit-elle à voix basse. Elle note tout de même ton passage dans son carnet. | At the third headset you pull too hard, and the plug snaps. An operator turns around, looks you up and down, and plugs all three headsets back in herself. "Cleaning day is Thursday," she whispers. She writes you down in her notebook all the same.
 - valid {} [Retourner à la console.] | [Back to the console.]
 - . {} [Partir.] | [Leave.]
++ mort,vide
+- claire {&AMIRIS=1} [Registre : chercher "Delmas, Claire".] | [Register: search for "Delmas, Claire."]
+= claire {&AMIRIS:=2; xp 200; area $A_BE}
+DELMAS, CLAIRE. DECES : CHUTE, ESCALIER. TAMPON : A. DELMAS. NOTE MANUSCRITE, NUMERISEE : "Bonne-Entente. Le plus tranquille." FICHE SUIVANTE, TROIS SEMAINES PLUS TARD : CLOTURE DE BONNE-ENTENTE. TAMPON : A. DELMAS. | DELMAS, CLAIRE. DECEASED: FALL, STAIRS. STAMP: A. DELMAS. HANDWRITTEN NOTE, SCANNED: "Harmony. The quietest." NEXT RECORD, THREE WEEKS LATER: CLOSING OF HARMONY. STAMP: A. DELMAS.
+- . {} [Eteindre l'écran.] | [Turn off the screen.]

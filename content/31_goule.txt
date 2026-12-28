@@ -223,6 +223,24 @@ Il grave toute la nuit, l'oreille collée au pavillon. Au matin, il te tend un d
 La presse saute, et le cuivre fondu passe entre vous deux. Hubert regarde le plafond, où le disque est planté. "Il est raté", dit-il. "Mais la forme est jolie. On réessaiera demain." | The press jumps, and the molten copper goes right between the two of you. Hubert looks up at the ceiling, where the disk is embedded. "It's ruined," he says. "Nice shape, though. We'll try again tomorrow."
 - . {iq 0} [Compter tes doigts.] | [Count your fingers.]
 
++ accueil,retour,fini
+- regul {&AMIBLA=3} Vous sauriez brancher une montre sur un coeur ? | Could you connect a watch to a heart?
+- regul_achat {&AMIBLA=2; c>=500; caps -500} Il me faut une montre qui ne se trompe jamais. J'en donne 500 $. | I need a watch that's never wrong. I'll give $500 for it.
+- regul_pret {&AMIBLA=4; x((game_time / 864000) > &BLAAMI)} Mon régulateur, il est prêt ? | Is my regulator ready?
+= regul_achat {&AMIBLA:=3}
+Il fouille dans une caisse, puis dans une autre, et il en sort une montre d'homme enveloppée dans un torchon. "Je la gardais pour le jour où je serais en retard quelque part." Il la regarde encore un peu. "Remarquez, je n'ai jamais été attendu." | He rummages through one crate, then another, and pulls out a man's watch wrapped in a dishcloth. "I was keeping it for the day I'd be late for something." He looks at it a while longer. "Mind you, nobody's ever been expecting me."
+- regul {iq 0} Et vous sauriez la brancher sur un coeur ? | And could you connect it to a heart?
+- . {iq 0} Merci, Hubert. | Thank you, Hubert.
+= regul
+"Un coeur, c'est une pompe. Trois cents pompes, que j'en ai réparé, et pas une ne m'a dit merci. Celle-là, au moins, elle pourra." Il ouvre la montre avec l'ongle qui lui reste. "Il me faut une petite cellule à énergie. Une neuve. Je ne vais pas mettre une pile de radio dans une jeune fille." | "A heart is a pump. I've fixed three hundred pumps, and not one of them ever said thank you. This one could, at least." He opens the watch with the one fingernail he has left. "I need a small energy cell. A fresh one. I'm not putting a radio battery in a young lady."
+- regul_ok {i38>=1; take 38 1} En voilà une. | Here's one.
+- . {iq 0} Je vous trouve ça. | I'll find you one.
+= regul_ok {&AMIBLA:=4; x&BLAAMI:=today; xp 150}
+"Revenez demain. Cette nuit, je vais la faire battre à côté de la pompe de la cour. Si les deux tiennent jusqu'au matin, c'est bon." Il hésite. "Dites-lui que je me suis lavé les mains." | "Come back tomorrow. Tonight I'm going to let it beat next to the pump in the yard. If they both make it to morning, it's good." He hesitates. "Tell her I washed my hands."
+- . {iq 0} A demain, Hubert. | See you tomorrow, Hubert.
+= regul_pret {&AMIBLA:=5; xp 200}
+Il te le donne dans un petit sac en tissu, encore tiède. "La pompe s'est arrêtée à quatre heures. Lui, non." Il a gravé quelque chose derrière, tout petit. Ce n'est pas son nom. C'est : "En cas de panne, venir me voir." | He gives it to you in a little cloth bag, still warm. "The pump stopped at four o'clock. This didn't." He's engraved something on the back, very small. It isn't his name. It says: "In case of breakdown, come and see me."
+- . {iq 0} Elle viendra vous dire merci. | She'll come and say thank you.
 @ BOTICKE | Monsieur Quarante-Quatre | Mister Forty-Four | Après vous, je vous en prie ! | After you, I insist! | town | Monsieur 44 | Mister 44
 ! Une goule qui se tient très droite, avec un chapeau et un ticket encadré qui porte le numéro 44. | A ghoul with very good posture, a hat, and a framed ticket: "No. 44".
 * lit {$LITS=2}
@@ -234,6 +252,7 @@ La presse saute, et le cuivre fondu passe entre vous deux. Hubert regarde le pla
 Bonjour. Ne me dites pas votre nom, je vous prie, parce que je m'attache aux gens. Moi, ici, on m'appelle Monsieur Quarante-Quatre. C'est à cause de mon ticket. | Good day. Don't tell me your name, please, because I get attached to people. Around here they call me Mister Forty-Four. It's because of my ticket.
 = retour
 Après vous. ... Non, non, vraiment, après vous. J'ai l'habitude, et puis je ne suis pas pressé. | After you. ... No, no, really, after you. I'm used to it, and besides, I'm in no hurry.
+? {&AMIBLA>=6} Il doit être... Non, je ne sais plus. C'est très reposant. Tous les soirs, à neuf heures, je fais le geste de remonter ma montre, et je me dis que quelqu'un, quelque part, fait le même. Est-ce qu'elle retarde ? | It must be... No, I don't know anymore. It's very restful. Every evening, at nine, I go through the motions of winding my watch, and I tell myself that somebody, somewhere, is doing the same. Does it run slow?
 ? {$LITS=7} J'ai un lit, maintenant, à Bonne-Entente. J'ai laissé passer tout le monde, et à la fin, il en restait encore un. Je me suis couché tout habillé. J'ai peur qu'on se soit trompé et qu'il faille me relever très vite. | I have a bed now, in Harmony. I let everybody else go first, and at the end there was still one left. I lay down fully dressed. I'm afraid somebody's made a mistake, and that I'll have to get up again very quickly.
 % Je vous en prie, continuez. C'est toujours votre tour. | Please, do go on. It's still your turn.
 + accueil,retour
@@ -300,3 +319,12 @@ J'allais acheter du lait. J'avais laissé la radio allumée pour le chien, parce
 = douceur2
 "Encore de moi..." Il hoche la tête si longtemps que quelque chose en tombe, et il le ramasse sans y penser. "Alors elle leur avait raconté. Elle avait l'air de quelqu'un de bien. Merci, vraiment. Et maintenant, après vous, je vous en prie." | "Still about me..." He nods for so long that something falls off, and he picks it up without thinking. "Then she did tell them. She looked like a decent person. Thank you, truly. And now, after you, please."
 - retour {iq 0} [Passer devant lui.] | [Go first.]
++ accueil,retour,lit,vrai,doux
+- montre {&AMIBLA=2} Vous auriez l'heure, monsieur ? | Would you have the time, sir?
+= montre
+"Vous êtes venu<^e> me le demander à la minute pile, plus quarante secondes." Il l'a dit sans regarder. Il sort une montre en argent, et l'aiguille lui donne raison. "Elle n'a pas pris une seconde de retard depuis 1961. C'était à mon père. Moi, en revanche, j'ai pris cent soixante-quatre ans." | "You've come to ask me on the minute, plus forty seconds." He said it without looking. He takes out a silver watch, and the hand agrees with him. "It hasn't lost a second since 1961. It was my father's. I, on the other hand, have lost a hundred and sixty-four years."
+- montre2 {} Quelqu'un en aurait besoin. Pour vivre. | Somebody needs it. To live.
+- . {} Merci, monsieur. | Thank you, sir.
+= montre2 {&AMIBLA:=3; xp 200; karma 5}
+"Une dame ?" Tu dis oui. Il détache la chaîne, il souffle sur le verre, et il te la met dans la main sans hésiter une seule seconde, ce qui se remarque. "Alors, après elle", dit-il. "Il faut la remonter le soir. C'est un moment très agréable. On a l'impression que quelqu'un vous attend." | "A lady?" You say yes. He unhooks the chain, breathes on the glass, and puts it in your hand without a second's hesitation, which is noticeable. "Then, after her," he says. "It has to be wound in the evening. It's a very pleasant moment. You feel as if somebody were waiting for you."
+- . {iq 0} Je le lui dirai. | I'll tell her.

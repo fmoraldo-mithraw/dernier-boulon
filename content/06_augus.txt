@@ -33,11 +33,11 @@ Il tamponne, puis il garde le tampon en l'air. "En cinquante ans, je n'ai jamais
 - insp_lire {&INSPEC=1} Relisez-moi ce que doit savoir un inspecteur. | Read me again what an inspector has to know.
 - insp_bilan {&INSPEC=1; &INSPAU=1; &INSBRU=1; &INSCOR=1} L'inspection est terminée. | The inspection is over.
 - insp_rate {&INSPEC=1; &INSERR>=2} Je crois qu'on m'a reconnu<^e>. | I think they saw through me.
-- tampons {x((global_var($IRIS) == 1 and &PARENT == 1) or (&ACCRE == 1 and &LETTRE == 0 and &ORDREC >= 1) or (&SUTAMP == 1 and &RECLAM == 1 and &TAMPON == 0) or global_var($DIVORCE) == 1 or (global_var($PLAN) == 3 and global_var($BOS) == 1 and &SITEOR == 0))} Vous avez bien un tampon officiel, ici ? | You do have an official stamp here, don't you?
+- tampons {x((global_var($IRIS) == 1 and &PARENT == 1) or (&ACCRE == 1 and &LETTRE == 0 and &ORDREC >= 1) or (&SUTAMP == 1 and &RECLAM == 1 and &TAMPON == 0) or global_var($DIVORCE) == 1 or (global_var($PLAN) == 3 and global_var($BOS) == 1 and &SITEOR == 0) or &AMIRIS == 1)} Vous avez bien un tampon officiel, ici ? | You do have an official stamp here, don't you?
 + accueil
-- comite {} Il y a un comité d'éthique, dans cet abri ? | There's an ethics committee in this Vault?
+- comite {&INSPEC!=1} Il y a un comité d'éthique, dans cet abri ? | There's an ethics committee in this Vault?
 + retour
-- comite {} A quoi sert votre comité d'éthique, au juste ? | What is your ethics committee for, exactly?
+- comite {&INSPEC!=1} A quoi sert votre comité d'éthique, au juste ? | What is your ethics committee for, exactly?
 + accueil,retour
 - reacteur {&BANAB=1; &TECH=0; $PROG<12} Plus personne ne me parle, dans cet abri. Il me faudrait le réacteur en veille. | Nobody in this Vault will talk to me anymore. I need the reactor on standby.
 - demande {$LOG=0} En délibérant tout seul, vous n'avez jamais eu un doute sur un dossier ? | Deliberating all alone, have you never had doubts about a case?
@@ -45,7 +45,7 @@ Il tamponne, puis il garde le tampon en l'air. "En cinquante ans, je n'ai jamais
 - rappel {$LOG=1} Où se trouve Bonne-Entente, déjà ? | Where is Harmony, again?
 - cle {$DOSSIER=1; i%CLE=0; i%DOSSIER=0} Il paraît que vous avez la clé de l'armoire des archives. | I hear you have the key to the cabinet in the archives.
 - iris {$IRIS>=1; $IRIS!=4; $IRIS!=7; &PARENT=0} Vous vous appelez Delmas. Vous êtes parent avec Iris ? | Your name's Delmas. Are you related to Iris?
-- nouvelles {$IRIS>=1; $IRIS!=7; &PARENT=1; x(global_var($PLAN) != 3)} Vous avez des nouvelles d'Iris ? | Have you had any news of Iris?
+- nouvelles {&AMIRIS!=1; $IRIS>=1; $IRIS!=7; &PARENT=1; x(global_var($PLAN) != 3)} Vous avez des nouvelles d'Iris ? | Have you had any news of Iris?
 - iris_morte {$IRIS=7; fresh 23} J'ai une mauvaise nouvelle. Iris est morte. | I have bad news. Iris is dead.
 - audience {&ACCES=1; $PROG<11; x(not (global_var($PLAN) == 2 or global_var($BOS) == 3 or global_var($BOS) == 8 or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19 or map_var(4) >= 1))} Je voudrais une audience avec la dirigeante. | I'd like an audience with the Overseer.
 - . {} Portez-vous bien, Auguste. | Take care of yourself, Auguste.
@@ -102,6 +102,7 @@ C'est ma petite-fille. Elle passe ses journées à écouter des inconnus, et ell
 - . {} Au revoir, Auguste. | Goodbye, Auguste.
 = nouvelles
 Elle est passée me voir hier, et elle n'a presque rien dit, ce qui ne lui ressemble pas. Elle regardait la porte. Si vous avez un moyen de la faire sortir d'ici, faites-le vite, avant qu'elle ne s'habitue. Le comité d'éthique n'a toujours aucune objection. | She came to see me yesterday, and she hardly said a word, which isn't like her. She kept looking at the door. If you have a way of getting her out of here, do it soon, before she gets used to it. The Ethics Committee still has no objection.
+? {&IRMERE=1} Elle m'a écrit. Une seule ligne : "J'ai lu la page deux." Et en dessous, elle a dessiné une chèvre. Je la regarde depuis ce matin. Je ne sais pas si c'est un pardon ou une preuve. Je l'ai mise dans ma poche, et pas aux archives. | She wrote to me. A single line: "I've read page two." And underneath, she drew a goat. I've been looking at it since this morning. I don't know if it's forgiveness or evidence. I put it in my pocket, not in the archives.
 ? {$IRIS=2} Officiellement, elle est morte d'une chute dans l'escalier, et comme l'abri n'a pas d'escalier, personne n'ira vérifier. Elle doit vous attendre avec ses affaires. Ne la faites pas patienter pour un vieux monsieur, elle a déjà bien assez attendu. | Officially she died falling down the stairs, and since the Vault has no stairs, nobody will go and check. She must be waiting for you with her things. Don't keep her waiting for an old man, she's waited long enough.
 ? {$IRIS=3} Pour une morte, je la trouve en pleine forme. Je la croise plus souvent dans le couloir depuis qu'elle est décédée, et elle a pris des couleurs. Avant, elle venait me voir une fois par mois, et elle repartait avant que j'aie retrouvé mes lunettes. Veillez bien sur elle, là-haut. | For a dead woman, she looks very well. I see more of her in the corridor since she passed away, and she's got some color in her cheeks. She used to visit once a month, and she'd be gone before I'd found my glasses. Look after her, up there.
 ? {$IRIS=4} Elle est morte, ici, dans l'abri. Et cette fois, ce n'est pas seulement une ligne dans un registre : on me l'a montrée. Je vous en prie, parlons d'autre chose. | She's dead, here, in the Vault. And this time it isn't just a line in a register: they showed me. Please, let's talk about something else.
@@ -135,10 +136,10 @@ Depuis que j'ai voté contre, j'y ai pris goût. Le comité d'éthique siège ma
 - bilan_ok {$BILAN=1; i%RAPV>=1; i%RAPP>=1; take %RAPV 1; take %RAPP 1} Voilà les deux rapports qui vous manquaient. | Here are the two reports you were missing.
 - bilan_tard {$BILAN=2; i%BILAN>=1; $PROG>=12; take %BILAN 1; $BILAN:=5} Votre bilan n'a servi à rien. Je vous le rends. | Your findings were no use at all. You can have them back.
 - audience {&ACCES=1; $PROG<11; x(not (global_var($PLAN) == 2 or global_var($BOS) == 3 or global_var($BOS) == 8 or map_var(4) >= 1))} Je voudrais une audience avec la dirigeante. | I'd like an audience with the Overseer.
-- tampons {x((global_var($IRIS) == 1 and &PARENT == 1) or (&ACCRE == 1 and &LETTRE == 0 and &ORDREC >= 1) or (&SUTAMP == 1 and &RECLAM == 1 and &TAMPON == 0) or global_var($DIVORCE) == 1 or (global_var($PLAN) == 3 and global_var($BOS) == 1 and &SITEOR == 0))} Vous avez toujours votre tampon officiel ? | Do you still have your official stamp?
+- tampons {x((global_var($IRIS) == 1 and &PARENT == 1) or (&ACCRE == 1 and &LETTRE == 0 and &ORDREC >= 1) or (&SUTAMP == 1 and &RECLAM == 1 and &TAMPON == 0) or global_var($DIVORCE) == 1 or (global_var($PLAN) == 3 and global_var($BOS) == 1 and &SITEOR == 0) or &AMIRIS == 1)} Vous avez toujours votre tampon officiel ? | Do you still have your official stamp?
 - cle {$DOSSIER=1; i%CLE=0; i%DOSSIER=0} J'aurais besoin de la clé de l'armoire des archives. | I need the key to the cabinet in the archives.
 - iris {$IRIS>=1; $IRIS!=4; $IRIS!=7; &PARENT=0} Vous vous appelez Delmas. Vous êtes parent avec Iris ? | Your name's Delmas. Are you related to Iris?
-- nouvelles {$IRIS>=1; $IRIS!=7; &PARENT=1; x(global_var($PLAN) != 3)} Vous avez des nouvelles d'Iris ? | Have you had any news of Iris?
+- nouvelles {&AMIRIS!=1; $IRIS>=1; $IRIS!=7; &PARENT=1; x(global_var($PLAN) != 3)} Vous avez des nouvelles d'Iris ? | Have you had any news of Iris?
 - iris_morte {$IRIS=7; fresh 23} J'ai une mauvaise nouvelle. Iris est morte. | I have bad news. Iris is dead.
 - . {} Continuez comme ça, Auguste. | Keep it up, Auguste.
 = seul
@@ -146,7 +147,7 @@ Ces messieurs en armure ont tout emballé et tout étiqueté. Comme je dormais d
 - delmas {&DELMAS=1; &FINALE>=1; &AUGDEL=0} J'ai lu une note, en bas. Signée E. Delmas, archiviste en chef. | I read a note, down there. Signed E. Delmas, head archivist.
 - enveloppe {&ECFINA=1; &FINALE=0; &COLIS=0} Le siège a répondu. J'ai reçu une enveloppe. | Headquarters has answered. I got an envelope.
 - iris {$IRIS>=1; $IRIS!=4; $IRIS!=7; &PARENT=0} Vous vous appelez Delmas. Vous êtes parent avec Iris ? | Your name's Delmas. Are you related to Iris?
-- nouvelles {$IRIS>=1; $IRIS!=7; &PARENT=1; x(global_var($PLAN) != 3)} Vous avez des nouvelles d'Iris ? | Have you had any news of Iris?
+- nouvelles {&AMIRIS!=1; $IRIS>=1; $IRIS!=7; &PARENT=1; x(global_var($PLAN) != 3)} Vous avez des nouvelles d'Iris ? | Have you had any news of Iris?
 - iris_morte {$IRIS=7; fresh 23} J'ai une mauvaise nouvelle. Iris est morte. | I have bad news. Iris is dead.
 - donne {i%LOG>=1; $LOG<3} J'ai trouvé le journal de l'observateur de Bonne-Entente. | I've found the observer's log from Harmony.
 - bilan_ok {$BILAN=1; i%RAPV>=1; i%RAPP>=1; take %RAPV 1; take %RAPP 1} Voilà les deux rapports qui vous manquaient. | Here are the two reports you were missing.
@@ -243,7 +244,15 @@ J'étais amoureux d'une fille de la salle d'écoute. Elle suivait le canal de De
 Bien sûr, il est là, dans son étui. Je le sors tous les dimanches, parce que l'encre sèche quand on ne s'en sert pas. Vous auriez quelque chose à me faire tamponner ? Je prends n'importe quoi. Même une bonne cause, pour changer. | Of course, it's right here in its case. I take it out every Sunday, because the ink dries up when it isn't used. Would you have something for me to stamp? I'll take anything. Even a good cause, for a change.
 = tampons2
 Le tampon est encore humide. Il y a autre chose à tamponner ? | The stamp is still wet. Is there anything else to stamp?
+= claire
+Il range le tampon dans son étui, et il n'arrive pas à fermer l'étui. "Elle étouffait, comme la petite. Alors j'ai écrit 'escalier', et je l'ai envoyée dans le village le plus tranquille de ma liste. Soixante habitants, aucun incident. Elle devait revenir chercher Iris au printemps. Trois semaines plus tard, on m'a apporté un formulaire. Clôture d'un site. Le nom du village était page deux." | He puts the stamp back in its case, and can't get the case to close. "She was suffocating, like the little one. So I wrote 'stairs,' and I sent her to the quietest village on my list. Sixty people, no incidents. She was supposed to come back for Iris in the spring. Three weeks later they brought me a form. Closing of a site. The name of the village was on page two."
+- claire2 {} Et vous n'avez pas tourné la page. | And you didn't turn the page.
+- claire2 {} Bonne-Entente... | Harmony...
+= claire2 {&AMIRIS:=2; xp 200; area $A_BE}
+"J'ai coché 'sans objection'. Je la coche toujours. J'ai lu la page deux le soir, en la classant." Il pose les mains à plat sur la table. "Ensuite, je suis allé lire une histoire à Iris. Ne lui dites rien. Ou dites-lui tout. Je n'ai jamais su laquelle de ces deux cases était la bonne." | "I checked 'no objection.' I always check it. I read page two that evening, as I was filing it." He lays his hands flat on the table. "Then I went and read Iris a story. Don't tell her anything. Or tell her everything. I've never known which of those two boxes was the right one."
+- . {iq 0} Je vais à Bonne-Entente. | I'm going to Harmony.
 + tampons,tampons2
+- claire {&AMIRIS=1} Vous avez tamponné un autre escalier, il y a vingt-quatre ans. Claire Delmas. | You stamped another staircase, twenty-four years ago. Claire Delmas.
 - ordre {$PLAN=3; $BOS=1; &SITEOR=0} Pouvez-vous rédiger un ordre de la Confrérie ? Un ordre absurde. | Could you draw up a Brotherhood order? An absurd one.
 - mission {&PARENT=1; $IRIS=1} Votre petite-fille veut sortir, et il suffirait d'un tampon. | Your granddaughter wants to leave, and one stamp would do it.
 - lettre {&ACCRE=1; &LETTRE=0; &ORDREC>=1} Vous sauriez fabriquer une lettre du siège de la Confrérie ? | Would you know how to make up a letter from Brotherhood headquarters?
