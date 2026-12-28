@@ -7,6 +7,8 @@ Tout le mod est décrit en **texte** (C# et fichiers de dialogue). Les fichiers 
 (`.map`, `.int`, `.pro`) sont fabriqués par le code de [SHELTER](https://github.com/fmoraldo-mithraw/SHELTER-Editor) :
 on ne les range pas dans git.
 
+Coincé dans une quête ? **[Le wiki des quêtes](wiki/README.md)** : les 65 quêtes, étape par étape, avec une image de chaque personne et de chaque objet à cliquer.
+
 ## Installer
 
 [Dernier-Boulon-alpha-1.exe](https://github.com/fmoraldo-mithraw/dernier-boulon/releases/tag/alpha-1) (Windows 10 ou 11) trouve Fallout 2, vérifie que le

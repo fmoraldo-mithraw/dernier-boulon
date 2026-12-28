@@ -1,0 +1,112 @@
+# Neuf-Cents
+
+[Accueil du wiki](README.md)
+
+<!-- Page fabriquee par wiki/outils/wiki.py : modifier wiki/outils/quetes.py -->
+
+La ville des goules. La pétition de Basile l'indique, entre autres.
+
+- [La pétition](#la-pétition)
+- [Qui répare la pompe ?](#qui-répare-la-pompe-)
+- [La dame au chapeau vert](#la-dame-au-chapeau-vert)
+- [Quarante-trois lits](#quarante-trois-lits)
+- [Le divorce](#le-divorce)
+
+## La pétition
+
+> *Porte la pétition de la vallée aux goules de Neuf-Cents.*
+
+**Qui la donne :** Basile.
+
+<table>
+<tr><td width="250" valign="top"><img src="images/BOBASIL.jpg" width="230" alt="Basile, le maire"><br><sub>Basile, le maire</sub><br></td><td valign="top"><b>1.</b> « C'est quoi, cette feuille couverte de croix ? », puis « Donne, je vais la leur porter. »</td></tr>
+<tr><td width="250" valign="top"><img src="images/BODOLOR.jpg" width="230" alt="Dolorès, mairesse de Neuf-Cents"><br><sub>Dolorès, mairesse de Neuf-Cents</sub><br></td><td valign="top"><b>2.</b> Lis-la à Dolorès, la mairesse.</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOBASIL.jpg" width="230" alt="Basile, le maire"><br><sub>Basile, le maire</sub><br></td><td valign="top"><b>3.</b> Reviens voir Basile.</td></tr>
+</table>
+
+| Comment finir | Ce que tu gagnes |
+|---|---|
+| Pousser Hubert à la grève des pompes : « Toute la vallée est en train de signer pour vous chasser. » | 300 + 900 XP, karma +20 |
+| Rapporter la réponse des goules | 200 + 600 XP, karma +15 |
+| Prendre 200 $ et mentir à Basile | 300 XP, karma -20 |
+
+[Haut de la page](#neuf-cents)
+
+## Qui répare la pompe ?
+
+> *Dis à Firmin qui a réparé la pompe de Dernier Boulon.*
+
+**Qui la donne :** Hubert, réparateur.
+
+<table>
+<tr><td width="250" valign="top"><img src="images/BOHUBER.jpg" width="230" alt="Hubert, réparateur"><br><sub>Hubert, réparateur</sub><br></td><td valign="top"><b>1.</b> « Et si quelqu'un leur disait la vérité ? »</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOFIRMI.jpg" width="230" alt="Firmin, le marchand"><br><sub>Firmin, le marchand</sub><br></td><td valign="top"><b>2.</b> Dis-le à Firmin : « Ce n'est pas un cousin. C'est une goule : Hubert, de Neuf-Cents. »</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOHUBER.jpg" width="230" alt="Hubert, réparateur"><br><sub>Hubert, réparateur</sub><br></td><td valign="top"><b>3.</b> Reviens voir Hubert.</td></tr>
+</table>
+
+| Comment finir | Ce que tu gagnes |
+|---|---|
+| La vérité est dite | 100 $, une boîte à outils, 700 XP, karma +10 |
+
+[Haut de la page](#neuf-cents)
+
+## La dame au chapeau vert
+
+> *Découvre si la dame au chapeau vert s'est souvenue du numéro 44.*
+
+**Qui la donne :** Monsieur Quarante-Quatre.
+
+<table>
+<tr><td width="250" valign="top"><img src="images/BOTICKE.jpg" width="230" alt="Monsieur Quarante-Quatre"><br><sub>Monsieur Quarante-Quatre</sub><br></td><td valign="top"><b>1.</b> Il voudrait savoir si la dame du numéro 43 s'est souvenue de lui.</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOVASSE.jpg" width="230" alt="La dirigeante Vasseur"><br><sub>La dirigeante Vasseur</sub><br><img src="images/BOBLAIS.jpg" width="230" alt="Blaise, une goule"><br><sub>Blaise, une goule</sub><br></td><td valign="top"><b>2.</b> Demande à Vasseur, dans l'abri : « En 2077, une Vasseur est entrée ici avec un chapeau vert. », ou à Blaise, aux Rivets.</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOTICKE.jpg" width="230" alt="Monsieur Quarante-Quatre"><br><sub>Monsieur Quarante-Quatre</sub><br></td><td valign="top"><b>3.</b> Rapporte la réponse.</td></tr>
+</table>
+
+| Comment finir | Ce que tu gagnes |
+|---|---|
+| La lettre, le chapeau gardé, ou un mensonge doux | 400 XP, karma +15 |
+| La vérité de Vasseur | 400 XP |
+
+[Haut de la page](#neuf-cents)
+
+## Quarante-trois lits
+
+> *Soixante goules ont payé leur place à l'Abri 47, en 2077. Trouve-leur quarante-trois lits.*
+
+**Qui la donne :** Dolorès, la mairesse.
+
+<table>
+<tr><td width="250" valign="top"><img src="images/BODOLOR.jpg" width="230" alt="Dolorès, mairesse de Neuf-Cents"><br><sub>Dolorès, mairesse de Neuf-Cents</sub><br></td><td valign="top"><b>1.</b> « Et si de la place se libérait, dans cet abri ? »</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOMOISE.jpg" width="230" alt="Moïse, de Bonne-Entente"><br><sub>Moïse, de Bonne-Entente</sub><br><img src="images/BOVASSE.jpg" width="230" alt="La dirigeante Vasseur"><br><sub>La dirigeante Vasseur</sub><br></td><td valign="top"><b>2.</b> <b>Moïse</b>, à Bonne-Entente, a soixante et un lits vides. <b>Vasseur</b> peut aussi reconnaître les reçus.</td></tr>
+<tr><td width="250" valign="top"><img src="images/BODOLOR.jpg" width="230" alt="Dolorès, mairesse de Neuf-Cents"><br><sub>Dolorès, mairesse de Neuf-Cents</sub><br></td><td valign="top"><b>3.</b> Reviens voir Dolorès.</td></tr>
+</table>
+
+| Comment finir | Ce que tu gagnes |
+|---|---|
+| « Je vous ai trouvé soixante et un lits, à Bonne-Entente. » | 1100 + 300 XP, karma +35 ; les goules déménagent vraiment |
+| Par Vasseur | 900 XP, karma +15 |
+| L'abri est ouvert : les laisser entrer | 900 XP, karma +25 |
+| Leur vendre l'abri une deuxième fois | 600 $, 500 XP, karma -30 |
+
+[Haut de la page](#neuf-cents)
+
+## Le divorce
+
+> *A Neuf-Cents, Hector et Hermine veulent divorcer après cent soixante-quatre ans. Il leur faut un tampon.*
+
+**Qui la donne :** Hector et Hermine.
+
+<table>
+<tr><td width="250" valign="top"><img src="images/BOHECTO.jpg" width="230" alt="Hector, marié depuis 2077"><br><sub>Hector, marié depuis 2077</sub><br><img src="images/BOHERMI.jpg" width="230" alt="Hermine, mariée depuis 2077"><br><sub>Hermine, mariée depuis 2077</sub><br></td><td valign="top"><b>1.</b> Mariés depuis 2077, ils veulent un tampon.</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOAUGUS.jpg" width="230" alt="Auguste Delmas, archiviste"><br><sub>Auguste Delmas, archiviste</sub><br><img src="images/BOMAIRE.jpg" width="230" alt="Fulgence, maire de Providence"><br><sub>Fulgence, maire de Providence</sub><br></td><td valign="top"><b>2.</b> Auguste, dans l'abri : « Deux goules de Neuf-Cents veulent divorcer. » Ou le maire de Providence, qui coupe des rubans.</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOHECTO.jpg" width="230" alt="Hector, marié depuis 2077"><br><sub>Hector, marié depuis 2077</sub><br></td><td valign="top"><b>3.</b> Rapporte-leur le papier ou le ruban.</td></tr>
+</table>
+
+| Comment finir | Ce que tu gagnes |
+|---|---|
+| Le ruban du maire | 600 + 200 XP, karma +10 |
+| Le tampon d'Auguste | 500 XP |
+| Les convaincre de rester (Discours) | 300 XP |
+| « Officiellement, vous êtes morts tous les deux en 2077. Votre mariage est donc terminé. » | 300 XP |
+
+[Haut de la page](#neuf-cents)
