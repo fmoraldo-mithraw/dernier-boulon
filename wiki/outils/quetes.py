@@ -101,7 +101,7 @@ q('685','Le programme Bon Voisin','l\'abri tout entier',[
   ('**Le Protocole 9** (deux premières validations) : tout l\'abri meurt','800 XP, karma -250'),
   ('**Livrer l\'abri à la Confrérie**, ou l\'attaquer avec elle','voir la page du bunker'),
   ('**Voler le Coeur d\'écoute**, demandé par la Confrérie','voir la page du bunker')],
- 'Quelle que soit la fin choisie, l\'histoire continue sept jours plus tard. Joue la suite avant de la lire : [voir la suite, énorme révélation](suite.md).')
+ 'Quelle que soit la fin choisie, l\'histoire continue sept jours plus tard. Voir [Le quatrième bouton](#le-quatrième-bouton), mais joue-le avant de le lire.')
 q('686','La fiole du docteur Corbin','Docteur Corbin (niveau 3)',[
  ('« Vous n\'auriez pas du travail pour moi ? » Il te donne une fiole de Sérénité-7 à verser dans le puits de Dernier Boulon.',['BOCORBI']),
  ('Le puits est à l\'ouest de la ville. À toi de voir.',['puits_boulon','BOBASIL'])],
@@ -166,9 +166,8 @@ q('98','La peinture grise','Bruno (niveau 3)',[
  ('Rapporte ce que tu as trouvé à Bruno.',['BOBRUNO'])],
  [('La poudre grise','200 $, 900 XP, karma -5'),('Le jaune','100 $, 1100 XP, karma +5'),('Refaire le joint pour ne plus jamais repeindre (Réparation, très difficile)','1400 XP, karma +10')])
 
-page('suite','L\'Abri 47-B','Sept jours après la fin du programme, une enveloppe grise apparaît dans ton inventaire. L\'ascenseur de l\'Abri 47 a alors un quatrième bouton.')
-q('90','Le quatrième bouton','le siège de Vault-Tec',[
- ('Dans l\'ascenseur de l\'Abri 47 : « [Le quatrième bouton. Il n\'était pas là hier.] », puis « [Appuyer.] »',['ascenseur']),
+q('90','Le quatrième bouton','une enveloppe grise, sept jours après la fin du programme',[
+ ('**Attention, énorme révélation : joue cette quête avant de lire la suite.** Dans l\'ascenseur de l\'Abri 47 : « [Le quatrième bouton. Il n\'était pas là hier.] », puis « [Appuyer.] »',['ascenseur']),
  ('**Niveau 4.** Le chef de dortoir, la goule qui brille, a la clé. Elle dort dans la chambre du coin, tout au fond à gauche.',['BOCHEFD']),
  ('**Niveau 5.** Au bout du couloir, derrière la vitre brisée, un seul pupitre est allumé. Reprends « Le dernier. Il porte ton nom. » Une mauvaise réponse blesse et bloque jusqu\'au lendemain.',['pupitre']),
  ('**Niveau 6.** Lis le terminal de la salle de pause : il donne le nom de l\'absent. Va ensuite dans la salle vitrée et vote au nom de Paul Vernier : « Contre. » On peut aussi se battre.',['terminal_pause','BOSERVI']),
@@ -179,8 +178,8 @@ q('90','Le quatrième bouton','le siège de Vault-Tec',[
   ('**T\'asseoir** : les quatre sont sauvés','« Comment allez-vous ? » : karma +30 ; « Continuez. » : 2000 $, karma -40 ; 4000 XP'),
   ('**Appeler celui qui tient l\'abri**','les quatre sont sauvés ; impossible après le Protocole 9 ; 3500 XP'),
   ('**Sacrifier un village**','les trois autres vivent ; karma -20 à -50 ; 3000 XP')],'À chaque refus de la cabine, tu peux forcer son panneau en Réparation ou en Science. C\'est difficile.')
-q('447','Classeur 9','un robot, au niveau 5 (devient un compagnon)',[
- ('Sa chenille est coincée dans un tiroir. Dégage-la (Réparation, plus facile avec des outils) ou relance son programme (Science).',['BOCLASS']),
+q('447','Classeur 9','un robot (devient un compagnon)',[
+ ('Il est au niveau 5. Sa chenille est coincée dans un tiroir. Dégage-la (Réparation, plus facile avec des outils) ou relance son programme (Science).',['BOCLASS']),
  ('Propose-lui de partir : il attend sa relève. Auguste peut signer l\'ordre : « Sous cet abri, un robot attend qu\'un archiviste signe sa relève. »',['BOAUGUS']),
  ('Donne-lui l\'ordre : « J\'ai votre ordre de relève. Il est signé par un archiviste. »',['BOCLASS'])],
  [('Avec l\'ordre d\'Auguste','900 XP, karma +10'),('Lui dire que le siège ne répondra plus, après avoir vaincu le Directeur','700 XP'),('Imiter un directeur (Discours, très difficile)','900 XP, karma -5'),('Vider sa mémoire (Science)','700 XP, karma -10'),('Il te suit','500 XP')])

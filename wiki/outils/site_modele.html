@@ -23,7 +23,7 @@ main{padding-block:32px 64px}
 .lieu{margin-bottom:40px}.lieu h2{font-size:26px;color:var(--bleu)}.lieu>p{margin:6px 0 14px;max-width:70ch}
 .liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:12px;padding:0;margin:0;list-style:none}
 .liste a{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:center;height:100%;background:var(--fiche);border:2px solid var(--trait);border-radius:8px;overflow:hidden;color:inherit;text-decoration:none}
-.liste a:hover{border-color:var(--bleu)}.liste img{width:92px;height:86px;object-fit:cover}.liste b{display:block;line-height:1.2}.liste span{font-size:15px;color:#59606b;padding:8px 10px 8px 0}
+.liste a:hover{border-color:var(--bleu)}.liste img{width:92px;height:100%;min-height:86px;object-fit:cover}.liste b{display:block;line-height:1.2}.liste span{font-size:15px;color:#59606b;padding:8px 10px 8px 0}
 .liste .faite{background:#e6edf8;border-color:#9db6dd}.liste .faite b::after{content:" (faite)";font-weight:400;color:var(--bleu)}
 #fiche .haut{background:var(--bleu);color:#fff;border-radius:10px 10px 0 0;padding:22px clamp(16px,3vw,32px)}#fiche h2{font-size:clamp(28px,4vw,40px);color:var(--jaune)}#fiche .haut p{margin:10px 0 0;max-width:70ch}#fiche .haut a{color:#fff}#fiche .haut p:first-child{margin:0 0 12px}
 #fiche .corps{background:var(--fiche);border:2px solid var(--trait);border-top:10px solid var(--jaune);border-radius:0 0 10px 10px;padding:clamp(16px,3vw,32px)}#fiche h3{font-size:22px;color:var(--bleu);margin:34px 0 12px}
@@ -45,7 +45,7 @@ __PORTE__</div></header>
 <script>{
 const P=__DONNEES__;
 const image=n=>`images/${n}.jpg`;
-const $=i=>document.getElementById(i),Q=P.flatMap(p=>p.q.map(q=>({...q,lieu:p}))),V=P.filter(p=>!p.secret),VQ=Q.filter(q=>!q.lieu.secret); // V, VQ : ce que l'accueil, les filtres et la recherche montrent
+const $=i=>document.getElementById(i),Q=P.flatMap(p=>p.q.map(q=>({...q,lieu:p})));
 const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const riche=t=>esc(t).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\[([^\]]+)\]\(#([\w-]+)\)/g,'<a href="#$2">$1</a>').replace(/« /g,'«\u00a0').replace(/ »/g,'\u00a0»');
 const plat=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -54,12 +54,12 @@ let faites=[],lieu='';try{faites=JSON.parse(localStorage.getItem('quetes-faites'
 const garder=()=>{try{localStorage.setItem('quetes-faites',JSON.stringify(faites))}catch{}};
 const index=()=>{
   const m=plat($('cherche').value.trim()).split(/\s+/).filter(Boolean),vu=q=>(!lieu||q.lieu.cle===lieu)&&m.every(x=>q.mots.includes(x));
-  $('lieux').innerHTML=[{cle:'',titre:'Tous les lieux'},...V].map(p=>`<button type="button" data-l="${p.cle}" aria-pressed="${lieu===p.cle}">${esc(p.titre)}</button>`).join('');
-  $('avance').innerHTML=(n=>`<span>${n} quêtes faites sur ${VQ.length}</span><div><i style="width:${100*n/VQ.length}%"></i></div>`)(VQ.filter(q=>faites.includes(q.id)).length);
-  $('tout').innerHTML=V.map(p=>{const l=VQ.filter(q=>q.lieu===p&&vu(q));return l.length?`<section class="lieu"><h2>${esc(p.titre)}</h2><p>${riche(p.intro)}</p><ul class="liste">${l.map(q=>`<li><a href="#${q.id}" class="${faites.includes(q.id)?'faite':''}"><img loading="lazy" src="${image(q.etapes[0].im[0].f)}" alt=""><span><b>${esc(q.titre)}</b>${esc(q.qui)}</span></a></li>`).join('')}</ul></section>`:''}).join('')||'<p>Aucune quête ne correspond. Essaie un nom plus court, ou « Tous les lieux ».</p>';
+  $('lieux').innerHTML=[{cle:'',titre:'Tous les lieux'},...P].map(p=>`<button type="button" data-l="${p.cle}" aria-pressed="${lieu===p.cle}">${esc(p.titre)}</button>`).join('');
+  $('avance').innerHTML=`<span>${faites.length} quêtes faites sur ${Q.length}</span><div><i style="width:${100*faites.length/Q.length}%"></i></div>`;
+  $('tout').innerHTML=P.map(p=>{const l=Q.filter(q=>q.lieu===p&&vu(q));return l.length?`<section class="lieu"><h2>${esc(p.titre)}</h2><p>${riche(p.intro)}</p><ul class="liste">${l.map(q=>`<li><a href="#${q.id}" class="${faites.includes(q.id)?'faite':''}"><img loading="lazy" src="${image(q.etapes[0].im[0].f)}" alt=""><span><b>${esc(q.titre)}</b>${esc(q.qui)}</span></a></li>`).join('')}</ul></section>`:''}).join('')||'<p>Aucune quête ne correspond. Essaie un nom plus court, ou « Tous les lieux ».</p>';
 };
 const fiche=q=>{
-  const L=q.lieu.secret?Q.filter(x=>x.lieu===q.lieu):VQ,n=L.indexOf(q),a=L[n-1],b=L[n+1],f=faites.includes(q.id);
+  const n=Q.indexOf(q),a=Q[n-1],b=Q[n+1],f=faites.includes(q.id);
   $('fiche').innerHTML=`<div class="haut"><p><a href="#index">Toutes les quêtes</a>, ${esc(q.lieu.titre)}</p><h2>${esc(q.titre)}</h2><p>Au Pip-Boy : ${esc(q.pip)}</p><p>Qui la donne : ${esc(q.qui)}.</p></div><div class="corps"><ol>${q.etapes.map(e=>`<li><p>${riche(e.t)}</p><div class="ecrans">${e.im.map(i=>`<figure><img loading="lazy" src="${image(i.f)}" width="460" height="330" alt="${esc(i.n)}, entouré en jaune"><figcaption>${esc(i.n)}</figcaption></figure>`).join('')}</div></li>`).join('')}</ol><h3>Comment la finir</h3><table><thead><tr><th>Ton choix</th><th>Ce que tu gagnes</th></tr></thead><tbody>${q.issues.map(([x,y])=>`<tr><td>${riche(x)}</td><td>${riche(y)}</td></tr>`).join('')}</tbody></table>${q.note?`<p class="avis">${riche(q.note)}</p>`:''}<div class="pied"><button type="button" id="coche">${f?'Marquer comme à faire':'Marquer comme faite'}</button>${a?`<a href="#${a.id}">Précédente : ${esc(a.titre)}</a>`:''}${b?`<a href="#${b.id}">Suivante : ${esc(b.titre)}</a>`:''}</div></div>`;
   $('coche').onclick=()=>{faites=f?faites.filter(x=>x!==q.id):[...faites,q.id];garder();fiche(q)};
 };

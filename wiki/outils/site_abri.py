@@ -20,7 +20,7 @@ def porte():
     s.append('<polygon points="%s" fill="#33404b"/><polygon points="%s" fill="url(#fer)"/>'%(pts(roue(478,206,166)),pts(roue(470,200,166))))
     s.append('<circle cx="470" cy="200" r="118" fill="#6b7a86"/><circle cx="467" cy="197" r="112" fill="#ffd13b"/><circle cx="467" cy="197" r="94" fill="#1d4f9f"/>'+''.join('<circle cx="%.1f" cy="%.1f" r="6" fill="#4d5b67"/>'%(470+130*math.cos(a*math.pi/6),200+130*math.sin(a*math.pi/6)) for a in range(12)))
     s.append('<text x="467" y="233" text-anchor="middle" font-family="Bowlby One,Arial Black,Impact,sans-serif" font-size="98" fill="#ffd13b">47</text></svg>'); return ''.join(s)
-def page(W,P,pip,nom,ancre,secret=()):
+def page(W,P,pip,nom,ancre):
     ids={}
     for p in P:
         for q in p['q']: ids[(p['cle'],ancre(q['titre']))]='q-'+re.sub(r'[^a-z0-9]+','-',__import__('unicodedata').normalize('NFD',q['titre']).encode('ascii','ignore').decode().lower()).strip('-')
@@ -29,7 +29,7 @@ def page(W,P,pip,nom,ancre,secret=()):
             c,_,h=m.group(2).partition('#'); c=c[:-3] or cle
             return '[%s](#%s)'%(m.group(1),ids.get((c,h)) or next(v for (a,b),v in ids.items() if a==c))
         return re.sub(r'\[([^\]]+)\]\(([^)]+)\)',f,t)
-    D=[dict(cle=p['cle'],secret=p['cle'] in secret,titre=p['titre'],intro=lien(p['intro'],p['cle']),q=[dict(id=ids[(p['cle'],ancre(q['titre']))],titre=q['titre'],qui=q['qui'],pip=pip.get(q['num'],'').replace('\\"','"'),note=lien(q['note'],p['cle']),etapes=[dict(t=lien(t,p['cle']),im=[dict(f=i,n=nom(i)) for i in im]) for t,im in q['etapes']],issues=[[lien(a,p['cle']),lien(b,p['cle'])] for a,b in q['issues']]) for q in p['q']]) for p in P]
+    D=[dict(cle=p['cle'],titre=p['titre'],intro=lien(p['intro'],p['cle']),q=[dict(id=ids[(p['cle'],ancre(q['titre']))],titre=q['titre'],qui=q['qui'],pip=pip.get(q['num'],'').replace('\\"','"'),note=lien(q['note'],p['cle']),etapes=[dict(t=lien(t,p['cle']),im=[dict(f=i,n=nom(i)) for i in im]) for t,im in q['etapes']],issues=[[lien(a,p['cle']),lien(b,p['cle'])] for a,b in q['issues']]) for q in p['q']]) for p in P]
     t=open(W+'/outils/site_modele.html',encoding='utf-8').read().replace('__PORTE__',porte()).replace('__DONNEES__',json.dumps(D,ensure_ascii=False,separators=(',',':')).replace('</','<\\/').replace('},{"id"','},\n{"id"')); open(W+'/index.html','w',encoding='utf-8').write(t)
     if '--seul' in sys.argv:   # la meme page, images comprises, en un seul fichier a envoyer ou a publier
         I={i['f']:'data:image/jpeg;base64,'+base64.b64encode(open(W+'/images/'+i['f']+'.jpg','rb').read()).decode() for p in D for q in p['q'] for e in q['etapes'] for i in e['im']}

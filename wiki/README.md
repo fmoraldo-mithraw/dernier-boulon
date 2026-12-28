@@ -50,6 +50,8 @@ Les quêtes du mod, étape par étape, avec une image de chaque personne à qui 
 | [L'inspecteur](abri-47.md#linspecteur) | Auguste (niveau 2) |
 | [L'homme qui compte](abri-47.md#lhomme-qui-compte) | Vasseur (niveau 3) |
 | [La peinture grise](abri-47.md#la-peinture-grise) | Bruno (niveau 3) |
+| [Le quatrième bouton](abri-47.md#le-quatrième-bouton) | une enveloppe grise, sept jours après la fin du programme |
+| [Classeur 9](abri-47.md#classeur-9) | un robot (devient un compagnon) |
 
 ### [Vis-à-Vis et le Zéro](vis-a-vis.md)
 
