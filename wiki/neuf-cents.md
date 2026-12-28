@@ -2,9 +2,9 @@
 
 # Neuf-Cents
 
-[Accueil du wiki](README.md)
+[Accueil du wiki](README.md) · [English version](en/nine-hundred.md)
 
-<!-- Page fabriquee par wiki/outils/wiki.py : modifier wiki/outils/quetes.py -->
+<!-- Page fabriquee par wiki/outils/wiki.py : modifier wiki/outils/quetes.py ou quetes_en.py -->
 
 La ville des goules. La pétition de Basile l'indique, entre autres.
 

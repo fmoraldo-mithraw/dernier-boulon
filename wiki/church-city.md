@@ -2,9 +2,9 @@
 
 # Church-City
 
-[Accueil du wiki](README.md)
+[Accueil du wiki](README.md) · [English version](en/church-city.md)
 
-<!-- Page fabriquee par wiki/outils/wiki.py : modifier wiki/outils/quetes.py -->
+<!-- Page fabriquee par wiki/outils/wiki.py : modifier wiki/outils/quetes.py ou quetes_en.py -->
 
 À l'est. Rosalie, aux Rivets, en parle. Une église, dix fidèles, et une cabine de police bleue.
 

@@ -2,9 +2,9 @@
 
 # Dernier Boulon et les Rivets
 
-[Accueil du wiki](README.md)
+[Accueil du wiki](README.md) · [English version](en/last-bolt.md)
 
-<!-- Page fabriquee par wiki/outils/wiki.py : modifier wiki/outils/quetes.py -->
+<!-- Page fabriquee par wiki/outils/wiki.py : modifier wiki/outils/quetes.py ou quetes_en.py -->
 
 Dernier Boulon est au sud de la Fosse, visible dès le début sur la carte du monde. Les Rivets sont le quartier du bas : on y va à pied, par le bas de la carte.
 

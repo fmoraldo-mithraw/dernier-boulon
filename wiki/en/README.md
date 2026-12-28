@@ -1,0 +1,154 @@
+![The quest wiki](../images/en_bandeau_accueil.png)
+
+# The Last Bolt quest wiki
+
+[Version française](../README.md)
+
+Every quest in the mod, step by step, with a picture of each person to talk to and each object to click (ringed in yellow).
+
+⚠️ **Everything is given away**, endings included.
+
+- The pictures show the towns without their roofs, so you can see inside the houses.
+- “Speech, hard” means a skill roll. If it fails, you can try again the next day.
+- Rewards are the mod's own. A skill or a reputation may open other replies.
+
+## The map
+
+![The mod's towns on the world map, south of the Den](../images/carte_en.jpg)
+
+| Town | From the Den |
+|---|---|
+| [Last Bolt and the Rivets](last-bolt.md) | 2 squares southwest |
+| [Vault 47](vault-47.md) | under Last Bolt |
+| Harmony | 3 squares south |
+| [Nine Hundred](nine-hundred.md) | 4 squares southwest |
+| [The Tollhouse](tollhouse.md) | 4 squares southwest |
+| [Loggerheads and the Zero](loggerheads.md) | 5 squares southwest |
+| [Providence and the Not-Yets](providence.md) | 6 squares south |
+| [Church-City](church-city.md) | 6 squares south |
+| [Tribute and the bunker](bunker.md) | 7 squares south |
+| [The Relay](relay.md) | 10 squares south |
+
+A square on the world map is one square of the grid. Last Bolt shows from the start; the other places appear when somebody tells you about them. A few spots are not on this map: they are yours to find.
+
+## Where to start
+
+1. [The rats in the cellar](last-bolt.md#the-rats-in-the-cellar), then [the hatch in the tunnels](last-bolt.md#the-hatch-in-the-tunnels): the main story starts there.
+2. [The Good Neighbor Program](vault-47.md#the-good-neighbor-program): how to get into the Vault, and the eight ways to decide its fate.
+
+## All the quests, by place
+
+### [Last Bolt and the Rivets](last-bolt.md)
+
+| Quest | Who gives it |
+|---|---|
+| [The rats in the cellar](last-bolt.md#the-rats-in-the-cellar) | Basile, the mayor |
+| [Firmin's son](last-bolt.md#firmins-son) | Firmin, the merchant |
+| [The generator](last-bolt.md#the-generator) | Odile, at the factory |
+| [The stolen parts](last-bolt.md#the-stolen-parts) | Odile, at the factory |
+| [The hatch in the tunnels](last-bolt.md#the-hatch-in-the-tunnels) | Basile |
+| [Ferdinand's remedies](last-bolt.md#ferdinands-remedies) | Nino, or Marcel |
+| [Josette's cough](last-bolt.md#josettes-cough) | Josette, Ferdinand or the infirmary |
+| [Telling Firmin the truth](last-bolt.md#telling-firmin-the-truth) | Iris, while she travels with you |
+| [Anselme's dead](last-bolt.md#anselmes-dead) | Anselme, the gravedigger (Rivets) |
+| [Blaise, the ghoul](last-bolt.md#blaise-the-ghoul) | Simone, his neighbor (Rivets) |
+| [Clovis's bunk](last-bolt.md#cloviss-bunk) | Clovis, in his tent (Rivets) |
+| [Rosalie's water](last-bolt.md#rosalies-water) | Rosalie, at the well (Rivets) |
+
+### [Vault 47](vault-47.md)
+
+| Quest | Who gives it |
+|---|---|
+| [The Good Neighbor Program](vault-47.md#the-good-neighbor-program) | the whole Vault |
+| [Doctor Corbin's vial](vault-47.md#doctor-corbins-vial) | Doctor Corbin (level 3) |
+| [Vasseur's file](vault-47.md#vasseurs-file) | Brandt (level 1) |
+| [Getting Iris out](vault-47.md#getting-iris-out) | Iris Delmas (level 3) |
+| [Why Iris stays](vault-47.md#why-iris-stays) | Iris Delmas |
+| [Paulin's skewers](vault-47.md#paulins-skewers) | Paulin, the cook (level 3) |
+| [The Harmony log](vault-47.md#the-harmony-log) | Auguste, archivist (level 2) |
+| [The four reports](vault-47.md#the-four-reports) | Auguste, after the log |
+| [The doctors' quarrel](vault-47.md#the-doctors-quarrel) | Edmée and Octave (level 3) |
+| [The inspector](vault-47.md#the-inspector) | Auguste (level 2) |
+| [The man who counts](vault-47.md#the-man-who-counts) | Vasseur (level 3) |
+| [The gray paint](vault-47.md#the-gray-paint) | Bruno (level 3) |
+| [The fourth button](vault-47.md#the-fourth-button) | a gray envelope, seven days after the end of the program |
+| [Filing Unit 9](vault-47.md#filing-unit-9) | a robot (becomes a companion) |
+
+### [Loggerheads and the Zero](loggerheads.md)
+
+| Quest | Who gives it |
+|---|---|
+| [The anonymous letters](loggerheads.md#the-anonymous-letters) | Hortense or Célestin |
+| [Zoé and Zéphyrin's breakup](loggerheads.md#zoé-and-zéphyrins-breakup) | Zoé (the Zero) |
+| [Malor's two prisoners](loggerheads.md#malors-two-prisoners) | Malor, slaver (the Zero) |
+| [The fourth boot](loggerheads.md#the-fourth-boot) | Anicet or Léonie |
+| [Seven of us](loggerheads.md#seven-of-us) | Gédéon (the Zero) |
+
+### [Providence and the Not-Yets](providence.md)
+
+| Quest | Who gives it |
+|---|---|
+| [The Manna](providence.md#the-manna) | Sister Felicity |
+| [The sick](providence.md#the-sick) | Lazare, at the edge of Providence |
+| [The mayor's button](providence.md#the-mayors-button) | Fulgence, the mayor |
+| [Becoming somebody](providence.md#becoming-somebody) | Sister Felicity |
+| [Very polite raiders](providence.md#very-polite-raiders) | Fulgence, the mayor |
+| [The crate of sugar](providence.md#the-crate-of-sugar) | Honorine |
+| [The storehouse that never opens](providence.md#the-storehouse-that-never-opens) | Agathe, number 4 (Not-Yets) |
+| [A poor man who is too clean](providence.md#a-poor-man-who-is-too-clean) | Sister Charity (Not-Yets) |
+| [Number 3](providence.md#number-3) | Placide, number 2 (Not-Yets) |
+
+### [The Tollhouse](tollhouse.md)
+
+| Quest | Who gives it |
+|---|---|
+| [Three months' pay](tollhouse.md#three-months-pay) | Captain Prudence |
+| [Colin's first holdup](tollhouse.md#colins-first-holdup) | Colin, apprentice raider |
+| [The man on the post](tollhouse.md#the-man-on-the-post) | Fulbert, tied to the post |
+| [The three signatures](tollhouse.md#the-three-signatures) | Sidonie (becomes a companion) |
+
+### [The Brotherhood bunker and Tribute](bunker.md)
+
+| Quest | Who gives it |
+|---|---|
+| [Getting into the bunker](bunker.md#getting-into-the-bunker) | Gontran, at the door |
+| [The Brotherhood is looking for a Vault](bunker.md#the-brotherhood-is-looking-for-a-vault) | Paladin Durance |
+| [The Doors and the Windows](bunker.md#the-doors-and-the-windows) | Elder Hautmont (level 2) |
+| [Relic 213](bunker.md#relic-213) | Scribe Mélisande (level 2) |
+| [A recruit](bunker.md#a-recruit) | Elder Hautmont |
+| [The sunburn](bunker.md#the-sunburn) | Brother Lambert (level 1) |
+| [The missing patrol](bunker.md#the-missing-patrol) | Elder Hautmont, or Brother Anselin himself |
+| [Relic 214](bunker.md#relic-214) | Scribe Mélisande |
+| [The missing brahmin](bunker.md#the-missing-brahmin) | Onésime, elder of Tribute |
+
+### [The Roadcutters' Relay](relay.md)
+
+| Quest | Who gives it |
+|---|---|
+| [The caravans held up](relay.md#the-caravans-held-up) | Onésime, then Carmin |
+| [The third column](relay.md#the-third-column) | Carmin |
+| [Rémi, page nine](relay.md#rémi-page-nine) | Théobald (Tribute) |
+
+### [Nine Hundred](nine-hundred.md)
+
+| Quest | Who gives it |
+|---|---|
+| [The petition](nine-hundred.md#the-petition) | Basile |
+| [Who fixes the pump?](nine-hundred.md#who-fixes-the-pump) | Hubert, repairman |
+| [The lady in the green hat](nine-hundred.md#the-lady-in-the-green-hat) | Mister Forty-Four |
+| [Forty-three beds](nine-hundred.md#forty-three-beds) | Dolores, the mayor |
+| [The divorce](nine-hundred.md#the-divorce) | Hector and Hermine |
+
+### [Church-City](church-city.md)
+
+| Quest | Who gives it |
+|---|---|
+| [The Box](church-city.md#the-box) | Brother Horace and Sister Clémence |
+| [Site 7](church-city.md#site-7) | Vasseur (Vault 47) |
+| [Blandine's Doctor](church-city.md#blandines-doctor) | Blandine (becomes a companion) |
+
+### [The Funfair](funfair.md)
+
+| Quest | Who gives it |
+|---|---|
+| [The four quarters of the poster](funfair.md#the-four-quarters-of-the-poster) | Suzon, in Last Bolt |

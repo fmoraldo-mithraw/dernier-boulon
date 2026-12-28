@@ -2,9 +2,9 @@
 
 # Le Relais des Coupe-Route
 
-[Accueil du wiki](README.md)
+[Accueil du wiki](README.md) · [English version](en/relay.md)
 
-<!-- Page fabriquee par wiki/outils/wiki.py : modifier wiki/outils/quetes.py -->
+<!-- Page fabriquee par wiki/outils/wiki.py : modifier wiki/outils/quetes.py ou quetes_en.py -->
 
 Loin au sud-est. Onésime, au Tribut, l'indique.
 

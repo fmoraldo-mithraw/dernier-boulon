@@ -2,9 +2,9 @@
 
 # Le bunker de la Confrérie et le Tribut
 
-[Accueil du wiki](README.md)
+[Accueil du wiki](README.md) · [English version](en/bunker.md)
 
-<!-- Page fabriquee par wiki/outils/wiki.py : modifier wiki/outils/quetes.py -->
+<!-- Page fabriquee par wiki/outils/wiki.py : modifier wiki/outils/quetes.py ou quetes_en.py -->
 
 Le Tribut est le village en surface. Le bunker est en dessous. La patrouille en armure, au nord de Dernier Boulon, en indique la place.
 

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """L'habillage « abri » du wiki : wiki/index.html (page web complete, a ouvrir dans un navigateur) et les bandeaux des pages de GitHub. Appele par wiki.py."""
-import base64,json,math,os,re,sys
+import base64,json,math,os,re,sys,unicodedata,carte
 def roue(cx,cy,r,n=12,creux=.86,largeur=.62):
     p=[]
     for k in range(n):
@@ -20,20 +20,20 @@ def porte():
     s.append('<polygon points="%s" fill="#33404b"/><polygon points="%s" fill="url(#fer)"/>'%(pts(roue(478,206,166)),pts(roue(470,200,166))))
     s.append('<circle cx="470" cy="200" r="118" fill="#6b7a86"/><circle cx="467" cy="197" r="112" fill="#ffd13b"/><circle cx="467" cy="197" r="94" fill="#1d4f9f"/>'+''.join('<circle cx="%.1f" cy="%.1f" r="6" fill="#4d5b67"/>'%(470+130*math.cos(a*math.pi/6),200+130*math.sin(a*math.pi/6)) for a in range(12)))
     s.append('<text x="467" y="233" text-anchor="middle" font-family="Bowlby One,Arial Black,Impact,sans-serif" font-size="98" fill="#ffd13b">47</text></svg>'); return ''.join(s)
-def page(W,P,pip,nom,ancre):
-    ids={}
-    for p in P:
-        for q in p['q']: ids[(p['cle'],ancre(q['titre']))]='q-'+re.sub(r'[^a-z0-9]+','-',__import__('unicodedata').normalize('NFD',q['titre']).encode('ascii','ignore').decode().lower()).strip('-')
-    def lien(t,cle):
-        def f(m):
-            c,_,h=m.group(2).partition('#'); c=c[:-3] or cle
-            return '[%s](#%s)'%(m.group(1),ids.get((c,h)) or next(v for (a,b),v in ids.items() if a==c))
-        return re.sub(r'\[([^\]]+)\]\(([^)]+)\)',f,t)
-    D=[dict(cle=p['cle'],titre=p['titre'],intro=lien(p['intro'],p['cle']),q=[dict(id=ids[(p['cle'],ancre(q['titre']))],titre=q['titre'],qui=q['qui'],pip=pip.get(q['num'],'').replace('\\"','"'),note=lien(q['note'],p['cle']),etapes=[dict(t=lien(t,p['cle']),im=[dict(f=i,n=nom(i)) for i in im]) for t,im in q['etapes']],issues=[[lien(a,p['cle']),lien(b,p['cle'])] for a,b in q['issues']]) for q in p['q']]) for p in P]
-    t=open(W+'/outils/site_modele.html',encoding='utf-8').read().replace('__PORTE__',porte()).replace('__DONNEES__',json.dumps(D,ensure_ascii=False,separators=(',',':')).replace('</','<\\/').replace('},{"id"','},\n{"id"')); open(W+'/index.html','w',encoding='utf-8').write(t)
+def plan(r):
+    """La carte cliquable, et la liste des villes avec leur distance depuis la Fosse."""
+    x0,y0,x1,y1=carte.CADRE; b=lambda v:'data-l="%s"'%v['cle'] if v['cle'] else 'data-c="%s"'%v['nom']; v=carte.points(r)
+    return '<div class="scroll"><div class="monde"><img id="monde" width="975" height="1140" alt="%s">'%('La carte du monde, avec les villes du mod au sud de la Fosse','The world map, with the mod\'s towns south of the Den')[r]+''.join('<button type="button" %s aria-label="%s%s" style="left:%.2f%%;top:%.2f%%"></button>'%(b(q),('Voir les quêtes : ','See the quests: ')[r],q['nom'],100*(q['x']-x0)/(x1-x0),100*(q['y']-y0)/(y1-y0)) for q in v if q['x'])+'</div></div><div><h2>%s</h2><ul>'%('Depuis la Fosse','From the Den')[r]+''.join('<li><button type="button" %s>%s</button><span>%s</span></li>'%(b(q),q['liste'],q['ou']) for q in v)+'</ul><p>%s</p></div>'%carte.TEXTE[r]
+def page(W,FR,EN,nom,ancre):
+    """Une seule page pour les deux langues : les identifiants viennent du francais, pour que les cases cochees et les liens survivent au changement de langue."""
+    plat=lambda t:re.sub(r'[^a-z0-9]+','-',unicodedata.normalize('NFD',t).encode('ascii','ignore').decode().lower()).strip('-')
+    ids={ancre(q['titre']):'q-'+plat(q['titre']) for p in FR['P'] for q in p['q']}; lien=lambda t:re.sub(r'\]\(#([^)]+)\)',lambda m:'](#'+ids[m.group(1)]+')',t)
+    def donnees(L): return [dict(cle=p['cle'],titre=p['titre'],intro=lien(p['intro']),q=[dict(id=ids[ancre(z['titre'])],titre=q['titre'],qui=q['qui'],pip=L['pip'].get(q['num'],''),note=lien(q['note']),etapes=[dict(t=lien(t),im=[dict(f=i,n=nom(L,i)) for i in im]) for t,im in q['etapes']],issues=[[lien(a),lien(b)] for a,b in q['issues']]) for q,z in zip(p['q'],f['q'])]) for p,f in zip(L['P'],FR['P'])]
+    D=dict(fr=donnees(FR),en=donnees(EN)); js=lambda v:json.dumps(v,ensure_ascii=False,separators=(',',':')).replace('</','<\\/').replace('},{"id"','},\n{"id"')
+    t=open(W+'/outils/site_modele.html',encoding='utf-8').read().replace('__PORTE__',porte()).replace('__CARTES__',js(dict(fr=plan(0),en=plan(1)))).replace('__DONNEES__',js(D)); open(W+'/index.html','w',encoding='utf-8',newline='\n').write(t)
     if '--seul' in sys.argv:   # la meme page, images comprises, en un seul fichier a envoyer ou a publier
-        I={i['f']:'data:image/jpeg;base64,'+base64.b64encode(open(W+'/images/'+i['f']+'.jpg','rb').read()).decode() for p in D for q in p['q'] for e in q['etapes'] for i in e['im']}
-        open(sys.argv[sys.argv.index('--seul')+1],'w',encoding='utf-8').write(t.replace('const image=n=>`images/${n}.jpg`;','const IMAGES='+json.dumps(I,separators=(',\n',':'))+';\nconst image=n=>IMAGES[n];'))
+        I={f:'data:image/jpeg;base64,'+base64.b64encode(open(W+'/images/'+f+'.jpg','rb').read()).decode() for f in ['carte','carte_en']+sorted({i['f'] for p in D['fr'] for q in p['q'] for e in q['etapes'] for i in e['im']})}
+        open(sys.argv[sys.argv.index('--seul')+1],'w',encoding='utf-8',newline='\n').write(t.replace('const image=n=>`images/${n}.jpg`;','const IMAGES='+json.dumps(I,separators=(',\n',':'))+';\nconst image=n=>IMAGES[n];'))
 def bandeau(f,titre,sous=''):
     from PIL import Image,ImageDraw,ImageFont
     S=2; w,h=1000*S,170*S; im=Image.new('RGB',(w,h),(29,79,159)); d=ImageDraw.Draw(im)
@@ -41,12 +41,12 @@ def bandeau(f,titre,sous=''):
     d.rectangle((0,h-16*S,w,h),fill=(28,36,48))
     for x in range(-20*S,w,44*S): d.polygon([(x,h),(x+16*S,h-16*S),(x+38*S,h-16*S),(x+22*S,h)],fill=(255,209,59))
     c=(w-105*S,72*S); d.polygon([(x+5*S,y+5*S) for x,y in roue(c[0],c[1],96*S)],fill=(20,58,120)); d.polygon(roue(c[0],c[1],96*S),fill=(154,166,174)); d.ellipse((c[0]-66*S,c[1]-66*S,c[0]+66*S,c[1]+66*S),fill=(255,209,59)); d.ellipse((c[0]-54*S,c[1]-54*S,c[0]+54*S,c[1]+54*S),fill=(29,79,159))
-    P=next(p for p in ('/mnt/c/Windows/Fonts/ariblk.ttf','/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf') if os.path.exists(p)); n=ImageFont.truetype(P,50*S); b=d.textbbox((0,0),'47',font=n); d.text((c[0]-(b[0]+b[2])/2,c[1]-(b[1]+b[3])/2),'47',font=n,fill=(255,209,59))
+    P=next(p for p in ('/mnt/c/Windows/Fonts/ariblk.ttf','C:/Windows/Fonts/ariblk.ttf','/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf') if os.path.exists(p)); n=ImageFont.truetype(P,50*S); b=d.textbbox((0,0),'47',font=n); d.text((c[0]-(b[0]+b[2])/2,c[1]-(b[1]+b[3])/2),'47',font=n,fill=(255,209,59))
     z=44*S
     while True:
         t=ImageFont.truetype(P,z)
         if d.textlength(titre,font=t)<w-250*S: break
         z-=2*S
     y=(h-16*S)/2-(z*.72 if not sous else z*.95); d.text((32*S,y),titre,font=t,fill=(255,209,59))
-    if sous: d.text((34*S,y+z*1.4),sous,font=ImageFont.truetype('/mnt/c/Windows/Fonts/arialbd.ttf' if os.path.exists('/mnt/c/Windows/Fonts/arialbd.ttf') else P,20*S),fill=(255,255,255))
+    if sous: d.text((34*S,y+z*1.4),sous,font=ImageFont.truetype(next((q for q in ('/mnt/c/Windows/Fonts/arialbd.ttf','C:/Windows/Fonts/arialbd.ttf') if os.path.exists(q)),P),20*S),fill=(255,255,255))
     im.resize((1000,170),3).save(f,optimize=True)

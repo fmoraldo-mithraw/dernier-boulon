@@ -2,9 +2,9 @@
 
 # L'Abri 47
 
-[Accueil du wiki](README.md)
+[Accueil du wiki](README.md) · [English version](en/vault-47.md)
 
-<!-- Page fabriquee par wiki/outils/wiki.py : modifier wiki/outils/quetes.py -->
+<!-- Page fabriquee par wiki/outils/wiki.py : modifier wiki/outils/quetes.py ou quetes_en.py -->
 
 On y entre par la trappe, au fond des galeries de Dernier Boulon. Le badge et l'ascenseur sont expliqués dans la première quête.
 
@@ -291,7 +291,7 @@ On y entre par la trappe, au fond des galeries de Dernier Boulon. Le badge et l'
 
 <table>
 <tr><td width="250" valign="top"><img src="images/ascenseur.jpg" width="230" alt="L&#x27;ascenseur, niveau 1"><br><sub>L&#x27;ascenseur, niveau 1</sub><br></td><td valign="top"><b>1.</b> <b>Attention, énorme révélation : joue cette quête avant de lire la suite.</b> Dans l'ascenseur de l'Abri 47 : « [Le quatrième bouton. Il n'était pas là hier.] », puis « [Appuyer.] »</td></tr>
-<tr><td width="250" valign="top"><img src="images/BOCHEFD.jpg" width="230" alt="BOCHEFD"><br><sub>BOCHEFD</sub><br></td><td valign="top"><b>2.</b> <b>Niveau 4.</b> Le chef de dortoir, la goule qui brille, a la clé. Elle dort dans la chambre du coin, tout au fond à gauche.</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOCHEFD.jpg" width="230" alt="Le chef de dortoir"><br><sub>Le chef de dortoir</sub><br></td><td valign="top"><b>2.</b> <b>Niveau 4.</b> Le chef de dortoir, la goule qui brille, a la clé. Elle dort dans la chambre du coin, tout au fond à gauche.</td></tr>
 <tr><td width="250" valign="top"><img src="images/pupitre.jpg" width="230" alt="Le pupitre allumé"><br><sub>Le pupitre allumé</sub><br></td><td valign="top"><b>3.</b> <b>Niveau 5.</b> Au bout du couloir, derrière la vitre brisée, un seul pupitre est allumé. Reprends « Le dernier. Il porte ton nom. » Une mauvaise réponse blesse et bloque jusqu'au lendemain.</td></tr>
 <tr><td width="250" valign="top"><img src="images/terminal_pause.jpg" width="230" alt="Le terminal de la salle de pause"><br><sub>Le terminal de la salle de pause</sub><br><img src="images/BOSERVI.jpg" width="230" alt="Le service de recherche"><br><sub>Le service de recherche</sub><br></td><td valign="top"><b>4.</b> <b>Niveau 6.</b> Lis le terminal de la salle de pause : il donne le nom de l'absent. Va ensuite dans la salle vitrée et vote au nom de Paul Vernier : « Contre. » On peut aussi se battre.</td></tr>
 <tr><td width="250" valign="top"><img src="images/BOFIGBA.jpg" width="230" alt="Celui qui fait Basile"><br><sub>Celui qui fait Basile</sub><br></td><td valign="top"><b>5.</b> <b>Niveau 7.</b> Le faux Basile a la clé à la ceinture. Parle-lui, et choisis « [Ne pas répondre.] » Si tu réponds, tout l'étage attaque.</td></tr>

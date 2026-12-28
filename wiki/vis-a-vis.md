@@ -2,9 +2,9 @@
 
 # Vis-à-Vis et le Zéro
 
-[Accueil du wiki](README.md)
+[Accueil du wiki](README.md) · [English version](en/loggerheads.md)
 
-<!-- Page fabriquee par wiki/outils/wiki.py : modifier wiki/outils/quetes.py -->
+<!-- Page fabriquee par wiki/outils/wiki.py : modifier wiki/outils/quetes.py ou quetes_en.py -->
 
 Deux moitiés de village de chaque côté d'une route : les Pairs et les Impairs. Le Zéro est le quartier d'à côté, à droite de la carte.
 

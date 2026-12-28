@@ -2,9 +2,9 @@
 
 # Le Péage
 
-[Accueil du wiki](README.md)
+[Accueil du wiki](README.md) · [English version](en/tollhouse.md)
 
-<!-- Page fabriquee par wiki/outils/wiki.py : modifier wiki/outils/quetes.py -->
+<!-- Page fabriquee par wiki/outils/wiki.py : modifier wiki/outils/quetes.py ou quetes_en.py -->
 
 Les Imprévus, des pillards sous contrat, tiennent la route et donnent des reçus. La console de l'abri, ou une rencontre, révèle l'endroit.
 

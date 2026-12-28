@@ -2,6 +2,8 @@
 
 # Le wiki des quêtes de Dernier Boulon
 
+[English version](en/README.md)
+
 Les quêtes du mod, étape par étape, avec une image de chaque personne à qui parler et de chaque objet à cliquer (entouré en jaune).
 
 ⚠️ **Tout est dévoilé**, y compris les fins.
@@ -9,6 +11,25 @@ Les quêtes du mod, étape par étape, avec une image de chaque personne à qui 
 - Les images montrent la ville sans ses toits, pour voir l'intérieur des maisons.
 - « Discours, difficile » : un jet de compétence. S'il rate, il revient le lendemain.
 - Les gains sont ceux du mod. Une compétence ou une réputation peuvent ouvrir d'autres réponses.
+
+## La carte
+
+![Les villes du mod sur la carte du monde, au sud de la Fosse](images/carte.jpg)
+
+| Ville | Depuis la Fosse |
+|---|---|
+| [Dernier Boulon et les Rivets](dernier-boulon.md) | 2 cases au sud-ouest |
+| [L'Abri 47](abri-47.md) | sous Dernier Boulon |
+| Bonne-Entente | 3 cases au sud |
+| [Neuf-Cents](neuf-cents.md) | 4 cases au sud-ouest |
+| [Le Péage](peage.md) | 4 cases au sud-ouest |
+| [Vis-à-Vis et le Zéro](vis-a-vis.md) | 5 cases au sud-ouest |
+| [Providence et les Pas-Encore](providence.md) | 6 cases au sud |
+| [Church-City](church-city.md) | 6 cases au sud |
+| [Le Tribut et le bunker](bunker.md) | 7 cases au sud |
+| [Le Relais](relais.md) | 10 cases au sud |
+
+Une case de la carte du monde fait un carreau du quadrillage. Dernier Boulon se voit dès le début ; les autres lieux apparaissent quand quelqu'un t'en parle. Quelques endroits ne sont pas sur cette carte : à toi de les trouver.
 
 ## Par où commencer
 
@@ -131,7 +152,3 @@ Les quêtes du mod, étape par étape, avec une image de chaque personne à qui 
 | Quête | Qui la donne |
 |---|---|
 | [Les quatre quarts de l'affiche](kermesse.md#les-quatre-quarts-de-laffiche) | Suzon, à Dernier Boulon |
-
----
-
-*Pages fabriquées par `wiki/outils/wiki.py` depuis `wiki/outils/quetes.py`. Les images viennent des cartes du mod (`wiki/outils/images.py`).*
