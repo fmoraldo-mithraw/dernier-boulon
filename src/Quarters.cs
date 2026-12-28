@@ -216,38 +216,46 @@ public static class Quarters {
  public static MapObject Meeting;
  /// Level 6: the research department (Fabien: the floor of the military base, with its vats, was one that everybody knows). A floor of ours, in the walls of a Vault, that somebody still keeps clean:
  /// the corridor goes round a glass room, where the department has been in a meeting since March 14, 2096. A map of its own, so that a game already begun gets it too.
- public static Town Deep3(){ Kind=null; var t=Ground("FOND3.MAP",149,100,98,new[]{(66,70,3)},new (string,int,int)[0]); foreach(var o in t.M.Objects[0].ToList()) t.M.RemoveObject(o); t.E=0; const string W="vault";
+ public static Town Deep3(){ Kind=null; var t=Ground("LABO47.MAP",149,100,98,new[]{(66,70,3)},new (string,int,int)[0]); foreach(var o in t.M.Objects[0].ToList()) t.M.RemoveObject(o); t.E=0; const string W="oldvault";
   void Tile(int x,int y,int id)=>t.M.Tiles[0][Sq(x,y)]=(uint)id|0x10000;
   for(int y=0;y<200;y+=2) for(int x=0;x<200;x+=2) Tile(x,y,y/2%2==0&&x/2%2==1?71:70);   // rock all round
   t.House(W,66,72,134,126); Wall(t,66,84,134,84,W); Wall(t,66,114,134,114,W); foreach(int x in new[]{88,112}){ Wall(t,x,72,x,84,W); Wall(t,x,114,x,126,W); } Wall(t,120,84,120,114,W); t.House(W,90,90,112,108);
-  // the plates of the corridors, as upstairs, and of the rooms one washes; the brown carpet of the offices is the house's own
-  void Plates(int x0,int y0,int x1,int y1){ for(int y=y0;y<y1;y+=2) for(int x=x0;x<x1;x+=2) Tile(x,y,275+(x/2%4+(y/2%2==0?0:2))%4); }
-  Plates(66,84,134,90); Plates(66,90,90,108); Plates(112,90,134,108); Plates(66,108,134,114); Plates(66,72,88,84); Plates(88,114,112,126); for(int x=64;x<138;x+=2) { Tile(x,126,70); Tile(x,128,70); }
+  // the floor of the other levels (Fabien: the first walls, clean and pale, "juraient trop avec les autres"): brown plates everywhere, a grating at the foot of the back walls
+  for(int y=72;y<126;y+=2) for(int x=66;x<134;x+=2) Tile(x,y,18+(x/2+y/2)%2);
+  foreach(var (gx0,gx1,gy) in new[]{(66,134,72),(66,134,84),(66,134,114),(90,112,90)}) for(int x=gx0;x<gx1;x+=2) Tile(x,gy,x/2%5==2?3352:3351);
+  for(int x=64;x<138;x+=2){ Tile(x,126,70); Tile(x,128,70); }
   foreach(var (x,y) in new[]{(77,84),(100,84),(123,84),(70,114),(100,114),(123,114),(120,98),(112,98)}) t.Door(x,y);
-  foreach(var (x,y) in new[]{(90,96),(90,104),(96,108),(104,108)}) t.Door(x,y,false);
-  // the lift, in its own housing, as upstairs
-  t.CopyBox("V13_ORIG.MAP",1,91,105,99,112,71,91,o=>o.Pid>>24==3||o.Pid==(2<<24|417)||o.Pid==(2<<24|419)||o.Pid==(2<<24|421)||o.Pid==(2<<24|55)); foreach(var o in t.M.Objects[0].Where(o=>o.Pid==(2<<24|421)||o.Pid==(2<<24|55))) DeepLifts.Add(o); int start=H(75,101);
+  foreach(var (x,y) in new[]{(96,108),(104,108),(96,90),(104,90)}) t.Door(x,y,false);
+  // the walls of level 4 are not all alike: crossed panels at the back of the rooms, vents along the corridors
+  void Turn(MapObject o,int id){ T.Db.TryGet(3<<24|id,out var pr); o.Pid=pr.Pid; o.Fid=pr.Fid; } var bare=t.M.Objects[0].Where(o=>o.Pid==(3<<24|666)||o.Pid==(3<<24|670)).ToDictionary(o=>o.Tile,o=>o);
+  foreach(int y in new[]{71,83,89,113,125}) for(int x=65;x<133;x++) if(bare.TryGetValue(H(x,y),out var wide)&&wide.Pid==(3<<24|666)&&bare.TryGetValue(H(x+1,y),out var thin)&&thin.Pid==(3<<24|670)){ int k=(x/2)%(y==71||y==89?6:7); var (w1,w2)=y==125?(666,670):y==71||y==89?(k is 1 or 2?(667,668):k==4?(669,670):(666,670)):k==2?(671,672):k==5?(673,674):(669,670); Turn(wide,w1); Turn(thin,w2); }
+  var side=t.M.Objects[0].Where(o=>o.Pid==(3<<24|687)||o.Pid==(3<<24|685)).ToDictionary(o=>o.Tile,o=>o); foreach(int x in new[]{87,111,119,133}) for(int y=73;y<124;y++) if(y%10==7&&side.TryGetValue(H(x,y),out var one)&&one.Pid==(3<<24|687)&&side.TryGetValue(H(x,y+1),out var two)&&two.Pid==(3<<24|685)){ Turn(one,684); Turn(two,683); }
+  // the rock comes up against the walls in front, as on the other levels
+  for(int x=65;x<=134;x++) t.Put(3,x%2==1?new[]{225,227,229}[(x-65)/2%3]:new[]{226,228,224}[(x-66)/2%3],x,x%2==1?126:127,0,false); for(int y=72;y<=126;y++) t.Put(3,new[]{232,233,230,231}[(y+3)%4],64,y,0,false); t.Put(3,653,64,127,0,false);
+  // the lift, in its own housing: the one of level 4
+  t.CopyBox("VAULT15.MAP",1,93,109,101,116,73,95,o=>o.Pid>>24==3||o.Pid>>24==2); int start=LiftOf(t,0,6,75,100);
   // the operating room. A front wall hides six rows behind it: nothing stands there
-  Many(t,true,(2321,72,73),(592,71,76),(594,79,76),(905,78,72),(619,85,73)); t.S(666,75,77,0,false);
+  Many(t,true,(2321,72,73),(652,71,76),(594,79,76),(800,78,73),(619,85,73)); t.S(666,75,77,0,false);
   // the project office
-  Many(t,true,(554,94,73),(554,97,73),(2320,103,73),(606,99,77)); DeepLogs.Add((t.S(12,109,76),"BOTERMC")); foreach(var (x,y) in new[]{(96,77),(102,77)}) t.S(663,x,y,0,false);
+  Many(t,true,(554,94,73),(554,97,73),(2320,103,73),(610,99,77)); DeepLogs.Add((t.S(815,109,76),"BOTERMC")); foreach(var (x,y) in new[]{(96,77),(102,77)}) t.S(663,x,y,0,false);
   // the break room: the machine, two tables, and the intern who went for the coffees
-  Many(t,true,(194,117,73),(2320,123,73),(604,118,77),(604,126,77)); foreach(var (x,y) in new[]{(115,77),(122,77)}) t.S(663,x,y,0,false); DeepLogs.Add((t.S(633,132,76),"BOTERMD"));
+  Many(t,true,(194,117,73),(2320,123,73),(608,118,77),(608,126,77)); foreach(var (x,y) in new[]{(115,77),(122,77)}) t.S(663,x,y,0,false); DeepLogs.Add((t.S(633,132,76),"BOTERMD"));
   // where the department slept, when it slept
-  foreach(int x in new[]{75,80}) t.S(903,x,115); t.Put(0,188,86,116); t.Put(0,188,86,119);
+  foreach(int x in new[]{75,80}) t.S(681,x,116); t.Put(0,188,86,116); t.Put(0,188,86,119);
   // the washrooms
-  Many(t,true,(616,93,115),(616,96,115),(619,104,115),(619,107,115)); Many(t,false,(894,110,116),(894,110,119));
+  Many(t,true,(307,93,115),(307,96,115),(619,104,115),(619,107,115)); Many(t,false,(894,110,116),(894,110,119));
   // the stores
   foreach(int x in new[]{115,129}) t.S(2321,x,115); Many(t,true,(2323,132,117)); t.Put(0,128,121,118);
   // the tanks: number 2 is the one that cracked
-  Many(t,true,(2002,126,88),(556,126,96),(2002,126,104),(163,132,87),(163,132,102),(12,131,94)); Many(t,false,(2307,123,99),(2329,125,100));
+  Many(t,true,(2002,126,88),(556,126,96),(2002,126,104),(163,132,87),(163,132,102),(815,131,94)); Many(t,false,(2307,123,99),(2329,125,100));
   // the meeting
-  Many(t,true,(604,98,97),(604,104,97)); foreach(var (x,y) in new[]{(97,94),(105,94),(98,99),(104,99)}) t.S(y<97?666:663,x,y,0,false); foreach(int x in new[]{96,107}) t.S(823,x,91,0,false);
+  Many(t,true,(608,98,97),(608,104,97)); foreach(var (x,y) in new[]{(97,94),(105,94),(98,99),(104,99)}) t.S(y<97?666:663,x,y,0,false); foreach(int x in new[]{96,107}) t.S(789,x,91,0,false);
   // the corridors: a stretcher that was on its way, chairs for whoever was waiting to be told
   Many(t,true,(595,84,86),(1230,115,104)); foreach(int y in new[]{99,101,104}) t.S(663,87,y,0,false);
+  foreach(var (p,x,y) in new[]{(278,67,86),(279,132,112),(82,86,112),(280,118,86),(278,67,124),(83,109,120),(279,88,73)}) t.S(p,x,y,0,false);
   foreach(var (x,y) in new[]{(77,78),(100,78),(123,78),(77,120),(100,120),(123,120),(84,88),(100,87),(116,99),(84,106),(100,111),(127,92),(127,106),(101,99),(75,102)}) t.S(141,x,y,0,false);
   for(int i=0;i<t.M.Tiles[0].Length;i++) t.M.Tiles[0][i]=t.M.Tiles[0][i]&0xFFFF|0x10000;
-  DeepRoom[6]=Parts(t,0).OrderByDescending(w=>w.Count).First(w=>w.Contains(start)); Depths.At[6]=start; t.M.EnteringTile=start; t.M.EnteringElevation=0; foreach(var l in t.Log.Where(l=>l.StartsWith("wall")||l.StartsWith("door")||l.StartsWith("window"))) Console.WriteLine("labo "+l); return t; }
+  DeepRoom[6]=Parts(t,0).OrderByDescending(w=>w.Count).First(w=>w.Contains(start)); t.M.EnteringTile=start; t.M.EnteringElevation=0; foreach(var l in t.Log.Where(l=>l.StartsWith("wall")||l.StartsWith("door")||l.StartsWith("window"))) Console.WriteLine("labo "+l); return t; }
  public static List<int> DeepSpots=new();
  /// Level 7: the corridors where the reports were rehearsed before they were sent; a street of Last Bolt without a sky. Level 8: the reading room and the seat.
  public static Town Deep2(){ var t=Ground("FOND2.MAP",143,100,98,new[]{(66,70,3)},new (string,int,int)[0]); foreach(var o in t.M.Objects[0].ToList()) t.M.RemoveObject(o);

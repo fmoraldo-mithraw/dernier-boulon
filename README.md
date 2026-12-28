@@ -7,6 +7,18 @@ Tout le mod est décrit en **texte** (C# et fichiers de dialogue). Les fichiers 
 (`.map`, `.int`, `.pro`) sont fabriqués par le code de [SHELTER](https://github.com/fmoraldo-mithraw/SHELTER-Editor) :
 on ne les range pas dans git.
 
+## Installer
+
+[Dernier-Boulon-alpha-1.exe](https://github.com/fmoraldo-mithraw/dernier-boulon/releases/tag/alpha-1) (Windows 10 ou 11) trouve Fallout 2, vérifie que le
+[Restoration Project](https://github.com/BGforgeNet/Fallout2_Restoration_Project) (RPU 2.4.34, qui apporte sfall) est là, propose de le télécharger s'il manque (980 Mo), puis pose le mod.
+Il ne supprime rien : l'ancienne version et les réglages modifiés sont gardés dans `_anciens_mods`. Son interface existe en dix langues.
+
+### Fabriquer l'installateur
+
+1. Dans WSL : `./installateur/paquet.sh`. Il fabrique le mod **sans** le dessin tiré de Fallout 1 et range tout dans `work/installateur/`.
+2. Copier `work/installateur/` et `installateur/` dans un dossier de Windows, puis `powershell -ExecutionPolicy Bypass -File compile.ps1 -Paquet <dossier> -Sortie Dernier-Boulon-alpha-1.exe` (compilateur livré avec Windows).
+3. Refaire `./build.sh` pour retrouver sa propre version.
+
 ## Fabriquer
 
 Sous Linux ou WSL2/Ubuntu : `git`, `cmake`, `gcc-multilib g++-multilib` (le compilateur de scripts est en 32 bits), `dotnet-sdk-8.0`.
@@ -30,4 +42,4 @@ Pour utiliser une copie de SHELTER déjà présente : `export SHELTER_DIR=/mnt/e
 | `stub/` | le peu d'Unity dont SHELTER a besoin pour tourner sans Unity |
 | `test/` | `verifie.py` relit les dialogues sans le jeu ; `parties/` : des parties jouées toutes seules dans Fallout 2 CE |
 
-Aucun fichier de Fallout 2 n'est dans le dépôt. Le mod fabriqué (`work/`) contient des listes tirées du jeu : ne le mets pas dans un dépôt public.
+Aucun fichier de Fallout 2 n'est dans le dépôt. Le mod fabriqué (`work/`) contient des listes tirées du jeu : ne le mets pas dans un dépôt public. L'installateur, qui le contient, non plus.
