@@ -112,7 +112,7 @@ You get in through the hatch, at the far end of the Last Bolt tunnels. The first
 
 <table>
 <tr><td width="250" valign="top"><img src="../images/BOBRAND.jpg" width="230" alt="Brandt, head of security"><br><sub>Brandt, head of security</sub><br></td><td valign="top"><b>1.</b> Brandt wants Vasseur's file: “That can probably be arranged. What would you pay?”</td></tr>
-<tr><td width="250" valign="top"><img src="../images/armoire_vasseur.jpg" width="230" alt="Vasseur&#x27;s cabinet"><br><sub>Vasseur&#x27;s cabinet</sub><br><img src="../images/BOAUGUS.jpg" width="230" alt="Auguste Delmas, archivist"><br><sub>Auguste Delmas, archivist</sub><br></td><td valign="top"><b>2.</b> It's in a locked cabinet, on level 3. Auguste has the key: bring him back the Harmony log, or persuade him (Speech, easy).</td></tr>
+<tr><td width="250" valign="top"><img src="../images/armoire_vasseur.jpg" width="230" alt="Vasseur&#x27;s cabinet"><br><sub>Vasseur&#x27;s cabinet</sub><br><img src="../images/BOAUGUS.jpg" width="230" alt="Auguste Delmas, archivist"><br><sub>Auguste Delmas, archivist</sub><br></td><td valign="top"><b>2.</b> It's in a locked cabinet, on level 3. Auguste has the key: bring him back the Harmony log, persuade him (Speech), or take it from his drawer (Steal).</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BOBRAND.jpg" width="230" alt="Brandt, head of security"><br><sub>Brandt, head of security</sub><br><img src="../images/BOVASSE.jpg" width="230" alt="Overseer Vasseur"><br><sub>Overseer Vasseur</sub><br><img src="../images/BOCELES.jpg" width="230" alt="Célestin, the postman"><br><sub>Célestin, the postman</sub><br></td><td valign="top"><b>3.</b> Decide who gets it. Célestin, in Loggerheads, can also make a fake for $100 or $200.</td></tr>
 </table>
 
@@ -195,7 +195,7 @@ You get in through the hatch, at the far end of the Last Bolt tunnels. The first
 | How to finish | What you get |
 |---|---|
 | “Here are three iguanas on a stick. They're still warm.” | $200, 190 XP |
-| “I have deep-cave iguana. [Sell him the rats from the cellar.]” (Speech, easy) | $200, 260 XP |
+| “I have deep-cave iguana. [Sell him the rats from the cellar.]” (Speech), or “[Sew three rats into a single iguana.]” (Doctor) | $200, 260 XP |
 | Have Bertille deliver, if she has stopped cooking the dead: “Forty-three meals, delivered under the factory. Would that interest you?” | $250, 340 XP |
 | “Here are three skewers. [Don't tell him who's in them.]” | $200, 300 XP, karma -40 |
 
@@ -207,6 +207,7 @@ You get in through the hatch, at the far end of the Last Bolt tunnels. The first
 | Paulin, the cook : Here are three iguanas on a stick. They&#x27;re still warm. | Vault 47 +10 |
 | Paulin, the cook : Here are three skewers. [Don&#x27;t tell him who&#x27;s in them.] | Vault 47 -50 |
 | Paulin, the cook : I have deep-cave iguana. [Sell him the rats from the cellar.] | Vault 47 +5 |
+| Paulin, the cook : [Sew three rats into a single iguana.] | Vault 47 +5 |
 
 [Back to top](#vault-47)
 
@@ -218,7 +219,7 @@ You get in through the hatch, at the far end of the Last Bolt tunnels. The first
 
 <table>
 <tr><td width="250" valign="top"><img src="../images/BOAUGUS.jpg" width="230" alt="Auguste Delmas, archivist"><br><sub>Auguste Delmas, archivist</sub><br></td><td valign="top"><b>1.</b> Ask him: “Has a case ever made you doubt?”, then “I can go and have a look, if you like.”</td></tr>
-<tr><td width="250" valign="top"><img src="../images/BOMOISE.jpg" width="230" alt="Moses, of Harmony"><br><sub>Moses, of Harmony</sub><br><img src="../images/BONARCI.jpg" width="230" alt="Narcisse, scavenger"><br><sub>Narcisse, scavenger</sub><br></td><td valign="top"><b>2.</b> Moses, the last resident of Harmony, has the log. He gives it for $300, for a promise (a true one, if Vasseur gave you the key to his room), or for the sake of his dead (Speech). Narcisse, at the cemetery, sells it for $60.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOMOISE.jpg" width="230" alt="Moses, of Harmony"><br><sub>Moses, of Harmony</sub><br><img src="../images/BONARCI.jpg" width="230" alt="Narcisse, scavenger"><br><sub>Narcisse, scavenger</sub><br></td><td valign="top"><b>2.</b> Moses, the last resident of Harmony, has the log. He gives it for $300, for a promise (a true one, if Vasseur gave you the key to his room), for the sake of his dead (Speech), or at night, while he reads his names (Sneak). Narcisse, at the cemetery, sells it for $60.</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BOAUGUS.jpg" width="230" alt="Auguste Delmas, archivist"><br><sub>Auguste Delmas, archivist</sub><br></td><td valign="top"><b>3.</b> Bring it to Auguste: “I've found the observer's log from Harmony.”</td></tr>
 </table>
 
@@ -236,6 +237,7 @@ You get in through the hatch, at the far end of the Last Bolt tunnels. The first
 | Moses, of Harmony : The Overseer gave me your key. I&#x27;ll trade it to you for the log. | Harmony +20 |
 | Moses, of Harmony : The Overseer told me your room was ready. [Lie.] | Harmony -15 |
 | Moses, of Harmony : The Vault used you, then forgot you. Give me that journal, so somebody at least knows what happened to your dead. | Harmony +10 |
+| Moses, of Harmony : [Wait until he&#x27;s reading his names, and lift the floorboard.] | Harmony -15 |
 | Narcisse, scavenger : You wouldn&#x27;t have turned up a holodisk? I&#x27;ll give you $60 for it. | Harmony -10 |
 
 [Back to top](#vault-47)
@@ -279,12 +281,16 @@ You get in through the hatch, at the far end of the Last Bolt tunnels. The first
 **Who gives it:** Edmée and Octave (level 3).
 
 <table>
-<tr><td width="250" valign="top"><img src="../images/BOEDMEE.jpg" width="230" alt="Doctor Edmée, sociologist"><br><sub>Doctor Edmée, sociologist</sub><br><img src="../images/BOOCTAV.jpg" width="230" alt="Doctor Octave, sociologist"><br><sub>Doctor Octave, sociologist</sub><br></td><td valign="top"><b>1.</b> Edmée and Octave wrote the same paper. Hear them both out.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOEDMEE.jpg" width="230" alt="Doctor Edmée, sociologist"><br><sub>Doctor Edmée, sociologist</sub><br><img src="../images/BOOCTAV.jpg" width="230" alt="Doctor Octave, sociologist"><br><sub>Doctor Octave, sociologist</sub><br></td><td valign="top"><b>1.</b> Edmée and Octave wrote the same paper. Hear them both out, then read their drafts (Science).</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOCORBI.jpg" width="230" alt="Doctor Corbin"><br><sub>Doctor Corbin</sub><br></td><td valign="top"><b>2.</b> Corbin had the idea before them: “2219, gratitude and gifts. Where did you get that idea, doctor?”</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BORECLA.jpg" width="230" alt="Ghislaine, complaints"><br><sub>Ghislaine, complaints</sub><br></td><td valign="top"><b>3.</b> At the complaints office: “I'm looking for a complaint about presents, and people who don't say thank you.”</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOEDMEE.jpg" width="230" alt="Doctor Edmée, sociologist"><br><sub>Doctor Edmée, sociologist</sub><br></td><td valign="top"><b>4.</b> Take the sheet back to Edmée: “I've found the author of your idea. She was eight years old.”</td></tr>
 </table>
 
 | How to finish | What you get |
 |---|---|
-| Read both drafts (Science) | 300 XP: they find out somebody copied them |
+| “Then put her name first. Lucie, age eight.” | 450 XP, karma +10 |
+| “Nobody else has read it. It would be a shame for your careers.” | $200, 230 XP, karma -10 |
 | “I cut off the crates, and still no thank you.” (after redirecting Providence's Manna) | 380 XP |
 | Side with one, the other or neither | 150 XP |
 
@@ -293,9 +299,10 @@ You get in through the hatch, at the far end of the Last Bolt tunnels. The first
 | Your reply | What it changes |
 |---|---|
 | Doctor Edmée, sociologist : You sign first. E comes before O. | Vault 47 +5 |
-| Doctor Edmée, sociologist : [Read both drafts.] | Vault 47 +15 |
 | Doctor Edmée, sociologist : Sign however you like. Who&#x27;s going to read this paper? | Vault 47 -5 |
 | Doctor Edmée, sociologist : I cut off the crates, and still no thank you. | Vault 47 +5, Providence -5 |
+| Doctor Edmée, sociologist : Then put her name first. Lucie, age eight. | Vault 47 +15 |
+| Doctor Edmée, sociologist : Nobody else has read it. It would be a shame for your careers. | Vault 47 -5 |
 | Doctor Octave, sociologist : You sign first, Doctor. Ideas come before letters. | Vault 47 +5 |
 
 [Back to top](#vault-47)

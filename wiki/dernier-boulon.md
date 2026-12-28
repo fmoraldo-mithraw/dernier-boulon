@@ -140,7 +140,7 @@ Dernier Boulon est au sud de la Fosse, visible dès le début sur la carte du mo
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| Lui faire peur (Discours, facile) ou lui donner 100 $ | il soigne Josette gratuitement : 190 XP, karma +20 |
+| Lui prendre son carnet de comptes (Vol) et le lui mettre sous le nez, lui faire peur (Discours) ou lui donner 100 $ | il soigne Josette gratuitement : 190 XP, karma +20 |
 | Guérir Josette d'abord, puis « Josette est guérie. Tu peux remballer tes poudres. » | 190 XP, karma +10 |
 | « On partage moitié-moitié, et je n'ai rien entendu. » | 150 $, 110 XP, karma -20 |
 | Le dénoncer à Vasseur : « Ferdinand revend les remèdes que vous lui donnez. » | 110 XP |
@@ -154,6 +154,8 @@ Dernier Boulon est au sud de la Fosse, visible dès le début sur la carte du mo
 | Ferdinand, le caravanier : Et si je racontais à Basile comment tu gagnes ta vie sur la toux de Josette ? On pend des gens pour moins que ça. | Dernier Boulon +15 |
 | Ferdinand, le caravanier : Voilà cent dollars pour ta peine. Mais elle, elle ne paie plus rien. | Dernier Boulon +15 |
 | Ferdinand, le caravanier : Très bien, alors on partage moitié-moitié. | Dernier Boulon -25 |
+| Ferdinand, le caravanier : Je le rends à toi, ou je le lis à l&#x27;usine. Choisis. | Dernier Boulon +15 |
+| Ferdinand, le caravanier : C&#x27;est très bien tenu. Il y a de la place pour deux, dans cette colonne. | Dernier Boulon -25 |
 | La dirigeante Vasseur : Ferdinand revend les remèdes que vous lui donnez. | L'Abri 47 +10, Dernier Boulon -15 |
 
 [Haut de la page](#dernier-boulon-et-les-rivets)
@@ -255,13 +257,17 @@ Dernier Boulon est au sud de la Fosse, visible dès le début sur la carte du mo
 
 <table>
 <tr><td width="250" valign="top"><img src="images/BOSIMON.jpg" width="230" alt="Simone, la voisine"><br><sub>Simone, la voisine</sub><br></td><td valign="top"><b>1.</b> Simone veut qu'il parte : « Et vous voulez qu'il s'en aille, c'est ça ? »</td></tr>
-<tr><td width="250" valign="top"><img src="images/BOBLAIS.jpg" width="230" alt="Blaise, une goule"><br><sub>Blaise, une goule</sub><br></td><td valign="top"><b>2.</b> Va parler à Blaise, puis choisis.</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOBLAIS.jpg" width="230" alt="Blaise, une goule"><br><sub>Blaise, une goule</sub><br></td><td valign="top"><b>2.</b> Va parler à Blaise. Si tu connais déjà les goules de Neuf-Cents, tu peux lui dire : « Vos clients sont toujours en vie, à Neuf-Cents. » Il n'ose pas y aller sans invitation.</td></tr>
+<tr><td width="250" valign="top"><img src="images/BODOLOR.jpg" width="230" alt="Dolorès, mairesse de Neuf-Cents"><br><sub>Dolorès, mairesse de Neuf-Cents</sub><br></td><td valign="top"><b>3.</b> Demande à Dolorès, la mairesse : « L'homme qui vous a vendu vos places voudrait venir vivre ici. » Il leur doit soixante sinistres.</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOBLAIS.jpg" width="230" alt="Blaise, une goule"><br><sub>Blaise, une goule</sub><br></td><td valign="top"><b>4.</b> Reviens voir Blaise : « Ils veulent être remboursés. Montrez-moi votre contrat. » Lis le dos.</td></tr>
+<tr><td width="250" valign="top"><img src="images/BODOLOR.jpg" width="230" alt="Dolorès, mairesse de Neuf-Cents"><br><sub>Dolorès, mairesse de Neuf-Cents</sub><br><img src="images/BOBLAIS.jpg" width="230" alt="Blaise, une goule"><br><sub>Blaise, une goule</sub><br></td><td valign="top"><b>5.</b> Règle l'affaire avec Dolorès, puis dis à Blaise : « Neuf-Cents vous attend. Prenez votre valise. »</td></tr>
 </table>
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
 | « C'est parce que vous brillez la nuit. », puis à Simone : « A la Fosse, les gens paieraient pour avoir une rue éclairée. » | il devient le lampadaire : 100 $, 380 XP, karma +20 |
-| « Vos clients sont toujours en vie, à Neuf-Cents. » (si tu connais les goules de Neuf-Cents) | il va les rejoindre : 380 XP, karma +10 |
+| « Article 9 : il vous doit sa compagnie, jusqu'au règlement du dossier. » (si tu as lu son contrat) | 300 XP, puis il part : 530 XP, karma +10 |
+| Payer 300 $, ou « Il a perdu la même porte que vous. Il était le numéro 901. » (Discours) | 150 ou 230 XP, puis il part : 530 XP, karma +10 |
 | « Ils me paient pour vous faire partir. Prenez votre valise. » | 100 $, 150 XP, karma -20 |
 
 **Réputation**
@@ -269,9 +275,8 @@ Dernier Boulon est au sud de la Fosse, visible dès le début sur la carte du mo
 | Ta réponse | Ce que ça change |
 |---|---|
 | Simone, la voisine : A la Fosse, les gens paieraient pour avoir une rue éclairée. | Les Rivets +15 |
-| Blaise, une goule : Vos clients sont toujours en vie, à Neuf-Cents. | Neuf-Cents +10 |
+| Blaise, une goule : Neuf-Cents vous attend. Prenez votre valise. | Neuf-Cents +10 |
 | Blaise, une goule : Ils me paient pour vous faire partir. Prenez votre valise. | Les Rivets +5, Neuf-Cents -15 |
-| Blaise, une goule : Vos clients sont toujours en vie, à Neuf-Cents, derrière la montagne. | Neuf-Cents +10 |
 | Blaise, une goule : Une vedette. Vous serez au-dessus de tout le monde, tous les soirs. | Neuf-Cents -15 |
 | Blaise, une goule : Une vedette. Voilà cent dollars d&#x27;avance. | Neuf-Cents -15 |
 | Blaise, une goule : [Lui passer un sac sur la tête, par derrière.] | Neuf-Cents -15 |
@@ -293,7 +298,7 @@ Dernier Boulon est au sud de la Fosse, visible dès le début sur la carte du mo
 | Comment finir | Ce que tu gagnes |
 |---|---|
 | « La presse a un cran de sécurité, et Odile embauche. » | 230 XP, karma +10 |
-| « Je pourrais parler de vous à la patronne de l'usine. » (Discours, facile) | 300 XP |
+| « Je pourrais parler de vous à la patronne de l'usine. » (Discours) | 300 XP |
 | « J'ai vu une baraque vide, la dernière à gauche. Installez-vous. » | 230 XP |
 | « Je connais des lits vides, et là-bas, personne ne crie. » (s'il faut une recrue au bunker) | 450 XP, karma +10 ; règle aussi la recrue de la Confrérie |
 | « Attendez. Quelqu'un finit toujours par crier. » | 80 XP |
@@ -318,21 +323,19 @@ Dernier Boulon est au sud de la Fosse, visible dès le début sur la carte du mo
 
 <table>
 <tr><td width="250" valign="top"><img src="images/BOROSAL.jpg" width="230" alt="Rosalie, un dollar le seau"><br><sub>Rosalie, un dollar le seau</sub><br></td><td valign="top"><b>1.</b> Rosalie vend l'eau un dollar le seau, parce que la pompe de la rue est en panne.</td></tr>
-<tr><td width="250" valign="top"><img src="images/pompe_rivets.jpg" width="230" alt="La pompe en panne"><br><sub>La pompe en panne</sub><br></td><td valign="top"><b>2.</b> Règle le problème à ta façon.</td></tr>
+<tr><td width="250" valign="top"><img src="images/pompe_rivets.jpg" width="230" alt="La pompe en panne"><br><sub>La pompe en panne</sub><br><img src="images/BOHUBER.jpg" width="230" alt="Hubert, réparateur"><br><sub>Hubert, réparateur</sub><br></td><td valign="top"><b>2.</b> Répare la pompe, ou envoie Hubert, de Neuf-Cents : « La pompe des Rivets est en panne, et ils n'ont plus d'eau. »</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOROSAL.jpg" width="230" alt="Rosalie, un dollar le seau"><br><sub>Rosalie, un dollar le seau</sub><br></td><td valign="top"><b>3.</b> Repasse voir Rosalie le lendemain. La pompe est de nouveau en panne : « C'est joli, ce que tu as dans les cheveux. »</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOROSAL.jpg" width="230" alt="Rosalie, un dollar le seau"><br><sub>Rosalie, un dollar le seau</sub><br><img src="images/BOBASIL.jpg" width="230" alt="Basile, le maire"><br><sub>Basile, le maire</sub><br></td><td valign="top"><b>4.</b> Demande-lui d'où vient sa clé à molette, puis décide.</td></tr>
 </table>
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| Réparer la pompe toi-même, ou envoyer Hubert, de Neuf-Cents : « La pompe des Rivets est en panne, et ils n'ont plus d'eau. » | 300 XP, karma +10 avec Hubert |
-| Devenir son associé pour 100 $, et revenir le lendemain | ta part : 250 $, 150 XP, karma -10 |
+| « Cette clé, ta mère s'en servait dans l'autre sens. », puis fais payer le village par Basile (100 $ ou Troc) | elle répare toutes les pompes de la vallée : 600 XP, karma +15 |
+| Le dire à Gaston, au Dernier Verre | elle tire l'eau pour tout le monde : 300 XP, karma -5 |
+| « Une panne par semaine, c'est crédible. Je veux ma part. » | 150 $, 110 XP, karma -15 |
+| Devenir son associé pour 100 $ avant de réparer, et revenir le lendemain | ta part : 250 $, 150 XP, karma -10 |
 | « Et l'usine, elle te laisse vendre l'eau de la rue ? » (Troc) | Odile prend la moitié : 230 XP |
 
-**Réputation**
-
-| Ta réponse | Ce que ça change |
-|---|---|
-| Hubert, réparateur : La pompe des Rivets est en panne, et ils n&#x27;ont plus d&#x27;eau. | Les Rivets +10 |
-| Rosalie, un dollar le seau : Et l&#x27;usine, elle te laisse vendre l&#x27;eau de la rue ? | Les Rivets +5 |
-| Rosalie, un dollar le seau : [Prendre ta part.] | Les Rivets -15 |
+💡 Réparer la pompe rapporte déjà 300 XP.
 
 [Haut de la page](#dernier-boulon-et-les-rivets)

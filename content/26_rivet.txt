@@ -273,7 +273,9 @@ Vous êtes toujours en vie ? Félicitations ! Moi aussi, comme vous voyez. Si un
 - k_lampe {&KERMES=4; &KBLAIS=1} Des forains cherchent quelqu'un qui brille. | Some fairground people are looking for somebody who glows.
 - samedi {} Il y a une vente que vous regrettez ? | Is there a sale you regret?
 - registre {$BILL=1} Le ticket 43 : une dame en chapeau vert. Vous vous souvenez ? | Ticket 43: a lady in a green hat. Do you remember her?
-- clients {x(global_var($LITS) >= 1 or global_var($BILL) >= 1); $GOUL=2} Vos clients sont toujours en vie, à Neuf-Cents. | Your customers are still alive, in Nine Hundred.
+- clients {x(global_var($LITS) >= 1 or global_var($BILL) >= 1); $GOUL=2; &SINIST=0} Vos clients sont toujours en vie, à Neuf-Cents. | Your customers are still alive, in Nine Hundred.
+- pret {$GOUL=2; &SINIST>=3} Neuf-Cents vous attend. Prenez votre valise. | Nine Hundred is expecting you. Pack your suitcase.
+- contrat {$GOUL=2; &SINIST=2; &CLAUSE=0} Ils veulent être remboursés. Montrez-moi votre contrat. | They want their money back. Show me your contract.
 - vendait {} Vous vendiez des abris ? | You sold Vaults?
 - voisins {$GOUL=1} Vos voisins aimeraient que vous partiez. | Your neighbors would like you to leave.
 - abri {x((global_var($ONCE) bwand 64) == 0); $PORTE>=2; $PROG!=12; $PROG!=14; $PROG!=15; $PROG!=16; $PROG!=19} L'Abri 47 est sous l'usine, et il est toujours habité. | Vault 47 is under the factory, and there are still people living in it.
@@ -312,16 +314,24 @@ Ca fait cent soixante ans que j'entends ça. D'habitude, je ne dis rien, j'atten
 = compris
 Ah oui, c'est vrai. Mon médecin disait que ça venait du foie, et puis mon médecin est tombé en poussière... Pourtant, je ne coûte rien, je ne dors jamais, et on me voit de très loin. Il doit bien y avoir quelqu'un dans cette rue que ça arrangerait. | Ah yes, that's true. My doctor said it came from the liver, and then my doctor crumbled to dust... And yet I cost nothing, I never sleep, and you can see me from very far away. There must be somebody on this street who could use that.
 - . {} Je vais en parler à Simone. | I'm going to talk to Simone about it.
-- clients {x(global_var($LITS) >= 1 or global_var($BILL) >= 1)} Vos clients sont toujours en vie, à Neuf-Cents, derrière la montagne. | Your customers are still alive. In Nine Hundred, behind the mountain.
+- clients {x(global_var($LITS) >= 1 or global_var($BILL) >= 1); &SINIST=0} Vos clients sont toujours en vie, à Neuf-Cents, derrière la montagne. | Your customers are still alive. In Nine Hundred, behind the mountain.
 = chasse
 Il ferme sa serviette sans se fâcher. "On m'a dit qu'à Gecko, personne ne faisait de remarques sur les oreilles des autres. Tenez, voilà vos cent dollars. La rue me les avait demandés d'avance, pour une collecte." En partant, il te laisse une brochure. Sur la couverture, une famille sourit. | He closes his briefcase without getting angry. "I'm told that in Gecko nobody makes remarks about other people's ears. Here, take your hundred dollars. The street had asked me for them in advance, for a collection." As he leaves, he gives you a brochure. On the cover, a family is smiling.
 - . {} Bonne route. | Safe travels.
 - . {} [Garder la brochure et ne rien répondre.] | [Keep the brochure and say nothing.]
-= clients {$GOUL:=5; xp 380; karma 10; rep NC 10; vanish1}
-Sa main se met à trembler, et il doit la remettre en place. "Vivants ? Tous ? Et ils ont... gardé leur reçu ?" Il regarde vers la montagne. "Ca fait cent soixante ans que je n'ose pas y aller. Je leur dois neuf cents lits." Il se recoiffe, et il prend sa serviette. "Mais un bon vendeur assure toujours le suivi." | His hand starts to shake, and he has to put it back in place. "Alive? All of them? And they... kept their receipts?" He looks toward the mountain. "For a hundred and sixty years I haven't dared go there. I owe them nine hundred beds." He combs his hair and picks up his briefcase. "But a good salesman always follows up."
-- . {} Mettez une écharpe, il fait froid là-haut. | Wear a scarf, it's cold up there.
+= clients {&SINIST=0?1}
+Sa main se met à trembler, et il doit la remettre en place. "Vivants ? Tous ? Et ils ont... gardé leur reçu ?" Il regarde vers la montagne. "Ca fait cent soixante ans que je n'ose pas y aller. Je leur dois neuf cents lits. Demandez d'abord à quelqu'un si je peux entrer. Un vendeur ne se présente pas sans rendez-vous." | His hand starts to shake, and he has to put it back in place. "Alive? All of them? And did they... keep their receipts?" He looks toward the mountain. "I haven't dared go there in a hundred and sixty years. I owe them nine hundred beds. Ask somebody first if I can come in. A salesman doesn't turn up without an appointment."
+- . {} Je vais demander à la mairesse. | I'll ask the mayor.
+- . {} Ils ont eu le temps de préparer leurs réclamations. | They've had time to get their complaints ready.
+= contrat {&CLAUSE:=1}
+Il sort une brochure et il souffle dessus. Au dos, en très petit, il y a un article 9 : "Si la porte ne s'ouvre pas, le représentant tiendra compagnie au client, chez lui, jusqu'au règlement du dossier." Blaise devient presque blanc, et la rue avec lui. "Je l'avais écrit pour rire. Personne ne lit le dos." | He takes out a brochure and blows on it. On the back, in very small print, there's an article 9: "Should the door fail to open, the representative shall keep the customer company, at home, until the case is settled." Blaise turns almost white, and so does the street. "I wrote it as a joke. Nobody reads the back."
+- . {} Moi, je viens de le lire. | I just did.
+- retour {iq 0} C'est votre signature, en bas ? | Is that your signature at the bottom?
+= pret {$GOUL:=5; xp 530; karma 10; rep NC 10; vanish1}
+"Ils ont dit oui ?" Il se recoiffe, il prend sa serviette, et il éteint la lampe de sa petite pièce. Dans le noir, on voit très bien qu'il sourit. "Un bon vendeur assure toujours le suivi." | "They said yes?" He fixes his hair, picks up his briefcase, and turns off the lamp in his little room. In the dark, you can see very clearly that he's smiling. "A good salesman always follows up."
+? {&SINIST=4} "J'y vais pour écouter ? Seulement écouter ?" Il range ses brochures dans un tiroir, toutes, et il garde un crayon. "En deux ans, je n'ai jamais laissé un client finir sa phrase. Je crois que je suis en retard." | "I'm going there to listen? Only to listen?" He puts his brochures away in a drawer, all of them, and keeps a pencil. "In two years I never let a customer finish a sentence. I think I'm running late."
+- . {} Mettez une écharpe, il fait froid là-haut. | Put on a scarf, it's cold up there.
 - . {} Je crois qu'ils seront contents de vous voir. | I think they'll be glad to see you.
-- . {} Ils ont eu le temps de préparer leurs réclamations. | They've had time to prepare their complaints.
 = lampe
 Je suis utile ! Ils m'ont installé au carrefour, et le soir, les gens viennent lire à côté de moi. Il y a surtout un homme qui vient toujours s'asseoir là. Il ne sait pas lire, mais il reste quand même. | I'm useful! They've put me at the crossroads, and in the evening people come and read beside me. There's one man in particular who always comes and sits there. He can't read, but he stays all the same.
 - k_lampe {&KERMES=4; &KBLAIS=1} Des forains cherchent quelqu'un qui brille. | Some fairground people are looking for somebody who glows.

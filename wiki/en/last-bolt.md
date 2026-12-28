@@ -140,7 +140,7 @@ Last Bolt is south of the Den, and shows on the world map from the start. The Ri
 
 | How to finish | What you get |
 |---|---|
-| Scare him (Speech, easy) or give him $100 | he treats Josette for free: 190 XP, karma +20 |
+| Take his account book (Steal) and hold it under his nose, scare him (Speech) or give him $100 | he treats Josette for free: 190 XP, karma +20 |
 | Cure Josette first, then “Josette is cured. You can pack up your powders.” | 190 XP, karma +10 |
 | “We split it fifty-fifty, and I didn't hear a thing.” | $150, 110 XP, karma -20 |
 | Report him to Vasseur: “Ferdinand is selling the remedies you give him.” | 110 XP |
@@ -154,6 +154,8 @@ Last Bolt is south of the Den, and shows on the world map from the start. The Ri
 | Ferdinand, the trader : What if I told Basile how you make a living off Josette&#x27;s cough? People get hanged for less. | Last Bolt +15 |
 | Ferdinand, the trader : Here&#x27;s a hundred dollars for your trouble. But she doesn&#x27;t pay for anything anymore. | Last Bolt +15 |
 | Ferdinand, the trader : All right then, we split it fifty-fifty. | Last Bolt -25 |
+| Ferdinand, the trader : I give it back to you, or I read it out at the factory. Choose. | Last Bolt +15 |
+| Ferdinand, the trader : It&#x27;s very well kept. There&#x27;s room for two in that column. | Last Bolt -25 |
 | Overseer Vasseur : Ferdinand is selling the remedies you give him. | Vault 47 +10, Last Bolt -15 |
 
 [Back to top](#last-bolt-and-the-rivets)
@@ -255,13 +257,17 @@ Last Bolt is south of the Den, and shows on the world map from the start. The Ri
 
 <table>
 <tr><td width="250" valign="top"><img src="../images/BOSIMON.jpg" width="230" alt="Simone, the neighbor"><br><sub>Simone, the neighbor</sub><br></td><td valign="top"><b>1.</b> Simone wants him gone: “And you want him to leave, is that it?”</td></tr>
-<tr><td width="250" valign="top"><img src="../images/BOBLAIS.jpg" width="230" alt="Blaise, a ghoul"><br><sub>Blaise, a ghoul</sub><br></td><td valign="top"><b>2.</b> Talk to Blaise, then choose.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOBLAIS.jpg" width="230" alt="Blaise, a ghoul"><br><sub>Blaise, a ghoul</sub><br></td><td valign="top"><b>2.</b> Talk to Blaise. If you already know about the ghouls of Nine Hundred, you can tell him: “Your customers are still alive, in Nine Hundred.” He doesn't dare go without an invitation.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BODOLOR.jpg" width="230" alt="Dolores, mayor of Nine Hundred"><br><sub>Dolores, mayor of Nine Hundred</sub><br></td><td valign="top"><b>3.</b> Ask Dolores, the mayor: “The man who sold you your places would like to come and live here.” He owes them sixty claims.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOBLAIS.jpg" width="230" alt="Blaise, a ghoul"><br><sub>Blaise, a ghoul</sub><br></td><td valign="top"><b>4.</b> Go back to Blaise: “They want their money back. Show me your contract.” Read the back.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BODOLOR.jpg" width="230" alt="Dolores, mayor of Nine Hundred"><br><sub>Dolores, mayor of Nine Hundred</sub><br><img src="../images/BOBLAIS.jpg" width="230" alt="Blaise, a ghoul"><br><sub>Blaise, a ghoul</sub><br></td><td valign="top"><b>5.</b> Settle the matter with Dolores, then tell Blaise: “Nine Hundred is expecting you. Pack your suitcase.”</td></tr>
 </table>
 
 | How to finish | What you get |
 |---|---|
 | “It's because you glow at night.”, then to Simone: “In the Den, people would pay to have a street with lighting.” | he becomes the street lamp: $100, 380 XP, karma +20 |
-| “Your customers are still alive, in Nine Hundred.” (if you know about the ghouls of Nine Hundred) | he goes to join them: 380 XP, karma +10 |
+| “Article 9: he owes you his company, until the case is settled.” (if you read his contract) | 300 XP, then he leaves: 530 XP, karma +10 |
+| Pay $300, or “He lost the same door you did. He was number 901.” (Speech) | 150 or 230 XP, then he leaves: 530 XP, karma +10 |
 | “They're paying me to make you leave. Pack your suitcase.” | $100, 150 XP, karma -20 |
 
 **Reputation**
@@ -269,9 +275,8 @@ Last Bolt is south of the Den, and shows on the world map from the start. The Ri
 | Your reply | What it changes |
 |---|---|
 | Simone, the neighbor : In the Den, people would pay to have a street with lighting. | The Rivets +15 |
-| Blaise, a ghoul : Your customers are still alive, in Nine Hundred. | Nine Hundred +10 |
+| Blaise, a ghoul : Nine Hundred is expecting you. Pack your suitcase. | Nine Hundred +10 |
 | Blaise, a ghoul : They&#x27;re paying me to make you leave. Pack your suitcase. | The Rivets +5, Nine Hundred -15 |
-| Blaise, a ghoul : Your customers are still alive. In Nine Hundred, behind the mountain. | Nine Hundred +10 |
 | Blaise, a ghoul : A star. You&#x27;ll be above everybody else, every night. | Nine Hundred -15 |
 | Blaise, a ghoul : A star. Here&#x27;s a hundred dollars in advance. | Nine Hundred -15 |
 | Blaise, a ghoul : [Slip a sack over his head, from behind.] | Nine Hundred -15 |
@@ -293,7 +298,7 @@ Last Bolt is south of the Den, and shows on the world map from the start. The Ri
 | How to finish | What you get |
 |---|---|
 | “The press has a safety catch, and Odile's hiring.” | 230 XP, karma +10 |
-| “I could put in a word for you with the factory boss.” (Speech, easy) | 300 XP |
+| “I could put in a word for you with the factory boss.” (Speech) | 300 XP |
 | “I saw an empty shack, the last one on the left. Move in.” | 230 XP |
 | “I know some empty beds, and nobody screams there.” (if the bunker needs a recruit) | 450 XP, karma +10; also settles the Brotherhood's recruit |
 | “Wait. At the factory, somebody always ends up screaming.” | 80 XP |
@@ -318,21 +323,19 @@ Last Bolt is south of the Den, and shows on the world map from the start. The Ri
 
 <table>
 <tr><td width="250" valign="top"><img src="../images/BOROSAL.jpg" width="230" alt="Rosalie, a dollar a bucket"><br><sub>Rosalie, a dollar a bucket</sub><br></td><td valign="top"><b>1.</b> Rosalie sells water at a dollar a bucket, because the street pump is broken.</td></tr>
-<tr><td width="250" valign="top"><img src="../images/pompe_rivets.jpg" width="230" alt="The broken pump"><br><sub>The broken pump</sub><br></td><td valign="top"><b>2.</b> Solve it your own way.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/pompe_rivets.jpg" width="230" alt="The broken pump"><br><sub>The broken pump</sub><br><img src="../images/BOHUBER.jpg" width="230" alt="Hubert, repairman"><br><sub>Hubert, repairman</sub><br></td><td valign="top"><b>2.</b> Fix the pump, or send Hubert, from Nine Hundred: “The pump in the Rivets has broken down, and they're out of water.”</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOROSAL.jpg" width="230" alt="Rosalie, a dollar a bucket"><br><sub>Rosalie, a dollar a bucket</sub><br></td><td valign="top"><b>3.</b> See Rosalie again the next day. The pump is broken again: “That's a pretty thing you've got in your hair.”</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOROSAL.jpg" width="230" alt="Rosalie, a dollar a bucket"><br><sub>Rosalie, a dollar a bucket</sub><br><img src="../images/BOBASIL.jpg" width="230" alt="Basile, the mayor"><br><sub>Basile, the mayor</sub><br></td><td valign="top"><b>4.</b> Ask her where her wrench comes from, then decide.</td></tr>
 </table>
 
 | How to finish | What you get |
 |---|---|
-| Fix the pump yourself, or send Hubert, from Nine Hundred: “The pump in the Rivets has broken down, and they're out of water.” | 300 XP, karma +10 with Hubert |
-| Become her partner for $100, and come back the next day | your share: $250, 150 XP, karma -10 |
+| “That wrench, your mother used to turn it the other way.”, then get Basile to have the village pay ($100 or Barter) | she fixes every pump in the valley: 600 XP, karma +15 |
+| Tell Gaston, at the Last Glass | she draws water for everybody: 300 XP, karma -5 |
+| “One breakdown a week is believable. I want my cut.” | $150, 110 XP, karma -15 |
+| Become her partner for $100 before fixing it, and come back the next day | your share: $250, 150 XP, karma -10 |
 | “And the factory, does it let you sell the street's water?” (Barter) | Odile takes half: 230 XP |
 
-**Reputation**
-
-| Your reply | What it changes |
-|---|---|
-| Hubert, repairman : The pump in the Rivets has broken down, and they&#x27;re out of water. | The Rivets +10 |
-| Rosalie, a dollar a bucket : And the factory, does it let you sell the street&#x27;s water? | The Rivets +5 |
-| Rosalie, a dollar a bucket : [Take your cut.] | The Rivets -15 |
+💡 Fixing the pump is already worth 300 XP.
 
 [Back to top](#last-bolt-and-the-rivets)

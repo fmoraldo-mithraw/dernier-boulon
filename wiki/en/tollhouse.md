@@ -54,22 +54,29 @@ The Contingencies, raiders under contract, hold the road and hand out receipts. 
 **Who gives it:** Colin, apprentice raider.
 
 <table>
-<tr><td width="250" valign="top"><img src="../images/BOCOLIN.jpg" width="230" alt="Colin, apprentice raider"><br><sub>Colin, apprentice raider</sub><br></td><td valign="top"><b>1.</b> Colin tries to rob you. Help him.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOCOLIN.jpg" width="230" alt="Colin, apprentice raider"><br><sub>Colin, apprentice raider</sub><br></td><td valign="top"><b>1.</b> Colin tries to rob you: “[Put your hands up and give him $10.]”, or steal his gun (Steal, easy).</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOCOLIN.jpg" width="230" alt="Colin, apprentice raider"><br><sub>Colin, apprentice raider</sub><br></td><td valign="top"><b>2.</b> Ask him: “So, you're a real raider now?” He needs real loot and a signed receipt.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOURSUL.jpg" width="230" alt="Ursule, in a hurry"><br><sub>Ursule, in a hurry</sub><br></td><td valign="top"><b>3.</b> In the line, Ursule is in a hurry to be robbed: “There's a young raider over there with no customers. He doesn't take breaks.”</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOCOLIN.jpg" width="230" alt="Colin, apprentice raider"><br><sub>Colin, apprentice raider</sub><br></td><td valign="top"><b>4.</b> Go back to Colin. He looked inside the bag.</td></tr>
 </table>
 
 | How to finish | What you get |
 |---|---|
-| “[Put your hands up and give him $10.]” | 190 XP, karma +5 |
+| “Redding's straight ahead. You wanted to look after brahmin: she has one.” | he leaves for good: 380 XP, karma +20 |
+| “Take these two stimpaks for the captain, and I'll have the bag delivered.” | 300 XP, karma +15 |
+| “A raider doesn't read the mail. Give it to the captain.” | $40, 150 XP, karma -25 |
+| Sign the receipt yourself, for $50 | 110 XP, karma +5 |
 | “You know the Brotherhood's recruiting? They supply the armor.” (if Hautmont is looking for a recruit) | 300 XP; also settles the recruit |
-| Steal his gun (Steal, easy) | 230 XP, karma -5 |
 
 **Reputation**
 
 | Your reply | What it changes |
 |---|---|
-| Colin, apprentice raider : [Put your hands up and give him $10.] | The Tollhouse +5 |
-| Colin, apprentice raider : [Steal his pistol while he&#x27;s talking.] | The Tollhouse -10 |
 | Colin, apprentice raider : You know the Brotherhood&#x27;s recruiting? They supply the armor. | The Brotherhood +5, The Tollhouse -5 |
+| Colin, apprentice raider : Give me your form. Here&#x27;s fifty dollars, and my signature. | The Tollhouse +5 |
+| Colin, apprentice raider : Redding&#x27;s straight ahead. You wanted to look after brahmin: she has one. | The Tollhouse -5 |
+| Colin, apprentice raider : Take these two stimpaks for the captain, and I&#x27;ll have the bag delivered. | The Tollhouse +5 |
+| Colin, apprentice raider : A raider doesn&#x27;t read the mail. Give it to the captain. | The Tollhouse +15 |
 
 [Back to top](#the-tollhouse)
 
@@ -87,7 +94,7 @@ The Contingencies, raiders under contract, hold the road and hand out receipts. 
 | How to finish | What you get |
 |---|---|
 | Find him an employer: ask Firmin, then “He has an employer now. Here's his advance. [$150]” | 450 XP, karma +25 |
-| “[Cut the rope while they're counting the people in line.]” (Sneak, hard) | 450 XP, karma +15 |
+| “[Cut the rope while they're counting the people in line.]” (Sneak, hard), or “[Slip a firecracker under the barrier, and wait for them to run.]” (Traps) | 450 XP, karma +15 |
 | Pay $150 | 300 XP, karma +20 |
 | Prove they have the wrong man (Speech): another takes his place | 380 XP, karma -10 |
 | Watch | 110 XP, karma -30 |
@@ -101,6 +108,7 @@ The Contingencies, raiders under contract, hold the road and hand out receipts. 
 | Captain Prudence : I read his form. Are you sure you tied up the right man? | The Tollhouse +5 |
 | Captain Prudence : One seat, please. [Stay until morning. $10] | The Tollhouse +5 |
 | Fulbert, three reminders : [Cut the rope while they&#x27;re counting the people in line.] | The Tollhouse -15 |
+| Fulbert, three reminders : [Slip a firecracker under the barrier, and wait for them to run.] | The Tollhouse -15 |
 | Fulbert, three reminders : [Cut the rope. Nobody&#x27;s watching the line anymore.] | The Tollhouse -15 |
 
 [Back to top](#the-tollhouse)

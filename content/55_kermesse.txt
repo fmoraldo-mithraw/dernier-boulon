@@ -132,6 +132,7 @@ Il devient gris. "J'avais un numéro honnête, avant. Je lançais autour des gen
 - prendre {&CHASSE>=3; cede; &AFFB:=2; xp 600; karma 10} [Prendre le papier.] | [Take the paper.]
 - chasseurs {&CHASSE<3; &AFFB:=1; &CHASSE=0?1} Je vais leur parler. | I'll have a talk with them.
 ~ donne/refuse 14 -20 {&CHASSE<3} Ils vous ont déjà trouvé, Pipo. La seule question, c'est ce qu'ils trouveront dans votre poche. | They've already found you, Pipo. The only question is what they'll find in your pocket.
+~ cour/cour_non 8 -20 {&CHASSE<3} [Le faire sortir par la cour, sans que les deux hommes l'entendent.] | [Get him out through the yard, without the two men hearing.]
 - retour {iq 0} Je n'ai vu personne. | I didn't see anybody.
 = chasseurs
 "Leur parler", répète Pipo. Il se lève pour mieux voir la rue, et pour la première fois il s'éloigne du mur. "Visez les genoux du grand. Il danse." | "Have a talk with them," Pipo repeats. He stands up to get a better view of the street, and for the first time he moves away from the wall. "Aim for the tall one's knees. He dances."
@@ -147,6 +148,12 @@ Il devient gris. "J'avais un numéro honnête, avant. Je lançais autour des gen
 = donne {cede; &AFFB:=2; &SUPAUL:=1; xp 600}
 Il réfléchit, puis il pose un papier plié sur la table. "C'est le quart avec les couteaux", dit-il. "Et si vous voyez leur colosse, Petit Paul, sachez qu'il croit que les gens s'endorment. Personne n'a jamais osé lui dire." | He thinks it over, then he puts a folded paper on the table. "It's the quarter with the knives," he says. "And if you see their colossus, Little Paul, you should know he thinks people fall asleep. Nobody ever dared to tell him."
 - . {iq 0} [Prendre le papier.] | [Take the paper.]
+= cour {cede; &AFFB:=2; &SUPAUL:=1; xp 600; karma 10}
+Vous traversez la cour en chaussettes. Au portail, un des deux hommes raconte une blague, et Pipo connaît la fin : il se mord la main pour ne pas rire. De l'autre côté de la route, il te donne le papier plié. "Le quart avec les couteaux. Et leur colosse, Petit Paul, croit que les gens s'endorment. Personne ne lui a jamais dit." | You cross the yard in your socks. At the gate one of the two men is telling a joke, and Pipo knows the ending: he bites his hand so as not to laugh. On the other side of the road, he gives you the folded paper. "The quarter with the knives. And their giant, Little Paul, thinks people fall asleep. Nobody has ever told him."
+- . {iq 0} Remettez vos chaussures, et marchez. | Put your shoes back on, and walk.
+= cour_non
+Une boîte de conserve roule. Dehors, on arrête de rire. Pipo est déjà retourné contre son mur, les mains à plat. "Pas ce soir", dit-il. "Ils ont reconnu mon pas. Ils l'ont compté assez souvent." | A tin can rolls. Outside, the laughing stops. Pipo is already back against his wall, hands flat. "Not tonight," he says. "They recognized my step. They've counted it often enough."
+- . {} Je reviendrai vous chercher. | I'll come back for you.
 = refuse
 "Alors ils trouveront ma poche vide", dit Pipo. "Je mangerai le papier." Il a l'air d'y avoir déjà pensé. | "Then they'll find my pocket empty," says Pipo. "I'll eat the paper." He looks as if he has already thought about it.
 - retour {iq 0} Ne mangez rien. Je reviens. | Don't eat anything. I'll be back.

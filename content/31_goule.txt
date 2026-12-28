@@ -25,6 +25,8 @@ Ne restez donc pas au soleil, vous allez finir comme nous. ... Je plaisante, <mo
 + retour
 - nom {} Pourquoi est-ce que ça s'appelle Neuf-Cents ? | Why is it called Nine Hundred?
 + accueil,retour
+- sinistre {&SINIST=1; $GOUL!=5; $GOUL!=3} L'homme qui vous a vendu vos places voudrait venir vivre ici. | The man who sold you your places would like to come and live here.
+- sinistre2 {&SINIST=2; $GOUL!=5; $GOUL!=3} A propos de ce que Blaise vous doit... | About what Blaise owes you...
 - voisins {} Et avec les autres villages, ça se passe bien ? | And the other villages, do you get along with them?
 - petition {$PETI=1} J'ai une lettre pour vous. Elle vient de toute la vallée. | I have a letter for you. From the whole valley.
 - lits {$LITS=1; x(global_var($PROG) == 12 or global_var($PROG) == 16)} L'Abri 47 est ouvert, et il a quarante-trois lits libres. | Vault 47 is open, and it has forty-three free beds.
@@ -141,6 +143,28 @@ Des noix ! ... Enfin, quand j'ai fermé le bocal, en 2077, c'étaient des noix. 
 = blaise2
 Rien, pendant toute la soupe. Et puis il a sorti son carnet et il a demandé pardon à chacun, table par table, en l'appelant par son nom et par son numéro. A la fin, c'est Hubert qui lui a passé le sel. | Nothing, all through the soup. And then he took out his notebook and he apologized to each of us, table by table, calling us by name and by number. In the end it was Hubert who passed him the salt.
 - retour {iq 0} C'est un début. | It's a start.
+= sinistre {&SINIST:=2}
+Elle pose son plat. "Blaise. Avec la cravate." Elle ouvre un tiroir, et il est plein de formulaires, tous remplis, tous datés. "Soixante déclarations de sinistre. Chacun a fait la sienne, le premier hiver, pour s'occuper. On a voté en 2080 : le jour où il paie, il entre. On ne pensait pas qu'il viendrait, alors on avait mis cher." | She puts down her dish. "Blaise. With the tie." She opens a drawer, and it's full of forms, every one filled in, every one dated. "Sixty insurance claims. Everybody did their own, that first winter, to keep busy. We voted in 2080: the day he pays, he comes in. We didn't think he'd come, so we set it high."
+- sinistre2 {} Cher comment ? | How high?
+- . {} Je vais voir ce qu'il a à répondre. | I'll see what he has to say.
+= sinistre2
+"Trois cents dollars. C'était une somme, à l'époque où c'était encore de l'argent." Elle lisse la première feuille du tiroir. C'est la sienne, et à la ligne "objet perdu", elle a écrit : "le jardin". | "Three hundred dollars. That was a lot, back when it was still money." She smooths out the first sheet in the drawer. It's hers, and on the line "item lost," she wrote: "the yard."
+- sin_paye {c>=300; caps -300} Voilà trois cents dollars, de sa part. | Here are three hundred dollars, from him.
+- sin_clause {&CLAUSE=1} Article 9 : il vous doit sa compagnie, jusqu'au règlement du dossier. | Article 9: he owes you his company, until the case is settled.
+~ sin_paye2/sin_non 14 -20 {} Il a perdu la même porte que vous. Il était le numéro 901. | He lost the same door you did. He was number 901.
+- . {} Gardez ce tiroir ouvert, je reviens. | Keep that drawer open, I'll be back.
+= sin_paye {&SINIST:=3; xp 150; rep NC 5}
+Elle compte les billets, et elle barre les soixante feuilles d'un seul trait. "Voilà. Il est remboursé." Elle regarde l'argent. "On va racheter des graines de gazon. Ca prendra du temps, mais on commence à savoir attendre." | She counts the bills, and crosses out all sixty sheets with a single line. "There. He's paid up." She looks at the money. "We'll buy grass seed. It'll take time, but we're getting good at waiting."
+- . {} Je vais lui dire de faire sa valise. | I'll tell him to pack.
+= sin_paye2 {&SINIST:=3; xp 230; rep NC 5}
+"901 ?" Elle regarde la liste des quarante-trois places, puis le numéro du reçu, puis la rue. "Alors il était derrière nous. Tout ce temps-là, il était derrière nous, dans la file." Elle referme le tiroir. "Dites-lui qu'on lui a gardé la sienne." | "901?" She looks at the list of forty-three places, then at the number on the receipt, then at the street. "Then he was behind us. All that time, he was behind us in the line." She shuts the drawer. "Tell him we saved his place."
+- . {} Il sera content. Il aime les listes. | He'll be glad. He likes lists.
+= sin_clause {&SINIST:=4; xp 300; rep NC 10}
+Elle lit le dos de la brochure, et elle rit jusqu'à devoir se rattraper au mur. "Sa compagnie ! Jusqu'au règlement !" Elle prend les soixante feuilles sous le bras. "Alors on ne règle rien. Il en écoutera une tous les soirs, et après la soixantième, on recommencera. Il y en a ici qui n'ont jamais trouvé personne à qui la lire." | She reads the back of the brochure, and laughs until she has to catch herself on the wall. "His company! Until it's settled!" She tucks the sixty sheets under her arm. "Then we won't settle a thing. He'll listen to one every evening, and after the sixtieth we'll start over. There are people here who never found anybody to read theirs to."
+- . {} Je lui dirai d'apporter un crayon. | I'll tell him to bring a pencil.
+= sin_non
+"C'est très bien dit", répond-elle. "On l'a beaucoup dit, à l'époque, et personne n'a ouvert." Elle repousse le tiroir, mais pas jusqu'au bout. | "That's very well put," she answers. "We said it a lot, back then, and nobody opened." She pushes the drawer in, but not all the way.
+- . {} Je trouverai autre chose. | I'll find something else.
 @ BOHUBER | Hubert, réparateur | Hubert, repairman | Attention, je suis fragile ! | Careful, I come apart! | town | Hubert | Hubert
 ! Une goule en bleu de travail. Il porte plus d'outils à la ceinture qu'il ne lui reste de doigts. | A ghoul in overalls. He has more tools than fingers.
 * fini {$POMP=3}

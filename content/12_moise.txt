@@ -68,13 +68,20 @@ Il est sous une planche, chez moi, enveloppé dans une nappe. C'est toujours tro
 - troc {x((global_var($ONCE) bwand 512) != 0); fresh 21} La dirigeante m'a donné ta clé. Je te l'échange contre le journal. | The Overseer gave me your key. I'll trade it to you for the log.
 - donne {c>=300; caps -300} Voilà trois cents dollars. | Here's three hundred dollars.
 - promis {karma -10; rep BE -15; x((global_var($ONCE) bwand 2097152) == 0)} La dirigeante m'a dit que ta chambre était prête. [Mentir.] | The Overseer told me your room was ready. [Lie.]
-~ verite/refus_noms 14 10 {&MOICHA=1} L'abri t'a utilisé, puis oublié. Donne-moi ce journal, que quelqu'un sache au moins ce qui est arrivé à tes morts. | The Vault used you, then forgot you. Give me that journal, so somebody at least knows what happened to your dead.
+~ verite/refus_noms 14 0 {&MOICHA=1} L'abri t'a utilisé, puis oublié. Donne-moi ce journal, que quelqu'un sache au moins ce qui est arrivé à tes morts. | The Vault used you, then forgot you. Give me that journal, so somebody at least knows what happened to your dead.
+~ planche/planche_non 8 -15 {&CHAMOI>=1} [Attendre qu'il lise ses noms, et soulever la planche.] | [Wait until he's reading his names, and lift the floorboard.]
 - refus {&MOICHA=1} Tu as tué soixante et une personnes pour avoir l'eau chaude. | You killed sixty-one people to get hot water.
 - . {} Je reviendrai. | I'll come back.
 = refus
 Je n'ai tué personne. J'ai rempli un formulaire et je l'ai envoyé. C'est tout ce que j'ai fait. Celui qui l'a lu a dû dire la même chose, et celui qui a signé aussi. Je ne veux plus en parler. | I didn't kill anybody. I filled out a form and I sent it. That's all I did. The one who read it must have said the same thing, and so must the one who signed it. I don't want to talk about it anymore.
 - journal2 {} Alors parlons seulement du journal. | Then let's just talk about the log.
 - . {} Alors reste ici avec eux. | Then stay here with them.
+= planche {$HLOG:=1; $LOG:=2; give %LOG 1; fade; xp 150; karma -10; rep BE -15; m3:=2}
+Il lit debout, dehors, le dos tourné. Au vingtième nom, tu as la planche. Au quarantième, tu as le journal. Tu restes jusqu'au soixante et unième, parce que partir avant te gêne. Il éteint sa lampe et il dit bonne nuit, à tout le monde. Tu n'es pas sûr<^e> qu'il ne t'ait pas compté<^e>. | He reads standing up, outside, with his back turned. By the twentieth name you've got the board. By the fortieth you've got the log. You stay until the sixty-first, because leaving before that bothers you. He puts out his lamp and says good night, to everybody. You're not sure he didn't count you.
+- . {iq 0} [Refermer la planche, tout doucement.] | [Close the floorboard, very gently.]
+= planche_non
+Le plancher craque au neuvième nom. Moïse s'arrête, il attend, puis il reprend au premier. "Il ne faut pas les interrompre", dit-il sans se retourner. "Après, je ne sais plus où ils en sont." | The floor creaks at the ninth name. Moses stops, waits, then starts over from the first. "You mustn't interrupt them," he says without turning around. "Afterward I don't know where they are."
+- . {} [Sortir sur la pointe des pieds.] | [Tiptoe out.]
 = refus_noms
 Leurs noms, je les lis tous les soirs, à voix haute, avant d'aller me coucher. Si tu emportes le journal, qu'est-ce que je ferai, moi, quand la nuit tombera ? ... Non. Tu as peut-être raison, mais laisse-moi y réfléchir. | I read their names every evening, out loud, before I go to bed. If you take the log away, what am I supposed to do when night falls? ... No. You may be right, but let me think about it.
 - journal2 {} Alors cherchons un autre arrangement. | Then let's find some other arrangement.

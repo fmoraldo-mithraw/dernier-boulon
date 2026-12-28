@@ -36,10 +36,17 @@ Tous les samedis, depuis cent soixante ans. Il paie, il s'assoit au bord du lit,
 Un point faible ? Bien sûr. Mais c'est un secret professionnel, mon chou, et c'est tout ce qu'on a sauvé de la civilisation, le secret professionnel. Ca, et les tickets de rationnement. | A weak spot? Of course. But that's a professional secret, honey, and that's all we've saved of civilization, professional secrets. That and ration tickets.
 - truc_ok {c>=150; caps -150} La civilisation, je peux l'aider. Voilà 150 $. | I can help civilization out. Here's $150.
 ~ truc_ok/truc_non 14 -30 {} C'est pour le disque des chevaliers. Ils veulent juste qu'on les ramène chez eux. | It's for the knights' disk. All they want is to be taken home.
+~ orteil/orteil_non 7 -15 {} [Lui recoudre l'orteil qui ne tient plus.] | [Sew back the toe that won't stay on.]
 - retour {} Gardez-le, votre secret. | Keep your secret.
 = truc_ok {&VIOTRU:=1; xp 110}
 Elle se penche à ton oreille. "Au troisième verre, dis-lui que je l'attends, et que ce n'est pas samedi." Elle se redresse et tire sur sa cigarette éteinte. "Il se lèvera. Il n'a jamais su rester assis quand on dit mon nom." | She leans in to your ear. "On the third glass, tell him I'm waiting for him, and that it isn't Saturday." She straightens up and takes a drag on her unlit cigarette. "He'll stand up. He never could stay seated when somebody says my name."
 - retour {iq 0} C'est cruel. Merci. | That's cruel. Thank you.
+= orteil {&VIOTRU:=1; xp 110; rep NC 3}
+Elle remue le pied, et tout suit. Elle compte jusqu'à dix, et elle s'arrête, étonnée d'être arrivée au bout. "Ca, mon chou, ce n'était pas dans le tarif." Elle se penche à ton oreille. "Au troisième verre, dis à Pradel que je l'attends, et que ce n'est pas samedi. Il se lèvera." | She wiggles her foot, and everything follows. She counts to ten, and stops, surprised to have made it to the end. "That, honey, wasn't on the price list." She leans over to your ear. "At the third glass, tell Pradel I'm waiting for him, and that it isn't Saturday. He'll get up."
+- retour {iq 0} C'est cruel. Ne dansez pas avant demain. | That's cruel. No dancing before tomorrow.
+= orteil_non
+L'aiguille passe, et l'orteil reste dans ta main. Elle le reprend, elle le met dans sa boîte à bijoux, et elle te caresse la joue. "Tu trembles, mon chou. Reviens quand tu auras dormi." | The needle goes through, and the toe stays in your hand. She takes it back, puts it in her jewelry box, and strokes your cheek. "You're shaking, honey. Come back when you've had some sleep."
+- . {} Je suis désolé<^e>. C'était le petit. | I'm sorry. It was the little one.
 = truc_non
 Tu as une jolie façon de demander, mon chou, mais il me raconte sa semaine depuis cent soixante ans. Pour ce prix-là, tu ne m'as raconté qu'une phrase. | You have a nice way of asking, honey, but he's been telling me about his week for a hundred and sixty years. All you've told me is one sentence.
 - retour {iq 0} C'était une bonne phrase. | It was a good sentence.

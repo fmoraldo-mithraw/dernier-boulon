@@ -17,7 +17,8 @@ Vous venez pour le gris ? Il en reste, servez-vous. De toute façon, il en reste
 - rappel {$CUISINE=1} Qu'est-ce que vous m'aviez commandé, déjà ? | What was it you ordered from me again?
 - livre {$CUISINE=1; $IGUA!=2; $IGUA!=3; $IGUA!=4; i81>=3; take 81 3} Voilà trois iguanes en brochette. Ils sont encore tièdes. | Here are three iguanas on a stick. They're still warm.
 - raymond {$CUISINE=1; x(global_var($IGUA) >= 2 and global_var($IGUA) <= 4); i81>=3; take 81 3} Voilà trois brochettes. [Ne pas lui dire qui il y a dedans.] | Here are three skewers. [Don't tell him who's in them.]
-~ rat/rat_non 14 10 {$CUISINE=1; $RATS>=2} J'ai de l'iguane des profondeurs. [Lui vendre des rats de la cave.] | I have deep-cave iguana. [Sell him the rats from the cellar.]
+~ rat/rat_non 14 -15 {$CUISINE=1; $RATS>=2} J'ai de l'iguane des profondeurs. [Lui vendre des rats de la cave.] | I have deep-cave iguana. [Sell him the rats from the cellar.]
+~ rat/rat_non 7 -10 {$CUISINE=1; $RATS>=2} [Recoudre trois rats en un seul iguane.] | [Sew three rats into a single iguana.]
 + retour
 - frites {$PROG<11; &SUFRIT=0} Vous faites du gris tous les jours de l'année ? | You make gray every day of the year?
 + accueil,retour
@@ -97,13 +98,22 @@ Tous les jours, oui, parce qu'il faut bien manger entre deux cuisses d'iguane. S
 = pause
 Ils sont vingt là-dedans, et ils ont le casque sur les oreilles depuis l'enfance. Ils ne se lèvent que lorsque je sonne le repas. L'ennui, c'est qu'ils ne se dérangent même plus, parce qu'ils savent que c'est du gris. Pour les faire tous sortir, il faudrait que j'annonce un plat d'une autre couleur. | There are twenty of them in there, and they've had headsets on since childhood. They only get up when I ring for the meal. The trouble is, they don't even bother anymore, because they know it's gray. To get them all out, I'd have to announce a dish in another color.
 ? {$CUISINE>=2} Ils sont vingt là-dedans, avec le casque sur les oreilles depuis l'enfance. Depuis que je sers de la viande, ils se lèvent quand je sonne, mais par petits groupes, jamais tous à la fois. Pour les faire tous sortir, il faudrait que j'annonce un plat d'une couleur qu'ils n'ont jamais vue. | There are twenty of them in there, with headsets on since childhood. Since I started serving meat they get up when I ring, but in small groups, never all at once. To get them all out, I'd have to announce a dish in a color they've never seen.
-~ salle/salle_non 14 0 {} Annoncez du rouge. Rien ne vous oblige à en servir. | Announce something red. Nothing says you have to serve any.
+~ salle/salle_non 14 -15 {} Annoncez du rouge. Rien ne vous oblige à en servir. | Announce something red. Nothing says you have to serve any.
+~ cloche/cloche_non 13 -20 {} [Démonter la cloche, et lui faire sonner le signal d'incendie.] | [Take the bell apart, and make it ring the fire signal.]
 - salle {c>=100; caps -100} Voilà cent dollars. Achetez de la couleur à Ferdinand. | Here's a hundred dollars. Buy some coloring from Ferdinand.
 - . {} Laissez-moi trouver une couleur. | Let me come up with a color.
 = salle {&SALLE=0?1; xp 150}
 Il sonne et il crie : "Aujourd'hui, c'est rouge !" Il y a un silence, puis vingt chaises reculent en même temps, pour la première fois depuis des années. "Vous avez dix minutes", te souffle-t-il. "Après, ils auront goûté, et ils retourneront écouter les autres pour se consoler." | He rings and shouts: "Today, it's red!" There's a silence, then twenty chairs scrape back at the same time, for the first time in years. "You have ten minutes," he whispers. "After that they'll have tasted it, and they'll go back to listening to other people for consolation."
 - retour {iq 0} Dix minutes, ça suffira. | Ten minutes will do.
 - . {} [Filer vers la salle d'écoute.] | [Hurry to the listening room.]
+= cloche {&SALLE=0?1; xp 150}
+La cloche sonne trois coups longs. Dans la salle d'écoute, vingt personnes se lèvent et se mettent en rang, par ordre alphabétique, comme sur l'affiche. Personne n'a jamais entendu ce signal, mais tout le monde le connaît. "Ils vont jusqu'au point de rassemblement", dit Paulin. "C'est ma cuisine. Je n'ai que dix assiettes." | The bell rings three long strokes. In the listening room, twenty people stand up and get in line, in alphabetical order, like on the poster. Nobody has ever heard that signal, but everybody knows it. "They're going to the assembly point," says Paulin. "It's my kitchen. I only have ten plates."
+- retour {iq 0} Servez-leur du gris. Ils seront rassurés. | Serve them some gray. They'll be reassured.
+- . {} [Filer vers la salle d'écoute.] | [Head for the listening room.]
+= cloche_non
+La cloche fait "poc". Paulin la regarde comme on regarde un ami malade. "Elle a cent soixante ans. Donnez-lui la nuit." | The bell goes "tock." Paulin looks at it the way you'd look at a sick friend. "It's a hundred and sixty years old. Give it the night."
+- pause {} Cherchons autre chose. | Let's find something else.
+- . {} Je repasserai. | I'll come back.
 = salle_non
 Ils ne me croiront pas. En 2229, je leur avais promis du jaune, et j'ai servi du gris avec un citron dessiné sur la carte. Ils m'en parlent encore. Vous savez, ces gens-là sont payés pour retenir tout ce qu'ils entendent. | They won't believe me. In 2229, I promised them yellow, and I served gray with a lemon drawn on the menu. They still bring it up. You know, those people are paid to remember everything they hear.
 - pause {} J'ai peut-être une autre idée. | I might have another idea.

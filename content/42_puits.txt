@@ -1,5 +1,9 @@
 @ BOROSAL | Rosalie, un dollar le seau | Rosalie, a dollar a bucket | Mon puits ! Touchez pas à mon puits ! | My well! Hands off my well! | town | Rosalie | Rosalie
 ! Une femme assise sur la margelle d'un puits, un seau entre les genoux et une clé à molette à la ceinture. | A woman sitting on the rim of the well, a bucket between her knees and a wrench in her belt.
+* pompe1 {&SEAU=2; &POMVUE=0}
+* sabot {&SEAU=2; &SABOT=0; x((game_time / 864000) - &POMJOU >= 1)}
+* sabot2 {&SEAU=2; x(&SABOT == 1 or &SABOT == 2)}
+* metier {&SEAU=2; &SABOT=3}
 * fini {&SEAU>=2}
 * retour {met}
 * accueil
@@ -37,6 +41,9 @@ L'usine ? Odile, la patronne, elle sait tout ce qui se passe jusqu'à la sirène
 - . {} Tant pis. | Too bad.
 = fini
 L'eau est gratuite, maintenant, puisque la pompe remarche. Alors je vends des seaux. C'est deux dollars pièce. Ils en ont bien besoin, s'ils veulent la rapporter chez eux, leur eau gratuite. | Water's free now, since the pump's running again. So I sell buckets. They're two dollars each. They sure need them, if they want to carry it home, that free water of theirs.
+? {&SABOT=4} J'ai une ardoise, une musette, et quatre villages qui m'attendent. Hier, à une pompe, une vieille m'a demandé si j'étais la fille de la dame à la clé. J'ai dit oui. Elle m'a donné une pomme de terre entière. | I've got a slate, a kit bag, and four villages waiting for me. Yesterday, at a pump, an old woman asked me if I was the daughter of the lady with the wrench. I said yes. She gave me a whole potato.
+? {&SABOT=5} Je tire l'eau pour tout le monde, et gratuitement. Ils ont voté. Gaston appelle ça un travail d'intérêt général. Moi, j'appelle ça mal aux bras. | I draw water for everybody, free of charge. They took a vote. Gaston calls it community service. I call it sore arms.
+? {&SABOT=6} La pompe tombe en panne le lundi, et je la répare le jeudi. C'est régulier, les gens s'organisent. Ils disent que j'ai la main. | The pump breaks down on Mondays, and I fix it on Thursdays. It's regular, people plan around it. They say I've got the touch.
 ? {&SEAU=3; x((game_time / 864000) - &RDVEAU < 1)} Déjà ? J'ai vendu quatre seaux depuis tout à l'heure. Laisse-leur au moins le temps d'avoir soif, et repasse demain. | Already? I've sold four buckets since a while ago. At least give them time to get thirsty, and come back tomorrow.
 ? {&SEAU=3} On est à deux dollars le seau, et personne est mort de soif. Enfin, personne que je connaisse. Tiens, voilà ta part, je l'avais mise de côté. | We're at two dollars a bucket, and nobody's died of thirst. Well, nobody I know. Here, take your cut, I'd set it aside.
 ? {&SEAU=4} T'as déjà eu ta part, on est quittes. Et reviens pas me voir tous les jours. Si les gens croient que t'es riche, un matin, tu vas te réveiller et il te manquera un écrou quelque part. | You already got your cut, we're even. And don't come see me every day. If people think you're rich, one morning you're going to wake up and there'll be a nut missing someplace.
@@ -49,11 +56,39 @@ Ce sont deux cent cinquante dollars, tout mouillés. Derrière toi, un ouvrier f
 - retour {iq 0} C'est un plaisir de travailler avec toi. | It's a pleasure working with you.
 - . {} [Céder ta place à l'ouvrier.] | [Give up your place to the worker.]
 - . {} [Partir sans te retourner.] | [Leave without turning around.]
-= cle
+= cle {&CLEROS:=1}
 C'était à ma mère. Elle réparait les pompes, de la Fosse à Modoc, et elle a jamais rien demandé à personne. Quand elle est tombée malade, elle a fait demander de l'aide dans tous ces villages. On m'a donné des bénédictions, et une moitié de pomme de terre. Je l'ai enterrée avec. Mais j'ai gardé la clé, et j'ai changé de méthode. | It was my mother's. She fixed pumps, from the Den to Modoc, and she never asked anybody for a thing. When she got sick, she sent word for help to all those villages. They gave me blessings, and half a potato. I buried her with it. But I kept the wrench, and I changed methods.
 - retour {&SEAU<2} Alors va pour un dollar. | Then a dollar it is.
 - retour {&SEAU>=2} Je comprends mieux tes prix. | I understand your prices better now.
 - . {} Je n'ai pas soif, merci. | I'm not thirsty.
+= pompe1 {&POMVUE:=1; x&POMJOU:=today}
+L'eau est gratuite, il paraît, puisque la pompe remarche. Bravo. C'est toi qui l'as réparée, on me l'a dit douze fois depuis ce matin. Elle regarde la pompe comme on regarde quelqu'un qui vous a pris votre place. "Elle tiendra pas. Les pompes, ça tient jamais." | I hear the water's free, now the pump's running again. Congratulations. You're the one who fixed it, I've been told twelve times since this morning. She looks at the pump the way you'd look at somebody who took your seat. "It won't last. Pumps never do."
+- . {} Elle a l'air solide, pourtant. | It looks solid to me, though.
+- . {} C'est une menace ou une prévision ? | Is that a threat or a forecast?
+= sabot {&SABOT:=1}
+C'est un dollar le seau. La pompe ? Ah oui, la pompe. Elle est retombée en panne cette nuit, la pauvre. C'est un pur hasard. Il lui manque une goupille, et Rosalie en a une dans les cheveux, qui n'y était pas hier. | It's a dollar a bucket. The pump? Oh yes, the pump. It broke down again last night, poor thing. It's a pure coincidence. It's missing a cotter pin, and Rosalie has one in her hair that wasn't there yesterday.
+- sabot_vu {} C'est joli, ce que tu as dans les cheveux. | That's a pretty thing you've got in your hair.
+- . {} Je vais y réfléchir. | I'll think about it.
+= sabot_vu
+Elle y porte la main, trop tard. "Et alors ? Elle me nourrit pas, ta pompe. Le jour où l'eau est gratuite, moi, je suis qui ? Une bonne femme assise sur un trou." | Her hand goes up to it, too late. "So what? Your pump doesn't feed me. The day water's free, who am I? Some woman sitting on a hole."
+= sabot2
+C'est toujours un dollar le seau. Et arrête de regarder mes cheveux. | It's still a dollar a bucket. And stop looking at my hair.
+? {&SABOT=2} Alors ? Il a dit quoi, ton maire ? Non, me dis pas. Si, dis-moi. | Well? What did your mayor say? No, don't tell me. Yes, tell me.
++ sabot_vu,sabot2
+- sabot_mere {&CLEROS=1; &SABOT=1} Cette clé, ta mère s'en servait dans l'autre sens. | That wrench, your mother used to turn it the other way.
+- cle {&CLEROS=0} Et cette clé à molette, elle vient d'où ? | And that wrench, where does it come from?
+- sabot_part {x(&SABOT == 1 or &SABOT == 2)} Une panne par semaine, c'est crédible. Je veux ma part. | One breakdown a week is believable. I want my cut.
+- . {x(&SABOT == 1 or &SABOT == 2)} Je connais quelqu'un, au bar, que ta goupille va intéresser. | I know somebody at the bar who'll be interested in your pin.
+- . {} Je n'ai pas soif. | I'm not thirsty.
+= sabot_mere {&SABOT:=2}
+Elle ne répond pas. Elle tourne la clé dans un sens, puis dans l'autre, dans le vide. "Elle était pas payée", dit-elle. "Personne l'a jamais payée. Tu trouves quelqu'un qui paie, je répare toutes les pompes de la vallée, et je me coiffe autrement." | She doesn't answer. She turns the wrench one way, then the other, in the air. "She didn't get paid," she says. "Nobody ever paid her. You find somebody who pays, and I'll fix every pump in the valley, and do my hair another way."
+- . {} Le maire, lui, dort à côté du puits quand il tombe en panne. Je vais lui parler. | The mayor sleeps next to the well when it breaks down. I'll go and talk to him.
+= sabot_part {&SABOT:=6; caps 150; xp 110; karma -15; rep RI -15}
+"Le lundi, alors. Les gens aiment bien quand c'est régulier." Elle te donne cent cinquante dollars, et elle remet la goupille dans ses cheveux. Dans la rue, un enfant actionne la pompe, et il écoute s'il y a encore quelque chose au fond. | "Mondays, then. People like it when it's regular." She gives you a hundred and fifty dollars, and puts the pin back in her hair. In the street a child works the pump handle, and listens to hear if there's still something down there.
+- . {iq 0} A lundi, Rosalie. | See you Monday, Rosalie.
+= metier {&SABOT:=4; xp 450; karma 15; rep RI 15}
+"Payée ? Par tout le monde ? Tous les mois ?" Elle retire la goupille de ses cheveux, et ils lui tombent sur la figure. Elle va jusqu'à la pompe, elle tourne la clé dans l'autre sens, et l'eau vient. Elle reste un moment la main dessous. "Elle disait que ça se sentait dans le manche", dit-elle, "quand ça prenait." | "Paid? By everybody? Every month?" She pulls the pin out of her hair, and it falls over her face. She goes to the pump, turns the wrench the other way, and the water comes. She stays there a while with her hand under it. "She used to say you could feel it in the handle," she says, "when it caught."
+- . {iq 0} Bon travail, Rosalie. | Good work, Rosalie.
 @ BOPERPE | Perpétue, qui compte les seaux | Perpétue, who counts the buckets | Le compte ! Je vais perdre le compte ! | The count! I'll lose the count! | town | Perpétue | Perpétue
 ! Une vieille femme près du puits, un seau plein à la main. Elle ne le pose pas. Des deux côtés de la clôture, des gens attendent, une pierre dans chaque main. | An old woman by the well, a full bucket in her hand. She won't put it down. On both sides of the fence people are waiting, a stone in each hand.
 * fini {&MILLE>=2}

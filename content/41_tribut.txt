@@ -130,6 +130,8 @@ C'est toujours ce joint. Hier, j'ai essayé d'en faire un avec du pain. Ca a ten
 ? {&JOINT=3} Colas m'a fait dire qu'il avait trouvé un joint, et qu'il vous l'avait donné pour moi. Je ne l'ai pas reçu. Il a dû se perdre en route. Ces petites choses-là, ça se perd facilement. | Colas sent word to me that he'd found a gasket, and that he'd given it to you for me. I never got it. It must have gotten lost on the way. Little things like that are easy to lose.
 % Vous vouliez savoir autre chose ? Asseyez-vous, si vous voulez. | Was there something else you wanted to know? Sit down, if you like.
 + accueil,retour
+- recrue {&DESVU=1; &DESERT=1; $RECR=2} Il y a un jeune homme du bunker, chez vous. | There's a young man from the bunker in your house.
+- recrue2 {&DESERT=2; $RECR=2; &DESLET=0} A propos de votre invité... | About your guest...
 - cuir {&PUITS=1} Et avec du cuir ? La semelle d'une botte, par exemple ? | What about leather? The sole of a boot, say?
 - fils {&FILS=0} Vous regardez souvent du côté du bunker, on dirait. | You seem to look at the bunker a lot.
 - fils2 {&FILS=2} J'ai vu votre fils, au bunker. Il m'a donné une réponse pour vous. | I saw your son, in the bunker. He gave me an answer for you.
@@ -151,6 +153,8 @@ Le joint est tout neuf, et il a gardé son étiquette : "Pièce 0077. Ne pas uti
 Elle marche. Je n'ai plus de raison de venir, mais je viens quand même tous les matins. J'ai pris l'habitude de m'asseoir ici. On voit bien la porte du bunker. | It works. I don't have a reason to come anymore, but I still come every morning. I've gotten used to sitting here. You get a good view of the bunker door.
 ? {&PUITS=3; &JOINT=2} Elle marche. J'ai gardé l'étiquette que Colas avait mise sur le joint. Il a écrit : "Bien serrer." C'est ce que je lui disais, quand il était petit et qu'il m'aidait. | It works. I kept the label Colas had put on the gasket. He'd written: "Tighten well." That's what I used to tell him, when he was little and he helped me.
 ? {&PUITS=3} Elle marche. J'ai gardé l'étiquette du joint, parce qu'elle est écrite à la main. Mon garçon travaille en bas. Je me dis que c'est peut-être son écriture. Je ne sais pas à quoi elle ressemble, maintenant. | It works. I kept the label off the gasket, because it's handwritten. My boy works down there. I tell myself it might be his writing. I don't know what it looks like, these days.
+- recrue {&DESVU=1; &DESERT=1; $RECR=2} Il y a un jeune homme du bunker, chez vous. | There's a young man from the bunker in your house.
+- recrue2 {&DESERT=2; $RECR=2; &DESLET=0} A propos de votre invité... | About your guest...
 - fils {&FILS=0} Vous regardez souvent du côté du bunker, on dirait. | You seem to look at the bunker a lot.
 - fils2 {&FILS=2} J'ai vu votre fils, au bunker. Il m'a donné une réponse pour vous. | I saw your son, in the bunker. He gave me an answer for you.
 - . {} Je vous laisse. Profitez bien de l'eau. | I'll leave you. Enjoy the water.
@@ -173,6 +177,18 @@ Il le tourne longtemps entre ses doigts. Il y a une étiquette, écrite à la ma
 = fils_vu
 Il me dépassait déjà d'une tête, quand ils l'ont emmené. Il se tait un moment. "Vous lui avez parlé ? Alors vous connaissez sa voix. Moi, je n'arrive plus à me la rappeler. Dites-lui que je suis là, le matin. Ca suffira." | He was already a head taller than me when they took him. He goes quiet for a while. "You talked to him? Then you know his voice. I can't remember it anymore. Tell him I'm here, in the mornings. That'll do."
 - retour {iq 0} Je le lui dirai. | I'll tell him.
+= recrue {&DESERT:=2}
+Il jette un oeil vers les tourelles. "Il est arrivé avec son assiette. Elle était pleine. Il a demandé d'où venait la viande, en bas, et on lui a dit : du village. Alors il a voulu voir le village." Il s'arrête un peu. "Il mange à notre table. Il ne finit jamais. Il laisse la moitié pour le petit d'à côté, et il croit qu'on ne le voit pas." | He glances at the turrets. "He turned up with his plate. It was full. He'd asked where the meat came from, down there, and they told him: from the village. So he wanted to see the village." He pauses. "He eats at our table. He never finishes. He leaves half of it for the little one next door, and thinks we don't notice."
+- recrue2 {} Ils vont venir le chercher. | They're going to come for him.
+- . {} Gardez-le encore un peu. | Keep him a little longer.
+= recrue2
+"Je sais. On m'en a déjà pris un, par cette porte-là. Celui-ci, il est sorti par la même." Il regarde ses mains. "Qu'est-ce qu'il faut faire ? Moi, je sais seulement réparer." | "I know. They already took one from me, through that door. This one came out of it." He looks at his hands. "What do we have to do? All I know is how to fix things."
+- recrue_let {} Ecrivez-leur. Demandez-le. Personne ne leur a jamais rien demandé. | Write to them. Ask for him. Nobody has ever asked them for anything.
+- . {} Je vais voir ce que je peux dire à l'Ancien. | I'll see what I can tell the Elder.
+= recrue_let {&DESLET:=1; xp 80}
+Il met longtemps. Il n'a pas l'habitude du crayon, et il appuie trop fort. "Nous demandons de garder le garçon. Il est utile. Il dit bonjour." Il signe, et il y ajoute le nom de Colas, puis il le raye. Onésime signe aussi, sans sourire. C'est à ça qu'on voit que c'est sérieux. | It takes him a while. He isn't used to pencils, and presses too hard. "We ask to keep the boy. He is useful. He says hello." He signs, and adds Colas's name, then crosses it out. Onésime signs too, without smiling. That's how you can tell it's serious.
+? {&FILS=0} Il met longtemps. Il n'a pas l'habitude du crayon, et il appuie trop fort. "Nous demandons de garder le garçon. Il est utile. Il dit bonjour." Il signe. Onésime signe aussi, sans sourire. C'est à ça qu'on voit que c'est sérieux. | It takes him a while. He isn't used to pencils, and presses too hard. "We ask to keep the boy. He is useful. He says hello." He signs. Onésime signs too, without smiling. That's how you can tell it's serious.
+- . {iq 0} Je la porte à l'Ancien Hautmont. | I'll take it to Elder Hautmont.
 @ BOCARMI | Carmin, chef des Coupe-Route | Carmin, boss of the Roadcutters | Coupez-le ! Coupez tout ! | Cut him! Cut everything! | town | Carmin | Carmin
 ! Un pillard très propre, avec un carnet à la main. Il y note ce que transportent les caravanes, et à qui ça ne manquera pas. | A tidy raider with a notebook. In it he writes what the caravans carry, and who won't miss it.
 * part3 {&RELAIS=3}

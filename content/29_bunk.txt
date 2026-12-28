@@ -177,6 +177,7 @@ Entrez, entrez. L'ascenseur est au milieu de la salle, et il vous mènera aux ni
 % Vous vouliez savoir autre chose ? Je peux répondre à presque tout. Enfin, je peux essayer. | Anything else? I can answer almost anything. Well, I can try.
 + accueil,retour
 - lieu_p {&EPREUV<4} C'est quoi, cet endroit ? | What is this place?
+- recrue_vu {&DESERT=1; $RECR=2} La nouvelle recrue est sortie, cette nuit. Tu l'as vue ? | The new recruit went out last night. Did you see him?
 - vocation {} Et toi, pourquoi es-tu entré dans la Confrérie ? | And you, why did you join the Brotherhood?
 - tourelle {&RELAIS=2; &EMBUS=0; &TOUR=0} J'ai tué le chef des Coupe-Route. S'ils viennent se venger, tes tourelles tireront ? | I killed the Roadcutters' chief. If they come for revenge, will your turrets fire?
 - lieu {&EPREUV>=4} C'est quoi, cet endroit ? | What is this place?
@@ -235,11 +236,16 @@ Si, au printemps. J'ai fait trois cents pas sur la route, et puis je me suis rap
 = tour_non
 "C'est marqué là", dit-il, et il te montre la notice. "Page un. Ne laisser personne approcher du boîtier." Il a l'air désolé. "C'est la seule page que j'ai eu le temps de lire. Demain, je lirai la deux." | "It says so here," he says, and shows you the manual. "Page one. Let nobody near the box." He looks sorry. "It's the only page I've had time to read. Tomorrow I'll read page two."
 - . {iq 0} Lis bien. | Happy reading.
+= recrue_vu {&DESVU:=1}
+"Vu, non. Mais il m'a dit bonsoir, et il a refermé la porte derrière lui, pour ne pas que j'aie froid. C'est comme ça que j'ai su que ce n'était pas quelqu'un d'ici." Il montre le village du menton. "Il est allé chez Léonard, celui qui se fait mal aux mains à la pompe. J'ai entendu la chaise." | "See him, no. But he said good night, and he shut the door behind him so I wouldn't get cold. That's how I knew it wasn't somebody from here." He nods at the village. "He went to Léonard's, the one who hurts his hands on the pump. I heard the chair."
+- . {iq 0} Tu as l'oreille fine. | You have sharp ears.
 @ BOANCIE | L'Ancien Hautmont | Elder Hautmont | Vous levez la main sur le Manuel ! | You raise your hand against the Manual! | fort | Ancien Hautmont | Elder Hautmont
 ! Un très vieil homme, assis entre deux fauteuils où personne ne bouge. Il se tourne vers l'un, puis vers l'autre, et il hoche la tête comme si on venait de lui répondre. | A very old man, sitting between two armchairs where nobody moves. He turns to one, then to the other, and nods as if somebody had just answered him.
 * veille {&CHUTE>=3; &CHUTE<=5}
 * derniere {&CHUTE=6}
-* merci {$RECR=2}
+* arrive {$RECR=2; &RECVUE=0}
+* deserte {$RECR=2; &DESERT=0; x((game_time / 864000) - &RECJOU >= 1)}
+* merci {$RECR=2; &DESERT>=3}
 * retour {met}
 * accueil
 = accueil {met}
@@ -269,6 +275,7 @@ Ah, vous revoilà. Le Conseil a longuement débattu de votre cas. L'Ancien Taill
 - vote {&ACCRE=1; &VOIX=0; $BOS!=6} Durance m'envoie. Je voudrais être accrédité<^e>. | Durance sent me. I'd like to be accredited.
 - vote {&ACCRE=1; &VOIX=0; $BOS=6} Avant sa mort, Durance m'avait dit de me faire accréditer par le Conseil. | Before he died, Durance told me to get the Council to accredit me.
 - schisme {&ACCRE=2; &DOCTR=0} Les Portes et les Fenêtres, qu'est-ce que c'est, au juste ? | The Doors and the Windows. What are they, exactly?
+- des_vrai {$RECR=2; &DESERT=2} J'ai retrouvé votre recrue. | I've found your recruit.
 - but {} A quoi sert la Confrérie, au juste ? | What exactly is the Brotherhood for?
 - soleil {$SOLE=1} Et ce frère brûlé, à l'infirmerie ? Vous le savez ? | And that burned brother, in the infirmary? Do you know about him?
 - idiot {iq -3} Gah. | Guh.
@@ -338,9 +345,37 @@ Nous n'avons plus beaucoup de naissances, dans la Confrérie. Les armures n'aide
 Un jeune homme sans avenir, qui aime prendre les affaires des autres. Il paraît qu'il y en a beaucoup au Péage, chez les pillards qui barrent la route. Seulement, ceux-là ont déjà un uniforme, il faudra en trouver un qui n'y tient pas trop. Un autre, sans toit et prêt à tout pour un lit, ferait aussi l'affaire. | A young man with no future who likes taking other people's things. We're told there are plenty at the Tollhouse, among the raiders who block the road. But those already have a uniform: you'd need one who isn't too attached to it. Another one, with no roof and ready for anything in exchange for a bed, would do as well.
 - retour {iq 0} Je chercherai. J'avais aussi une question. | I'll look. I also had a question.
 - . {} Je vais vous trouver quelqu'un. | I'll find you somebody.
+= arrive {&RECVUE:=1; x&RECJOU:=today}
+Le jeune Colin est arrivé. En passant la porte, il a braqué l'initié Gontran, qui lui a donné son fusil et l'a remercié. Le Conseil en est tout ému, car c'est notre première recrue en vingt-deux ans. Le Conseil vous paiera demain : le règlement dit qu'une recrue doit d'abord avoir dormi ici une nuit. | Young Colin has arrived. On his way through the door he held up Initiate Gontran, who gave him his rifle and thanked him. The Council is quite moved, for this is our first recruit in twenty-two years. Accept these three hundred dollars, and some ammunition, for having gone to the trouble.
+? {&CLORE=1} Le jeune Clovis est arrivé. Il a demandé si les lits étaient libres. Quand j'ai répondu oui, il s'est assis sur le premier et il n'a plus dit un mot de la journée. C'est notre première recrue en vingt-deux ans. Le Conseil vous paiera demain : le règlement dit qu'une recrue doit d'abord avoir dormi ici une nuit. | Young Clovis has arrived. He asked if the beds were free. When I said yes, he sat down on the first one and didn't say another word all day. He's our first recruit in twenty-two years. Here are three hundred dollars, with the Council's gratitude.
+- . {} Une nuit. Je repasserai. | One night. I'll come back.
+- . {} Prenez bien soin de lui. | Take good care of him.
+= deserte {&DESERT:=1}
+"Le lit est vide." Hautmont consulte le fauteuil de droite. "Il a pris sa couverture et son assiette. Le Conseil a voté qu'il dormait encore, mais cela ne remplit pas le lit." Il baisse la voix. "Un paladin qui le trouve doit l'abattre, c'est l'article 4. Vous, vous n'êtes pas paladin. Trouvez-le avant la relève." | "The bed is empty." Hautmont consults the chair on the right. "He took his blanket and his plate. The Council voted that he was still asleep, but that doesn't fill the bed." He lowers his voice. "A paladin who finds him has to shoot him, that's article 4. You're not a paladin. Find him before the next shift."
+- des_ou {} Par où est-ce qu'il a pu sortir ? | How could he have gotten out?
+- . {} Quelqu'un a dû le voir sortir. | Somebody must have seen him go out.
+- . {} Avec une assiette ? Il avait faim. | With a plate? He was hungry.
+= des_ou
+"Nous n'avons qu'une porte, et Gontran dort debout devant." Il réfléchit. "Enfin, il dort. Mais il a l'oreille fine : il remercie les gens qui passent." | "We only have one door, and Gontran sleeps standing up in front of it." He thinks. "Well, he sleeps. But he has sharp ears: he thanks people as they go by."
+- . {} Je vais demander à Gontran. | I'll ask Gontran.
+= des_vrai
+"Vivant ?" Les deux fauteuils se taisent. "Et... pourquoi est-il parti, au juste ? Il faut que je l'écrive." | "Alive?" Both chairs fall silent. "And... why did he leave, exactly? I have to write it down."
+~ des_liaison/des_non 14 -25 {} Il n'est pas parti. Il est en mission auprès du village. | He didn't leave. He's on assignment with the village.
+- des_liaison {&DESLET=1} Lisez ceci. C'est le village qui le demande, et c'est signé. | Read this. The village is asking for him, and it's signed.
+- des_ramene {} Il a eu peur. Il rentrera ce soir, si personne ne lui pose de questions. | He got scared. He'll be back tonight, if nobody asks him any questions.
+- . {} Je préfère qu'il vous le dise lui-même. | I'd rather he told you himself.
+= des_liaison {&DESERT:=3; xp 380; karma 15; rep TR 15; rep CO 5}
+Il lit, il regarde Rouvre, il regarde le plafond, et derrière le plafond, le village. "Une mission. Auprès de ceux d'en haut." Il a l'air de goûter un plat qu'il avait oublié. "Le Conseil vote pour. Il gardera son assiette. Et si on y met quelque chose, là-haut, nous n'en saurons rien." | He reads, he looks at Rouvre, he looks at the ceiling, and beyond the ceiling, the village. "An assignment. With the people up there." He seems to be tasting a dish he'd forgotten. "The Council votes in favor. He'll keep his plate. And if somebody puts something in it, up there, we'll know nothing about it."
+- . {iq 0} C'est une belle première mission. | It's a fine first assignment.
+= des_non
+"C'est très joli", dit-il, "mais une mission, c'est nous qui les donnons, et il y a un formulaire." Il soupire. "Si quelqu'un, là-haut, nous le demandait par écrit... Personne ne nous a rien demandé depuis trente ans." | "That's very nice," he says, "but we're the ones who give assignments, and there's a form." He sighs. "If somebody up there asked us for him in writing... Nobody has asked us for anything in thirty years."
+- . {} Je connais peut-être quelqu'un qui sait écrire. | I may know somebody who can write.
+= des_ramene {&DESERT:=4; xp 230; karma -5; rep TR -10; rep CO 10}
+Deux initiés montent le chercher, sans armure et sans bruit. Il redescend entre eux, son assiette sous le bras. Elle est propre. Il passe devant toi, et il te dit bonjour, comme il le dit à tout le monde. | Two initiates go up to fetch him, without armor and without a sound. He comes back down between them, his plate under his arm. It's clean. He walks past you, and says hello, the way he does to everybody.
+- . {iq 0} Il s'habituera. | He'll get used to it.
 = merci {$RECR:=3; caps 300; give 38 2; xp 450}
-Le jeune Colin est arrivé. En passant la porte, il a braqué l'initié Gontran, qui lui a donné son fusil et l'a remercié. Le Conseil en est tout ému, car c'est notre première recrue en vingt-deux ans. Acceptez ces trois cents dollars, et quelques munitions, pour vous être donné cette peine. | Young Colin has arrived. On his way through the door he held up Initiate Gontran, who gave him his rifle and thanked him. The Council is quite moved, for this is our first recruit in twenty-two years. Accept these three hundred dollars, and some ammunition, for having gone to the trouble.
-? {&CLORE=1} Le jeune Clovis est arrivé. Il a demandé si les lits étaient libres. Quand j'ai répondu oui, il s'est assis sur le premier et il n'a plus dit un mot de la journée. C'est notre première recrue en vingt-deux ans. Voici trois cents dollars, avec la gratitude du Conseil. | Young Clovis has arrived. He asked if the beds were free. When I said yes, he sat down on the first one and didn't say another word all day. He's our first recruit in twenty-two years. Here are three hundred dollars, with the Council's gratitude.
+"Le Conseil a trouvé un mot pour ce qu'il fait, là-haut : un officier de liaison. Nous n'en avions jamais eu. Nous n'avions jamais eu à qui être liés." Il pousse vers toi trois cents dollars et quelques munitions. "C'est notre première recrue en vingt-deux ans, et elle est déjà en mission. L'Ancien Rouvre en a pleuré. Enfin, il a fuité." | "The Council has found a word for what he does up there: a liaison officer. We'd never had one. We'd never had anybody to liaise with." He pushes three hundred dollars and some ammunition toward you. "He's our first recruit in twenty-two years, and already on assignment. Elder Rouvre wept. Well, he leaked."
+? {&DESERT=4} "Il est revenu, et il a refait son lit au carré. Il ne dit plus rien à table. C'est très bien, à table, on ne dit rien." Il pousse vers toi trois cents dollars et quelques munitions. "C'est notre première recrue en vingt-deux ans. Le Conseil a fait poser un verrou." | "He came back, and he made his bed with square corners. He no longer says anything at meals. Which is fine, we don't talk at meals." He pushes three hundred dollars and some ammunition toward you. "He's our first recruit in twenty-two years. The Council has had a bolt put on."
 - . {} Prenez bien soin de lui. | Take good care of him.
 - . {} Merci pour l'argent, messieurs. | Thanks for the money, gentlemen.
 = vote {&ORDREC=0?1}
@@ -643,6 +678,7 @@ Non. Si vous me le dites, il faudra que je l'écrive, et si je l'écris, il y au
 = relique_sort
 "Des élèves ?" Elle regarde ses soixante mille pages. "Nous avons un registre pour ce qui entre. Nous n'en avons pas pour ce qui sort." | "Pupils?" She looks at her sixty thousand pages. "We have a register for what comes in. We don't have one for what goes out."
 ~ relique_oui/relique_non 14 -20 {} Alors écrivez-la dans le registre des naissances. | Then write it down in the register of births.
+~ relique_nuit/relique_grille 9 -25 {} [Revenir cette nuit, et crocheter la grille des archives.] | [Come back tonight, and pick the lock on the archives gate.]
 - relique_oui {&DOCTR=1} Le Conseil a ouvert la fenêtre. Laissez passer quelque chose. | The Council opened the window. Let something through.
 - relique_reste {} Et si les élèves venaient ici, la nuit ? | What if the pupils came here, at night?
 - retour {} Je reviendrai avec une meilleure idée. | I'll come back with a better idea.
@@ -652,6 +688,12 @@ Elle ouvre la bouche pour dire oui, tu le vois, et elle dit : "Il faudrait un fo
 = relique_oui {&RELIQU:=3; xp 900; karma 10; rep CO 10; rep IM 10; rep PA 10; area $A_VV}
 Vous la portez à deux jusqu'au chariot du Tribut. L'écran s'allume une dernière fois : "AU REVOIR, MELISANDE. SEPT FOIS HUIT ?" Elle réfléchit très longtemps. "Cinquante-six", dit-elle. "BIEN." La caravane la déposera à Vis-à-Vis, où l'on cherche un maître qui ne soit d'aucun côté. | The two of you carry it to the Tribute wagon. The screen lights up one last time: "GOODBYE, MELISANDE. SEVEN TIMES EIGHT?" She thinks for a very long time. "Fifty-six," she says. "GOOD." The caravan will drop it off at Loggerheads, where they're looking for a teacher who belongs to neither side.
 - . {iq 0} Vous étiez une bonne élève. | You were a good pupil.
+= relique_nuit {&RELIQU:=3; fade; xp 900; karma 5; rep CO -10; rep IM 10; rep PA 10; area $A_VV}
+La grille s'ouvre au deuxième essai. L'écran éclaire le couloir tout le long du chemin, et il compte tes pas à voix haute. Au matin, à Vis-à-Vis, six enfants sont assis par terre devant lui. Mélisande trouve l'étagère vide. Elle écrit "en prêt" dans le registre, d'une très petite écriture, et elle ne cherche pas. | The gate opens on the second try. The screen lights up the corridor the whole way, and it counts your steps out loud. In the morning, in Loggerheads, six children are sitting on the ground in front of it. Mélisande finds the shelf empty. She writes "on loan" in the register, in very small letters, and she doesn't search.
+- . {iq 0} [Lui laisser la clé qui ne sert plus.] | [Leave her the key that's no longer any use.]
+= relique_grille
+Ton crochet casse, et quelque chose tinte derrière la grille. "RECOMMENCEZ", dit la relique, très fort. Deux initiés arrivent avec une lampe. Tu leur dis que tu cherches les toilettes, et ils te répondent qu'eux aussi, depuis des années. | Your pick breaks, and something clinks behind the gate. "DO IT AGAIN," says the relic, very loudly. Two initiates come with a lamp. You tell them you're looking for the restroom, and they answer that so are they, and have been for years.
+- . {} Bonne chance à tous les deux. | Good luck, both of you.
 = relique_reste {&RELIQU:=4; xp 680; rep CO 15}
 "Ici ? La nuit ? Des initiés qui... apprendraient ?" Elle regarde la porte, elle regarde l'écran, et elle va chercher une chaise. Puis une deuxième. "Ce serait contraire à tout", dit-elle, en les alignant. | "Here? At night? Initiates who would... learn?" She looks at the door, she looks at the screen, and she goes to fetch a chair. Then another. "It would go against everything," she says, lining them up.
 - . {iq 0} Il en faudra une troisième. | You'll need a third one.

@@ -165,12 +165,17 @@ Tribute is the village on the surface. The bunker is underneath. The armored pat
 <table>
 <tr><td width="250" valign="top"><img src="../images/BOANCIE.jpg" width="230" alt="Elder Hautmont"><br><sub>Elder Hautmont</sub><br></td><td valign="top"><b>1.</b> “There aren't many of you left in this bunker.”</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BOCOLIN.jpg" width="230" alt="Colin, apprentice raider"><br><sub>Colin, apprentice raider</sub><br><img src="../images/BOCLOVI.jpg" width="230" alt="Clovis, in the tent"><br><sub>Clovis, in the tent</sub><br></td><td valign="top"><b>2.</b> Recruit Colin, at the Tollhouse, or Clovis, in the Rivets.</td></tr>
-<tr><td width="250" valign="top"><img src="../images/BOANCIE.jpg" width="230" alt="Elder Hautmont"><br><sub>Elder Hautmont</sub><br></td><td valign="top"><b>3.</b> Go back to Hautmont.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOANCIE.jpg" width="230" alt="Elder Hautmont"><br><sub>Elder Hautmont</sub><br></td><td valign="top"><b>3.</b> Go back to Hautmont, then come again the next day: the bed is empty.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOINITI.jpg" width="230" alt="Initiate Gontran"><br><sub>Initiate Gontran</sub><br></td><td valign="top"><b>4.</b> Gontran, at the door, heard him go out: “The new recruit went out last night. Did you see him?”</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOLEONA.jpg" width="230" alt="Léonard, at the pump"><br><sub>Léonard, at the pump</sub><br></td><td valign="top"><b>5.</b> At Léonard's, in Tribute: “There's a young man from the bunker in your house.”</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOANCIE.jpg" width="230" alt="Elder Hautmont"><br><sub>Elder Hautmont</sub><br></td><td valign="top"><b>6.</b> Give Hautmont your answer: “I've found your recruit.”</td></tr>
 </table>
 
 | How to finish | What you get |
 |---|---|
-| One recruit | $300, ammunition, 450 XP |
+| Have Léonard write: “Write to them. Ask for him.”, then “Read this. The village is asking for him, and it's signed.” | liaison officer: 380 XP, karma +15 |
+| “He didn't leave. He's on assignment with the village.” (Speech, hard) | the same, without the letter |
+| “He got scared. He'll be back tonight, if nobody asks him any questions.” | 230 XP, karma -5 |
 
 **Reputation**
 
@@ -178,6 +183,8 @@ Tribute is the village on the surface. The bunker is underneath. The armored pat
 |---|---|
 | Colin, apprentice raider : You know the Brotherhood&#x27;s recruiting? They supply the armor. | The Brotherhood +5, The Tollhouse -5 |
 | Clovis, in the tent : I know some empty beds, and nobody screams there. | The Brotherhood +10 |
+
+💡 Either way, the Council pays afterward: $300, ammunition, 450 XP.
 
 [Back to top](#the-brotherhood-bunker-and-tribute)
 
@@ -260,7 +267,7 @@ Tribute is the village on the surface. The bunker is underneath. The armored pat
 
 | How to finish | What you get |
 |---|---|
-| Send it to teach school in Loggerheads (Speech, or if the bunker is open) | 900 XP, karma +10 |
+| Send it to teach school in Loggerheads (Speech, Lockpick at night, or if the bunker is open) | 900 XP, karma +10 |
 | “What if the pupils came here, at night?” | 680 XP |
 
 **Reputation**
@@ -268,6 +275,7 @@ Tribute is the village on the surface. The bunker is underneath. The armored pat
 | Your reply | What it changes |
 |---|---|
 | Scribe Mélisande, archivist : Then write it down in the register of births. | The Brotherhood +10, The Odds +10, The Evens +10 |
+| Scribe Mélisande, archivist : [Come back tonight, and pick the lock on the archives gate.] | The Brotherhood -10, The Odds +10, The Evens +10 |
 | Scribe Mélisande, archivist : The Council opened the window. Let something through. | The Brotherhood +10, The Odds +10, The Evens +10 |
 | Scribe Mélisande, archivist : What if the pupils came here, at night? | The Brotherhood +15 |
 | Relic 214 : Yes. All twenty-eight. On October 23. | The Brotherhood +5 |

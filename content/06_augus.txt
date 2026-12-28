@@ -78,9 +78,16 @@ Il lit sans sauter une ligne. "On m'avait dit qu'ils déménageaient. Ils n'ont 
 = cle {&VASCON=0?1}
 La clé de l'armoire où Vasseur range ses dossiers ? Je l'ai, oui. Brandt est déjà venu me la demander, avec un sachet de bonbons, comme si j'avais six ans. Pourquoi est-ce que je vous la donnerais, à vous ? | The key to the cabinet where Vasseur keeps her files? Yes, I have it. Brandt has already been to ask me for it, with a bag of candy, as if I were six. Why would I give it to you?
 ? {$PROG=16} La clé de l'armoire où Vasseur rangeait ses dossiers ? Je l'ai toujours, oui. Du temps où elle vivait, Brandt était venu me la demander avec un sachet de bonbons, comme si j'avais six ans. Depuis qu'elle est morte, plus personne n'y pense. Pourquoi est-ce que je vous la donnerais, à vous ? | The key to the cabinet where Vasseur used to keep her files? I still have it, yes. When she was alive, Brandt came to ask me for it with a bag of candy, as if I were six. Since she died, nobody gives it a thought. Why would I give it to you?
-~ cle_ok/cle_non 14 10 {} Parce qu'un comité d'éthique devrait laisser lire les dossiers, au moins une fois. | Because an ethics committee ought to let somebody read the files, at least once.
+~ cle_ok/cle_non 14 -15 {} Parce qu'un comité d'éthique devrait laisser lire les dossiers, au moins une fois. | Because an ethics committee ought to let somebody read the files, at least once.
+~ cle_vol/cle_volnon 10 -20 {} [Prendre la clé dans le tiroir pendant qu'il cherche ses lunettes.] | [Take the key from the drawer while he looks for his glasses.]
 - cle_ok {i125>=1; take 125 1} J'ai mieux que des bonbons. J'ai une bouteille. | I have something better than candy. I have a bottle.
 - retour {} Oubliez ce que je viens de dire. | Forget what I just said.
+= cle_vol {give %CLE 1; once 3 80}
+Il cherche ses lunettes, et elles sont sur son nez. Quand il relève la tête, le tiroir est refermé. "Où en étions-nous ?" Il regarde le tiroir un peu trop longtemps, puis il coche une case. "Perte de matériel. C'est la première fois que j'ai l'occasion de m'en servir." | He looks for his glasses, and they're on his nose. When he looks up again, the drawer is shut. "Where were we?" He looks at the drawer a little too long, then checks a box. "Loss of equipment. It's the first time I've had a chance to use that one."
+- retour {iq 0} Nous parlions de vos lunettes. | We were talking about your glasses.
+= cle_volnon
+Le tiroir grince. "Ne vous excusez pas", dit-il sans se retourner. "Il grince depuis 2203, j'ai fait une demande d'huile. C'est mon alarme, en attendant." Il referme le tiroir du genou. | The drawer creaks. "Don't apologize," he says without turning around. "It's been creaking since 2203, I put in a request for oil. It's my alarm, in the meantime." He shuts the drawer with his knee.
+- retour {iq 0} J'admirais le meuble. | I was admiring the furniture.
 = cle_ok {give %CLE 1; once 3 80}
 Voilà un argument ! Tenez, la voici. L'armoire est au niveau 3, dans la salle d'archives. Et si on vous surprend, dites que je suis sénile et que je ne sais plus à qui je donne mes clés. C'est ce que je réponds à tout le monde depuis des années, et ça marche très bien. | Now that's an argument! Here you are. The cabinet's on level 3, in the archive room. And if you get caught, say I'm senile and I don't remember who I give my keys to. It's what I've been telling everybody for years, and it works very well.
 - retour {iq 0} Merci, Auguste. | Thank you.

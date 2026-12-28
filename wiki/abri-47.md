@@ -112,7 +112,7 @@ On y entre par la trappe, au fond des galeries de Dernier Boulon. Le badge et l'
 
 <table>
 <tr><td width="250" valign="top"><img src="images/BOBRAND.jpg" width="230" alt="Brandt, chef de la sécurité"><br><sub>Brandt, chef de la sécurité</sub><br></td><td valign="top"><b>1.</b> Brandt veut le dossier de Vasseur : « Ca doit pouvoir s'arranger. Vous paieriez combien ? »</td></tr>
-<tr><td width="250" valign="top"><img src="images/armoire_vasseur.jpg" width="230" alt="Le placard de Vasseur"><br><sub>Le placard de Vasseur</sub><br><img src="images/BOAUGUS.jpg" width="230" alt="Auguste Delmas, archiviste"><br><sub>Auguste Delmas, archiviste</sub><br></td><td valign="top"><b>2.</b> Il est dans un placard fermé, au niveau 3. Auguste a la clé : rends-lui le journal de Bonne-Entente, ou convaincs-le (Discours, facile).</td></tr>
+<tr><td width="250" valign="top"><img src="images/armoire_vasseur.jpg" width="230" alt="Le placard de Vasseur"><br><sub>Le placard de Vasseur</sub><br><img src="images/BOAUGUS.jpg" width="230" alt="Auguste Delmas, archiviste"><br><sub>Auguste Delmas, archiviste</sub><br></td><td valign="top"><b>2.</b> Il est dans un placard fermé, au niveau 3. Auguste a la clé : rends-lui le journal de Bonne-Entente, convaincs-le (Discours), ou prends-la dans son tiroir (Vol).</td></tr>
 <tr><td width="250" valign="top"><img src="images/BOBRAND.jpg" width="230" alt="Brandt, chef de la sécurité"><br><sub>Brandt, chef de la sécurité</sub><br><img src="images/BOVASSE.jpg" width="230" alt="La dirigeante Vasseur"><br><sub>La dirigeante Vasseur</sub><br><img src="images/BOCELES.jpg" width="230" alt="Célestin, le facteur"><br><sub>Célestin, le facteur</sub><br></td><td valign="top"><b>3.</b> Décide à qui le donner. Célestin, à Vis-à-Vis, peut aussi fabriquer un faux pour 100 $ ou 200 $.</td></tr>
 </table>
 
@@ -195,7 +195,7 @@ On y entre par la trappe, au fond des galeries de Dernier Boulon. Le badge et l'
 | Comment finir | Ce que tu gagnes |
 |---|---|
 | « Voilà trois iguanes en brochette. Ils sont encore tièdes. » | 200 $, 190 XP |
-| « J'ai de l'iguane des profondeurs. [Lui vendre des rats de la cave.] » (Discours, facile) | 200 $, 260 XP |
+| « J'ai de l'iguane des profondeurs. [Lui vendre des rats de la cave.] » (Discours), ou « [Recoudre trois rats en un seul iguane.] » (Docteur) | 200 $, 260 XP |
 | Faire livrer Bertille, si elle ne cuisine plus de morts : « Quarante-trois repas, livrés sous l'usine. Ca t'intéresse ? » | 250 $, 340 XP |
 | « Voilà trois brochettes. [Ne pas lui dire qui il y a dedans.] » | 200 $, 300 XP, karma -40 |
 
@@ -207,6 +207,7 @@ On y entre par la trappe, au fond des galeries de Dernier Boulon. Le badge et l'
 | Paulin, le cuisinier : Voilà trois iguanes en brochette. Ils sont encore tièdes. | L'Abri 47 +10 |
 | Paulin, le cuisinier : Voilà trois brochettes. [Ne pas lui dire qui il y a dedans.] | L'Abri 47 -50 |
 | Paulin, le cuisinier : J&#x27;ai de l&#x27;iguane des profondeurs. [Lui vendre des rats de la cave.] | L'Abri 47 +5 |
+| Paulin, le cuisinier : [Recoudre trois rats en un seul iguane.] | L'Abri 47 +5 |
 
 [Haut de la page](#labri-47)
 
@@ -218,7 +219,7 @@ On y entre par la trappe, au fond des galeries de Dernier Boulon. Le badge et l'
 
 <table>
 <tr><td width="250" valign="top"><img src="images/BOAUGUS.jpg" width="230" alt="Auguste Delmas, archiviste"><br><sub>Auguste Delmas, archiviste</sub><br></td><td valign="top"><b>1.</b> Demande-lui : « Un dossier vous a déjà fait douter ? », puis « Je peux aller voir sur place, si vous voulez. »</td></tr>
-<tr><td width="250" valign="top"><img src="images/BOMOISE.jpg" width="230" alt="Moïse, de Bonne-Entente"><br><sub>Moïse, de Bonne-Entente</sub><br><img src="images/BONARCI.jpg" width="230" alt="Narcisse, récupérateur"><br><sub>Narcisse, récupérateur</sub><br></td><td valign="top"><b>2.</b> Le journal est chez Moïse, le dernier habitant de Bonne-Entente. Il le donne contre 300 $, une promesse (vraie, si tu as la clé de sa chambre par Vasseur), ou un appel à ses morts (Discours). Narcisse, au cimetière, le vend 60 $.</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOMOISE.jpg" width="230" alt="Moïse, de Bonne-Entente"><br><sub>Moïse, de Bonne-Entente</sub><br><img src="images/BONARCI.jpg" width="230" alt="Narcisse, récupérateur"><br><sub>Narcisse, récupérateur</sub><br></td><td valign="top"><b>2.</b> Le journal est chez Moïse, le dernier habitant de Bonne-Entente. Il le donne contre 300 $, une promesse (vraie, si tu as la clé de sa chambre par Vasseur), un appel à ses morts (Discours), ou la nuit, pendant qu'il lit ses noms (Discrétion). Narcisse, au cimetière, le vend 60 $.</td></tr>
 <tr><td width="250" valign="top"><img src="images/BOAUGUS.jpg" width="230" alt="Auguste Delmas, archiviste"><br><sub>Auguste Delmas, archiviste</sub><br></td><td valign="top"><b>3.</b> Rapporte-le à Auguste : « J'ai trouvé le journal de l'observateur de Bonne-Entente. »</td></tr>
 </table>
 
@@ -236,6 +237,7 @@ On y entre par la trappe, au fond des galeries de Dernier Boulon. Le badge et l'
 | Moïse, de Bonne-Entente : La dirigeante m&#x27;a donné ta clé. Je te l&#x27;échange contre le journal. | Bonne-Entente +20 |
 | Moïse, de Bonne-Entente : La dirigeante m&#x27;a dit que ta chambre était prête. [Mentir.] | Bonne-Entente -15 |
 | Moïse, de Bonne-Entente : L&#x27;abri t&#x27;a utilisé, puis oublié. Donne-moi ce journal, que quelqu&#x27;un sache au moins ce qui est arrivé à tes morts. | Bonne-Entente +10 |
+| Moïse, de Bonne-Entente : [Attendre qu&#x27;il lise ses noms, et soulever la planche.] | Bonne-Entente -15 |
 | Narcisse, récupérateur : Tu n&#x27;aurais pas trouvé un holodisque ? J&#x27;en donne 60 $. | Bonne-Entente -10 |
 
 [Haut de la page](#labri-47)
@@ -279,12 +281,16 @@ On y entre par la trappe, au fond des galeries de Dernier Boulon. Le badge et l'
 **Qui la donne :** Edmée et Octave (niveau 3).
 
 <table>
-<tr><td width="250" valign="top"><img src="images/BOEDMEE.jpg" width="230" alt="Docteur Edmée, sociologue"><br><sub>Docteur Edmée, sociologue</sub><br><img src="images/BOOCTAV.jpg" width="230" alt="Docteur Octave, sociologue"><br><sub>Docteur Octave, sociologue</sub><br></td><td valign="top"><b>1.</b> Edmée et Octave ont écrit le même article. Écoute les deux.</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOEDMEE.jpg" width="230" alt="Docteur Edmée, sociologue"><br><sub>Docteur Edmée, sociologue</sub><br><img src="images/BOOCTAV.jpg" width="230" alt="Docteur Octave, sociologue"><br><sub>Docteur Octave, sociologue</sub><br></td><td valign="top"><b>1.</b> Edmée et Octave ont écrit le même article. Écoute les deux, puis lis leurs brouillons (Science).</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOCORBI.jpg" width="230" alt="Le docteur Corbin"><br><sub>Le docteur Corbin</sub><br></td><td valign="top"><b>2.</b> Corbin a eu l'idée avant eux : « 2219, la gratitude et les dons. D'où vous est venue cette idée, docteur ? »</td></tr>
+<tr><td width="250" valign="top"><img src="images/BORECLA.jpg" width="230" alt="Ghislaine, réclamations"><br><sub>Ghislaine, réclamations</sub><br></td><td valign="top"><b>3.</b> Au bureau des réclamations : « Je cherche une réclamation sur des cadeaux, et des gens qui ne disent pas merci. »</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOEDMEE.jpg" width="230" alt="Docteur Edmée, sociologue"><br><sub>Docteur Edmée, sociologue</sub><br></td><td valign="top"><b>4.</b> Rapporte la feuille à Edmée : « J'ai retrouvé l'auteur de votre idée. Elle avait huit ans. »</td></tr>
 </table>
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| Lire les deux brouillons (Science) | 300 XP : ils découvrent qu'on les a copiés |
+| « Alors signez-la en premier. Lucie, huit ans. » | 450 XP, karma +10 |
+| « Personne d'autre ne l'a lue. Ce serait dommage pour votre carrière. » | 200 $, 230 XP, karma -10 |
 | « J'ai coupé les caisses, et toujours pas de merci. » (après avoir détourné la Manne de Providence) | 380 XP |
 | Donner raison à l'un, à l'autre ou à personne | 150 XP |
 
@@ -293,9 +299,10 @@ On y entre par la trappe, au fond des galeries de Dernier Boulon. Le badge et l'
 | Ta réponse | Ce que ça change |
 |---|---|
 | Docteur Edmée, sociologue : Signez en premier : E vient avant O. | L'Abri 47 +5 |
-| Docteur Edmée, sociologue : [Lire les deux brouillons.] | L'Abri 47 +15 |
 | Docteur Edmée, sociologue : Signez comme vous voulez. Qui va lire cet article ? | L'Abri 47 -5 |
 | Docteur Edmée, sociologue : J&#x27;ai coupé les caisses, et toujours pas de merci. | L'Abri 47 +5, Providence -5 |
+| Docteur Edmée, sociologue : Alors signez-la en premier. Lucie, huit ans. | L'Abri 47 +15 |
+| Docteur Edmée, sociologue : Personne d&#x27;autre ne l&#x27;a lue. Ce serait dommage pour votre carrière. | L'Abri 47 -5 |
 | Docteur Octave, sociologue : Signez en premier, docteur. Les idées passent avant les lettres. | L'Abri 47 +5 |
 
 [Haut de la page](#labri-47)

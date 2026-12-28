@@ -12,6 +12,7 @@ Quelle heure est-il ? ... Non, ne me le dites pas, finalement. J'aime mieux croi
 - qui {} Qu'est-ce que vous avez fait pour finir là ? | What did you do to end up here?
 - demain {} Et qu'est-ce qu'ils vont faire de vous ? | And what are they going to do with you?
 ~ corde/corde_non 8 -30 {m6=0} [Couper la corde pendant qu'ils comptent la file.] | [Cut the rope while they're counting the people in line.]
+~ petard/petard_non 11 -20 {m6=0} [Glisser un pétard sous la barrière, et attendre qu'ils courent.] | [Slip a firecracker under the barrier, and wait for them to run.]
 - corde {m6=1} [Couper la corde. Plus personne ne surveille la file.] | [Cut the rope. Nobody's watching the line anymore.]
 - . {} Bon courage. Tenez-vous droit. | Good luck. Stand up straight.
 = qui {&POTSOU=0?1; &POTNOM=0?1}
@@ -30,6 +31,7 @@ La capitaine Prudence les regarde longtemps, avec un air sérieux, mais elle les
 = demain {&POTMOR=0?1}
 On me fusille après-demain à l'aube. Je le sais, c'est écrit sur le formulaire, à la ligne "Fin de validité". C'est un petit jeune, Colin, qui doit s'en occuper, c'est son examen. Il m'a demandé, très gêné, si je préférais être de face ou de dos. Je lui ai répondu que je préférais jeudi. | They shoot me the day after tomorrow, at dawn. I know because it's on the form, on the line "Expiry date." A youngster named Colin is supposed to take care of it, it's his exam. He asked me, very embarrassed, whether I'd rather face forward or backward. I told him I'd rather it were Thursday.
 ? {$APPR=3} On me fusille à l'aube, le jour où mon formulaire expire. C'est le petit Colin qui devait s'en charger, mais il est parti, alors ce sera son père. Le petit était venu me demander si je préférais être de face ou de dos. Le père, lui, ne m'a rien demandé. Il a seulement pris mes mesures. | They're shooting me at dawn, the day my form expires. Young Colin was supposed to see to it, but he's gone, so it'll be his father. The boy had come to ask me whether I'd rather face forward or backward. The father didn't ask me anything. He only took my measurements.
+? {&BUTIN=3} On me fusille à l'aube, le jour où mon formulaire expire. C'est le petit Colin qui devait s'en charger, mais il est parti attaquer Redding, tout seul. Alors ce sera son père. Il raconte ça à tout le monde, et il est tellement fier qu'il vise très mal. | They shoot me at dawn, on the day my form expires. Little Colin was supposed to take care of it, but he's gone off to attack Redding, all by himself. So it'll be his father. He tells everybody about it, and he's so proud he can't aim straight.
 ? {x(&POTDAT - (game_time / 864000) <= 1)} On me fusille demain à l'aube. Je le sais, c'est écrit sur le formulaire, à la ligne "Fin de validité". C'est un petit jeune, Colin, qui doit s'en occuper, c'est son examen. Il m'a demandé, très gêné, si je préférais être de face ou de dos. Je lui ai répondu que je préférais jeudi. | They shoot me tomorrow, at dawn. I know because it's on the form, on the line "Expiry date." A youngster named Colin is supposed to take care of it, it's his exam. He asked me, very embarrassed, whether I'd rather face forward or backward. I told him I'd rather it were Thursday.
 - q1 {$APPR!=3} Et on est quel jour ? | And what day is it?
 - . {$APPR=0} Un débutant ? Alors vous avez peut-être une chance. | A beginner? Then you may have a chance.
@@ -38,6 +40,12 @@ On me fusille après-demain à l'aube. Je le sais, c'est écrit sur le formulair
 = corde {$TROI:=6; xp 450; karma 15; rep PE -15; vanish1}
 "Merci ! Oh, merci !" Il se frotte les poignets, il fait trois pas en courant, puis il revient. "Si vous passez chez Morel, ne lui dites pas que j'ai parlé de la clé. C'est chez lui que je vais me cacher." | "Thank you! Oh, thank you!" He rubs his wrists, runs three steps, then comes back. "If you go by Morel's place, don't tell him I mentioned the key. That's where I'm going to hide."
 - . {} Il sera ravi de vous voir. | He'll be delighted to see you.
+= petard {$TROI:=6; xp 450; karma 15; rep PE -15; vanish1}
+La barrière saute à trois mètres et retombe à sa place. Tous les Imprévus courent la relever, sauf un, qui remplit d'abord un formulaire. Tu coupes la corde sans te presser. "Merci !" dit l'homme. "Si vous passez chez Morel, ne lui dites pas que j'ai parlé de la clé. C'est chez lui que je vais me cacher." | The barrier jumps ten feet in the air and lands back in its place. All the Contingencies run to put it straight, except one, who fills out a form first. You cut the rope without hurrying. "Thank you!" says the man. "If you stop by Morel's, don't tell him I mentioned the key. His house is where I'm going to hide."
+- . {} Il sera ravi de vous voir. | He'll be delighted to see you.
+= petard_non {hurt 6}
+Le pétard part dans ta main. Toute la file applaudit, et quelqu'un demande si c'est compris dans le prix du ticket. Un Imprévu te tend un chiffon, puis un reçu pour le chiffon. | The firecracker goes off in your hand. The whole line applauds, and somebody asks whether that's included in the price of the ticket. A Contingency hands you a rag, then a receipt for the rag.
+- . {} [Garder le chiffon.] | [Keep the rag.]
 = corde_non
 Le premier de la file se retourne. "Hé, là-bas ! Il n'a pas de ticket, celui-là, et il passe devant tout le monde !" Un Imprévu pose sa tartine et regarde la corde, à moitié coupée, puis le couteau, puis toi. "Vous avez dix secondes pour m'expliquer ça." | The first person in line turns around. "Hey, you there! That one doesn't have a ticket, and he's cutting ahead of everybody!" A Contingency puts down his sandwich and looks at the rope, half cut, then at the knife, then at you. "You have ten seconds to explain that."
 - . {m6:=1; rep PE -20} [Te battre.] | [Fight.]

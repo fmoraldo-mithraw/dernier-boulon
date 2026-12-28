@@ -83,10 +83,18 @@ Oui, je l'ai entendu en même temps que toi. Il referme son sac, une boucle apr�
 - . {} Réfléchis-y, mais loin de Josette. | Think about it, but a long way from Josette.
 = gratuit
 Pour rien ? Mais c'est du vol ! Enfin non, c'est même le contraire du vol, et pour un marchand, je t'assure que c'est bien pire ! | For nothing? But that's robbery! Well, no, it's actually the opposite of robbery, and for a trader, I assure you it's much worse!
-~ cede/cede_pas 14 20 {} Et si je racontais à Basile comment tu gagnes ta vie sur la toux de Josette ? On pend des gens pour moins que ça. | What if I told Basile how you make a living off Josette's cough? People get hanged for less.
+~ cede/cede_pas 14 -10 {} Et si je racontais à Basile comment tu gagnes ta vie sur la toux de Josette ? On pend des gens pour moins que ça. | What if I told Basile how you make a living off Josette's cough? People get hanged for less.
+~ carnet/carnet_non 10 -15 {} [Prendre le carnet qui dépasse de son sac.] | [Take the notebook sticking out of his bag.]
 - cede {i41>=1; c>=100; caps -100} Voilà cent dollars pour ta peine. Mais elle, elle ne paie plus rien. | Here's a hundred dollars for your trouble. But she doesn't pay for anything anymore.
 - moitie {} Très bien, alors on partage moitié-moitié. | All right then, we split it fifty-fifty.
 - . {} Compte tes remèdes. Je reviendrai. | Count your remedies. I'll be back.
+= carnet
+C'est son livre de comptes. A la page de Josette, il y a une colonne "toux" et une colonne "dollars", et il a dessiné un petit soleil les jours où elle a craché du sang. Il te voit lire. "Rends-moi ça", dit-il, et il ne crie pas. | It's his account book. On Josette's page there's a column for "cough" and a column for "dollars," and he drew a little sun on the days she coughed up blood. He sees you reading. "Give me that," he says, and he isn't shouting.
+- cede {} Je le rends à toi, ou je le lis à l'usine. Choisis. | I give it back to you, or I read it out at the factory. Choose.
+- moitie {} C'est très bien tenu. Il y a de la place pour deux, dans cette colonne. | It's very well kept. There's room for two in that column.
+= carnet_non
+Il te tape sur les doigts avec une cuillère en bois. "Celui-là, il est pas à vendre. Le reste, oui, mais celui-là, non." Il pousse le carnet au fond du sac, et il s'assoit dessus. | He raps your fingers with a wooden spoon. "That one's not for sale. The rest is, but not that one." He shoves the notebook to the bottom of the bag, and sits on it.
+- . {} Je regardais la reliure. | I was looking at the binding.
 = cede {$FERDI:=3; xp 190; karma 20; rep DB 15}
 D'accord, d'accord, elle aura ses remèdes... pour... Ah, ça me fait mal rien que de le dire. Pour rien. Voilà, c'est fait, tu es content<^e> ? Trente ans de métier, et tu me fais donner la marchandise. | All right, all right, she'll get her remedies... for... Oh, it hurts just to say it. For nothing. There, it's done, are you happy? Thirty years in the trade, and you've got me giving the goods away.
 = cede_pas

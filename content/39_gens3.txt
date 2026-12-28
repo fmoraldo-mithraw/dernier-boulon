@@ -77,7 +77,7 @@ Nous sommes toujours sept. J'ai même recompté en commençant par la fin, au ca
 + accueil,retour
 - huit {&COMPTE=1; &COMPTE:=2; x&JEUDI:=today; xp 80} Vous n'avez qu'à m'inscrire sur votre ardoise. Avec moi, ça fait huit. | Just put me down on your slate. With me, that makes eight.
 - six {&COMPTE=1; $CAGE<2; &COMPTE:=3; x&JEUDI:=today; xp 80; karma -15; rep ZE -25} Pour n'être plus que six, il suffirait que l'un de vous disparaisse avant jeudi. | To get down to six, all it would take is for one of you to disappear before Thursday.
-~ chien/chien_non 14 10 {&COMPTE=1} Est-ce que vous avez pensé à compter le chien ? | Did you think of counting the dog?
+~ chien/chien_non 14 0 {&COMPTE=1} Est-ce que vous avez pensé à compter le chien ? | Did you think of counting the dog?
 ~ chien/chien_non 17 0 {&COMPTE=1} [Siffler le chien et le faire asseoir à côté des autres.] | [Whistle for the dog and have him sit next to the others.]
 - . {} Bon courage pour jeudi. | Good luck on Thursday.
 = huit {rep ZE 10}
@@ -192,6 +192,7 @@ Bienvenue au bureau des réclamations, ouvert depuis 2077. Nous n'en avons encor
 Nous en étions à onze mille quatre cents réclamations hier soir. Il y en a une de plus depuis ce matin : quelqu'un trouve que les murs sont gris. | We were at eleven thousand four hundred complaints last night. There's been one more since this morning: somebody thinks the walls are gray.
 % Vous désirez autre chose ? Prenez votre temps, le guichet n'a jamais fermé. | Did you want anything else? Take your time, the window has never closed.
 + accueil,retour
+- bonbons {&PLAGIA=2; $LABO=1} Je cherche une réclamation sur des cadeaux, et des gens qui ne disent pas merci. | I'm looking for a complaint about presents, and people who don't say thank you.
 - oiseau {} Est-ce qu'il y a une réclamation que vous aimez bien ? | Is there one complaint you're fond of?
 - tampon {&RECLAM=1; &TAMPON=1; &RECLAM:=2; xp 300} Auguste m'a prêté son tampon. Vous pouvez tout marquer "traité". | Auguste lent me his stamp. You can mark them all "handled".
 - outils {&RECLAM=1; &TAMPON=0} Il n'y a vraiment aucun moyen de les traiter ? | Is there really no way to process them?
@@ -216,8 +217,20 @@ Elle écrit "Refusé" sous "Il n'y a pas de fenêtre", elle signe, et elle regar
 Le guichet est fermé, puisqu'il n'y a plus de réclamations. Les gens sont très inquiets. Quand quelque chose ne va pas, maintenant, ils ne savent plus où le mettre. | The window's closed, since there are no more complaints. People are very worried. When something's wrong, now, they don't know where to put it anymore.
 ? {&RECLAM=3} Le guichet est fermé. Les réclamations ont chauffé l'abri pendant trois jours, et tout le monde est venu se plaindre de la chaleur. Je les ai envoyés chez Bruno, puisqu'il accepte tout ce qui est écrit sur du papier. | The window's closed. The complaints heated the Vault for three days, and everybody came to complain about the heat. I sent them to Bruno, since he accepts anything written on paper.
 ? {&RECLAM=4} J'en traite une par jour, et je réponds "Refusé" à chaque fois. A ce rythme, j'en ai pour trente et un ans. Je ne me suis jamais sentie aussi utile. On m'a adressé une réclamation à ce sujet, d'ailleurs, et je l'ai refusée. | I process one a day, and I answer "Denied" every time. At this rate I've got enough for thirty-one years. I've never felt so useful. Somebody sent me a complaint about it, by the way, and I denied it.
+- bonbons {&PLAGIA=2; $LABO=1} Je cherche une réclamation sur des cadeaux, et des gens qui ne disent pas merci. | I'm looking for a complaint about presents, and people who don't say thank you.
 - . {} Je vous souhaite une bonne journée. | I wish you a good day.
 = oiseau
 Oui, une. Elle date de 2081, et c'est une petite fille qui l'a écrite, au crayon : "Le ciel du couloir B est mal peint, il n'y a pas d'oiseau." Elle avait raison. Alors un soir, je suis montée sur ma chaise et j'en ai peint un, au-dessus de l'extincteur. Je n'en avais jamais vu, alors il ressemble un peu à une fourchette. | Yes, one. It dates from 2081, and a little girl wrote it, in pencil: "The sky in corridor B is painted wrong, there's no bird." She was right. So one evening I climbed on my chair and I painted one, above the fire extinguisher. I'd never seen one, so it looks a little like a fork.
 - retour {} Je suis sûr<^e> que c'est un très bel oiseau. | I'm sure it's a very beautiful bird.
 - . {} J'irai le voir en passant. | I'll go see it on my way by.
+= bonbons
+"Les bonbons !" Elle n'ouvre même pas la boîte. "Numéro 312, avril 2081. C'est la même petite que pour l'oiseau. Lucie, huit ans. Elle réclamait beaucoup, mais toujours très juste." Elle écarte onze mille feuilles comme on écarte des rideaux. | "The candy!" She doesn't even open the box. "Number 312, April 2081. It's the same little girl as the bird. Lucie, eight years old. She complained a lot, but she was always right." She parts eleven thousand sheets the way you'd part curtains.
+? {&RECLAM=3} "Les bonbons ! Ca a brûlé avec le reste." Elle prend un crayon, et elle écrit sans réfléchir, avec les fautes, en penchant les lettres comme un enfant. "Numéro 312, avril 2081. Lucie, huit ans. Je les relisais le soir. On ne peut pas brûler ça." | "The candy! It burned with the rest." She takes a pencil and writes without thinking, mistakes included, slanting her letters like a child's. "Number 312, April 2081. Lucie, eight years old. I used to reread them at night. You can't burn that."
+- bonbons2 {} Et on lui a répondu quoi ? | And what did they answer her?
+- bonbons_ok {} Je vous l'emprunte. C'est pour la science. | I'm borrowing it. It's for science.
+= bonbons2
+Rien. Le formulaire n'est jamais arrivé. Elle est devenue une très vieille dame, vous savez. Chaque année, à la fête de l'abri, elle prenait un seul bonbon, et elle disait merci très fort, en regardant tout le monde. | Nothing. The form never arrived. She got to be a very old lady, you know. Every year, at the Vault party, she'd take a single piece of candy, and she'd say thank you very loudly, looking at everybody.
+- bonbons_ok {} Je vous emprunte sa feuille. | I'm borrowing her sheet.
+= bonbons_ok {&PLAGIA:=3; xp 150}
+Elle te donne la feuille, et elle inscrit "sortie : une" dans un registre qui n'avait encore jamais servi. "Vous me la rapporterez ? Ou alors, vous me direz qu'elle a été traitée. Ce serait la première." | She gives you the sheet, and writes "out: one" in a register that had never been used before. "Will you bring it back? Or else, you'll tell me it's been processed. It would be the first."
+- . {iq 0} Elle va l'être. Je vous le promets. | It will be. I promise.

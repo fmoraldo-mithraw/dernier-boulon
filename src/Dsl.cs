@@ -70,9 +70,9 @@ public static class Dsl {
  static string Lock(string who,string node){ uint h=2166136261; foreach(char c in who+"."+node) h=(h^c)*16777619; return "br"+(h&0xffffff).ToString("x6"); }
  /// Some stories live in sfall's globals, which neither the Pip-Boy nor the endings can read: each has a global variable of the game, free in the Restoration Project, that follows it. Set in the talk, and again on entering any map (older saves).
  public static string Ssl(string x)=>Pids(Shared(Var(x)));
- public static readonly string[] Followed={"RAVIT","RELAIS","CABINE","DOCTEU","MAIRE","COMPTE","CORDES","SEAU","TROIS","SEPT","ACCRE","DOCTR","EPREUV","INSPEC","ARTICL","GRISAI","PATROU","RELIQU","OFFICE","MURPRO","CAISSV","COLONN","RANCON","FINALE","KERMES","KCONTR","KSUZON","SIDONI","SIDDIT","CLASSE","CLAPUR","BLANDI","BLAVRA","AMIRIS","AMISID","AMIBLA","AMICLA"};
+ public static readonly string[] Followed={"RAVIT","RELAIS","CABINE","DOCTEU","MAIRE","COMPTE","CORDES","SEAU","SABOT","TROIS","SEPT","ACCRE","DOCTR","EPREUV","INSPEC","ARTICL","GRISAI","PATROU","RELIQU","OFFICE","MURPRO","CAISSV","COLONN","RANCON","FINALE","KERMES","KCONTR","KSUZON","SIDONI","SIDDIT","CLASSE","CLAPUR","BLANDI","BLAVRA","AMIRIS","AMISID","AMIBLA","AMICLA"};
  public static string Follow(string name){ string S(string n)=>Sg(n); string If(string when,int gvar,string to)=>"   if ("+when+") then set_global_var("+gvar+", "+to+");\n"; string r=S("RELAIS"); switch(name){
-   case "RAVIT": return If(S("RAVIT")+" > 0",495,S("RAVIT")); case "MAIRE": return If(S("MAIRE")+" > 0",727,S("MAIRE")); case "SEAU": return If(S("SEAU")+" > 0",515,S("SEAU")); case "TROIS": return If(S("TROIS")+" > 0",297,S("TROIS"));
+   case "RAVIT": return If(S("RAVIT")+" > 0",495,S("RAVIT")); case "MAIRE": return If(S("MAIRE")+" > 0",727,S("MAIRE")); case "SABOT": case "SEAU": return If(S("SEAU")+" > 0",515,"("+S("SEAU")+" - (("+S("SEAU")+" == 2) * ("+S("SABOT")+" < 3)))"); case "TROIS": return If(S("TROIS")+" > 0",297,S("TROIS"));
    // 1 told to be voted in, 2 accredited, 3 the Windows won, 4 the Doors won; a fallen bunker has no more politics
    case "ACCRE": case "DOCTR": return If("("+S("ACCRE")+" == 1) or ("+S("ACCRE")+" == 2)",375,S("ACCRE"))+If("("+S("DOCTR")+" >= 1) and (global_var(694) != 5)",375,S("DOCTR")+" + 2");
    case "SEPT": return If(S("SEPT")+" > 0",374,S("SEPT"));

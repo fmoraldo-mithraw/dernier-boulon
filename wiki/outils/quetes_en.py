@@ -40,7 +40,7 @@ q('679','Ferdinand\'s remedies','Nino, or Marcel',[
  'Ask Nino: “Who is this trader who gives you remedies?” (or listen to Marcel\'s stories, in the Rivets)',
  'Make Ferdinand talk. With 7 Perception: “It says "Vault 47" on the label, and the glue is still wet.” Otherwise: Doctor, Speech, or the delivery slip kept by Séraphin, in Providence.',
  'Settle the matter with him.'],
- [('Scare him (Speech, easy) or give him $100','he treats Josette for free: 190 XP, karma +20'),
+ [('Take his account book (Steal) and hold it under his nose, scare him (Speech) or give him $100','he treats Josette for free: 190 XP, karma +20'),
   ('Cure Josette first, then “Josette is cured. You can pack up your powders.”','190 XP, karma +10'),
   ('“We split it fifty-fifty, and I didn\'t hear a thing.”','$150, 110 XP, karma -20'),
   ('Report him to Vasseur: “Ferdinand is selling the remedies you give him.”','110 XP')])
@@ -66,25 +66,32 @@ q('654','Anselme\'s dead','Anselme, the gravedigger (Rivets)',[
   ('“Give me three hundred dollars, and I didn\'t see a thing.”','$300, 150 XP, karma -30')])
 q('653','Blaise, the ghoul','Simone, his neighbor (Rivets)',[
  'Simone wants him gone: “And you want him to leave, is that it?”',
- 'Talk to Blaise, then choose.'],
+ 'Talk to Blaise. If you already know about the ghouls of Nine Hundred, you can tell him: “Your customers are still alive, in Nine Hundred.” He doesn\'t dare go without an invitation.',
+ 'Ask Dolores, the mayor: “The man who sold you your places would like to come and live here.” He owes them sixty claims.',
+ 'Go back to Blaise: “They want their money back. Show me your contract.” Read the back.',
+ 'Settle the matter with Dolores, then tell Blaise: “Nine Hundred is expecting you. Pack your suitcase.”'],
  [('“It\'s because you glow at night.”, then to Simone: “In the Den, people would pay to have a street with lighting.”','he becomes the street lamp: $100, 380 XP, karma +20'),
-  ('“Your customers are still alive, in Nine Hundred.” (if you know about the ghouls of Nine Hundred)','he goes to join them: 380 XP, karma +10'),
+  ('“Article 9: he owes you his company, until the case is settled.” (if you read his contract)','300 XP, then he leaves: 530 XP, karma +10'),
+  ('Pay $300, or “He lost the same door you did. He was number 901.” (Speech)','150 or 230 XP, then he leaves: 530 XP, karma +10'),
   ('“They\'re paying me to make you leave. Pack your suitcase.”','$100, 150 XP, karma -20')])
 q('635','Clovis\'s bunk','Clovis, in his tent (Rivets)',[
  'Clovis is waiting for a worker to die so he can have the bunk. Talk to him.',
  'For the best job, first fit a safety catch on one of the factory presses, with the Repair skill.'],
  [('“The press has a safety catch, and Odile\'s hiring.”','230 XP, karma +10'),
-  ('“I could put in a word for you with the factory boss.” (Speech, easy)','300 XP'),
+  ('“I could put in a word for you with the factory boss.” (Speech)','300 XP'),
   ('“I saw an empty shack, the last one on the left. Move in.”','230 XP'),
   ('“I know some empty beds, and nobody screams there.” (if the bunker needs a recruit)','450 XP, karma +10; also settles the Brotherhood\'s recruit'),
   ('“Wait. At the factory, somebody always ends up screaming.”','80 XP')])
 q('515','Rosalie\'s water','Rosalie, at the well (Rivets)',[
  'Rosalie sells water at a dollar a bucket, because the street pump is broken.',
- 'Solve it your own way.'],
- [('Fix the pump yourself, or send Hubert, from Nine Hundred: “The pump in the Rivets has broken down, and they\'re out of water.”','300 XP, karma +10 with Hubert'),
-  ('Become her partner for $100, and come back the next day','your share: $250, 150 XP, karma -10'),
-  ('“And the factory, does it let you sell the street\'s water?” (Barter)','Odile takes half: 230 XP')])
-
+ 'Fix the pump, or send Hubert, from Nine Hundred: “The pump in the Rivets has broken down, and they\'re out of water.”',
+ 'See Rosalie again the next day. The pump is broken again: “That\'s a pretty thing you\'ve got in your hair.”',
+ 'Ask her where her wrench comes from, then decide.'],
+ [('“That wrench, your mother used to turn it the other way.”, then get Basile to have the village pay ($100 or Barter)','she fixes every pump in the valley: 600 XP, karma +15'),
+  ('Tell Gaston, at the Last Glass','she draws water for everybody: 300 XP, karma -5'),
+  ('“One breakdown a week is believable. I want my cut.”','$150, 110 XP, karma -15'),
+  ('Become her partner for $100 before fixing it, and come back the next day','your share: $250, 150 XP, karma -10'),
+  ('“And the factory, does it let you sell the street\'s water?” (Barter)','Odile takes half: 230 XP')],'Fixing the pump is already worth 300 XP.')
 page('abri-47','Vault 47','You get in through the hatch, at the far end of the Last Bolt tunnels. The first quest explains the badge and the elevator.')
 q('685','The Good Neighbor Program','the whole Vault',[
  '**Getting in.** Regis, the guard, sends you to Brandt. You need a certificate from Solène ($60, a vaccine, or the Doctor skill), then a good reason or some money for Brandt: that gets you the level 2 badge. For level 3, ask Auguste for an audience. You can also force the elevator\'s reader (Lockpick, hard).',
@@ -112,7 +119,7 @@ q('686','Doctor Corbin\'s vial','Doctor Corbin (level 3)',[
   ('Pour it in the coffee at Loggerheads','530 XP, karma -30; see the anonymous letters')])
 q('687','Vasseur\'s file','Brandt (level 1)',[
  'Brandt wants Vasseur\'s file: “That can probably be arranged. What would you pay?”',
- 'It\'s in a locked cabinet, on level 3. Auguste has the key: bring him back the Harmony log, or persuade him (Speech, easy).',
+ 'It\'s in a locked cabinet, on level 3. Auguste has the key: bring him back the Harmony log, persuade him (Speech), or take it from his drawer (Steal).',
  'Decide who gets it. Célestin, in Loggerheads, can also make a fake for $100 or $200.'],
  [('To Brandt, the real one','$400, 230 XP'),('To Brandt, the fake','$400, 340 XP, and you keep the real one'),('To Vasseur, for $600','300 XP'),('To Vasseur, for free','380 XP, karma +5'),('Use it to get the pact','see the Good Neighbor Program')])
 q('688','Getting Iris out','Iris Delmas (level 3)',[
@@ -131,12 +138,12 @@ q('689','Paulin\'s skewers','Paulin, the cook (level 3)',[
  'Bertille sells them, in the Rivets, and so do others in the game.',
  'Bring them to him.'],
  [('“Here are three iguanas on a stick. They\'re still warm.”','$200, 190 XP'),
-  ('“I have deep-cave iguana. [Sell him the rats from the cellar.]” (Speech, easy)','$200, 260 XP'),
+  ('“I have deep-cave iguana. [Sell him the rats from the cellar.]” (Speech), or “[Sew three rats into a single iguana.]” (Doctor)','$200, 260 XP'),
   ('Have Bertille deliver, if she has stopped cooking the dead: “Forty-three meals, delivered under the factory. Would that interest you?”','$250, 340 XP'),
   ('“Here are three skewers. [Don\'t tell him who\'s in them.]”','$200, 300 XP, karma -40')])
 q('690','The Harmony log','Auguste, archivist (level 2)',[
  'Ask him: “Has a case ever made you doubt?”, then “I can go and have a look, if you like.”',
- 'Moses, the last resident of Harmony, has the log. He gives it for $300, for a promise (a true one, if Vasseur gave you the key to his room), or for the sake of his dead (Speech). Narcisse, at the cemetery, sells it for $60.',
+ 'Moses, the last resident of Harmony, has the log. He gives it for $300, for a promise (a true one, if Vasseur gave you the key to his room), for the sake of his dead (Speech), or at night, while he reads his names (Sneak). Narcisse, at the cemetery, sells it for $60.',
  'Bring it to Auguste: “I\'ve found the observer\'s log from Harmony.”'],
  [('To Auguste','530 XP, karma +20, and the key to Vasseur\'s cabinet'),('To Vasseur, for $700','230 XP, karma -30')])
 q('663','The four reports','Auguste, after the log',[
@@ -146,8 +153,14 @@ q('663','The four reports','Auguste, after the log',[
  'Bring both to Auguste: he gives you the **findings**.'],
  [('Read them at the console, to every village','see the Good Neighbor Program'),('Sell them to Vasseur, $1500','450 XP, karma -40'),('Give them back to Auguste once the program is over','230 XP')],'The findings themselves are worth 900 XP.')
 q('637','The doctors\' quarrel','Edmée and Octave (level 3)',[
- 'Edmée and Octave wrote the same paper. Hear them both out.'],
- [('Read both drafts (Science)','300 XP: they find out somebody copied them'),('“I cut off the crates, and still no thank you.” (after redirecting Providence\'s Manna)','380 XP'),('Side with one, the other or neither','150 XP')])
+ 'Edmée and Octave wrote the same paper. Hear them both out, then read their drafts (Science).',
+ 'Corbin had the idea before them: “2219, gratitude and gifts. Where did you get that idea, doctor?”',
+ 'At the complaints office: “I\'m looking for a complaint about presents, and people who don\'t say thank you.”',
+ 'Take the sheet back to Edmée: “I\'ve found the author of your idea. She was eight years old.”'],
+ [('“Then put her name first. Lucie, age eight.”','450 XP, karma +10'),
+  ('“Nobody else has read it. It would be a shame for your careers.”','$200, 230 XP, karma -10'),
+  ('“I cut off the crates, and still no thank you.” (after redirecting Providence\'s Manna)','380 XP'),
+  ('Side with one, the other or neither','150 XP')])
 q('93','The inspector','Auguste (level 2)',[
  'The Vault has been waiting for an inspector since 2077. Agree to play the part.',
  'Inspect Paulin: “General inspection. Serve me today\'s special.” Right answer: taste it and show nothing. **An inspector never says thank you.**',
@@ -266,12 +279,20 @@ q('665','Three months\' pay','Captain Prudence',[
  'Four Contingencies are waiting for you on the Tollhouse road, and they want it all. Ask them for a receipt with their names on it (Barter), remind them the captain counts who\'s missing (Speech), or fight.',
  'Bring it back: “Here\'s the nine hundred dollars you were owed.”'],
  [('Give them the $900','530 XP, karma +10'),('Keep it all: “The Vault refuses to pay. [Keep the money.]”','$900, 150 XP, karma -10'),('Let Brandt pay them in bottles of Serenity-7','380 XP, karma -10')])
-q('648','Colin\'s first holdup','Colin, apprentice raider',['Colin tries to rob you. Help him.'],
- [('“[Put your hands up and give him $10.]”','190 XP, karma +5'),('“You know the Brotherhood\'s recruiting? They supply the armor.” (if Hautmont is looking for a recruit)','300 XP; also settles the recruit'),('Steal his gun (Steal, easy)','230 XP, karma -5')])
+q('648','Colin\'s first holdup','Colin, apprentice raider',[
+ 'Colin tries to rob you: “[Put your hands up and give him $10.]”, or steal his gun (Steal, easy).',
+ 'Ask him: “So, you\'re a real raider now?” He needs real loot and a signed receipt.',
+ 'In the line, Ursule is in a hurry to be robbed: “There\'s a young raider over there with no customers. He doesn\'t take breaks.”',
+ 'Go back to Colin. He looked inside the bag.'],
+ [('“Redding\'s straight ahead. You wanted to look after brahmin: she has one.”','he leaves for good: 380 XP, karma +20'),
+  ('“Take these two stimpaks for the captain, and I\'ll have the bag delivered.”','300 XP, karma +15'),
+  ('“A raider doesn\'t read the mail. Give it to the captain.”','$40, 150 XP, karma -25'),
+  ('Sign the receipt yourself, for $50','110 XP, karma +5'),
+  ('“You know the Brotherhood\'s recruiting? They supply the armor.” (if Hautmont is looking for a recruit)','300 XP; also settles the recruit')])
 q('639','The man on the post','Fulbert, tied to the post',[
  'Fulbert has had three reminders. **He is executed after a few days**: don\'t wait.',
  'Negotiate with Prudence, or cut the rope.'],
- [('Find him an employer: ask Firmin, then “He has an employer now. Here\'s his advance. [$150]”','450 XP, karma +25'),('“[Cut the rope while they\'re counting the people in line.]” (Sneak, hard)','450 XP, karma +15'),('Pay $150','300 XP, karma +20'),('Prove they have the wrong man (Speech): another takes his place','380 XP, karma -10'),('Watch','110 XP, karma -30')])
+ [('Find him an employer: ask Firmin, then “He has an employer now. Here\'s his advance. [$150]”','450 XP, karma +25'),('“[Cut the rope while they\'re counting the people in line.]” (Sneak, hard), or “[Slip a firecracker under the barrier, and wait for them to run.]” (Traps)','450 XP, karma +15'),('Pay $150','300 XP, karma +20'),('Prove they have the wrong man (Speech): another takes his place','380 XP, karma -10'),('Watch','110 XP, karma -30')])
 q('351','The three signatures','Sidonie (becomes a companion)',[
  '“Give me those receipts. I\'ll get them signed.”',
  '**Léonie**, in Loggerheads: bring her the other boot of her husband\'s, which Sidonie keeps, or persuade her.',
@@ -314,7 +335,13 @@ q('645','Relic 213','Scribe Mélisande (level 2)',[
 q('644','A recruit','Elder Hautmont',[
  '“There aren\'t many of you left in this bunker.”',
  'Recruit Colin, at the Tollhouse, or Clovis, in the Rivets.',
- 'Go back to Hautmont.'],[('One recruit','$300, ammunition, 450 XP')])
+ 'Go back to Hautmont, then come again the next day: the bed is empty.',
+ 'Gontran, at the door, heard him go out: “The new recruit went out last night. Did you see him?”',
+ 'At Léonard\'s, in Tribute: “There\'s a young man from the bunker in your house.”',
+ 'Give Hautmont your answer: “I\'ve found your recruit.”'],
+ [('Have Léonard write: “Write to them. Ask for him.”, then “Read this. The village is asking for him, and it\'s signed.”','liaison officer: 380 XP, karma +15'),
+  ('“He didn\'t leave. He\'s on assignment with the village.” (Speech, hard)','the same, without the letter'),
+  ('“He got scared. He\'ll be back tonight, if nobody asks him any questions.”','230 XP, karma -5')],'Either way, the Council pays afterward: $300, ammunition, 450 XP.')
 q('638','The sunburn','Brother Lambert (level 1)',[
  'Josse\'s back is burned. “Who burned you like that?”'],
  [('Treat him (60% Doctor)','530 XP, karma +15'),('Solène\'s balm, from the Vault infirmary','530 XP, karma +15'),('Give him a super stimpak','380 XP, karma +15'),('Make the Council vote again: “[Slip behind Taillefer\'s chair, and speak for him.]” (Sneak)','600 XP, karma +15'),('Sell the story to Vasseur','$600, 300 XP, karma -10')])
@@ -328,7 +355,7 @@ q('239','Relic 214','Scribe Mélisande',[
  '“There\'s a voice coming from your shelves.”',
  'Answer the machine: “Knowledge.”, then “Twelve.”, then “Yes. All twenty-eight. On October 23.”',
  'Discuss its future with Mélisande.'],
- [('Send it to teach school in Loggerheads (Speech, or if the bunker is open)','900 XP, karma +10'),('“What if the pupils came here, at night?”','680 XP')],'One wrong answer and you stand in the corner until the next day. Passing the exam is worth 750 XP.')
+ [('Send it to teach school in Loggerheads (Speech, Lockpick at night, or if the bunker is open)','900 XP, karma +10'),('“What if the pupils came here, at night?”','680 XP')],'One wrong answer and you stand in the corner until the next day. Passing the exam is worth 750 XP.')
 q('495','The missing brahmin','Onésime, elder of Tribute',[
  '“You look worried. Is it the next tribute that\'s bothering you?”',
  'Bring back a brahmin from the Tollhouse, or find ten gecko pelts.'],

@@ -164,6 +164,7 @@ Un badge, oui, c'est possible, mais il me faut trois choses. D'abord un certific
 - badge {&SANTE>=1; &ALERTE=0; c>=200; caps -200} Est-ce que deux cents dollars suffiraient pour que vous répondiez de moi ? | Would two hundred dollars be enough for you to vouch for me?
 - badge {&SANTE>=1; &ALERTE=1; c>=400; caps -400} Voilà quatre cents dollars : pour répondre de moi, et pour oublier l'histoire du lecteur. | Here's four hundred dollars: to vouch for me, and to forget that business with the reader.
 ~ badge/badge_refus 14 -10 {&SANTE>=1; x(&CUIVRE >= 1 or global_var($FERDI) >= 1 or (global_var($ONCE) bwand 536870912) != 0)} C'est moi qui livre le cuivre, maintenant. Si je ne passe pas, il ne passe pas non plus. [Mentir.] | I'm the one delivering the copper now. If I don't get through, neither does it. [Lie.]
+~ badge_vol/badge_volnon 9 -20 {&ALERTE=0} [Crocheter la boîte à badges pendant qu'il vérifie le micro.] | [Pick the lock on the badge box while he checks the microphone.]
 - . {} Je repasserai plus tard. | I'll come back later.
 = fiche_non
 Alors commencez par l'infirmerie, elle est au fond du couloir. Demandez Solène. Elle vous regardera les dents et elle vous signera le papier du moment que vous respirez encore. Il faudra payer, bien sûr : on a appris le commerce en vous écoutant, vous autres, là-haut. | Then start with the infirmary, it's at the end of the corridor. Ask for Solène. She'll look at your teeth and sign the paper as long as you're still breathing. You'll have to pay, of course: we learned business by listening to you people up there.
@@ -179,6 +180,13 @@ Voilà votre badge de visiteur, valable aux niveaux 1 et 2. Pour descendre au 3,
 - retour {iq 0} Merci, chef. | Thanks, chief.
 - badge_onze {} Onze ans ? Et vous vouliez lui demander quoi ? | Eleven years? What did you want to ask her?
 - . {} Je descends tout de suite, alors. | I'll head right down, then.
+= badge_vol {&ACCES=0?1; &ALERTE:=1; xp 150; msg Tu as un badge visiteur : niveaux 1 et 2.^You have a visitor badge: levels 1 and 2.}
+La boîte contient quarante badges, et pas un seul n'a servi. Tu en prends un. Brandt redescend de sa chaise. "Le micro marche", dit-il, déçu. Il voit la boîte, il voit ta poche, et il baisse la voix. "Il y en a quarante. Je les compte tous les soirs. Vous venez de me donner quelque chose à écrire dans mon rapport." | There are forty badges in the box, and not one has ever been used. You take one. Brandt climbs down from his chair. "The microphone works," he says, disappointed. He sees the box, he sees your pocket, and he lowers his voice. "There are forty of them. I count them every night. You've just given me something to write in my report."
+- retour {iq 0} Ecrivez "trente-neuf". C'est un bon chiffre. | Write "thirty-nine." It's a good number.
+- . {} [Descendre avant qu'il ne recompte.] | [Go down before he counts them again.]
+= badge_volnon {&ALERTE:=1}
+La serrure claque, et la boîte se met à sonner. Brandt est ravi : c'est la première fois que l'alarme sert. Il te serre la main, puis il se souvient de son métier. "Il va falloir que je vous fasse payer plus cher", dit-il. "Je suis désolé. C'est le barème." | The lock snaps, and the box starts to ring. Brandt is delighted: it's the first time the alarm has been any use. He shakes your hand, then remembers his job. "I'm going to have to charge you more," he says. "I'm sorry. That's the scale."
+- . {} Je comprends. C'est une belle alarme. | I understand. It's a fine alarm.
 = badge_onze
 Deux pistolets. J'avais tout prévu : le discours, les chiffres, et même un dessin. Depuis, j'ai refait le dessin trois fois, parce que les hommes ont vieilli. | Two pistols. I had it all ready: the speech, the figures, even a drawing. I've redone the drawing three times since, because the men have gotten older.
 - retour {} Si je la vois, je lui en toucherai un mot. | If I see her, I'll put in a word.

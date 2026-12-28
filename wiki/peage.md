@@ -53,22 +53,29 @@ Les Imprévus, des pillards sous contrat, tiennent la route et donnent des reçu
 **Qui la donne :** Colin, apprenti pillard.
 
 <table>
-<tr><td width="250" valign="top"><img src="images/BOCOLIN.jpg" width="230" alt="Colin, apprenti pillard"><br><sub>Colin, apprenti pillard</sub><br></td><td valign="top"><b>1.</b> Colin essaie de te détrousser. Aide-le.</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOCOLIN.jpg" width="230" alt="Colin, apprenti pillard"><br><sub>Colin, apprenti pillard</sub><br></td><td valign="top"><b>1.</b> Colin essaie de te détrousser : « [Lever les mains et lui donner 10 $.] », ou vole-lui son pistolet (Vol, facile).</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOCOLIN.jpg" width="230" alt="Colin, apprenti pillard"><br><sub>Colin, apprenti pillard</sub><br></td><td valign="top"><b>2.</b> Demande-lui : « Alors, tu es un vrai pillard, maintenant ? » Il lui faut un vrai butin et un reçu signé.</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOURSUL.jpg" width="230" alt="Ursule, pressée"><br><sub>Ursule, pressée</sub><br></td><td valign="top"><b>3.</b> Dans la file, Ursule est pressée d'être pillée : « Il y a un jeune pillard, là-bas, qui n'a pas de client. Il ne fait pas la pause. »</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOCOLIN.jpg" width="230" alt="Colin, apprenti pillard"><br><sub>Colin, apprenti pillard</sub><br></td><td valign="top"><b>4.</b> Retourne voir Colin. Il a regardé dans le sac.</td></tr>
 </table>
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| « [Lever les mains et lui donner 10 $.] » | 190 XP, karma +5 |
+| « Redding, c'est tout droit. Tu voulais t'occuper de brahmines : elle en a une. » | il part pour de bon : 380 XP, karma +20 |
+| « Prends ces deux stimpaks pour la capitaine, et moi, je fais porter le sac. » | 300 XP, karma +15 |
+| « Un pillard ne lit pas le courrier. Donne-le à la capitaine. » | 40 $, 150 XP, karma -25 |
+| Signer toi-même le reçu, pour 50 $ | 110 XP, karma +5 |
 | « Tu sais que la Confrérie recrute ? Elle fournit l'armure. » (si Hautmont cherche une recrue) | 300 XP ; règle aussi la recrue |
-| Lui voler son pistolet (Vol, facile) | 230 XP, karma -5 |
 
 **Réputation**
 
 | Ta réponse | Ce que ça change |
 |---|---|
-| Colin, apprenti pillard : [Lever les mains et lui donner 10 $.] | Le Péage +5 |
-| Colin, apprenti pillard : [Lui voler son pistolet pendant qu&#x27;il parle.] | Le Péage -10 |
 | Colin, apprenti pillard : Tu sais que la Confrérie recrute ? Elle fournit l&#x27;armure. | La Confrérie +5, Le Péage -5 |
+| Colin, apprenti pillard : Donne ton papier. Voilà cinquante dollars, et ma signature. | Le Péage +5 |
+| Colin, apprenti pillard : Redding, c&#x27;est tout droit. Tu voulais t&#x27;occuper de brahmines : elle en a une. | Le Péage -5 |
+| Colin, apprenti pillard : Prends ces deux stimpaks pour la capitaine, et moi, je fais porter le sac. | Le Péage +5 |
+| Colin, apprenti pillard : Un pillard ne lit pas le courrier. Donne-le à la capitaine. | Le Péage +15 |
 
 [Haut de la page](#le-péage)
 
@@ -86,7 +93,7 @@ Les Imprévus, des pillards sous contrat, tiennent la route et donnent des reçu
 | Comment finir | Ce que tu gagnes |
 |---|---|
 | Lui trouver un patron : demande à Firmin, puis « Il a un patron, maintenant. Voilà son avance. [150 $] » | 450 XP, karma +25 |
-| « [Couper la corde pendant qu'ils comptent la file.] » (Discrétion, difficile) | 450 XP, karma +15 |
+| « [Couper la corde pendant qu'ils comptent la file.] » (Discrétion, difficile), ou « [Glisser un pétard sous la barrière, et attendre qu'ils courent.] » (Pièges) | 450 XP, karma +15 |
 | Payer 150 $ | 300 XP, karma +20 |
 | Prouver l'erreur de nom (Discours) : un autre prend sa place | 380 XP, karma -10 |
 | Regarder | 110 XP, karma -30 |
@@ -100,6 +107,7 @@ Les Imprévus, des pillards sous contrat, tiennent la route et donnent des reçu
 | La capitaine Prudence : J&#x27;ai lu son formulaire. Vous êtes sûre d&#x27;avoir attaché le bon ? | Le Péage +5 |
 | La capitaine Prudence : Une place assise. [Rester jusqu&#x27;au matin. 10 $] | Le Péage +5 |
 | Fulbert, trois rappels : [Couper la corde pendant qu&#x27;ils comptent la file.] | Le Péage -15 |
+| Fulbert, trois rappels : [Glisser un pétard sous la barrière, et attendre qu&#x27;ils courent.] | Le Péage -15 |
 | Fulbert, trois rappels : [Couper la corde. Plus personne ne surveille la file.] | Le Péage -15 |
 
 [Haut de la page](#le-péage)

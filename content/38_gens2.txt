@@ -89,6 +89,7 @@ Ca fait trois heures que j'attends mon tour pour me faire piller. J'ai une brahm
 Je suis toujours là. Le monsieur devant moi a réclamé une facture détaillée de tout ce qu'on lui a volé, et ils la lui font. A la main. | I'm still here. The gentleman ahead of me asked for an itemized bill of everything they stole from him, and they're making it up for him. By hand.
 + accueil,retour
 - pille {&URSULE=1; &URSULE:=2; caps 50; karma -10} Donnez-moi votre bourse. Voilà, vous êtes pillée, vous pouvez y aller. | Give me your purse. There, you've been robbed, you can go.
+- colin {&URSULE=1; &BUTIN=1; $APPR<3} Il y a un jeune pillard, là-bas, qui n'a pas de client. Il ne fait pas la pause. | There's a young raider over there with no customers. He doesn't take breaks.
 - contourne {&URSULE=1; &URSULE:=4; xp 230} La barrière fait trois mètres de large. Passez donc à côté. | The barrier is ten feet wide. Just go around it.
 - . {} Prenez patience. | Patience.
 = pille {vanish1}
@@ -101,6 +102,9 @@ Oh, merci ! Et pour le reçu... Non, tant pis, je m'en passerai. Vous êtes bien
 = fini
 Je m'en vais, je m'en vais ! J'ai une brahmine à livrer. | I'm going, I'm going! I've got a brahmin to deliver.
 - . {} Bonne route. | Safe travels.
+= colin {&URSULE:=3; &BUTIN:=2; xp 110; vanish1}
+"Sans attente ?" Elle y va tout droit. "C'est vous, le pillage rapide ? Alors dépêchons-nous." Colin lève son pistolet, elle le retourne dans le bon sens, elle lui donne son sac, elle signe, et elle corrige une faute dans le mot "victime". Le tout a pris deux minutes. Elle repart en courant vers Redding, les mains vides et ravie. | "No waiting?" She walks straight over. "You're the express robbery? Then let's get on with it." Colin raises his pistol, she turns it the right way around, gives him her bag, signs, and corrects a mistake in the word "victim." The whole thing took two minutes. She runs off toward Redding, empty-handed and delighted.
+- . {iq 0} [Aller voir ce qu'il y a dans le sac.] | [Go and see what's in the bag.]
 @ BOPLACI | Placide, numéro 2 | Placide, number 2 | Je garde ma place ! | I'm keeping my place! | town | Placide | Placide
 ! Un homme dans la file, juste devant un autre qui ne bouge pas du tout. Il se retourne souvent, et il parle à voix basse. | A man in the line, just ahead of another who doesn't move at all. He keeps turning around, and talks low.
 * fini {&TROIS>=2}

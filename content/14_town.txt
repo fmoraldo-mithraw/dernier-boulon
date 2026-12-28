@@ -1,5 +1,19 @@
 +Basile
++ retour
+- pompiste {&SABOT=2} Est-ce que le village paierait quelqu'un pour entretenir les pompes ? | Would the village pay somebody to look after the pumps?
++ accueil,retour
 %
+= pompiste
+Il se frotte le dos. "La nuit, quand le puits s'arrête, je me couche à côté, pour rassurer les gens. Ca fait onze ans. J'ai jamais su réparer quoi que ce soit, moi. Je ronfle." Il baisse la voix. "Combien elle veut ? C'est que les gens, il faut leur dire pourquoi ils paient quand ça marche." | He rubs his back. "At night, when the well stops, I lie down next to it, to reassure people. Eleven years of that. I never knew how to fix a thing, me. I snore." He lowers his voice. "How much does she want? See, you've got to tell people why they're paying when it works."
+- pompiste_ok {c>=100; caps -100} Voilà cent dollars pour les deux premiers mois. Après, ils auront pris l'habitude. | Here's a hundred dollars for the first two months. After that, they'll be used to it.
+~ pompiste_ok/pompiste_non 15 -10 {} Dis-leur qu'ils ne paient pas la pompe. Ils te paient, toi, pour dormir chez toi. | Tell them they're not paying for the pump. They're paying for you to sleep at home.
+- retour {} Laisse-moi y réfléchir. | Let me think about it.
+= pompiste_ok {&SABOT:=3; xp 150; rep DB 5}
+"Dormir chez moi ?" Il y pense, et il sourit comme quelqu'un qui revoit son lit. Le soir même, il fait le tour des maisons avec un chapeau, et tout le monde donne, parce que tout le monde l'a entendu ronfler. "Dis-lui qu'elle commence quand elle veut. Dis-lui surtout qu'elle commence." | "Sleep at home?" He thinks about it, and smiles like somebody seeing his bed again. That same evening he goes from house to house with a hat, and everybody gives, because everybody has heard him snore. "Tell her she can start whenever she wants. Mostly, tell her to start."
+- . {iq 0} Bonne nuit, Basile. | Good night, Basile.
+= pompiste_non
+"J'ai essayé, tu penses. Ils m'ont dit que la pompe marchait, et que si elle marchait plus, ils paieraient. Et quand elle marche plus, ils ont plus d'argent, à cause de l'eau." | "I tried that, believe me. They told me the pump was working, and that if it stopped, they'd pay. And when it stops, they've got no money left, because of the water."
+- retour {} C'est un raisonnement qui tient debout. Et qui a soif. | That argument holds water. Which is more than the pump does.
 = trappe {&TRAPDI=0?1}
 Presque. En rebouchant les galeries, les ouvriers sont tombés sur une trappe en acier, peinte en bleu et jaune, et elle bourdonne. Il faudrait que quelqu'un aille voir ce que c'est. De préférence quelqu'un qui ne soit pas du village. | Almost. While they were filling in the tunnels, the workers came across a steel hatch, painted blue and yellow, and it hums. Somebody ought to go and see what it is. Preferably somebody who isn't from the village.
 - trappe2 {} Et pourquoi pas quelqu'un du village ? | And why not somebody from the village?

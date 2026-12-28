@@ -13,8 +13,10 @@ Alors, vous lui avez parlé ? Il a encore dit que l'alphabet était "une convent
 - quoi {} De quoi parle-t-il, cet article ? | What is it about, this paper?
 - lui {$LABO=1} Et Octave, qu'est-ce qu'il vous reproche ? | And Octave, what does he hold against you?
 - pour_e {$LABO=1; $LABO:=2; xp 150} Signez en premier : E vient avant O. | You sign first. E comes before O.
-~ meme/lire_non 12 0 {$LABO=1} [Lire les deux brouillons.] | [Read both drafts.]
+~ meme/lire_non 12 0 {$LABO=1; &PLAGIA=0} [Lire les deux brouillons.] | [Read both drafts.]
 - personne {$LABO=1; $LABO:=5; xp 150} Signez comme vous voulez. Qui va lire cet article ? | Sign however you like. Who's going to read this paper?
+- lucie {$LABO=1; &PLAGIA=3} J'ai retrouvé l'auteur de votre idée. Elle avait huit ans. | I've found the author of your idea. She was eight years old.
+- plagiat {$LABO=1; &PLAGIA=1} Et pour Corbin, qu'est-ce que vous allez faire ? | And what are you going to do about Corbin?
 - experience {$LABO=1; &QAGRAT=1; x(global_var($MANNE) >= 3); $LABO:=6; xp 380} J'ai coupé les caisses, et toujours pas de merci. | I cut off the crates, and still no thank you.
 - . {} Je vous laisse travailler. | I'll let you get back to work.
 = quoi {&QAGRAT=0?1}
@@ -38,8 +40,9 @@ Vous tenez la page à l'envers. Non, ne vous excusez pas : le docteur Octave la 
 - retour {} [Retourner la page.] | [Turn the page the right way up.]
 + quoi,lui,lire_non
 - . {} Au revoir, docteur. | Goodbye, Doctor.
-= meme {$LABO:=4; xp 300; rep AB 15}
+= meme {&PLAGIA:=1; xp 150}
 Tu poses les deux brouillons côte à côte. C'est le même texte, mot pour mot, avec les mêmes fautes. En bas de chacun, la même note : "D'après une idée du docteur Corbin, 2219." Edmée relit trois fois. "Octave, viens voir ! On nous a volé notre idée, à tous les deux ! Et il l'a fait avant qu'on l'ait eue !" | You lay the two drafts side by side. It's the same text, word for word, with the same mistakes. At the bottom of each one, the same note: "From an idea by Dr. Corbin, 2219." Edmée reads it three times. "Octave, come and look! Our idea was stolen, from both of us! And he did it before we'd had it!"
+- . {iq 0} Je vais demander à Corbin où il l'a trouvée, lui. | I'll go and ask Corbin where he found it.
 - retour {iq 0} Bonne chance au docteur Corbin. | Good luck to Dr. Corbin.
 - . {iq 0} [Sortir avant que Corbin n'arrive.] | [Leave before Corbin arrives.]
 = personne {rep AB -5}
@@ -58,6 +61,8 @@ Elle ouvre la bouche, et son stylo reste en l'air. "Si je vous le dis, je fausse
 Le comité a bien reçu notre article. Auguste a coché la case "lu". Il ne l'a pas lu, évidemment, mais la procédure demande seulement que la case soit cochée. | The Committee has indeed received our paper. Auguste checked the "read" box. He didn't read it, of course, but the procedure only requires that the box be checked.
 ? {$LABO=2} J'ai signé en premier, et depuis, Octave ne m'adresse plus la parole. Il m'écrit. Son bureau est à deux mètres du mien, et il m'envoie des lettres avec accusé de réception. | I signed first, and since then Octave hasn't said a word to me. He writes to me. His desk is six feet from mine, and he sends me letters with acknowledgment of receipt.
 ? {$LABO=3} Octave a signé en premier. Alors j'ai refait toute l'étude de mon côté, et cette fois, j'arrive à la conclusion inverse. Je la publierai le jour de sa mort. J'ai déjà préparé la page de titre. | Octave signed first. So I redid the whole study on my own, and this time I come to the opposite conclusion. I'll publish it the day he dies. I've already prepared the title page.
+? {$LABO=4; &PLAGIA=4} Le comité a demandé qui était Lucie, et pourquoi elle n'avait pas de blouse. Auguste a répondu que la case n'était pas prévue, et il l'a dessinée à la main. Octave a mis l'article au mur. Il s'est aperçu qu'il n'avait plus rien à ajouter. | The Committee asked who Lucie was, and why she had no lab coat. Auguste replied that there was no box for that, and drew one by hand. Octave put the article up on the wall. He found he had nothing left to add.
+? {$LABO=4; &PLAGIA=5} L'article est signé Edmée et Octave, dans cet ordre les jours pairs. Il manque une page à la fin, celle des sources. Personne ne l'a réclamée. Le soir, il m'arrive de vérifier que le tiroir est bien fermé. | The article is signed Edmée and Octave, in that order on even days. There's a page missing at the end, the one with the sources. Nobody has asked for it. In the evening I sometimes check that the drawer is locked.
 ? {$LABO=4} Octave et moi, nous avons écrit ensemble au docteur Corbin pour nous plaindre. Il nous a répondu par un nouvel article : "L'ingratitude chez les subordonnés." Il paraît que ça fait onze ans qu'il nous observe. | Octave and I wrote to Dr. Corbin together, to complain. He answered with a new paper: "Ingratitude in Subordinates." It seems he's been observing us for eleven years.
 ? {$LABO=5} On a signé : "Edmée, Octave, et al." Le comité a exigé de savoir qui étaient les autres, alors on a déclaré la brahmine du niveau deux. Comme elle a deux têtes, ça nous fait quatre auteurs. | We signed it: "Edmée, Octave, et al." The Committee demanded to know who the others were, so we declared the brahmin on level two. Since she has two heads, that makes four authors.
 ? {$LABO=6} Le comité a refusé l'article, avec pour motif : "résultat obtenu". On nous a expliqué que lorsqu'une étude trouve un résultat, elle est finie, et qu'une étude finie n'a plus droit à un budget. | The Committee rejected the paper, on the grounds of "result obtained." It was explained to us that when a study finds a result, it's finished, and that a finished study is no longer entitled to a budget.
@@ -76,6 +81,20 @@ Oui. Elle ne serre plus son dossier, elle le tient seulement, comme on tient un 
 Si, une fois. A Dernier Boulon, il y a une vieille dame qui tousse, et le micro est caché dans sa lampe. Un soir, elle a dit à sa lampe : "Merci d'être là." Nous étions quatre, et personne n'a bougé. Octave a noté : "Merci, 21 h 40, sans destinataire." Moi, j'ai barré "sans destinataire". C'est de là que vient la dispute. | Yes, once. In Last Bolt there's an old lady with a cough, and the microphone is hidden in her lamp. One evening she said to her lamp: "Thank you for being there." There were four of us, and nobody moved. Octave noted: "Thank you, 9:40 p.m., no addressee." I crossed out "no addressee." That's where the quarrel comes from.
 - retour {} Vous avez bien fait de rayer. | You were right to cross it out.
 - . {} Bonsoir, docteur. | Good evening, Doctor.
+= plagiat
+Lui écrire, évidemment. En deux exemplaires. Mais avant d'accuser quelqu'un, il faudrait savoir s'il l'a eue tout seul, lui, cette idée. Elle relit la note. "2219. Il n'avait jamais rencontré un villageois. Il n'aimait même pas les bonbons." | Write to him, obviously. In duplicate. But before accusing somebody, we'd need to know whether he had that idea all by himself. She rereads the note. "2219. He had never met a villager. He didn't even like candy."
+- . {} Je vais le lui demander. | I'll go and ask him.
+= lucie
+Edmée lit la petite feuille, puis elle appelle Octave, et ils la lisent ensemble, sans se la disputer. "Plus on nous donne de bonbons, moins on dit merci." Il y a un silence de trente ans de carrière. "C'est la même conclusion", dit Octave. "En dix mots", dit Edmée. Leur article en fait quatre cents pages. | Edmée reads the little sheet, then calls Octave, and they read it together, without fighting over it. "The more candy we get, the less we say thank you." There's a silence as long as two careers. "It's the same conclusion," says Octave. "In twelve words," says Edmée. Their article runs to four hundred pages.
+- lucie_signe {} Alors signez-la en premier. Lucie, huit ans. | Then put her name first. Lucie, age eight.
+- lucie_tait {} Personne d'autre ne l'a lue. Ce serait dommage pour votre carrière. | Nobody else has read it. It would be a shame for your careers.
+- . {} Réfléchissez-y tous les deux. | Think it over, both of you.
+= lucie_signe {$LABO:=4; &PLAGIA:=4; xp 450; karma 10; rep AB 15}
+"Lucie, Edmée, Octave", écrit-elle. Il ne proteste pas. Il cherche même s'il y a un accent. "On pourrait mettre la feuille en annexe", propose-t-il. Edmée secoue la tête. "Non. On va mettre l'article en annexe." | "Lucie, Edmée, Octave," she writes. He doesn't object. He even checks whether there's an accent. "We could put the sheet in the appendix," he suggests. Edmée shakes her head. "No. We'll put the article in the appendix."
+- . {iq 0} Enfin un article qu'on pourra lire. | At last, an article people can read.
+= lucie_tait {$LABO:=4; &PLAGIA:=5; caps 200; xp 230; karma -10; rep AB -5}
+Ils ne se regardent pas. Octave va fermer la porte, Edmée ouvre un tiroir, et la petite feuille y entre très facilement. Puis chacun te donne cent dollars, à deux minutes d'intervalle, en te demandant de n'en rien dire à l'autre. | They don't look at each other. Octave goes to shut the door, Edmée opens a drawer, and the little sheet fits in very easily. Then each of them gives you a hundred dollars, two minutes apart, asking you not to mention it to the other.
+- . {iq 0} Au moins, vous êtes d'accord. | At least you agree.
 @ BOOCTAV | Docteur Octave, sociologue | Doctor Octave, sociologist | C'est une agression non sollicitée ! | This is an unsolicited assault! | vault | Docteur Octave | Doctor Octave
 ! Un homme en blouse. Il a écrit son nom sur sa blouse, sur sa tasse et sur la moitié du bureau. | A man in a lab coat. He has written his name on his coat, on his mug and on half of the desk.
 * fini {$LABO>=2}

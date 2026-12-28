@@ -11,15 +11,23 @@ La voix soupire dans le haut-parleur. "Ecoutez, moi, je suis seulement là pour 
 - entre_r {i%TAG>=1; $PORTE:=2; msg Le verrou de la trappe claque.^The lock on the hatch snaps open.} "Ici R-1. La Grosse est morte. J'ai son étiquette." | "R-1 here. Big Mama is dead. I have her ear tag."
 ~ entre/non 14 -10 {x(&CUIVRE >= 1 or global_var($FERDI) >= 1)} "Je viens pour le cuivre. Le caravanier est malade." | "I'm here about the copper. The caravan man is sick."
 ~ entre_fil/non 12 -25 {} [Dévisser le boîtier et chercher le bon fil.] | [Unscrew the casing and look for the right wire.]
+~ ecoute/ecoute_non 8 -10 {x((global_var($ONCE) bwand 536870912) == 0)} [Se coucher dans l'herbe et attendre une vraie livraison.] | [Lie down in the grass and wait for a real delivery.]
 - treize {x(critter_inven_obj(dude_obj, 0) == 0)} "Ici l'Abri 13. Vous auriez du sucre à nous prêter ?" | "Vault 13 here. Would you have some sugar to lend us?"
 - qui {} "Qui est à l'appareil ?" | "Who's there?"
 - entre_rat {iq -3; $PORTE:=2; msg Le verrou de la trappe claque.^The lock on the hatch snaps open.} Squik ? | Squeak?
 - . {} [Partir.] | [Leave.]
 = treize
 "L'Abri 13 ? Mais d'après mes papiers, vous êtes fermés jusqu'en 2277 !" Tu l'entends taper sur un clavier. "Et vous n'avez plus de sucre non plus ? On nous avait pourtant juré que la pénurie ne touchait que nous." | "Vault 13? But according to my papers, you're sealed until 2277!" You hear typing on a keyboard. "And you've run out of sugar too? They swore to us that the shortage was only here."
-~ entre/non 14 0 {} "On a ouvert plus tôt que prévu, il fait très beau dehors. Laissez-moi entrer." | "We opened earlier than planned, the weather's lovely outside. Let me in."
+~ entre/non 14 -15 {} "On a ouvert plus tôt que prévu, il fait très beau dehors. Laissez-moi entrer." | "We opened earlier than planned, the weather's lovely outside. Let me in."
 - encore {} "Oubliez cette histoire de sucre." | "Forget about the sugar."
 - . {} [Partir.] | [Leave.]
+= ecoute {once 29 60}
+La nuit tombe, et un homme arrive avec un seau. Il appuie sur le bouton et il dit, comme on dit bonjour : "Cuivre rouge." La trappe s'ouvre, le seau descend, et une voix demande si la famille va bien. L'homme repart en sifflant. Il est passé à un mètre de ta main. | Night falls, and a man comes along with a bucket. He presses the button and says, the way you'd say hello: "Red copper." The hatch opens, the bucket goes down, and a voice asks how the family is. The man leaves, whistling. He walked by three feet from your hand.
+- encore {} [Attendre qu'il soit loin, et sonner à ton tour.] | [Wait until he's far away, and ring in your turn.]
+- . {} [Partir avec le mot de passe.] | [Leave with the password.]
+= ecoute_non
+Un homme arrive avec un seau, et il s'arrête. "Il y a quelqu'un dans l'herbe", dit-il au bouton. "Alors revenez demain", répond la voix. Il remporte son seau, en te souhaitant bonne nuit. | A man comes along with a bucket, and stops. "There's somebody in the grass," he tells the button. "Then come back tomorrow," answers the voice. He takes his bucket away again, and wishes you good night.
+- . {} [Se relever et retirer l'herbe de tes cheveux.] | [Get up and pick the grass out of your hair.]
 = qui
 "Il n'y a personne, ici. Vous êtes en train de parler à un mur, alors passez votre chemin." | "There's nobody here. You're talking to a wall, so move along."
 - mefiant {} "C'est un drôle de mur, s'il demande un mot de passe." | "It's a funny sort of wall, if it asks for a password."

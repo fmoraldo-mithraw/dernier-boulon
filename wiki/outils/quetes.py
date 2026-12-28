@@ -40,7 +40,7 @@ q('679','Les remèdes de Ferdinand','Nino, ou Marcel',[
  ('Demande à Nino : « C\'est qui, ce caravanier qui te donne des remèdes ? » (ou écoute les histoires de Marcel, aux Rivets)',['BONINO','BOMARCE']),
  ('Fais avouer Ferdinand. Avec 7 en Perception : « L\'étiquette dit "Abri 47", et la colle est fraîche. » Sinon : Docteur, Discours, ou le bon de livraison que garde Séraphin, à Providence.',['BOFERDI']),
  ('Décide de la suite avec lui.',['BOFERDI'])],
- [('Lui faire peur (Discours, facile) ou lui donner 100 $','il soigne Josette gratuitement : 190 XP, karma +20'),
+ [('Lui prendre son carnet de comptes (Vol) et le lui mettre sous le nez, lui faire peur (Discours) ou lui donner 100 $','il soigne Josette gratuitement : 190 XP, karma +20'),
   ('Guérir Josette d\'abord, puis « Josette est guérie. Tu peux remballer tes poudres. »','190 XP, karma +10'),
   ('« On partage moitié-moitié, et je n\'ai rien entendu. »','150 $, 110 XP, karma -20'),
   ('Le dénoncer à Vasseur : « Ferdinand revend les remèdes que vous lui donnez. »','110 XP')])
@@ -66,25 +66,32 @@ q('654','Les morts d\'Anselme','Anselme, le fossoyeur (Rivets)',[
   ('« Donne-moi trois cents dollars, et je n\'ai rien vu. »','300 $, 150 XP, karma -30')])
 q('653','Blaise, la goule','Simone, sa voisine (Rivets)',[
  ('Simone veut qu\'il parte : « Et vous voulez qu\'il s\'en aille, c\'est ça ? »',['BOSIMON']),
- ('Va parler à Blaise, puis choisis.',['BOBLAIS'])],
+ ('Va parler à Blaise. Si tu connais déjà les goules de Neuf-Cents, tu peux lui dire : « Vos clients sont toujours en vie, à Neuf-Cents. » Il n\'ose pas y aller sans invitation.',['BOBLAIS']),
+ ('Demande à Dolorès, la mairesse : « L\'homme qui vous a vendu vos places voudrait venir vivre ici. » Il leur doit soixante sinistres.',['BODOLOR']),
+ ('Reviens voir Blaise : « Ils veulent être remboursés. Montrez-moi votre contrat. » Lis le dos.',['BOBLAIS']),
+ ('Règle l\'affaire avec Dolorès, puis dis à Blaise : « Neuf-Cents vous attend. Prenez votre valise. »',['BODOLOR','BOBLAIS'])],
  [('« C\'est parce que vous brillez la nuit. », puis à Simone : « A la Fosse, les gens paieraient pour avoir une rue éclairée. »','il devient le lampadaire : 100 $, 380 XP, karma +20'),
-  ('« Vos clients sont toujours en vie, à Neuf-Cents. » (si tu connais les goules de Neuf-Cents)','il va les rejoindre : 380 XP, karma +10'),
+  ('« Article 9 : il vous doit sa compagnie, jusqu\'au règlement du dossier. » (si tu as lu son contrat)','300 XP, puis il part : 530 XP, karma +10'),
+  ('Payer 300 $, ou « Il a perdu la même porte que vous. Il était le numéro 901. » (Discours)','150 ou 230 XP, puis il part : 530 XP, karma +10'),
   ('« Ils me paient pour vous faire partir. Prenez votre valise. »','100 $, 150 XP, karma -20')])
 q('635','Le lit de Clovis','Clovis, sous sa tente (Rivets)',[
  ('Clovis attend qu\'un ouvrier meure pour avoir son lit. Parle-lui.',['BOCLOVI']),
  ('Pour la meilleure place, pose d\'abord un cran de sécurité sur une presse de l\'usine, avec la compétence Réparation.',['presse'])],
  [('« La presse a un cran de sécurité, et Odile embauche. »','230 XP, karma +10'),
-  ('« Je pourrais parler de vous à la patronne de l\'usine. » (Discours, facile)','300 XP'),
+  ('« Je pourrais parler de vous à la patronne de l\'usine. » (Discours)','300 XP'),
   ('« J\'ai vu une baraque vide, la dernière à gauche. Installez-vous. »','230 XP'),
   ('« Je connais des lits vides, et là-bas, personne ne crie. » (s\'il faut une recrue au bunker)','450 XP, karma +10 ; règle aussi la recrue de la Confrérie'),
   ('« Attendez. Quelqu\'un finit toujours par crier. »','80 XP')])
 q('515','L\'eau de Rosalie','Rosalie, au puits (Rivets)',[
  ('Rosalie vend l\'eau un dollar le seau, parce que la pompe de la rue est en panne.',['BOROSAL']),
- ('Règle le problème à ta façon.',['pompe_rivets'])],
- [('Réparer la pompe toi-même, ou envoyer Hubert, de Neuf-Cents : « La pompe des Rivets est en panne, et ils n\'ont plus d\'eau. »','300 XP, karma +10 avec Hubert'),
-  ('Devenir son associé pour 100 $, et revenir le lendemain','ta part : 250 $, 150 XP, karma -10'),
-  ('« Et l\'usine, elle te laisse vendre l\'eau de la rue ? » (Troc)','Odile prend la moitié : 230 XP')])
-
+ ('Répare la pompe, ou envoie Hubert, de Neuf-Cents : « La pompe des Rivets est en panne, et ils n\'ont plus d\'eau. »',['pompe_rivets','BOHUBER']),
+ ('Repasse voir Rosalie le lendemain. La pompe est de nouveau en panne : « C\'est joli, ce que tu as dans les cheveux. »',['BOROSAL']),
+ ('Demande-lui d\'où vient sa clé à molette, puis décide.',['BOROSAL','BOBASIL'])],
+ [('« Cette clé, ta mère s\'en servait dans l\'autre sens. », puis fais payer le village par Basile (100 $ ou Troc)','elle répare toutes les pompes de la vallée : 600 XP, karma +15'),
+  ('Le dire à Gaston, au Dernier Verre','elle tire l\'eau pour tout le monde : 300 XP, karma -5'),
+  ('« Une panne par semaine, c\'est crédible. Je veux ma part. »','150 $, 110 XP, karma -15'),
+  ('Devenir son associé pour 100 $ avant de réparer, et revenir le lendemain','ta part : 250 $, 150 XP, karma -10'),
+  ('« Et l\'usine, elle te laisse vendre l\'eau de la rue ? » (Troc)','Odile prend la moitié : 230 XP')],'Réparer la pompe rapporte déjà 300 XP.')
 page('abri-47','L\'Abri 47','On y entre par la trappe, au fond des galeries de Dernier Boulon. Le badge et l\'ascenseur sont expliqués dans la première quête.')
 q('685','Le programme Bon Voisin','l\'abri tout entier',[
  ('**Entrer.** Régis, le garde, t\'envoie voir Brandt. Il faut un certificat de Solène (60 $, un vaccin, ou la compétence Docteur), puis une bonne raison ou de l\'argent pour Brandt : tu as le badge du niveau 2. Pour le niveau 3, demande une audience à Auguste. On peut aussi forcer le lecteur de l\'ascenseur (Crochetage, difficile).',['BOACCUE','BOSOLEN','BOBRAND','BOAUGUS']),
@@ -112,7 +119,7 @@ q('686','La fiole du docteur Corbin','Docteur Corbin (niveau 3)',[
   ('La verser dans le café de Vis-à-Vis','530 XP, karma -30 ; voir les lettres anonymes')])
 q('687','Le dossier de Vasseur','Brandt (niveau 1)',[
  ('Brandt veut le dossier de Vasseur : « Ca doit pouvoir s\'arranger. Vous paieriez combien ? »',['BOBRAND']),
- ('Il est dans un placard fermé, au niveau 3. Auguste a la clé : rends-lui le journal de Bonne-Entente, ou convaincs-le (Discours, facile).',['armoire_vasseur','BOAUGUS']),
+ ('Il est dans un placard fermé, au niveau 3. Auguste a la clé : rends-lui le journal de Bonne-Entente, convaincs-le (Discours), ou prends-la dans son tiroir (Vol).',['armoire_vasseur','BOAUGUS']),
  ('Décide à qui le donner. Célestin, à Vis-à-Vis, peut aussi fabriquer un faux pour 100 $ ou 200 $.',['BOBRAND','BOVASSE','BOCELES'])],
  [('À Brandt, le vrai','400 $, 230 XP'),('À Brandt, le faux','400 $, 340 XP, et tu gardes le vrai'),('À Vasseur, contre 600 $','300 XP'),('À Vasseur, gratuitement','380 XP, karma +5'),('S\'en servir pour obtenir le pacte','voir le programme Bon Voisin')])
 q('688','Faire sortir Iris','Iris Delmas (niveau 3)',[
@@ -131,12 +138,12 @@ q('689','Les brochettes de Paulin','Paulin, le cuisinier (niveau 3)',[
  ('On en trouve chez Bertille, aux Rivets, et ailleurs dans le jeu.',['BOBERTI']),
  ('Rapporte-les-lui.',['BOPAULI'])],
  [('« Voilà trois iguanes en brochette. Ils sont encore tièdes. »','200 $, 190 XP'),
-  ('« J\'ai de l\'iguane des profondeurs. [Lui vendre des rats de la cave.] » (Discours, facile)','200 $, 260 XP'),
+  ('« J\'ai de l\'iguane des profondeurs. [Lui vendre des rats de la cave.] » (Discours), ou « [Recoudre trois rats en un seul iguane.] » (Docteur)','200 $, 260 XP'),
   ('Faire livrer Bertille, si elle ne cuisine plus de morts : « Quarante-trois repas, livrés sous l\'usine. Ca t\'intéresse ? »','250 $, 340 XP'),
   ('« Voilà trois brochettes. [Ne pas lui dire qui il y a dedans.] »','200 $, 300 XP, karma -40')])
 q('690','Le journal de Bonne-Entente','Auguste, archiviste (niveau 2)',[
  ('Demande-lui : « Un dossier vous a déjà fait douter ? », puis « Je peux aller voir sur place, si vous voulez. »',['BOAUGUS']),
- ('Le journal est chez Moïse, le dernier habitant de Bonne-Entente. Il le donne contre 300 $, une promesse (vraie, si tu as la clé de sa chambre par Vasseur), ou un appel à ses morts (Discours). Narcisse, au cimetière, le vend 60 $.',['BOMOISE','BONARCI']),
+ ('Le journal est chez Moïse, le dernier habitant de Bonne-Entente. Il le donne contre 300 $, une promesse (vraie, si tu as la clé de sa chambre par Vasseur), un appel à ses morts (Discours), ou la nuit, pendant qu\'il lit ses noms (Discrétion). Narcisse, au cimetière, le vend 60 $.',['BOMOISE','BONARCI']),
  ('Rapporte-le à Auguste : « J\'ai trouvé le journal de l\'observateur de Bonne-Entente. »',['BOAUGUS'])],
  [('À Auguste','530 XP, karma +20, et la clé du placard de Vasseur'),('À Vasseur, pour 700 $','230 XP, karma -30')])
 q('663','Les quatre rapports','Auguste, après le journal',[
@@ -146,8 +153,14 @@ q('663','Les quatre rapports','Auguste, après le journal',[
  ('Rapporte les deux à Auguste : il te donne le **bilan**.',['BOAUGUS'])],
  [('Le lire à la console, à tous les villages','voir le programme Bon Voisin'),('Le vendre à Vasseur, 1500 $','450 XP, karma -40'),('Le rendre à Auguste après la fin du programme','230 XP')],'Le bilan lui-même rapporte 900 XP.')
 q('637','La querelle des docteurs','Edmée et Octave (niveau 3)',[
- ('Edmée et Octave ont écrit le même article. Écoute les deux.',['BOEDMEE','BOOCTAV'])],
- [('Lire les deux brouillons (Science)','300 XP : ils découvrent qu\'on les a copiés'),('« J\'ai coupé les caisses, et toujours pas de merci. » (après avoir détourné la Manne de Providence)','380 XP'),('Donner raison à l\'un, à l\'autre ou à personne','150 XP')])
+ ('Edmée et Octave ont écrit le même article. Écoute les deux, puis lis leurs brouillons (Science).',['BOEDMEE','BOOCTAV']),
+ ('Corbin a eu l\'idée avant eux : « 2219, la gratitude et les dons. D\'où vous est venue cette idée, docteur ? »',['BOCORBI']),
+ ('Au bureau des réclamations : « Je cherche une réclamation sur des cadeaux, et des gens qui ne disent pas merci. »',['BORECLA']),
+ ('Rapporte la feuille à Edmée : « J\'ai retrouvé l\'auteur de votre idée. Elle avait huit ans. »',['BOEDMEE'])],
+ [('« Alors signez-la en premier. Lucie, huit ans. »','450 XP, karma +10'),
+  ('« Personne d\'autre ne l\'a lue. Ce serait dommage pour votre carrière. »','200 $, 230 XP, karma -10'),
+  ('« J\'ai coupé les caisses, et toujours pas de merci. » (après avoir détourné la Manne de Providence)','380 XP'),
+  ('Donner raison à l\'un, à l\'autre ou à personne','150 XP')])
 q('93','L\'inspecteur','Auguste (niveau 2)',[
  ('L\'abri attend un inspecteur depuis 2077. Accepte de jouer le rôle.',['BOAUGUS']),
  ('Inspecte Paulin : « Inspection générale. Servez-moi le plat du jour. » Bonne réponse : goûter sans rien montrer. **Un inspecteur ne remercie jamais.**',['BOPAULI']),
@@ -267,12 +280,20 @@ q('665','Trois mois de salaire','La capitaine Prudence',[
  ('Quatre Imprévus t\'attendent sur la route du Péage, et ils veulent tout. Demande-leur un reçu à leurs noms (Troc), rappelle-leur que la capitaine compte les absents (Discours), ou bats-toi.',['BOIMPAT']),
  ('Rapporte-le : « Voilà les neuf cents dollars qu\'on vous devait. »',['BOPRUDE'])],
  [('Leur donner les 900 $','530 XP, karma +10'),('Tout garder : « L\'abri refuse de payer. [Garder l\'argent.] »','900 $, 150 XP, karma -10'),('Laisser Brandt les payer en bouteilles de Sérénité-7','380 XP, karma -10')])
-q('648','La première attaque de Colin','Colin, apprenti pillard',[('Colin essaie de te détrousser. Aide-le.',['BOCOLIN'])],
- [('« [Lever les mains et lui donner 10 $.] »','190 XP, karma +5'),('« Tu sais que la Confrérie recrute ? Elle fournit l\'armure. » (si Hautmont cherche une recrue)','300 XP ; règle aussi la recrue'),('Lui voler son pistolet (Vol, facile)','230 XP, karma -5')])
+q('648','La première attaque de Colin','Colin, apprenti pillard',[
+ ('Colin essaie de te détrousser : « [Lever les mains et lui donner 10 $.] », ou vole-lui son pistolet (Vol, facile).',['BOCOLIN']),
+ ('Demande-lui : « Alors, tu es un vrai pillard, maintenant ? » Il lui faut un vrai butin et un reçu signé.',['BOCOLIN']),
+ ('Dans la file, Ursule est pressée d\'être pillée : « Il y a un jeune pillard, là-bas, qui n\'a pas de client. Il ne fait pas la pause. »',['BOURSUL']),
+ ('Retourne voir Colin. Il a regardé dans le sac.',['BOCOLIN'])],
+ [('« Redding, c\'est tout droit. Tu voulais t\'occuper de brahmines : elle en a une. »','il part pour de bon : 380 XP, karma +20'),
+  ('« Prends ces deux stimpaks pour la capitaine, et moi, je fais porter le sac. »','300 XP, karma +15'),
+  ('« Un pillard ne lit pas le courrier. Donne-le à la capitaine. »','40 $, 150 XP, karma -25'),
+  ('Signer toi-même le reçu, pour 50 $','110 XP, karma +5'),
+  ('« Tu sais que la Confrérie recrute ? Elle fournit l\'armure. » (si Hautmont cherche une recrue)','300 XP ; règle aussi la recrue')])
 q('639','L\'homme au poteau','Fulbert, attaché au poteau',[
  ('Fulbert a eu trois rappels. **Il est exécuté au bout de quelques jours** : ne traîne pas.',['BOPOTEA']),
  ('Négocie avec Prudence, ou coupe la corde.',['BOPRUDE'])],
- [('Lui trouver un patron : demande à Firmin, puis « Il a un patron, maintenant. Voilà son avance. [150 $] »','450 XP, karma +25'),('« [Couper la corde pendant qu\'ils comptent la file.] » (Discrétion, difficile)','450 XP, karma +15'),('Payer 150 $','300 XP, karma +20'),('Prouver l\'erreur de nom (Discours) : un autre prend sa place','380 XP, karma -10'),('Regarder','110 XP, karma -30')])
+ [('Lui trouver un patron : demande à Firmin, puis « Il a un patron, maintenant. Voilà son avance. [150 $] »','450 XP, karma +25'),('« [Couper la corde pendant qu\'ils comptent la file.] » (Discrétion, difficile), ou « [Glisser un pétard sous la barrière, et attendre qu\'ils courent.] » (Pièges)','450 XP, karma +15'),('Payer 150 $','300 XP, karma +20'),('Prouver l\'erreur de nom (Discours) : un autre prend sa place','380 XP, karma -10'),('Regarder','110 XP, karma -30')])
 q('351','Les trois signatures','Sidonie (devient une compagne)',[
  ('« Donnez-moi ces reçus. Je les ferai signer. »',['BOSIDON']),
  ('**Léonie**, à Vis-à-Vis : rapporte-lui l\'autre botte de son mari, que Sidonie garde, ou convaincs-la.',['BOLEONI']),
@@ -315,7 +336,13 @@ q('645','La relique 213','Scribe Mélisande (niveau 2)',[
 q('644','Une recrue','L\'Ancien Hautmont',[
  ('« Vous n\'êtes plus très nombreux, dans ce bunker. »',['BOANCIE']),
  ('Recrute Colin, au Péage, ou Clovis, aux Rivets.',['BOCOLIN','BOCLOVI']),
- ('Reviens voir Hautmont.',['BOANCIE'])],[('Une recrue','300 $, des munitions, 450 XP')])
+ ('Reviens voir Hautmont, puis repasse le lendemain : le lit est vide.',['BOANCIE']),
+ ('Gontran, à la porte, l\'a entendu sortir : « La nouvelle recrue est sortie, cette nuit. Tu l\'as vue ? »',['BOINITI']),
+ ('Chez Léonard, au Tribut : « Il y a un jeune homme du bunker, chez vous. »',['BOLEONA']),
+ ('Donne ta réponse à Hautmont : « J\'ai retrouvé votre recrue. »',['BOANCIE'])],
+ [('Faire écrire Léonard : « Ecrivez-leur. Demandez-le. », puis « Lisez ceci. C\'est le village qui le demande, et c\'est signé. »','officier de liaison : 380 XP, karma +15'),
+  ('« Il n\'est pas parti. Il est en mission auprès du village. » (Discours, difficile)','la même chose, sans la lettre'),
+  ('« Il a eu peur. Il rentrera ce soir, si personne ne lui pose de questions. »','230 XP, karma -5')],'Dans tous les cas, le Conseil paie ensuite : 300 $, des munitions, 450 XP.')
 q('638','Le coup de soleil','Frère Lambert (niveau 1)',[
  ('Josse a le dos brûlé. « Qui vous a brûlé comme ça ? »',['BOINFIR','BOBRULE'])],
  [('Le soigner (60 % en Docteur)','530 XP, karma +15'),('Le baume de Solène, à l\'infirmerie de l\'abri','530 XP, karma +15'),('Donner un super stimpak','380 XP, karma +15'),('Faire revoter le Conseil : « [Te glisser derrière le fauteuil de Taillefer et parler à sa place.] » (Discrétion)','600 XP, karma +15'),('Vendre l\'histoire à Vasseur','600 $, 300 XP, karma -10')])
@@ -329,7 +356,7 @@ q('239','La relique 214','Scribe Mélisande',[
  ('« Il y a une voix qui vient de vos étagères. »',['BOMELIS']),
  ('Réponds à la machine : « Le savoir. », puis « Douze. », puis « Oui. Tous les vingt-huit. Le 23 octobre. »',['relique']),
  ('Parle de son sort à Mélisande.',['BOMELIS'])],
- [('L\'envoyer faire l\'école à Vis-à-Vis (Discours, ou si le bunker est ouvert)','900 XP, karma +10'),('« Et si les élèves venaient ici, la nuit ? »','680 XP')],'Une mauvaise réponse et tu vas au coin jusqu\'au lendemain. Le bon examen rapporte 750 XP.')
+ [('L\'envoyer faire l\'école à Vis-à-Vis (Discours, Crochetage la nuit, ou si le bunker est ouvert)','900 XP, karma +10'),('« Et si les élèves venaient ici, la nuit ? »','680 XP')],'Une mauvaise réponse et tu vas au coin jusqu\'au lendemain. Le bon examen rapporte 750 XP.')
 q('495','La brahmine manquante','Onésime, doyen du Tribut',[
  ('« Vous avez l\'air soucieux. C\'est le prochain tribut qui vous inquiète ? »',['BOONESI']),
  ('Ramène une brahmine du Péage, ou trouve dix peaux de gecko.',['BOONESI'])],

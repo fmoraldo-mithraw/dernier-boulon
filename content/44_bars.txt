@@ -12,6 +12,7 @@ Je te sers la même chose que la dernière fois ? Ne me demande pas ce que c'ét
 - retour {barter 60} Voyons un peu ce que tu as à vendre. | Let's see what you've got to sell.
 - usine {} On boit beaucoup, dans le quartier ? | Do people drink a lot in this neighborhood?
 - pari {&VERRE=0} Et cette vieille bouteille, là-haut, au clou ? | And that old bottle, up there, on the nail?
+- goupille {&SEAU=2; x(&SABOT == 1 or &SABOT == 2)} La pompe a perdu une goupille cette nuit. Rosalie l'a retrouvée, dans ses cheveux. | The pump lost a pin last night. Rosalie found it, in her hair.
 - bruits {} Qu'est-ce qu'on raconte, au comptoir ? | What are people saying at the counter?
 - . {} Je repasserai plus tard. | I'll come back later.
 = usine
@@ -59,6 +60,10 @@ Elle vient de la Fosse, de chez Becky. Elle dit que c'est elle qui la fait, dans
 = poele {&AMISID:=3; xp 200}
 Il pose son verre, pour la première fois. "Presse deux. C'est Marcel. Il les faisait, et Lucien les vendait, sur la route du sud. Un jeudi, Lucien n'est pas rentré. Marcel a dit à tout le monde que c'était un voleur, et il a bu là-dessus pendant onze ans." Il regarde le tabouret vide. "Ne me dis pas que c'en était pas un." | He puts down his glass, for the first time. "Press two. That's Marcel. He made them, and Lucien sold them, down the south road. One Thursday Lucien didn't come home. Marcel told everybody he was a thief, and he drank on it for eleven years." He looks at the empty stool. "Don't tell me he wasn't one."
 - . {iq 0} Il est mort au Péage. Il n'a rien volé. | He died at the Tollhouse. He didn't steal a thing.
+= goupille {&SABOT:=5; xp 300; karma -5; rep RI 5}
+Gaston pose son torchon, et le bar se tait tout seul. "Elle a de jolis cheveux", dit un ouvrier. Ils y vont à douze. Ils ne la touchent pas : ils posent douze seaux devant elle, bien alignés, et ils attendent. Elle tire l'eau jusqu'à la nuit. "Tous les jours", dit Gaston. "Et gratis. C'est ça, ou on la dit à Odile." | Gaston puts down his cloth, and the bar goes quiet by itself. "She has pretty hair," says a worker. Twelve of them go. They don't touch her: they set twelve buckets down in front of her, all in a row, and they wait. She draws water until nightfall. "Every day," says Gaston. "And for free. It's that, or we tell Odile."
+- retour {iq 0} C'est une belle solidarité. | That's fine community spirit.
+- . {iq 0} [Regarder par la fenêtre.] | [Look out the window.]
 @ BOGINET | Ginette, patronne du Bicentenaire | Ginette, owner of the Bicentennial | Mes verres de 2076 ! | My 2076 glasses! | town | Ginette | Ginette
 ! Une goule derrière un comptoir bien ciré. Elle a mis du rouge à lèvres, là où elle se souvient d'avoir eu des lèvres. | A ghoul behind a well-waxed counter. She has put on lipstick, where she remembers having had lips.
 * retour {met}

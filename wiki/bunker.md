@@ -165,12 +165,17 @@ Le Tribut est le village en surface. Le bunker est en dessous. La patrouille en 
 <table>
 <tr><td width="250" valign="top"><img src="images/BOANCIE.jpg" width="230" alt="L&#x27;Ancien Hautmont"><br><sub>L&#x27;Ancien Hautmont</sub><br></td><td valign="top"><b>1.</b> « Vous n'êtes plus très nombreux, dans ce bunker. »</td></tr>
 <tr><td width="250" valign="top"><img src="images/BOCOLIN.jpg" width="230" alt="Colin, apprenti pillard"><br><sub>Colin, apprenti pillard</sub><br><img src="images/BOCLOVI.jpg" width="230" alt="Clovis, sous la tente"><br><sub>Clovis, sous la tente</sub><br></td><td valign="top"><b>2.</b> Recrute Colin, au Péage, ou Clovis, aux Rivets.</td></tr>
-<tr><td width="250" valign="top"><img src="images/BOANCIE.jpg" width="230" alt="L&#x27;Ancien Hautmont"><br><sub>L&#x27;Ancien Hautmont</sub><br></td><td valign="top"><b>3.</b> Reviens voir Hautmont.</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOANCIE.jpg" width="230" alt="L&#x27;Ancien Hautmont"><br><sub>L&#x27;Ancien Hautmont</sub><br></td><td valign="top"><b>3.</b> Reviens voir Hautmont, puis repasse le lendemain : le lit est vide.</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOINITI.jpg" width="230" alt="Initié Gontran"><br><sub>Initié Gontran</sub><br></td><td valign="top"><b>4.</b> Gontran, à la porte, l'a entendu sortir : « La nouvelle recrue est sortie, cette nuit. Tu l'as vue ? »</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOLEONA.jpg" width="230" alt="Léonard, à la pompe"><br><sub>Léonard, à la pompe</sub><br></td><td valign="top"><b>5.</b> Chez Léonard, au Tribut : « Il y a un jeune homme du bunker, chez vous. »</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOANCIE.jpg" width="230" alt="L&#x27;Ancien Hautmont"><br><sub>L&#x27;Ancien Hautmont</sub><br></td><td valign="top"><b>6.</b> Donne ta réponse à Hautmont : « J'ai retrouvé votre recrue. »</td></tr>
 </table>
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| Une recrue | 300 $, des munitions, 450 XP |
+| Faire écrire Léonard : « Ecrivez-leur. Demandez-le. », puis « Lisez ceci. C'est le village qui le demande, et c'est signé. » | officier de liaison : 380 XP, karma +15 |
+| « Il n'est pas parti. Il est en mission auprès du village. » (Discours, difficile) | la même chose, sans la lettre |
+| « Il a eu peur. Il rentrera ce soir, si personne ne lui pose de questions. » | 230 XP, karma -5 |
 
 **Réputation**
 
@@ -178,6 +183,8 @@ Le Tribut est le village en surface. Le bunker est en dessous. La patrouille en 
 |---|---|
 | Colin, apprenti pillard : Tu sais que la Confrérie recrute ? Elle fournit l&#x27;armure. | La Confrérie +5, Le Péage -5 |
 | Clovis, sous la tente : Je connais des lits vides, et là-bas, personne ne crie. | La Confrérie +10 |
+
+💡 Dans tous les cas, le Conseil paie ensuite : 300 $, des munitions, 450 XP.
 
 [Haut de la page](#le-bunker-de-la-confrérie-et-le-tribut)
 
@@ -260,7 +267,7 @@ Le Tribut est le village en surface. Le bunker est en dessous. La patrouille en 
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| L'envoyer faire l'école à Vis-à-Vis (Discours, ou si le bunker est ouvert) | 900 XP, karma +10 |
+| L'envoyer faire l'école à Vis-à-Vis (Discours, Crochetage la nuit, ou si le bunker est ouvert) | 900 XP, karma +10 |
 | « Et si les élèves venaient ici, la nuit ? » | 680 XP |
 
 **Réputation**
@@ -268,6 +275,7 @@ Le Tribut est le village en surface. Le bunker est en dessous. La patrouille en 
 | Ta réponse | Ce que ça change |
 |---|---|
 | Scribe Mélisande, archiviste : Alors écrivez-la dans le registre des naissances. | La Confrérie +10, Les Impairs +10, Les Pairs +10 |
+| Scribe Mélisande, archiviste : [Revenir cette nuit, et crocheter la grille des archives.] | La Confrérie -10, Les Impairs +10, Les Pairs +10 |
 | Scribe Mélisande, archiviste : Le Conseil a ouvert la fenêtre. Laissez passer quelque chose. | La Confrérie +10, Les Impairs +10, Les Pairs +10 |
 | Scribe Mélisande, archiviste : Et si les élèves venaient ici, la nuit ? | La Confrérie +15 |
 | Relique 214 : Oui. Tous les vingt-huit. Le 23 octobre. | La Confrérie +5 |
