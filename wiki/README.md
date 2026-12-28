@@ -2,7 +2,7 @@
 
 # Le wiki des quêtes de Dernier Boulon
 
-Les 65 quêtes du mod, étape par étape, avec une image de chaque personne à qui parler et de chaque objet à cliquer (entouré en jaune).
+Les quêtes du mod, étape par étape, avec une image de chaque personne à qui parler et de chaque objet à cliquer (entouré en jaune).
 
 ⚠️ **Tout est dévoilé**, y compris les fins.
 
@@ -14,7 +14,6 @@ Les 65 quêtes du mod, étape par étape, avec une image de chaque personne à q
 
 1. [Les rats de la cave](dernier-boulon.md#les-rats-de-la-cave), puis [la trappe des galeries](dernier-boulon.md#la-trappe-des-galeries) : l'histoire principale commence là.
 2. [Le programme Bon Voisin](abri-47.md#le-programme-bon-voisin) : comment entrer dans l'abri, et les huit façons de décider de son sort.
-3. Sept jours après, [le quatrième bouton](abri-47b.md#le-quatrième-bouton).
 
 ## Toutes les quêtes, par lieu
 
@@ -51,13 +50,6 @@ Les 65 quêtes du mod, étape par étape, avec une image de chaque personne à q
 | [L'inspecteur](abri-47.md#linspecteur) | Auguste (niveau 2) |
 | [L'homme qui compte](abri-47.md#lhomme-qui-compte) | Vasseur (niveau 3) |
 | [La peinture grise](abri-47.md#la-peinture-grise) | Bruno (niveau 3) |
-
-### [L'Abri 47-B](abri-47b.md)
-
-| Quête | Qui la donne |
-|---|---|
-| [Le quatrième bouton](abri-47b.md#le-quatrième-bouton) | le siège de Vault-Tec |
-| [Classeur 9](abri-47b.md#classeur-9) | un robot, au niveau 5 (devient un compagnon) |
 
 ### [Vis-à-Vis et le Zéro](vis-a-vis.md)
 

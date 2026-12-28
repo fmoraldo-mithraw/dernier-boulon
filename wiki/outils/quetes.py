@@ -101,7 +101,7 @@ q('685','Le programme Bon Voisin','l\'abri tout entier',[
   ('**Le Protocole 9** (deux premières validations) : tout l\'abri meurt','800 XP, karma -250'),
   ('**Livrer l\'abri à la Confrérie**, ou l\'attaquer avec elle','voir la page du bunker'),
   ('**Voler le Coeur d\'écoute**, demandé par la Confrérie','voir la page du bunker')],
- 'Sept jours après n\'importe laquelle de ces fins, une enveloppe grise arrive : voir [l\'Abri 47-B](abri-47b.md).')
+ 'Quelle que soit la fin choisie, l\'histoire continue sept jours plus tard. Joue la suite avant de la lire : [voir la suite, énorme révélation](suite.md).')
 q('686','La fiole du docteur Corbin','Docteur Corbin (niveau 3)',[
  ('« Vous n\'auriez pas du travail pour moi ? » Il te donne une fiole de Sérénité-7 à verser dans le puits de Dernier Boulon.',['BOCORBI']),
  ('Le puits est à l\'ouest de la ville. À toi de voir.',['puits_boulon','BOBASIL'])],
@@ -166,7 +166,7 @@ q('98','La peinture grise','Bruno (niveau 3)',[
  ('Rapporte ce que tu as trouvé à Bruno.',['BOBRUNO'])],
  [('La poudre grise','200 $, 900 XP, karma -5'),('Le jaune','100 $, 1100 XP, karma +5'),('Refaire le joint pour ne plus jamais repeindre (Réparation, très difficile)','1400 XP, karma +10')])
 
-page('abri-47b','L\'Abri 47-B','Sept jours après la fin du programme, une enveloppe grise apparaît dans ton inventaire. L\'ascenseur de l\'Abri 47 a alors un quatrième bouton.')
+page('suite','L\'Abri 47-B','Sept jours après la fin du programme, une enveloppe grise apparaît dans ton inventaire. L\'ascenseur de l\'Abri 47 a alors un quatrième bouton.')
 q('90','Le quatrième bouton','le siège de Vault-Tec',[
  ('Dans l\'ascenseur de l\'Abri 47 : « [Le quatrième bouton. Il n\'était pas là hier.] », puis « [Appuyer.] »',['ascenseur']),
  ('**Niveau 4.** Le chef de dortoir, la goule qui brille, a la clé. Elle dort dans la chambre du coin, tout au fond à gauche.',['BOCHEFD']),

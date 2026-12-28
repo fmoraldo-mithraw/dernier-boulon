@@ -1,4 +1,4 @@
-![L'Abri 47-B](images/bandeau_abri-47b.png)
+![L'Abri 47-B](images/bandeau_suite.png)
 
 # L'Abri 47-B
 

@@ -47,7 +47,7 @@ On y entre par la trappe, au fond des galeries de Dernier Boulon. Le badge et l'
 | <b>Livrer l'abri à la Confrérie</b>, ou l'attaquer avec elle | voir la page du bunker |
 | <b>Voler le Coeur d'écoute</b>, demandé par la Confrérie | voir la page du bunker |
 
-💡 Sept jours après n'importe laquelle de ces fins, une enveloppe grise arrive : voir [l'Abri 47-B](abri-47b.md).
+💡 Quelle que soit la fin choisie, l'histoire continue sept jours plus tard. Joue la suite avant de la lire : [voir la suite, énorme révélation](suite.md).
 
 [Haut de la page](#labri-47)
 
