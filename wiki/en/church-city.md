@@ -26,10 +26,10 @@ To the east. Rosalie, in the Rivets, talks about it. A church, ten faithful, and
 
 | How to finish | What you get |
 |---|---|
-| “Go on, tell them the truth.” | 500 XP, and the village splits |
-| “Wait. What if we told them it's enormous instead?” (Speech) | $100, 500 XP, karma -5 |
-| “I won't open that Box. They look happy the way they are.” | 200 XP |
-| Become the Doctor: Doctor skill, or a lie (Speech) | 300 XP |
+| “Go on, tell them the truth.” | 380 XP, and the village splits |
+| “Wait. What if we told them it's enormous instead?” (Speech) | $100, 380 XP, karma -5 |
+| “I won't open that Box. They look happy the way they are.” | 150 XP |
+| Become the Doctor: Doctor skill, or a lie (Speech) | 230 XP |
 
 💡 You can also send them Octave, the Vault's sociologist.
 
@@ -49,8 +49,8 @@ To the east. Rosalie, in the Rivets, talks about it. A church, ten faithful, and
 
 | How to finish | What you get |
 |---|---|
-| Clémence connects the wire backward | 900 XP, karma +20, and the Vault's listening room empties |
-| “The speaker is in place at Church-City.” | $800, 600 XP, karma -25 |
+| Clémence connects the wire backward | 680 XP, karma +20, and the Vault's listening room empties |
+| “The speaker is in place at Church-City.” | $800, 450 XP, karma -25 |
 
 [Back to top](#church-city)
 
@@ -67,8 +67,8 @@ To the east. Rosalie, in the Rivets, talks about it. A church, ten faithful, and
 
 | How to finish | What you get |
 |---|---|
-| She recognizes you | 800 XP, karma +5 |
-| She leaves with you | 500 XP |
+| She recognizes you | 600 XP, karma +5 |
+| She leaves with you | 380 XP |
 
 💡 She is good at science and energy weapons, and carries a plasma pistol.
 

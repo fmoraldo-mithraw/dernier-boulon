@@ -10,7 +10,7 @@ Ne vous asseyez pas là, c'est la place d'un malade. Je suis le frère Lambert, 
 Le frère Josse dort, alors parlez doucement. Il dort debout, à cause de son dos. Il dit aussi que quand il ferme les yeux, il revoit des armures noires, toutes neuves, alors il les ferme le moins possible. | Brother Josse is asleep, so keep your voice down. He sleeps standing up, because of his back. He also says that when he shuts his eyes he sees black armor again, brand new, so he shuts them as little as possible.
 % Vous vouliez autre chose ? Vous n'auriez pas mal quelque part, par hasard ? Ca me changerait. | Did you want something else? You wouldn't happen to have a pain somewhere, would you? It'd make a change for me.
 + accueil,retour
-- baume {$SOLE=1; &BAUME=1; $SOLE:=3; xp 700; karma 15; rep CO 15} Une infirmière de l'abri vous envoie ça. Une couche fine, matin et soir. | A nurse from the Vault sends you this. A thin layer, morning and night.
+- baume {$SOLE=1; &BAUME=1; $SOLE:=3; xp 530; karma 15; rep CO 15} Une infirmière de l'abri vous envoie ça. Une couche fine, matin et soir. | A nurse from the Vault sends you this. A thin layer, morning and night.
 - soleil {$SOLE<2} Un coup de soleil, sous terre ? Comment est-ce qu'on attrape ça ? | A sunburn, underground? How does a person catch that?
 - soigne {$SOLE=1; s7>=60} C'est une brûlure au plasma. Donnez-moi une lame propre et de l'eau. [Le soigner.] | That's a plasma burn. Give me a clean blade and some water. [Treat him.]
 - stim {$SOLE=1; i144>=1; take 144 1} [Donner un super stimpak pour le frère Josse.] | [Give a super stimpak for Brother Josse.]
@@ -24,11 +24,11 @@ Le frère Josse l'a attrapé en patrouille. En vrai, il a la moitié du dos brû
 Elle sent très bon, c'est tout ce qu'elle sait faire. J'ai demandé de vrais remèdes au Conseil. L'Ancien Hautmont m'a répondu que l'armoire était réservée aux blessures, et que je n'en avais aucune sur mes registres. | It smells very nice, and that's all it can do. I asked the Council for real medicine. Elder Hautmont told me the cabinet was reserved for wounds, and that I had none in my register.
 - . {} Je vais en parler à l'Ancien Hautmont. | I'll have a word with Elder Hautmont.
 - retour {} Alors il va mourir d'un coup de soleil. | Then he's going to die of a sunburn.
-= soigne {$SOLE:=3; xp 700; karma 15; rep CO 15}
+= soigne {$SOLE:=3; xp 530; karma 15; rep CO 15}
 Tu coupes, tu laves, tu recouds. Il ne crie qu'une seule fois, et il s'en excuse. Lambert, à côté, prend des notes à toute vitesse. "C'est passionnant ! Et la crème, alors, je la mets avant ou après ?" | You cut, you wash, you stitch. He only screams once, and he apologizes for it. Lambert, beside you, is taking notes as fast as he can. "This is fascinating! And the cream, then, do I put it on before or after?"
 - retour {iq 0} Mettez-la plutôt sur vos tartines. | Put it on your toast instead.
 - . {} Ni l'un, ni l'autre. Laissez-le dormir. | Neither one. Let him sleep.
-= stim {$SOLE:=3; xp 500; karma 15; rep CO 15}
+= stim {$SOLE:=3; xp 380; karma 15; rep CO 15}
 Il lit l'étiquette trois fois. "Mais c'est une relique ! Je devrais la porter à Mélisande, aux archives..." Il regarde la porte, puis le dos du malade, puis encore la porte. C'est le malade qui gagne, mais de peu. Une heure plus tard, Josse respire mieux. | He reads the label three times. "But this is a relic! I ought to take it to Mélisande, in the archives..." He looks at the door, then at the patient's back, then at the door again. It's the patient who wins, but not by much. An hour later Josse is breathing easier.
 - retour {iq 0} Gardez le tube vide pour l'inventaire. | Keep the empty tube for the inventory.
 = gueri
@@ -48,7 +48,7 @@ Le Conseil a appris que vous aviez raconté l'histoire du frère Josse à des ge
 = toux2
 Oui. Il n'a pas voulu me dire pourquoi. Il m'a seulement demandé si la menthe pouvait rendre malade, et depuis, il se bouche le nez quand on sert la tisane. Emportez une lampe. | Yes. He wouldn't tell me why. He only asked me if mint could make you ill, and ever since, he holds his nose when they serve the herbal tea. Take a lamp.
 - . {iq 0} Une lampe, et je ferai vite. | A lamp, and I'll be quick.
-= toux_ok {&TOUX:=1; &SOUCHE:=3; give %REMEDE 1; $JOS=1?2; xp 600}
+= toux_ok {&TOUX:=1; &SOUCHE:=3; give %REMEDE 1; $JOS=1?2; xp 450}
 "Une vraie souche ? Avec un vrai malade au bout ?" Il prend le bocal à deux mains et il travaille toute la nuit, en parlant à la moisissure pour ne pas la vexer. Au matin, il te donne un flacon. "Ca fait onze ans que je tiens cette infirmerie. Si ça marche, faites-moi savoir son nom. J'aimerais bien avoir guéri quelqu'un, une fois, avec un nom à écrire dans le registre." | "A real strain? With a real patient at the other end?" He takes the jar in both hands and works all night long, talking to the mold so as not to hurt its feelings. In the morning he gives you a vial. "I've been running this infirmary for eleven years. If it works, let me know the name. I'd like to have cured somebody, just once, with a name to write in the register."
 - retour {iq 0} Je vous le ferai savoir, c'est promis. | I'll let you know, I promise.
 = baume
@@ -77,7 +77,7 @@ Vous n'avez rien entendu, dehors, en arrivant ? Un bruit de moteur, dans le ciel
 C'étaient six hommes en armure noire. Des armures neuves. NEUVES, vous comprenez ? Il n'y avait pas une seule rayure dessus, ni sur leurs fusils à plasma. Ils sont descendus d'une machine qui tenait toute seule en l'air. Nous étions en patrouille, et Aldric nous a donné l'ordre de la confisquer. | There were six men in black armor. New armor. NEW, do you understand? There wasn't a scratch on it, or on their plasma rifles. They came down out of a machine that hung in the air by itself. We were on patrol, and Aldric ordered us to confiscate it.
 - pourquoi {} Et eux, qu'est-ce qu'ils vous voulaient ? | And them, what did they want with you?
 - . {} Vous avez eu de la chance de vous en tirer. | You were lucky to get out of it.
-= aldric {&JOSSE:=1; xp 150}
+= aldric {&JOSSE:=1; xp 110}
 Oui, c'est lui qui a donné l'ordre d'avancer. Il y avait six hommes en armure neuve, et il a dit : "Confisquez-moi ça." Alors je suis passé devant. Depuis, il ne vient plus me voir. Il se porte volontaire pour les patrouilles les plus longues, le plus loin possible d'ici. Si vous le croisez, dites-lui que je n'ai pas mal quand je suis debout. | Yes, he's the one who gave the order to advance. There were six men in brand new armor, and he said: "Confiscate that." So I went in front. Since then he doesn't come to see me anymore. He volunteers for the longest patrols, as far from here as possible. If you run into him, tell him it doesn't hurt when I'm standing up.
 ? {x(global_var($SOLE) == 2 or global_var($SOLE) == 3)} Oui, c'est lui qui a donné l'ordre d'avancer. Il a dit : "Confisquez-moi ça", et je suis passé devant. Il ne sait même pas que je suis guéri, parce qu'il n'est jamais venu me voir. Il se porte volontaire pour les patrouilles les plus longues. Si vous le croisez, dites-lui que je n'ai pas mal quand je suis debout. Ce sera plus facile à croire que le reste. | Yes, he gave the order to advance. He said: "Confiscate that," and I went in front. He doesn't even know I'm cured, because he's never been to see me. He volunteers for the longest patrols. If you run into him, tell him it doesn't hurt when I'm standing up. That'll be easier to believe than the rest.
 - retour {} Je le lui dirai. | I'll tell him.

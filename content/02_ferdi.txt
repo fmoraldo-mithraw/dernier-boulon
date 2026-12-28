@@ -33,7 +33,7 @@ Je le revends à des gens qui paient bien, justement pour que personne leur dema
 = remede
 D'un laboratoire. Un laboratoire très propre, et très loin d'ici, tu peux pas connaître. Tiens, tu as vu comme il fait beau, aujourd'hui ? | From a laboratory. A very clean laboratory, and very far from here, you wouldn't know it. Say, have you seen what lovely weather we're having today?
 - aveu {t1>=7; xp 75} L'étiquette dit "Abri 47", et la colle est fraîche. | It says "Vault 47" on the label, and the glue is still wet.
-- aveu {&BONFER=1; xp 200} [Lui montrer le bon de livraison.] | [Show him the delivery slip.]
+- aveu {&BONFER=1; xp 150} [Lui montrer le bon de livraison.] | [Show him the delivery slip.]
 ~ aveu/niet 14 -10 {x(&TOUXJO >= 1 or global_var($JOS) >= 1)} Josette tousse, et tu as justement son remède. | Josette coughs, and you just happen to have the cure.
 ~ aveu/niet 7 0 {} [Sentir le flacon.] Cette toux-là ne s'attrape pas dehors. | [Sniff the bottle.] This remedy treats a cough nobody catches outdoors.
 - aveu {t0>=8} [Le soulever par le col.] Où est ce laboratoire ? | [Lift him up by the collar.] Where is this laboratory, exactly?
@@ -73,7 +73,7 @@ Tu as raconté à personne ce que je t'ai dit sur l'abri ? Bon, ça me rassure. 
 - aveu3 {$PORTE<2} Rappelle-moi comment on entre dans l'abri. | Remind me how to get into the Vault.
 - route {} Avant ça, quelles nouvelles rapportes-tu de la route ? | Before that, what news do you bring from the road?
 - . {} Pas maintenant. | Not now.
-= gueri {$FERDI:=3; xp 250; karma 10; rep DB 10}
+= gueri {$FERDI:=3; xp 190; karma 10; rep DB 10}
 Comment ça, guérie ? Complètement ? Mais enfin, une cliente, ça se guérit pas, ça s'entretient ! C'était dix ans de revenus, cette toux ! ... Bon, tant pis. Il me reste toujours son chien. | What do you mean, cured? Completely? But come on, you don't cure a customer, you keep her going! That cough was ten years of income! ... Oh well, too bad. I've still got her dog.
 - retour {iq 0} Tu vas laisser ce chien tranquille. | You're going to leave that dog alone.
 - gueri_chien {iq 0} Tu viens d'entendre ce que tu as dit ? | Did you hear what you just said?
@@ -87,11 +87,11 @@ Pour rien ? Mais c'est du vol ! Enfin non, c'est même le contraire du vol, et p
 - cede {i41>=1; c>=100; caps -100} Voilà cent dollars pour ta peine. Mais elle, elle ne paie plus rien. | Here's a hundred dollars for your trouble. But she doesn't pay for anything anymore.
 - moitie {} Très bien, alors on partage moitié-moitié. | All right then, we split it fifty-fifty.
 - . {} Compte tes remèdes. Je reviendrai. | Count your remedies. I'll be back.
-= cede {$FERDI:=3; xp 250; karma 20; rep DB 15}
+= cede {$FERDI:=3; xp 190; karma 20; rep DB 15}
 D'accord, d'accord, elle aura ses remèdes... pour... Ah, ça me fait mal rien que de le dire. Pour rien. Voilà, c'est fait, tu es content<^e> ? Trente ans de métier, et tu me fais donner la marchandise. | All right, all right, she'll get her remedies... for... Oh, it hurts just to say it. For nothing. There, it's done, are you happy? Thirty years in the trade, and you've got me giving the goods away.
 = cede_pas
 Basile ? Tu me fais pas peur, il a jamais su faire un noeud. Si tu veux me convaincre, essaie plutôt avec de l'argent. | Basile? You don't scare me, he never could tie a knot. If you want to convince me, try money instead.
-= moitie {$FERDI:=4; caps 150; xp 150; karma -20; rep DB -25}
+= moitie {$FERDI:=4; caps 150; xp 110; karma -20; rep DB -25}
 Ah, voilà quelqu'un de raisonnable ! Tiens, cent cinquante dollars d'avance sur ta part. Tu verras, c'est comme ça que ça vient : au début, on veut sauver une vieille dame, et au bout d'un mois, on se surprend à espérer qu'elle tousse. | Ah, now here's somebody reasonable! Here, a hundred and fifty dollars' advance on your share. You'll see, that's how it starts: at first you want to save an old lady, and a month later you catch yourself hoping she'll cough.
 = apres
 Les affaires vont mal, si tu veux tout savoir, et tu y es un peu pour quelque chose. Mais je t'en veux pas : t'es bien <le seul^la seule> à venir me dire bonjour sans rien acheter. | Business is bad, if you want to know, and you had something to do with it. But no hard feelings: you're the only one who comes to say hello without buying anything.

@@ -12,10 +12,10 @@ Alors, vous lui avez parlé ? Il a encore dit que l'alphabet était "une convent
 - merci {&EDMMER=0} En onze ans d'étude, personne n'a jamais dit merci ? | In eleven years of study, nobody ever said thank you?
 - quoi {} De quoi parle-t-il, cet article ? | What is it about, this paper?
 - lui {$LABO=1} Et Octave, qu'est-ce qu'il vous reproche ? | And Octave, what does he hold against you?
-- pour_e {$LABO=1; $LABO:=2; xp 200} Signez en premier : E vient avant O. | You sign first. E comes before O.
+- pour_e {$LABO=1; $LABO:=2; xp 150} Signez en premier : E vient avant O. | You sign first. E comes before O.
 ~ meme/lire_non 12 0 {$LABO=1} [Lire les deux brouillons.] | [Read both drafts.]
-- personne {$LABO=1; $LABO:=5; xp 200} Signez comme vous voulez. Qui va lire cet article ? | Sign however you like. Who's going to read this paper?
-- experience {$LABO=1; &QAGRAT=1; x(global_var($MANNE) >= 3); $LABO:=6; xp 500} J'ai coupé les caisses, et toujours pas de merci. | I cut off the crates, and still no thank you.
+- personne {$LABO=1; $LABO:=5; xp 150} Signez comme vous voulez. Qui va lire cet article ? | Sign however you like. Who's going to read this paper?
+- experience {$LABO=1; &QAGRAT=1; x(global_var($MANNE) >= 3); $LABO:=6; xp 380} J'ai coupé les caisses, et toujours pas de merci. | I cut off the crates, and still no thank you.
 - . {} Je vous laisse travailler. | I'll let you get back to work.
 = quoi {&QAGRAT=0?1}
 La question est : "La gratitude diminue-t-elle quand les dons augmentent ?" Depuis vingt ans, on envoie à Providence tout ce qu'ils demandent, et ils n'ont jamais dit merci. J'en ai conclu que oui. Octave a eu exactement la même idée. Mais il l'a eue un mardi, et moi, la veille. | The question is: "Does gratitude decrease as gifts increase?" For twenty years we've been sending Providence everything it asks for, and they've never said thank you. I concluded that yes, it does. Octave had exactly the same idea. But he had it on a Tuesday, and I had it the day before.
@@ -38,7 +38,7 @@ Vous tenez la page à l'envers. Non, ne vous excusez pas : le docteur Octave la 
 - retour {} [Retourner la page.] | [Turn the page the right way up.]
 + quoi,lui,lire_non
 - . {} Au revoir, docteur. | Goodbye, Doctor.
-= meme {$LABO:=4; xp 400}
+= meme {$LABO:=4; xp 300}
 Tu poses les deux brouillons côte à côte. C'est le même texte, mot pour mot, avec les mêmes fautes. Et en bas de chacun, il y a la même note : "D'après une idée du docteur Corbin, 2219." Edmée relit trois fois. "Octave, viens voir ! On nous a volé notre idée, à tous les deux ! Et il l'a fait avant qu'on l'ait eue !" | You lay the two drafts side by side. It's the same text, word for word, with the same mistakes. And at the bottom of each one there's the same note: "From an idea by Dr. Corbin, 2219." Edmée reads it three times. "Octave, come and look! Our idea was stolen, from both of us! And he did it before we'd had it!"
 - retour {iq 0} Bonne chance au docteur Corbin. | Good luck to Dr. Corbin.
 - . {iq 0} [Sortir avant que Corbin n'arrive.] | [Leave before Corbin arrives.]
@@ -63,7 +63,7 @@ Le comité a bien reçu notre article. Auguste a coché la case "lu". Il ne l'a 
 ? {$LABO=6} Le comité a refusé l'article, avec pour motif : "résultat obtenu". On nous a expliqué que lorsqu'une étude trouve un résultat, elle est finie, et qu'une étude finie n'a plus droit à un budget. | The Committee rejected the paper, on the grounds of "result obtained." It was explained to us that when a study finds a result, it's finished, and that a finished study is no longer entitled to a budget.
 - double {&LECTEU=1; $FICHE=1} Que fait le docteur Corbin des rapports d'Iris Delmas ? | What does Dr. Corbin do with Iris Delmas's reports?
 - . {} Au revoir, docteur. | Goodbye, Doctor.
-= double {&LEOABR=0?1; give %FICHE 1; $FICHE:=2; xp 200}
+= double {&LEOABR=0?1; give %FICHE 1; $FICHE:=2; xp 150}
 "Les rapports de Delmas ?" Elle baisse la voix. "Corbin y cherche ce que les gens aiment le plus, pour le leur prendre. La page quatre, il l'a lue à table. Tout le monde a applaudi, et moi aussi, j'ai applaudi. J'ai gardé un double de la fiche. Comme ça, je ne pourrai jamais dire que je ne savais pas." Elle te le met dans la main. | "Delmas's reports?" She lowers her voice. "Corbin searches them for what people love most, so he can take it away from them. Page four, he read out at the dinner table. Everybody clapped, and I clapped too. I kept a copy of the form. That way, I'll never be able to say I didn't know." She puts it in your hand.
 - retour {iq 0} Vous ne l'avez pas brûlée. C'est déjà quelque chose. | You didn't burn it. That's something, at least.
 - double_lai {iq 0} Et vous l'avez laissé faire ? | And you let him do it?
@@ -89,8 +89,8 @@ Vous revoilà. Je parie qu'elle vous a dit qu'elle avait eu l'idée un lundi. El
 + accueil,retour
 - quoi {} De quoi parle-t-il, votre article ? | What is it about, this paper of yours?
 - elle {$LABO=1; &EDMDIT=1} Le docteur Edmée dit que l'idée vient d'elle. | Dr. Edmée says the idea came from her.
-- pour_o {$LABO=1; $LABO:=3; xp 200} Signez en premier, docteur. Les idées passent avant les lettres. | You sign first, Doctor. Ideas come before letters.
-- eglise {&DOCTEU=1; &DOCTEU:=3; xp 200} A Church-City, un village attend "le Docteur" depuis 164 ans. | In Church-City, a village has been waiting for "the Doctor" for 164 years.
+- pour_o {$LABO=1; $LABO:=3; xp 150} Signez en premier, docteur. Les idées passent avant les lettres. | You sign first, Doctor. Ideas come before letters.
+- eglise {&DOCTEU=1; &DOCTEU:=3; xp 150} A Church-City, un village attend "le Docteur" depuis 164 ans. | In Church-City, a village has been waiting for "the Doctor" for 164 years.
 - . {} Je vous laisse travailler. | I'll let you get back to work.
 = eglise
 Tout un village qui attend quelqu'un depuis cent soixante-quatre ans, et personne n'a encore rien publié dessus ? Mais c'est un échantillon parfait ! J'irai samedi. Prévenez-les que je viens prendre des notes, et que je ne soigne personne. Non, attendez, ne leur dites rien. Il ne faudrait pas fausser les résultats. | A whole village that's been waiting for somebody for a hundred and sixty-four years, and nobody has published anything on it yet? But that's a perfect sample! I'll go on Saturday. Let them know that I'm coming to take notes, and that I don't treat anybody. No, wait, don't tell them anything. We mustn't skew the results.
@@ -118,5 +118,5 @@ Le comité a bien reçu notre article. | The Committee has indeed received our p
 ? {$LABO=4} C'était Corbin, et depuis 2219 ! En onze ans, le docteur Edmée et moi, nous n'avions jamais été d'accord sur rien. Il a fallu qu'on nous vole la même chose, à tous les deux. Depuis, nous déjeunons ensemble. | It was Corbin, and since 2219! In eleven years, Dr. Edmée and I had never agreed on anything. It took somebody stealing the same thing from both of us. We've been having lunch together ever since.
 ? {$LABO=5} On a signé : "Edmée, Octave, et al." J'ai demandé au docteur Edmée qui étaient ces autres. Elle m'a dit que c'étaient nos lecteurs. Alors on les attend. | We signed it: "Edmée, Octave, et al." I asked Dr. Edmée who those others were. She told me they were our readers. So we're waiting for them.
 ? {$LABO=6} Je l'avais bien dit, qu'il fallait arrêter de donner pour voir ce qui se passerait ! Eh bien, on a vu. On nous a refusé l'article, mais au moins, on a vu. | I did say we should stop giving, to see what would happen! Well, we saw. They rejected our paper, but at least we saw.
-- eglise {&DOCTEU=1; &DOCTEU:=3; xp 200} A Church-City, un village attend "le Docteur" depuis 164 ans. | In Church-City, a village has been waiting for "the Doctor" for 164 years.
+- eglise {&DOCTEU=1; &DOCTEU:=3; xp 150} A Church-City, un village attend "le Docteur" depuis 164 ans. | In Church-City, a village has been waiting for "the Doctor" for 164 years.
 - . {} Au revoir, docteur. | Goodbye, Doctor.

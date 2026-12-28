@@ -12,9 +12,9 @@ Alors, tu as réfléchi à mon affaire ? Soixante et une combinaisons à quarant
 % Tu voulais autre chose ? Vas-y, parle, je creuse mieux quand on me tient compagnie. | Did you want something else? Go on, talk, I dig better when I've got company.
 ? {&TOMBE=4} Tu voulais autre chose ? Vas-y, parle, j'attends que le café soit prêt. | Did you want something else? Go on, talk, I'm waiting for the coffee.
 + accueil,retour
-- journal {$LOG=1; c>=60; caps -60; $HLOG:=1; $LOG:=2; give %LOG 1; m3:=2; &ARDOIS:=1; xp 250} Tu n'aurais pas trouvé un holodisque ? J'en donne 60 $. | You wouldn't have turned up a holodisk? I'll give you $60 for it.
+- journal {$LOG=1; c>=60; caps -60; $HLOG:=1; $LOG:=2; give %LOG 1; m3:=2; &ARDOIS:=1; xp 190} Tu n'aurais pas trouvé un holodisque ? J'en donne 60 $. | You wouldn't have turned up a holodisk? I'll give you $60 for it.
 - bottes {} Comment est-ce qu'on en vient à faire un métier pareil ? | How does a person end up in this line of work?
-- chasse {&TOMBE=1; &TOMBE:=2; xp 300; karma 10; rep BE 15; vanish1} Pose cette pelle et va-t'en, avant que je me fâche. | Put down that shovel and get out of here, before I get angry.
+- chasse {&TOMBE=1; &TOMBE:=2; xp 230; karma 10; rep BE 15; vanish1} Pose cette pelle et va-t'en, avant que je me fâche. | Put down that shovel and get out of here, before I get angry.
 - marche {&TOMBE=1; &PELLE=0; $HLOG=0; &PELLE:=1} J'occupe le vieux, toi, tu creuses, et on partage. Ca te va ? | I keep the old man busy, you dig, and we split it. How's that?
 - associe {&TOMBE=1; &PELLE=2; &TOMBE:=3; caps 240; karma -20; rep BE -50} Moïse m'a parlé pendant deux heures. Tu as fini ? | Moses talked to me for two hours. Are you done?
 ~ reste/reste_non 14 -10 {x(&CAFE >= 1 or (global_var($HLOG) >= 1 and &ARDOIS < 1)); &TOMBE=1; $LITS!=7; x(not (&ARTICL == 4 or &ARTICL == 7))} Moïse fait du café pour soixante-deux, et il est seul. | Moses makes coffee for sixty-two, and he's all alone.
@@ -32,7 +32,7 @@ Ca me va. Fais-le parler de sa femme, c'est elle qui est sous la croix numéro 3
 La terre a été retournée, puis remise en place, presque droite. Narcisse a sorti douze combinaisons, avec le numéro encore cousu dans le dos, et il te compte ta moitié : deux cent quarante dollars. "Celle du 14 était à une dame. Très bien conservée." Il voit ta tête. "Je parle de la toile." | The dirt has been turned over, then put back, almost straight. Narcisse has dug up twelve jumpsuits, with the number still sewn on the back, and he counts out your half: two hundred and forty dollars. "Number 14's was a lady's. Very well preserved." He sees your face. "I'm talking about the cloth."
 - retour {iq 0} [Prendre l'argent.] | [Take the money.]
 - . {} [Prendre l'argent, et t'essuyer les mains.] | [Take the money, and wipe your hands.]
-= reste {&TOMBE:=4; xp 400}
+= reste {&TOMBE:=4; xp 300}
 "Du café ? Du vrai ?" Il regarde vers la cuisine. "Tu veux dire qu'il y en a soixante et une tasses qui refroidissent tous les matins, et personne pour les boire ?" Il pose sa pelle contre une croix. "Bon, je reste une semaine, mais juste pour le café. Et si je creuse encore, ce sera pour planter des légumes, je te le jure. Enfin, presque." | "Coffee? Real coffee?" He looks toward the kitchen. "You mean there are sixty-one cups going cold every morning, and nobody to drink them?" He leans his shovel against a cross. "All right, I'll stay a week, but only for the coffee. And if I dig anymore, it'll be to plant vegetables, I swear to you. Well, almost."
 - retour {iq 0} Moïse sera content. Ca fera deux habitants. | Moses will be glad. That'll make two inhabitants.
 = reste_non
@@ -41,9 +41,9 @@ Du café ? J'ai plus de deux mille dollars de toile sous les pieds, et toi, tu v
 = fini
 Ce matin, j'ai posé ma tasse à côté de la sienne, et ça l'a fait sourire. Il m'a donné la chambre du numéro 9. Il paraît que le 9 ronflait, et comme je ronfle aussi, le vieux dit qu'il dort mieux depuis que je suis là. J'ai plus touché aux tombes. | This morning I set my cup down next to his, and that made him smile. He gave me number 9's room. It seems number 9 snored, and since I snore too, the old man says he's been sleeping better since I got here. I haven't touched the graves again.
 ? {&TOMBE=3} J'en ai fait douze, il m'en reste quarante-neuf. Tu pourrais me l'occuper encore, demain ? Tu lui parles de sa femme, il en a pour la journée. Elle, je la garde pour la fin. On peut dire ce qu'on veut, mais moi, j'ai du respect. | I've done twelve of them, I've got forty-nine left. Could you keep him busy for me again tomorrow? You talk to him about his wife, and he's good for the whole day. Her, I'm saving for last. Say what you like, but me, I've got respect.
-- journal {$LOG=1; c>=60; caps -60; $HLOG:=1; $LOG:=2; give %LOG 1; m3:=2; &ARDOIS:=1; xp 250} Tu n'aurais pas trouvé un holodisque ? J'en donne 60 $. | You wouldn't have turned up a holodisk? I'll give you $60 for it.
+- journal {$LOG=1; c>=60; caps -60; $HLOG:=1; $LOG:=2; give %LOG 1; m3:=2; &ARDOIS:=1; xp 190} Tu n'aurais pas trouvé un holodisque ? J'en donne 60 $. | You wouldn't have turned up a holodisk? I'll give you $60 for it.
 - . {} A demain, Narcisse. | See you tomorrow, Narcisse.
-= rebouche {&TOMBE:=2; xp 400; karma 10; rep BE 15; vanish1}
+= rebouche {&TOMBE:=2; xp 300; karma 10; rep BE 15; vanish1}
 Trois nuits de suite, tu rebouches les trous qu'il a creusés dans la journée. Le quatrième matin, Narcisse trouve la terre bien lisse et, posée dessus, une tasse de café qui fume encore. Il croit que ce sont les morts qui l'invitent. Il part en courant, et il laisse derrière lui sa pelle et une de ses bottes. | Three nights in a row, you fill in the holes he dug during the day. On the fourth morning Narcisse finds the dirt perfectly smooth and, sitting on top of it, a cup of coffee, still steaming. He thinks it's the dead inviting him. He takes off at a run, and he leaves behind his shovel and one of his boots.
 - . {} [Boire le café avant qu'il refroidisse.] | [Drink the coffee before it goes cold.]
 = rebouche_non
@@ -75,8 +75,8 @@ Sept... Non, ce n'est pas vous que je compte, ce sont les gens d'ici. Nous somme
 Nous sommes toujours sept. J'ai même recompté en commençant par la fin, au cas où, et je retombe sur sept. | There are still seven of us. I even counted again starting from the end, just in case, and I came out at seven again.
 % Autre chose ? Attendez, je pose l'ardoise, sinon je vais encore recompter. | Anything else? Wait, let me put the slate down, or I'll start counting again.
 + accueil,retour
-- huit {&COMPTE=1; &COMPTE:=2; x&JEUDI:=today; xp 100} Vous n'avez qu'à m'inscrire sur votre ardoise. Avec moi, ça fait huit. | Just put me down on your slate. With me, that makes eight.
-- six {&COMPTE=1; $CAGE<2; &COMPTE:=3; x&JEUDI:=today; xp 100; karma -15; rep ZE -25} Pour n'être plus que six, il suffirait que l'un de vous disparaisse avant jeudi. | To get down to six, all it would take is for one of you to disappear before Thursday.
+- huit {&COMPTE=1; &COMPTE:=2; x&JEUDI:=today; xp 80} Vous n'avez qu'à m'inscrire sur votre ardoise. Avec moi, ça fait huit. | Just put me down on your slate. With me, that makes eight.
+- six {&COMPTE=1; $CAGE<2; &COMPTE:=3; x&JEUDI:=today; xp 80; karma -15; rep ZE -25} Pour n'être plus que six, il suffirait que l'un de vous disparaisse avant jeudi. | To get down to six, all it would take is for one of you to disappear before Thursday.
 ~ chien/chien_non 14 10 {&COMPTE=1} Est-ce que vous avez pensé à compter le chien ? | Did you think of counting the dog?
 ~ chien/chien_non 17 0 {&COMPTE=1} [Siffler le chien et le faire asseoir à côté des autres.] | [Whistle for the dog and have him sit next to the others.]
 - . {} Bon courage pour jeudi. | Good luck on Thursday.
@@ -87,7 +87,7 @@ Nous sommes toujours sept. J'ai même recompté en commençant par la fin, au ca
 "Que l'un de nous disparaisse", répète-t-il. Il regarde le vieil Anatole, qui tousse près du feu, puis la cage où Malor garde les gens qu'il a achetés. Il efface le sept avec sa manche. "Je n'ai rien entendu, et vous, vous n'avez rien dit. Quant à Anatole, il est un peu sourd." | "For one of us to disappear," he repeats. He looks at old Anatole, who's coughing by the fire, then at the cage where Malor keeps the people he's bought. He rubs out the seven with his sleeve. "I didn't hear anything, and you didn't say anything. As for Anatole, he's a little deaf."
 - retour {iq 0} C'est entendu, je n'ai rien dit. | Agreed, I didn't say anything.
 - . {} C'est vous qui avez effacé le sept. Pas moi. | You're the one who rubbed out the seven. Not me.
-= chien {&COMPTE:=4; x&JEUDI:=today; xp 200}
+= chien {&COMPTE:=4; x&JEUDI:=today; xp 150}
 "Mais oui, le chien ! Il mange ici, il dort ici, et il mord les Pairs comme les Impairs, sans préférence. C'est tout à fait quelqu'un du Zéro." Il écrit sur l'ardoise : "8. Le chien." Il réfléchit un peu, et il ajoute en dessous : "A le droit de vote." | "Why yes, the dog! He eats here, he sleeps here, and he bites Evens and Odds alike, with no preference. He's one of the Zero, all right." He writes on the slate: "8. The dog." He thinks for a moment, and he adds underneath: "Has the right to vote."
 - retour {iq 0} Félicitez-le de ma part. | Congratulate him for me.
 - . {} [Serrer la patte du numéro 8.] | [Shake number 8's paw.]
@@ -129,8 +129,8 @@ La pièce 4012 n'a pas bougé de l'étagère, et je n'ai toujours pas rendu mon 
 + accueil,retour
 - voix {&ACCRE=1; &VYSOLD=0} Le Conseil vote sur mon cas. Est-ce que j'ai votre voix ? | The Council is voting on whether to accept me. Do I have your vote?
 - camp {&CAMPS=1; &ACCRE=2; &DOCTR=0; &VYSOLD=0} Hautmont dit que vous êtes du côté des Fenêtres. Pourquoi ? | Hautmont says you're with the Windows. Why?
-- joint {&PUITS=1; &JOINTY=0; &JOINT!=1; x(&GRILLE == 3 or &DOCTR == 1); &JOINTY:=1; xp 100} Il me faudrait un joint, pour la pompe du village. | I'd need a gasket, for the village pump.
-- classe {&GRILLE=1; &GRILLE:=2; xp 200} Cet objet est dangereux. Laissez-le sous scellés. | This object is dangerous. Leave it under seal.
+- joint {&PUITS=1; &JOINTY=0; &JOINT!=1; x(&GRILLE == 3 or &DOCTR == 1); &JOINTY:=1; xp 80} Il me faudrait un joint, pour la pompe du village. | I'd need a gasket, for the village pump.
+- classe {&GRILLE=1; &GRILLE:=2; xp 150} Cet objet est dangereux. Laissez-le sous scellés. | This object is dangerous. Leave it under seal.
 ~ pain/pain_non 13 0 {&GRILLE=1} C'est un grille-pain. Donnez-moi une tranche de pain et je vous montre. | It's a toaster. Give me a slice of bread and I'll show you.
 ~ bombe/bombe_non 11 0 {&GRILLE=1} [Coller l'oreille dessus.] C'est une bombe amorcée. Il faut l'enterrer loin d'ici. | [Put your ear to it.] It's a live bomb. It has to be buried a long way from here.
 - . {&GRILLE=1} Je ne suis pas expert<^e>, désolé<^e>. | I'm no expert, sorry.
@@ -142,13 +142,13 @@ La pièce 4012 n'a pas bougé de l'étagère, et je n'ai toujours pas rendu mon 
 = classe
 "Avis : dangereux", écrit-elle, soulagée. "C'est celui que le Conseil préfère, parce qu'il ne demande aucun travail à personne." Elle ajoute un quatrième sceau. Derrière elle, un initié qui passait avec une tranche de pain froid s'arrête, regarde l'étagère très longtemps, puis s'en va sans rien dire. | "Opinion: dangerous," she writes, relieved. "It's the one the Council prefers, because it doesn't make work for anybody." She adds a fourth seal. Behind her an initiate, passing by with a slice of cold bread, stops, looks at the shelf for a very long time, then goes away without a word.
 - retour {iq 0} Alors gardez-le bien. | Then guard it well.
-= pain {&GRILLE:=3; xp 500}
+= pain {&GRILLE:=3; xp 380}
 Tu brises les trois sceaux, tu branches l'appareil, et au bout d'une minute, la tranche saute. Ysolde recule, la main sur son arme. Puis l'odeur gagne le couloir, et on n'y entend plus un seul bruit de bottes. "Nous venons de nous servir d'une machine", dit-elle tout bas. "Il ne faudra le répéter à personne. Vous pourriez en faire une autre ?" | You break the three seals, you plug the device in, and after a minute the slice pops up. Ysolde steps back, her hand on her weapon. Then the smell reaches the corridor, and there isn't one sound of boots left out there. "We have just used a machine," she says, very low. "This mustn't be repeated to anybody. Could you make another one?"
 - retour {iq 0} [Faire griller une autre tranche.] | [Toast another slice.]
 = pain_non
 Tu appuies sur le levier, et il te reste dans la main. Ysolde prend son carnet et note : "Le civil a désarmé le mécanisme." Tu cherches à voir si elle se moque de toi. Elle a l'air de le penser vraiment. | You push down the lever, and it comes off in your hand. Ysolde takes her notebook and writes: "The civilian disarmed the mechanism." You try to see whether she's making fun of you. She seems to really believe it.
 - retour {iq 0} C'était la moindre des choses. | It was the least I could do.
-= bombe {&GRILLE:=4; xp 300}
+= bombe {&GRILLE:=4; xp 230}
 "Une bombe ? Elle est restée trente ans dans notre réfectoire !" Dans l'heure, quatre paladins portent la pièce 4012 dehors, sur un brancard, et on l'enterre au son du clairon. L'initié Gontran, qui salue, a les larmes aux yeux. Quand on lui demande pourquoi, il répond qu'il aimait bien le pain chaud. | "A bomb? It sat in our mess hall for thirty years!" Within the hour four paladins carry item 4012 outside, on a stretcher, and it's buried to the sound of a bugle. Initiate Gontran, saluting, has tears in his eyes. When they ask him why, he answers that he liked warm bread.
 - retour {iq 0} Elle a bien servi la Confrérie. | It served the Brotherhood well.
 - . {} [Saluer aussi, à côté de Gontran.] | [Salute too, next to Gontran.]
@@ -161,7 +161,7 @@ La pièce 4012 est toujours sur l'étagère, sous quatre sceaux. Le Conseil dit 
 ? {&DOCTR=2} Etagère : une. Contenu : néant. Ils ont tout pris, mais ils m'ont laissé l'étagère, alors je l'époussette le matin. Vous ne devriez pas rester ici. Ils notent le nom de ceux qui me parlent, et j'aimerais mieux qu'ils n'écrivent pas le vôtre. | Shelf: one. Contents: none. They took everything, but they left me the shelf, so I dust it in the mornings. You shouldn't stay here. They write down the names of the people who talk to me, and I'd rather they didn't write yours.
 ? {&GRILLE=3} Le Conseil a ouvert une enquête sur l'odeur. En attendant, la pièce 4012 est officiellement "en cours d'évaluation", et nous l'évaluons deux fois par jour, au petit déjeuner et au souper. Tous les initiés se sont portés volontaires, et ils apportent leur beurre. | The Council has opened an inquiry into the smell. In the meantime item 4012 is officially "under evaluation", and we evaluate it twice a day, at breakfast and at supper. All the initiates volunteered, and they bring their own butter.
 ? {&GRILLE=4} La pièce 4012 repose dehors, sous le troisième poteau. Le Conseil a fait poser une plaque : "Elle n'a jamais explosé. Exemple pour tous." Je n'étais pas sûre de votre avis, vous savez, mais la cérémonie était très réussie. | Item 4012 lies outside, under the third post. The Council had a plaque put up: "It never went off. An example to us all." I wasn't sure about your opinion, you know, but the ceremony was very nice.
-- joint {&PUITS=1; &JOINTY=0; &JOINT!=1; x(&GRILLE == 3 or &DOCTR == 1); &JOINTY:=1; xp 100} Il me faudrait un joint, pour la pompe du village. | I'd need a gasket, for the village pump.
+- joint {&PUITS=1; &JOINTY=0; &JOINT!=1; x(&GRILLE == 3 or &DOCTR == 1); &JOINTY:=1; xp 80} Il me faudrait un joint, pour la pompe du village. | I'd need a gasket, for the village pump.
 - voix {&ACCRE=1; &VYSOLD=0} Le Conseil vote sur mon cas. Est-ce que j'ai votre voix ? | The Council is voting on whether to accept me. Do I have your vote?
 - camp {&CAMPS=1; &ACCRE=2; &DOCTR=0; &VYSOLD=0} Hautmont dit que vous êtes du côté des Fenêtres. Pourquoi ? | Hautmont says you're with the Windows. Why?
 - . {} Bonne continuation, scribe. | Carry on, scribe.
@@ -171,7 +171,7 @@ Mon vote ? Il est disponible. Mais je voudrais d'abord savoir une chose. Tous ce
 - voix_ok {&GRILLE=3} Je vous ai fait du pain grillé avec la pièce 4012. Vous étiez là. | I made you toast with item 4012. You were there.
 ~ voix_ok/voix_non 13 -5 {} [Prendre un objet sur son étagère et le réparer devant elle.] | [Take an object off her shelf and fix it in front of her.]
 - . {} Je n'en sais encore rien. | I don't know yet.
-= voix_ok {&VYSOLD:=1; &VOIX+1; xp 300}
+= voix_ok {&VYSOLD:=1; &VOIX+1; xp 230}
 Elle prend une étiquette, elle barre "saisie" et elle écrit "en service". Sa main tremble un peu. "Je vote pour vous, et je le ferai savoir à Hautmont. Nous sommes six, ici, à penser que ces machines devraient servir. Aldric dit que nous sommes un courant d'air." Elle sourit pour la première fois. "Il ne se rend pas compte à quel point on étouffe, dans ce bunker." | She takes a label, crosses out "seized" and writes "in use". Her hand is shaking a little. "I vote for you, and I'll let Hautmont know. There are six of us here who think these machines ought to be used. Aldric says we're a draft." She smiles for the first time. "He doesn't realize how stuffy it is in this bunker."
 - retour {iq 0} Alors laissez entrer l'air. | Then let some air in.
 = voix_non
@@ -193,10 +193,10 @@ Nous en étions à onze mille quatre cents réclamations hier soir. Il y en a un
 % Vous désirez autre chose ? Prenez votre temps, le guichet n'a jamais fermé. | Did you want anything else? Take your time, the window has never closed.
 + accueil,retour
 - oiseau {} Est-ce qu'il y a une réclamation que vous aimez bien ? | Is there one complaint you're fond of?
-- tampon {&RECLAM=1; &TAMPON=1; &RECLAM:=2; xp 400} Auguste m'a prêté son tampon. Vous pouvez tout marquer "traité". | Auguste lent me his stamp. You can mark them all "handled".
+- tampon {&RECLAM=1; &TAMPON=1; &RECLAM:=2; xp 300} Auguste m'a prêté son tampon. Vous pouvez tout marquer "traité". | Auguste lent me his stamp. You can mark them all "handled".
 - outils {&RECLAM=1; &TAMPON=0} Il n'y a vraiment aucun moyen de les traiter ? | Is there really no way to process them?
-- brule {&RECLAM=1; &FEU=1; &RECLAM:=3; xp 300} Bruno est d'accord pour brûler vos sept boîtes dans le réacteur. | Bruno's agreed to burn your seven boxes in the reactor.
-- repond {&RECLAM=1; &RECLAM:=4; xp 300} Et si vous répondiez à la première ? Ecrivez "Refusé", et passez à la suivante. | What if you answered the first one? Write "Denied", and go on to the next.
+- brule {&RECLAM=1; &FEU=1; &RECLAM:=3; xp 230} Bruno est d'accord pour brûler vos sept boîtes dans le réacteur. | Bruno's agreed to burn your seven boxes in the reactor.
+- repond {&RECLAM=1; &RECLAM:=4; xp 230} Et si vous répondiez à la première ? Ecrivez "Refusé", et passez à la suivante. | What if you answered the first one? Write "Denied", and go on to the next.
 - . {} Bon courage à vous. | Good luck.
 = outils {&SUTAMP=0?1}
 Sans le formulaire, il me faudrait un tampon. Il n'y en a qu'un dans l'abri, c'est celui d'Auguste, au comité d'éthique. Sinon, il faudrait que ces sept boîtes n'existent plus. Bruno a un réacteur à nourrir, et il n'est pas très regardant sur ce qu'on y met. Mais je ne vous conseille rien, bien sûr. Je vous renseigne, c'est mon travail. | Without the form, I'd need a stamp. There's only one in the Vault, and it's Auguste's, at the ethics committee. Otherwise these seven boxes would have to stop existing. Bruno has a reactor to feed, and he isn't too particular about what goes into it. But I'm not advising you to do anything, of course. I'm giving you information, it's my job.

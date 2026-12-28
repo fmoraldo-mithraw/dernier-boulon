@@ -20,7 +20,7 @@ def shot(nom,carte,niv,x,y,haut):
         for t in range(3): d.ellipse((cx-rx-t-k*.6,cy-ry-t-k*.6,cx+rx+t+k*.6,cy+ry+t+k*.6),outline=c)
     ty=cy-ry-8; d.polygon([(cx-9,ty-20),(cx+9,ty-20),(cx,ty-3)],fill=(255,214,40),outline=(20,20,20)); im.save(OUT+'/'+nom+'.jpg',quality=82,optimize=True); return None
 # Ceux qu'un script pose quand l'histoire le demande ne sont pas sur les cartes : ils viennent des captures des parties d'essai (nom : capture, x, y, hauteur).
-CAPTURES={'BOSUZON':('kermesse/k2',529,310,26),'BOPIPOO':('kermesse/k6',688,238,26),'BOTABLO':('kermesse/k10',752,382,26),'BOTROMP':('kermesse/k14',911,214,26),'trappe_bonne_entente':('station/trappe',560,292,6)}
+CAPTURES={'BOIMPAT':('obst_a/a0',848,250,26),'BOCOMIT':('obst_b/cx',1040,252,26),'sacoche':('obst_b/d1',600,329,8),'coffre_seraphin':('obst_b/e0',662,338,14),'BOSUZON':('kermesse/k2',529,310,26),'BOPIPOO':('kermesse/k6',688,238,26),'BOTABLO':('kermesse/k10',752,382,26),'BOTROMP':('kermesse/k14',911,214,26),'trappe_bonne_entente':('station/trappe',560,292,6)}
 def capture(nom,f,x,y,haut):
     f=R+'/test/vues/'+f+'.jpg'
     if not os.path.exists(f): return nom+' : pas de capture (jouer la partie '+f.split('/')[-2]+')'

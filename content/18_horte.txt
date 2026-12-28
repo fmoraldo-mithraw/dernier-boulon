@@ -68,10 +68,10 @@ Elle jette un coup d'oeil par-dessus son épaule, puis elle baisse la voix. "Vou
 = sait2
 Ecoutez-moi bien. Sans les Impairs, je ne suis qu'une dame qui crie au bord d'une route. Avec eux, je suis celle qui protège le village. Alors, ou bien vous vous taisez, ou bien vous me trouvez un meilleur ennemi. | Listen to me carefully. Without the Odds, I'm just a lady shouting by the side of a road. With them, I'm the one who protects the village. So either you keep quiet, or you find me a better enemy.
 - ennemi {$MANNE>=1; $VIS=0} J'en connais un : Providence. Ils ont tout, et ils ne partagent rien. | I know one: Providence. They have everything, and they share nothing.
-- tais {$LETTRES:=4; caps 200; xp 250; karma -15; rep PA -15} Je peux me taire, mais ça vous coûtera deux cents dollars. | I can keep quiet, but it'll cost you two hundred dollars.
-- expose {$LETTRES:=5; xp 300} Je vais dire la vérité à tout le village. | I'm going to tell the whole village the truth.
+- tais {$LETTRES:=4; caps 200; xp 190; karma -15; rep PA -15} Je peux me taire, mais ça vous coûtera deux cents dollars. | I can keep quiet, but it'll cost you two hundred dollars.
+- expose {$LETTRES:=5; xp 230} Je vais dire la vérité à tout le village. | I'm going to tell the whole village the truth.
 - . {} Un meilleur ennemi... Laissez-moi chercher. | A better enemy... Let me look around.
-= ennemi {$VIS:=1; xp 150}
+= ennemi {$VIS:=1; xp 110}
 Providence... C'est vrai qu'ils sont beaucoup plus détestables que les Impairs. Et comme ils habitent loin, personne n'aurait besoin d'aller les voir. Seulement, Achille n'acceptera jamais une idée qui vient de moi. Il faudrait qu'il croie l'avoir eue tout seul. | Providence... It's true, they're a great deal more hateful than the Odds. And since they live a long way off, nobody would have to go and see them. Only, Achille will never accept an idea that comes from me. He'd have to believe he'd had it all by himself.
 - retour {iq 0} Il croira que l'idée est de lui, je m'en charge. | He'll think it was his own idea, leave it to me.
 = tais
@@ -101,13 +101,13 @@ Vous saviez qu'à Providence, ils numérotent leurs maisons en chiffres romains 
 = serein
 Les Impairs ? Ce sont des gens charmants. Ils ont emporté mes poules, l'autre jour, et je crois que les poules étaient contentes. Vous n'auriez pas vu ma clôture ? Quelqu'un l'a prise aussi. Ce n'est pas grave du tout, on voit beaucoup plus loin sans elle. | The Odds? They're charming people. They took my hens the other day, and I think the hens were pleased. You wouldn't have seen my fence, would you? Somebody took that too. It doesn't matter at all, you can see much farther without it.
 - . {} Reprenez donc un peu de café. | Do have a little more coffee.
-= couple {$SEPA=3?4; $SEPA=1?2; caps 150; xp 150}
+= couple {$SEPA=3?4; $SEPA=1?2; caps 150; xp 110}
 Encore ? Enfin, je veux dire : la pauvre petite ! Tenez, voilà cent cinquante dollars pour l'aider à rentrer. Nous les gardions pour l'école, mais une Paire qui revient chez elle, c'est encore plus instructif. Dites-moi, est-ce qu'il y a eu des casseroles ? | Again? I mean: the poor little thing! Here, take a hundred and fifty dollars to help her come home. We were keeping it for the school, but an Even coming back to her own is even more educational. Tell me, were there saucepans?
 - retour {iq 0} Oui, deux. | Yes, two.
 - retour {iq 0} C'étaient surtout des assiettes. | It was mostly plates.
 = rancon
 Odette ? On m'a dit qu'elle était chez sa soeur... Mais elle n'a pas de soeur. Elle s'assoit, puis elle se relève aussitôt. "Cette chaise, c'est son beau-frère qui me l'a offerte, la semaine dernière. C'était la sienne." Elle va chercher une boîte sous le lit. "Voilà trois cents dollars, c'est le prix que Malor en demande. Ramenez-la. Et rendez-lui sa chaise." | Odette? I was told she was at her sister's... But she doesn't have a sister. She sits down, then gets up again at once. "Her brother-in-law gave me this chair last week. It was hers." She goes and gets a box from under the bed. "Here's three hundred dollars, that's what Malor is asking for her. Bring her back. And give her back her chair."
-- retour {iq 0; &RANCPA:=1; caps 300; xp 200} Je paierai Malor, et Odette retrouvera sa chaise. | I'll pay Malor, and Odette will have her chair back.
+- retour {iq 0; &RANCPA:=1; caps 300; xp 150} Je paierai Malor, et Odette retrouvera sa chaise. | I'll pay Malor, and Odette will have her chair back.
 - . {} Gardez cet argent, je repasserai le chercher. | Keep the money, I'll come back for it.
 = table {&SUTABL=0?1}
 C'était un dimanche, et tout le village mangeait à la même table. De notre côté, nous étions douze, je les avais comptés moi-même, et Achille a dit : "Non, treize." Il comptait le CHIEN ! Il lui avait mis une serviette autour du cou. J'ai retiré ma chaise, il a retiré la sienne, et plus personne n'a voulu manger. On a donné tout le ragoût au chien. | It was a Sunday, and the whole village was eating at the same table. There were twelve of us on our side, I'd counted them myself, and Achille said: "No, thirteen." He was counting the DOG! He'd tied a napkin around its neck. I took my chair away, he took his away, and nobody wanted to eat anymore. We gave all the stew to the dog.
@@ -126,15 +126,19 @@ D'après le chien, oui. C'est le seul d'entre nous qui ait mangé à sa faim, ce
 = accuse
 Elle regarde autour d'elle, et elle ouvre son carnet à une page déjà prête. Le titre est écrit : "Le coupable". Il ne manque que la ligne du dessous. "Je vous écoute. Réfléchissez bien, parce que monsieur Malor passe ce soir, et qu'il ne fait pas les échanges." | She looks around, and she opens her notebook to a page that's already prepared. The heading is written: "The culprit." Only the line below is missing. "I'm listening. Think carefully, because Mister Malor is coming by tonight, and he doesn't do exchanges."
 ? {$CAGE>=2} Elle regarde autour d'elle, et elle ouvre son carnet à une page déjà prête. Le titre est écrit : "Le coupable". Il ne manque que la ligne du dessous. "Je vous écoute. Réfléchissez bien, parce que monsieur Malor n'est plus là, et que maintenant, nous raccompagnons les gens nous-mêmes. Nous allons plus loin que lui." | She looks around, and she opens her notebook to a page that's already prepared. The heading is written: "The culprit." Only the line below is missing. "I'm listening. Think carefully, because Mister Malor is gone, and now we walk people out ourselves. We go farther than he did."
-- accuse_oui {x((&ENCRE + &INDACH + &INDPER) >= 2)} Célestin, le facteur. J'ai de quoi le prouver. | Célestin, the postman. I can prove it.
-- accuse_flou {x((&ENCRE + &INDACH + &INDPER) < 2)} Célestin, le facteur. C'est une intuition. | Célestin, the postman. It's a hunch.
+- accuse_oui {x(&BROUIL >= 1 and (&ENCRE + &INDACH + &INDPER) >= 1)} Célestin, le facteur. J'ai de quoi le prouver. | Célestin, the postman. I can prove it.
+- accuse_bruit {x(&BROUIL < 1 and (&ENCRE + &INDACH + &INDPER) >= 2)} Célestin, le facteur. Plusieurs personnes me l'ont dit. | Célestin, the postman. Several people told me so.
+- accuse_flou {x((&ENCRE + &INDACH + &INDPER + &BROUIL) < 2)} Célestin, le facteur. C'est une intuition. | Célestin, the postman. It's a hunch.
 - accuse_sim {&ACCUSE=0} Siméon. Il compte déjà vos poules. | Siméon. He already counts your hens.
 - accuse_arm {&ACCUSE=0} La veuve Armande. Elle écrivait des poèmes. | The widow Armande. She used to write poems.
 - retour {} Je préfère en être <sûr^sûre>. Plus tard. | I'd rather be sure. Later.
-= accuse_oui {$LETTRES:=2; xp 700; rep PA 5}
+= accuse_oui {$LETTRES:=2; xp 530; rep PA 5}
 Tu alignes ce que tu sais, une preuve après l'autre. Elle t'écoute jusqu'au bout, et elle referme son carnet sans rien y écrire. "Vous avez très bien travaillé. C'est ennuyeux." | You lay out what you know, one piece of evidence after another. She hears you out, and closes her notebook without writing anything in it. "You've done very good work. That's a nuisance."
 - sait {} Vous n'avez pas l'air surprise. | You don't look surprised.
 - . {iq 0} Je vous laisse réfléchir. | I'll let you think it over.
+= accuse_bruit
+Des bruits ? J'en ai trois carnets, des bruits. Sur tout le monde, et sur vous depuis hier. Pour toucher au facteur, il me faut du papier, avec son écriture dessus. Il a une vieille sacoche, qu'il laisse traîner devant chez lui. Je ne vous ai rien dit. | Rumors? I have three notebooks of rumors. About everybody, and about you since yesterday. To touch the postman I need paper, with his handwriting on it. He has an old satchel he leaves lying around outside his place. I never said a word.
+- retour {iq 0} Vous n'avez rien dit. | You never said a word.
 = accuse_flou
 Une intuition ? <Mon pauvre ami^Ma pauvre amie>, ici, les intuitions, c'est moi qui les ai. Pour accuser le seul homme que les deux côtés laissent passer, il me faut autre chose. Au moins deux choses, même. | A hunch? My poor friend, around here I'm the one who has the hunches. To accuse the only man both sides let through, I need something more. At least two things, in fact.
 - retour {iq 0} Je vais chercher. | I'll go and look.

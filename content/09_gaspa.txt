@@ -8,7 +8,11 @@ Marchez jusqu'au mur et revenez, s'il vous plaît. ... Vous traînez la jambe ga
 = retour
 Les paris sont fermés pour aujourd'hui. Enfin, sauf si vous avez de l'argent, auquel cas ils viennent de rouvrir. | Betting is closed for today. Well, unless you have money, in which case it has just reopened.
 % Vous avez encore une question à me poser, n'est-ce pas ? Je le savais, j'avais misé là-dessus. | You have another question for me, don't you? I knew it, I had money on that.
+= rondes {&GUECPT:=1; xp 150}
+Les rondes ? J'ai une cote là-dessus ! On parie sur le garde qui s'endort le premier. Il y en a une toutes les heures, sauf à quatre heures, parce qu'il fait froid. A quatre heures, c'est vingt contre un que personne ne bouge. Personne n'a encore osé miser contre. | The rounds? I give odds on that! People bet on which guard falls asleep first. There's one every hour, except at four, because it's cold. At four o'clock it's twenty to one that nobody moves. Nobody's dared bet against it yet.
+- retour {iq 0} Vous devriez baisser la cote. | You should shorten those odds.
 + accueil,retour
+- rondes {&GUERRE=1; &GUECPT=0; $PLAN<2; c>=100; caps -100} Vous prenez des paris sur les gardes ? [100 $] | Do you take bets on the guards? [$100]
 + accueil
 - heure {} L'heure ? Il fallait miser votre montre sur moi. | The time? You should have put your watch on me.
 - mort {} Vous aviez parié que je mourrais ? | You'd bet that I was going to die?
@@ -28,7 +32,7 @@ C'est exactement ce que m'a dit ma femme, et elle s'y connaît moins que moi. De
 - mort {} Donc, vous aviez vraiment misé sur ma mort ? | So you really did bet on my death?
 = panne
 Ca peut s'arranger, je connais quelqu'un au tableau électrique. Pour trois cents dollars, vous aurez le noir complet, et personne ne trouvera ça louche. A la dernière panne, les gens ont dîné dans l'obscurité, et comme c'était du gris, ils n'ont rien remarqué. Il me faut seulement l'heure, pour prendre les paris. | That can be arranged, I know somebody at the switchboard. For three hundred dollars you'll get complete darkness, and nobody will find it suspicious. At the last blackout people had dinner in the dark, and since it was gray they didn't notice a thing. I only need the time, so I can take the bets.
-- panne_ok {m10:=1; caps -300; xp 100} Dans cinq minutes, ce serait possible ? | In five minutes, would that be possible?
+- panne_ok {m10:=1; caps -300; xp 80} Dans cinq minutes, ce serait possible ? | In five minutes, would that be possible?
 - retour {} C'est cher payé, pour du noir. | That's a lot to pay for darkness.
 = panne_ok
 C'est entendu. J'ai même misé sur "dans cinq minutes", à quarante contre un, donc la panne aura lieu, je vous le garantis. Vous n'aurez pas à vous soucier de Bruno : il dormait déjà avec la lumière. | Agreed. I even put money on "in five minutes," at forty to one, so the blackout will happen, I guarantee it. You won't have to worry about Bruno: he was already asleep with the lights on.
@@ -60,7 +64,7 @@ Votre part ? Mais on n'a jamais payé un cheval ! C'est même tout l'intérêt d
 ~ part_ok/part_non 15 10 {m3:=1} Un cheval peut aussi perdre exprès, vous savez. | A horse can also lose on purpose, you know.
 - part_ok {t0>=8; m3:=1} Un cheval, ça peut aussi donner des coups de pied. | A horse can also kick.
 - retour {} Je disais ça pour rire. | I was only joking.
-= part_ok {caps 200; xp 150; m3:=1}
+= part_ok {caps 200; xp 110; m3:=1}
 Bon, bon, ne nous fâchons pas. Voilà deux cents dollars, pour votre part des gains. Payer un cheval ! Si mes confrères apprenaient ça, je serais fini dans le métier. | All right, all right, let's not get angry. Here's two hundred dollars, for your share of the winnings. Paying a horse! If my colleagues heard about this, I'd be finished in the business.
 - retour {iq 0} Hue. | Giddy up.
 - . {iq 0} La prochaine fois, misez sur la bonne bête. | Next time, bet on the right animal.
@@ -72,7 +76,7 @@ Vous, perdre exprès ? Laissez-moi rire. J'ai étudié votre dossier de près : 
 J'en ai, et ils viennent du laboratoire. Ils ont été testés, ils font six exactement une fois sur six. D'habitude, je n'y joue pas avec les clients, parce que des dés honnêtes, c'est très mauvais pour les affaires. ... Vous miseriez cinquante dollars ? Alors asseyez-vous. | I do, and they come from the laboratory. They've been tested, they roll a six exactly one time in six. I don't usually play with customers, because honest dice are very bad for business. ... You'd bet fifty dollars? Then have a seat.
 ~ des_gagne/des_perd 16 -15 {caps -50} [Lancer les dés.] | [Roll the dice.]
 - retour {} Non, je préfère garder mes cinquante dollars. | No, I'd rather keep my fifty dollars.
-= des_gagne {caps 100; once 8 150}
+= des_gagne {caps 100; once 8 110}
 Un double six, vous avez gagné ! Voilà vos cent dollars. C'est très ennuyeux, parce que ce n'était pas prévu, et je vais devoir refaire toute l'étude. | A double six, you win! Here's your hundred dollars. This is very annoying, because it wasn't supposed to happen, and I'll have to do the whole study over again.
 - des_encore {c>=50} On recommence. | Let's go again.
 - . {} Publiez vite vos résultats. | Publish your results quickly.
@@ -93,7 +97,7 @@ J'ai un pari à dix contre un, si ça vous tente : "Le programme s'arrête ou ch
 Cent dollars sur la fin du programme, c'est noté. Vous venez d'en haut, vous ne pouviez pas savoir, et j'ai presque l'impression de vous voler. J'adore cette impression. | A hundred dollars on the end of the Program, noted. You're from up there, you couldn't have known, and I almost feel as if I were robbing you. I love that feeling.
 - retour {iq 0} Moi aussi, je l'aime beaucoup. | I'm very fond of it too.
 - . {iq 0} Gardez bien le ticket. | Take good care of that ticket.
-= gagne {m2:=2; caps 1000; xp 200}
+= gagne {m2:=2; caps 1000; xp 150}
 Vous avez gagné votre pari, je suppose que je n'ai pas besoin de vous le dire. Voilà vos mille dollars. Il y avait là-dedans mes économies, celles de ma femme et la caisse du personnel. Mais vous le saviez déjà, hein, quand vous avez misé ? C'est vous qui avez tout arrangé ! Ca s'appelle tricher ! | You've won your bet, I don't suppose I need to tell you. Here's your thousand dollars. That was my savings, my wife's, and the staff fund. But you knew that already when you placed it, didn't you? You're the one who arranged everything! That's called cheating!
 ? {x(global_var($PROG) == 13 or global_var($PROG) == 18)} Votre programme, il n'est ni arrêté ni vendu, je sais encore lire un ticket ! Alors j'ai contesté. Seulement, c'est la dirigeante qui arbitre les paris. Elle a regardé votre ticket, puis elle m'a regardé, et elle m'a dit : "Payez." Voilà vos mille dollars. Vous aviez tout prévu, hein ? | This Program of yours hasn't stopped and it hasn't been sold, I can still read a ticket! So I contested it. Only, it's the Overseer who referees the bets. She looked at your ticket, then she looked at me, and she said: "Pay." Here's your thousand dollars. You had it all planned, didn't you?
 - . {} Non, j'ai seulement beaucoup travaillé. | No, I just worked very hard.

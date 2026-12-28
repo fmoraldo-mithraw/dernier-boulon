@@ -22,14 +22,15 @@ Les Imprévus, des pillards sous contrat, tiennent la route et donnent des reçu
 <table>
 <tr><td width="250" valign="top"><img src="images/BOPRUDE.jpg" width="230" alt="La capitaine Prudence"><br><sub>La capitaine Prudence</sub><br></td><td valign="top"><b>1.</b> « Et l'abri, il vous paie bien ? » On leur doit 900 $.</td></tr>
 <tr><td width="250" valign="top"><img src="images/BOBRAND.jpg" width="230" alt="Brandt, chef de la sécurité"><br><sub>Brandt, chef de la sécurité</sub><br><img src="images/BOVASSE.jpg" width="230" alt="La dirigeante Vasseur"><br><sub>La dirigeante Vasseur</sub><br><img src="images/BOCARMI.jpg" width="230" alt="Carmin, chef des Coupe-Route"><br><sub>Carmin, chef des Coupe-Route</sub><br></td><td valign="top"><b>2.</b> Réclame l'argent à Brandt ou à Vasseur, dans l'abri. Carmin, au Relais, peut aussi racheter la dette.</td></tr>
-<tr><td width="250" valign="top"><img src="images/BOPRUDE.jpg" width="230" alt="La capitaine Prudence"><br><sub>La capitaine Prudence</sub><br></td><td valign="top"><b>3.</b> Rapporte-le : « Voilà les neuf cents dollars qu'on vous devait. »</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOIMPAT.jpg" width="230" alt="Ferréol, trois mois de retard"><br><sub>Ferréol, trois mois de retard</sub><br></td><td valign="top"><b>3.</b> Quatre Imprévus t'attendent sur la route du Péage, et ils veulent tout. Demande-leur un reçu à leurs noms (Troc), rappelle-leur que la capitaine compte les absents (Discours), ou bats-toi.</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOPRUDE.jpg" width="230" alt="La capitaine Prudence"><br><sub>La capitaine Prudence</sub><br></td><td valign="top"><b>4.</b> Rapporte-le : « Voilà les neuf cents dollars qu'on vous devait. »</td></tr>
 </table>
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| Leur donner les 900 $ | 700 XP, karma +10 |
-| Tout garder : « L'abri refuse de payer. [Garder l'argent.] » | 900 $, 200 XP, karma -10 |
-| Laisser Brandt les payer en bouteilles de Sérénité-7 | 500 XP, karma -10 |
+| Leur donner les 900 $ | 530 XP, karma +10 |
+| Tout garder : « L'abri refuse de payer. [Garder l'argent.] » | 900 $, 150 XP, karma -10 |
+| Laisser Brandt les payer en bouteilles de Sérénité-7 | 380 XP, karma -10 |
 
 [Haut de la page](#le-péage)
 
@@ -45,9 +46,9 @@ Les Imprévus, des pillards sous contrat, tiennent la route et donnent des reçu
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| « [Lever les mains et lui donner 10 $.] » | 250 XP, karma +5 |
-| « Tu sais que la Confrérie recrute ? Elle fournit l'armure. » (si Hautmont cherche une recrue) | 400 XP ; règle aussi la recrue |
-| Lui voler son pistolet (Vol, facile) | 300 XP, karma -5 |
+| « [Lever les mains et lui donner 10 $.] » | 190 XP, karma +5 |
+| « Tu sais que la Confrérie recrute ? Elle fournit l'armure. » (si Hautmont cherche une recrue) | 300 XP ; règle aussi la recrue |
+| Lui voler son pistolet (Vol, facile) | 230 XP, karma -5 |
 
 [Haut de la page](#le-péage)
 
@@ -64,11 +65,11 @@ Les Imprévus, des pillards sous contrat, tiennent la route et donnent des reçu
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| Lui trouver un patron : demande à Firmin, puis « Il a un patron, maintenant. Voilà son avance. [150 $] » | 600 XP, karma +25 |
-| « [Couper la corde pendant qu'ils comptent la file.] » (Discrétion, difficile) | 600 XP, karma +15 |
-| Payer 150 $ | 400 XP, karma +20 |
-| Prouver l'erreur de nom (Discours) : un autre prend sa place | 500 XP, karma -10 |
-| Regarder | 150 XP, karma -30 |
+| Lui trouver un patron : demande à Firmin, puis « Il a un patron, maintenant. Voilà son avance. [150 $] » | 450 XP, karma +25 |
+| « [Couper la corde pendant qu'ils comptent la file.] » (Discrétion, difficile) | 450 XP, karma +15 |
+| Payer 150 $ | 300 XP, karma +20 |
+| Prouver l'erreur de nom (Discours) : un autre prend sa place | 380 XP, karma -10 |
+| Regarder | 110 XP, karma -30 |
 
 [Haut de la page](#le-péage)
 
@@ -88,8 +89,8 @@ Les Imprévus, des pillards sous contrat, tiennent la route et donnent des reçu
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| Trois vraies signatures | 900 XP, karma +10 |
-| Trois fausses, par Célestin, 150 $ (puis un mensonge, Discours) | 300 XP, karma -10 |
-| Elle te suit | 500 XP |
+| Trois vraies signatures | 680 XP, karma +10 |
+| Trois fausses, par Célestin, 150 $ (puis un mensonge, Discours) | 230 XP, karma -10 |
+| Elle te suit | 380 XP |
 
 [Haut de la page](#le-péage)

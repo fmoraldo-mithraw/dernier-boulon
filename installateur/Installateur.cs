@@ -106,6 +106,17 @@ static class Moteur {
   public static string Section(string t, string section, bool poser) {
     string titre = section.Substring(0, section.IndexOf(']') + 1); t = Regex.Replace(t, "(?ms)^" + Regex.Escape(titre) + @".*?(?=^\[|\Z)", "").TrimEnd(); string s = poser ? Regex.Replace(section.Trim(), "\r?\n", "\r\n") : "";
     return (t == "" ? s : s == "" ? t : t + "\r\n\r\n" + s) + "\r\n"; }
+  // la rubrique Karma de la fiche du personnage : CityRepsList de ddraw.ini, comme tools/reputations.py
+  const string VillesDuJeu = "0:47,2:48,1:49,4:50,5:51,3:52,8:53,6:54,7:55,13:56,10:57,11:59,14:61,17:63,19:64,18:65,25:66,9:294,20:308";
+  static string Reputations() { using (var r = new StreamReader(Ressource("cityreps.txt"), L1)) return r.ReadToEnd().Trim(); }
+  public static string Villes(string s, string nous, bool poser) {
+    string nl = s.Contains("\r\n") ? "\r\n" : "\n"; var m = Regex.Match(s, @"(?m)^[ \t]*CityRepsList[ \t]*=[ \t]*([^\r\n;]*)"); var g = new HashSet<string>(nous.Split(',').Select(x => x.Split(':')[1]));
+    var avant = (m.Success ? m.Groups[1].Value : VillesDuJeu).Split(',').Select(x => x.Trim()).Where(x => x.Contains(":") && !g.Contains(x.Split(':')[1].Trim())).ToList(); if (avant.Count == 0) avant = VillesDuJeu.Split(',').ToList();
+    string ligne = poser ? string.Join(",", avant.Concat(nous.Split(','))) : string.Join(",", avant); if (!poser && ligne == VillesDuJeu) ligne = null;
+    if (m.Success) return ligne == null ? s.Substring(0, m.Index) + new Regex(@"^[^\r\n]*\r?\n?").Replace(s.Substring(m.Index), "", 1) : s.Substring(0, m.Groups[1].Index) + ligne + s.Substring(m.Groups[1].Index + m.Groups[1].Length);
+    if (ligne == null) return s; var k = Regex.Match(s, @"(?m)^;[ \t]*CityRepsList[^\r\n]*\r?\n"); if (!k.Success) k = Regex.Match(s, @"(?mi)^\[Misc\][^\r\n]*\r?\n");
+    return k.Success ? s.Insert(k.Index + k.Length, "CityRepsList=" + ligne + nl) : s.TrimEnd() + nl + nl + "[Misc]" + nl + "CityRepsList=" + ligne + nl; }
+  static void PoserVilles(string jeu, bool poser) { string f = Path.Combine(jeu, "ddraw.ini"); if (!File.Exists(f)) return; string s = File.ReadAllText(f, L1), t = Villes(s, Reputations(), poser); if (t != s) { Garder(jeu, f); Ecrire(f, t); } }
   static string Panneau() { using (var r = new StreamReader(Ressource("elevators.ini"), L1)) return r.ReadToEnd(); }
   static string Sha(Stream s) { using (var h = SHA256.Create()) return BitConverter.ToString(h.ComputeHash(s)).Replace("-", "").ToLowerInvariant(); }
 
@@ -136,6 +147,7 @@ static class Moteur {
     try { Directory.Move(neuf, but); } catch { if (vieux != null) Directory.Move(vieux, but); throw; }
     Garder(jeu, ordre); Ecrire(ordre, Ordonner(File.ReadAllText(ordre, L1), true)); Dire(T.S("mods_order.txt: the mod is on the last line."));
     string asc = Path.Combine(mods, "elevators.ini"); Garder(jeu, asc); Ecrire(asc, Section(File.Exists(asc) ? File.ReadAllText(asc, L1) : "", Panneau(), true)); Dire(T.S("elevators.ini: panel of the bunker lift added."));
+    PoserVilles(jeu, true);
     foreach (string c in Caches(jeu, somme.Keys)) Dire(T.S("Warning, this file takes precedence over the mod's: {0}", c));
     Avance(100); Dire(T.S("Last Bolt {0} is installed.", Version));
   }
@@ -144,6 +156,7 @@ static class Moteur {
     Verifier(jeu); string mods = Path.Combine(jeu, "mods"), but = Path.Combine(mods, Mod), ordre = Path.Combine(mods, "mods_order.txt"), asc = Path.Combine(mods, "elevators.ini"); if (!Directory.Exists(but)) throw new Refus(T.S("The mod is not installed here."));
     Directory.CreateDirectory(Path.Combine(jeu, Anciens)); string la = Path.Combine(jeu, Anciens, Mod + "_" + Jour()); Directory.Move(but, la);
     if (File.Exists(ordre)) { Garder(jeu, ordre); Ecrire(ordre, Ordonner(File.ReadAllText(ordre, L1), false)); } if (File.Exists(asc)) { Garder(jeu, asc); Ecrire(asc, Section(File.ReadAllText(asc, L1), Panneau(), false)); }
+    PoserVilles(jeu, false);
     Avance(100); Dire(T.S("Mod removed. It is kept in {0}", la));
   }
 

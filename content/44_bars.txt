@@ -24,14 +24,14 @@ Elle est de 2077. L'étiquette dit "Edition limitée", et personne n'a jamais su
 ~ pari_ok/pari_non 16 0 {c>=100} Va pour cent dollars. Seulement, on joue avec les miens. | A hundred dollars it is. Only, we play with mine.
 ~ pari_vol/pari_vu 10 -10 {} [La décrocher pendant qu'il essuie son verre.] | [Unhook it while he's wiping his glass.]
 - retour {} Une autre fois. | Some other time.
-= pari_ok {&VERRE:=1; xp 400; give 125 1}
+= pari_ok {&VERRE:=1; xp 300; give 125 1}
 Tes dés à toi ne sont pas pipés, et Gaston n'avait jamais vu ça. Il décroche la bouteille, il l'ouvre, il la renifle et il goûte. "C'est de l'eau", dit-il. Il goûte encore. "Elle est bonne, remarque." Il te sert une bière pour cacher son visage, puis il remplit la bouteille au robinet et la raccroche à son clou. "Tu le diras à personne, hein ? Il y en a qui viennent ici rien que pour elle." | Your dice aren't loaded, and Gaston has never seen that before. He takes down the bottle, opens it, sniffs it and tastes it. "It's water," he says. He tastes it again. "It's good, mind you." He pours you a beer to hide his face, then fills the bottle at the tap and hangs it back on its nail. "You won't tell anybody, will you? Some people come here just for that bottle."
 - retour {iq 0} Promis. C'est une édition limitée. | I promise. It's a limited edition.
 = pari_non {caps -100}
 Il gagne, et il prend un air désolé qu'il a eu quarante ans pour mettre au point. "C'est pas moi, c'est la bouteille. Je crois qu'elle veut pas partir." Tes cent dollars tombent dans un tiroir, qui a l'air très plein. | He wins, and he puts on a sorry look that he's had forty years to perfect. "It's not me, it's the bottle. I don't think it wants to leave." Your hundred dollars drop into a drawer that seems very full.
 - retour {iq 0} Elle a du caractère, cette bouteille. | It's got character, that bottle.
 - . {iq 0} [Partir sans regarder le tiroir.] | [Leave without looking at the drawer.]
-= pari_vol {&VERRE:=2; xp 300; karma -5; rep RI -10; give 125 1}
+= pari_vol {&VERRE:=2; xp 230; karma -5; rep RI -10; give 125 1}
 Personne n'a rien vu, et elle est à toi. Une fois dehors, tu l'ouvres, et tu goûtes : c'est de l'eau. Elle est bonne, d'ailleurs. Le lendemain, une autre bouteille est accrochée au même clou, avec la même poussière dessus. Il doit en avoir toute une caisse. | Nobody saw a thing, and it's yours. Once you're outside, you open it and you taste it: it's water. Good water, in fact. The next day, another bottle is hanging on the same nail, with the same dust on it. He must have a whole crate of them.
 - . {} [Finir l'eau, puisqu'elle est bonne, et boire la bière que tu as prise avec.] | [Finish the water, since it's good, then drink the beer you took along with it.]
 = pari_vu
@@ -87,7 +87,7 @@ Le 22 octobre ? On était complet, et on a dansé jusqu'à deux heures du matin.
 Une grasse matinée. Elle passe un chiffon sur le comptoir, à un endroit déjà propre. "J'avais mis un mot sur la porte : 'Ouverture à midi.' Il y est resté huit ans, parce que je n'arrivais pas à le décrocher. Un soir, Monsieur Pradel l'a retourné. Au dos, il avait écrit : 'C'est ouvert.'" | To sleep in. She runs a cloth over a spot on the counter that's already clean. "I'd put a note on the door: 'Opening at noon.' It stayed there for eight years, because I couldn't bring myself to take it down. One evening, Mister Pradel turned it over. On the back he'd written: 'We're open.'"
 - retour {} Alors servez-moi quelque chose. | Then pour me something.
 - . {} Bonne soirée, madame. | Good evening, ma'am.
-= ardoise {&PRADEL:=2; xp 400; karma 10; rep NC 10}
+= ardoise {&PRADEL:=2; xp 300; karma 10; rep NC 10}
 Elle pose l'argent sur le comptoir, elle décroche l'ardoise, elle crache dessus et elle frotte. Plus d'un siècle et demi s'en va d'un seul coup de manche. Au fond de la salle, un vieux monsieur se lève. "La même chose que moi pour <monsieur^mademoiselle>", dit-il, et sa voix se casse un peu. "Et vous le mettrez sur mon ardoise." | She lays the money on the counter, takes down the slate, spits on it and rubs. More than a century and a half goes in a single swipe of the sleeve. At the back of the room, an old gentleman gets to his feet. "The same as mine for the <gentleman^young lady>," he says, and his voice cracks a little. "And you can put it on my tab."
 - retour {iq 0} Sans les intérêts, cette fois. | Without the interest, this time.
 = q1
@@ -116,13 +116,13 @@ Le troisième verre brille dans le noir. Quelqu'un éteint la lampe pour qu'on l
 - duel_ok {&VIOTRU=1} Monsieur Pradel ? Mademoiselle Violette vous attend. Et on n'est pas samedi. | Mister Pradel? Miss Violette is waiting for you. And it isn't Saturday.
 ~ duel_ok/duel_non 16 -60 {} [Le regarder dans les yeux et ne plus bouger, jusqu'à ce qu'il cligne.] | [Look him in the eye and stay perfectly still until he blinks.]
 ~ duel_ok/duel_non 10 -80 {} [Echanger les deux verres pendant que tout le monde retient son souffle.] | [Switch the two glasses while everybody is holding their breath.]
-= duel_ok {&EPREUV<3?3; xp 1200; rep NC 10}
+= duel_ok {&EPREUV<3?3; xp 900; rep NC 10}
 Monsieur Pradel repose son verre, encore à moitié plein. Il se lève, il se coiffe et il te serre la main. "Cent cinquante ans. Je commençais à m'ennuyer." Ginette décroche le disque du mur et l'essuie avec son tablier. "Vous leur direz qu'on l'a bien écouté." | Mister Pradel puts down his glass, still half full. He stands up, puts on his hat, and shakes your hand. "A hundred and fifty years. I was getting bored." Ginette takes the disk down from the wall and wipes it with her apron. "Tell them it was listened to."
 - . {iq 0} [Sortir en marchant très droit.] | [Walk out very straight.]
 = duel_non {x&DUELJO:=today; hurt 20; fade}
 Tu te réveilles sous la table, avec ton nom écrit sur le front pour qu'on sache à qui te rendre. Monsieur Pradel est toujours assis en face. Il a commandé un quatrième verre, pour la route. "Revenez demain", dit Ginette. "Tout le monde revient." | You wake up under the table, with your name written on your forehead so people know who to return you to. Mister Pradel is still sitting there. He has ordered a fourth glass, for the road. "Come back tomorrow," says Ginette. "Everybody comes back."
 - . {iq 0} [Chercher tes bottes.] | [Look for your boots.]
-= disque_copie {&EPREUV<3?3; xp 900; rep NC 15}
+= disque_copie {&EPREUV<3?3; xp 680; rep NC 15}
 Elle pose la copie sur le phonographe. On entend un souffle, puis une voix qui demande qu'on prévienne sa soeur. Tout le bar se tait, chapeaux à la main. "C'est la même", dit-elle enfin. "On entend même mieux." Et elle te donne l'original. | She puts the copy on the record player. There is a hiss, then a voice asking for his sister to be told. The whole bar goes quiet, hats in hand. "It's the same one," she says at last. "You can even hear it better." And she gives you the original.
 - . {iq 0} Merci, Ginette. | Thank you, Ginette.
 + accueil,retour
@@ -134,17 +134,17 @@ Elle pose la copie sur le phonographe. On entend un souffle, puis une voix qui d
 = gustave {&SIDGIN:=2; xp 50}
 "Gustave ? Il est en retard. Il devait m'apporter douze bouteilles, et il a voulu passer par le Péage, parce que c'est plus court." Elle te montre un verre, sur l'étagère du haut, rempli à ras bord. "Je lui ai servi le sien d'avance. Ca fait six ans, je complète un peu chaque lundi. Si je signe votre papier, Peaudouce, il faudra que je le vide, et je ne sais pas dans quoi." | "Gustave? He's running late. He was supposed to bring me twelve bottles, and he wanted to go by way of the Tollhouse, because it's shorter." She points at a glass on the top shelf, filled to the brim. "I poured his in advance. It's been six years, and I top it up a little every Monday. If I sign your paper, Smoothskin, I'll have to empty it, and I don't know into what."
 - retour {iq 0} Je ne voudrais pas vous presser. | I wouldn't want to rush you.
-= verre {&SIDGIN:=1; xp 500; rep NC 10; karma 5}
+= verre {&SIDGIN:=1; xp 380; rep NC 10; karma 5}
 C'est de l'alcool de betterave, il a six ans, et il y a de la poussière dessus. Tu bois tout, d'un trait, et tu reposes le verre à l'envers. Elle attend que tu tombes, et tu ne tombes pas. "Il faisait exactement cette tête-là", dit-elle. Puis elle signe, elle essuie le verre, et elle le range avec les autres. | It's beet liquor, it's six years old, and there's dust on it. You drink all of it, in one go, and set the glass upside down. She waits for you to fall over, and you don't. "He used to make exactly that face," she says. Then she signs, wipes the glass, and puts it away with the others.
 - retour {iq 0} [Respirer.] | [Breathe.]
 - . {iq 0} [Sortir, à peu près droit.] | [Walk out, more or less in a straight line.]
 = verre_non {hurt 10}
 C'est de l'alcool de betterave, il a six ans, et il y a de la poussière dessus. Tu en bois la moitié. Quand tu rouvres les yeux, tu es par terre, et elle est en train de le remplir. "C'est gentil d'avoir essayé, Peaudouce." | It's beet liquor, it's six years old, and there's dust on it. You drink half of it. When you open your eyes again, you're on the floor, and she's filling it back up. "It was kind of you to try, Smoothskin."
 - . {iq 0} [Se relever en se tenant au comptoir.] | [Get up, holding on to the counter.]
-= pradel {&SIDGIN:=1; xp 500; rep NC 10}
+= pradel {&SIDGIN:=1; xp 380; rep NC 10}
 Monsieur Pradel lit le papier, il ôte son chapeau, et il va prendre le verre sur l'étagère. "Je lui devais une tournée, à ce garçon." Il le boit debout, très lentement. Puis il tient la main de Ginette pendant qu'elle signe, et il oublie de la lâcher après. | Mister Pradel reads the paper, takes off his hat, and goes to get the glass from the shelf. "I owed that boy a round." He drinks it standing up, very slowly. Then he holds Ginette's hand while she signs, and forgets to let go of it afterward.
 - . {iq 0} [Les laisser.] | [Leave them be.]
-= gine {&SIDGIN:=1; xp 400; rep NC 5}
+= gine {&SIDGIN:=1; xp 300; rep NC 5}
 "C'est vrai qu'il était très poli." Elle descend le verre, elle le tient un moment dans la lumière, et elle le vide dans le pot de fleurs. La fleur est en plastique. "Où est-ce que je signe ?" | "It's true he was very polite." She takes the glass down, holds it up to the light for a moment, and empties it into the flower pot. The flower is plastic. "Where do I sign?"
 - retour {iq 0} En bas, à droite. | At the bottom, on the right.
 - . {iq 0} Ici. Merci, Ginette. | Here. Thank you, Ginette.

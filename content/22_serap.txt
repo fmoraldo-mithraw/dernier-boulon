@@ -20,7 +20,7 @@ Vous revoilà. J'ai augmenté tous les prix depuis votre dernier passage, pour v
 - . {} Que la grâce vous garde. | May grace keep you.
 = poincon {$MANNE=0?1}
 Ah, celui-là m'a échappé. J'ai pourtant une bonne lime. Vous n'imaginez pas le nombre de miracles qui nous arrivent avec une étiquette dessus. | Ah, I missed that one. And I've got a good file, too. You wouldn't believe how many miracles come to us with a label on them.
-- savoir {l1=0; xp 100} Alors vous savez très bien d'où ça vient. | Then you know very well where it comes from.
+- savoir {l1=0; xp 80} Alors vous savez très bien d'où ça vient. | Then you know very well where it comes from.
 - savoir {l1=1} Et vous savez toujours très bien d'où ça vient. | And you still know very well where it comes from.
 - retour {} Des miracles, bien sûr. | Miracles. Of course.
 = savoir {l1:=1}
@@ -30,16 +30,20 @@ Ca vient d'un abri, le 47. Une fois par mois, je leur écris un rapport : "Grati
 - retour {} C'est ignoble. | That's vile.
 - . {} C'est très ingénieux. | That's very ingenious.
 = rapport
-Vous voulez mon double ? Ce sera trois cents dollars. C'est un document historique, vous savez : il couvre vingt ans, et on n'y trouve pas un seul merci. | You want my copy? That'll be three hundred dollars. It's a historical document, you know: it covers twenty years, and there isn't a single thank you in it.
-- rapport_ok {c>=300; caps -300; give %RAPP 1; once 5 200} Voilà vos trois cents dollars. | Here's your three hundred dollars.
+Vous voulez mon double ? Ce sera six cents dollars. C'est un document historique, vous savez : il couvre vingt ans, et on n'y trouve pas un seul merci. Il est dans mon coffre, et je vous conseille de ne pas y mettre les doigts. | You want my copy? That'll be six hundred dollars. It's a historical document, you know: it covers twenty years, and there isn't a single thank you in it. It's in my strongbox, and I advise you to keep your fingers out of it.
+- rapport_ok {c>=600; caps -600; give %RAPP 1; once 5 150} Voilà vos six cents dollars. | Here's your six hundred dollars.
 ~ rapport_ok2/rapport_non 14 -30 {} Donnez-le-moi, ou je dis merci. Très fort, et devant témoins. | Hand it over, or I'll say thank you. Very loudly. In front of witnesses.
-~ rapport_vol/vol_non 10 -40 {} [Le prendre discrètement sous le comptoir.] | [Slip it out from under the counter.]
+- coffre_mord {} Qu'est-ce qu'il a, votre coffre ? | What's wrong with your strongbox?
 - . {} Plus tard, peut-être. | Later.
+= coffre_mord
+Il est timide. Il a déjà eu affaire à un pauvre très adroit, l'an dernier. On l'a retrouvé sans peine : il brillait. | It's shy. It once had to deal with a very nimble poor man, last year. We had no trouble finding him: he was gleaming.
+- rapport {iq 0} Revenons au rapport. | Let's get back to the report.
+- . {iq 0} Il brillait. Je vois. | Gleaming. I see.
 = rapport_ok
 C'est un plaisir de faire des affaires avec vous. Ne le prêtez à personne : ça se vend. | It's a pleasure doing business with you. Don't lend it to anybody: this sort of thing sells.
 - retour {iq 0} Merci. | Thank you.
 - . {} [Partir sans dire merci.] | [Leave without saying thank you.]
-= rapport_ok2 {give %RAPP 1; once 5 400}
+= rapport_ok2 {give %RAPP 1; once 5 300}
 Vous n'oseriez pas ! ... Bon, d'accord, prenez-le. Mais sortez à reculons, et sans un mot aimable. | You wouldn't dare! ... Oh, all right, take it. But walk out backwards, and without one kind word.
 - . {} Vous êtes un sale type. | You creep.
 - . {} Au plaisir de vous revoir. | Looking forward to seeing you again.
@@ -47,10 +51,6 @@ Vous n'oseriez pas ! ... Bon, d'accord, prenez-le. Mais sortez à reculons, et s
 Eh bien, dites-le. On pensera que vous êtes malade, voilà tout. Et à Providence, les malades, on les installe au bord de la route. | Well, go ahead and say it. They'll think you're ill, that's all. And in Providence, sick people get settled by the side of the road.
 - rapport {} Et si on parlait d'argent, plutôt ? | What if we talked about money instead?
 - . {} Avec un écriteau, je suppose. | With a sign, I suppose.
-= vol_non
-Il pose la main sur la tienne, sans cesser de sourire. "On regarde avec les yeux, je vous l'ai dit en entrant. Ce que vous cherchez là-dessous coûte trois cents dollars. Ne croyez pas que je sois fâché : c'est la première fois qu'on essaie de me voler autre chose que du savon." | He puts his hand on yours, still smiling. "We look with our eyes, I told you when you came in. What you're after down there costs three hundred dollars. Don't think I'm angry: it's the first time anyone's tried to steal something other than soap from me."
-- rapport {} Alors parlons d'argent. | Then let's talk money.
-- . {} Je vérifiais la solidité du comptoir. | I was checking how solid the counter is.
 = jouets {&LEOABR=0?1; &JOUETS:=1}
 Ils arrivent dans les caisses, trente par an. Une année, il en manquait un, et le bordereau expliquait pourquoi : "Un exemplaire réservé au site 5, pour usage à proximité d'une échelle." Le site 5, c'est Dernier Boulon, je crois. Le Ciel est toujours très précis. | They come in the crates, thirty a year. One year there was one missing, and the packing slip explained why: "One unit reserved for site 5, for use near a ladder." Site 5 is Last Bolt, I believe. Heaven is always very precise.
 - retour {} Un jouet, près d'une échelle. Drôle d'idée. | A toy, near a ladder. Funny idea.
@@ -59,10 +59,7 @@ Ils arrivent dans les caisses, trente par an. Une année, il en manquait un, et 
 Il n'est rien arrivé dimanche, et j'ai déjà vendu les étagères. Hier, un client est venu me demander pardon, sans que je sache de quoi. Je crois que c'est la faim. | Nothing came on Sunday, and I've already sold the shelves. Yesterday a customer came to ask my forgiveness, without my knowing what for. I think it's the hunger.
 - retour {} Pauvre Séraphin. | Poor Séraphin.
 - . {} Il vous reste tous les bénéfices d'avant. | You've still got all the profits from before.
-= rapport_vol {give %RAPP 1; once 5 400}
-Il est en train de ranger ses savons par ordre de mérite. Tu trouves le rapport sous le tiroir-caisse. Quand il relève la tête, tu as déjà pris l'air de quelqu'un qui n'a pas de quoi payer. C'est un air qu'il connaît bien, alors il se remet à ses savons. | He's busy arranging his soaps in order of merit. You find the report under the cash drawer. By the time he raises his head, you've already put on the look of somebody who can't afford to pay. It's a look he knows well, so he goes back to his soaps.
-- . {} [Sortir.] | [Leave.]
-= flacons {&BONFER:=1; xp 150}
+= flacons {&BONFER:=1; xp 110}
 Ce monsieur ? Il est passé au printemps, pour nous vendre un remède contre la toux. Il connaissait même le nom des malades. Seulement, nous n'en avions pas encore, des malades, et nous avons trouvé cela de très mauvais goût. Tenez, voilà son bon de livraison : il est daté de la veille de la première toux. | That gentleman? He came by in the spring, to sell us a remedy for the cough. He even knew the names of the sick people. Only we didn't have any sick people yet, and we thought it was in very poor taste. Here, this is his delivery slip: it's dated the day before the first cough.
 - retour {iq 0} Je vous l'emprunte. | I'll borrow this from you.
 - flacons2 {} Et vous n'en avez parlé à personne ? | And you didn't tell anybody about it?
@@ -74,7 +71,7 @@ A qui voulez-vous que j'en parle ? Une semaine après, ces dames se battaient po
 - quete_s_ok {t1>=6} L'étiquette, derrière vous, dit le contraire. | The label behind you says the opposite.
 ~ quete_s_ok/quete_s_non 15 -30 {} Alors j'emporte l'encens. Tout l'encens. | Then I'll take the incense. All of it.
 - . {} Je repasserai. | I'll be back.
-= quete_s_ok {&QUESER:=1; &QUETES+1; caps 60; xp 150}
+= quete_s_ok {&QUESER:=1; &QUETES+1; caps 60; xp 110}
 Il se retourne, il lit, et il a la politesse d'avoir l'air étonné. Les soixante dollars sortent de sa manche, déjà comptés. | He turns around, reads it, and has the courtesy to look surprised. The sixty dollars come out of his sleeve, already counted.
 - retour {iq 0} Le Ciel n'a rien vu. | Heaven didn't see a thing.
 = quete_s_non

@@ -14,7 +14,20 @@ Dites-moi vite ce que vous voulez. Je suis sur le point de découvrir quelque ch
 ? {$LABO=4} C'est vous qui avez réconcilié mes deux sociologues ? Ils se détestaient depuis onze ans, et maintenant ils sont d'accord pour dire que je les ai copiés ! Leur théorie se trouve dans une note que j'ai écrite en 2219. J'avais complètement oublié que j'avais eu une idée. Ne touchez plus à rien, dans ce laboratoire. | Are you the one who made peace between my two sociologists? They'd hated each other for eleven years, and now they agree that I copied them! Their theory is in a note I wrote in 2219. I had completely forgotten I'd ever had an idea. Don't touch anything else in this laboratory.
 ? {&SANTE=2} Ah, le sujet 44 ! Le premier qui soit arrivé ici à pied ! Alors, ce vaccin ? Est-ce que vous mangez bien ? Est-ce que vous rêvez en couleurs ? Notez-moi tout. Et si jamais vous mourez, notez aussi l'heure exacte, parce que mes assistants ont la mauvaise habitude d'arrondir. | Ah, subject 44! The first one ever to get here on foot! So, how's that vaccine? Are you eating well? Do you dream in color? Write everything down for me. And if you should die, write down the exact time as well, because my assistants have a bad habit of rounding off.
 % Oui, oui, et ensuite ? Parlez, ça ne me dérange pas, je prends des notes. | Yes, yes, and then what? Do talk, it doesn't bother me, I'm taking notes.
+= poison
+Un poison sans goût, sans odeur, et patient ? Il est si ému qu'il doit s'asseoir. "C'était le sujet de ma thèse ! Le jury a trouvé ça excellent. Enfin, il n'a pas eu le temps d'écrire le contraire." Il compte sur ses doigts. "Il me faut trois queues de radscorpion, bien fraîches, et une nuit. Et vous me direz combien ils étaient à table. Pour les statistiques." | A poison with no taste, no smell, and plenty of patience? He's so moved he has to sit down. "That was the subject of my thesis! The jury thought it was excellent. Well, they didn't have time to write otherwise." He counts on his fingers. "I need three radscorpion tails, nice and fresh, and one night. And you'll tell me how many were at the table. For the statistics."
+- poison_va {i92>=3} Les voilà. Elles bougent encore un peu. | Here they are. They're still moving a little.
+- . {iq 0} Trois queues. Je vais voir ce que je trouve. | Three tails. I'll see what I can find.
+- retour {iq 0} Finalement, je ne veux pas le savoir. | On second thought, I don't want to know.
+= poison_va {take 92 3; &POISON:=2; x&POIDAT:=today; xp 150; karma -10}
+Il les prend dans ses bras, comme un bouquet. "Revenez demain. Et si je ne réponds pas, n'entrez pas." | He takes them in his arms, like a bouquet. "Come back tomorrow. And if I don't answer, don't come in."
+- . {iq 0} A demain, docteur. J'espère. | Until tomorrow, Doctor. I hope.
+= poison_pret {&POISON:=3; xp 150}
+Il te tend une petite fiole, avec une étiquette écrite à la main : "Dessert." "J'en ai mis dans mon café, hier soir, pour vérifier le goût." Il regarde l'horloge. "C'est excellent. J'ai pris l'antidote, je crois. Je l'ai noté quelque part." | He hands you a small vial with a handwritten label: "Dessert." "I put some in my coffee last night, to check the taste." He looks at the clock. "It's excellent. I took the antidote, I think. I wrote it down somewhere."
+- . {iq 0} Retrouvez ce papier, docteur. | Find that piece of paper, Doctor.
 + accueil,retour
+- poison {&POISON=1} Il me faudrait un poison sans goût, et qui sache attendre. | I need a poison with no taste, and one that knows how to wait.
+- poison_pret {&POISON=2; x(((game_time / 864000) - &POIDAT) >= 1)} Est-ce que c'est prêt, docteur ? | Is it ready, Doctor?
 - insp_form {&INSPEC=1; &INSCOR=0; &INSERR<2} Inspection générale. Vos papiers sont en ordre ? | General inspection. Are your papers in order?
 - grosse {i%TAG>=1} Le rat géant de la cave, la Grosse, c'était à vous ? | The giant rat in the cellar, Big Mama, was she yours?
 - grosse {i%TAG=0; x(global_var($RATS) >= 3)} Le rat géant, sous l'usine, il venait d'où ? | That giant rat under the factory, where did it come from?
@@ -32,7 +45,7 @@ Dites-moi vite ce que vous voulez. Je suis sur le point de découvrir quelque ch
 = gouter
 Ah non, ne buvez pas ça, c'est un échantillon ! ... <Il^Elle> l'a bu. <Il^Elle> a même tout bu. ... <Il^Elle> a l'air content<^e>. L'ennui, c'est qu'<il^elle> avait déjà cet air-là en entrant, alors je ne peux rien en conclure. | Oh no, don't drink that, it's a sample! ... <He^She> drank it. <He^She> drank the whole thing, even. ... <He^She> looks happy. The trouble is, <he^she> already looked like that when <he^she> came in, so I can't conclude anything from it.
 - retour {iq 0} Glou. | Glug.
-= delmas {&LEOABR=0?1; give %FICHE 1; $FICHE:=2; xp 200}
+= delmas {&LEOABR=0?1; give %FICHE 1; $FICHE:=2; xp 150}
 Delmas ? C'est ma meilleure source ! Les autres opérateurs écrivent : "Le sujet semble attaché à son fils." Elle, elle en fait neuf pages, elle explique pourquoi, et grâce à elle, on sait exactement quoi leur prendre. Tenez, voilà sa fiche, tout est noté dedans. Elle ne m'a jamais demandé à quoi servait son travail. | Delmas? She's my best source! The other operators write: "Subject appears attached to his son." She gives me nine pages of it, she explains why, and thanks to her we know exactly what to take from them. Here, this is her form, it's all noted in there. She's never asked me what her work was for.
 ? {$DOSE=5} Delmas... Elle écrivait neuf pages sur ces gens parce qu'elle les aimait bien, et moi, je m'en servais pour souligner ce qu'il fallait leur prendre. Tenez, voilà sa fiche. Dites-lui que c'était pour la science. ... Non, tout compte fait, ne lui dites pas ça. | Delmas... She wrote nine pages about those people because she was fond of them, and I used them to underline what should be taken away. Here, this is her form. Tell her it was for science. ... No, on second thought, don't tell her that.
 - retour {iq 0; $DOSE!=5} Elle croit que ses rapports les protègent. | She believes her reports protect them.
@@ -67,7 +80,7 @@ Je préfère dire que nous les accompagnons. Avant, ces gens-là se seraient bat
 La voilà. Vous la videz dans le puits, au milieu du village, et surtout pas dans votre gourde : j'ai un capteur au fond, il me dira ce que vous en avez fait. Votre prédécesseur en a bu une gorgée en route, et après ça, il a trouvé que tout allait bien. Même quand il est arrivé au bord du ravin. | Here it is. You empty it into the well, in the middle of the village, and most definitely not into your flask: I have a sensor at the bottom, it'll tell me what you did with it. Your predecessor drank a sip on the way, and after that he felt that everything was fine. Even when he got to the edge of the ravine.
 - retour {iq 0} Je ferai attention aux ravins. | I'll watch out for ravines.
 - . {} J'y vais. | I'm on my way.
-= fait {$DOSE:=4; caps 300; xp 300; karma -30; rep DB -50; rep AB 20}
+= fait {$DOSE:=4; caps 300; xp 230; karma -30; rep DB -50; rep AB 20}
 C'est merveilleux ! Voilà vos trois cents dollars, vous les avez bien gagnés. Et si jamais vous avez des remords, dites-le-moi : il me reste un fond de fiole. | That's marvelous! Here are your three hundred dollars, you've earned them. And if you should ever feel any remorse, just tell me: I have a few drops left at the bottom of a vial.
 - retour {iq 0} Ca ira, merci. | I'll be all right, thanks.
 - fait_dose {iq 0} Et moi, j'en ai bu, au village ? | Did I drink any of it, in the village?
@@ -75,7 +88,7 @@ C'est merveilleux ! Voilà vos trois cents dollars, vous les avez bien gagnés. 
 Forcément, puisque tout le monde boit au puits. Il te regarde de plus près, très intéressé. "Et vous êtes quand même descendu<^e> jusqu'ici pour demander du travail et poser des questions. Vous réagissez très mal au traitement. Vous permettez que je le note ?" | You must have, since everybody drinks from the well. He takes a closer look at you, very interested. "And yet you came all the way down here to ask for work and pose questions. You respond very badly to the treatment. Do you mind if I write that down?"
 - retour {} Notez, notez. | Write away.
 - . {} A partir d'aujourd'hui, je bois du Nuka-Cola. | From now on, I'm drinking Nuka-Cola.
-= menti {$DOSE:=4; caps 300; xp 350; karma 10; rep DB 10}
+= menti {$DOSE:=4; caps 300; xp 260; karma 10; rep DB 10}
 C'est merveilleux ! Mes capteurs n'indiquent aucun effet pour le moment. Remarquez, ils n'ont jamais rien indiqué du tout, alors je ne vais pas m'inquiéter pour ça. Voilà vos trois cents dollars. | That's marvelous! My sensors show no effect for the moment. Mind you, they've never shown anything at all, so I'm not going to worry about it. Here are your three hundred dollars.
 ? {&CAPTEU=1} C'est merveilleux ! Le capteur du puits clignote en vert depuis ce matin. Il n'a jamais été vert, je ne savais même pas qu'il en était capable. Vous avez dû verser avec beaucoup de coeur. Voilà vos trois cents dollars. | That's marvelous! The sensor in the well has been blinking green since this morning. It has never been green, I didn't even know it could do that. You must have poured with real feeling. Here are your three hundred dollars.
 - retour {iq 0} C'est beau, la science. | Science is beautiful.
@@ -87,7 +100,7 @@ C'est curieux, parce que le capteur du puits me dit que non. Et puis, votre poch
 Un problème ? Dans mes courbes à moi ? Eh bien, montrez-moi ça. Mais je vous préviens, le dernier statisticien qui m'a fait une remarque est reparti en pleurant. | A problem? In my own curves? Well, show me. But I warn you, the last statistician who made a comment to me left in tears.
 - science2 {} Vos deux groupes, le traité et le témoin, boivent au même puits. | Your two groups, the treated one and the control, drink from the same well.
 - retour {} Non, rien. J'ai dû mal lire. | No, never mind. I must have misread.
-= science2 {$DOSE:=5; xp 750; karma 20; rep AB 10; rep DB 10}
+= science2 {$DOSE:=5; xp 560; karma 20; rep AB 10; rep DB 10}
 "Le même puits... Alors mes quarante-deux articles ne valent rien !" Il s'assoit par terre, au milieu des fioles. "J'arrête tout. Je veux bien empoisonner des gens pour la science, mais pas pour des résultats impubliables. Il y a des limites." | "The same well... Then my forty-two papers are worthless!" He sits down on the floor, among the vials. "I'm stopping everything. I'm willing to poison people for science, but not for unpublishable results. There are limits."
 - retour {iq 0} Empoisonner un village, d'accord, mais mal compter, jamais. C'est noté. | Poisoning a village is fine, but bad math is where you draw the line. Noted.
 - . {iq 0} Remettez-vous, docteur. Le village, lui, va déjà mieux. | Get a hold of yourself, doctor. The village is doing better already.
@@ -118,7 +131,7 @@ Il ne lève pas les yeux de son cahier. "Enfin. J'ai tout préparé. Protocoles,
 - insp_c_faux {} Trois exemplaires. | Three copies.
 - insp_c_juste {} Il n'y a pas de 12-C. | There is no 12-C.
 - insp_c_faux {} Un seul suffira, je suis pressé<^e>. | One will do, I'm in a hurry.
-= insp_c_juste {xp 200}
+= insp_c_juste {xp 150}
 Il pose son stylo, et il te regarde pour la première fois. "Exact. J'ai posé la question à onze personnes, en vingt ans. Vous êtes <le seul^la seule> à ne pas avoir voulu me faire plaisir." Il a l'air de le regretter un peu. | He puts down his pen, and looks at you for the first time. "Correct. I've asked eleven people that question in twenty years. You're the only one who didn't want to please me." He seems to regret it a little.
 - . {iq 0} C'est noté. | Noted.
 = insp_c_faux {&INSERR+1}

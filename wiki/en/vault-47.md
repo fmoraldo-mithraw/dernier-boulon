@@ -40,12 +40,12 @@ You get in through the hatch, at the far end of the Last Bolt tunnels. The first
 
 | How to finish | What you get |
 |---|---|
-| Stop the program (three validations) | 1200 XP, karma +40 |
-| <b>Broadcast the truth</b>: three validations and Auguste's findings (see [The four reports](#the-four-reports)) | 2500 XP and karma +50, or 3000 XP and karma +60 if Iris speaks |
-| <b>A pact with Vasseur</b>: tell Basile the truth, talk him into being paid, then see Vasseur: “Last Bolt agrees to go on, provided it gets paid.” Auguste, her file, Science or Speech convince her | $300, 1500 XP, karma +60 |
-| <b>Become her agent</b>: lie to Basile, then “Could you use somebody on the outside?” | $500 and then a salary, 700 XP, karma -50 |
-| <b>Brandt's coup</b>: give him Vasseur's file, then accept | $800, a weapon, 1000 XP, karma -40 |
-| <b>Protocol 9</b> (first two validations): everyone in the Vault dies | 800 XP, karma -250 |
+| Stop the program (three validations) | 900 XP, karma +40 |
+| <b>Broadcast the truth</b>: three validations and Auguste's findings (see [The four reports](#the-four-reports)) | 1880 XP and karma +50, or 2250 XP and karma +60 if Iris speaks |
+| <b>A pact with Vasseur</b>: tell Basile the truth, talk him into being paid, then see Vasseur: “Last Bolt agrees to go on, provided it gets paid.” Auguste, her file, Science or Speech convince her | $300, 1130 XP, karma +60 |
+| <b>Become her agent</b>: lie to Basile, then “Could you use somebody on the outside?” | $500 and then a salary, 530 XP, karma -50 |
+| <b>Brandt's coup</b>: give him Vasseur's file, then accept | $800, a weapon, 750 XP, karma -40 |
+| <b>Protocol 9</b> (first two validations): everyone in the Vault dies | 600 XP, karma -250 |
 | <b>Hand the Vault to the Brotherhood</b>, or attack it with them | see the bunker page |
 | <b>Steal the Listening Core</b>, which the Brotherhood wants | see the bunker page |
 
@@ -66,11 +66,11 @@ You get in through the hatch, at the far end of the Last Bolt tunnels. The first
 
 | How to finish | What you get |
 |---|---|
-| Pour it in, then go back to Corbin | $300, 300 XP, karma -30 |
-| Give it to Basile: “I was paid to pour this in your well. It makes people happy with everything.” | 300 XP, karma +15 |
-| Lie to Corbin (Speech); easier if you rigged the sensor in the well | $300, 350 XP, karma +10 |
-| Show him his study is worthless: “Your two groups, the treated one and the control, drink from the same well.” | 750 XP, karma +20 |
-| Pour it in the coffee at Loggerheads | 700 XP, karma -30; see the anonymous letters |
+| Pour it in, then go back to Corbin | $300, 230 XP, karma -30 |
+| Give it to Basile: “I was paid to pour this in your well. It makes people happy with everything.” | 230 XP, karma +15 |
+| Lie to Corbin (Speech); easier if you rigged the sensor in the well | $300, 260 XP, karma +10 |
+| Show him his study is worthless: “Your two groups, the treated one and the control, drink from the same well.” | 560 XP, karma +20 |
+| Pour it in the coffee at Loggerheads | 530 XP, karma -30; see the anonymous letters |
 
 [Back to top](#vault-47)
 
@@ -88,10 +88,10 @@ You get in through the hatch, at the far end of the Last Bolt tunnels. The first
 
 | How to finish | What you get |
 |---|---|
-| To Brandt, the real one | $400, 300 XP |
-| To Brandt, the fake | $400, 450 XP, and you keep the real one |
-| To Vasseur, for $600 | 400 XP |
-| To Vasseur, for free | 500 XP, karma +5 |
+| To Brandt, the real one | $400, 230 XP |
+| To Brandt, the fake | $400, 340 XP, and you keep the real one |
+| To Vasseur, for $600 | 300 XP |
+| To Vasseur, for free | 380 XP, karma +5 |
 | Use it to get the pact | see the Good Neighbor Program |
 
 [Back to top](#vault-47)
@@ -110,9 +110,9 @@ You get in through the hatch, at the far end of the Last Bolt tunnels. The first
 
 | How to finish | What you get |
 |---|---|
-| Through Auguste, her grandfather: “Your granddaughter wants to leave, and one stamp would do it.” | 400 XP, karma +10 |
-| Through Brandt or Vasseur | 150 XP |
-| She joins you | 400 XP, and a companion |
+| Through Auguste, her grandfather: “Your granddaughter wants to leave, and one stamp would do it.” | 300 XP, karma +10 |
+| Through Brandt or Vasseur | 110 XP |
+| She joins you | 300 XP, and a companion |
 
 💡 If you destroy the Vault first, she refuses to come with you.
 
@@ -132,9 +132,9 @@ You get in through the hatch, at the far end of the Last Bolt tunnels. The first
 
 | How to finish | What you get |
 |---|---|
-| “[Give her the form.] It's because of your report that they chose Léo.” | 500 XP, karma +10 |
-| “[Give her the form.] They used your reports. You couldn't have known.” | 350 XP |
-| Lie to her | 200 XP, karma -10 |
+| “[Give her the form.] It's because of your report that they chose Léo.” | 380 XP, karma +10 |
+| “[Give her the form.] They used your reports. You couldn't have known.” | 260 XP |
+| Lie to her | 150 XP, karma -10 |
 
 [Back to top](#vault-47)
 
@@ -152,10 +152,10 @@ You get in through the hatch, at the far end of the Last Bolt tunnels. The first
 
 | How to finish | What you get |
 |---|---|
-| “Here are three iguanas on a stick. They're still warm.” | $200, 250 XP |
-| “I have deep-cave iguana. [Sell him the rats from the cellar.]” (Speech, easy) | $200, 350 XP |
-| Have Bertille deliver, if she has stopped cooking the dead: “Forty-three meals, delivered under the factory. Would that interest you?” | $250, 450 XP |
-| “Here are three skewers. [Don't tell him who's in them.]” | $200, 400 XP, karma -40 |
+| “Here are three iguanas on a stick. They're still warm.” | $200, 190 XP |
+| “I have deep-cave iguana. [Sell him the rats from the cellar.]” (Speech, easy) | $200, 260 XP |
+| Have Bertille deliver, if she has stopped cooking the dead: “Forty-three meals, delivered under the factory. Would that interest you?” | $250, 340 XP |
+| “Here are three skewers. [Don't tell him who's in them.]” | $200, 300 XP, karma -40 |
 
 [Back to top](#vault-47)
 
@@ -173,8 +173,8 @@ You get in through the hatch, at the far end of the Last Bolt tunnels. The first
 
 | How to finish | What you get |
 |---|---|
-| To Auguste | 700 XP, karma +20, and the key to Vasseur's cabinet |
-| To Vasseur, for $700 | 300 XP, karma -30 |
+| To Auguste | 530 XP, karma +20, and the key to Vasseur's cabinet |
+| To Vasseur, for $700 | 230 XP, karma -30 |
 
 [Back to top](#vault-47)
 
@@ -187,17 +187,17 @@ You get in through the hatch, at the far end of the Last Bolt tunnels. The first
 <table>
 <tr><td width="250" valign="top"><img src="../images/BOAUGUS.jpg" width="230" alt="Auguste Delmas, archivist"><br><sub>Auguste Delmas, archivist</sub><br></td><td valign="top"><b>1.</b> “And the other villages, do you know what was done to them?” He's missing two reports.</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BOCELES.jpg" width="230" alt="Célestin, the postman"><br><sub>Célestin, the postman</sub><br></td><td valign="top"><b>2.</b> Célestin, the postman, has the one on Loggerheads.</td></tr>
-<tr><td width="250" valign="top"><img src="../images/BOSERAP.jpg" width="230" alt="Séraphin, the Grace Store"><br><sub>Séraphin, the Grace Store</sub><br></td><td valign="top"><b>3.</b> Séraphin has the one on Providence: $300, or something smarter.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOSERAP.jpg" width="230" alt="Séraphin, the Grace Store"><br><sub>Séraphin, the Grace Store</sub><br><img src="../images/coffre_seraphin.jpg" width="230" alt="Séraphin&#x27;s strongbox"><br><sub>Séraphin&#x27;s strongbox</sub><br></td><td valign="top"><b>3.</b> Séraphin has the one on Providence: $600, a good lie (Speech), or his strongbox. Careful, it is trapped: disarm it first (Traps), then open it (Lockpick).</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BOAUGUS.jpg" width="230" alt="Auguste Delmas, archivist"><br><sub>Auguste Delmas, archivist</sub><br></td><td valign="top"><b>4.</b> Bring both to Auguste: he gives you the <b>findings</b>.</td></tr>
 </table>
 
 | How to finish | What you get |
 |---|---|
 | Read them at the console, to every village | see the Good Neighbor Program |
-| Sell them to Vasseur, $1500 | 600 XP, karma -40 |
-| Give them back to Auguste once the program is over | 300 XP |
+| Sell them to Vasseur, $1500 | 450 XP, karma -40 |
+| Give them back to Auguste once the program is over | 230 XP |
 
-💡 The findings themselves are worth 1200 XP.
+💡 The findings themselves are worth 900 XP.
 
 [Back to top](#vault-47)
 
@@ -213,9 +213,9 @@ You get in through the hatch, at the far end of the Last Bolt tunnels. The first
 
 | How to finish | What you get |
 |---|---|
-| Read both drafts (Science) | 400 XP: they find out somebody copied them |
-| “I cut off the crates, and still no thank you.” (after redirecting Providence's Manna) | 500 XP |
-| Side with one, the other or neither | 200 XP |
+| Read both drafts (Science) | 300 XP: they find out somebody copied them |
+| “I cut off the crates, and still no thank you.” (after redirecting Providence's Manna) | 380 XP |
+| Side with one, the other or neither | 150 XP |
 
 [Back to top](#vault-47)
 
@@ -252,14 +252,15 @@ You get in through the hatch, at the far end of the Last Bolt tunnels. The first
 <tr><td width="250" valign="top"><img src="../images/BOVASSE.jpg" width="230" alt="Overseer Vasseur"><br><sub>Overseer Vasseur</sub><br></td><td valign="top"><b>1.</b> “Does anybody here worry you? Besides me.” She would like Odilon to pass away.</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BODILON.jpg" width="230" alt="Odilon, auditor"><br><sub>Odilon, auditor</sub><br></td><td valign="top"><b>2.</b> Odilon is on level 2. Listen to him before you choose.</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BOSOLEN.jpg" width="230" alt="Nurse Solène"><br><sub>Nurse Solène</sub><br><img src="../images/BODILON.jpg" width="230" alt="Odilon, auditor"><br><sub>Odilon, auditor</sub><br></td><td valign="top"><b>3.</b> To save him, warn him, then ask Solène: “I'd need a death certificate for Odilon. He's in very good health.”</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOACCUE.jpg" width="230" alt="Regis, guard at the Vault entrance"><br><sub>Regis, guard at the Vault entrance</sub><br></td><td valign="top"><b>4.</b> A dead man doesn't get through the great door by himself. Settle it with Regis: “I have a dead man to take out. He's in a bag.” (Doctor, Speech or $200)</td></tr>
 </table>
 
 | How to finish | What you get |
 |---|---|
-| Get him out with a false certificate | 1000 XP, karma +20 |
-| Advise him to declare everything compliant | 1300 XP, karma +15 |
-| Kill him quietly (Repair or Doctor), then collect the bounty | $800, 1400 XP, karma -50 |
-| After saving him, make her believe he died (Speech, very hard) | $800, 800 XP |
+| Get him out with a false certificate | 750 XP, karma +20 |
+| Advise him to declare everything compliant | 980 XP, karma +15 |
+| Kill him quietly (Repair or Doctor), then collect the bounty | $800, 1050 XP, karma -50 |
+| After saving him, make her believe he died (Speech, very hard) | $800, 600 XP |
 
 [Back to top](#vault-47)
 
@@ -277,9 +278,9 @@ You get in through the hatch, at the far end of the Last Bolt tunnels. The first
 
 | How to finish | What you get |
 |---|---|
-| The gray powder | $200, 900 XP, karma -5 |
-| The yellow | $100, 1100 XP, karma +5 |
-| Redo the seal so that nobody ever has to paint again (Repair, very hard) | 1400 XP, karma +10 |
+| The gray powder | $200, 680 XP, karma -5 |
+| The yellow | $100, 830 XP, karma +5 |
+| Redo the seal so that nobody ever has to paint again (Repair, very hard) | 1050 XP, karma +10 |
 
 [Back to top](#vault-47)
 
@@ -301,10 +302,10 @@ You get in through the hatch, at the far end of the Last Bolt tunnels. The first
 
 | How to finish | What you get |
 |---|---|
-| <b>The microphone</b>: each village saves itself if it likes you enough | reputation 15 in Last Bolt, 5 in Harmony, 5 with the Evens and with the Odds, 10 in Providence; 5000 XP |
-| <b>Sit down</b>: all four are saved | “How are you?”: karma +30; “Carry on.”: $2000, karma -40; 4000 XP |
-| <b>Call whoever runs the Vault</b> | all four are saved; impossible after Protocol 9; 3500 XP |
-| <b>Sacrifice a village</b> | the other three live; karma -20 to -50; 3000 XP |
+| <b>The microphone</b>: each village saves itself if it likes you enough | reputation 15 in Last Bolt, 5 in Harmony, 5 with the Evens and with the Odds, 10 in Providence; 3750 XP |
+| <b>Sit down</b>: all four are saved | “How are you?”: karma +30; “Carry on.”: $2000, karma -40; 3000 XP |
+| <b>Call whoever runs the Vault</b> | all four are saved; impossible after Protocol 9; 2630 XP |
+| <b>Sacrifice a village</b> | the other three live; karma -20 to -50; 2250 XP |
 
 💡 Whenever the lift refuses, you can force its panel with Repair or Science. It's hard.
 
@@ -324,10 +325,10 @@ You get in through the hatch, at the far end of the Last Bolt tunnels. The first
 
 | How to finish | What you get |
 |---|---|
-| With Auguste's order | 900 XP, karma +10 |
-| Tell it headquarters won't answer anymore, after beating the Director | 700 XP |
-| Imitate a director (Speech, very hard) | 900 XP, karma -5 |
-| Wipe its memory (Science) | 700 XP, karma -10 |
-| It joins you | 500 XP |
+| With Auguste's order | 680 XP, karma +10 |
+| Tell it headquarters won't answer anymore, after beating the Director | 530 XP |
+| Imitate a director (Speech, very hard) | 680 XP, karma -5 |
+| Wipe its memory (Science) | 530 XP, karma -10 |
+| It joins you | 380 XP |
 
 [Back to top](#vault-47)

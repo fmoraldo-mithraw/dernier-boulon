@@ -35,7 +35,7 @@ Last Bolt is south of the Den, and shows on the world map from the start. The Ri
 
 | How to finish | What you get |
 |---|---|
-| Rats dead | $100, 200 XP, karma +10 |
+| Rats dead | $100, 150 XP, karma +10 |
 
 💡 You can also kill the rats first and ask for the money afterward.
 
@@ -55,7 +55,7 @@ Last Bolt is south of the Den, and shows on the world map from the start. The Ri
 
 | How to finish | What you get |
 |---|---|
-| Léo gets home | a jacket, two stimpaks, 200 XP, and better prices at Firmin's |
+| Léo gets home | a jacket, two stimpaks, 150 XP, and better prices at Firmin's |
 | Léo dies | quest failed: Firmin throws you out |
 
 [Back to top](#last-bolt-and-the-rivets)
@@ -75,7 +75,7 @@ Last Bolt is south of the Den, and shows on the world map from the start. The Ri
 
 | How to finish | What you get |
 |---|---|
-| Generator fixed | $150, a knife, 250 XP |
+| Generator fixed | $150, a knife, 190 XP |
 
 [Back to top](#last-bolt-and-the-rivets)
 
@@ -87,16 +87,16 @@ Last Bolt is south of the Den, and shows on the world map from the start. The Ri
 
 <table>
 <tr><td width="250" valign="top"><img src="../images/BOODILE.jpg" width="230" alt="Odile, at the factory"><br><sub>Odile, at the factory</sub><br></td><td valign="top"><b>1.</b> After the generator, ask Odile: “Is something else wrong?”</td></tr>
-<tr><td width="250" valign="top"><img src="../images/caisse_nino.jpg" width="230" alt="The crate at Nino&#x27;s place"><br><sub>The crate at Nino&#x27;s place</sub><br></td><td valign="top"><b>2.</b> Search the crate at Nino's place.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/caisse_nino.jpg" width="230" alt="The crate at Nino&#x27;s place"><br><sub>The crate at Nino&#x27;s place</sub><br><img src="../images/BOJOSET.jpg" width="230" alt="Josette"><br><sub>Josette</sub><br></td><td valign="top"><b>2.</b> Search the crate at Nino's place. It is padlocked: his grandmother has the key, or else Lockpick or a crowbar.</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BONINO.jpg" width="230" alt="Nino"><br><sub>Nino</sub><br></td><td valign="top"><b>3.</b> Talk to Nino: “I found the crate at your place. With the factory's stamp on it.” He steals to treat his grandmother. Give him a stimpak or two healing powders, and he puts everything back.</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BOODILE.jpg" width="230" alt="Odile, at the factory"><br><sub>Odile, at the factory</sub><br></td><td valign="top"><b>4.</b> See Odile: “I know who's been helping himself to your stock.”</td></tr>
 </table>
 
 | How to finish | What you get |
 |---|---|
-| “It's Nino, but he did it to treat his grandmother. Give him a chance.” (Speech, easy) | he keeps his job: $100, 300 XP, karma +30 |
-| “It was the rats. They carry off anything shiny.” (Speech, if Nino gave everything back) | $50, 250 XP, karma +10 |
-| “It's Nino. He's selling the parts to a trader.” | he is fired: $100, 150 XP |
+| “It's Nino, but he did it to treat his grandmother. Give him a chance.” (Speech, easy) | he keeps his job: $100, 230 XP, karma +30 |
+| “It was the rats. They carry off anything shiny.” (Speech, if Nino gave everything back) | $50, 190 XP, karma +10 |
+| “It's Nino. He's selling the parts to a trader.” | he is fired: $100, 110 XP |
 
 [Back to top](#last-bolt-and-the-rivets)
 
@@ -114,8 +114,8 @@ Last Bolt is south of the Den, and shows on the world map from the start. The Ri
 
 | How to finish | What you get |
 |---|---|
-| “It's a Vault. There are people living in it, and they've been studying you for generations.” | $100, 300 XP, karma +15 |
-| “Just an old storeroom, completely empty. [Lie.]” | $50, 100 XP, karma -10; you must lie to become Vasseur's agent |
+| “It's a Vault. There are people living in it, and they've been studying you for generations.” | $100, 230 XP, karma +15 |
+| “Just an old storeroom, completely empty. [Lie.]” | $50, 80 XP, karma -10; you must lie to become Vasseur's agent |
 
 [Back to top](#last-bolt-and-the-rivets)
 
@@ -133,10 +133,10 @@ Last Bolt is south of the Den, and shows on the world map from the start. The Ri
 
 | How to finish | What you get |
 |---|---|
-| Scare him (Speech, easy) or give him $100 | he treats Josette for free: 250 XP, karma +20 |
-| Cure Josette first, then “Josette is cured. You can pack up your powders.” | 250 XP, karma +10 |
-| “We split it fifty-fifty, and I didn't hear a thing.” | $150, 150 XP, karma -20 |
-| Report him to Vasseur: “Ferdinand is selling the remedies you give him.” | 150 XP |
+| Scare him (Speech, easy) or give him $100 | he treats Josette for free: 190 XP, karma +20 |
+| Cure Josette first, then “Josette is cured. You can pack up your powders.” | 190 XP, karma +10 |
+| “We split it fifty-fifty, and I didn't hear a thing.” | $150, 110 XP, karma -20 |
+| Report him to Vasseur: “Ferdinand is selling the remedies you give him.” | 110 XP |
 
 [Back to top](#last-bolt-and-the-rivets)
 
@@ -150,13 +150,13 @@ Last Bolt is south of the Den, and shows on the world map from the start. The Ri
 <tr><td width="250" valign="top"><img src="../images/BOSOLEN.jpg" width="230" alt="Nurse Solène"><br><sub>Nurse Solène</sub><br><img src="../images/BOINFIR.jpg" width="230" alt="Brother Lambert, medic"><br><sub>Brother Lambert, medic</sub><br></td><td valign="top"><b>1.</b> Something made in the Vault makes Josette cough. Nurse Solène (Vault, level 1) can make the remedy, but she needs a gray mold: “Josette's cough comes from something the Vault makes. Did you know?” Brother Lambert, in the bunker, can make it too.</td></tr>
 <tr><td width="250" valign="top"><img src="../images/trappe_bonne_entente.jpg" width="230" alt="The hatch, near the well"><br><sub>The hatch, near the well</sub><br></td><td valign="top"><b>2.</b> Go to Harmony. A few steps from the well, a steel hatch leads down to substation 61.</td></tr>
 <tr><td width="250" valign="top"><img src="../images/souche.jpg" width="230" alt="The right strain"><br><sub>The right strain</sub><br></td><td valign="top"><b>3.</b> Take the right strain, gray and thick as fur, at the end of the tunnel. The other trays are useless. Watch out for the gas and the animals.</td></tr>
-<tr><td width="250" valign="top"><img src="../images/BOSOLEN.jpg" width="230" alt="Nurse Solène"><br><sub>Nurse Solène</sub><br><img src="../images/BOINFIR.jpg" width="230" alt="Brother Lambert, medic"><br><sub>Brother Lambert, medic</sub><br></td><td valign="top"><b>4.</b> Bring it to Solène or Lambert: you get the remedy (600 XP).</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOSOLEN.jpg" width="230" alt="Nurse Solène"><br><sub>Nurse Solène</sub><br><img src="../images/BOINFIR.jpg" width="230" alt="Brother Lambert, medic"><br><sub>Brother Lambert, medic</sub><br></td><td valign="top"><b>4.</b> Bring it to Solène or Lambert: you get the remedy (450 XP).</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BOJOSET.jpg" width="230" alt="Josette"><br><sub>Josette</sub><br></td><td valign="top"><b>5.</b> Give it to Josette: “Drink this. It's the real remedy, this time.”</td></tr>
 </table>
 
 | How to finish | What you get |
 |---|---|
-| Josette recovers | 350 XP, karma +25 |
+| Josette recovers | 260 XP, karma +25 |
 
 💡 Keep a dose if you also want to treat Lazare or the sick of Providence.
 
@@ -176,9 +176,9 @@ Last Bolt is south of the Den, and shows on the world map from the start. The Ri
 
 | How to finish | What you get |
 |---|---|
-| She confesses | 800 XP, karma +20 |
-| He reads the nine pages | 1000 XP, karma +10 |
-| “Don't say anything. It would ease your mind more than his.” | 300 XP, and the quest ends there |
+| She confesses | 600 XP, karma +20 |
+| He reads the nine pages | 750 XP, karma +10 |
+| “Don't say anything. It would ease your mind more than his.” | 230 XP, and the quest ends there |
 
 [Back to top](#last-bolt-and-the-rivets)
 
@@ -196,10 +196,10 @@ Last Bolt is south of the Den, and shows on the world map from the start. The Ri
 
 | How to finish | What you get |
 |---|---|
-| Turn her in to Anselme | $150, 500 XP, karma +10 |
-| Find her gecko meat: ask Onésime, in Tribute, then “Tribute can deliver you twenty geckos a month, for some nails and a chair.” | 700 XP, karma +25 |
-| Talk her into serving rat (Speech) | 600 XP, karma +20 |
-| “Give me three hundred dollars, and I didn't see a thing.” | $300, 200 XP, karma -30 |
+| Turn her in to Anselme | $150, 380 XP, karma +10 |
+| Find her gecko meat: ask Onésime, in Tribute, then “Tribute can deliver you twenty geckos a month, for some nails and a chair.” | 530 XP, karma +25 |
+| Talk her into serving rat (Speech) | 450 XP, karma +20 |
+| “Give me three hundred dollars, and I didn't see a thing.” | $300, 150 XP, karma -30 |
 
 [Back to top](#last-bolt-and-the-rivets)
 
@@ -216,9 +216,9 @@ Last Bolt is south of the Den, and shows on the world map from the start. The Ri
 
 | How to finish | What you get |
 |---|---|
-| “It's because you glow at night.”, then to Simone: “In the Den, people would pay to have a street with lighting.” | he becomes the street lamp: $100, 500 XP, karma +20 |
-| “Your customers are still alive, in Nine Hundred.” (if you know about the ghouls of Nine Hundred) | he goes to join them: 500 XP, karma +10 |
-| “They're paying me to make you leave. Pack your suitcase.” | $100, 200 XP, karma -20 |
+| “It's because you glow at night.”, then to Simone: “In the Den, people would pay to have a street with lighting.” | he becomes the street lamp: $100, 380 XP, karma +20 |
+| “Your customers are still alive, in Nine Hundred.” (if you know about the ghouls of Nine Hundred) | he goes to join them: 380 XP, karma +10 |
+| “They're paying me to make you leave. Pack your suitcase.” | $100, 150 XP, karma -20 |
 
 [Back to top](#last-bolt-and-the-rivets)
 
@@ -235,11 +235,11 @@ Last Bolt is south of the Den, and shows on the world map from the start. The Ri
 
 | How to finish | What you get |
 |---|---|
-| “The press has a safety catch, and Odile's hiring.” | 300 XP, karma +10 |
-| “I could put in a word for you with the factory boss.” (Speech, easy) | 400 XP |
-| “I saw an empty shack, the last one on the left. Move in.” | 300 XP |
-| “I know some empty beds, and nobody screams there.” (if the bunker needs a recruit) | 600 XP, karma +10; also settles the Brotherhood's recruit |
-| “Wait. At the factory, somebody always ends up screaming.” | 100 XP |
+| “The press has a safety catch, and Odile's hiring.” | 230 XP, karma +10 |
+| “I could put in a word for you with the factory boss.” (Speech, easy) | 300 XP |
+| “I saw an empty shack, the last one on the left. Move in.” | 230 XP |
+| “I know some empty beds, and nobody screams there.” (if the bunker needs a recruit) | 450 XP, karma +10; also settles the Brotherhood's recruit |
+| “Wait. At the factory, somebody always ends up screaming.” | 80 XP |
 
 [Back to top](#last-bolt-and-the-rivets)
 
@@ -256,8 +256,8 @@ Last Bolt is south of the Den, and shows on the world map from the start. The Ri
 
 | How to finish | What you get |
 |---|---|
-| Fix the pump yourself, or send Hubert, from Nine Hundred: “The pump in the Rivets has broken down, and they're out of water.” | 400 XP, karma +10 with Hubert |
-| Become her partner for $100, and come back the next day | your share: $250, 200 XP, karma -10 |
-| “And the factory, does it let you sell the street's water?” (Barter) | Odile takes half: 300 XP |
+| Fix the pump yourself, or send Hubert, from Nine Hundred: “The pump in the Rivets has broken down, and they're out of water.” | 300 XP, karma +10 with Hubert |
+| Become her partner for $100, and come back the next day | your share: $250, 150 XP, karma -10 |
+| “And the factory, does it let you sell the street's water?” (Barter) | Odile takes half: 230 XP |
 
 [Back to top](#last-bolt-and-the-rivets)

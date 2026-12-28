@@ -12,9 +12,9 @@ Alors, vous avez un nom pour le Mérite du mois ? N'importe lequel fera l'affair
 - quete_h {x(not ((global_var($MANNE) >= 3 and ((game_time / 864000) - global_var($MANNEJ)) >= 2) or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)); &OFFICE=1; &QUEHON=0} L'offrande, pour Dame Félicité. 60 $. | The offering, for Sister Felicity. $60.
 - caisse {&CAISSV=0; $MANNE>=1; $MANNE<3} Vous surveillez les caisses, vous aussi ? | Do you keep an eye on the crates too?
 - caisse_nom {&CAISSV=1} Je sais qui ouvre les caisses. | I know who's opening the crates.
-- lazare {&MERITE=1; &TEMOIN=1; &MERITE:=2; xp 400; karma 5; rep PR 10} Mettez Lazare. Voilà sa signature. | Put down Lazare. Here's his signature.
+- lazare {&MERITE=1; &TEMOIN=1; &MERITE:=2; xp 300; karma 5; rep PR 10} Mettez Lazare. Voilà sa signature. | Put down Lazare. Here's his signature.
 - signe {$LAZ>=1; $LAZ!=3; $LAZ!=5; &MERITE=1; &TEMOIN=0} Et Lazare ? Il est à l'entrée, et il dit encore qu'il l'a mérité. | What about Lazare? He's by the entrance, and he still says he deserved it.
-- statue {&MERITE=1; &MERITE:=3; xp 200} Et la statue ? Elle est debout depuis vingt ans sans rien demander. | What about the statue? It's been standing there for twenty years without asking for a thing.
+- statue {&MERITE=1; &MERITE:=3; xp 150} Et la statue ? Elle est debout depuis vingt ans sans rien demander. | What about the statue? It's been standing there for twenty years without asking for a thing.
 - moi {&MERITE=1; &MERITE:=4; caps 100} Ecrivez mon nom. Je suis <venu^venue> à pied jusqu'ici. | Write down my name. I came all the way here on foot.
 - . {} Je vais vous chercher un nom. | I'll go find you a name.
 = signe
@@ -45,10 +45,10 @@ Elle serre son sac contre elle. "J'ai eu une dépense. Un cadeau. Pour quelqu'un
 - quete_h_ok {karma -5; caps 60} Alors videz votre sac. | Then empty your bag.
 - quete_h_paie {c>=60} [Mettre soixante dollars de ta poche, et ne rien dire.] | [Put in sixty dollars of your own, and say nothing.]
 - . {} Je repasserai. | I'll be back.
-= quete_h_ok {&QUEHON:=1; &QUETES+1; xp 100}
+= quete_h_ok {&QUEHON:=1; &QUETES+1; xp 80}
 Elle vide son sac. Il y a soixante-deux dollars, un mouchoir, et une paire de petits gants d'homme, neufs. Elle garde les gants, et elle te laisse les deux dollars, parce que sa main tremble. | She empties her bag. There are sixty-two dollars, a handkerchief, and a pair of small men's gloves, brand new. She keeps the gloves, and leaves you the two dollars, because her hand is shaking.
 - retour {iq 0} [Rendre les deux dollars.] | [Give back the two dollars.]
-= quete_h_paie {&QUEHON:=1; &QUETES+1; karma 5; xp 200; rep PR 3}
+= quete_h_paie {&QUEHON:=1; &QUETES+1; karma 5; xp 150; rep PR 3}
 Elle ouvre la bouche, et tu vois le mot lui monter aux lèvres, celui qu'on ne dit pas ici. Elle le retient à deux mains. "Il fait beau", dit-elle enfin, avec une intensité extraordinaire. | She opens her mouth, and you see the word rise to her lips, the one nobody says here. She holds it back with both hands. "Lovely weather," she says at last, with extraordinary intensity.
 - retour {iq 0} Très beau. | Lovely.
 = caisse {&CAISSV:=1}
@@ -69,13 +69,13 @@ Elle sort un tout petit carnet. "Dites-moi le nom tout bas. Ce que j'écris ici,
 = caisse_flou
 "Une tête ? Mais il a un uniforme !" Elle referme le carnet. "Pour accuser un uniforme, il faut des preuves. Deux, au moins. Pour les autres, une tête suffit." | "A face? But he has a uniform!" She closes the notebook. "To accuse a uniform you need proof. Two pieces, at least. For the others, a face is enough."
 - retour {iq 0} Je vais en trouver. | I'll find some.
-= caisse_bar {&CAISSV:=5; karma -25; xp 100; rep NY -20; rep PR 5}
+= caisse_bar {&CAISSV:=5; karma -25; xp 80; rep NY -20; rep PR 5}
 Elle écrit le nom, et tout le monde respire. On reprend à Barnabé sa couverture, puis ses bottes. Le dimanche suivant, une caisse arrive ouverte. "Il est très fort", dit quelqu'un. | She writes down the name, and everybody breathes easier. They take back Barnabé's blanket, then his boots. The following Sunday a crate arrives open. "He's very good," somebody says.
 - . {iq 0} [Ne pas regarder vers la colline.] | [Don't look toward the hill.]
-= caisse_ser {&CAISSV:=6; xp 100; rep PR -15; karma -5}
+= caisse_ser {&CAISSV:=6; xp 80; rep PR -15; karma -5}
 On ferme le magasin pendant une journée entière. Le soir, Dame Félicité s'aperçoit qu'il n'y a plus d'encens, ni de bougies, ni de café. Séraphin est reconnu innocent avant le dessert, et le prix du café a doublé. | The store is closed for an entire day. By evening Sister Felicity notices that there's no more incense, no more candles, and no more coffee. Séraphin is found innocent before dessert, and the price of coffee has doubled.
 - . {iq 0} Au temps pour moi. | My mistake.
-= caisse_hil {&CAISSV:=3; xp 1400; karma 15; rep PR 15; rep NY 10; rep PE -10}
+= caisse_hil {&CAISSV:=3; xp 1050; karma 15; rep PR 15; rep NY 10; rep PE -10}
 Elle écrit le nom, elle le regarde longtemps, et elle le souligne. Avant le dîner, Hilaire rend sa casquette. On lui laisse ses bottes, parce que personne ne veut les toucher. Et on rend sa couverture à Barnabé, sans s'excuser, mais pliée. | She writes down the name, looks at it for a long time, and underlines it. Before dinner, Hilaire hands in his cap. They let him keep his boots, because nobody wants to touch them. And they give Barnabé back his blanket, without an apology, but folded.
 - . {iq 0} Pliée, c'est déjà beaucoup. | Folded is quite something.
 @ BOURSUL | Ursule, pressée | Ursule, in a hurry | Mais j'ai un ticket ! | But I've got a number! | goes | Ursule | Ursule
@@ -89,7 +89,7 @@ Ca fait trois heures que j'attends mon tour pour me faire piller. J'ai une brahm
 Je suis toujours là. Le monsieur devant moi a réclamé une facture détaillée de tout ce qu'on lui a volé, et ils la lui font. A la main. | I'm still here. The gentleman ahead of me asked for an itemized bill of everything they stole from him, and they're making it up for him. By hand.
 + accueil,retour
 - pille {&URSULE=1; &URSULE:=2; caps 50; karma -10} Donnez-moi votre bourse. Voilà, vous êtes pillée, vous pouvez y aller. | Give me your purse. There, you've been robbed, you can go.
-- contourne {&URSULE=1; &URSULE:=4; xp 300} La barrière fait trois mètres de large. Passez donc à côté. | The barrier is ten feet wide. Just go around it.
+- contourne {&URSULE=1; &URSULE:=4; xp 230} La barrière fait trois mètres de large. Passez donc à côté. | The barrier is ten feet wide. Just go around it.
 - . {} Prenez patience. | Patience.
 = pille {vanish1}
 Oh, merci ! Et pour le reçu... Non, tant pis, je m'en passerai. Vous êtes bien plus rapide qu'eux, vous savez. Vous devriez ouvrir un deuxième guichet, les gens feraient le détour. | Oh, thank you! And as for the receipt... No, never mind, I'll do without. You're much faster than they are, you know. You ought to open a second window, people would go out of their way for it.
@@ -116,16 +116,16 @@ Il tient toujours debout. On le recale tous les matins, avec un bâton dans le d
 % Oui ? Parlez-moi sans me regarder, s'il vous plaît. Ici, on ne quitte jamais la file des yeux. | Yes? Talk to me without looking at me, please. Around here you never take your eyes off the line.
 + accueil,retour
 - soupe {$FILA!=5} De quoi est-ce que vous vivez, dans cette file ? | What do you live on, in this line?
-- dire {&TROIS=1; $FILA!=5; &TROIS:=2; xp 200} Un mort, ça se déclare. Je vais prévenir Dame Charité. | A death has to be reported. I'm going to tell Sister Charity.
+- dire {&TROIS=1; $FILA!=5; &TROIS:=2; xp 150} Un mort, ça se déclare. Je vais prévenir Dame Charité. | A death has to be reported. I'm going to tell Sister Charity.
 ~ nuit/nuit_non 8 0 {&TROIS=1} [L'emmener cette nuit, sans que personne le voie.] | [Take him away tonight, without anybody seeing.]
-- famille {&TROIS=1; &FOSSO=1; &FOSSO:=2; &TROIS:=3; xp 600; karma 20; rep NY 15} Quelqu'un de la famille est venu chercher le numéro 3. | Somebody from the family has come for number 3.
-- laisse {&TROIS=1; $FILA!=5; &TROIS:=4; xp 100} Laissez-le où il est. Il attend mieux que vous tous. | Leave him where he is. He waits better than any of you.
+- famille {&TROIS=1; &FOSSO=1; &FOSSO:=2; &TROIS:=3; xp 450; karma 20; rep NY 15} Quelqu'un de la famille est venu chercher le numéro 3. | Somebody from the family has come for number 3.
+- laisse {&TROIS=1; $FILA!=5; &TROIS:=4; xp 80} Laissez-le où il est. Il attend mieux que vous tous. | Leave him where he is. He waits better than any of you.
 - . {} Je n'ai rien vu. | I didn't see a thing.
 = dire
 "Vous n'allez pas faire ça..." Il te regarde, et il soupire. "Bon. Le petit est gentil, au moins. Il dit bonjour. Je vais juste l'entendre dire bonjour pendant soixante ans." Il se tourne vers le numéro 3 et lui remet son chapeau bien droit. "Désolé, mon vieux. On aura tenu quatre jours." | "You're not going to do that..." He looks at you, and he sighs. "Fine. The boy's nice, at least. He says good morning. I'll just be hearing him say good morning for sixty years." He turns to number 3 and sets his hat straight. "Sorry, old man. We made it four days."
 - retour {iq 0} C'est la règle. | Rules are rules.
 - . {} [Aller voir Dame Charité sans se retourner.] | [Go to Sister Charity without looking back.]
-= nuit {&TROIS:=3; xp 400}
+= nuit {&TROIS:=3; xp 300}
 La nuit venue, tu le portes derrière la Réserve. Il ne pèse presque rien. Le matin, la file a avancé d'un pas, et personne ne demande pourquoi. Agathe est numéro 3, maintenant. Elle pleure de joie, mais sans faire de bruit, parce qu'elle a peur qu'on lui dise de sortir du rang. | After dark you carry him behind the storehouse. He weighs almost nothing. In the morning the line has moved up one step, and nobody asks why. Agathe is number 3 now. She's crying for joy, but without making a sound, because she's afraid of being told to step out of line.
 ? {$FILA=5} La nuit venue, tu le portes derrière la Réserve. Il ne pèse presque rien. Le matin, il ne reste plus personne dans la file, pour la première fois depuis onze ans. A l'endroit où il se tenait, quelqu'un a posé son chapeau, pour que la place reste sèche. | After dark you carry him behind the storehouse. He weighs next to nothing. In the morning there's nobody left in the line, for the first time in eleven years. On the spot where he stood somebody has put down a hat, to keep it dry.
 - . {} [Ne rien dire.] | [Say nothing.]

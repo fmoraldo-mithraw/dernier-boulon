@@ -13,5 +13,7 @@ python3 tools/mkdat.py $B/data $B/patch000.dat proto; cmp -s $G/mods/dernier_bou
 # Le panneau de l'ascenseur du bunker : le fichier du Restoration Project du vrai jeu (lu seulement), plus notre section.
 mkdir -p $B/mods; R="$(dirname "$(readlink -f $G/mods/rpu.dat)")/elevators.ini"
 { if [ -f "$R" ]; then cat "$R"; fi; printf "\r\n"; cat work/elevators_boulon.ini; } > $B/mods/elevators.ini; cp $B/mods/elevators.ini $B/elevators.ini
+# la reputation de nos villes sur la fiche du personnage (Fame.cs), a la suite de celles du jeu
+sed -i "/^CityRepsList=/d" $B/ddraw.ini; sed -i "s/^\[Misc\]/[Misc]\nCityRepsList=0:47,2:48,1:49,4:50,5:51,3:52,8:53,6:54,7:55,13:56,10:57,11:59,14:61,17:63,19:64,18:65,25:66,9:294,20:308,$(cat work/cityreps.txt)/" $B/ddraw.ini
 grep -q "^ElevatorsFile" $B/ddraw.ini || sed -i "s/^\[Misc\]/[Misc]\nElevatorsFile=elevators.ini/" $B/ddraw.ini
 echo "Banc pret."

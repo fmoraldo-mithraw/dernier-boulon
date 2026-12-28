@@ -34,8 +34,8 @@ Tribute is the village on the surface. The bunker is underneath. The armored pat
 
 | How to finish | What you get |
 |---|---|
-| All three items | $300, 1000 XP and a gift for each one, then 1500 XP |
-| <b>The other way</b>, the old trial: the chest in the last house of Harmony (code <b>61</b>, the number of graves), then Ginette, in Nine Hundred, then the failed candidates outside the door | 600 + 1200 + 800 XP |
+| All three items | $300, 750 XP and a gift for each one, then 1130 XP |
+| <b>The other way</b>, the old trial: the chest in the last house of Harmony (code <b>61</b>, the number of graves), then Ginette, in Nine Hundred, then the failed candidates outside the door | 450 + 900 + 600 XP |
 
 💡 The last survivor of each post carries the key to the chest. Killing Carmin counts as one of the three.
 
@@ -50,17 +50,21 @@ Tribute is the village on the surface. The bunker is underneath. The armored pat
 <table>
 <tr><td width="250" valign="top"><img src="../images/BOPALAD.jpg" width="230" alt="Paladin Durance, Brotherhood of Steel"><br><sub>Paladin Durance, Brotherhood of Steel</sub><br></td><td valign="top"><b>1.</b> Durance is with his patrol, then in the bunker. Once the Council knows, he only deals with somebody accredited.</td></tr>
 <tr><td width="250" valign="top"><img src="../images/console.jpg" width="230" alt="The program console"><br><sub>The program console</sub><br><img src="../images/BOGASPA.jpg" width="230" alt="Gaspard, the bookie"><br><sub>Gaspard, the bookie</sub><br></td><td valign="top"><b>2.</b> To steal the Listening Core from the Vault console: Traps or Repair, or a power cut bought from Gaspard.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOCARMI.jpg" width="230" alt="Carmin, boss of the Roadcutters"><br><sub>Carmin, boss of the Roadcutters</sub><br></td><td valign="top"><b>3.</b> <b>The assault has to be prepared.</b> Once he has the address, Durance wants three things. One: the Roadcutters off the south road (kill Carmin, or send him to the Tollhouse).</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BODILON.jpg" width="230" alt="Odilon, auditor"><br><sub>Odilon, auditor</sub><br><img src="../images/BOGASPA.jpg" width="230" alt="Gaspard, the bookie"><br><sub>Gaspard, the bookie</sub><br></td><td valign="top"><b>4.</b> Two: the hours of the rounds. Odilon counts them; Gaspard takes bets on them, $100.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/terminal_porte.jpg" width="230" alt="The great door terminal"><br><sub>The great door terminal</sub><br><img src="../images/BOACCUE.jpg" width="230" alt="Regis, guard at the Vault entrance"><br><sub>Regis, guard at the Vault entrance</sub><br></td><td valign="top"><b>5.</b> Three: the great door. Set it on its terminal (Science), or talk to Regis about fresh air.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOVASSE.jpg" width="230" alt="Overseer Vasseur"><br><sub>Overseer Vasseur</sub><br><img src="../images/BOBRUNO.jpg" width="230" alt="Bruno, reactor technician"><br><sub>Bruno, reactor technician</sub><br><img src="../images/BOAUGUS.jpg" width="230" alt="Auguste Delmas, archivist"><br><sub>Auguste Delmas, archivist</sub><br></td><td valign="top"><b>6.</b> <b>Or betray him.</b> Warn whoever runs the Vault, Vasseur or Brandt. You need a bolt, with Bruno, and an absurd order, stamped by Auguste. Then invite Durance in.</td></tr>
 </table>
 
 | How to finish | What you get |
 |---|---|
-| Give him the Vault's address | $1000, a weapon, 1000 XP, karma -30 |
-| “I have something better than the address: here's their Listening Core.” | $1200, 1200 XP, karma -10 |
-| Send him digging in Harmony (Speech or Repair) | 700 XP, karma +10 |
-| “I have something better: a Vault-Tec crate, still sealed.” | $500, 1000 XP, karma +20 |
-| Betray him, by agreement with Vasseur | $1000, a weapon, 1200 XP, karma -20 |
-| Bring him the Council's vote: no more breaking down doors | 1200 XP, karma +25 |
-| Storm the Vault | karma -100 |
+| Give him the Vault's address | $1000, a weapon, 750 XP, karma -30 |
+| “I have something better than the address: here's their Listening Core.” | $1200, 900 XP, karma -10 |
+| Send him digging in Harmony (Speech or Repair) | 530 XP, karma +10 |
+| “I have something better: a Vault-Tec crate, still sealed.” | $500, 750 XP, karma +20 |
+| Hand him over to Vasseur or Brandt | $1000, a weapon, 900 XP, karma -20, then $1200 |
+| Bring him the Council's vote: no more breaking down doors | 900 XP, karma +25 |
+| Storm the Vault, once everything is ready | $1500, a suit of armor, karma -100 |
 
 [Back to top](#the-brotherhood-bunker-and-tribute)
 
@@ -82,10 +86,10 @@ Tribute is the village on the surface. The bunker is underneath. The armored pat
 
 | How to finish | What you get |
 |---|---|
-| Get elected | 900 XP |
-| A false letter from Auguste | 500 XP, karma -10 |
-| <b>The Windows</b>: open up (with Ysolde or Mélisande) | 1500 XP, karma +30 |
-| <b>The Doors</b>: lock down (with Aldric or Berthe) | $600, 1200 XP, karma -25 |
+| Get elected | 680 XP |
+| A false letter from Auguste | 380 XP, karma -10 |
+| <b>The Windows</b>: open up (with Ysolde or Mélisande) | 1130 XP, karma +30 |
+| <b>The Doors</b>: lock down (with Aldric or Berthe) | $600, 900 XP, karma -25 |
 
 [Back to top](#the-brotherhood-bunker-and-tribute)
 
@@ -102,8 +106,8 @@ Tribute is the village on the surface. The bunker is underneath. The armored pat
 
 | How to finish | What you get |
 |---|---|
-| Return it to Mélisande | $250, 500 XP |
-| “Keep it. But remember to open a window.” | 500 XP, karma +10 |
+| Return it to Mélisande | $250, 380 XP |
+| “Keep it. But remember to open a window.” | 380 XP, karma +10 |
 
 [Back to top](#the-brotherhood-bunker-and-tribute)
 
@@ -121,7 +125,7 @@ Tribute is the village on the surface. The bunker is underneath. The armored pat
 
 | How to finish | What you get |
 |---|---|
-| One recruit | $300, ammunition, 600 XP |
+| One recruit | $300, ammunition, 450 XP |
 
 [Back to top](#the-brotherhood-bunker-and-tribute)
 
@@ -137,11 +141,11 @@ Tribute is the village on the surface. The bunker is underneath. The armored pat
 
 | How to finish | What you get |
 |---|---|
-| Treat him (60% Doctor) | 700 XP, karma +15 |
-| Solène's balm, from the Vault infirmary | 700 XP, karma +15 |
-| Give him a super stimpak | 500 XP, karma +15 |
-| Make the Council vote again: “[Slip behind Taillefer's chair, and speak for him.]” (Sneak) | 800 XP, karma +15 |
-| Sell the story to Vasseur | $600, 400 XP, karma -10 |
+| Treat him (60% Doctor) | 530 XP, karma +15 |
+| Solène's balm, from the Vault infirmary | 530 XP, karma +15 |
+| Give him a super stimpak | 380 XP, karma +15 |
+| Make the Council vote again: “[Slip behind Taillefer's chair, and speak for him.]” (Sneak) | 600 XP, karma +15 |
+| Sell the story to Vasseur | $600, 300 XP, karma -10 |
 
 [Back to top](#the-brotherhood-bunker-and-tribute)
 
@@ -160,8 +164,8 @@ Tribute is the village on the surface. The bunker is underneath. The armored pat
 
 | How to finish | What you get |
 |---|---|
-| Bring him back | $500, two super stimpaks, 900 XP, karma +10; +700 XP if you cured him |
-| Leave him there | 500 XP, karma -5, then $200 and 500 XP |
+| Bring him back | $500, two super stimpaks, 680 XP, karma +10; +530 XP if you cured him |
+| Leave him there | 380 XP, karma -5, then $200 and 380 XP |
 
 💡 Bringing him back untreated has consequences, a few days later.
 
@@ -181,10 +185,10 @@ Tribute is the village on the surface. The bunker is underneath. The armored pat
 
 | How to finish | What you get |
 |---|---|
-| Send it to teach school in Loggerheads (Speech, or if the bunker is open) | 1200 XP, karma +10 |
-| “What if the pupils came here, at night?” | 900 XP |
+| Send it to teach school in Loggerheads (Speech, or if the bunker is open) | 900 XP, karma +10 |
+| “What if the pupils came here, at night?” | 680 XP |
 
-💡 One wrong answer and you stand in the corner until the next day. Passing the exam is worth 1000 XP.
+💡 One wrong answer and you stand in the corner until the next day. Passing the exam is worth 750 XP.
 
 [Back to top](#the-brotherhood-bunker-and-tribute)
 
@@ -201,8 +205,8 @@ Tribute is the village on the surface. The bunker is underneath. The armored pat
 
 | How to finish | What you get |
 |---|---|
-| Bring back the brahmin | 900 XP, karma +10 |
-| Ten gecko pelts | 500 XP, karma +10 |
-| Talk Berthe into entering one that doesn't exist (Barter) | 300 XP |
+| Bring back the brahmin | 680 XP, karma +10 |
+| Ten gecko pelts | 380 XP, karma +10 |
+| Talk Berthe into entering one that doesn't exist (Barter) | 230 XP |
 
 [Back to top](#the-brotherhood-bunker-and-tribute)

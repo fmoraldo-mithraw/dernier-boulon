@@ -40,12 +40,12 @@ On y entre par la trappe, au fond des galeries de Dernier Boulon. Le badge et l'
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| Arrêter le programme (trois validations) | 1200 XP, karma +40 |
-| <b>Diffuser la vérité</b> : trois validations et le bilan d'Auguste (quête [Les quatre rapports](#les-quatre-rapports)) | 2500 XP et karma +50, ou 3000 XP et karma +60 si Iris parle |
-| <b>Pacte avec Vasseur</b> : dis la vérité à Basile, convaincs-le d'être payé, puis va voir Vasseur : « Dernier Boulon accepte de continuer, à condition d'être payé. » Auguste, son dossier, la Science ou le Discours la décident | 300 $, 1500 XP, karma +60 |
-| <b>Devenir son agent</b> : mens à Basile, puis « Vous n'auriez pas besoin de quelqu'un à l'extérieur ? » | 500 $ puis un salaire, 700 XP, karma -50 |
-| <b>Le coup de Brandt</b> : donne-lui le dossier de Vasseur, puis accepte | 800 $, une arme, 1000 XP, karma -40 |
-| <b>Le Protocole 9</b> (deux premières validations) : tout l'abri meurt | 800 XP, karma -250 |
+| Arrêter le programme (trois validations) | 900 XP, karma +40 |
+| <b>Diffuser la vérité</b> : trois validations et le bilan d'Auguste (quête [Les quatre rapports](#les-quatre-rapports)) | 1880 XP et karma +50, ou 2250 XP et karma +60 si Iris parle |
+| <b>Pacte avec Vasseur</b> : dis la vérité à Basile, convaincs-le d'être payé, puis va voir Vasseur : « Dernier Boulon accepte de continuer, à condition d'être payé. » Auguste, son dossier, la Science ou le Discours la décident | 300 $, 1130 XP, karma +60 |
+| <b>Devenir son agent</b> : mens à Basile, puis « Vous n'auriez pas besoin de quelqu'un à l'extérieur ? » | 500 $ puis un salaire, 530 XP, karma -50 |
+| <b>Le coup de Brandt</b> : donne-lui le dossier de Vasseur, puis accepte | 800 $, une arme, 750 XP, karma -40 |
+| <b>Le Protocole 9</b> (deux premières validations) : tout l'abri meurt | 600 XP, karma -250 |
 | <b>Livrer l'abri à la Confrérie</b>, ou l'attaquer avec elle | voir la page du bunker |
 | <b>Voler le Coeur d'écoute</b>, demandé par la Confrérie | voir la page du bunker |
 
@@ -66,11 +66,11 @@ On y entre par la trappe, au fond des galeries de Dernier Boulon. Le badge et l'
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| La verser, puis revenir voir Corbin | 300 $, 300 XP, karma -30 |
-| La donner à Basile : « On m'a payé pour verser ça dans ton puits. Ca rend les gens contents de tout. » | 300 XP, karma +15 |
-| Mentir à Corbin (Discours) ; c'est plus facile si tu as truqué le capteur du puits | 300 $, 350 XP, karma +10 |
-| Lui montrer que son étude ne vaut rien : « Vos deux groupes, le traité et le témoin, boivent au même puits. » | 750 XP, karma +20 |
-| La verser dans le café de Vis-à-Vis | 700 XP, karma -30 ; voir les lettres anonymes |
+| La verser, puis revenir voir Corbin | 300 $, 230 XP, karma -30 |
+| La donner à Basile : « On m'a payé pour verser ça dans ton puits. Ca rend les gens contents de tout. » | 230 XP, karma +15 |
+| Mentir à Corbin (Discours) ; c'est plus facile si tu as truqué le capteur du puits | 300 $, 260 XP, karma +10 |
+| Lui montrer que son étude ne vaut rien : « Vos deux groupes, le traité et le témoin, boivent au même puits. » | 560 XP, karma +20 |
+| La verser dans le café de Vis-à-Vis | 530 XP, karma -30 ; voir les lettres anonymes |
 
 [Haut de la page](#labri-47)
 
@@ -88,10 +88,10 @@ On y entre par la trappe, au fond des galeries de Dernier Boulon. Le badge et l'
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| À Brandt, le vrai | 400 $, 300 XP |
-| À Brandt, le faux | 400 $, 450 XP, et tu gardes le vrai |
-| À Vasseur, contre 600 $ | 400 XP |
-| À Vasseur, gratuitement | 500 XP, karma +5 |
+| À Brandt, le vrai | 400 $, 230 XP |
+| À Brandt, le faux | 400 $, 340 XP, et tu gardes le vrai |
+| À Vasseur, contre 600 $ | 300 XP |
+| À Vasseur, gratuitement | 380 XP, karma +5 |
 | S'en servir pour obtenir le pacte | voir le programme Bon Voisin |
 
 [Haut de la page](#labri-47)
@@ -110,9 +110,9 @@ On y entre par la trappe, au fond des galeries de Dernier Boulon. Le badge et l'
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| Par Auguste, son grand-père : « Votre petite-fille veut sortir, et il suffirait d'un tampon. » | 400 XP, karma +10 |
-| Par Brandt ou Vasseur | 150 XP |
-| Elle te rejoint | 400 XP, et une compagne |
+| Par Auguste, son grand-père : « Votre petite-fille veut sortir, et il suffirait d'un tampon. » | 300 XP, karma +10 |
+| Par Brandt ou Vasseur | 110 XP |
+| Elle te rejoint | 300 XP, et une compagne |
 
 💡 Si tu détruis l'abri avant, elle refuse de te suivre.
 
@@ -132,9 +132,9 @@ On y entre par la trappe, au fond des galeries de Dernier Boulon. Le badge et l'
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| « [Lui donner la fiche.] C'est grâce à votre rapport qu'ils ont choisi Léo. » | 500 XP, karma +10 |
-| « [Lui donner la fiche.] On s'est servi de vos rapports. Vous ne pouviez pas savoir. » | 350 XP |
-| Lui mentir | 200 XP, karma -10 |
+| « [Lui donner la fiche.] C'est grâce à votre rapport qu'ils ont choisi Léo. » | 380 XP, karma +10 |
+| « [Lui donner la fiche.] On s'est servi de vos rapports. Vous ne pouviez pas savoir. » | 260 XP |
+| Lui mentir | 150 XP, karma -10 |
 
 [Haut de la page](#labri-47)
 
@@ -152,10 +152,10 @@ On y entre par la trappe, au fond des galeries de Dernier Boulon. Le badge et l'
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| « Voilà trois iguanes en brochette. Ils sont encore tièdes. » | 200 $, 250 XP |
-| « J'ai de l'iguane des profondeurs. [Lui vendre des rats de la cave.] » (Discours, facile) | 200 $, 350 XP |
-| Faire livrer Bertille, si elle ne cuisine plus de morts : « Quarante-trois repas, livrés sous l'usine. Ca t'intéresse ? » | 250 $, 450 XP |
-| « Voilà trois brochettes. [Ne pas lui dire qui il y a dedans.] » | 200 $, 400 XP, karma -40 |
+| « Voilà trois iguanes en brochette. Ils sont encore tièdes. » | 200 $, 190 XP |
+| « J'ai de l'iguane des profondeurs. [Lui vendre des rats de la cave.] » (Discours, facile) | 200 $, 260 XP |
+| Faire livrer Bertille, si elle ne cuisine plus de morts : « Quarante-trois repas, livrés sous l'usine. Ca t'intéresse ? » | 250 $, 340 XP |
+| « Voilà trois brochettes. [Ne pas lui dire qui il y a dedans.] » | 200 $, 300 XP, karma -40 |
 
 [Haut de la page](#labri-47)
 
@@ -173,8 +173,8 @@ On y entre par la trappe, au fond des galeries de Dernier Boulon. Le badge et l'
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| À Auguste | 700 XP, karma +20, et la clé du placard de Vasseur |
-| À Vasseur, pour 700 $ | 300 XP, karma -30 |
+| À Auguste | 530 XP, karma +20, et la clé du placard de Vasseur |
+| À Vasseur, pour 700 $ | 230 XP, karma -30 |
 
 [Haut de la page](#labri-47)
 
@@ -187,17 +187,17 @@ On y entre par la trappe, au fond des galeries de Dernier Boulon. Le badge et l'
 <table>
 <tr><td width="250" valign="top"><img src="images/BOAUGUS.jpg" width="230" alt="Auguste Delmas, archiviste"><br><sub>Auguste Delmas, archiviste</sub><br></td><td valign="top"><b>1.</b> « Et les autres villages, vous savez ce qu'on leur a fait ? » Il lui manque deux rapports.</td></tr>
 <tr><td width="250" valign="top"><img src="images/BOCELES.jpg" width="230" alt="Célestin, le facteur"><br><sub>Célestin, le facteur</sub><br></td><td valign="top"><b>2.</b> Celui de Vis-à-Vis est chez Célestin, le facteur.</td></tr>
-<tr><td width="250" valign="top"><img src="images/BOSERAP.jpg" width="230" alt="Séraphin, magasin de la Grâce"><br><sub>Séraphin, magasin de la Grâce</sub><br></td><td valign="top"><b>3.</b> Celui de Providence est chez Séraphin : 300 $, ou plus malin.</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOSERAP.jpg" width="230" alt="Séraphin, magasin de la Grâce"><br><sub>Séraphin, magasin de la Grâce</sub><br><img src="images/coffre_seraphin.jpg" width="230" alt="Le coffre de Séraphin"><br><sub>Le coffre de Séraphin</sub><br></td><td valign="top"><b>3.</b> Celui de Providence est chez Séraphin : 600 $, un bon mensonge (Discours), ou son coffre. Attention, il est piégé : désamorce-le d'abord (Pièges), puis ouvre-le (Crochetage).</td></tr>
 <tr><td width="250" valign="top"><img src="images/BOAUGUS.jpg" width="230" alt="Auguste Delmas, archiviste"><br><sub>Auguste Delmas, archiviste</sub><br></td><td valign="top"><b>4.</b> Rapporte les deux à Auguste : il te donne le <b>bilan</b>.</td></tr>
 </table>
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
 | Le lire à la console, à tous les villages | voir le programme Bon Voisin |
-| Le vendre à Vasseur, 1500 $ | 600 XP, karma -40 |
-| Le rendre à Auguste après la fin du programme | 300 XP |
+| Le vendre à Vasseur, 1500 $ | 450 XP, karma -40 |
+| Le rendre à Auguste après la fin du programme | 230 XP |
 
-💡 Le bilan lui-même rapporte 1200 XP.
+💡 Le bilan lui-même rapporte 900 XP.
 
 [Haut de la page](#labri-47)
 
@@ -213,9 +213,9 @@ On y entre par la trappe, au fond des galeries de Dernier Boulon. Le badge et l'
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| Lire les deux brouillons (Science) | 400 XP : ils découvrent qu'on les a copiés |
-| « J'ai coupé les caisses, et toujours pas de merci. » (après avoir détourné la Manne de Providence) | 500 XP |
-| Donner raison à l'un, à l'autre ou à personne | 200 XP |
+| Lire les deux brouillons (Science) | 300 XP : ils découvrent qu'on les a copiés |
+| « J'ai coupé les caisses, et toujours pas de merci. » (après avoir détourné la Manne de Providence) | 380 XP |
+| Donner raison à l'un, à l'autre ou à personne | 150 XP |
 
 [Haut de la page](#labri-47)
 
@@ -252,14 +252,15 @@ On y entre par la trappe, au fond des galeries de Dernier Boulon. Le badge et l'
 <tr><td width="250" valign="top"><img src="images/BOVASSE.jpg" width="230" alt="La dirigeante Vasseur"><br><sub>La dirigeante Vasseur</sub><br></td><td valign="top"><b>1.</b> « Quelqu'un vous inquiète, ici ? A part moi. » Elle voudrait qu'Odilon s'éteigne.</td></tr>
 <tr><td width="250" valign="top"><img src="images/BODILON.jpg" width="230" alt="Odilon, vérificateur"><br><sub>Odilon, vérificateur</sub><br></td><td valign="top"><b>2.</b> Odilon est au niveau 2. Écoute-le avant de choisir.</td></tr>
 <tr><td width="250" valign="top"><img src="images/BOSOLEN.jpg" width="230" alt="L&#x27;infirmière Solène"><br><sub>L&#x27;infirmière Solène</sub><br><img src="images/BODILON.jpg" width="230" alt="Odilon, vérificateur"><br><sub>Odilon, vérificateur</sub><br></td><td valign="top"><b>3.</b> Pour le sauver, préviens-le, puis demande à Solène : « Il me faut un certificat de décès pour Odilon. Il va très bien. »</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOACCUE.jpg" width="230" alt="Régis, garde à l&#x27;entrée de l&#x27;abri"><br><sub>Régis, garde à l&#x27;entrée de l&#x27;abri</sub><br></td><td valign="top"><b>4.</b> Un mort ne passe pas la grande porte tout seul. Arrange-toi avec Régis : « J'ai un mort à sortir. Il est dans un sac. » (Docteur, Discours ou 200 $)</td></tr>
 </table>
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| Le faire partir avec un faux certificat | 1000 XP, karma +20 |
-| Lui conseiller de tout déclarer appliqué | 1300 XP, karma +15 |
-| Le tuer discrètement (Réparation ou Docteur), puis toucher la prime | 800 $, 1400 XP, karma -50 |
-| Après l'avoir sauvé, faire croire à sa mort (Discours, très difficile) | 800 $, 800 XP |
+| Le faire partir avec un faux certificat | 750 XP, karma +20 |
+| Lui conseiller de tout déclarer appliqué | 980 XP, karma +15 |
+| Le tuer discrètement (Réparation ou Docteur), puis toucher la prime | 800 $, 1050 XP, karma -50 |
+| Après l'avoir sauvé, faire croire à sa mort (Discours, très difficile) | 800 $, 600 XP |
 
 [Haut de la page](#labri-47)
 
@@ -277,9 +278,9 @@ On y entre par la trappe, au fond des galeries de Dernier Boulon. Le badge et l'
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| La poudre grise | 200 $, 900 XP, karma -5 |
-| Le jaune | 100 $, 1100 XP, karma +5 |
-| Refaire le joint pour ne plus jamais repeindre (Réparation, très difficile) | 1400 XP, karma +10 |
+| La poudre grise | 200 $, 680 XP, karma -5 |
+| Le jaune | 100 $, 830 XP, karma +5 |
+| Refaire le joint pour ne plus jamais repeindre (Réparation, très difficile) | 1050 XP, karma +10 |
 
 [Haut de la page](#labri-47)
 
@@ -301,10 +302,10 @@ On y entre par la trappe, au fond des galeries de Dernier Boulon. Le badge et l'
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| <b>Le micro</b> : chaque village se sauve s'il t'aime assez | réputation 15 à Dernier Boulon, 5 à Bonne-Entente, 5 chez les Pairs et chez les Impairs, 10 à Providence ; 5000 XP |
-| <b>T'asseoir</b> : les quatre sont sauvés | « Comment allez-vous ? » : karma +30 ; « Continuez. » : 2000 $, karma -40 ; 4000 XP |
-| <b>Appeler celui qui tient l'abri</b> | les quatre sont sauvés ; impossible après le Protocole 9 ; 3500 XP |
-| <b>Sacrifier un village</b> | les trois autres vivent ; karma -20 à -50 ; 3000 XP |
+| <b>Le micro</b> : chaque village se sauve s'il t'aime assez | réputation 15 à Dernier Boulon, 5 à Bonne-Entente, 5 chez les Pairs et chez les Impairs, 10 à Providence ; 3750 XP |
+| <b>T'asseoir</b> : les quatre sont sauvés | « Comment allez-vous ? » : karma +30 ; « Continuez. » : 2000 $, karma -40 ; 3000 XP |
+| <b>Appeler celui qui tient l'abri</b> | les quatre sont sauvés ; impossible après le Protocole 9 ; 2630 XP |
+| <b>Sacrifier un village</b> | les trois autres vivent ; karma -20 à -50 ; 2250 XP |
 
 💡 À chaque refus de la cabine, tu peux forcer son panneau en Réparation ou en Science. C'est difficile.
 
@@ -324,10 +325,10 @@ On y entre par la trappe, au fond des galeries de Dernier Boulon. Le badge et l'
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| Avec l'ordre d'Auguste | 900 XP, karma +10 |
-| Lui dire que le siège ne répondra plus, après avoir vaincu le Directeur | 700 XP |
-| Imiter un directeur (Discours, très difficile) | 900 XP, karma -5 |
-| Vider sa mémoire (Science) | 700 XP, karma -10 |
-| Il te suit | 500 XP |
+| Avec l'ordre d'Auguste | 680 XP, karma +10 |
+| Lui dire que le siège ne répondra plus, après avoir vaincu le Directeur | 530 XP |
+| Imiter un directeur (Discours, très difficile) | 680 XP, karma -5 |
+| Vider sa mémoire (Science) | 530 XP, karma -10 |
+| Il te suit | 380 XP |
 
 [Haut de la page](#labri-47)

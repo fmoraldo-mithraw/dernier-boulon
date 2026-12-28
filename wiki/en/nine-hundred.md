@@ -23,14 +23,15 @@ The town of the ghouls. Basile's petition points to it, among other things.
 <table>
 <tr><td width="250" valign="top"><img src="../images/BOBASIL.jpg" width="230" alt="Basile, the mayor"><br><sub>Basile, the mayor</sub><br></td><td valign="top"><b>1.</b> “What's this sheet covered with X's?”, then “Give it here, I'll take it to them.”</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BODOLOR.jpg" width="230" alt="Dolores, mayor of Nine Hundred"><br><sub>Dolores, mayor of Nine Hundred</sub><br></td><td valign="top"><b>2.</b> Read it to Dolores, the mayor.</td></tr>
-<tr><td width="250" valign="top"><img src="../images/BOBASIL.jpg" width="230" alt="Basile, the mayor"><br><sub>Basile, the mayor</sub><br></td><td valign="top"><b>3.</b> Go back to Basile.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOCOMIT.jpg" width="230" alt="Hippolyte, of the support committee"><br><sub>Hippolyte, of the support committee</sub><br></td><td valign="top"><b>3.</b> A support committee has followed you, with tools. Tell them who fixes their pump, if you know, or try Doctor, Speech, or a fight. If you let them through, ghouls die.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOBASIL.jpg" width="230" alt="Basile, the mayor"><br><sub>Basile, the mayor</sub><br></td><td valign="top"><b>4.</b> Go back to Basile.</td></tr>
 </table>
 
 | How to finish | What you get |
 |---|---|
-| Talk Hubert into a pump strike: “The whole valley's signing a petition to have you thrown out.” | 300 + 900 XP, karma +20 |
-| Bring back the ghouls' answer | 200 + 600 XP, karma +15 |
-| Take $200 and lie to Basile | 300 XP, karma -20 |
+| Talk Hubert into a pump strike: “The whole valley's signing a petition to have you thrown out.” | 230 + 680 XP, karma +20 |
+| Bring back the ghouls' answer | 150 + 450 XP, karma +15 |
+| Take $200 and lie to Basile | 230 XP, karma -20 |
 
 [Back to top](#nine-hundred)
 
@@ -48,7 +49,7 @@ The town of the ghouls. Basile's petition points to it, among other things.
 
 | How to finish | What you get |
 |---|---|
-| The truth is out | $100, a tool kit, 700 XP, karma +10 |
+| The truth is out | $100, a tool kit, 530 XP, karma +10 |
 
 [Back to top](#nine-hundred)
 
@@ -66,8 +67,8 @@ The town of the ghouls. Basile's petition points to it, among other things.
 
 | How to finish | What you get |
 |---|---|
-| The letter, the hat that was kept, or a kind lie | 400 XP, karma +15 |
-| Vasseur's truth | 400 XP |
+| The letter, the hat that was kept, or a kind lie | 300 XP, karma +15 |
+| Vasseur's truth | 300 XP |
 
 [Back to top](#nine-hundred)
 
@@ -80,15 +81,16 @@ The town of the ghouls. Basile's petition points to it, among other things.
 <table>
 <tr><td width="250" valign="top"><img src="../images/BODOLOR.jpg" width="230" alt="Dolores, mayor of Nine Hundred"><br><sub>Dolores, mayor of Nine Hundred</sub><br></td><td valign="top"><b>1.</b> “And if some room opened up in that Vault?”</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BOMOISE.jpg" width="230" alt="Moses, of Harmony"><br><sub>Moses, of Harmony</sub><br><img src="../images/BOVASSE.jpg" width="230" alt="Overseer Vasseur"><br><sub>Overseer Vasseur</sub><br></td><td valign="top"><b>2.</b> <b>Moses</b>, in Harmony, has sixty-one empty beds. <b>Vasseur</b> can also honor the receipts.</td></tr>
-<tr><td width="250" valign="top"><img src="../images/BODOLOR.jpg" width="230" alt="Dolores, mayor of Nine Hundred"><br><sub>Dolores, mayor of Nine Hundred</sub><br></td><td valign="top"><b>3.</b> Go back to Dolores.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOMOISE.jpg" width="230" alt="Moses, of Harmony"><br><sub>Moses, of Harmony</sub><br></td><td valign="top"><b>3.</b> Radscorpions have moved into the last houses. Kill them, or smoke them out with Moses (Outdoorsman).</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BODOLOR.jpg" width="230" alt="Dolores, mayor of Nine Hundred"><br><sub>Dolores, mayor of Nine Hundred</sub><br></td><td valign="top"><b>4.</b> Go back to Dolores.</td></tr>
 </table>
 
 | How to finish | What you get |
 |---|---|
-| “I've found you sixty-one beds, in Harmony.” | 1100 + 300 XP, karma +35; the ghouls really do move |
-| Through Vasseur | 900 XP, karma +15 |
-| The Vault is open: let them in | 900 XP, karma +25 |
-| Sell them the Vault a second time | $600, 500 XP, karma -30 |
+| “I've found you sixty-one beds, in Harmony.” | 830 + 230 XP, karma +35; the ghouls really do move |
+| Through Vasseur | 680 XP, karma +15 |
+| The Vault is open: let them in | 680 XP, karma +25 |
+| Sell them the Vault a second time | $600, 380 XP, karma -30 |
 
 [Back to top](#nine-hundred)
 
@@ -106,9 +108,9 @@ The town of the ghouls. Basile's petition points to it, among other things.
 
 | How to finish | What you get |
 |---|---|
-| The mayor's ribbon | 600 + 200 XP, karma +10 |
-| Auguste's stamp | 500 XP |
-| Talk them into staying together (Speech) | 300 XP |
-| “Officially, you both died in 2077. So your marriage is over.” | 300 XP |
+| The mayor's ribbon | 450 + 150 XP, karma +10 |
+| Auguste's stamp | 380 XP |
+| Talk them into staying together (Speech) | 230 XP |
+| “Officially, you both died in 2077. So your marriage is over.” | 230 XP |
 
 [Back to top](#nine-hundred)

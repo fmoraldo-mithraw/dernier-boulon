@@ -23,7 +23,7 @@
 ~ faux_ok/faux_vu 14 -25 {&SIDONI=1; &SIDFAU=1} Les trois reçus sont signés. [Lui donner ceux de Célestin.] | The three receipts are signed. [Give her Célestin's.]
 - depart {&SIDONI=2; m6=0} Qu'est-ce qui vous retient encore ici ? | What's still keeping you here?
 - rompu {&SIDONI=2; m6=1; &SIDONI:=3} Votre capitaine et moi, on se tire dessus. Vous êtes toujours sous contrat ? | Your captain and I are shooting at each other. Are you still under contract?
-- avec {&SIDONI=3; room; &SIDONI:=4; xp 500; join} Alors venez avec moi. | Then come with me.
+- avec {&SIDONI=3; room; &SIDONI:=4; xp 380; join} Alors venez avec moi. | Then come with me.
 - complet {&SIDONI=3; room=0} J'ai déjà trop de monde avec moi. | I already have too many people with me.
 - . {} Je vous laisse écrire. | I'll let you write.
 = morts
@@ -52,14 +52,14 @@
 "C'est exact." Elle ne lève pas les yeux. "Les autres camps de la région font la même chose que nous, mais sans les papiers. Je ne dis pas que c'est mieux. Je dis que le jour où quelqu'un voudra savoir, il saura à qui s'adresser." | "That's right." She doesn't look up. "The other camps around here do the same thing we do, only without the paperwork. I'm not saying it's better. I'm saying that the day somebody wants to know, they'll know who to ask."
 - morts {&SIDONI=0; iq 0} Et ils ont tous leur reçu, vos morts ? | And do they all have their receipt, your dead?
 - retour {iq 0} [Regarder la pile. Elle est haute.] | [Look at the pile. It's a tall one.]
-= jambe {give %JAMBE 1; xp 100}
+= jambe {give %JAMBE 1; xp 80}
 "L'autre jambe ? Nous l'avons, naturellement. On garde tout pendant sept ans, au cas où il y aurait une réclamation." Elle ouvre une caisse, elle lit trois étiquettes, et elle te tend une botte d'homme. Elle est bien plus lourde qu'une botte. "Dites-lui de ne pas regarder dedans. Ou qu'elle regarde, mais assise." | "The other leg? We have it, naturally. We keep everything for seven years, in case there's a complaint." She opens a crate, reads three labels, and hands you a man's boot. It's a good deal heavier than a boot. "Tell her not to look inside. Or let her look, but sitting down."
 - retour {iq 0} [La prendre du bout des doigts.] | [Take it with your fingertips.]
-= rendre {take %RECUS 1; &SIDONI:=2; &SIDFAU:=0; xp 900; karma 10; rep PE 5}
+= rendre {take %RECUS 1; &SIDONI:=2; &SIDFAU:=0; xp 680; karma 10; rep PE 5}
 Elle pose les trois feuilles côte à côte, et elle suit chaque signature avec le doigt. "Honoré. Gustave. Et celui-là s'appelait Fernand." Elle écrit le nom dans la case vide. Puis elle ferme le registre tout doucement, comme la porte d'une chambre où quelqu'un vient de s'endormir. "Merci. Je n'avais jamais eu à dire ce mot-là. J'espère que je le prononce bien." | She lays the three sheets side by side and follows each signature with her finger. "Honoré. Gustave. And this one was called Fernand." She writes the name in the empty box. Then she closes the register very gently, like the door of a room where somebody has just fallen asleep. "Thank you. I've never had to say that word before. I hope I'm pronouncing it right."
 - depart {m6=0} Et maintenant, vous partez ? | And now, are you leaving?
 - retour {iq 0} Vous le prononcez très bien. | You're pronouncing it just fine.
-= faux_ok {take %RECUS 1; &SIDONI:=2; xp 300; karma -10}
+= faux_ok {take %RECUS 1; &SIDONI:=2; xp 230; karma -10}
 Elle lit la première, puis la deuxième. A la troisième, elle s'arrête. "La veuve fait de belles majuscules, pour quelqu'un qui pleure." Elle attend, et toi aussi. Puis elle range les trois feuilles. "Bon. C'est signé, c'est signé." | She reads the first one, then the second. At the third, she stops. "The widow makes lovely capital letters, for somebody who's crying." She waits, and so do you. Then she puts the three sheets away. "All right. Signed is signed."
 - depart {m6=0} Vous êtes libre, alors ? | So you're free, then?
 - retour {iq 0} [Ne pas respirer trop fort.] | [Don't breathe too loudly.]
@@ -73,7 +73,7 @@ Elle lit la première, puis la deuxième. A la troisième, elle s'arrête. "La v
 - retour {iq 0} J'ai encore une question. | I have another question.
 = rompu
 Une balle passe au-dessus du bureau. Elle attend, puis elle ouvre le contrat à la dernière page. "Rupture du fait d'un tiers, sans préavis. L'armure est à moi, dans ce cas-là." Elle a presque l'air contente. "Il faudra quand même que j'écrive tous leurs reçus. Combien vous en avez fait, exactement ?" | A bullet goes by over the desk. She waits, then she opens the contract to the last page. "Termination by a third party, without notice. In that case the armor's mine." She almost looks pleased. "I'll still have to write all their receipts, though. How many of them did you do, exactly?"
-- avec {room; &SIDONI:=4; xp 500; join} Vous compterez en route. Venez. | You can count on the way. Come on.
+- avec {room; &SIDONI:=4; xp 380; join} Vous compterez en route. Venez. | You can count on the way. Come on.
 - . {iq 0} Finissez vos papiers. Je reviens. | Finish your paperwork. I'll be back.
 = complet
 "Je comprends. Prévenez-moi quand une place se libère. D'habitude, avec les gens comme vous, ça ne traîne pas, et j'apporterai le reçu." | "I understand. Let me know when a spot opens up. With people like you it usually doesn't take long, and I'll bring the receipt."
@@ -202,7 +202,7 @@ Il le lit, il le tamponne, il le range dans le vide avec beaucoup de soin, et le
 = repare_non
 Le câble te saute des mains, et le bras au tampon s'abat à deux doigts de ta tête. Tu as "RECU" imprimé sur l'épaule. | The cable jumps out of your hands, and the arm with the stamp comes down an inch from your head. You have "RECEIVED" printed on your shoulder.
 - . {iq 0} [Aller souffler un peu.] | [Go and catch your breath.]
-= repare {&CLASSE:=1; xp 600}
+= repare {&CLASSE:=1; xp 450}
 Quelque chose claque, et le bras retombe. Dans le bocal, le cerveau se tourne vers toi, si on peut dire. "Merci. J'étais au même dossier depuis cinquante-deux ans, et je commençais à m'y attacher." Il regarde les lits renversés, les rochers, les papiers. "Est-ce que la femme de ménage est passée ?" | Something snaps, and the arm drops. In its jar, the brain turns toward you, so to speak. "Thank you. I'd been on the same file for fifty-two years, and I was getting attached to it." He looks at the overturned beds, the rocks, the papers. "Has the cleaning lady been by?"
 - retour {} Pas récemment. | Not recently.
 - viens {} Il n'y a plus personne, ici. Venez avec moi. | There's nobody left here. Come with me.
@@ -217,7 +217,7 @@ Quelque chose claque, et le bras retombe. Dans le bocal, le cerveau se tourne ve
 - siege {&CLASSE=2; x(&FINALE >= 1 or &DESMOR == 1)} Le siège ne répondra plus. J'en reviens. | Headquarters won't be answering anymore. I've just come from there.
 ~ voix/voix_non 14 -40 {&CLASSE=2} [Prendre une voix de directeur.] Ici le siège. Unité neuf, vous pouvez partir. | [Put on an executive's voice.] This is headquarters. Unit nine, you may go.
 ~ purge/purge_non 12 -30 {&CLASSE=2} [Ouvrir le bocal, et mettre la durée de conservation à zéro.] | [Open the jar, and set the retention period to zero.]
-- avec {&CLASSE=3; room; &CLASSE:=4; xp 500; join} Alors en route, Classeur. | Then let's go, Nine.
+- avec {&CLASSE=3; room; &CLASSE:=4; xp 380; join} Alors en route, Classeur. | Then let's go, Nine.
 - complet {&CLASSE=3; room=0} J'ai déjà trop de monde avec moi. | I already have too many people with me.
 - qui {} Vous étiez quelqu'un, avant ? | Were you somebody, before?
 - abri {} Que s'est-il passé, dans cet abri ? | What happened in this Vault?
@@ -230,24 +230,24 @@ Quelque chose claque, et le bras retombe. Dans le bocal, le cerveau se tourne ve
 "Alors tout est en règle. Demandez-lui de signer, avec la date et le motif. S'il ne sait pas quoi mettre au motif, qu'il mette 'fatigue'. Personne ne l'a jamais accordé, mais tout le monde l'a toujours compris." | "Then everything's in order. Ask him to sign, with the date and the reason. If he doesn't know what to put for the reason, have him put 'fatigue.' Nobody has ever granted it, but everybody has always understood it."
 - . {iq 0} Je remonte le voir. | I'll go up and see him.
 - retour {iq 0} J'ai encore une question. | I have another question.
-= ordre {take %RELEVE 1; &CLASSE:=3; xp 900; karma 10}
+= ordre {take %RELEVE 1; &CLASSE:=3; xp 680; karma 10}
 Il prend la feuille, il la lit, et il ne la classe pas. Il la garde, à plat, contre le bocal. "Motif : fatigue. C'est très bien écrit." Il tamponne le vide une dernière fois, par politesse. "Il a une belle signature, ce jeune Delmas. Quel âge a-t-il ?" | He takes the sheet, reads it, and doesn't file it. He keeps it, flat against the jar. "Reason: fatigue. That's very well put." He stamps the empty air one last time, to be polite. "He has a fine signature, that young Delmas. How old is he?"
-- avec {room; &CLASSE:=4; xp 500; join} Il est à la retraite depuis longtemps, je crois. Venez. | I think he should have retired long ago. Come on.
+- avec {room; &CLASSE:=4; xp 380; join} Il est à la retraite depuis longtemps, je crois. Venez. | I think he should have retired long ago. Come on.
 - retour {iq 0} Assez pour savoir ce que c'est que la fatigue. | Old enough to know what fatigue is.
-= siege {&CLASSE:=3; xp 700}
+= siege {&CLASSE:=3; xp 530}
 "Ah. Ils ont donc répondu." Tu n'as pas dit ça. Il a déjà pris un formulaire neuf, et il écrit, en s'appliquant : "Réponse reçue. Contenu : néant." Il a l'air soulagé. "J'avais tellement peur qu'ils demandent des corrections." | "Ah. So they've answered." That's not what you said. He's already taken a new form, and he's writing, taking his time over it: "Answer received. Contents: none." He looks relieved. "I was so afraid they'd ask for corrections."
-- avec {room; &CLASSE:=4; xp 500; join} Aucune correction. Venez. | No corrections. Come on.
+- avec {room; &CLASSE:=4; xp 380; join} Aucune correction. Venez. | No corrections. Come on.
 - retour {iq 0} [Ne rien ajouter.] | [Add nothing.]
-= voix {&CLASSE:=3; xp 900; karma -5}
+= voix {&CLASSE:=3; xp 680; karma -5}
 Il se redresse d'un coup, autant qu'une chenille le permet. "Bien, monsieur le directeur. Est-ce que mes rapports vous ont plu ?" Il y a une vraie question, là-dedans, et elle a un siècle et demi. | He snaps to attention, as far as a tread allows. "Very good, sir. Did you like my reports, sir?" There's a real question in there, and it's a century and a half old.
 - retour {karma 5; iq 0} Beaucoup. Surtout les vôtres. | Very much. Yours most of all.
 - retour {iq 0} Rompez. | Dismissed.
 = voix_non
 "Monsieur le directeur parle à travers un haut-parleur, d'ordinaire. Et il ne dit jamais 'vous pouvez'." Il te tend un formulaire. "Usurpation de fonction. Signez en bas. Je le garderai pour moi, vous avez été gentil<^le> avec ma chenille." | "The director usually speaks through a loudspeaker. And he never says 'you may.'" He hands you a form. "Impersonating an officer. Sign at the bottom. I'll keep it to myself, you were kind to my tread."
 - . {iq 0} [Signer.] | [Sign.]
-= purge {&CLASSE:=3; &CLAPUR:=1; xp 700; karma -10}
+= purge {&CLASSE:=3; &CLAPUR:=1; xp 530; karma -10}
 Tu tournes la molette jusqu'au zéro. Le cerveau a un petit mouvement, comme quelqu'un qui s'endort en marchant. "Bonjour", dit-il. "Il y a beaucoup de papiers, ici. C'est à quelqu'un ?" | You turn the dial down to zero. The brain gives a little start, like somebody falling asleep on his feet. "Hello," he says. "There are a lot of papers here. Do they belong to anybody?"
-- avec {room; &CLASSE:=4; xp 500; join} Non. A personne. Venez. | No. Nobody. Come on.
+- avec {room; &CLASSE:=4; xp 380; join} Non. A personne. Venez. | No. Nobody. Come on.
 - retour {iq 0} [Refermer le bocal.] | [Close the jar.]
 = purge_non
 Le bocal te résiste, et tu reçois une décharge. "Je préférerais que vous frappiez avant d'entrer", dit-il, très poliment. | The jar won't give, and you get a shock. "I'd rather you knocked before coming in," he says, very politely.
@@ -371,7 +371,7 @@ Il roule jusqu'à la porte, il s'arrête, il revient redresser un papier, et il 
 - examen {&BLANDI<2; x(has_skill(dude_obj, 7) > 120)} [L'examiner, sans rien lui demander.] | [Examine her, without asking her anything.]
 - savoir {&BLANDI<2; x(has_skill(dude_obj, 12) > 120)} [Lui expliquer comment une boîte peut être plus grande à l'intérieur.] | [Explain to her how a box can be bigger on the inside.]
 - epreuve {&BLANDI<2; x(has_skill(dude_obj, 7) <= 120 and has_skill(dude_obj, 12) <= 120)} C'est moi, le Docteur. Vous pouvez me suivre. | I'm the Doctor. You can come with me.
-- avec {&BLANDI=2; room; &BLANDI:=4; xp 500; join} On part tout de suite. | We're leaving right now.
+- avec {&BLANDI=2; room; &BLANDI:=4; xp 380; join} On part tout de suite. | We're leaving right now.
 - complet {&BLANDI=2; room=0} Il n'y a plus de place avec moi, pour l'instant. | There's no room left with me, for the moment.
 - pas_moi {&BLANDI<2} Je ne suis pas le Docteur. | I'm not the Doctor.
 - attendre {} Et s'il ne revenait pas ? | What if he didn't come back?
@@ -381,17 +381,17 @@ Il roule jusqu'à la porte, il s'arrête, il revient redresser un papier, et il 
 "C'est vrai ?" Elle ferme les yeux, et elle tend le bras. "Alors dites-moi ce que j'ai. Ou dites-moi comment elle marche, la Cabine. Le Docteur le saurait, les deux même." Tu lui trouves le pouls, tu le perds, et tu parles un moment d'électricité. Elle rouvre les yeux. Elle n'est pas fâchée. "Non. Ce n'est pas vous. Mais ça pourrait le devenir. Il vous manque seulement des livres." | "Really?" She closes her eyes and holds out her arm. "Then tell me what's wrong with me. Or tell me how it works, the Box. The Doctor would know. He'd know both." You find her pulse, you lose it, and you talk about electricity for a while. She opens her eyes again. She isn't angry. "No. It isn't you. But you could turn into him. All you're missing is some books."
 - . {iq 0} Je reviens quand je les aurai lus. | I'll be back when I've read them.
 - retour {iq 0} Et vous, qu'est-ce que vous avez, au juste ? | And what is wrong with you, exactly?
-= examen {&BLANDI:=2; xp 800; karma 5}
+= examen {&BLANDI:=2; xp 600; karma 5}
 Tu poses l'oreille contre son dos. Un battement, un deuxième juste après, plus faible, puis un silence trop long. Son coeur bat à contretemps depuis qu'elle est née. "Vous montez les escaliers en deux fois. La nuit, vous dormez assise. Et vous n'en avez parlé à personne, pour ne pas qu'on vous laisse ici." Elle ne rit plus du tout. "J'en ai deux, alors ?" demande-t-elle tout bas. "Comme vous ?" | You put your ear to her back. One beat, a second one right after it, fainter, and then a silence that lasts too long. Her heart has been beating out of time since she was born. "You take the stairs in two goes. At night you sleep sitting up. And you haven't told anybody, so they wouldn't leave you behind." She isn't laughing anymore. "So I have two of them?" she asks, very quietly. "Like you?"
 - coeur {} Non. Vous en avez un seul, et il travaille pour deux. | No. You have just the one, and it's working for two.
 - coeur {} Quelque chose comme ça. Je vais vous apprendre à l'économiser. | Something like that. I'll teach you how to go easy on it.
 = coeur
 Elle garde la main à l'endroit où tu as écouté. "Alors il vaut mieux qu'on parte vite", dit-elle. "Et qu'on ne coure que quand c'est nécessaire." | She keeps her hand on the spot where you listened. "Then we'd better leave soon," she says. "And only run when it's necessary."
-- avec {room; &BLANDI:=4; xp 500; join} C'est souvent nécessaire. Venez. | It's often necessary. Come on.
+- avec {room; &BLANDI:=4; xp 380; join} C'est souvent nécessaire. Venez. | It's often necessary. Come on.
 - . {iq 0} Reposez-vous. Je reviens vous chercher. | Get some rest. I'll come back for you.
-= savoir {&BLANDI:=2; xp 800; karma 5}
+= savoir {&BLANDI:=2; xp 600; karma 5}
 Tu prends une boîte d'allumettes et un grand carton, et tu les mets l'une à côté de l'autre. "Lequel est le plus grand ?" Elle montre le carton. Tu l'emportes à vingt pas, tu lui mets la boîte d'allumettes sous le nez, et tu demandes : "Et maintenant ?" Elle regarde, et elle reste longtemps la bouche ouverte. "Il suffit de le garder loin, à l'intérieur de quelque chose de près", dit-elle. Personne, ici, n'avait jamais essayé de comprendre. | You take a matchbox and a big cardboard box, and you set them side by side. "Which one is bigger?" She points at the cardboard. You carry it twenty paces away, hold the matchbox up to her nose, and ask: "And now?" She looks, and for a long time her mouth stays open. "You just have to keep it far away, inside something close," she says. Nobody here had ever tried to understand it.
-- avec {room; &BLANDI:=4; xp 500; join} Vous apprenez vite. Venez. | You learn fast. Come on.
+- avec {room; &BLANDI:=4; xp 380; join} Vous apprenez vite. Venez. | You learn fast. Come on.
 - . {iq 0} Gardez les allumettes. Je reviens. | Keep the matches. I'll be back.
 = pas_moi
 "C'est exactement ce qu'il dirait." Elle te regarde de plus près, avec méfiance, et avec beaucoup d'espoir. "Et s'il ne l'était pas, il dirait qu'il l'est. Vous voyez, c'est compliqué. Il faudrait que vous sachiez soigner, ou que vous sachiez tout expliquer. Là, je serais sûre." | "That's exactly what he'd say." She takes a closer look at you, with suspicion, and with a great deal of hope. "And if he weren't, he'd say he was. You see, it's complicated. You'd have to know how to heal people, or how to explain everything. Then I'd be sure."
@@ -421,7 +421,7 @@ Elle fait trois pas, elle se retourne vers la Cabine, et elle lui fait un petit 
 - suit {barter} Montrez-moi ce que vous portez. | Show me what you're carrying.
 - soin {x(get_critter_stat(self_obj, 35) < get_critter_stat(self_obj, 7)); i40>=1; take 40 1; healher} [Lui donner un stimpak.] | [Give her a stimpak.]
 - . {} Rien. En route. | Nothing. Let's go.
-= verite {&BLAVRA:=1; xp 800; karma 15}
+= verite {&BLAVRA:=1; xp 600; karma 15}
 "Je sais." Elle ne s'arrête même pas de marcher. "Je l'ai su le deuxième jour, quand vous avez eu peur. Lui, il n'a jamais peur, c'est dans les textes." Elle te laisse la rattraper. "Il avait promis de revenir. Vous, vous n'aviez rien promis à personne, et c'est vous qui êtes <venu^venue>. J'ai fait mon choix, vous savez. Mes chaussures étaient déjà mises." | "I know." She doesn't even stop walking. "I knew it on the second day, when you got scared. He's never scared, it's in the texts." She lets you catch up. "He promised he'd come back. You never promised anybody anything, and you're the one who came. I made my choice, you know. I already had my shoes on."
 - suit {iq 0} [Ne rien trouver à répondre.] | [Find nothing to say.]
 - suit {iq 0} Merci, Blandine. | Thank you, Blandine.

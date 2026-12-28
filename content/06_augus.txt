@@ -19,6 +19,13 @@ Vous voyez, je n'ai pas bougé depuis la dernière fois. A mon âge, on appelle 
 ? {&RECLAM=2} Vous m'avez emprunté mon tampon, et il a servi onze mille quatre cents fois en un après-midi. Le caoutchouc est usé jusqu'au bois ! J'ai voulu déposer une réclamation contre vous, dans les règles, mais il paraît que le guichet est fermé. | You borrowed my stamp, and it was used eleven thousand four hundred times in one afternoon. The rubber is worn down to the wood! I wanted to file a complaint against you, in due form, but I'm told the window is closed.
 ? {$LITS=5} Soixante goules m'ont remis leur formulaire d'admission, et je n'y ai pas trouvé une seule faute. Quand je leur ai fait des compliments, on m'a expliqué qu'elles avaient commencé à le remplir en 2077, dans la file d'attente. | Sixty ghouls handed me their admission forms, and I couldn't find a single mistake. When I complimented them, I was told they'd started filling them in back in 2077, while waiting in line.
 % Vous vouliez autre chose ? Prenez tout votre temps. Il ne m'en reste plus beaucoup, mais je n'en fais rien, alors autant vous le prêter. | Did you want something else? Take all the time you like. I don't have much left, but I'm not using it, so I may as well lend it to you.
+= ordre
+Un ordre du quartier général, pour des gens qui obéissent ? Il choisit une plume, il en essaie une autre. "Il ne faut rien leur demander d'utile, ils se douteraient de quelque chose." Il écrit, il souffle dessus, et il te le lit : "Ordre 1. Compter les rivets de la porte. Ne pas rendre compte du résultat." | An order from headquarters, for people who obey? He picks out a pen, then tries another. "You mustn't ask them for anything useful, they'd suspect something." He writes, blows on it, and reads it to you: "Order 1. Count the rivets in the door. Do not report the result."
+- ordre2 {} C'est parfait. Et terrible. | It's perfect. And terrible.
+- ordre2 {} Vous avez déjà fait ça ? | Have you done this before?
+= ordre2 {&SITEOR:=1; xp 200}
+Il tamponne, puis il garde le tampon en l'air. "En cinquante ans, je n'ai jamais reçu un ordre aussi clair que celui-là. Je me demande depuis combien de temps je compte des rivets." Il te tend la feuille. | He stamps it, then holds the stamp in the air. "In fifty years I've never received an order as clear as this one. I wonder how long I've been counting rivets." He hands you the page.
+- . {iq 0} N'y pensez plus, Auguste. | Don't think about it, Auguste.
 + accueil,retour
 - delmas {&DELMAS=1; &FINALE>=1; &AUGDEL=0} J'ai lu une note, en bas. Signée E. Delmas, archiviste en chef. | I read a note, down there. Signed E. Delmas, head archivist.
 - enveloppe {&ECFINA=1; &FINALE=0; &COLIS=0} Le siège a répondu. J'ai reçu une enveloppe. | Headquarters has answered. I got an envelope.
@@ -26,7 +33,7 @@ Vous voyez, je n'ai pas bougé depuis la dernière fois. A mon âge, on appelle 
 - insp_lire {&INSPEC=1} Relisez-moi ce que doit savoir un inspecteur. | Read me again what an inspector has to know.
 - insp_bilan {&INSPEC=1; &INSPAU=1; &INSBRU=1; &INSCOR=1} L'inspection est terminée. | The inspection is over.
 - insp_rate {&INSPEC=1; &INSERR>=2} Je crois qu'on m'a reconnu<^e>. | I think they saw through me.
-- tampons {x((global_var($IRIS) == 1 and &PARENT == 1) or (&ACCRE == 1 and &LETTRE == 0 and &ORDREC >= 1) or (&SUTAMP == 1 and &RECLAM == 1 and &TAMPON == 0) or global_var($DIVORCE) == 1)} Vous avez bien un tampon officiel, ici ? | You do have an official stamp here, don't you?
+- tampons {x((global_var($IRIS) == 1 and &PARENT == 1) or (&ACCRE == 1 and &LETTRE == 0 and &ORDREC >= 1) or (&SUTAMP == 1 and &RECLAM == 1 and &TAMPON == 0) or global_var($DIVORCE) == 1 or (global_var($PLAN) == 3 and global_var($BOS) == 1 and &SITEOR == 0))} Vous avez bien un tampon officiel, ici ? | You do have an official stamp here, don't you?
 + accueil
 - comite {} Il y a un comité d'éthique, dans cet abri ? | There's an ethics committee in this Vault?
 + retour
@@ -38,7 +45,7 @@ Vous voyez, je n'ai pas bougé depuis la dernière fois. A mon âge, on appelle 
 - rappel {$LOG=1} Où se trouve Bonne-Entente, déjà ? | Where is Harmony, again?
 - cle {$DOSSIER=1; i%CLE=0; i%DOSSIER=0} Il paraît que vous avez la clé de l'armoire des archives. | I hear you have the key to the cabinet in the archives.
 - iris {$IRIS>=1; $IRIS!=4; $IRIS!=7; &PARENT=0} Vous vous appelez Delmas. Vous êtes parent avec Iris ? | Your name's Delmas. Are you related to Iris?
-- nouvelles {$IRIS>=1; $IRIS!=7; &PARENT=1} Vous avez des nouvelles d'Iris ? | Have you had any news of Iris?
+- nouvelles {$IRIS>=1; $IRIS!=7; &PARENT=1; x(global_var($PLAN) != 3)} Vous avez des nouvelles d'Iris ? | Have you had any news of Iris?
 - iris_morte {$IRIS=7; fresh 23} J'ai une mauvaise nouvelle. Iris est morte. | I have bad news. Iris is dead.
 - audience {&ACCES=1; $PROG<11; x(not (global_var($PLAN) == 2 or global_var($BOS) == 3 or global_var($BOS) == 8 or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19 or map_var(4) >= 1))} Je voudrais une audience avec la dirigeante. | I'd like an audience with the Overseer.
 - . {} Portez-vous bien, Auguste. | Take care of yourself, Auguste.
@@ -63,7 +70,7 @@ Il retire son stylo de derrière son oreille et il le regarde comme s'il venait 
 C'est au sud de Dernier Boulon, je vous l'ai marqué sur la carte. Il me faudrait le journal de leur observateur. S'ils ont vraiment déménagé, vous trouverez des maisons vides. Sinon, cherchez des tombes, et j'espère de tout coeur que vous n'en trouverez pas. | It's south of Last Bolt, I marked it on your map. I'd need their observer's log. If they really did move away, you'll find empty houses. If not, look for graves, and I hope with all my heart that you don't find any.
 - retour {iq 0} Des maisons vides ou des tombes. C'est noté. | Empty houses or graves. Got it.
 - . {} J'y vais. | I'm on my way.
-= donne {take %LOG 1; $LOG:=3; xp 700; karma 20; rep AB 10; give %CLE 1}
+= donne {take %LOG 1; $LOG:=3; xp 530; karma 20; rep AB 10; give %CLE 1}
 Il lit longtemps, sans sauter une ligne. "On m'avait dit qu'ils déménageaient. Ils n'ont pas déménagé." Il pose ses lunettes. "Il y avait une autre case, vous savez, juste en dessous. Je ne l'ai jamais cochée." Il prend son vieux stylo et il la coche. "Le comité vote contre, à l'unanimité. Il était temps." Il te tend une petite clé. "Tenez, c'est celle de l'armoire de Vasseur, au niveau 3." | He reads for a long time, without skipping a line. "I was told they were moving away. They didn't move away." He puts down his glasses. "There was another box, you know, just below. I never checked it." He takes his old pen and checks it. "The Committee votes against, unanimously. It was about time." He holds out a small key. "Here, this one opens Vasseur's cabinet, on level 3."
 - retour {iq 0; $PROG<11} Je porterai votre vote à Vasseur. | I'll carry your vote to Vasseur.
 - retour {iq 0; karma 5} Vous ne pouviez pas savoir. | You couldn't have known.
@@ -74,7 +81,7 @@ La clé de l'armoire où Vasseur range ses dossiers ? Je l'ai, oui. Brandt est d
 ~ cle_ok/cle_non 14 10 {} Parce qu'un comité d'éthique devrait laisser lire les dossiers, au moins une fois. | Because an ethics committee ought to let somebody read the files, at least once.
 - cle_ok {i125>=1; take 125 1} J'ai mieux que des bonbons. J'ai une bouteille. | I have something better than candy. I have a bottle.
 - retour {} Oubliez ce que je viens de dire. | Forget what I just said.
-= cle_ok {give %CLE 1; once 3 100}
+= cle_ok {give %CLE 1; once 3 80}
 Voilà un argument ! Tenez, la voici. L'armoire est au niveau 3, dans la salle d'archives. Et si on vous surprend, dites que je suis sénile et que je ne sais plus à qui je donne mes clés. C'est ce que je réponds à tout le monde depuis des années, et ça marche très bien. | Now that's an argument! Here you are. The cabinet's on level 3, in the archive room. And if you get caught, say I'm senile and I don't remember who I give my keys to. It's what I've been telling everybody for years, and it works very well.
 - retour {iq 0} Merci, Auguste. | Thank you.
 - cle_senile {} Vous n'êtes pas sénile du tout. | You're not senile at all.
@@ -128,10 +135,10 @@ Depuis que j'ai voté contre, j'y ai pris goût. Le comité d'éthique siège ma
 - bilan_ok {$BILAN=1; i%RAPV>=1; i%RAPP>=1; take %RAPV 1; take %RAPP 1} Voilà les deux rapports qui vous manquaient. | Here are the two reports you were missing.
 - bilan_tard {$BILAN=2; i%BILAN>=1; $PROG>=12; take %BILAN 1; $BILAN:=5} Votre bilan n'a servi à rien. Je vous le rends. | Your findings were no use at all. You can have them back.
 - audience {&ACCES=1; $PROG<11; x(not (global_var($PLAN) == 2 or global_var($BOS) == 3 or global_var($BOS) == 8 or map_var(4) >= 1))} Je voudrais une audience avec la dirigeante. | I'd like an audience with the Overseer.
-- tampons {x((global_var($IRIS) == 1 and &PARENT == 1) or (&ACCRE == 1 and &LETTRE == 0 and &ORDREC >= 1) or (&SUTAMP == 1 and &RECLAM == 1 and &TAMPON == 0) or global_var($DIVORCE) == 1)} Vous avez toujours votre tampon officiel ? | Do you still have your official stamp?
+- tampons {x((global_var($IRIS) == 1 and &PARENT == 1) or (&ACCRE == 1 and &LETTRE == 0 and &ORDREC >= 1) or (&SUTAMP == 1 and &RECLAM == 1 and &TAMPON == 0) or global_var($DIVORCE) == 1 or (global_var($PLAN) == 3 and global_var($BOS) == 1 and &SITEOR == 0))} Vous avez toujours votre tampon officiel ? | Do you still have your official stamp?
 - cle {$DOSSIER=1; i%CLE=0; i%DOSSIER=0} J'aurais besoin de la clé de l'armoire des archives. | I need the key to the cabinet in the archives.
 - iris {$IRIS>=1; $IRIS!=4; $IRIS!=7; &PARENT=0} Vous vous appelez Delmas. Vous êtes parent avec Iris ? | Your name's Delmas. Are you related to Iris?
-- nouvelles {$IRIS>=1; $IRIS!=7; &PARENT=1} Vous avez des nouvelles d'Iris ? | Have you had any news of Iris?
+- nouvelles {$IRIS>=1; $IRIS!=7; &PARENT=1; x(global_var($PLAN) != 3)} Vous avez des nouvelles d'Iris ? | Have you had any news of Iris?
 - iris_morte {$IRIS=7; fresh 23} J'ai une mauvaise nouvelle. Iris est morte. | I have bad news. Iris is dead.
 - . {} Continuez comme ça, Auguste. | Keep it up, Auguste.
 = seul
@@ -139,7 +146,7 @@ Ces messieurs en armure ont tout emballé et tout étiqueté. Comme je dormais d
 - delmas {&DELMAS=1; &FINALE>=1; &AUGDEL=0} J'ai lu une note, en bas. Signée E. Delmas, archiviste en chef. | I read a note, down there. Signed E. Delmas, head archivist.
 - enveloppe {&ECFINA=1; &FINALE=0; &COLIS=0} Le siège a répondu. J'ai reçu une enveloppe. | Headquarters has answered. I got an envelope.
 - iris {$IRIS>=1; $IRIS!=4; $IRIS!=7; &PARENT=0} Vous vous appelez Delmas. Vous êtes parent avec Iris ? | Your name's Delmas. Are you related to Iris?
-- nouvelles {$IRIS>=1; $IRIS!=7; &PARENT=1} Vous avez des nouvelles d'Iris ? | Have you had any news of Iris?
+- nouvelles {$IRIS>=1; $IRIS!=7; &PARENT=1; x(global_var($PLAN) != 3)} Vous avez des nouvelles d'Iris ? | Have you had any news of Iris?
 - iris_morte {$IRIS=7; fresh 23} J'ai une mauvaise nouvelle. Iris est morte. | I have bad news. Iris is dead.
 - donne {i%LOG>=1; $LOG<3} J'ai trouvé le journal de l'observateur de Bonne-Entente. | I've found the observer's log from Harmony.
 - bilan_ok {$BILAN=1; i%RAPV>=1; i%RAPP>=1; take %RAPV 1; take %RAPP 1} Voilà les deux rapports qui vous manquaient. | Here are the two reports you were missing.
@@ -152,7 +159,7 @@ En tout, il y avait quatre sites, et j'ai signé quatre fois "aucun inconvénien
 C'est moi qui devais vérifier. Le règlement dit que le comité approuve l'expérience, puis qu'il contrôle que l'expérience a bien été approuvée. J'ai toujours trouvé que nous avions d'excellents résultats, sur ce point. | I was the one who was supposed to check. The rules say the Committee approves the experiment, then verifies that the experiment has indeed been approved. I always thought our results on that point were excellent.
 - retour {} Cette fois, on va vérifier pour de bon. | This time, we're going to check for real.
 - . {} Je pars chercher vos rapports. | I'm off to get your reports.
-= bilan_ok {give %BILAN 1; $BILAN:=2; xp 1200}
+= bilan_ok {give %BILAN 1; $BILAN:=2; xp 900}
 Il étale les cahiers. "A Dernier Boulon, on leur prend tout, et ils se volent entre eux. A Providence, on leur donne tout, et ils deviennent odieux. A Vis-à-Vis, on les divise, et ils se haïssent. Et à Bonne-Entente..." Il tourne la page, puis il revient en arrière. "C'était le groupe témoin. On ne leur faisait rien du tout, et ils étaient heureux." | He spreads out the notebooks. "In Last Bolt, they have everything taken from them, and they steal from one another. In Providence, they're given everything, and they turn hateful. In Loggerheads, they're divided, and they loathe each other. And in Harmony..." He turns the page, then goes back. "That was the control group. Nothing at all was done to them, and they were happy."
 - bilan2 {} Et c'est pour ça qu'on les a tués ? | And that's why they were killed?
 = bilan2
@@ -164,7 +171,7 @@ Les micros qu'ils avaient trouvés, c'était l'occasion. Mais pensez donc : si l
 D'après les archives, il y en a un autre, loin à l'est : c'est la Cité de l'Abri. A eux non plus, on n'a jamais rien fait. Ceux-là n'ont eu besoin de personne pour mal tourner. Ils ont mis leurs voisins au travail, et ils les appellent des domestiques. | According to the archives, there is another one, far to the east: Vault City. Nothing was ever done to them, either. Those people didn't need anybody's help to turn out badly. They put their neighbors to work, and they call them servants.
 - bilan3 {$PROG<12} Et notre bilan à nous, qu'est-ce qu'on en fait ? | And our findings? What do we do with them?
 - bilan_tard {$PROG>=12; take %BILAN 1; $BILAN:=5} Et maintenant, à quoi va-t-il servir ? | And what good is it now?
-= bilan_tard {xp 300}
+= bilan_tard {xp 230}
 Il ne peut plus servir à personne, maintenant que le programme est arrêté. Laissez-le-moi quand même. Je vais le poser sur ma table de nuit et j'en lirai une page chaque soir. Ca m'empêchera de dormir, mais à mon âge, on dort bien assez comme ça. | It can't be of use to anybody now that the Program has been shut down. Leave it with me all the same. I'll put it on my bedside table and read a page of it every night. It'll keep me awake, but at my age one sleeps quite enough as it is.
 ? {x(global_var($PROG) == 13 or global_var($PROG) == 18)} Plus à grand-chose, j'en ai peur : le programme continue sans que personne demande à le lire. Laissez-le-moi quand même. Je vais le poser sur ma table de nuit et j'en lirai une page chaque soir. Ca m'empêchera de dormir, mais à mon âge, on dort bien assez comme ça. | Not much, I'm afraid: the Program goes on, and nobody's asking to read it. Leave it with me all the same. I'll keep it by my bed and read a page every night. It'll stop me sleeping, but at my age one sleeps quite enough as it is.
 - retour {iq 0} Bonne lecture, Auguste. | Happy reading.
@@ -194,7 +201,7 @@ Pour cela, il faut remplir le formulaire 7-B : quarante cases, et une réponse s
 ~ aud_ok/aud_refus 14 -15 {&QUIZ=1} Il me la faut aujourd'hui. Cochez la case "urgent", il doit bien y en avoir une. | I need it today. Check the "urgent" box, there has to be one.
 ~ aud_ok/aud_rate 12 0 {&QUIZ=1} [Remplir toi-même les quarante cases.] | [Fill in all forty boxes yourself.]
 - . {} Je reviendrai plus tard. | I'll come back later.
-= aud_ok {&ACCES=1?2; xp 250; msg Ton badge ouvre maintenant le niveau 3.^Your badge now opens level 3.}
+= aud_ok {&ACCES=1?2; xp 190; msg Ton badge ouvre maintenant le niveau 3.^Your badge now opens level 3.}
 C'est exact. Il coche une case, donne un coup de tampon, puis coche la case qui dit que le tampon a été donné. "Votre audience est accordée, et votre badge ouvre maintenant le niveau 3. La dirigeante vous attend. Elle vous entend approcher depuis que vous êtes passé<^e> devant le puits du village, comme tout le monde." | Correct. He checks a box, stamps the page, then checks the box saying it has been stamped. "Your audience is granted, and your badge now opens level 3. The Overseer is expecting you. She's heard you coming ever since you walked past the village well, like everybody else."
 ? {&QUIZ=1} Il relit le formulaire de haut en bas, deux fois, et il donne un coup de tampon. "Je ne trouve rien à redire, et pourtant, j'ai cherché. Votre audience est accordée, et votre badge ouvre maintenant le niveau 3. La dirigeante vous attend. Elle vous entend approcher depuis que vous êtes passé<^e> devant le puits du village, comme tout le monde." | He reads the form from top to bottom, twice, and stamps it. "I can't find anything wrong with it, and I did look. Your audience is granted, and your badge now opens level 3. The Overseer is expecting you. She's heard you coming ever since you walked past the village well, like everybody else."
 - retour {iq 0} Merci, Auguste. | Thank you, Auguste.
@@ -213,9 +220,9 @@ Je regrette, mais je ne peux pas l'accepter en l'état. Case 9, vous avez répon
 - . {} Je repasserai quand je serai né<^e>. | I'll come back once I've been born.
 = tampon
 Pour les réclamations de Ghislaine ? Il sort le tampon de son étui, comme on sortirait un violon. "Il dit 'sans objection', c'est la seule chose qu'on lui ait apprise. Mais si vous grattez un peu le caoutchouc, il dira 'traité'. On peut lui faire dire n'importe quoi, vous savez. Il a fait la même carrière que moi." | For Ghislaine's complaints? He takes the stamp out of its case the way one takes out a violin. "It says 'no objection,' that's the only thing it was ever taught. But if you scrape the rubber a little, it will say 'handled.' You can make it say anything at all, you know. It's had the same career as me."
-- . {&TAMPON:=1; xp 100} Je vous le rendrai. | I'll give it back to you.
+- . {&TAMPON:=1; xp 80} Je vous le rendrai. | I'll give it back to you.
 - tampons2 {} Finalement, gardez-le. | On second thought, keep it.
-= mission {$IRIS:=2; xp 400; karma 10}
+= mission {$IRIS:=2; xp 300; karma 10}
 Il ouvre le registre, trouve la ligne et écrit sans trembler : "Chute dans l'escalier." "C'est ce que Brandt met toujours, et je sais imiter son écriture." Il souffle sur l'encre. "Quatre cents fois, j'ai coché une case et quelqu'un en a souffert. Celle-ci, c'est la première dont je suis content. Dites à Iris de ne pas venir me dire au revoir. Ou alors, qu'elle fasse vite." | He opens the register, finds the line and writes, without trembling: "Fell down the stairs." "That's what Brandt always puts, and I can imitate his handwriting." He blows on the ink. "Four hundred times I checked a box and somebody suffered for it. This is the first one I'm happy with. Tell Iris not to come and say goodbye to me. Or else, she should make it quick."
 - tampons2 {iq 0} Elle viendra, j'en suis sûr<^e>. | She'll come, I'm sure of it.
 - miss_adieu {iq 0} Vous n'avez pas envie de la voir une dernière fois ? | Don't you want to see her one last time?
@@ -226,7 +233,7 @@ J'en ai tellement envie que je serais capable de lui demander de rester, et elle
 - . {} [Le laisser avec son registre.] | [Leave him to his register.]
 = lettre
 Une lettre de la Confrérie ? Je n'ai jamais vu à quoi ressemble leur papier, mais je suppose que c'est du papier. Il écrit "sans objection" d'une belle écriture ronde, à l'encre bleue, puis il fait un sceau de cire avec son bouton de manchette. "Vos chevaliers, là, ils tiennent à ce que ce soit vrai, ou seulement à ce que ce soit signé ?" | A letter from the Brotherhood? I've never seen what their paper looks like, but I suppose it's paper. He writes "no objection" in a fine round hand, in blue ink, then makes a wax seal with his cufflink. "Those knights of yours, do they want it to be true, or only to be signed?"
-- tampons2 {iq 0; &LETTRE:=1; xp 200} Seulement à ce que ce soit signé, je crois. | Only to be signed, I think.
+- tampons2 {iq 0; &LETTRE:=1; xp 150} Seulement à ce que ce soit signé, je crois. | Only to be signed, I think.
 - tampons2 {iq 0} Gardez-la, finalement. C'est trop risqué. | Keep it after all. It's too risky.
 = avant
 J'étais amoureux d'une fille de la salle d'écoute. Elle suivait le canal de Dernier Boulon, et quand ils chantaient, là-haut, elle répétait la chanson pour moi, avec un petit temps de retard. Nous avons dansé comme ça, sur des gens qui n'en savaient rien. Un soir, elle s'est arrêtée. Elle m'a dit : "Ils ne chantent plus, il y a quelqu'un qui pleure." Et moi, je lui ai répondu : "Change de canal." | I was in love with a girl from the listening room. She followed the Last Bolt channel, and when they sang, up there, she would repeat the song to me, a little behind the beat. We danced like that, to people who knew nothing about it. One evening she stopped. She said to me: "They're not singing anymore, somebody's crying." And I told her: "Change the channel."
@@ -237,6 +244,7 @@ Bien sûr, il est là, dans son étui. Je le sors tous les dimanches, parce que 
 = tampons2
 Le tampon est encore humide. Il y a autre chose à tamponner ? | The stamp is still wet. Is there anything else to stamp?
 + tampons,tampons2
+- ordre {$PLAN=3; $BOS=1; &SITEOR=0} Pouvez-vous rédiger un ordre de la Confrérie ? Un ordre absurde. | Could you draw up a Brotherhood order? An absurd one.
 - mission {&PARENT=1; $IRIS=1} Votre petite-fille veut sortir, et il suffirait d'un tampon. | Your granddaughter wants to leave, and one stamp would do it.
 - lettre {&ACCRE=1; &LETTRE=0; &ORDREC>=1} Vous sauriez fabriquer une lettre du siège de la Confrérie ? | Would you know how to make up a letter from Brotherhood headquarters?
 - tampon {&SUTAMP=1; &RECLAM=1; &TAMPON=0} Vous me prêteriez votre tampon ? C'est pour Ghislaine. | Would you lend me your stamp? It's for Ghislaine.
@@ -257,7 +265,7 @@ J'aurais pu, oui. Il y a cinquante ans que je dis que c'est à cause des feuille
 - . {} Alors dormez mal, Auguste. Ca vous réussit. | Then sleep badly, Auguste. It suits you.
 + q1,q2
 - . {} Je m'en vais. | I'm leaving.
-= reacteur {&TECH:=1; xp 200}
+= reacteur {&TECH:=1; xp 150}
 "On m'a fait signer la circulaire : il est interdit de vous adresser la parole. J'ai signé, bien sûr, je signe tout." Il sort un formulaire du tiroir et il le remplit de mémoire. "Seulement, le comité d'éthique peut demander un arrêt technique du réacteur, pour inspection. En cent soixante ans, personne ne l'a jamais fait. Bruno ne vous parlera pas, mais il obéira au papier." | "They had me sign the memo: nobody is allowed to speak to you. I signed it, of course, I sign everything." He takes a form out of the drawer and fills it in from memory. "However, the Ethics Committee may request a technical shutdown of the reactor, for inspection. In a hundred and sixty years, nobody ever has. Bruno won't talk to you, but he'll obey the paper."
 - retour {} Vous risquez gros, Auguste. | You're taking a big risk, Auguste.
 - . {iq 0} Merci. Je ferai vite. | Thank you. I'll be quick.
@@ -283,20 +291,20 @@ Il sort un tampon neuf de sa boîte d'origine. "Il me faut votre conclusion. Con
 - insp_ok {&INSPEC:=3} Conforme. Changez vos ampoules. | Compliant. Change your light bulbs.
 - insp_dur {&INSPEC:=4} Trois postes sont inutiles. Je coche la case. | Three positions are redundant. I'm checking the box.
 - insp_vrai {&INSPEC:=5} Ecrivez que l'inspecteur n'est jamais venu, et que personne ne viendra. | Write that the inspector never came, and that nobody is coming.
-= insp_ok {xp 1500; rep AB 25}
+= insp_ok {xp 1130; rep AB 25}
 Il tamponne, il souffle sur l'encre, et on entend quelqu'un courir dans le couloir avec un escabeau. "Conforme... Le docteur Corbin sera soulagé. Il attendait cette signature pour prolonger tous ses protocoles. Ils sont renouvelés d'office jusqu'à la prochaine inspection, dans cent soixante-quatre ans." | He stamps it, blows on the ink, and somebody can be heard running down the corridor with a stepladder. "Compliant... Doctor Corbin will be relieved. He was waiting for this signature to extend all his protocols. They're renewed automatically until the next inspection, in a hundred and sixty-four years."
 - retour {iq 0} Vous auriez pu me le dire avant. | You could have told me before.
-= insp_dur {xp 1200; rep AB -10; karma -10}
+= insp_dur {xp 900; rep AB -10; karma -10}
 Il coche la case avec application. "Trois postes... Je vais chercher les noms. Ils auront une valise, une gourde, et une lettre de remerciement." Il hésite. "Ils ne sont jamais sortis, vous savez. Est-ce qu'il faut leur dire, pour le soleil ?" | He checks the box with great care. "Three positions... I'll go and find the names. They'll each get a suitcase, a canteen, and a letter of thanks." He hesitates. "They've never been outside, you know. Should somebody tell them about the sun?"
 - insp_soleil {} Dites-leur de sortir la nuit, et d'aller aux Rivets, là où ça sent la viande grillée. | Tell them to go out at night, and head for the Rivets, where it smells of grilled meat.
 - . {iq 0} C'est écrit dans le règlement ? | Is it in the regulations?
-= insp_soleil {&INSOLE:=1; karma 10; xp 300}
+= insp_soleil {&INSOLE:=1; karma 10; xp 230}
 "La nuit, les Rivets, la viande grillée." Il l'écrit trois fois, sur trois papiers, et il ajoute à la main, sous la lettre de remerciement : "Mettez un chapeau." C'est la première phrase utile que ce comité ait produite. | "At night, the Rivets, grilled meat." He writes it three times, on three pieces of paper, and adds by hand, under the letter of thanks: "Wear a hat." It's the first useful sentence this committee has ever produced.
 - retour {iq 0} Le comité a du coeur. | The committee has a heart.
-= insp_vrai {xp 1500; karma 10; rep AB 5}
+= insp_vrai {xp 1130; karma 10; rep AB 5}
 Il écrit la phrase, il la relit, et il reste longtemps la plume en l'air. "Personne ne viendra. Alors... on peut changer les ampoules nous-mêmes ?" Il se lève. Dans le couloir, tu l'entends arrêter les gens un par un pour le leur dire tout bas, comme on annonce une grossesse. | He writes the sentence, reads it over, and sits for a long time with his pen in the air. "Nobody is coming. So... we can change the light bulbs ourselves?" He gets up. In the corridor you can hear him stopping people one by one to tell them in a whisper, the way you announce a pregnancy.
 - . {iq 0} [Le laisser l'annoncer.] | [Let him break the news.]
-= delmas {&AUGDEL:=1; xp 500}
+= delmas {&AUGDEL:=1; xp 380}
 Il cherche ses lunettes, et elles sont sur son nez. "Eugène. Mon trisaïeul. On avait dit à son fils qu'il était en voyage, et qu'il écrirait. Son fils l'a dit au sien, et ainsi de suite, jusqu'à moi." Il ouvre un tiroir. Il y a une lettre dedans, très vieille, jamais envoyée, parce que personne ne savait quelle adresse mettre. "Il est arrivé quelque part ?" | He looks for his glasses, and they're on his nose. "Eugene. My great-great-grandfather. They told his son he was traveling, and that he would write. His son told his own, and so on, down to me." He opens a drawer. There's a letter in it, very old, never sent, because nobody knew what address to put. "Did he get anywhere?"
 - delmas_vrai {} Il est resté pour finir le courrier. Il lisait vos rapports en premier. | He stayed to finish the mail. He read your family's reports first.
 - delmas_faux {} Oui. Il a dit que le voyage s'était bien passé. [Mentir.] | Yes. He said it was a good trip. [Lie.]
@@ -321,7 +329,7 @@ Il relit la ligne trois fois, et il passe le doigt sur le cachet. "Cent soixante
 - reacteur {&BANAB=1; &TECH=0; $PROG<12} Plus personne ne me parle, dans cet abri. Il me faudrait le réacteur en veille. | Nobody in this Vault will talk to me anymore. I need the reactor on standby.
 + accueil,retour,apres,seul,seul19
 - neuf {&CLASSE=2; i%RELEVE=0} Sous cet abri, un robot attend qu'un archiviste signe sa relève. | Under this Vault, there's a robot waiting for an archivist to sign his relief order.
-= neuf {give %RELEVE 1; xp 200; rep AB 5}
+= neuf {give %RELEVE 1; xp 150; rep AB 5}
 "Une demande de relève ? De 2151 ?" Il ouvre le tiroir du bas, il écarte des bonbons, et il en sort une chemise grise. Elle est à la bonne date, et personne ne l'a jamais ouverte. "Mon grand-père avait écrit dessus : 'Rien ne presse.'" Il cherche un stylo, il signe, puis il hésite devant une case. "Le motif... Il n'y a que du règlement, dans la liste. Attendez." Il écrit un seul mot, en s'appliquant, et il le regarde sécher. "Je ne savais pas qu'on avait le droit de le mettre." | "A request for relief? From 2151?" He opens the bottom drawer, pushes some candy aside, and takes out a gray folder. It has the right date, and nobody has ever opened it. "My grandfather wrote on it: 'No hurry.'" He looks for a pen, signs, then hesitates over one of the boxes. "The reason... There's nothing on the list but regulations. Wait." He writes a single word, taking great care, and watches it dry. "I didn't know we were allowed to put that."
 - . {iq 0} [Lire le mot : "Fatigue."] | [Read the word: "Fatigue."]
 - . {iq 0; karma 5} Il y a un deuxième formulaire, dans la chemise. Il est pour vous. | There's a second form in the folder. It's for you.

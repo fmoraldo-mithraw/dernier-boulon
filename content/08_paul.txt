@@ -12,7 +12,7 @@ Vous venez pour le gris ? Il en reste, servez-vous. De toute façon, il en reste
 % Hein ? Attendez, il faut que je remue, sinon ça durcit. ... Voilà, allez-y, je vous écoute. | Hm? Hang on, I have to stir, otherwise it sets. ... There, go ahead, I'm listening.
 + accueil,retour
 - insp_plat {&INSPEC=1; &INSPAU=0; &INSERR<2} Inspection générale. Servez-moi le plat du jour. | General inspection. Serve me today's special.
-- contrat {$CUISINE=1; &LIVRAI=1; $CUISINE:=2; caps 250; xp 450} J'ai mieux que trois brochettes : quelqu'un qui en cuisine. | I've got better than three skewers: somebody who makes them.
+- contrat {$CUISINE=1; &LIVRAI=1; $CUISINE:=2; caps 250; xp 340} J'ai mieux que trois brochettes : quelqu'un qui en cuisine. | I've got better than three skewers: somebody who makes them.
 - demande {$CUISINE=0} Vous n'avez jamais servi de la vraie nourriture ? | You've never served any real food?
 - rappel {$CUISINE=1} Qu'est-ce que vous m'aviez commandé, déjà ? | What was it you ordered from me again?
 - livre {$CUISINE=1; $IGUA!=2; $IGUA!=3; $IGUA!=4; i81>=3; take 81 3} Voilà trois iguanes en brochette. Ils sont encore tièdes. | Here are three iguanas on a stick. They're still warm.
@@ -55,7 +55,7 @@ Elle dit : "Souhaitez-vous interrompre des travaux dont dépend l'avenir de tous
 Trois bêtes à pattes, grillées sur un bâton. Je crois que ça s'appelle des iguanes. Je vous en donne deux cents dollars. Et surtout, n'en parlez à personne : tout le monde voudrait goûter, et il faudrait que je fasse des prix. | Three animals with legs, grilled on a stick. I believe they're called iguanas. I'll give you two hundred dollars for them. And above all, don't tell anybody: everyone would want a taste, and I'd have to start giving discounts.
 - retour {iq 0} Trois bêtes à pattes, et pas un mot. | Three animals with legs, and not a word.
 - . {} J'y vais, avant qu'elles ne refroidissent. | I'm off, before they get cold.
-= livre {$CUISINE:=2; caps 200; xp 250}
+= livre {$CUISINE:=2; caps 200; xp 190}
 Oh, mais ça a une forme ! Regardez, il y a des pattes, et même une tête ! Je n'ai jamais cuisiné quelque chose qui avait une tête. Tenez, voilà vos deux cents dollars. Ce soir, je serai l'homme le plus important de tout l'abri. | Oh, it has a shape! Look, it's got legs, and even a head! I've never cooked anything that had a head. Here, take your two hundred dollars. Tonight I'll be the most important man in the whole Vault.
 - retour {iq 0} Bon appétit. | Enjoy your meal.
 - livre_tete {iq 0} La tête, on ne la mange pas, en général. | People don't eat the head, generally.
@@ -63,7 +63,7 @@ Oh, mais ça a une forme ! Regardez, il y a des pattes, et même une tête ! Je 
 Qui parle de la manger ? Il a déjà posé la première sur une soucoupe, face à la salle. "C'est pour qu'ils sachent que c'était quelqu'un. Le gris, depuis des années, ils me demandent si c'est de la peinture." | Who said anything about eating it? He has already set the first one on a saucer, facing the dining room. "It's so they'll know it was somebody. For years they've been asking me if the gray is paint."
 - retour {} Il vous regarde, maintenant. | He's looking at you now.
 - . {} Je vous laisse faire connaissance. | I'll let you two get acquainted.
-= raymond {$CUISINE:=3; caps 200; xp 400; karma -40; rep AB -50}
+= raymond {$CUISINE:=3; caps 200; xp 300; karma -40; rep AB -50}
 Il renifle les brochettes, puis il en goûte un morceau en fermant les yeux. "Ca a du caractère ! On sent que c'est une bête qui avait vécu, et qui avait eu des soucis. Ce devait être un vieux mâle, non ?" Il te compte deux cents dollars. "Vous croyez que vous pourrez m'en trouver d'autres ?" | He sniffs the skewers, then tastes a piece with his eyes closed. "This has character! You can tell the animal had lived, and had worries. It must have been an old male, right?" He counts out two hundred dollars. "Do you think you could find me more?"
 - retour {iq 0} Oh, ne vous en faites pas, il y en a toujours d'autres. | Oh, don't worry, there are always more.
 - . {} [Prendre l'argent et sortir avant le service.] | [Take the money and leave before dinner is served.]
@@ -78,7 +78,7 @@ Il s'est passé quelque chose de curieux : un client a trouvé un bouton de chem
 Il ôte sa toque, et il a l'air de comprendre. Puis il la remet. "Deux familles se battent pour en avoir, et la dirigeante en a repris." Il réfléchit longtemps. "Je ne peux pas continuer comme si de rien n'était. Dès demain, je double le prix. Comme ça, ils en mangeront moins souvent." | He takes off his hat, and he seems to understand. Then he puts it back on. "Two families are fighting over it, and the Overseer had seconds." He thinks for a long time. "I can't go on as if nothing had happened. As of tomorrow, I'm doubling the price. That way they'll eat it less often."
 - retour {iq 0} Votre conscience vous honore, Chef. | Your conscience does you credit, Chef.
 - . {} [Sortir sans regarder les assiettes.] | [Leave without looking at the plates.]
-= rat {$CUISINE:=2; caps 200; xp 350}
+= rat {$CUISINE:=2; caps 200; xp 260}
 De l'iguane des profondeurs ? Ah, c'est donc pour ça qu'il a une queue aussi longue ! C'est magnifique, je vais pouvoir le vendre beaucoup plus cher que l'autre. Voilà vos deux cents dollars. | Deep-cave iguana? Ah, so that's why it has such a long tail! It's magnificent, I'll be able to sell it for much more than the other kind. Here are your two hundred dollars.
 - retour {iq 0} C'est un produit très rare. | It's a very rare product.
 = rat_non
@@ -100,7 +100,7 @@ Ils sont vingt là-dedans, et ils ont le casque sur les oreilles depuis l'enfanc
 ~ salle/salle_non 14 0 {} Annoncez du rouge. Rien ne vous oblige à en servir. | Announce something red. Nothing says you have to serve any.
 - salle {c>=100; caps -100} Voilà cent dollars. Achetez de la couleur à Ferdinand. | Here's a hundred dollars. Buy some coloring from Ferdinand.
 - . {} Laissez-moi trouver une couleur. | Let me come up with a color.
-= salle {&SALLE=0?1; xp 200}
+= salle {&SALLE=0?1; xp 150}
 Il sonne et il crie : "Aujourd'hui, c'est rouge !" Il y a un silence, puis vingt chaises reculent en même temps, pour la première fois depuis des années. "Vous avez dix minutes", te souffle-t-il. "Après, ils auront goûté, et ils retourneront écouter les autres pour se consoler." | He rings and shouts: "Today, it's red!" There's a silence, then twenty chairs scrape back at the same time, for the first time in years. "You have ten minutes," he whispers. "After that they'll have tasted it, and they'll go back to listening to other people for consolation."
 - retour {iq 0} Dix minutes, ça suffira. | Ten minutes will do.
 - . {} [Filer vers la salle d'écoute.] | [Hurry to the listening room.]
@@ -125,7 +125,7 @@ Il laisse tomber sa louche. "L'ins... Le jour même ? Mais j'ai rien mis de côt
 - insp_bon {} [Goûter, et ne rien montrer.] C'est noté. | [Taste it, and show nothing.] Noted.
 - insp_mal {} Merci, c'est très gentil. | Thank you, that's very kind.
 - insp_mal {} Ca manque de sel. | It needs salt.
-= insp_bon {xp 200}
+= insp_bon {xp 150}
 "C'est noté", répète-t-il, blanc comme un linge. "Mon maître m'en avait parlé. Il disait : le jour où il viendra, il ne dira rien, et c'est comme ça que tu sauras." Il efface la petite fleur avec le doigt, au cas où elle ne serait pas réglementaire. | "Noted," he repeats, white as a sheet. "My master told me about it. He used to say: the day he comes, he won't say a word, and that's how you'll know." He rubs out the little flower with his finger, in case it's against regulations.
 - . {iq 0} [Sortir sans un mot.] | [Leave without a word.]
 = insp_mal {&INSERR+1}

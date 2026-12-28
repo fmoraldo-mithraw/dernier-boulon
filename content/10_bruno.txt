@@ -12,7 +12,22 @@ Vous voyez, je marche, donc tout va bien. Si un jour vous me voyez courir, ne po
 ? {&GRISAI=4} On ne peint plus. Le lundi, les gens viennent lire. Ils ont retrouvé une recette de tarte, trois demandes en mariage, et une phrase qui dit "ils nous mentent", avec la date : le 25 octobre 2077. Quelqu'un avait déjà compris le deuxième jour. | We've stopped painting. On Mondays, people come and read. They've found a recipe for pie, three marriage proposals, and a sentence that says "they're lying to us," with the date: October 25, 2077. Somebody had already figured it out by the second day.
 ? {&RECLAM=3} On a brûlé cent soixante-quatre ans de réclamations dans la chaudière, et ça chauffe bien mieux que les chapeaux. J'ai quand même lu la dernière avant de la jeter au feu. C'était la mienne, celle où je demandais qu'on rapproche la porte. | We burned a hundred and sixty-four years of complaints in the boiler, and they heat much better than the hats. I did read the last one before I threw it in. It was mine, the one where I asked them to move the door closer.
 % Oui ? Allez-y, je vous écoute d'une oreille. L'autre, je la garde pour le réacteur. | Yes? Go ahead, I'm listening with one ear. I keep the other one for the reactor.
+= verrou
+Un verrou dehors ? Mais alors, ceux qui sont dedans ne pourront plus... Ah. Il pose sa clé à molette. "J'en ai un, de verrou, un beau. Il devait servir pour la réserve de peinture. Seulement, je ne me sens pas de le poser moi-même. Je dors déjà mal." | A bolt on the outside? But then whoever's inside won't be able to... Ah. He puts down his wrench. "I do have a bolt, a fine one. It was meant for the paint store. Only, I don't feel up to fitting it myself. I sleep badly as it is."
+~ verrou_ok/verrou_non 13 -10 {} [Le poser toi-même.] | [Fit it yourself.]
+- verrou_paie {c>=150} Cent cinquante dollars, et vous ne savez pas à quoi il sert. | A hundred and fifty dollars, and you don't know what it's for.
+- retour {iq 0} Gardez-le pour la peinture. | Keep it for the paint.
+= verrou_ok {&SITESI:=1; xp 200}
+Tu le poses droit, tu le graisses, et il glisse sans un bruit. Bruno passe le doigt dessus. "C'est du beau travail", dit-il. Puis il retourne à son réacteur, et il ne siffle plus. | You fit it straight, you grease it, and it slides without a sound. Bruno runs a finger over it. "That's fine work," he says. Then he goes back to his reactor, and he isn't whistling anymore.
+- . {iq 0} Merci pour la graisse. | Thanks for the grease.
+= verrou_non
+Il est de travers. Un peu, mais un verrou, ça ne pardonne pas. Bruno le redémonte avec soin. "Revenez demain. Et dormez, entre-temps." | It's crooked. Only a little, but a bolt doesn't forgive. Bruno carefully takes it off again. "Come back tomorrow. And get some sleep in the meantime."
+- . {iq 0} A demain. | See you tomorrow.
+= verrou_paie {caps -150; &SITESI:=1; xp 100}
+Il prend l'argent sans le compter, et il pose le verrou sans te regarder. "C'est pour la peinture", dit-il tout haut, à personne. | He takes the money without counting it, and fits the bolt without looking at you. "It's for the paint," he says out loud, to nobody.
+- . {iq 0} Pour la peinture, oui. | For the paint, yes.
 + accueil,retour
+- verrou {$PLAN=3; $BOS=1; &SITESI=0} Il faudrait un verrou à l'extérieur du sas. | We'd need a bolt on the outside of the airlock.
 - insp_reac {&INSPEC=1; &INSBRU=0; &INSERR<2} Inspection générale. Montrez-moi votre réacteur. | General inspection. Show me your reactor.
 - gris {&GRISAI=0; $PROG<12} Il vous manque quelque chose, ici ? | Are you short of anything here?
 - gris_rend {&GRISAI=1; &PIGMEN>=1} J'ai trouvé de quoi peindre. | I've found something to paint with.
@@ -39,7 +54,7 @@ Vault-Tec devait nous livrer des pièces de rechange pour cent ans. A la place, 
 Tous les 31 décembre, à minuit, tout seul devant le cadran. Je me souhaite la bonne année, je vérifie la pression, et je l'enlève. En 2229, elle est montée d'un coup pendant que je l'avais sur la tête. Depuis, je le garde à portée de main, mais je ne le mets plus. | Every December 31, at midnight, all alone in front of the dial. I wish myself a happy new year, I check the pressure, and I take it off. In 2229 it shot up while I had the hat on. Since then I keep it within reach, but I don't wear it anymore.
 - retour {} Je ne vous demanderai pas de le mettre, alors. | Then I won't ask you to put it on.
 - . {} Bonne année quand même, Bruno. | Happy New Year anyway, Bruno.
-= caisse {give %CAISSE 1; once 4 100}
+= caisse {give %CAISSE 1; once 4 80}
 Avec plaisir, ça m'en fera une de moins à enjamber ! Attendez, si c'est pour impressionner quelqu'un, je vous mets un coup de tampon "CLASSE", et puis un mot savant sur l'étiquette. "Matériel coniforme", ça sonne bien, non ? Voilà. On jurerait que c'est une bombe. | Gladly, that's one less for me to step over! Wait, if it's to impress somebody, I'll stamp it "CLASSIFIED" for you, and put a fancy word on the label. "Coniform equipment," that sounds good, doesn't it? There. You'd swear it was a bomb.
 - retour {iq 0} C'est pour une bonne cause. | It's for a good cause.
 - . {} Je file avant que quelqu'un ne demande à l'ouvrir. | I'm off, before somebody asks to open it.
@@ -75,8 +90,8 @@ Oui, il y en a un, sur la console du programme. Elle est dans la salle de la dir
 - . {} Je préfère ne pas y toucher. | I'd rather not touch it.
 = mdp
 Bien sûr que je le connais. Et je vais vous dire, j'aimerais bien que tout ça s'arrête. Seulement, je voudrais que ce soit la faute de quelqu'un d'autre. Alors si vous le voulez, vous signez ce papier : "J'ai agi seul<^e>, le technicien dormait." | Of course I know it. And I'll tell you something, I'd really like all this to stop. Only, I'd like it to be somebody else's fault. So if you want it, you sign this paper: "I acted alone, the technician was asleep."
-- mdp_ok {m9:=1; xp 100} [Signer.] | [Sign.]
-- mdp_x {m9:=1; xp 100} [Signer "Brandt".] | [Sign "Brandt".]
+- mdp_ok {m9:=1; xp 80} [Signer.] | [Sign.]
+- mdp_x {m9:=1; xp 80} [Signer "Brandt".] | [Sign "Brandt".]
 - . {} Quel courage, dites donc. | My, aren't you brave.
 = mdp_ok
 C'est parfait, merci. Alors, au début, le mot de passe, c'était "motdepasse". Mais après l'incident de 2080, ils ont renforcé la sécurité, et maintenant, c'est "motdepasse2". Vous le taperez sur la console : c'est l'armoire noire, chez la dirigeante, contre le mur de droite, à côté de la machine rouge. | Perfect, thank you. So, in the beginning, the password was "password." But after the incident of 2080 they tightened security, and now it's "password2." You type it in at the console: that's the black cabinet in the Overseer's room, against the right-hand wall, next to the red machine.
@@ -101,10 +116,10 @@ Si c'est à propos de l'arrêt du programme, je dormais. Je n'ai rien vu et rien
 Vous voulez que je mette le réacteur en veille, pour couper le programme ? Il consomme à lui seul les trois quarts de mon courant. Sans lui, je n'aurai plus qu'une bouilloire à surveiller. ... Bon, d'accord. Seulement, le vieux joint est mort, alors il faut purger le circuit à la main, et à deux. Je vous préviens, celui qui tient la vanne du bas y laisse souvent ses sourcils. | You want me to put the reactor on standby, to cut off the Program? It takes up three quarters of my power all by itself. Without it, I'll have nothing left to watch but a kettle. ... Oh, all right. But the old gasket is dead, so the circuit has to be purged by hand, and it takes two. I'm warning you, whoever holds the bottom valve often loses his eyebrows over it.
 ~ tech/tech_non 13 0 {} [Tenir la vanne du bas.] | [Hold the bottom valve.]
 - tech {&RECLAM=3} Je vous ai fourni trois jours de chauffage. Vous me devez bien ça. | I got you three days of heating. You owe me that much.
-- tech_joint {&JOINT=1; &TECH=0; &JOINT:=3; &TECH:=1; xp 500} [Lui montrer le joint de Colas.] Et avec un joint tout neuf, il faudrait encore purger ? | [Show him Colas's gasket.] With a brand new gasket, would you still have to purge it?
+- tech_joint {&JOINT=1; &TECH=0; &JOINT:=3; &TECH:=1; xp 380} [Lui montrer le joint de Colas.] Et avec un joint tout neuf, il faudrait encore purger ? | [Show him Colas's gasket.] With a brand new gasket, would you still have to purge it?
 - tech {c>=150; caps -150} Cent cinquante dollars de prime, et c'est vous qui la tenez. | A hundred and fifty dollars' bonus, and you're the one who holds it.
 - . {} Plus tard. | Later.
-= tech {&TECH=0?1; xp 200}
+= tech {&TECH=0?1; xp 150}
 Voilà, le circuit est purgé. Il tourne une clé que personne n'a touchée depuis 2077, et elle grince comme si elle protestait. "Le réacteur est en veille, la console a ma validation technique. Maintenant, on sort. Si je cours, vous courez." Tu le suis des yeux. Il marche. | There, the circuit's purged. He turns a key nobody has touched since 2077, and it squeals as if in protest. "The reactor's on standby, and the console has my technical validation. Now we leave. If I run, you run." You keep your eyes on him. He walks.
 - retour {iq 0} Je n'ai jamais été aussi content<^e> de voir marcher quelqu'un. | I've never been so glad to see somebody walk.
 - . {} [Sortir, sans courir, mais presque.] | [Leave, not running, but nearly.]
@@ -114,7 +129,7 @@ La vanne te crache un jet de vapeur en pleine figure, et tu lâches tout. Bruno 
 - . {} Je vais d'abord chercher mes sourcils. | First I'm going to go look for my eyebrows.
 = feu
 Les réclamations ? Du papier qui sèche depuis cent soixante-quatre ans ? Il regarde ses sourcils dans une vitre, l'air songeur. "Pour la chaudière d'appoint, on ne peut pas rêver mieux. Dites-lui que je prends tout. Et dites-lui aussi que je viendrai en marchant, sinon les gens vont croire que le réacteur a sauté." | The complaints? Paper that's been drying for a hundred and sixty-four years? He looks thoughtfully at his eyebrows in a pane of glass. "For the backup boiler, you couldn't dream of anything better. Tell her I'll take it all. And tell her I'll come at a walk, otherwise people will think the reactor's blown."
-- . {&FEU:=1; xp 100} Je vais la prévenir. | I'll let her know.
+- . {&FEU:=1; xp 80} Je vais la prévenir. | I'll let her know.
 - retour {} Oubliez ça, c'était juste une idée. | Forget it, it was only an idea.
 = tech_joint
 Il le prend du bout des doigts, comme un oeuf. "On attend ce joint depuis cent soixante-quatre ans." Il le met en place. Le réacteur ronronne, baisse, puis s'endort, et pour la première fois, Bruno ne regarde pas la porte. "La console a ma validation. Et moi, je crois que je n'aurai plus jamais à courir." Il te demande où tu l'as trouvé. Tu penses à la pompe qui l'attendait. | He takes it with his fingertips, like an egg. "We've been waiting for this gasket for a hundred and sixty-four years." He fits it. The reactor purrs, sinks, then falls asleep, and for the first time Bruno doesn't look at the door. "The console has my validation. And I don't think I'll ever have to run again." He asks you where you found it. You think of the pump that was waiting for it.
@@ -124,7 +139,7 @@ Bruno se met au garde-à-vous, la clé à molette sur l'épaule. "Réacteur en s
 - insp_faux {} Deux mètres. | Six feet.
 - insp_juste {} Quatre centimètres. | Four centimeters.
 - insp_faux {} Vous devriez le savoir, Bruno. | You should know that, Bruno.
-= insp_juste {xp 200}
+= insp_juste {xp 150}
 "Quatre centimètres..." Il regarde ses sourcils dans le reflet du cadran. "C'est bien ce que je faisais. Alors ils savaient. Ils ont vraiment écrit quatre centimètres, avec un vrai stylo, en pensant à quelqu'un debout ici." Il salue. Il a l'air un peu plus vieux qu'en arrivant. | "Four centimeters..." He looks at his eyebrows in the reflection of the dial. "That's just what I was doing. So they knew. They really wrote down four centimeters, with a real pen, thinking of somebody standing right here." He salutes. He looks a little older than when he came in.
 - . {iq 0} C'est noté. | Noted.
 = insp_faux {&INSERR+1}
@@ -142,17 +157,17 @@ Faites voir ! Il ouvre le sac et il y plonge le doigt. | Let me see! He opens th
 - gris_cendre {&PIGMEN=1; &GRISAI:=2; &PIGMEN:=9} C'est de la poudre grise. Ne demandez pas d'où elle vient. | It's gray powder. Don't ask where it comes from.
 - gris_jaune {&PIGMEN=2; &GRISAI:=3; &PIGMEN:=9} C'est jaune. C'est tout ce qu'il y avait. | It's yellow. It's all they had.
 - retour {} Attendez, je le garde encore un peu. | Wait, I'll hang on to it a little longer.
-= gris_cendre {caps 200; xp 900; karma -5; rep AB 20}
+= gris_cendre {caps 200; xp 680; karma -5; rep AB 20}
 Très fin, très doux... C'est du beau gris. On dirait qu'il a déjà servi. Il en met partout avant midi, et le soir, l'abri sent un peu le feu de bois. Personne ne lit plus rien. | Very fine, very soft... That's a beautiful gray. You'd think it had been used before. By noon he has put it everywhere, and in the evening the Vault smells faintly of wood smoke. Nobody reads anything anymore.
 - retour {iq 0} [Ne rien dire.] | [Say nothing.]
-= gris_jaune {caps 100; xp 1100; karma 5; rep AB 10}
+= gris_jaune {caps 100; xp 830; karma 5; rep AB 10}
 Jaune ? Il en étale une bande sur le mur, il recule, et il enlève son casque. "C'est la couleur de quoi, ça ?" Tu lui réponds : du soleil. Il réfléchit. "On va avoir des problèmes", dit-il, et il continue à peindre. | Yellow? He spreads a strip of it on the wall, steps back, and takes off his helmet. "What's that the color of?" You tell him: the sun. He thinks about it. "We're going to have problems," he says, and goes on painting.
 - retour {iq 0} Surveillez-les un peu. | Keep an eye on them.
 = gris_nu
 Ne pas repeindre ? Mais la peinture, elle tient les tuyaux ! Sous huit mille couches, il y a un joint qui a lâché en 2140, et c'est la peinture qui fait le joint. Si ça s'écaille là, on a onze secondes. Enfin, vous. Moi, j'en ai toujours onze. | Not repaint? But the paint is holding the pipes together! Under eight thousand coats there's a seal that gave out in 2140, and the paint is the seal. If it flakes there, we've got eleven seconds. Well, you do. I've always got eleven.
 ~ gris_mur/gris_fuite 13 -40 {} Laissez-moi refaire ce joint pour de bon. | Let me fix that seal properly.
 - retour {} Alors je vais vous chercher de la peinture. | Then I'll go get you some paint.
-= gris_mur {&GRISAI:=4; xp 1400; karma 10; rep AB 10}
+= gris_mur {&GRISAI:=4; xp 1050; karma 10; rep AB 10}
 Tu grattes pendant trois heures. Sous la peinture, le joint n'est pas un joint : c'est un gant, encore bien serré, de quelqu'un qui avait bouché le trou avec la main. Vous n'en parlez pas. Quand c'est fini, Bruno pose la main sur le tuyau froid. "Il tient", dit-il. "On peut arrêter de peindre." | You scrape for three hours. Under the paint, the seal isn't a seal: it's a glove, still gripping, that belonged to somebody who had plugged the hole by hand. Neither of you mentions it. When it's done, Bruno puts his hand on the cold pipe. "It's holding," he says. "We can stop painting."
 - retour {iq 0} [Remettre le gant à sa place.] | [Put the glove back where it was.]
 = gris_fuite {hurt 20}

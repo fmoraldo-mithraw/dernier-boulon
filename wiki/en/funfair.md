@@ -26,9 +26,9 @@ A traveling fair that kills for laughs. You only find it by putting together the
 
 | How to finish | What you get |
 |---|---|
-| <b>Win two games</b>, then ask for “The prisoners.” | 2000 XP, karma +40 |
+| <b>Win two games</b>, then ask for “The prisoners.” | 1500 XP, karma +40 |
 | <b>Fight</b> the whole troupe | karma for each raider killed; then free each prisoner by talking to them |
-| <b>Blow up the powder keg</b>, at the edge of the camp | 2500 XP |
+| <b>Blow up the powder keg</b>, at the edge of the camp | 1880 XP |
 | Take over the troupe | karma -300 |
 
 💡 Knife throwing: aim for the rope. The barrel is a game of chance. The arena is a real fight.

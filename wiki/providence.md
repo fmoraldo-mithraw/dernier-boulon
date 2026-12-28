@@ -32,9 +32,9 @@ Un village riche qui reçoit tout, et, sur la colline, ceux qui attendent d'y en
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| « [Régler l'aiguille sur Dernier Boulon.] » | 800 XP, karma +15 |
-| « [Régler l'aiguille sur Vis-à-Vis.] » | 800 XP |
-| « [Arracher le cadran.] » | 500 XP |
+| « [Régler l'aiguille sur Dernier Boulon.] » | 600 XP, karma +15 |
+| « [Régler l'aiguille sur Vis-à-Vis.] » | 600 XP |
+| « [Arracher le cadran.] » | 380 XP |
 
 💡 Deux jours plus tard, Providence n'a plus de caisses : fais ses autres quêtes avant.
 
@@ -53,10 +53,10 @@ Un village riche qui reçoit tout, et, sur la colline, ceux qui attendent d'y en
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| Le donner à Félicité si elle reprend Lazare (Discours ou Docteur) | 700 XP, karma +25 |
-| Trouver une place à Lazare chez Zoé, au Zéro | 600 XP, karma +25 |
-| Soigner Lazare | 400 XP, karma +25 |
-| Vendre le remède à Félicité, 600 $ | 300 XP, karma -5 |
+| Le donner à Félicité si elle reprend Lazare (Discours ou Docteur) | 530 XP, karma +25 |
+| Trouver une place à Lazare chez Zoé, au Zéro | 450 XP, karma +25 |
+| Soigner Lazare | 300 XP, karma +25 |
+| Vendre le remède à Félicité, 600 $ | 230 XP, karma -5 |
 
 [Haut de la page](#providence-et-les-pas-encore)
 
@@ -73,10 +73,10 @@ Un village riche qui reçoit tout, et, sur la colline, ceux qui attendent d'y en
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| « Je vous ai trouvé un bouton en cuivre, d'avant-guerre. » | 700 XP, karma +5 |
-| « Lazare m'a parlé de la caisse, et du trou sous la poche. » | 400 $, 500 XP, karma -10 |
-| « Dame Félicité est d'accord pour élire le costume, sans vous. » | 350 XP, karma +5 |
-| « Dites donc que ce bouton, vous l'avez donné à un pauvre. » (Discours) | 350 XP |
+| « Je vous ai trouvé un bouton en cuivre, d'avant-guerre. » | 530 XP, karma +5 |
+| « Lazare m'a parlé de la caisse, et du trou sous la poche. » | 400 $, 380 XP, karma -10 |
+| « Dame Félicité est d'accord pour élire le costume, sans vous. » | 260 XP, karma +5 |
+| « Dites donc que ce bouton, vous l'avez donné à un pauvre. » (Discours) | 260 XP |
 
 [Haut de la page](#providence-et-les-pas-encore)
 
@@ -95,11 +95,11 @@ Un village riche qui reçoit tout, et, sur la colline, ceux qui attendent d'y en
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| T'asseoir | 1200 XP, trois super stimpaks, karma -20 ; Evariste finit dans la file |
-| Refuser | 1000 XP, karma +20 |
-| « Et si on ajoutait une treizième chaise ? » (8 en Charisme) | 1300 XP, karma +15 |
+| T'asseoir | 900 XP, trois super stimpaks, karma -20 ; Evariste finit dans la file |
+| Refuser | 750 XP, karma +20 |
+| « Et si on ajoutait une treizième chaise ? » (8 en Charisme) | 980 XP, karma +15 |
 
-💡 Offrandes : 600 XP. Lecture : 1200 XP.
+💡 Offrandes : 450 XP. Lecture : 900 XP.
 
 [Haut de la page](#providence-et-les-pas-encore)
 
@@ -117,8 +117,8 @@ Un village riche qui reçoit tout, et, sur la colline, ceux qui attendent d'y en
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| Victoire | 500 $, 900 XP, karma +10, plus 300 à 400 XP par préparation |
-| Leur envoyer 400 $ | 500 XP |
+| Victoire | 500 $, 680 XP, karma +10, plus 230 à 300 XP par préparation |
+| Leur envoyer 400 $ | 380 XP |
 
 [Haut de la page](#providence-et-les-pas-encore)
 
@@ -136,10 +136,10 @@ Un village riche qui reçoit tout, et, sur la colline, ceux qui attendent d'y en
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| Hilaire, avec deux indices (le vrai coupable) | 1400 XP, karma +15 |
-| Accepter l'argent d'Hilaire : « J'aime beaucoup les fleurs. » | 450 $, 500 XP, karma -20 |
-| Séraphin | 100 XP, karma -5 |
-| Barnabé, qui n'a rien fait | 100 XP, karma -25 |
+| Hilaire, avec deux indices (le vrai coupable) | 1050 XP, karma +15 |
+| Accepter l'argent d'Hilaire : « J'aime beaucoup les fleurs. » | 450 $, 380 XP, karma -20 |
+| Séraphin | 80 XP, karma -5 |
+| Barnabé, qui n'a rien fait | 80 XP, karma -25 |
 
 [Haut de la page](#providence-et-les-pas-encore)
 
@@ -157,11 +157,11 @@ Un village riche qui reçoit tout, et, sur la colline, ceux qui attendent d'y en
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| Charité ouvre elle-même : « Faites-le. Et enlevez aussi l'autre gant. » | 700 XP, karma +25 |
-| Le crier à toute la file | 400 XP, karma +15 |
-| Se taire contre 60 $ | 200 XP, karma -5 |
+| Charité ouvre elle-même : « Faites-le. Et enlevez aussi l'autre gant. » | 530 XP, karma +25 |
+| Le crier à toute la file | 300 XP, karma +15 |
+| Se taire contre 60 $ | 150 XP, karma -5 |
 
-💡 La découverte rapporte déjà 300 XP.
+💡 La découverte rapporte déjà 230 XP.
 
 [Haut de la page](#providence-et-les-pas-encore)
 
@@ -178,9 +178,9 @@ Un village riche qui reçoit tout, et, sur la colline, ceux qui attendent d'y en
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| « Faites-les payer. Dix dollars la visite. » | 150 $, 500 XP, karma +5 |
-| « Partez d'ici. A l'usine de Dernier Boulon, on se salit, mais on est payé. » | 400 XP, karma +15 |
-| « C'est ça, ou elles ne donneront plus rien. Voilà de la boue. » | 150 $, 200 XP, karma -15 |
+| « Faites-les payer. Dix dollars la visite. » | 150 $, 380 XP, karma +5 |
+| « Partez d'ici. A l'usine de Dernier Boulon, on se salit, mais on est payé. » | 300 XP, karma +15 |
+| « C'est ça, ou elles ne donneront plus rien. Voilà de la boue. » | 150 $, 150 XP, karma -15 |
 
 [Haut de la page](#providence-et-les-pas-encore)
 
@@ -198,9 +198,9 @@ Un village riche qui reçoit tout, et, sur la colline, ceux qui attendent d'y en
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| « Quelqu'un de la famille est venu chercher le numéro 3. » | 600 XP, karma +20 |
-| « [L'emmener cette nuit, sans que personne le voie.] » (Discrétion) | 400 XP |
-| « Un mort, ça se déclare. Je vais prévenir Dame Charité. » | 200 XP |
-| « Laissez-le où il est. Il attend mieux que vous tous. » | 100 XP |
+| « Quelqu'un de la famille est venu chercher le numéro 3. » | 450 XP, karma +20 |
+| « [L'emmener cette nuit, sans que personne le voie.] » (Discrétion) | 300 XP |
+| « Un mort, ça se déclare. Je vais prévenir Dame Charité. » | 150 XP |
+| « Laissez-le où il est. Il attend mieux que vous tous. » | 80 XP |
 
 [Haut de la page](#providence-et-les-pas-encore)

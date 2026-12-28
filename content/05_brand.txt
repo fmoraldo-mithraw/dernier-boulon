@@ -13,12 +13,12 @@ Ah, c'est encore vous. Ne vous occupez pas de moi, je suis en train de surveille
 ? {$BOS=6} On me dit que les paladins de là-haut ne bougent plus du tout. J'ai fait inscrire ça dans le bilan de la sécurité, au chapitre des succès. Si on vous pose la question, j'y étais, et j'ai été très calme. | I'm told the paladins up top aren't moving anymore. Not at all. I've had it entered in the security report, under successes. If anybody asks, I was there, and I was very calm.
 % Il y a autre chose ? Faites vite, je suis de service. | Was there something else? Make it quick, I'm on duty.
 + accueil,retour
-- donne_faux {$PROG<11; $DOSSIER=1; &FAUXDO=1; &FAUXDO:=2; $DOSSIER:=3; caps 400; xp 450} Voilà le dossier de Vasseur que vous vouliez. [Lui donner le faux.] | Here's that file on Vasseur you wanted. [Give him the fake.]
+- donne_faux {$PROG<11; $DOSSIER=1; &FAUXDO=1; &FAUXDO:=2; $DOSSIER:=3; caps 400; xp 340} Voilà le dossier de Vasseur que vous vouliez. [Lui donner le faux.] | Here's that file on Vasseur you wanted. [Give him the fake.]
 - dossier {$PROG<11; $DOSSIER=0; &DOSVU=0; &AMBIT=1} Régis dit que vous avez déjà choisi la place de votre fauteuil. | Regis says you've already picked the spot for your armchair.
 - dossier {$PROG<11; $DOSSIER=0; &DOSVU=0; &AMBIT=2} Vous vouliez me parler d'un papier, aux archives. | You wanted to talk to me about some paper in the archives.
 - dossier_ok {$PROG<11; $DOSSIER=0; &DOSVU=1; $DOSSIER:=1} Ce dossier sur Vasseur, vous en donneriez combien ? | That file on Vasseur, how much would you give for it?
 - rappel {$PROG<11; $DOSSIER=1; i%DOSSIER=0} Vous pouvez me rappeler où se trouve ce dossier ? | Can you remind me where that file is?
-- donne {$PROG<11; $DOSSIER=1; i%DOSSIER>=1; $DOSSIER<3; take %DOSSIER 1; $DOSSIER:=3; caps 400; xp 300} Voilà le dossier de Vasseur que vous vouliez. | Here's that file on Vasseur you wanted.
+- donne {$PROG<11; $DOSSIER=1; i%DOSSIER>=1; $DOSSIER<3; take %DOSSIER 1; $DOSSIER:=3; caps 400; xp 230} Voilà le dossier de Vasseur que vous vouliez. | Here's that file on Vasseur you wanted.
 - trop_tard {$DOSSIER=4; $BOS!=3; $BOS!=8; &DOSDEM=1; &DOSDEM:=2} Pour le dossier, c'est trop tard : Vasseur l'a récupéré. | About that file, it's too late: Vasseur got it back.
 - coup {$DOSSIER=3; $PROG<=10} Et maintenant que vous avez le dossier, que va-t-il se passer ? | Now that you've got the file, what happens next?
 - iris {$IRIS=1; $DOSSIER=3} C'est vous qui tenez le registre ? Il faudrait en rayer Iris Delmas. | You keep the register, don't you? Iris Delmas needs to come off it.
@@ -42,7 +42,7 @@ Je m'en servirais pour le bien de l'abri, évidemment. Et comme je serai à la t
 - . {&DOSREF:=1} Je préfère ne pas m'en mêler. | I'd rather not.
 = dossier_ok {&DOSREF:=0}
 Je vous en donne quatre cents dollars. Le dossier est dans l'armoire fermée à clé de la salle d'archives, au niveau de la cafétéria. C'est le vieil Auguste qui a la clé, à moins qu'il ne l'ait avalée en la prenant pour un cachet. | I'll give you four hundred dollars for it. The file's in the locked cabinet in the archive room, on the cafeteria level. Old Auguste has the key, unless he's swallowed it thinking it was a pill.
-- donne {i%DOSSIER>=1; take %DOSSIER 1; $DOSSIER:=3; caps 400; xp 300} Vous tombez bien, je l'ai déjà sur moi. | As it happens, I already have it on me.
+- donne {i%DOSSIER>=1; take %DOSSIER 1; $DOSSIER:=3; caps 400; xp 230} Vous tombez bien, je l'ai déjà sur moi. | As it happens, I already have it on me.
 - badge {&ACCES=0; &SANTE>=1} Alors donnez-moi un badge : il me faut l'ascenseur pour aller chercher ce dossier. | Then give me a badge: I need the elevator to go and get that file.
 - fiche {&ACCES=0; &SANTE=0; &CERTIF=0} Et comment est-ce que je descends jusque-là ? | And how do I get down there?
 - . {} D'accord, je m'en occupe. | I'm on it.
@@ -61,7 +61,7 @@ Il lit la première page en remuant les lèvres, puis il la relit. "Le siège ne
 - . {} Je crois que je préfère ne pas le savoir. | I think I'd rather not know.
 = coup
 Dès demain, la dirigeante prend sa retraite. Elle la prendra dans sa chambre, avec la porte fermée de l'extérieur. Ensuite, le programme devient une entreprise. Nous avons une molécule qui rend les gens contents de leur sort : imaginez un peu ce que les casinos de New Reno paieraient pour des clients heureux de perdre ! | Tomorrow, the Overseer retires. She'll do it in her room, with the door locked from the outside. After that, the Program becomes a business. We have a molecule that makes people happy with their lot: just imagine what the New Reno casinos would pay for customers who enjoy losing!
-- coup_ok {$PROG<11; $PROG:=11; m11:=1; caps 800; give 242 1; xp 1000; karma -40; rep AB -50} Allez-y, mais n'oubliez pas ma part. | Go ahead, but don't forget my cut.
+- coup_ok {$PROG<11; $PROG:=11; m11:=1; caps 800; give 242 1; xp 750; karma -40; rep AB -50} Allez-y, mais n'oubliez pas ma part. | Go ahead, but don't forget my cut.
 - coup_non {} Finalement, vous êtes pire qu'elle. | When you get down to it, you're worse than she is.
 - . {} Laissez-moi le temps d'y réfléchir. | Give me time to think it over.
 = coup_ok
@@ -82,7 +82,7 @@ Elle l'a récupéré ? Autrement dit, elle vous a payé plus cher que moi. Combi
 - retour {iq 0} Je suis désolé<^e>. | I'm sorry.
 - retour {} Vous avez raison, Brandt. Il vaut mieux que vous ne le sachiez pas. | You're right, Brandt. You're better off not knowing.
 - . {} Consolez-vous : elle non plus ne sait pas ce que vous valez. | Cheer up: she doesn't know what you're worth either.
-= iris {$IRIS:=2; xp 150}
+= iris {$IRIS:=2; xp 110}
 Delmas, Delmas... Ah, la voilà. Je la raye, et j'écris à côté : chute dans l'escalier. C'est ce que je mets toujours, dans ces cas-là, et on ne m'a jamais posé de question. | Delmas, Delmas... Ah, there she is. I'm striking her off, and I'm writing next to it: fell down the stairs. It's what I always put in cases like this, and nobody has ever asked me a question.
 - iris_esc {} Mais il n'y a pas d'escalier, dans cet abri. | But there are no stairs in this Vault.
 - retour {iq 0} Merci. Vous venez de sauver quelqu'un, vous savez. | Thank you. You just saved somebody, you know.
@@ -97,7 +97,7 @@ La rayer ? Ca se fait, à condition qu'elle soit morte. Et pour qu'elle soit mor
 ? {$DOSSIER=1} La rayer ? Ca se fait, à condition qu'elle soit morte, et c'est moi qui écris qui est mort. Seulement, j'attends toujours le dossier dont nous avons parlé. Apportez-le-moi, et je la fais tomber dans l'escalier le jour même. | Strike her off? It can be done, provided she's dead, and I'm the one who writes down who's dead. Only, I'm still waiting for that file we talked about. Bring it to me, and I'll have her fall down the stairs that very day.
 - q1 {$DOSSIER=0; &DOSVU=0} Quel genre de service ? | What kind of favor?
 - dossier_ok {$DOSSIER=0; &DOSVU=1; $DOSSIER:=1} D'accord pour le dossier. Vous en donnez toujours quelque chose ? | All right, the file. Are you still paying for it?
-- donne {$DOSSIER=1; i%DOSSIER>=1; take %DOSSIER 1; $DOSSIER:=3; caps 400; xp 300} Justement, le voilà, votre dossier. | As it happens, here's your file.
+- donne {$DOSSIER=1; i%DOSSIER>=1; take %DOSSIER 1; $DOSSIER:=3; caps 400; xp 230} Justement, le voilà, votre dossier. | As it happens, here's your file.
 - retour {} Laissons Iris où elle est pour l'instant. Autre chose... | Let's leave Iris where she is for now. Something else...
 - . {} Il a bon dos, votre registre. | That register gets blamed for a lot.
 = bos
@@ -114,11 +114,24 @@ Dites plutôt "Dirigeant Brandt", s'il vous plaît, j'ai attendu assez longtemps
 - iris {$IRIS=1} Je voudrais que vous rayiez Iris Delmas du registre. | I'd like you to strike Iris Delmas off the register.
 - pass_chef {&ACCES<2} L'ascenseur me refuse encore, et je suis pourtant votre associé<^e>. | The elevator still turns me away, and I'm supposed to be your partner.
 - relais {&RELAIS=6} Une vache malade a fait tomber le bunker de la Confrérie. C'est moi qui l'ai fait livrer. | A sick cow brought down the Brotherhood bunker. I'm the one who had it delivered.
+- guerre_chef {$BOS=1; $PLAN<2; &GUERRE=1} La Confrérie prépare l'assaut de l'abri. Je connais son plan. | The Brotherhood is preparing to storm the Vault. I know their plan.
+- piege_chef {$BOS=1; $PLAN=3; &CHEFTR=1} Rappelez-moi ce qu'il faut pour recevoir la Confrérie. | Remind me what we need to welcome the Brotherhood.
+- paye_chef {$BOS=9; $PLAN=3} Vos paladins sont dans le sas. | Your paladins are in the airlock.
 - impayes {$PRUD=2} Les Imprévus réclament leurs trois mois de salaire. | The Contingencies want their three months' back pay.
 - . {} Je vous laisse à vos affaires. | I'll leave you to your business.
+= guerre_chef {xp 150; rep AB 10}
+"Un assaut ? Ici ?" Il se lève, il se rassoit, et il se relève, parce que le fauteuil est neuf. "Mais on vient à peine de repeindre ! ... Attendez. Quatre super-armures, ça vaut combien, à New Reno ?" | "An assault? Here?" He gets up, sits back down, and gets up again, because the armchair is new. "But we've only just repainted! ... Wait. Four suits of power armor, what do those go for in New Reno?"
+- piege_chef {$PLAN:=3; &CHEFTR:=1; xp 150} Beaucoup, si elles sont encore pleines. Laissez-les entrer, et fermez derrière. | A lot, if they're still full. Let them in, and close up behind them.
+- . {iq 0} Je vous laisse calculer. | I'll let you do the math.
+= piege_chef
+Alors c'est décidé, et c'est mon idée. Il me faut un verrou à l'extérieur du sas : voyez ça avec Bruno. Et de quoi les occuper une fois dedans : Auguste écrit très bien les ordres que personne ne comprend. Quand ce sera prêt, donnez-leur l'adresse. | Then it's settled, and it was my idea. I need a bolt on the outside of the airlock: see to that with Bruno. And something to keep them busy once they're in: Auguste is very good at writing orders nobody understands. When it's ready, give them the address.
+- . {iq 0} Le verrou, l'ordre, l'adresse. | The bolt, the order, the address.
+= paye_chef {$PLAN:=6; caps 1200; xp 300}
+Ils chantent encore. Il faudra leur demander de baisser d'un ton, ça résonne jusque dans mon bureau. Voilà douze cents dollars. Je les ai vendus deux mille, par correspondance, mais il faudra que l'acheteur vienne les chercher lui-même. | They're still singing. We'll have to ask them to keep it down, it carries all the way to my office. Here's twelve hundred dollars. I sold them for two thousand, by mail, but the buyer will have to come and pick them up himself.
+- . {iq 0} Prévenez-le qu'ils mordent. | Warn him that they bite.
 = impayes
 Comment ça, leur salaire ? On paie des pillards, et c'est maintenant qu'on me le dit ? ... Bon. Je leur dois neuf cents dollars, c'est ça ? Alors voilà ce que je propose : je leur donne l'équivalent de mille dollars, mais en bouteilles de notre eau. | What do you mean, their pay? We pay raiders, and I'm only hearing about it now? ... All right. I owe them nine hundred dollars, is that it? Then here's my offer: I give them a thousand dollars' worth, but in bottles of our water.
-- impayes_eau {$PRUD:=6; xp 500; karma -10; rep PE -25} Va pour les bouteilles. Ils avaient soif, de toute façon. | Bottles it is. They were thirsty anyway.
+- impayes_eau {$PRUD:=6; xp 380; karma -10; rep PE -25} Va pour les bouteilles. Ils avaient soif, de toute façon. | Bottles it is. They were thirsty anyway.
 - impayes_ok {$PRUD:=3; caps 900} Payez-les en dollars. Je vous rappelle qu'ils ont des fusils. | Pay them in dollars. I'd remind you they have rifles.
 - . {} Je leur dirai que vous y réfléchissez. | I'll tell them you're thinking about it.
 = impayes_eau
@@ -136,7 +149,7 @@ Il n'y a plus rien à surveiller, ici, depuis que tout est fini. Je continue qua
 ? {$PROG=17} Depuis que vous avez tout lu dans les micros, les gens du village descendent voir à quoi on ressemble. J'ai été très ferme : personne n'entre sans mon accord. Rien que ce matin, j'ai donné mon accord soixante fois. | Ever since you read everything out over the microphones, the villagers have been coming down to see what we look like. I've been very firm: nobody gets in without my approval. This morning alone, I approved sixty times.
 - iris {$IRIS=1} Je voudrais que vous rayiez Iris Delmas du registre. | I'd like you to strike Iris Delmas off the register.
 - relais {&RELAIS=6} Une vache malade a fait tomber le bunker de la Confrérie. C'est moi qui l'ai fait livrer. | A sick cow brought down the Brotherhood bunker. I'm the one who had it delivered.
-- tard {i%DOSSIER>=1; $DOSSIER=1; take %DOSSIER 1; $DOSSIER:=3; caps 50; xp 200} J'ai fini par trouver votre dossier sur Vasseur. | I finally found your file on Vasseur.
+- tard {i%DOSSIER>=1; $DOSSIER=1; take %DOSSIER 1; $DOSSIER:=3; caps 50; xp 150} J'ai fini par trouver votre dossier sur Vasseur. | I finally found your file on Vasseur.
 - . {} Continuez bien vos rondes. | Enjoy your rounds.
 = tard
 C'est maintenant que vous me l'apportez ? C'est un peu comme tendre un parapluie à un noyé. Enfin, voilà quand même cinquante dollars pour la peine. Je le lirai à la retraite : j'aime bien les histoires quand j'en connais déjà la fin. | You bring me this now? It's a bit like handing an umbrella to a drowned man. Well, here's fifty dollars for your trouble all the same. I'll read it when I retire: I like stories when I already know the ending.
@@ -160,7 +173,7 @@ Alors commencez par l'infirmerie, elle est au fond du couloir. Demandez Solène.
 Parce que le manuel de l'infirmerie a été écrit par quelqu'un qui s'y connaissait surtout en chevaux. C'est pourtant le chapitre que Solène suit à la lettre : elle dit que les gens mentent sur ce qu'ils ont mangé, mais que leurs dents, elles, disent tout. | Because the infirmary manual was written by somebody who mostly knew about horses. It's the one chapter Solène follows to the letter, though: she says people lie about what they've been eating, but their teeth tell all.
 - retour {} Je garderai la bouche fermée. Dites-moi, pendant que j'y suis... | I'll keep my mouth shut. Tell me, while I'm here...
 - . {} Alors je vais montrer mes dents à Solène. | Then I'll go show Solène my teeth.
-= badge {&ACCES=0?1; &ALERTE=1?2; xp 150; msg Tu as un badge visiteur : niveaux 1 et 2.^You have a visitor badge: levels 1 and 2.}
+= badge {&ACCES=0?1; &ALERTE=1?2; xp 110; msg Tu as un badge visiteur : niveaux 1 et 2.^You have a visitor badge: levels 1 and 2.}
 Voilà votre badge de visiteur, il est valable pour les niveaux 1 et 2. Le niveau 3, c'est celui de la dirigeante, et pour y descendre il vous faudra une audience. C'est Auguste, l'archiviste, qui les accorde. Il a son bureau au niveau 2, juste derrière l'ascenseur. Je vous souhaite bonne chance : j'ai demandé la mienne il y a onze ans, et j'attends toujours la réponse. | Here's your visitor badge, good for levels 1 and 2. Level 3 is the Overseer's, and to go down there you'll need an audience. Auguste, the archivist, is the one who grants them. His office is on level 2, right behind the elevator. I wish you luck: I applied for mine eleven years ago, and I'm still waiting for an answer.
 ? {iq -3} Il te regarde, puis il regarde sa fiche, et il finit par écrire "mascotte" dans la case du motif. "Voilà ton badge, pour les niveaux 1 et 2", dit-il en articulant bien. "On ne le mange pas. D'accord ?" | He looks at you, then at his form, and finally writes "mascot" in the reason box. "Here's your badge, for levels 1 and 2," he says, pronouncing every word. "We don't eat it. All right?"
 - retour {iq 0} Merci, chef. | Thanks, chief.
@@ -175,7 +188,7 @@ Deux pistolets. J'avais tout prévu : le discours, les chiffres, et même un des
 Le cuivre nous arrive dans un seau, par la trappe, et il n'a jamais eu besoin de badge pour ça. Je vous avoue d'ailleurs que je l'apprécie de plus en plus : lui, au moins, il ne discute pas. | The copper reaches us in a bucket, down the hatch, and it never needed a badge for that. I'll admit I'm growing fonder of it by the day: the copper, at least, doesn't argue.
 - fiche {} Attendez, j'ai peut-être une autre idée. | Wait, I may have another idea.
 - . {} Très bien, je n'insiste pas. | Fine, I won't push it.
-= relais {&RELAIS:=10; caps 600; xp 600}
+= relais {&RELAIS:=10; caps 600; xp 450}
 La Confrérie est tombée ? A cause d'une vache malade ? Il ouvre un tiroir et te compte six cents dollars sans te quitter des yeux. "L'abri vous remercie. Je note tout de même dans votre fiche que vous savez faire tomber un bunker avec une vache. A partir de ce soir, je dors avec la porte fermée." | The Brotherhood fell? Because of a sick cow? He opens a drawer and counts out six hundred dollars without taking his eyes off you. "The Vault thanks you. All the same, I'm noting in your file that you can bring down a bunker with a cow. As of tonight, I sleep with my door locked."
 - retour {iq 0} Dormez bien quand même. | Sleep well all the same.
 - . {} Vous n'avez rien à craindre. Vous n'avez pas de vache. | You've got nothing to fear. You don't own a cow.

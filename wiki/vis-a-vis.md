@@ -22,17 +22,18 @@ Deux moitiés de village de chaque côté d'une route : les Pairs et les Impairs
 
 <table>
 <tr><td width="250" valign="top"><img src="images/BOHORTE.jpg" width="230" alt="Hortense, côté pair"><br><sub>Hortense, côté pair</sub><br></td><td valign="top"><b>1.</b> Hortense serre un papier dans la main : « C'est quoi, ce papier que vous serrez dans la main ? »</td></tr>
-<tr><td width="250" valign="top"><img src="images/BOFIRMI.jpg" width="230" alt="Firmin, le marchand"><br><sub>Firmin, le marchand</sub><br><img src="images/BOACHIL.jpg" width="230" alt="Achille, côté impair"><br><sub>Achille, côté impair</sub><br><img src="images/BOPERPE.jpg" width="230" alt="Perpétue, qui compte les seaux"><br><sub>Perpétue, qui compte les seaux</sub><br></td><td valign="top"><b>2.</b> Rassemble au moins deux preuves : Firmin, à Dernier Boulon (« Qui est-ce qui t'achète de l'encre, à Vis-à-Vis ? ») ; Achille (« Vous aussi, vous recevez des lettres ? ») ; Perpétue, au puits, à propos des suspects.</td></tr>
-<tr><td width="250" valign="top"><img src="images/BOCELES.jpg" width="230" alt="Célestin, le facteur"><br><sub>Célestin, le facteur</sub><br><img src="images/BOHORTE.jpg" width="230" alt="Hortense, côté pair"><br><sub>Hortense, côté pair</sub><br></td><td valign="top"><b>3.</b> Accuse Célestin, le facteur, ou dénonce-le à Hortense.</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOFIRMI.jpg" width="230" alt="Firmin, le marchand"><br><sub>Firmin, le marchand</sub><br><img src="images/BOACHIL.jpg" width="230" alt="Achille, côté impair"><br><sub>Achille, côté impair</sub><br><img src="images/BOPERPE.jpg" width="230" alt="Perpétue, qui compte les seaux"><br><sub>Perpétue, qui compte les seaux</sub><br></td><td valign="top"><b>2.</b> Écoute les bruits : Firmin, à Dernier Boulon (« Qui est-ce qui t'achète de l'encre, à Vis-à-Vis ? ») ; Achille (« Vous aussi, vous recevez des lettres ? ») ; Perpétue, au puits, à propos des suspects.</td></tr>
+<tr><td width="250" valign="top"><img src="images/sacoche.jpg" width="230" alt="La sacoche du facteur"><br><sub>La sacoche du facteur</sub><br></td><td valign="top"><b>3.</b> Les bruits ne suffisent pas à Hortense. Un brouillon dort dans la vieille sacoche du facteur, fermée à clé, devant chez lui (Crochetage).</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOCELES.jpg" width="230" alt="Célestin, le facteur"><br><sub>Célestin, le facteur</sub><br><img src="images/BOHORTE.jpg" width="230" alt="Hortense, côté pair"><br><sub>Hortense, côté pair</sub><br></td><td valign="top"><b>4.</b> Accuse Célestin, le facteur, ou dénonce-le à Hortense. Sans brouillon, Célestin peut encore avouer (Discours ou Science).</td></tr>
 </table>
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| « Célestin, le facteur. J'ai de quoi le prouver. » | 700 XP |
-| Obtenir ses aveux | 200 XP, et un faussaire bien utile |
-| Réconcilier tout le monde contre Providence, chez Achille | 1200 XP, karma +10 |
-| Se taire contre 200 $ | 250 XP, karma -15 |
-| Verser la fiole de Corbin dans le café du jeudi | 700 XP, karma -30 |
+| « Célestin, le facteur. J'ai de quoi le prouver. » | 530 XP |
+| Obtenir ses aveux | 150 XP, et un faussaire bien utile |
+| Réconcilier tout le monde contre Providence, chez Achille | 900 XP, karma +10 |
+| Se taire contre 200 $ | 190 XP, karma -15 |
+| Verser la fiole de Corbin dans le café du jeudi | 530 XP, karma -30 |
 
 [Haut de la page](#vis-à-vis-et-le-zéro)
 
@@ -51,8 +52,8 @@ Deux moitiés de village de chaque côté d'une route : les Pairs et les Impairs
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| « Voilà la récolte : deux cents pour vous, cent pour moi. » | 500 XP, karma +10, et 100 $ pour toi |
-| Tout garder | 300 $, 200 XP, karma -15 |
+| « Voilà la récolte : deux cents pour vous, cent pour moi. » | 380 XP, karma +10, et 100 $ pour toi |
+| Tout garder | 300 $, 150 XP, karma -15 |
 
 [Haut de la page](#vis-à-vis-et-le-zéro)
 
@@ -70,9 +71,9 @@ Deux moitiés de village de chaque côté d'une route : les Pairs et les Impairs
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| « Leurs voisins les rachètent, et ils s'excusent. [601 $] » | 900 XP, karma +35 |
-| « Je prends les deux. Ouvre la cage. [601 $] » (400 $ si tu es esclavagiste) | 700 XP, karma +30 |
-| Voler la clé, dévisser la charnière (Pièges), monter son associé contre lui ou lui faire peur (Discours) | 700 XP, karma +15 à +30 |
+| « Leurs voisins les rachètent, et ils s'excusent. [601 $] » | 680 XP, karma +35 |
+| « Je prends les deux. Ouvre la cage. [601 $] » (400 $ si tu es esclavagiste) | 530 XP, karma +30 |
+| Voler la clé, dévisser la charnière (Pièges), monter son associé contre lui ou lui faire peur (Discours) | 530 XP, karma +15 à +30 |
 | Le combattre | possible, mais dangereux |
 
 [Haut de la page](#vis-à-vis-et-le-zéro)
@@ -92,10 +93,10 @@ Deux moitiés de village de chaque côté d'une route : les Pairs et les Impairs
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| Cinq bottes : « J'ai la botte de la veuve, et une autre que m'a donnée le fossoyeur. Ca vous en fait cinq. » | 700 XP, karma +15 |
-| Leur donner la quatrième | 400 XP |
-| Convaincre la veuve de les accueillir (Discours) | 400 XP |
-| Leur vendre 60 $ | 200 XP |
+| Cinq bottes : « J'ai la botte de la veuve, et une autre que m'a donnée le fossoyeur. Ca vous en fait cinq. » | 530 XP, karma +15 |
+| Leur donner la quatrième | 300 XP |
+| Convaincre la veuve de les accueillir (Discours) | 300 XP |
+| Leur vendre 60 $ | 150 XP |
 
 [Haut de la page](#vis-à-vis-et-le-zéro)
 
@@ -112,11 +113,11 @@ Deux moitiés de village de chaque côté d'une route : les Pairs et les Impairs
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| « Votre filleul Zéphyrin vous invite à rester dîner. » (si tu en as parlé à Zéphyrin) | 900 XP, karma +25 |
-| Tirer la corde (Corps à corps) | 800 XP, karma +15 |
-| Le retourner (Discours) ou couper la corde (Vol) | 700 XP, karma +15 |
-| Demander l'avis du chien | 500 XP, karma +10 |
-| Payer 150 $ | 400 XP, karma +10 |
+| « Votre filleul Zéphyrin vous invite à rester dîner. » (si tu en as parlé à Zéphyrin) | 680 XP, karma +25 |
+| Tirer la corde (Corps à corps) | 600 XP, karma +15 |
+| Le retourner (Discours) ou couper la corde (Vol) | 530 XP, karma +15 |
+| Demander l'avis du chien | 380 XP, karma +10 |
+| Payer 150 $ | 300 XP, karma +10 |
 | Livrer deux habitants | 300 $, karma -40 |
 
 [Haut de la page](#vis-à-vis-et-le-zéro)

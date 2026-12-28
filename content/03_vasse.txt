@@ -59,6 +59,7 @@ Ensuite ? Il me reste quelques minutes, si vous avez autre chose. | And then? I 
 - iris {$IRIS=1; $PROG<10} Je voudrais qu'une de vos techniciennes parte avec moi : Iris Delmas. | I'd like one of your technicians to leave with me: Iris Delmas.
 - ferdi {$FERDI=2} Ferdinand revend les remèdes que vous lui donnez. | Ferdinand is selling the remedies you give him.
 - bos {$BOS=1; &CHERCH=1; $PLAN!=3} La Confrérie de l'Acier vous cherche. | The Brotherhood of Steel is looking for you.
+- guerre_dit {&GUERRE=1; $PLAN<2; $BOS=1; $PROG<11} La Confrérie prépare l'assaut. Je connais son plan. | The Brotherhood is preparing an assault. I know their plan.
 - piege_ok {$BOS=1; $PLAN=3} Rappelez-moi comment je dois m'y prendre avec la Confrérie. | Remind me how I'm supposed to handle the Brotherhood.
 - impayes {$PRUD=2; $PRUD:=3; caps 900} Les Imprévus réclament leurs trois mois de salaire. | The Contingencies want their three months' back pay.
 - chambre {&CHAMOI=1; fresh 9} A Bonne-Entente, Moïse attend toujours la chambre promise. | In Harmony, Moses is still waiting for the room he was promised.
@@ -67,7 +68,7 @@ Ensuite ? Il me reste quelques minutes, si vous avez autre chose. | And then? I 
 - siege_vu {x(global_var(494) == 8); fresh 25} J'ai trouvé votre siège. C'était une plate-forme, en pleine mer. | I found your headquarters. It was a platform, out at sea.
 - chapeau {$BILL=1} En 2077, une Vasseur est entrée ici avec un chapeau vert. | In 2077, a Vasseur came in here wearing a green hat.
 - retour {} Non, rien d'important. | No, nothing important.
-= chambre {mark 9; xp 100}
+= chambre {mark 9; xp 80}
 Nous lui en avons bien gardé une. C'est la même que celle des trois autres observateurs, mais comme aucun d'eux n'est jamais venu la réclamer, nous y rangeons des chaises. Voici la clé. Dites-lui d'apporter un coussin, elles sont toutes en métal. | We did keep one for him. It's the same one as for the other three observers, but since none of them ever came to claim it, we store chairs in it. Here's the key. Tell him to bring a cushion, the chairs are all metal.
 - . {} Je crois qu'il va pleurer. | I think he's going to cry.
 - cham_vingt {} Il attend cette clé depuis vingt-quatre ans. | He's been waiting for that key for twenty-four years.
@@ -75,7 +76,7 @@ Nous lui en avons bien gardé une. C'est la même que celle des trois autres obs
 Vingt-quatre ans, oui. Il m'écrit chaque premier janvier pour demander si la chambre a une fenêtre. Je n'ai jamais répondu, parce que je ne voyais pas comment l'annoncer à un homme qui avait encore de l'espoir : nous sommes sous terre. | Twenty-four years, yes. He writes to me every January first to ask whether the room has a window. I never answered, because I didn't see how to break it to a man who still had hope: we're underground.
 - divers2 {} Je lui dirai que la vue est calme. | I'll tell him the view is quiet.
 - divers2 {} Vous auriez pu lui écrire ça. Une ligne suffisait. | You could have written him that. One line would have done.
-= recus {$LITS:=5; xp 900; karma 15; rep NC 20; rep AB 10}
+= recus {$LITS:=5; xp 680; karma 15; rep NC 20; rep AB 10}
 "Des reçus ? Montrez-les-moi." Elle les compte un par un. "Ces gens ont vu la guerre, ils ne meurent pas et ils notent la date de tout. Savez-vous ce que vaudrait une étude sur trois siècles ?" Elle tamponne la liste. "Dites-leur que leur dossier est accepté. Il a cent soixante-quatre ans de retard, et nous leur présentons nos excuses pour l'attente." | "Receipts? Show me." She counts them one by one. "These people saw the war, they don't die, and they write down the date of everything. Do you know what a three-century study would be worth?" She stamps the list. "Tell them their application is accepted. It's a hundred and sixty-four years late, and we apologize for the wait."
 - divers2 {iq 0} Pour l'attente, ils ont l'habitude. | As far as waiting goes, they've had practice.
 - recus_prix {} Ce sont des gens, pas une étude. Vous le savez ? | They're people, not a study. You do know that?
@@ -83,11 +84,11 @@ Vingt-quatre ans, oui. Il m'écrit chaque premier janvier pour demander si la ch
 Je le sais fort bien : une étude ne tousse pas, et ne demande pas à voir le menu. Ils auront un lit, une lampe et de l'eau chaude, et on leur posera douze questions par semaine. A votre avis, combien de villages leur en ont offert autant depuis la guerre ? | I know it perfectly well: a study doesn't cough, and it doesn't ask to see the menu. They'll have a bed, a lamp and hot water, and we'll ask them twelve questions a week. How many villages do you think have offered them as much since the war?
 - divers2 {} Aucun. C'est bien ce qui me gêne. | None. That's what bothers me.
 - divers2 {} Prévenez vos gens : ils racontent très bien la file d'attente. | Warn your people: they tell the story of the waiting line very well.
-= noires {$SOLE:=4; caps 600; xp 400; karma -10; rep AB 10; rep CO -10}
+= noires {$SOLE:=4; caps 600; xp 300; karma -10; rep AB 10; rep CO -10}
 Son stylo s'arrête. "Des armures noires, dites-vous, et neuves ? Et leur machine volante, portait-elle un sigle ?" Elle te paie six cents dollars sans discuter, ce qui est mauvais signe. "Ce sont eux que nous appelons le siège. Nous leur avons écrit cinquante-huit mille rapports, et ils passaient au-dessus de nos têtes sans s'arrêter." | Her pen stops. "Black armor, you say, and new? And their flying machine, did it carry an emblem?" She pays you six hundred dollars without arguing, which is a bad sign. "Those are the people we call Headquarters. We wrote them fifty-eight thousand reports, and they were flying over our heads without stopping."
 - q1 {} Vous voulez que je leur fasse signe, la prochaine fois ? | Do you want me to wave to them next time?
 - . {} Alors fermez bien votre trappe. | Then keep your hatch shut tight.
-= siege_vu {mark 25; xp 500}
+= siege_vu {mark 25; xp 380}
 Elle remet son stylo bien droit devant elle, et il lui faut un moment pour parler. "Vous avez trouvé le siège... Est-ce qu'ils avaient reçu nos rapports ?" | She sets her pen down very straight in front of her, and it takes her a moment to speak. "You found Headquarters... Had they received our reports?"
 - siege_boum {} Je ne sais pas. Tout a explosé. | I don't know. Everything blew up.
 - siege_lu {karma 5; rep AB 5} Oui, tous. Ils les lisaient le soir. [Mentir.] | Yes, all of them. They read them in the evening. [Lie.]
@@ -103,7 +104,7 @@ Elle regarde la pile de feuilles blanches à sa droite. "A la même adresse. Qua
 Elle ne dit rien pendant longtemps, puis elle demande presque à voix basse : "Et les marges ? Je les ai toujours tracées moi-même, à la règle. Est-ce qu'ils avaient remarqué les marges ?" | She says nothing for a long time, then asks, almost in a whisper: "And the margins? I always drew them myself, with a ruler. Had they noticed the margins?"
 - divers2 {iq 0} Ils ne parlaient que de ça. | They talked about nothing else.
 - divers2 {iq 0} Un général les montrait aux nouvelles recrues. | There was a general who showed them to the new recruits.
-= chapeau {$BILL:=2; xp 200}
+= chapeau {$BILL:=2; xp 150}
 C'était ma trisaïeule, la 43e et dernière personne admise. On raconte son histoire à tous les repas de famille : un homme barrait la porte, alors elle l'a bousculé et elle est passée. "Chez les Vasseur, on n'attend pas son tour." Nous l'avons même brodé sur un coussin. Pourquoi me demandez-vous cela ? | That was my great-great-grandmother, the 43rd and last person admitted. Her story is told at every family dinner: a man was blocking the door, so she shoved him aside and went in. "A Vasseur doesn't wait her turn." We even embroidered it on a cushion. Why do you ask?
 - chapeau2 {} Elle ne l'a pas bousculé. Il s'est écarté et il lui a dit : "Après vous." | She didn't shove him. He stepped aside and told her: "After you."
 - . {} Pour rien, simple curiosité. | No reason, just curious.
@@ -121,7 +122,7 @@ Les pillards du Péage ? Ils figurent bien dans notre budget, entre la météo e
 - . {} Je leur porterai l'argent. | I'll take them the money.
 = bilan
 Elle commence par la dernière ligne, comme tous les chefs. "Le groupe témoin, celui auquel nous ne faisions rien, se portait mieux que tous les autres. Je le savais déjà : c'est moi qui ai fait supprimer le groupe témoin." Elle ouvre un tiroir. "Combien voulez-vous pour ce bilan ?" | She starts with the last line, the way all bosses do. "The control group, the one we did nothing to, was doing better than all the others. I knew that already: I'm the one who had the control group removed." She opens a drawer. "How much do you want for these findings?"
-- bilan_vend {take %BILAN 1; $BILAN:=4; caps 1500; xp 600; karma -40; rep DB -25; rep AB 15} J'en veux mille cinq cents dollars. | I want fifteen hundred dollars for them.
+- bilan_vend {take %BILAN 1; $BILAN:=4; caps 1500; xp 450; karma -40; rep DB -25; rep AB 15} J'en veux mille cinq cents dollars. | I want fifteen hundred dollars for them.
 - combat {} Il n'est pas à vendre. Et vous, vous allez payer autrement. | They're not for sale. And you're going to pay another way.
 - retour {} Je préfère le garder. | I'd rather keep them.
 = bilan_vend
@@ -183,7 +184,7 @@ Mais on nous l'a fait. Croyez-vous que Vault-Tec construisait des abris par bont
 - retour {} Des cobayes qui élèvent des cobayes. Je m'en souviendrai. | Guinea pigs raising guinea pigs. I'll remember that.
 = agent
 Peut-être bien. Ferdinand boit, et il parle. Vous, vous savez marcher, tuer et revenir. Je vous propose cinq cents dollars tout de suite, puis cent dollars par semaine. En échange, vous ne dites rien au village de ce que vous avez vu ici, et le programme continue. | Perhaps so. Ferdinand drinks, and he talks. You know how to walk, kill and come back. I'm offering you five hundred dollars right now, then a hundred dollars a week. In exchange, you tell the village nothing of what you've seen here, and the Program goes on.
-- contrat {$DIT=0; $PROG:=10; caps 500; xp 700; karma -50; rep DB -50; rep AB 40; x$PAYE:=today} C'est d'accord. Où est-ce que je signe ? | It's a deal. Where do I sign?
+- contrat {$DIT=0; $PROG:=10; caps 500; xp 530; karma -50; rep DB -50; rep AB 40; x$PAYE:=today} C'est d'accord. Où est-ce que je signe ? | It's a deal. Where do I sign?
 - trop {$DIT>=1} C'est d'accord, mais le village est déjà au courant. | It's a deal, but the village already knows.
 - . {} Non, je refuse. | No, I refuse.
 = trop
@@ -211,26 +212,30 @@ Ce sont des chevaliers. Ils prétendent protéger le monde de la technologie, et
 - piege {$PLAN<2; $PROG<14} Et si je vous les amenais, plutôt ? | And what if I brought them to you instead?
 - pareil {} Eux aussi, ils disent agir pour le bien des gens. | They also say they're doing it for people's own good.
 - divers2 {} J'irai voir Bruno. | I'll go see him.
+= guerre_dit {xp 150; rep AB 10}
+Tu lui racontes tout : les arrières, les rondes, la porte. Elle écoute sans rien noter, et chez elle, c'est mauvais signe. "Ils vous ont donné une liste. Et vous, vous l'avez apportée ici, avec les cases déjà cochées, je suppose." Elle regarde l'heure. "Qu'est-ce que vous proposez ?" | You tell her everything: the rear, the rounds, the door. She listens without taking notes, and with her that's a bad sign. "They gave you a list. And you've brought it here, with some of the boxes already checked, I imagine." She looks at the time. "What do you suggest?"
+- piege {$PLAN<2} Laissez-les venir. Et refermez derrière eux. | Let them come. And close up behind them.
+- divers2 {iq 0} Je voulais seulement que vous le sachiez. | I only wanted you to know.
 = piege
 Elle repose son stylo, ce qu'elle ne fait jamais. "Ici, dans l'abri ? Quatre hommes armés, obéissants, et certains d'avoir raison..." Elle réfléchit à voix haute. "On les enfermerait, et on les observerait. Savez-vous depuis combien d'années je réclame un site 6 ?" | She puts down her pen, which she never does. "Here, in the Vault? Four armed men, obedient, and certain they're right..." She thinks out loud. "We'd lock them in, and we'd observe them. Do you know how many years I've been asking for a Site 6?"
 - piege_theme {} Et qu'est-ce que vous étudieriez, chez eux ? | And what would you study in them?
-- piege_ok {$PLAN:=3; xp 200} Préparez-leur une chambre. Je vous les amène. | Get a room ready for them. I'll bring them to you.
+- piege_ok {$PLAN:=3; xp 150} Préparez-leur une chambre. Je vous les amène. | Get a room ready for them. I'll bring them to you.
 - divers2 {} Je plaisantais. | I was joking.
 = piege_theme
 L'obéissance. Chaque jour, nous glisserions sous leur porte un ordre parfaitement absurde, signé d'un supérieur, et nous compterions les jours jusqu'à ce que l'un d'eux demande pourquoi. Gaspard prend déjà les paris : il dit quatre ans. Moi, j'ai parié sur jamais. | Obedience. Every day, we'd slip a perfectly absurd order under their door, signed by a superior, and we'd count the days until one of them asks why. Gaspard is already taking bets: he says four years. I put my money on never.
-- piege_ok {$PLAN:=3; xp 200} Alors préparez-leur une chambre. Je vous les amène. | Then get a room ready for them. I'll bring them to you.
+- piege_ok {$PLAN:=3; xp 150} Alors préparez-leur une chambre. Je vous les amène. | Then get a room ready for them. I'll bring them to you.
 - retour {} Même venant de vous, c'est beaucoup. | That's a lot, even for you.
 = piege_ok
-Alors donnez-leur notre adresse, la vraie, et laissez-les venir. Dès qu'ils seront dans le sas, nous fermerons les deux portes. C'est l'avantage des gens en armure : ils ne se demandent jamais pourquoi la porte était ouverte. | Then give them our address, the real one, and let them come. As soon as they're in the airlock, we'll close both doors. That's the advantage of people in armor: they never ask themselves why the door was open.
+Alors donnez-leur notre adresse, la vraie, et laissez-les venir. Mais il faut d'abord deux choses. Que Bruno pose un verrou du bon côté du sas : dehors. Et qu'Auguste leur rédige un premier ordre, pour qu'ils aient de quoi obéir. Dès qu'ils seront dans le sas, nous fermerons les deux portes. C'est l'avantage des gens en armure : ils ne se demandent jamais pourquoi la porte était ouverte. | Then give them our address, the real one, and let them come. But two things have to come first. Bruno must fit a bolt on the right side of the airlock: the outside. And Auguste must write them a first order, so that they have something to obey. As soon as they're in the airlock, we'll close both doors. That's the advantage of people in armor: they never ask themselves why the door was open.
 - divers2 {iq 0} Entendu : la vraie adresse, et le sas fera le reste. | Understood: the real address, and the airlock does the rest.
 - . {} Je vais les inviter de votre part. | I'll go invite them on your behalf.
-= paye6 {$PLAN:=6; caps 1200; xp 400}
+= paye6 {$PLAN:=6; caps 1200; xp 300}
 Vos paladins sont entrés dans le sas en chantant. Leur scribe s'est arrêté au deuxième couplet quand il a entendu la porte se fermer, mais les autres sont allés jusqu'au bout de la chanson. Voici vos douze cents dollars. Vous livrez les gens comme d'autres livrent le pain. | Your paladins walked into the airlock singing. Their scribe stopped at the second verse when he heard the door close, but the others went on to the end of the song. Here are your twelve hundred dollars. You deliver people the way others deliver bread.
 - retour {} Le pain est plus difficile à tromper. | Bread is harder to fool.
 - . {} Envoyez-moi la facture du pain. | Send me the bill for the bread.
 = sourde
 Elle tapote son casque du bout du doigt. "Je n'entends plus rien. Le puits, l'autel, les poutres, tous nos micros se sont tus en même temps. Cent soixante ans que nous écoutons les autres murmurer, et maintenant, dans ce silence, je n'entends plus que moi. C'est épouvantable. Je n'imaginais pas que je pensais autant." | She taps her headset with one finger. "I can't hear anything anymore. The well, the altar, the beams, all our microphones went silent at once. A hundred and sixty years of listening to other people murmur, and now, in this silence, I can hear only myself. It's dreadful. I had no idea I thought so much."
-- rancon {i%COEUR>=1; take %COEUR 1; $PLAN:=5; caps 1500; xp 700; karma -10; rep AB -25} J'ai trouvé votre Coeur par terre. Il est à vous pour quinze cents dollars. | I found your Core on the ground. It's yours for fifteen hundred dollars.
+- rancon {i%COEUR>=1; take %COEUR 1; $PLAN:=5; caps 1500; xp 530; karma -10; rep AB -25} J'ai trouvé votre Coeur par terre. Il est à vous pour quinze cents dollars. | I found your Core on the ground. It's yours for fifteen hundred dollars.
 - . {} Reposez-vous un peu. | Get some rest.
 = rancon
 Vous me volez mes oreilles, et vous avez l'audace de me les revendre ! Mademoiselle Delmas avait pourtant prévenu, page six de son rapport sur vous : "Ne laisse jamais traîner un dollar." J'aurais dû la lire plus attentivement. Voici votre argent. | You steal my ears, and you have the nerve to sell them back to me! Miss Delmas did warn us, on page six of her report on you: "Never leaves a dollar lying around." I should have read her more carefully. Here is your money.
@@ -254,7 +259,7 @@ Des volontaires payés ? Mais un sujet que l'on paie sait qu'il est observé. Il
 = pacte_non
 C'est bien tourné, mais je déjeune tous les jours avec des gens qui parlent bien, et je n'ai encore jamais changé d'avis au dessert. Apportez-moi une raison écrite, que je puisse ranger dans un classeur. | Nicely put, but I have lunch every day with people who speak well, and I have never yet changed my mind over dessert. Bring me a reason in writing, one I can file in a binder.
 - retour {} Je vais vous trouver ça. | I'll find you one.
-= pacte_ok {$PROG:=13; $DIT:=3; xp 1500; karma 60; rep AB 30; rep DB 30; caps 300}
+= pacte_ok {$PROG:=13; $DIT:=3; xp 1130; karma 60; rep AB 30; rep DB 30; caps 300}
 Elle a un rire bref, qui ressemble à une toux. "Des volontaires... Depuis cent soixante ans, nous cherchons à savoir comment les gens réagissent, et personne ici n'a jamais pensé à leur poser la question. Très bien, je signe. Il n'y aura plus de pannes, plus de maladies, et ils seront payés chaque semaine." | She gives a short laugh that sounds like a cough. "Volunteers... For a hundred and sixty years we've been trying to find out how people react, and nobody here ever thought of asking them. Very well, I'll sign. There will be no more breakdowns, no more sicknesses, and they'll be paid every week."
 - retour {iq 0} Basile va vouloir tout relire. Au moins trois fois. | Basile will want to read it all again. At least three times.
 - pacte_leg {} Vous auriez pu y penser dès votre premier jour ici. | You could have thought of it on your very first day.
@@ -274,8 +279,8 @@ Ce matin, quarante-trois personnes se sont levées dans cet abri sans avoir rien
 - . {} Je vous souhaite bonne chance. | I wish you luck.
 = siege {&SIEGVU=0?1}
 Elle va fermer la porte. "Cinquante-huit mille rapports envoyés, et pas un seul accusé de réception. Que devais-je faire ? Dire à quarante-trois personnes que leur vie entière n'avait servi à rien ? Grâce à moi, elles ont de l'eau chaude et un but, et je n'ai menti que sur le second. Rendez-moi ce dossier, je vous prie." | She goes to close the door. "Fifty-eight thousand reports sent, and not one acknowledgment. What was I supposed to do? Tell forty-three people that their entire lives had been for nothing? Thanks to me they have hot water and a purpose, and I only lied about the second. Give me back that file, please."
-- rendu {take %DOSSIER 1; $DOSSIER!=3?4; caps 600; xp 400} Il vous en coûtera six cents dollars. | It'll cost you six hundred dollars.
-- rendu_g {take %DOSSIER 1; $DOSSIER!=3?4; xp 500; karma 5; rep AB 20} Tenez, reprenez-le. Ils n'ont pas besoin de savoir. | Here, take it back. They don't need to know.
+- rendu {take %DOSSIER 1; $DOSSIER!=3?4; caps 600; xp 300} Il vous en coûtera six cents dollars. | It'll cost you six hundred dollars.
+- rendu_g {take %DOSSIER 1; $DOSSIER!=3?4; xp 380; karma 5; rep AB 20} Tenez, reprenez-le. Ils n'ont pas besoin de savoir. | Here, take it back. They don't need to know.
 - retour {} Pas tout de suite. | Not just yet.
 = rendu
 Marché conclu. Je sais que Brandt vous en aurait donné quatre cents. Il paie moins parce qu'il ne lit pas, et qu'il ne sait donc jamais ce qu'il achète. | Done. I know Brandt would have given you four hundred for it. He pays less because he doesn't read, so he never knows what he's buying.
@@ -287,7 +292,7 @@ Merci. Quarante-trois personnes viendraient vous remercier aussi, si seulement n
 - . {} C'est bien ce qui m'inquiète. | That's what worries me.
 = be
 Alors vous avez vu ce qu'est le Protocole 9, la clôture d'un site. Les habitants avaient trouvé nos micros, et ils allaient prévenir les autres villages. Ils étaient soixante et un. J'ai signé l'ordre un matin, et à midi, je suis allée déjeuner. C'est bien ce que vous vouliez m'entendre dire ? | So you've seen what Protocol 9 is: the closing of a site. The residents had found our microphones, and they were going to warn the other villages. There were sixty-one of them. I signed the order one morning, and at noon I went to lunch. Is that what you wanted to hear me say?
-- be_vend {take %LOG 1; $LOG:=4; caps 700; karma -30; rep BE -25; rep AB 10; xp 300} J'ai le journal de votre observateur. J'en veux sept cents dollars. | I have your observer's log. I want seven hundred dollars for it.
+- be_vend {take %LOG 1; $LOG:=4; caps 700; karma -30; rep BE -25; rep AB 10; xp 230} J'ai le journal de votre observateur. J'en veux sept cents dollars. | I have your observer's log. I want seven hundred dollars for it.
 - combat {} Oui, je voulais l'entendre avant de tirer. | Yes, I wanted to hear it before I shoot.
 - q4 {} Et vous avez bien mangé, ce midi-là ? | And did you eat well, that day?
 - be_noms {} Vous connaissez leurs noms, au moins ? | Do you at least know their names?
@@ -299,7 +304,7 @@ Alors vous avez vu ce qu'est le Protocole 9, la clôture d'un site. Les habitant
 Les voici. Cela fait à peu près onze dollars par mort. Ne me regardez pas de cette façon : moi, j'ai donné un ordre, mais c'est vous qui avez fixé le prix. | Here they are. That comes to about eleven dollars per dead person. Don't look at me like that: I gave an order, but you're the one who set the price.
 - retour {iq 0} J'aurais dû demander plus. | I should have asked for more.
 - . {} [Prendre l'argent sans la regarder.] | [Take the money without looking at her.]
-= iris {$IRIS:=2; xp 150}
+= iris {$IRIS:=2; xp 110}
 Delmas ? Elle est capable d'écrire neuf pages sur un marchand qui balaie son magasin. Prenez-la, si vous voulez. Seulement, personne n'a le droit de quitter l'abri vivant, alors je vais la déclarer morte. J'écrirai : chute dans l'escalier, c'est notre formule habituelle. Pensez à la prévenir, cela évitera les malentendus. | Delmas? She is capable of writing nine pages about a shopkeeper sweeping his store. Take her, if you like. Only, nobody is allowed to leave the Vault alive, so I'm going to declare her dead. I'll write: fell down the stairs, that's our usual wording. Do remember to let her know, it will avoid misunderstandings.
 - divers2 {iq 0} Je lui présenterai vos condoléances. | I'll give her your condolences.
 - iris_neuf {} Et ces neuf pages, vous les avez lues ? | And those nine pages, did you read them?
@@ -307,7 +312,7 @@ Delmas ? Elle est capable d'écrire neuf pages sur un marchand qui balaie son ma
 Deux fois. Il n'y a pas un chiffre utilisable, et pourtant je pourrais vous dire de quel côté il commence à balayer. Elle referme le dossier. "Une observatrice qui s'attache à ses sujets, c'est une perte pour le programme. Partez vite, avant que je ne la remplace par quelqu'un de compétent." | Twice. There isn't one usable figure in them, and yet I could tell you which side he starts sweeping from. She closes the folder. "An observer who grows attached to her subjects is a loss to the Program. Go quickly, before I replace her with somebody competent."
 - divers2 {} On dirait presque que vous l'enviez. | You almost sound like you envy her.
 - . {} Nous partons. | We're going.
-= ferdi {$FERDI:=5; xp 150}
+= ferdi {$FERDI:=5; xp 110}
 Je suis au courant, et cela nous arrange : nous n'avons pas besoin de le payer. De plus, il augmente ses prix chaque fois que la vieille dame tousse davantage. De tous nos instruments de mesure, c'est le plus fiable. | I'm aware of it, and it suits us: it means we don't have to pay him. What's more, he raises his prices whenever the old lady coughs harder. Of all our measuring instruments, he's the most reliable.
 - divers2 {} Evidemment. J'aurais dû m'en douter. | Of course. I should have known.
 - divers2 {} La vieille dame, elle, elle paie deux fois. | The old lady is the one who pays twice.
@@ -318,9 +323,9 @@ Je suis au courant, et cela nous arrange : nous n'avons pas besoin de le payer. 
 - sept_ok {&SEPT=2} Le haut-parleur est en place, à Church-City. | The speaker is in place at Church-City.
 = sept
 Elle pose son stylo. "Depuis cent soixante-quatre ans, je retire des choses aux gens pour voir s'ils obéissent. Et ceux-là, on ne leur a rien donné, et ils obéissent ?" Elle prend une chemise neuve et y écrit "Site 7". "Il ne leur manque qu'une voix. Cachez ce haut-parleur dans leur cabine, et vous aurez huit cents dollars à votre retour." L'appareil est gros comme le poing. | She puts down her pen. "For a hundred and sixty-four years I've been taking things away from people to see whether they'd obey. And those people were given nothing, and they obey?" She takes a fresh folder and writes "Site 7" on it. "All they lack is a voice. Hide this speaker in their box, and you'll have eight hundred dollars when you return." The thing is the size of a fist.
-- retour {iq 0; &SEPT:=1; xp 100} Donnez-le-moi, je m'en charge. | Give it to me, I'll take care of it.
+- retour {iq 0; &SEPT:=1; xp 80} Donnez-le-moi, je m'en charge. | Give it to me, I'll take care of it.
 - retour {iq 0} Laissez-les donc attendre tranquilles. | Let them wait in peace.
-= sept_ok {&SEPT:=3; caps 800; xp 600; karma -25; rep EG -25; rep AB 20}
+= sept_ok {&SEPT:=3; caps 800; xp 450; karma -25; rep EG -25; rep AB 20}
 Elle appuie sur un bouton, puis elle hésite : d'habitude, c'est elle qui écoute. "Bonjour", dit-elle enfin. Dans le casque, très loin, tu entends dix personnes tomber à genoux. Elle coupe aussitôt le micro, comme si elle s'était brûlée. "Voici vos huit cents dollars. Laissez-moi, maintenant, s'il vous plaît." | She presses a button, then hesitates: she's usually the one who listens. "Hello," she says at last. In the headset, very far away, you hear ten people drop to their knees. She cuts the microphone at once, as if she'd burned herself. "Here are your eight hundred dollars. Leave me now, please."
 - sept_dem {} Qu'est-ce que vous allez leur dire, demain ? | What are you going to tell them tomorrow?
 - . {} [Prendre l'argent et sortir sans bruit.] | [Take the money and leave quietly.]
@@ -351,17 +356,17 @@ Elle ferme la porte. "Odilon, notre vérificateur. Il compte tout, c'est sa fonc
 = compte_non
 Pas du tout. Je vous demande de constater que les gens meurent, et que certains le font au bon moment. Si cela vous gêne, n'y pensez plus. Il continuera de compter, et un jour, il arrivera à vous. | Not at all. I'm asking you to observe that people die, and that some of them do it at the right time. If that bothers you, think no more about it. He'll go on counting, and one day he'll get to you.
 - retour {iq 0} J'y penserai quand même. | I'll think about it all the same.
-= compte_paie {&ARTICL:=6; caps 800; xp 500; rep AB 15; karma -20}
+= compte_paie {&ARTICL:=6; caps 800; xp 380; rep AB 15; karma -20}
 On vient de me l'apprendre. Le coeur, dit Solène. J'ai signé l'avis moi-même, et j'ai fait observer une minute de silence. Quelqu'un l'a chronométrée : cinquante-huit secondes. Il aurait été furieux. | I've just been told. His heart, Solène says. I signed the notice myself, and had a minute's silence observed. Somebody timed it: fifty-eight seconds. He would have been furious.
 - retour {iq 0} [Prendre l'enveloppe.] | [Take the envelope.]
 = compte_faux
 Vous m'apportez une nouvelle, ou une formule de politesse ? Solène a signé son avis de décès, mais elle a rougi en me le donnant, et elle ne rougit jamais. | Are you bringing me news, or a figure of speech? Solène signed his death notice, but she blushed when she handed it to me, and she never blushes.
 ~ compte_cru/compte_su 14 -40 {} Elle l'aimait bien. Tout l'abri l'aimait bien. | She was fond of him. The whole Vault was fond of him.
 - compte_su {} Prenez-le comme vous voulez. | Take it however you like.
-= compte_cru {&ARTICL:=7; caps 800; xp 800; rep AB 10}
+= compte_cru {&ARTICL:=7; caps 800; xp 600; rep AB 10}
 "Oui. Il me disait bonjour en comptant jusqu'à un." Elle ouvre le tiroir et te donne l'enveloppe. Puis elle reste debout devant la porte trente-huit, et tu la vois, très vite, la toucher du doigt. | "Yes. He used to say good morning to me by counting to one." She opens the drawer and gives you the envelope. Then she stands in front of door thirty-eight, and you see her, very quickly, touch it with one finger.
 - retour {iq 0} [Prendre l'enveloppe.] | [Take the envelope.]
-= compte_su {&ARTICL:=7; xp 300; rep AB -5}
+= compte_su {&ARTICL:=7; xp 230; rep AB -5}
 "Je vois." Elle déchire l'avis en quatre, puis elle recolle les morceaux avec soin. "Officiellement, il est mort. Je m'en contenterai, puisque c'est l'officiel qui compte. Mais je ne paie pas pour un homme qui respire." | "I see." She tears the notice in four, then carefully tapes the pieces back together. "Officially, he is dead. I'll make do with that, since what's official is what counts. But I don't pay for a man who is breathing."
 - retour {iq 0} C'est de bonne guerre. | Fair enough.
 + fin10

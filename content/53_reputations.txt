@@ -10,13 +10,18 @@ Vous revoilà. Vous êtes toujours <un^une>, je le note. | There you are again. 
 % Oui ? Allez-y, je garde mon doigt sur la porte. | Yes? Go ahead, I'm keeping my finger on the door.
 + accueil,retour
 - article {} Et le règlement, vous l'avez compté aussi ? | Did you count the regulations too?
+- rondes {&GUERRE=1; &GUECPT=0; $PLAN<2} Et les gardes, vous comptez leurs rondes ? | And the guards, do you count their rounds?
 - habitudes {&ARTICL=1} Vous faites la même chose tous les jours ? | Do you do the same thing every day?
 - prevenir {$PROG!=16; m11=0; &ARTICL=1; &ODIFAU=0} Vasseur veut votre mort. Une mort naturelle. | Vasseur wants you dead. By natural causes.
 - soulage {&ARTICL=1; x(global_var($PROG) == 16 or map_var(11) == 1)} Vasseur voulait votre mort. C'est fini, maintenant. | Vasseur wanted you dead. That's over now.
-- partir {&ODIFAU=2} Voilà votre certificat de décès. Il faut partir, maintenant. | Here's your death certificate. You have to leave now.
+- porte {&ODIFAU=2} Voilà votre certificat de décès. Il faut partir, maintenant. | Here's your death certificate. You have to leave now.
+- partir {&ODIFAU=3} La porte est arrangée. Venez, et ne comptez pas à voix haute. | The door is taken care of. Come on, and don't count out loud.
 - lampe {$PROG!=16; m11=0; &ODILAM=1; &ARTICL=1} [Desserrer la lampe au-dessus de sa chaise, sans qu'il te voie.] | [Loosen the lamp above his chair without him seeing.]
 - coeur {$PROG!=16; m11=0; &ODICOE=1; &ARTICL=1} [Remplacer ses gouttes pour le coeur.] | [Switch his heart drops.]
 - . {} Je vous laisse compter. | I'll let you count.
+= rondes {&GUECPT:=1; xp 150}
+Bien sûr ! Une toutes les heures, sauf à quatre heures, parce qu'il fait froid. Ca fait vingt-trois par jour. J'ai proposé qu'on en fasse une de plus, pour arriver à un chiffre rond, et on m'a répondu que personne ne viendrait jamais à quatre heures. Pourquoi, vous aimeriez les accompagner ? | Of course! One every hour, except at four, because it's cold. That makes twenty-three a day. I suggested one more, to get to a round number, and they told me nobody would ever come at four o'clock. Why, would you like to go along with them?
+- retour {iq 0} Non. Quatre heures, c'est très bien. | No. Four o'clock is just fine.
 = article
 Quarante-trois ! Et tout le monde m'avait dit quarante-deux. Le dernier est écrit au dos de la dernière page, il suffisait de la tourner. Je l'ai signalé à la dirigeante, elle m'a félicité, et elle m'a demandé si je dormais bien. C'est une femme très attentive. | Forty-three! And everybody had told me forty-two. The last one is written on the back of the last page, you only had to turn it over. I reported it to the Overseer, she congratulated me, and she asked me whether I was sleeping well. She's a very caring woman.
 - article_quoi {} Et il dit quoi, le quarante-troisième ? | And what does the forty-third one say?
@@ -35,7 +40,7 @@ Il est quatre heures moins dix. La chaise est vide, la lampe est au-dessus, et e
 Le flacon est sur la table, à côté d'un petit papier où il a écrit "12". | The vial is on the table, next to a little piece of paper on which he has written "12."
 ~ mort/vu 7 -30 {} [Doubler la dose dans le flacon, sans changer la couleur.] | [Double the strength in the vial without changing the color.]
 - retour {} [Reposer le flacon.] | [Put the vial back.]
-= mort {&ARTICL:=2; xp 900; karma -30; vanish1}
+= mort {&ARTICL:=2; xp 680; karma -30; vanish1}
 A quatre heures, il s'assoit. Tu es déjà au bout du couloir. On entend un petit bruit, puis plus rien, et c'est ce rien qui fait sortir les gens de leur chambre : pour la première fois depuis trente ans, personne ne compte. | At four o'clock he sits down. You're already at the end of the corridor. There's a small sound, then nothing, and it's the nothing that brings people out of their rooms: for the first time in thirty years, nobody is counting.
 - . {iq 0} [Ne pas te retourner.] | [Don't look back.]
 = vu {&ALERTE:=1; rep AB -20; &ODIVU:=1}
@@ -51,11 +56,14 @@ A quatre heures, il s'assoit. Tu es déjà au bout du couloir. On entend un peti
 - . {iq 0} Je vais voir l'infirmière. | I'll go see the nurse.
 = prevenir_vote
 Il le lit, debout sur un banc, en suivant du doigt. Quarante personnes l'écoutent, la fourchette en l'air. Puis Paulin demande : "Et qui se présente ?" Personne ne bouge. On vote quand même, parce que c'est l'article. Vasseur est élue à l'unanimité, et elle paraît, un instant, terriblement déçue. | He reads it out, standing on a bench, following along with his finger. Forty people listen, forks in the air. Then Paulin asks: "And who's running?" Nobody moves. They vote anyway, because it's in the article. Vasseur is elected unanimously, and for a moment she looks terribly disappointed.
-- . {iq 0; &ARTICL:=5; xp 1300; karma 15; rep AB 10} Quarante-trois articles. Tout est appliqué. | Forty-three articles. Everything is being applied.
-= partir {&ARTICL:=4; xp 1000; karma 20; vanish1}
+- . {iq 0; &ARTICL:=5; xp 980; karma 15; rep AB 10} Quarante-trois articles. Tout est appliqué. | Forty-three articles. Everything is being applied.
+= porte
+"Et la grande porte ? Régis compte les gens, lui aussi. Il en compte très peu, alors il se souvient de tous." Il touche le certificat du bout du doigt. "Un mort qui marche, cela ferait deux irrégularités." | "And the great door? Regis counts people too. He counts very few, so he remembers them all." He touches the certificate with one fingertip. "A dead man walking would make two irregularities."
+- . {iq 0} Je vais parler à Régis. | I'll talk to Regis.
+= partir {&ARTICL:=4; xp 750; karma 20; vanish1}
 Il lit son certificat. "Une erreur : elle a écrit onze gouttes." Il la corrige, il range son carnet, et il touche une dernière fois la porte trente-huit. "D'après nos dossiers, à Bonne-Entente, il reste un homme et soixante et une tombes." Il s'arrête sur le seuil. "Est-ce que quelqu'un a vérifié ?" | He reads his certificate. "One mistake: she wrote eleven drops." He corrects it, puts his notebook away, and touches door thirty-eight one last time. "According to our files, there's one man left in Harmony, and sixty-one graves." He stops in the doorway. "Has anybody checked?"
 - . {iq 0} Mettez un chapeau. | Wear a hat.
-= soulage {&ARTICL:=5; xp 300}
+= soulage {&ARTICL:=5; xp 230}
 "Ma mort ? Je ne l'avais pas dans mes colonnes." Il cherche la bonne page, il écrit une ligne, et il la barre avec une règle. "Prévue, puis annulée. Cela fait zéro." Il touche la porte la plus proche, pour être sûr. "Alors, l'article quarante-trois... quelqu'un va peut-être le lire, maintenant. Pas moi. Moi, je compte." | "My death? I didn't have that in my columns." He looks for the right page, writes a line, and crosses it out with a ruler. "Scheduled, then canceled. That makes zero." He touches the nearest door, just to be sure. "So, article forty-three... maybe somebody will read it now. Not me. I count."
 - retour {iq 0} Continuez comme ça, Odilon. | Keep it up, Odilon.
 - . {iq 0} Je vous laisse compter. | I'll let you count.
@@ -91,20 +99,20 @@ Au Relais, loin au sud-est. Dans une des tentes, je crois. On l'entend, si on s'
 ~ feuille_vol/feuille_non 10 -40 {} [Lui prendre la feuille pendant qu'il regarde la route.] | [Take the sheet while he's watching the road.]
 - feuille_dit {} Carmin m'a envoyé vous la prendre. | Carmin sent me to take it from you.
 - . {} Gardez ça bien fermé. | Keep that well buttoned.
-= feuille_vol {&COLONN:=2; &FAUXIT:=0; xp 300; karma -10}
+= feuille_vol {&COLONN:=2; &FAUXIT:=0; xp 230; karma -10}
 Tu lis en marchant : "Mardi. Par le nord. Deux chariots, eau, peaux." Et en bas, d'une autre écriture, plus jeune : "Papa, n'oublie pas ton chapeau." | You read as you walk: "Tuesday. North road. Two wagons, water, hides." And at the bottom, in another, younger hand: "Dad, don't forget your hat."
 - . {iq 0} [Plier la feuille.] | [Fold the sheet.]
 = feuille_non
 Il pose la main sur sa poche. "Elle tombe toujours", dit-il gentiment, et il la reboutonne. Il n'a même pas pensé que tu pouvais le voler. | He puts his hand on his pocket. "It's always falling out," he says kindly, and buttons it up again. It didn't even occur to him that you might be robbing him.
 - retour {iq 0} Il faudrait recoudre ça. | You should get that mended.
-= feuille_dit {&COLONN:=2; &FAUXIT:=1; xp 300; karma 5}
+= feuille_dit {&COLONN:=2; &FAUXIT:=1; xp 230; karma 5}
 Il devient tout pâle, puis il sort la feuille, et un crayon. "Alors, donnez-la-lui." Il t'explique tout bas : mardi, il ne passera pas par le nord, il passera par le sud. Au nord, à cette heure-là, il y a la relève du poste avancé. "Il voudra vérifier que vous l'avez lue. Il vérifie toujours. Rappelez-vous ce que je vous ai dit pour le puits." | He turns very pale, then takes out the sheet, and a pencil. "Then give it to him." He explains in a low voice: on Tuesday he won't be taking the north road, he'll take the south. On the north road, at that hour, they're changing the guard at the forward post. "He'll want to check that you've read it. He always checks. Remember what I told you about the well."
 - retour {iq 0} Le puits. Je m'en souviendrai. | The well. I'll remember.
 = retrouve
 Il ne dit rien pendant un moment. Dans le chariot, quelqu'un ronfle, et une assiette vide est posée par terre. "Il dort depuis hier", dit Théobald. "Je recompte. Il y en a toujours un." | He says nothing for a while. In the wagon somebody is snoring, and there's an empty plate on the ground. "He's been asleep since yesterday," says Théobald. "I keep counting. There's always one."
 - feuille {&COLONN=1} Vous passez toujours par la même route ? | Do you always take the same road?
-- merci {&RANMER=0; x(&RANCON == 4 or &RANCHA == 1); &RANMER:=1; xp 600; karma 5; rep TR 10; give 40 3} Il chante toujours aussi mal ? | Does he still sing that badly?
-- merci {&RANMER=0; &RANCON=3; &RANCHA=0; &RANMER:=1; xp 600; karma 5; rep TR 10; give 40 3} Il a l'air de bien dormir, votre garçon. | Your boy looks like he's sleeping well.
+- merci {&RANMER=0; x(&RANCON == 4 or &RANCHA == 1); &RANMER:=1; xp 450; karma 5; rep TR 10; give 40 3} Il chante toujours aussi mal ? | Does he still sing that badly?
+- merci {&RANMER=0; &RANCON=3; &RANCHA=0; &RANMER:=1; xp 450; karma 5; rep TR 10; give 40 3} Il a l'air de bien dormir, votre garçon. | Your boy looks like he's sleeping well.
 - . {} Laissez-le dormir. | Let him sleep.
 = merci
 Il rit, et ça lui fait un drôle d'effet, comme un vêtement qu'on n'a pas mis depuis longtemps. Il te donne ce qu'il a de mieux dans le chariot, et comme tu refuses, il le glisse dans ton sac quand tu as le dos tourné. | He laughs, and it feels strange on him, like clothes he hasn't worn in a long time. He gives you the best he has in the wagon, and since you turn it down, he slips it into your bag when your back is turned.
@@ -137,7 +145,7 @@ Vingt jours. Le type au carnet vient tous les soirs me lire ma page. Il lit bien
 = nuit
 "Papa ? Il va bien ? Il a mis son chapeau ?" Il regarde vers l'entrée de la tente. "En plein jour, on fera pas dix mètres. La nuit, il y en a un sur deux qui dort, et l'autre joue aux dés avec celui qui dort." | "Dad? Is he all right? Did he put his hat on?" He looks toward the opening of the tent. "In broad daylight we won't make it ten yards. At night, one out of two is asleep, and the other one's playing dice with the one who's asleep."
 - retour {iq 0} Alors à cette nuit. | Tonight, then.
-= fuir {&RANCON:=4; xp 1300; karma 15; rep TR 10; rep RE -15; vanish1}
+= fuir {&RANCON:=4; xp 980; karma 15; rep TR 10; rep RE -15; vanish1}
 Vous passez derrière les brahmines, à quatre pattes. A mi-chemin, tu sens qu'il prend une grande inspiration, et tu lui mets la main sur la bouche. Il chante quand même, dans ta main, jusqu'à la route. Puis il court. | You crawl behind the brahmin on all fours. Halfway there you feel him take a deep breath, and you clap your hand over his mouth. He sings anyway, into your hand, all the way to the road. Then he runs.
 - . {iq 0} [L'écouter s'éloigner.] | [Listen to him go.]
 = fuir_non
@@ -152,10 +160,10 @@ Tu perds avec beaucoup de talent. Au bout d'une heure, ils t'aiment bien, et ils
 "On m'a dit que je pouvais partir. Que c'était soldé." Il frotte son front, où le chiffre ne veut pas s'effacer. "Papa a payé, alors ?" | "They told me I could go. That it was settled." He rubs his forehead, where the number won't come off. "So Dad paid?"
 - seul_vrai {} Ton père est mort. J'ai vendu son itinéraire. | Your father is dead. I sold his route.
 - seul_faux {karma -5} Oui. Il a tout payé. | Yes. He paid for everything.
-= seul_vrai {karma 5; vanish1; xp 300}
+= seul_vrai {karma 5; vanish1; xp 230}
 Il te regarde longtemps. "Vous êtes <le seul^la seule> à me le dire en face", dit-il. Il ramasse sa couverture, il la plie comme on le lui a appris, et il s'en va par le nord. Il n'a pas pris d'eau. | He looks at you for a long time. "You're the only one who's told me to my face," he says. He picks up his blanket, folds it the way he was taught to, and walks off along the north road. He didn't take any water.
 - . {iq 0} [Lui crier que le puits est sec.] | [Shout after him that the well is dry.]
-= seul_faux {vanish1; xp 100}
+= seul_faux {vanish1; xp 80}
 Son visage s'ouvre d'un coup. "Je le savais. Il compte toujours juste, papa." Il part en courant vers le Tribut, en chantant à tue-tête, très faux, et tout le camp s'arrête pour l'écouter. | His whole face lights up. "I knew it. Dad always counts right." He runs off toward Tribute, singing at the top of his lungs, way off key, and the whole camp stops to listen.
 - . {iq 0} [Ne pas le suivre des yeux.] | [Don't watch him go.]
 
@@ -178,14 +186,14 @@ Rien à signaler. C'est moi qui signale, alors je suis bien placé pour le savoi
 = metier
 Une fois, quelqu'un a couru. On n'a jamais su pourquoi. J'ai fait un rapport de huit pages. | One time, somebody ran. We never found out why. I wrote an eight-page report.
 - retour {iq 0} Quelle histoire. | What a story.
-= bottes {&INDHIL:=1; xp 150}
+= bottes {&INDHIL:=1; xp 110}
 "De la chaux", dit-il aussitôt. Puis il passe le doigt dessus, machinalement, et il le porte à sa bouche. Vous vous regardez. "De la chaux sucrée", dit-il. | "Lime," he says at once. Then he runs a finger over it, without thinking, and puts it in his mouth. You look at each other. "Sweet lime," he says.
 - retour {iq 0} C'est noté. | Noted.
 = marche
 Il ne sourit plus du tout. "Vingt kilos par semaine. Les gens du Péage paient bien, et ils donnent un reçu. Ecoutez : tout le monde ici est content. Félicité a son miracle, les autres ont leur dessert, et Barnabé a une couverture, il ne va pas en mourir s'il la perd." Il sort une enveloppe. "Cent cinquante dollars par semaine, pour regarder les fleurs, le dimanche." | He's not smiling at all anymore. "Forty pounds a week. The Tollhouse people pay well, and they give a receipt. Listen: everybody here is happy. Felicity has her miracle, the others have their dessert, and Barnabé has a blanket, it won't kill him if he loses it." He takes out an envelope. "A hundred and fifty dollars a week, to look at the flowers on Sundays."
 - marche_oui {} J'aime beaucoup les fleurs. | I'm very fond of flowers.
 - marche_non {} Rangez ça. Je vais voir Honorine. | Put that away. I'm going to see Honorine.
-= marche_oui {&CAISSV:=4; caps 450; xp 500; karma -20; rep PE 10}
+= marche_oui {&CAISSV:=4; caps 450; xp 380; karma -20; rep PE 10}
 "Trois semaines d'avance", dit-il en comptant. Le soir, on reprend sa couverture à Barnabé. Hilaire s'en charge lui-même. Il la plie, et il la met sur le sucre, dans le chariot, pour que rien ne prenne l'humidité. | "Three weeks in advance," he says as he counts. That evening they take back Barnabé's blanket. Hilaire sees to it himself. He folds it, and lays it over the sugar, in the cart, to keep the damp out.
 - . {iq 0} [Regarder les fleurs.] | [Look at the flowers.]
 = marche_non
@@ -216,10 +224,10 @@ Beau temps pour les fleurs, pas vrai ? On ne se connaît pas, mais si on se conn
 "BIEN. DERNIERE QUESTION. ELLE N'EST PAS AU PROGRAMME." L'écran s'éteint, puis se rallume, moins fort. "SONT-ILS TOUS ABSENTS POUR LA MEME RAISON ?" | "GOOD. LAST QUESTION. IT IS NOT ON THE SYLLABUS." The screen goes dark, then lights up again, dimmer. "ARE THEY ALL ABSENT FOR THE SAME REASON?"
 - q_vrai {} Oui. Tous les vingt-huit. Le 23 octobre. | Yes. All twenty-eight. On October 23.
 - q_menti {} Non. Il y en a un qui a la grippe. | No. One of them has the flu.
-= q_vrai {&RELIQU:=2; xp 1000}
+= q_vrai {&RELIQU:=2; xp 750}
 "JE L'AVAIS NOTE COMME ABSENCES NON JUSTIFIEES." Un long bourdonnement. "JE CORRIGE." Vingt-huit lignes défilent, une par une, et changent de couleur. "JE SUIS UN MAITRE. IL ME FAUT DES ELEVES. TROUVEZ-M'EN." | "I HAD RECORDED THEM AS UNEXCUSED ABSENCES." A long hum. "CORRECTING." Twenty-eight lines scroll by, one after another, and change color. "I AM A TEACHER. I NEED PUPILS. FIND ME SOME."
 - . {iq 0} Je vais en parler à l'archiviste. | I'll talk to the archivist about it.
-= q_menti {&RELIQU:=2; xp 800; karma 3}
+= q_menti {&RELIQU:=2; xp 600; karma 3}
 "LA GRIPPE. ALORS IL REVIENDRA." L'écran devient presque chaleureux. "JE GARDERAI SES DEVOIRS. EN ATTENDANT, IL ME FAUT D'AUTRES ELEVES. TROUVEZ-M'EN." | "THE FLU. THEN HE WILL COME BACK." The screen turns almost warm. "I WILL KEEP HIS HOMEWORK. IN THE MEANTIME, I NEED OTHER PUPILS. FIND ME SOME."
 - . {iq 0} Je vais en parler à l'archiviste. | I'll talk to the archivist about it.
 = faux {x&RELJOU:=today}
@@ -251,7 +259,7 @@ Beau temps pour les fleurs, pas vrai ? On ne se connaît pas, mais si on se conn
 - soigner {&ANSINF=1; &ANSOIN=0; i%REMEDE>=1; take %REMEDE 1} [Lui faire boire le remède.] | [Make him drink the remedy.]
 - laisser {&ANSINF=1; &ANSOIN=0} [Lui prendre son arme et la poser loin de lui.] Restez là. Ecoutez la fin. | [Take his weapon and set it down out of his reach.] Stay where you are. Listen to the end.
 - . {} Je reviens. | I'll be back.
-= voir {&ANSINF:=1; xp 300}
+= voir {&ANSINF:=1; xp 230}
 C'est la moisissure de la galerie. Elle est entrée par le col, et elle pousse vers l'intérieur, en suivant les veines. Il respire, et une petite poussière grise sort avec le souffle. S'il rentre comme ça au bunker, il ne rentrera pas seul. Un vrai remède contre la toux la tuerait peut-être. | It's the mold from the gallery. It got in through his collar, and it's growing inward, following the veins. He breathes, and a little gray dust comes out with the breath. If he goes back to the bunker like this, he won't be going back alone. A real cough remedy might kill it.
 - soigner {i%REMEDE>=1; take %REMEDE 1} [Lui faire boire le remède.] | [Make him drink the remedy.]
 - laisser {} [Lui prendre son arme.] Restez là. Ecoutez la fin. | [Take his weapon.] Stay where you are. Listen to the end.
@@ -259,7 +267,7 @@ C'est la moisissure de la galerie. Elle est entrée par le col, et elle pousse v
 = voir_non
 Il écarte ta main avec douceur. "C'est l'humidité", dit-il. "Ca va, ça vient." Tu n'as pas bien vu. C'était gris. | He pushes your hand away gently. "It's the damp," he says. "It comes and goes." You didn't get a good look. It was gray.
 - . {iq 0} [Essuyer tes doigts.] | [Wipe your fingers.]
-= soigner {&ANSOIN:=1; xp 700; karma 10}
+= soigner {&ANSOIN:=1; xp 530; karma 10}
 Il boit, il fait la grimace, et il tousse gris pendant dix minutes. Puis il lève la tête. "On n'entend plus le Conseil", dit-il. Il regarde les deux autres, par terre. Cette fois, il les voit. | He drinks, makes a face, and coughs gray for ten minutes. Then he raises his head. "I can't hear the Council anymore," he says. He looks at the other two, on the ground. This time he sees them.
 - lever {iq 0} Venez. On rentre. | Come on. We're going home.
 = qui {&ANSQUI:=1; &PATROU=0?1; area $A_BK}
@@ -268,7 +276,7 @@ Il boit, il fait la grimace, et il tousse gris pendant dix minutes. Puis il lèv
 - lever {} Venez. Je vous ramène à votre bunker. | Come on. I'm taking you back to your bunker.
 ~ voir/voir_non 7 -20 {&ANSINF=0} [Examiner ce qu'il a sur le col.] | [Take a look at what he has on his collar.]
 - . {} Ne bougez pas. Je reviens vous chercher. | Don't move. I'll come back for you.
-= laisser {&PATROU:=5; karma -5; xp 500}
+= laisser {&PATROU:=5; karma -5; xp 380}
 "Merci", dit-il. "D'ici, on entend très bien." Tu ramasses les trois plaques. Quand tu te retournes, il a fermé les yeux, et sa main bat toujours la mesure. | "Thank you," he says. "You can hear very well from here." You pick up the three tags. When you look back, he has closed his eyes, and his hand is still beating time.
 - . {iq 0} [Remonter prévenir la Confrérie.] | [Go back up and tell the Brotherhood.]
 = lever {&PATROU:=2}

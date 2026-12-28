@@ -37,7 +37,7 @@ Un point faible ? Bien sûr. Mais c'est un secret professionnel, mon chou, et c'
 - truc_ok {c>=150; caps -150} La civilisation, je peux l'aider. Voilà 150 $. | I can help civilization out. Here's $150.
 ~ truc_ok/truc_non 14 -30 {} C'est pour le disque des chevaliers. Ils veulent juste qu'on les ramène chez eux. | It's for the knights' disk. All they want is to be taken home.
 - retour {} Gardez-le, votre secret. | Keep your secret.
-= truc_ok {&VIOTRU:=1; xp 150}
+= truc_ok {&VIOTRU:=1; xp 110}
 Elle se penche à ton oreille. "Au troisième verre, dis-lui que je l'attends, et que ce n'est pas samedi." Elle se redresse et tire sur sa cigarette éteinte. "Il se lèvera. Il n'a jamais su rester assis quand on dit mon nom." | She leans in to your ear. "On the third glass, tell him I'm waiting for him, and that it isn't Saturday." She straightens up and takes a drag on her unlit cigarette. "He'll stand up. He never could stay seated when somebody says my name."
 - retour {iq 0} C'est cruel. Merci. | That's cruel. Thank you.
 = truc_non
@@ -67,7 +67,7 @@ Quand la lumière revient, elle est déjà rhabillée, et elle recoud ta manche.
 - retour {iq 0; x(party_member_obj(%IRISPID) != 0)} C'était une procédure courte. | It was a short procedure.
 - retour {iq 0; x(party_member_obj(%IRISPID) == 0); t2<4} Merci pour le verre d'eau. | Thanks for the glass of water.
 - . {iq 0} Bonne nuit, Lola. | Good night, Lola.
-= causer {&LOLASE:=1; area $A_PE; xp 100}
+= causer {&LOLASE:=1; area $A_PE; xp 80}
 Assieds-toi. J'ai un client, un pillard. Il vient du Péage, sur la route, là où ils te donnent un reçu quand ils te volent. Je te montre où c'est, si tu veux éviter. Il paie, il s'assoit, et il pleure. Il a promis à sa mère d'être méchant, et il y arrive pas. Il s'excuse même auprès de la porte, quand il la ferme. | Have a seat. I've got this client, a raider. He comes from the Tollhouse, on the road, where they give you a receipt when they rob you. I'll show you where it is, in case you want to avoid it. He pays, he sits down, and he cries. He promised his mother he'd be mean, and he just can't do it. He even apologizes to the door when he closes it.
 - causer2 {} Et tu fais quoi, quand il pleure ? | And what do you do when he cries?
 - retour {} Rappelle-moi de ne rien te raconter. | Remind me not to tell you anything.
@@ -80,7 +80,7 @@ A New Reno, tu travailles pour une famille, et la famille prend tout, sauf les c
 - retour {} Rappelle-moi de ne jamais te proposer mon aide. | Remind me never to offer you my help.
 + accueil,retour
 - harmonica {&SIDONI=1; &SIDANS=2; &SIDNOM=0} Tu as connu un homme qui jouait de l'harmonica ? | Did you know a man who played the harmonica?
-= harmonica {&SIDNOM:=1; xp 200}
+= harmonica {&SIDNOM:=1; xp 150}
 Elle ne répond pas tout de suite. "Fernand. Il jouait toujours la même chanson, et il s'arrêtait toujours au milieu, parce qu'il avait appris sur un disque cassé. Il est parti chercher la fin à Redding. Il m'a dit : bouge pas." Elle regarde la lampe au-dessus d'elle. "Ca fait trois ans que je bouge pas. Alors c'est qu'il l'a pas trouvée." | She doesn't answer right away. "Fernand. He always played the same song, and he always stopped in the middle, because he'd learned it off a broken record. He went to look for the end of it in Redding. He told me: don't move." She looks at the lamp above her. "I haven't moved in three years. So I guess he never found it."
 - retour {iq 0} Non. Il n'est pas arrivé jusque-là. | No. He never made it that far.
 - retour {iq 0; karma 5} Il l'avait trouvée. Il revenait. [Mentir.] | He'd found it. He was on his way back. [Lie.]

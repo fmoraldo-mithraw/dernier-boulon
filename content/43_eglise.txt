@@ -28,21 +28,21 @@ La Cabine n'a toujours pas bougé, et le Docteur n'est toujours pas sorti. Avez-
 C'est plus grand à l'intérieur qu'à l'extérieur. C'est ce que disent nos textes. Personne n'est allé vérifier, parce que vérifier, c'est douter. Soeur Clémence, elle, a mesuré l'extérieur, une nuit, avec une ficelle : un mètre vingt. Nous ne l'avons pas punie, bien sûr. Mais maintenant, elle dort sous la tente du fond. | It's bigger on the inside than on the outside. That's what our texts say. Nobody's gone to check, because to check is to doubt. Sister Clémence did measure the outside, one night, with a piece of string: four feet. We didn't punish her, of course. But now she sleeps in the tent at the far end.
 - retour {} Un mètre vingt. Je vois. | Four feet. I see.
 - . {} Je vous laisse attendre. | I'll leave you to your waiting.
-= medecin {&DOCTEU:=2; xp 300}
+= medecin {&DOCTEU:=2; xp 230}
 Tu lui montres ta trousse. Il la regarde, puis il te regarde, puis il se tourne vers la Cabine. "Un docteur, mais dehors... Alors, il y en aurait deux ? Ou bien, vous êtes sorti<^e> par-derrière sans que nous vous voyions." Dans le doute, il s'agenouille. Tous les autres l'imitent aussitôt. | You show him your kit. He looks at it, then he looks at you, then he turns toward the Box. "A doctor, but outside... So would there be two of them? Or else you came out the back way without our seeing you." To be on the safe side, he kneels. All the others do the same at once.
 - retour {iq 0} Relevez-vous. Enfin, c'est comme vous voulez. | Get up. Well, it's up to you.
 - . {} Surtout, continuez à respirer. Je reviens. | Just keep breathing. I'll be right back.
 = medecin_non
 Vous tenez ce pansement à l'envers. Je ne crois pas que le Docteur ferait une chose pareille. Enfin, je n'en sais rien : pour être tout à fait honnête, il n'a jamais soigné personne. | You're holding that bandage upside down. I don't believe the Doctor would do such a thing. Well, I don't really know: to be perfectly honest, he never treated anybody.
 - retour {iq 0} Je vais m'entraîner. | I'll practice.
-= menteur {&DOCTEU:=2; xp 300; karma -5; rep EG 5}
+= menteur {&DOCTEU:=2; xp 230; karma -5; rep EG 5}
 "Mais vous n'avez pas la même tête..." Il cherche dans ses souvenirs, puis il ouvre un vieux cahier. "C'est pourtant écrit ici : 'Le Docteur change de visage.' C'est le seul passage que nous n'avions jamais compris !" Tout le village s'agenouille. Quelqu'un se met à imiter le bruit de la Cabine. | "But you don't have the same face..." He searches his memory, then he opens an old notebook. "And yet it's written right here: 'The Doctor changes his face.' It's the only passage we never understood!" The whole village kneels. Somebody starts imitating the noise of the Box.
 - . {} Relevez-vous, voyons. Je reviens. | Get up, all of you. I'll be right back.
 = menteur_non
 Le Docteur a dit : "Je reviens." Et vous, vous me dites : "Je suis revenu<^e>." Ce n'est pas du tout la même chose. S'il était revenu, nous n'aurions plus à l'attendre, et ce n'est écrit nulle part. | The Doctor said: "I'll be right back." And you, you tell me: "I'm back." That's not the same thing at all. If he were back, we wouldn't have to wait for him anymore, and that isn't written anywhere.
 - retour {iq 0} C'est un détail. | That's a detail.
 - . {} Alors ne changez rien. Attendez. | Then don't change a thing. Keep waiting.
-= tibere {&TIBERE:=2; xp 200}
+= tibere {&TIBERE:=2; xp 150}
 "Tibère mange les repas du Docteur ?" Il réfléchit longtemps, et son visage s'éclaire. "Mais alors, si Tibère les mange, c'est que le Docteur mange à travers lui. Tibère est donc la Bouche du Docteur ! J'ai toujours su que cet homme avait une vocation, ça se voit quand il est de profil. Il aura droit à double ration." | "Tibère is eating the Doctor's meals?" He thinks for a long time, and his face lights up. "But then, if Tibère eats them, it's because the Doctor is eating through him. So Tibère is the Mouth of the Doctor! I always knew that man had a calling, you can see it when he's in profile. He'll be entitled to double rations."
 - retour {iq 0} Ce n'est pas du tout ce que je voulais dire. | That's not at all what I meant.
 = docteur
@@ -67,7 +67,7 @@ Un certain docteur Octave viendra nous voir samedi. Il paraît qu'il ne soigne p
 - tibere {&TIBERE=1; &CABINE!=2} Votre bedeau, Tibère, mange les repas du Docteur. | Your sexton, Tibère, is eating the Doctor's meals.
 - . {} J'espère qu'il viendra. Bonne attente. | I hope he comes. Happy waiting.
 
-= pose {&SEPT:=2; xp 200}
+= pose {&SEPT:=2; xp 150}
 Tu demandes si tu peux poser la main sur la Cabine. Derrière ton dos, tu branches deux fils, tu fixes une grille, et on entend un petit clic. Horace ferme les yeux. "J'ai entendu un bruit", murmure-t-il en tremblant. "Un tout petit bruit, à l'intérieur. Il est là. Il a bougé." | You ask if you may lay your hand on the Box. Behind your back you connect two wires, you fasten a grille, and there's a little click. Horace shuts his eyes. "I heard a sound," he murmurs, trembling. "A very small sound, inside. He's there. He moved."
 - . {} [Retourner voir Vasseur.] | [Go back to Vasseur.]
 - . {} Vous devez avoir raison, frère Horace. | You must be right, Brother Horace.
@@ -97,18 +97,18 @@ C'est toujours un mètre vingt, je l'ai encore mesurée cette nuit. Ce que je re
 La serrure cède. A l'intérieur, il y a un balai, un téléphone dont le fil ne mène nulle part, et une odeur de renfermé vieille de cent soixante-quatre ans. Clémence tend sa ficelle d'un mur à l'autre. "Un mètre dix-huit. C'est plus PETIT à l'intérieur !" Elle est ravie, et elle se tourne déjà vers les tentes pour les réveiller. | The lock gives. Inside there's a broom, a telephone whose cord leads nowhere, and a stale smell a hundred and sixty-four years old. Clémence stretches her string from one wall to the other. "Three foot eleven. It's SMALLER on the inside!" She's delighted, and she's already turning toward the tents to wake them up.
 - verite {} Vas-y, dis-leur la vérité. | Go on, tell them the truth.
 ~ grand/verite 14 -10 {} Attends. Et si on leur disait plutôt que c'est immense ? | Wait. What if we told them it's enormous instead?
-= verite {&CABINE:=2; xp 500}
+= verite {&CABINE:=2; xp 380}
 Elle le dit à tout le village, et il se fait un grand silence. Puis frère Horace prend la parole : "C'est plus petit à l'intérieur, et pourtant, il y tient. Le miracle est donc encore plus grand." La moitié du village reste avec lui. L'autre moitié demande à Clémence de lui couper des bouts de ficelle, et partira avec elle. | She tells the whole village, and there's a great silence. Then Brother Horace speaks up: "It's smaller on the inside, and yet he fits. So the miracle is even greater." Half the village stays with him. The other half asks Clémence to cut them lengths of string, and will leave with her.
 - . {} Bonne route à vous tous. | Safe travels, all of you.
 - . {} [Refermer la porte de la Cabine.] | [Close the door of the Box.]
-= grand {&CABINE:=3; xp 500; karma -5; rep EG 5; caps 100}
+= grand {&CABINE:=3; xp 380; karma -5; rep EG 5; caps 100}
 Clémence te regarde longtemps. "Immense, hein ?" Elle range sa ficelle dans sa poche. "D'accord. Mais c'est moi qui raconte, et je veux qu'il y ait un escalier." Le lendemain matin, elle prêche devant tout le village. Il y a un escalier, une bibliothèque et une piscine. On est si heureux qu'on te donne la quête, cent dollars. | Clémence looks at you for a long time. "Enormous, huh?" She puts her string away in her pocket. "All right. But I'm the one who tells it, and I want there to be a staircase." The next morning she preaches to the whole village. There's a staircase, a library and a swimming pool. People are so happy that they give you the collection, a hundred dollars.
 - retour {iq 0} Une piscine, carrément. | A swimming pool, no less.
 = ouvre_non
 Le crochet casse dans la serrure avec un bruit affreux. Sous les tentes, quelqu'un se réveille, et se met à imiter le bruit. Un autre l'imite aussi, puis tous. Clémence soupire. "Bravo. Maintenant, ils ont un deuxième miracle à fêter." | The pick snaps in the lock with a dreadful noise. In the tents somebody wakes up, and starts imitating the noise. Somebody else imitates him, and then all of them do. Clémence sighs. "Well done. Now they've got a second miracle to celebrate."
 - retour {} Au moins, ils sont contents. | At least they're pleased.
 - . {} On réessaiera plus tard. | We'll try again later.
-= refus {&CABINE:=4; xp 200}
+= refus {&CABINE:=4; xp 150}
 "Heureux, oui. C'est exactement ce que je leur reproche." Elle reprend sa ficelle, et elle te mesure le tour de la tête. Elle regarde le résultat, puis elle te regarde, mais elle ne fait aucun commentaire. | "Happy, yes. That's exactly what I hold against them." She picks up her string again, and measures you around the head. She looks at the result, then she looks at you, but she makes no comment.
 - refus2 {} Et ça donne combien ? | And what does it come to?
 - . {} Au revoir, Clémence. | Goodbye, Clémence.
@@ -125,7 +125,7 @@ Elle prend le haut-parleur, elle le retourne et elle le mesure. "Neuf centimètr
 ? {&SEPT=2} Elle va jusqu'à la Cabine, elle passe la main par la grille et elle revient avec le haut-parleur. "Neuf centimètres. C'est petit, pour une voix." Elle regarde les fils de plus près. "Tu sais, un fil qui sert à parler, c'est aussi un fil qui sert à écouter. Il suffit de le brancher à l'envers. Qui est-ce qu'il y a, à l'autre bout ?" | She walks over to the Box, reaches through the grille and comes back with the speaker. "Three and a half inches. That's small, for a voice." She looks at the wires more closely. "You know, a wire for talking is also a wire for listening. All you have to do is hook it up backwards. Who's at the other end?"
 - retourne {} Vingt personnes avec un casque, qui écoutent toute la vallée. | Twenty people with headsets, who listen to the whole valley.
 - . {} Personne d'important. Laisse, je m'en occupe. | Nobody important. Leave it, I'll take care of it.
-= retourne {&SEPT:=4; &SALLE:=1; xp 900; karma 20; rep EG 20; rep AB -25}
+= retourne {&SEPT:=4; &SALLE:=1; xp 680; karma 20; rep EG 20; rep AB -25}
 Elle inverse les deux fils et appelle frère Horace. Il s'approche de la boîte et s'éclaircit la voix. "Bonjour. Nous vous attendons. Nous ne savons pas qui vous êtes, alors prenez votre temps." Très loin de là, sous une colline, vingt opérateurs posent leur crayon. Bientôt, la salle d'écoute est vide : ils sont tous assis dans le couloir, autour d'un seul casque. | She swaps the two wires and calls Brother Horace. He comes up to the box and clears his throat. "Hello. We're waiting for you. We don't know who you are, so take your time." Far away from there, under a hill, twenty operators put down their pencils. Soon the listening room is empty: they're all sitting in the corridor, around a single headset.
 - . {} Continuez à leur parler, frère Horace. | Keep talking to them, Brother Horace.
 = refus2
@@ -160,7 +160,7 @@ Tu m'as dénoncé à frère Horace. Il a longuement réfléchi, et il a décidé
 On partage moitié-moitié, comme convenu. J'ai expliqué à frère Horace que le Docteur s'était mis au régime. Il m'a demandé si c'était un message, et j'ai dit oui. Depuis, ils jeûnent tous le mardi. | We go fifty-fifty, as agreed. I explained to Brother Horace that the Doctor had gone on a diet. He asked me if it was a message, and I said yes. Ever since, they all fast on Tuesdays.
 ~ suivre/suivre_non 8 0 {&CLEF=0; &CABINE<2} [Le suivre discrètement, à l'heure du repas.] | [Follow him discreetly, at mealtime.]
 - . {} Et toi, tu ne jeûnes pas, j'imagine. | And you're not fasting, I imagine.
-= suivre {&CLEF:=1; xp 300}
+= suivre {&CLEF:=1; xp 230}
 Il ne glisse rien sous la porte. Il sort une clé, il ouvre, il s'assoit dans la Cabine et il mange, dans le noir. Puis il te voit. "La clé était dans le manteau de mon père. Il est parti un matin, il m'avait dit : je reviens." Il mâche lentement. "Si je leur disais que c'est vide, on n'aurait plus personne à attendre." Il te tend la clé. "Prends-la. Moi, je n'arrive pas à la jeter." | He doesn't slide anything under the door. He takes out a key, he opens up, he sits down in the Box and he eats, in the dark. Then he sees you. "The key was in my father's coat. He left one morning, he'd told me: I'll be right back." He chews slowly. "If I told them it's empty, we'd have nobody left to wait for." He holds out the key. "Take it. I can't bring myself to throw it away."
 - . {} [Prendre la clé.] | [Take the key.]
 - . {} [Prendre la clé, et finir la soupe avec lui.] | [Take the key, and finish the soup with him.]

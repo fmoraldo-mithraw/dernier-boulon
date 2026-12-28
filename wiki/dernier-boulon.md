@@ -35,7 +35,7 @@ Dernier Boulon est au sud de la Fosse, visible dès le début sur la carte du mo
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| Rats morts | 100 $, 200 XP, karma +10 |
+| Rats morts | 100 $, 150 XP, karma +10 |
 
 💡 Tu peux aussi tuer les rats d'abord et réclamer ensuite.
 
@@ -55,7 +55,7 @@ Dernier Boulon est au sud de la Fosse, visible dès le début sur la carte du mo
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| Léo rentre | une veste, deux stimpaks, 200 XP, et des prix d'ami chez Firmin |
+| Léo rentre | une veste, deux stimpaks, 150 XP, et des prix d'ami chez Firmin |
 | Léo meurt | quête perdue : Firmin te met dehors |
 
 [Haut de la page](#dernier-boulon-et-les-rivets)
@@ -75,7 +75,7 @@ Dernier Boulon est au sud de la Fosse, visible dès le début sur la carte du mo
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| Génératrice réparée | 150 $, un couteau, 250 XP |
+| Génératrice réparée | 150 $, un couteau, 190 XP |
 
 [Haut de la page](#dernier-boulon-et-les-rivets)
 
@@ -87,16 +87,16 @@ Dernier Boulon est au sud de la Fosse, visible dès le début sur la carte du mo
 
 <table>
 <tr><td width="250" valign="top"><img src="images/BOODILE.jpg" width="230" alt="Odile, à l&#x27;usine"><br><sub>Odile, à l&#x27;usine</sub><br></td><td valign="top"><b>1.</b> Après la génératrice, demande à Odile : « Est-ce qu'il y a autre chose qui ne va pas, à l'usine ? »</td></tr>
-<tr><td width="250" valign="top"><img src="images/caisse_nino.jpg" width="230" alt="La caisse, chez Nino"><br><sub>La caisse, chez Nino</sub><br></td><td valign="top"><b>2.</b> Fouille la caisse, chez Nino.</td></tr>
+<tr><td width="250" valign="top"><img src="images/caisse_nino.jpg" width="230" alt="La caisse, chez Nino"><br><sub>La caisse, chez Nino</sub><br><img src="images/BOJOSET.jpg" width="230" alt="Josette"><br><sub>Josette</sub><br></td><td valign="top"><b>2.</b> Fouille la caisse, chez Nino. Elle est fermée par un cadenas : sa grand-mère a la clé, sinon Crochetage ou un pied-de-biche.</td></tr>
 <tr><td width="250" valign="top"><img src="images/BONINO.jpg" width="230" alt="Nino"><br><sub>Nino</sub><br></td><td valign="top"><b>3.</b> Parle à Nino : « J'ai trouvé la caisse chez toi. Il y a le poinçon de l'usine dessus. » Il vole pour soigner sa grand-mère. Donne-lui un stimpak ou deux poudres médicinales, et il remet tout en place.</td></tr>
 <tr><td width="250" valign="top"><img src="images/BOODILE.jpg" width="230" alt="Odile, à l&#x27;usine"><br><sub>Odile, à l&#x27;usine</sub><br></td><td valign="top"><b>4.</b> Va voir Odile : « J'ai découvert qui se sert dans ton stock. »</td></tr>
 </table>
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| « C'est Nino, mais il le fait pour soigner sa grand-mère. Donne-lui une chance. » (Discours, facile) | il garde sa place : 100 $, 300 XP, karma +30 |
-| « C'étaient les rats. Ils emportent tout ce qui brille. » (Discours, si Nino a tout rendu) | 50 $, 250 XP, karma +10 |
-| « C'est Nino. Il revend tes pièces à un caravanier. » | il est renvoyé : 100 $, 150 XP |
+| « C'est Nino, mais il le fait pour soigner sa grand-mère. Donne-lui une chance. » (Discours, facile) | il garde sa place : 100 $, 230 XP, karma +30 |
+| « C'étaient les rats. Ils emportent tout ce qui brille. » (Discours, si Nino a tout rendu) | 50 $, 190 XP, karma +10 |
+| « C'est Nino. Il revend tes pièces à un caravanier. » | il est renvoyé : 100 $, 110 XP |
 
 [Haut de la page](#dernier-boulon-et-les-rivets)
 
@@ -114,8 +114,8 @@ Dernier Boulon est au sud de la Fosse, visible dès le début sur la carte du mo
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| « C'est un abri. Des gens y vivent, et ils vous étudient depuis des générations. » | 100 $, 300 XP, karma +15 |
-| « Rien qu'un vieux dépôt, complètement vide. [Mentir.] » | 50 $, 100 XP, karma -10 ; il faut mentir pour devenir l'agent de Vasseur |
+| « C'est un abri. Des gens y vivent, et ils vous étudient depuis des générations. » | 100 $, 230 XP, karma +15 |
+| « Rien qu'un vieux dépôt, complètement vide. [Mentir.] » | 50 $, 80 XP, karma -10 ; il faut mentir pour devenir l'agent de Vasseur |
 
 [Haut de la page](#dernier-boulon-et-les-rivets)
 
@@ -133,10 +133,10 @@ Dernier Boulon est au sud de la Fosse, visible dès le début sur la carte du mo
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| Lui faire peur (Discours, facile) ou lui donner 100 $ | il soigne Josette gratuitement : 250 XP, karma +20 |
-| Guérir Josette d'abord, puis « Josette est guérie. Tu peux remballer tes poudres. » | 250 XP, karma +10 |
-| « On partage moitié-moitié, et je n'ai rien entendu. » | 150 $, 150 XP, karma -20 |
-| Le dénoncer à Vasseur : « Ferdinand revend les remèdes que vous lui donnez. » | 150 XP |
+| Lui faire peur (Discours, facile) ou lui donner 100 $ | il soigne Josette gratuitement : 190 XP, karma +20 |
+| Guérir Josette d'abord, puis « Josette est guérie. Tu peux remballer tes poudres. » | 190 XP, karma +10 |
+| « On partage moitié-moitié, et je n'ai rien entendu. » | 150 $, 110 XP, karma -20 |
+| Le dénoncer à Vasseur : « Ferdinand revend les remèdes que vous lui donnez. » | 110 XP |
 
 [Haut de la page](#dernier-boulon-et-les-rivets)
 
@@ -150,13 +150,13 @@ Dernier Boulon est au sud de la Fosse, visible dès le début sur la carte du mo
 <tr><td width="250" valign="top"><img src="images/BOSOLEN.jpg" width="230" alt="L&#x27;infirmière Solène"><br><sub>L&#x27;infirmière Solène</sub><br><img src="images/BOINFIR.jpg" width="230" alt="Frère Lambert, infirmier"><br><sub>Frère Lambert, infirmier</sub><br></td><td valign="top"><b>1.</b> Josette tousse à cause d'un produit de l'abri. L'infirmière Solène (abri, niveau 1) peut faire le remède, mais il lui faut une moisissure grise : « Josette tousse à cause d'un produit de l'abri. Vous le saviez ? » Le frère Lambert, au bunker, peut aussi le faire.</td></tr>
 <tr><td width="250" valign="top"><img src="images/trappe_bonne_entente.jpg" width="230" alt="La trappe, près du puits"><br><sub>La trappe, près du puits</sub><br></td><td valign="top"><b>2.</b> Va à Bonne-Entente. À deux pas du puits, une trappe en acier descend dans la station 61.</td></tr>
 <tr><td width="250" valign="top"><img src="images/souche.jpg" width="230" alt="La bonne souche"><br><sub>La bonne souche</sub><br></td><td valign="top"><b>3.</b> Prends la bonne souche, grise et épaisse comme une fourrure, au fond de la galerie. Les autres bacs ne servent à rien. Attention au gaz et aux bêtes.</td></tr>
-<tr><td width="250" valign="top"><img src="images/BOSOLEN.jpg" width="230" alt="L&#x27;infirmière Solène"><br><sub>L&#x27;infirmière Solène</sub><br><img src="images/BOINFIR.jpg" width="230" alt="Frère Lambert, infirmier"><br><sub>Frère Lambert, infirmier</sub><br></td><td valign="top"><b>4.</b> Rapporte-la à Solène ou à Lambert : tu reçois le remède (600 XP).</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOSOLEN.jpg" width="230" alt="L&#x27;infirmière Solène"><br><sub>L&#x27;infirmière Solène</sub><br><img src="images/BOINFIR.jpg" width="230" alt="Frère Lambert, infirmier"><br><sub>Frère Lambert, infirmier</sub><br></td><td valign="top"><b>4.</b> Rapporte-la à Solène ou à Lambert : tu reçois le remède (450 XP).</td></tr>
 <tr><td width="250" valign="top"><img src="images/BOJOSET.jpg" width="230" alt="Josette"><br><sub>Josette</sub><br></td><td valign="top"><b>5.</b> Donne-le à Josette : « Buvez ça. C'est le vrai remède, cette fois. »</td></tr>
 </table>
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| Josette guérit | 350 XP, karma +25 |
+| Josette guérit | 260 XP, karma +25 |
 
 💡 Garde une dose si tu veux aussi soigner Lazare ou les malades de Providence.
 
@@ -176,9 +176,9 @@ Dernier Boulon est au sud de la Fosse, visible dès le début sur la carte du mo
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| Elle avoue | 800 XP, karma +20 |
-| Il lit les neuf pages | 1000 XP, karma +10 |
-| « Ne dites rien. Ca vous soulagerait plus que lui. » | 300 XP, et la quête s'arrête là |
+| Elle avoue | 600 XP, karma +20 |
+| Il lit les neuf pages | 750 XP, karma +10 |
+| « Ne dites rien. Ca vous soulagerait plus que lui. » | 230 XP, et la quête s'arrête là |
 
 [Haut de la page](#dernier-boulon-et-les-rivets)
 
@@ -196,10 +196,10 @@ Dernier Boulon est au sud de la Fosse, visible dès le début sur la carte du mo
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| La dénoncer à Anselme | 150 $, 500 XP, karma +10 |
-| Lui trouver du gecko : demande à Onésime, au Tribut, puis « Le Tribut peut te livrer vingt geckos par mois, contre des clous et une chaise. » | 700 XP, karma +25 |
-| La convaincre de servir du rat (Discours) | 600 XP, karma +20 |
-| « Donne-moi trois cents dollars, et je n'ai rien vu. » | 300 $, 200 XP, karma -30 |
+| La dénoncer à Anselme | 150 $, 380 XP, karma +10 |
+| Lui trouver du gecko : demande à Onésime, au Tribut, puis « Le Tribut peut te livrer vingt geckos par mois, contre des clous et une chaise. » | 530 XP, karma +25 |
+| La convaincre de servir du rat (Discours) | 450 XP, karma +20 |
+| « Donne-moi trois cents dollars, et je n'ai rien vu. » | 300 $, 150 XP, karma -30 |
 
 [Haut de la page](#dernier-boulon-et-les-rivets)
 
@@ -216,9 +216,9 @@ Dernier Boulon est au sud de la Fosse, visible dès le début sur la carte du mo
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| « C'est parce que vous brillez la nuit. », puis à Simone : « A la Fosse, les gens paieraient pour avoir une rue éclairée. » | il devient le lampadaire : 100 $, 500 XP, karma +20 |
-| « Vos clients sont toujours en vie, à Neuf-Cents. » (si tu connais les goules de Neuf-Cents) | il va les rejoindre : 500 XP, karma +10 |
-| « Ils me paient pour vous faire partir. Prenez votre valise. » | 100 $, 200 XP, karma -20 |
+| « C'est parce que vous brillez la nuit. », puis à Simone : « A la Fosse, les gens paieraient pour avoir une rue éclairée. » | il devient le lampadaire : 100 $, 380 XP, karma +20 |
+| « Vos clients sont toujours en vie, à Neuf-Cents. » (si tu connais les goules de Neuf-Cents) | il va les rejoindre : 380 XP, karma +10 |
+| « Ils me paient pour vous faire partir. Prenez votre valise. » | 100 $, 150 XP, karma -20 |
 
 [Haut de la page](#dernier-boulon-et-les-rivets)
 
@@ -235,11 +235,11 @@ Dernier Boulon est au sud de la Fosse, visible dès le début sur la carte du mo
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| « La presse a un cran de sécurité, et Odile embauche. » | 300 XP, karma +10 |
-| « Je pourrais parler de vous à la patronne de l'usine. » (Discours, facile) | 400 XP |
-| « J'ai vu une baraque vide, la dernière à gauche. Installez-vous. » | 300 XP |
-| « Je connais des lits vides, et là-bas, personne ne crie. » (s'il faut une recrue au bunker) | 600 XP, karma +10 ; règle aussi la recrue de la Confrérie |
-| « Attendez. Quelqu'un finit toujours par crier. » | 100 XP |
+| « La presse a un cran de sécurité, et Odile embauche. » | 230 XP, karma +10 |
+| « Je pourrais parler de vous à la patronne de l'usine. » (Discours, facile) | 300 XP |
+| « J'ai vu une baraque vide, la dernière à gauche. Installez-vous. » | 230 XP |
+| « Je connais des lits vides, et là-bas, personne ne crie. » (s'il faut une recrue au bunker) | 450 XP, karma +10 ; règle aussi la recrue de la Confrérie |
+| « Attendez. Quelqu'un finit toujours par crier. » | 80 XP |
 
 [Haut de la page](#dernier-boulon-et-les-rivets)
 
@@ -256,8 +256,8 @@ Dernier Boulon est au sud de la Fosse, visible dès le début sur la carte du mo
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| Réparer la pompe toi-même, ou envoyer Hubert, de Neuf-Cents : « La pompe des Rivets est en panne, et ils n'ont plus d'eau. » | 400 XP, karma +10 avec Hubert |
-| Devenir son associé pour 100 $, et revenir le lendemain | ta part : 250 $, 200 XP, karma -10 |
-| « Et l'usine, elle te laisse vendre l'eau de la rue ? » (Troc) | Odile prend la moitié : 300 XP |
+| Réparer la pompe toi-même, ou envoyer Hubert, de Neuf-Cents : « La pompe des Rivets est en panne, et ils n'ont plus d'eau. » | 300 XP, karma +10 avec Hubert |
+| Devenir son associé pour 100 $, et revenir le lendemain | ta part : 250 $, 150 XP, karma -10 |
+| « Et l'usine, elle te laisse vendre l'eau de la rue ? » (Troc) | Odile prend la moitié : 230 XP |
 
 [Haut de la page](#dernier-boulon-et-les-rivets)

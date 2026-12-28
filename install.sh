@@ -18,4 +18,6 @@ t=re.sub(r'(?ms)^'+re.escape(k)+r'.*?(?=^\[|\Z)','',s).rstrip()+'\r\n\r\n'+new+'
 if t!=s: os.makedirs(old,exist_ok=True); shutil.copy2(e,os.path.join(old,'elevators_'+time.strftime('%Y%m%d_%H%M%S')+'.ini')); open(e,'w',encoding='latin1',newline='').write(t); print('elevators.ini : section '+k+' ajoutee')
 P
 fi
+# Les reputations de nos lieux, sur la fiche du personnage (rubrique Karma). Copie de surete avant.
+[ -f "$GAME/ddraw.ini" ] && [ -f work/cityreps.txt ] && python3 tools/reputations.py "$GAME/ddraw.ini" work/cityreps.txt "$GAME/_anciens_mods"
 echo "Installe."

@@ -26,10 +26,10 @@
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| « Vas-y, dis-leur la vérité. » | 500 XP, et le village se divise |
-| « Attends. Et si on leur disait plutôt que c'est immense ? » (Discours) | 100 $, 500 XP, karma -5 |
-| « Je n'ouvrirai pas cette Cabine. Ils ont l'air heureux comme ça. » | 200 XP |
-| Devenir le Docteur : compétence Docteur, ou mensonge (Discours) | 300 XP |
+| « Vas-y, dis-leur la vérité. » | 380 XP, et le village se divise |
+| « Attends. Et si on leur disait plutôt que c'est immense ? » (Discours) | 100 $, 380 XP, karma -5 |
+| « Je n'ouvrirai pas cette Cabine. Ils ont l'air heureux comme ça. » | 150 XP |
+| Devenir le Docteur : compétence Docteur, ou mensonge (Discours) | 230 XP |
 
 💡 Tu peux aussi leur envoyer Octave, le sociologue de l'abri.
 
@@ -49,8 +49,8 @@
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| Clémence branche le fil à l'envers | 900 XP, karma +20, et la salle d'écoute de l'abri se vide |
-| « Le haut-parleur est en place, à Church-City. » | 800 $, 600 XP, karma -25 |
+| Clémence branche le fil à l'envers | 680 XP, karma +20, et la salle d'écoute de l'abri se vide |
+| « Le haut-parleur est en place, à Church-City. » | 800 $, 450 XP, karma -25 |
 
 [Haut de la page](#church-city)
 
@@ -67,8 +67,8 @@
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| Elle te reconnaît | 800 XP, karma +5 |
-| Elle part avec toi | 500 XP |
+| Elle te reconnaît | 600 XP, karma +5 |
+| Elle part avec toi | 380 XP |
 
 💡 Elle est forte en science et en armes à énergie, et elle a un pistolet à plasma.
 

@@ -22,14 +22,15 @@ The Contingencies, raiders under contract, hold the road and hand out receipts. 
 <table>
 <tr><td width="250" valign="top"><img src="../images/BOPRUDE.jpg" width="230" alt="Captain Prudence"><br><sub>Captain Prudence</sub><br></td><td valign="top"><b>1.</b> “Does the Vault pay you well?” They are owed $900.</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BOBRAND.jpg" width="230" alt="Brandt, head of security"><br><sub>Brandt, head of security</sub><br><img src="../images/BOVASSE.jpg" width="230" alt="Overseer Vasseur"><br><sub>Overseer Vasseur</sub><br><img src="../images/BOCARMI.jpg" width="230" alt="Carmin, boss of the Roadcutters"><br><sub>Carmin, boss of the Roadcutters</sub><br></td><td valign="top"><b>2.</b> Claim the money from Brandt or Vasseur, in the Vault. Carmin, at the Relay, can also buy the debt.</td></tr>
-<tr><td width="250" valign="top"><img src="../images/BOPRUDE.jpg" width="230" alt="Captain Prudence"><br><sub>Captain Prudence</sub><br></td><td valign="top"><b>3.</b> Bring it back: “Here's the nine hundred dollars you were owed.”</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOIMPAT.jpg" width="230" alt="Ferréol, three months overdue"><br><sub>Ferréol, three months overdue</sub><br></td><td valign="top"><b>3.</b> Four Contingencies are waiting for you on the Tollhouse road, and they want it all. Ask them for a receipt with their names on it (Barter), remind them the captain counts who's missing (Speech), or fight.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOPRUDE.jpg" width="230" alt="Captain Prudence"><br><sub>Captain Prudence</sub><br></td><td valign="top"><b>4.</b> Bring it back: “Here's the nine hundred dollars you were owed.”</td></tr>
 </table>
 
 | How to finish | What you get |
 |---|---|
-| Give them the $900 | 700 XP, karma +10 |
-| Keep it all: “The Vault refuses to pay. [Keep the money.]” | $900, 200 XP, karma -10 |
-| Let Brandt pay them in bottles of Serenity-7 | 500 XP, karma -10 |
+| Give them the $900 | 530 XP, karma +10 |
+| Keep it all: “The Vault refuses to pay. [Keep the money.]” | $900, 150 XP, karma -10 |
+| Let Brandt pay them in bottles of Serenity-7 | 380 XP, karma -10 |
 
 [Back to top](#the-tollhouse)
 
@@ -45,9 +46,9 @@ The Contingencies, raiders under contract, hold the road and hand out receipts. 
 
 | How to finish | What you get |
 |---|---|
-| “[Put your hands up and give him $10.]” | 250 XP, karma +5 |
-| “You know the Brotherhood's recruiting? They supply the armor.” (if Hautmont is looking for a recruit) | 400 XP; also settles the recruit |
-| Steal his gun (Steal, easy) | 300 XP, karma -5 |
+| “[Put your hands up and give him $10.]” | 190 XP, karma +5 |
+| “You know the Brotherhood's recruiting? They supply the armor.” (if Hautmont is looking for a recruit) | 300 XP; also settles the recruit |
+| Steal his gun (Steal, easy) | 230 XP, karma -5 |
 
 [Back to top](#the-tollhouse)
 
@@ -64,11 +65,11 @@ The Contingencies, raiders under contract, hold the road and hand out receipts. 
 
 | How to finish | What you get |
 |---|---|
-| Find him an employer: ask Firmin, then “He has an employer now. Here's his advance. [$150]” | 600 XP, karma +25 |
-| “[Cut the rope while they're counting the people in line.]” (Sneak, hard) | 600 XP, karma +15 |
-| Pay $150 | 400 XP, karma +20 |
-| Prove they have the wrong man (Speech): another takes his place | 500 XP, karma -10 |
-| Watch | 150 XP, karma -30 |
+| Find him an employer: ask Firmin, then “He has an employer now. Here's his advance. [$150]” | 450 XP, karma +25 |
+| “[Cut the rope while they're counting the people in line.]” (Sneak, hard) | 450 XP, karma +15 |
+| Pay $150 | 300 XP, karma +20 |
+| Prove they have the wrong man (Speech): another takes his place | 380 XP, karma -10 |
+| Watch | 110 XP, karma -30 |
 
 [Back to top](#the-tollhouse)
 
@@ -88,8 +89,8 @@ The Contingencies, raiders under contract, hold the road and hand out receipts. 
 
 | How to finish | What you get |
 |---|---|
-| Three real signatures | 900 XP, karma +10 |
-| Three forged ones, by Célestin, $150 (then a lie, Speech) | 300 XP, karma -10 |
-| She joins you | 500 XP |
+| Three real signatures | 680 XP, karma +10 |
+| Three forged ones, by Célestin, $150 (then a lie, Speech) | 230 XP, karma -10 |
+| She joins you | 380 XP |
 
 [Back to top](#the-tollhouse)

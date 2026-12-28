@@ -22,17 +22,18 @@ Two halves of a village on either side of a road: the Evens and the Odds. The Ze
 
 <table>
 <tr><td width="250" valign="top"><img src="../images/BOHORTE.jpg" width="230" alt="Hortense, the Even side"><br><sub>Hortense, the Even side</sub><br></td><td valign="top"><b>1.</b> Hortense is clutching a paper: “What's that paper you're clutching in your hand?”</td></tr>
-<tr><td width="250" valign="top"><img src="../images/BOFIRMI.jpg" width="230" alt="Firmin, the merchant"><br><sub>Firmin, the merchant</sub><br><img src="../images/BOACHIL.jpg" width="230" alt="Achille, the Odd side"><br><sub>Achille, the Odd side</sub><br><img src="../images/BOPERPE.jpg" width="230" alt="Perpétue, who counts the buckets"><br><sub>Perpétue, who counts the buckets</sub><br></td><td valign="top"><b>2.</b> Collect at least two pieces of evidence: Firmin, in Last Bolt (“Who buys ink from you, in Loggerheads?”); Achille (“Do you get letters too?”); Perpétue, at the well, about the suspects.</td></tr>
-<tr><td width="250" valign="top"><img src="../images/BOCELES.jpg" width="230" alt="Célestin, the postman"><br><sub>Célestin, the postman</sub><br><img src="../images/BOHORTE.jpg" width="230" alt="Hortense, the Even side"><br><sub>Hortense, the Even side</sub><br></td><td valign="top"><b>3.</b> Accuse Célestin, the postman, or report him to Hortense.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOFIRMI.jpg" width="230" alt="Firmin, the merchant"><br><sub>Firmin, the merchant</sub><br><img src="../images/BOACHIL.jpg" width="230" alt="Achille, the Odd side"><br><sub>Achille, the Odd side</sub><br><img src="../images/BOPERPE.jpg" width="230" alt="Perpétue, who counts the buckets"><br><sub>Perpétue, who counts the buckets</sub><br></td><td valign="top"><b>2.</b> Listen to the rumors: Firmin, in Last Bolt (“Who buys ink from you, in Loggerheads?”); Achille (“Do you get letters too?”); Perpétue, at the well, about the suspects.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/sacoche.jpg" width="230" alt="The postman&#x27;s satchel"><br><sub>The postman&#x27;s satchel</sub><br></td><td valign="top"><b>3.</b> Rumors aren't enough for Hortense. There is a draft in the postman's old satchel, locked, outside his place (Lockpick).</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOCELES.jpg" width="230" alt="Célestin, the postman"><br><sub>Célestin, the postman</sub><br><img src="../images/BOHORTE.jpg" width="230" alt="Hortense, the Even side"><br><sub>Hortense, the Even side</sub><br></td><td valign="top"><b>4.</b> Accuse Célestin, the postman, or report him to Hortense. Without the draft, Célestin may still confess (Speech or Science).</td></tr>
 </table>
 
 | How to finish | What you get |
 |---|---|
-| “Célestin, the postman. I can prove it.” | 700 XP |
-| Get him to confess | 200 XP, and a very handy forger |
-| Reconcile everyone against Providence, at Achille's | 1200 XP, karma +10 |
-| Keep quiet for $200 | 250 XP, karma -15 |
-| Pour Corbin's vial in the Thursday coffee | 700 XP, karma -30 |
+| “Célestin, the postman. I can prove it.” | 530 XP |
+| Get him to confess | 150 XP, and a very handy forger |
+| Reconcile everyone against Providence, at Achille's | 900 XP, karma +10 |
+| Keep quiet for $200 | 190 XP, karma -15 |
+| Pour Corbin's vial in the Thursday coffee | 530 XP, karma -30 |
 
 [Back to top](#loggerheads-and-the-zero)
 
@@ -51,8 +52,8 @@ Two halves of a village on either side of a road: the Evens and the Odds. The Ze
 
 | How to finish | What you get |
 |---|---|
-| “Here's the take: two hundred for you, a hundred for me.” | 500 XP, karma +10, and $100 for you |
-| Keep it all | $300, 200 XP, karma -15 |
+| “Here's the take: two hundred for you, a hundred for me.” | 380 XP, karma +10, and $100 for you |
+| Keep it all | $300, 150 XP, karma -15 |
 
 [Back to top](#loggerheads-and-the-zero)
 
@@ -70,9 +71,9 @@ Two halves of a village on either side of a road: the Evens and the Odds. The Ze
 
 | How to finish | What you get |
 |---|---|
-| “Their neighbors are buying them back, and they apologize. [$601]” | 900 XP, karma +35 |
-| “I'll take both. Open the cage. [$601]” ($400 if you are a slaver) | 700 XP, karma +30 |
-| Steal the key, unscrew the hinge (Traps), turn his partner against him or scare him (Speech) | 700 XP, karma +15 to +30 |
+| “Their neighbors are buying them back, and they apologize. [$601]” | 680 XP, karma +35 |
+| “I'll take both. Open the cage. [$601]” ($400 if you are a slaver) | 530 XP, karma +30 |
+| Steal the key, unscrew the hinge (Traps), turn his partner against him or scare him (Speech) | 530 XP, karma +15 to +30 |
 | Fight him | possible, but dangerous |
 
 [Back to top](#loggerheads-and-the-zero)
@@ -92,10 +93,10 @@ Two halves of a village on either side of a road: the Evens and the Odds. The Ze
 
 | How to finish | What you get |
 |---|---|
-| Five boots: “I've got the widow's boot, and another the gravedigger gave me. With yours that makes five.” | 700 XP, karma +15 |
-| Give them the fourth | 400 XP |
-| Talk the widow into taking them in (Speech) | 400 XP |
-| Sell it to them for $60 | 200 XP |
+| Five boots: “I've got the widow's boot, and another the gravedigger gave me. With yours that makes five.” | 530 XP, karma +15 |
+| Give them the fourth | 300 XP |
+| Talk the widow into taking them in (Speech) | 300 XP |
+| Sell it to them for $60 | 150 XP |
 
 [Back to top](#loggerheads-and-the-zero)
 
@@ -112,11 +113,11 @@ Two halves of a village on either side of a road: the Evens and the Odds. The Ze
 
 | How to finish | What you get |
 |---|---|
-| “Your godson Zéphyrin invites you to stay for dinner.” (if you told Zéphyrin about it) | 900 XP, karma +25 |
-| Pull on the rope (Unarmed) | 800 XP, karma +15 |
-| Win him over (Speech) or cut the rope (Steal) | 700 XP, karma +15 |
-| Ask the dog what it thinks | 500 XP, karma +10 |
-| Pay $150 | 400 XP, karma +10 |
+| “Your godson Zéphyrin invites you to stay for dinner.” (if you told Zéphyrin about it) | 680 XP, karma +25 |
+| Pull on the rope (Unarmed) | 600 XP, karma +15 |
+| Win him over (Speech) or cut the rope (Steal) | 530 XP, karma +15 |
+| Ask the dog what it thinks | 380 XP, karma +10 |
+| Pay $150 | 300 XP, karma +10 |
 | Hand over two residents | $300, karma -40 |
 
 [Back to top](#loggerheads-and-the-zero)

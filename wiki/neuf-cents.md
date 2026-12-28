@@ -23,14 +23,15 @@ La ville des goules. La pétition de Basile l'indique, entre autres.
 <table>
 <tr><td width="250" valign="top"><img src="images/BOBASIL.jpg" width="230" alt="Basile, le maire"><br><sub>Basile, le maire</sub><br></td><td valign="top"><b>1.</b> « C'est quoi, cette feuille couverte de croix ? », puis « Donne, je vais la leur porter. »</td></tr>
 <tr><td width="250" valign="top"><img src="images/BODOLOR.jpg" width="230" alt="Dolorès, mairesse de Neuf-Cents"><br><sub>Dolorès, mairesse de Neuf-Cents</sub><br></td><td valign="top"><b>2.</b> Lis-la à Dolorès, la mairesse.</td></tr>
-<tr><td width="250" valign="top"><img src="images/BOBASIL.jpg" width="230" alt="Basile, le maire"><br><sub>Basile, le maire</sub><br></td><td valign="top"><b>3.</b> Reviens voir Basile.</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOCOMIT.jpg" width="230" alt="Hippolyte, du comité de soutien"><br><sub>Hippolyte, du comité de soutien</sub><br></td><td valign="top"><b>3.</b> Un « comité de soutien » t'a suivi, avec des outils. Dis-leur qui répare leur pompe, si tu le sais, ou essaie le Docteur, le Discours, ou le combat. Si tu les laisses passer, des goules meurent.</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOBASIL.jpg" width="230" alt="Basile, le maire"><br><sub>Basile, le maire</sub><br></td><td valign="top"><b>4.</b> Reviens voir Basile.</td></tr>
 </table>
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| Pousser Hubert à la grève des pompes : « Toute la vallée est en train de signer pour vous chasser. » | 300 + 900 XP, karma +20 |
-| Rapporter la réponse des goules | 200 + 600 XP, karma +15 |
-| Prendre 200 $ et mentir à Basile | 300 XP, karma -20 |
+| Pousser Hubert à la grève des pompes : « Toute la vallée est en train de signer pour vous chasser. » | 230 + 680 XP, karma +20 |
+| Rapporter la réponse des goules | 150 + 450 XP, karma +15 |
+| Prendre 200 $ et mentir à Basile | 230 XP, karma -20 |
 
 [Haut de la page](#neuf-cents)
 
@@ -48,7 +49,7 @@ La ville des goules. La pétition de Basile l'indique, entre autres.
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| La vérité est dite | 100 $, une boîte à outils, 700 XP, karma +10 |
+| La vérité est dite | 100 $, une boîte à outils, 530 XP, karma +10 |
 
 [Haut de la page](#neuf-cents)
 
@@ -66,8 +67,8 @@ La ville des goules. La pétition de Basile l'indique, entre autres.
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| La lettre, le chapeau gardé, ou un mensonge doux | 400 XP, karma +15 |
-| La vérité de Vasseur | 400 XP |
+| La lettre, le chapeau gardé, ou un mensonge doux | 300 XP, karma +15 |
+| La vérité de Vasseur | 300 XP |
 
 [Haut de la page](#neuf-cents)
 
@@ -80,15 +81,16 @@ La ville des goules. La pétition de Basile l'indique, entre autres.
 <table>
 <tr><td width="250" valign="top"><img src="images/BODOLOR.jpg" width="230" alt="Dolorès, mairesse de Neuf-Cents"><br><sub>Dolorès, mairesse de Neuf-Cents</sub><br></td><td valign="top"><b>1.</b> « Et si de la place se libérait, dans cet abri ? »</td></tr>
 <tr><td width="250" valign="top"><img src="images/BOMOISE.jpg" width="230" alt="Moïse, de Bonne-Entente"><br><sub>Moïse, de Bonne-Entente</sub><br><img src="images/BOVASSE.jpg" width="230" alt="La dirigeante Vasseur"><br><sub>La dirigeante Vasseur</sub><br></td><td valign="top"><b>2.</b> <b>Moïse</b>, à Bonne-Entente, a soixante et un lits vides. <b>Vasseur</b> peut aussi reconnaître les reçus.</td></tr>
-<tr><td width="250" valign="top"><img src="images/BODOLOR.jpg" width="230" alt="Dolorès, mairesse de Neuf-Cents"><br><sub>Dolorès, mairesse de Neuf-Cents</sub><br></td><td valign="top"><b>3.</b> Reviens voir Dolorès.</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOMOISE.jpg" width="230" alt="Moïse, de Bonne-Entente"><br><sub>Moïse, de Bonne-Entente</sub><br></td><td valign="top"><b>3.</b> Des radscorpions se sont installés dans les dernières maisons. Tue-les, ou enfume-les avec Moïse (Nature).</td></tr>
+<tr><td width="250" valign="top"><img src="images/BODOLOR.jpg" width="230" alt="Dolorès, mairesse de Neuf-Cents"><br><sub>Dolorès, mairesse de Neuf-Cents</sub><br></td><td valign="top"><b>4.</b> Reviens voir Dolorès.</td></tr>
 </table>
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| « Je vous ai trouvé soixante et un lits, à Bonne-Entente. » | 1100 + 300 XP, karma +35 ; les goules déménagent vraiment |
-| Par Vasseur | 900 XP, karma +15 |
-| L'abri est ouvert : les laisser entrer | 900 XP, karma +25 |
-| Leur vendre l'abri une deuxième fois | 600 $, 500 XP, karma -30 |
+| « Je vous ai trouvé soixante et un lits, à Bonne-Entente. » | 830 + 230 XP, karma +35 ; les goules déménagent vraiment |
+| Par Vasseur | 680 XP, karma +15 |
+| L'abri est ouvert : les laisser entrer | 680 XP, karma +25 |
+| Leur vendre l'abri une deuxième fois | 600 $, 380 XP, karma -30 |
 
 [Haut de la page](#neuf-cents)
 
@@ -106,9 +108,9 @@ La ville des goules. La pétition de Basile l'indique, entre autres.
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| Le ruban du maire | 600 + 200 XP, karma +10 |
-| Le tampon d'Auguste | 500 XP |
-| Les convaincre de rester (Discours) | 300 XP |
-| « Officiellement, vous êtes morts tous les deux en 2077. Votre mariage est donc terminé. » | 300 XP |
+| Le ruban du maire | 450 + 150 XP, karma +10 |
+| Le tampon d'Auguste | 380 XP |
+| Les convaincre de rester (Discours) | 230 XP |
+| « Officiellement, vous êtes morts tous les deux en 2077. Votre mariage est donc terminé. » | 230 XP |
 
 [Haut de la page](#neuf-cents)

@@ -34,8 +34,8 @@ Le Tribut est le village en surface. Le bunker est en dessous. La patrouille en 
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| Les trois objets | 300 $, 1000 XP et un cadeau pour chacun, puis 1500 XP |
-| <b>L'autre voie</b>, l'ancienne épreuve : le coffre de la dernière maison de Bonne-Entente (code <b>61</b>, le nombre de tombes), puis Ginette, à Neuf-Cents, puis les candidats recalés devant la porte | 600 + 1200 + 800 XP |
+| Les trois objets | 300 $, 750 XP et un cadeau pour chacun, puis 1130 XP |
+| <b>L'autre voie</b>, l'ancienne épreuve : le coffre de la dernière maison de Bonne-Entente (code <b>61</b>, le nombre de tombes), puis Ginette, à Neuf-Cents, puis les candidats recalés devant la porte | 450 + 900 + 600 XP |
 
 💡 Le dernier survivant de chaque poste porte la clé du coffre. Tuer Carmin compte pour un des trois.
 
@@ -50,17 +50,21 @@ Le Tribut est le village en surface. Le bunker est en dessous. La patrouille en 
 <table>
 <tr><td width="250" valign="top"><img src="images/BOPALAD.jpg" width="230" alt="Paladin Durance, Confrérie de l&#x27;Acier"><br><sub>Paladin Durance, Confrérie de l&#x27;Acier</sub><br></td><td valign="top"><b>1.</b> Durance est avec sa patrouille, puis au bunker. Il ne traite, une fois le Conseil au courant, qu'avec quelqu'un d'accrédité.</td></tr>
 <tr><td width="250" valign="top"><img src="images/console.jpg" width="230" alt="La console du programme"><br><sub>La console du programme</sub><br><img src="images/BOGASPA.jpg" width="230" alt="Gaspard, le bookmaker"><br><sub>Gaspard, le bookmaker</sub><br></td><td valign="top"><b>2.</b> Pour voler le Coeur d'écoute à la console de l'abri : Pièges ou Réparation, ou une coupure de courant achetée à Gaspard.</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOCARMI.jpg" width="230" alt="Carmin, chef des Coupe-Route"><br><sub>Carmin, chef des Coupe-Route</sub><br></td><td valign="top"><b>3.</b> <b>L'assaut se prépare.</b> Une fois l'adresse donnée, Durance veut trois choses. Un : que les Coupe-Route ne soient plus sur la route du sud (tue Carmin, ou envoie-le au Péage).</td></tr>
+<tr><td width="250" valign="top"><img src="images/BODILON.jpg" width="230" alt="Odilon, vérificateur"><br><sub>Odilon, vérificateur</sub><br><img src="images/BOGASPA.jpg" width="230" alt="Gaspard, le bookmaker"><br><sub>Gaspard, le bookmaker</sub><br></td><td valign="top"><b>4.</b> Deux : l'heure des rondes. Odilon les compte ; Gaspard prend des paris dessus, 100 $.</td></tr>
+<tr><td width="250" valign="top"><img src="images/terminal_porte.jpg" width="230" alt="Le terminal de la grande porte"><br><sub>Le terminal de la grande porte</sub><br><img src="images/BOACCUE.jpg" width="230" alt="Régis, garde à l&#x27;entrée de l&#x27;abri"><br><sub>Régis, garde à l&#x27;entrée de l&#x27;abri</sub><br></td><td valign="top"><b>5.</b> Trois : la grande porte. Programme-la sur son terminal (Science), ou parle de courant d'air à Régis.</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOVASSE.jpg" width="230" alt="La dirigeante Vasseur"><br><sub>La dirigeante Vasseur</sub><br><img src="images/BOBRUNO.jpg" width="230" alt="Bruno, technicien du réacteur"><br><sub>Bruno, technicien du réacteur</sub><br><img src="images/BOAUGUS.jpg" width="230" alt="Auguste Delmas, archiviste"><br><sub>Auguste Delmas, archiviste</sub><br></td><td valign="top"><b>6.</b> <b>Ou trahis-le.</b> Préviens le dirigeant du moment, Vasseur ou Brandt. Il te faut un verrou, avec Bruno, et un ordre absurde, tamponné par Auguste. Puis invite Durance.</td></tr>
 </table>
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| Lui donner l'adresse de l'abri | 1000 $, une arme, 1000 XP, karma -30 |
-| « J'ai mieux que l'adresse : voici leur Coeur d'écoute. » | 1200 $, 1200 XP, karma -10 |
-| L'envoyer creuser à Bonne-Entente (Discours ou Réparation) | 700 XP, karma +10 |
-| « J'ai mieux : une caisse Vault-Tec, encore sous scellés. » | 500 $, 1000 XP, karma +20 |
-| Le trahir, d'accord avec Vasseur | 1000 $, une arme, 1200 XP, karma -20 |
-| Apporter le vote du Conseil : on n'enfonce plus les portes | 1200 XP, karma +25 |
-| Prendre l'abri d'assaut | karma -100 |
+| Lui donner l'adresse de l'abri | 1000 $, une arme, 750 XP, karma -30 |
+| « J'ai mieux que l'adresse : voici leur Coeur d'écoute. » | 1200 $, 900 XP, karma -10 |
+| L'envoyer creuser à Bonne-Entente (Discours ou Réparation) | 530 XP, karma +10 |
+| « J'ai mieux : une caisse Vault-Tec, encore sous scellés. » | 500 $, 750 XP, karma +20 |
+| Le livrer à Vasseur ou à Brandt | 1000 $, une arme, 900 XP, karma -20, puis 1200 $ |
+| Apporter le vote du Conseil : on n'enfonce plus les portes | 900 XP, karma +25 |
+| Prendre l'abri d'assaut, une fois tout préparé | 1500 $, une armure, karma -100 |
 
 [Haut de la page](#le-bunker-de-la-confrérie-et-le-tribut)
 
@@ -82,10 +86,10 @@ Le Tribut est le village en surface. Le bunker est en dessous. La patrouille en 
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| Être élu | 900 XP |
-| Une fausse lettre d'Auguste | 500 XP, karma -10 |
-| <b>Les Fenêtres</b> : ouvrir (avec Ysolde ou Mélisande) | 1500 XP, karma +30 |
-| <b>Les Portes</b> : fermer (avec Aldric ou Berthe) | 600 $, 1200 XP, karma -25 |
+| Être élu | 680 XP |
+| Une fausse lettre d'Auguste | 380 XP, karma -10 |
+| <b>Les Fenêtres</b> : ouvrir (avec Ysolde ou Mélisande) | 1130 XP, karma +30 |
+| <b>Les Portes</b> : fermer (avec Aldric ou Berthe) | 600 $, 900 XP, karma -25 |
 
 [Haut de la page](#le-bunker-de-la-confrérie-et-le-tribut)
 
@@ -102,8 +106,8 @@ Le Tribut est le village en surface. Le bunker est en dessous. La patrouille en 
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| Le rendre à Mélisande | 250 $, 500 XP |
-| « Gardez-le. Mais pensez à ouvrir une fenêtre. » | 500 XP, karma +10 |
+| Le rendre à Mélisande | 250 $, 380 XP |
+| « Gardez-le. Mais pensez à ouvrir une fenêtre. » | 380 XP, karma +10 |
 
 [Haut de la page](#le-bunker-de-la-confrérie-et-le-tribut)
 
@@ -121,7 +125,7 @@ Le Tribut est le village en surface. Le bunker est en dessous. La patrouille en 
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| Une recrue | 300 $, des munitions, 600 XP |
+| Une recrue | 300 $, des munitions, 450 XP |
 
 [Haut de la page](#le-bunker-de-la-confrérie-et-le-tribut)
 
@@ -137,11 +141,11 @@ Le Tribut est le village en surface. Le bunker est en dessous. La patrouille en 
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| Le soigner (60 % en Docteur) | 700 XP, karma +15 |
-| Le baume de Solène, à l'infirmerie de l'abri | 700 XP, karma +15 |
-| Donner un super stimpak | 500 XP, karma +15 |
-| Faire revoter le Conseil : « [Te glisser derrière le fauteuil de Taillefer et parler à sa place.] » (Discrétion) | 800 XP, karma +15 |
-| Vendre l'histoire à Vasseur | 600 $, 400 XP, karma -10 |
+| Le soigner (60 % en Docteur) | 530 XP, karma +15 |
+| Le baume de Solène, à l'infirmerie de l'abri | 530 XP, karma +15 |
+| Donner un super stimpak | 380 XP, karma +15 |
+| Faire revoter le Conseil : « [Te glisser derrière le fauteuil de Taillefer et parler à sa place.] » (Discrétion) | 600 XP, karma +15 |
+| Vendre l'histoire à Vasseur | 600 $, 300 XP, karma -10 |
 
 [Haut de la page](#le-bunker-de-la-confrérie-et-le-tribut)
 
@@ -160,8 +164,8 @@ Le Tribut est le village en surface. Le bunker est en dessous. La patrouille en 
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| Le ramener | 500 $, deux super stimpaks, 900 XP, karma +10 ; +700 XP si tu l'as soigné |
-| Le laisser là | 500 XP, karma -5, puis 200 $ et 500 XP |
+| Le ramener | 500 $, deux super stimpaks, 680 XP, karma +10 ; +530 XP si tu l'as soigné |
+| Le laisser là | 380 XP, karma -5, puis 200 $ et 380 XP |
 
 💡 Le ramener sans le soigner a des suites, quelques jours plus tard.
 
@@ -181,10 +185,10 @@ Le Tribut est le village en surface. Le bunker est en dessous. La patrouille en 
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| L'envoyer faire l'école à Vis-à-Vis (Discours, ou si le bunker est ouvert) | 1200 XP, karma +10 |
-| « Et si les élèves venaient ici, la nuit ? » | 900 XP |
+| L'envoyer faire l'école à Vis-à-Vis (Discours, ou si le bunker est ouvert) | 900 XP, karma +10 |
+| « Et si les élèves venaient ici, la nuit ? » | 680 XP |
 
-💡 Une mauvaise réponse et tu vas au coin jusqu'au lendemain. Le bon examen rapporte 1000 XP.
+💡 Une mauvaise réponse et tu vas au coin jusqu'au lendemain. Le bon examen rapporte 750 XP.
 
 [Haut de la page](#le-bunker-de-la-confrérie-et-le-tribut)
 
@@ -201,8 +205,8 @@ Le Tribut est le village en surface. Le bunker est en dessous. La patrouille en 
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| Ramener la brahmine | 900 XP, karma +10 |
-| Dix peaux de gecko | 500 XP, karma +10 |
-| Convaincre Berthe d'en inscrire une fausse (Troc) | 300 XP |
+| Ramener la brahmine | 680 XP, karma +10 |
+| Dix peaux de gecko | 380 XP, karma +10 |
+| Convaincre Berthe d'en inscrire une fausse (Troc) | 230 XP |
 
 [Haut de la page](#le-bunker-de-la-confrérie-et-le-tribut)

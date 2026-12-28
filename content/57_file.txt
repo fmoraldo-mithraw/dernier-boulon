@@ -21,7 +21,7 @@ Je ne sais pas. Je n'ai pas touché à la poignée. On m'a demandé d'attendre, 
 ~ aveu/aveu_non 14 -10 {$FILA<2; &PREMAV<1} La poignée brille. Personne ne la touche, et elle brille ? | The handle is shiny. Nobody touches it, and it's shiny?
 - aveu2 {&PREMAV=1} Vous savez bien que non. | You know perfectly well it isn't.
 - retour {} Vous avez sûrement raison. | I'm sure you're right.
-= aveu {&PREMAV:=1; $FILA=0?1; xp 250}
+= aveu {&PREMAV:=1; $FILA=0?1; xp 190}
 Elle baisse la voix jusqu'à ce qu'il n'en reste presque rien. "Elle tourne. Elle a tourné la deuxième année, une nuit où j'avais froid. J'ai vu les caisses, et j'ai refermé. Si j'entrais, il y aurait du savon pour tout le monde, et je serais une dame qui a du savon. Ici, je suis la première." | She lowers her voice until there's almost nothing left of it. "It turns. It turned in the second year, one night when I was cold. I saw the crates, and I closed it again. If I went in, there'd be soap for everybody, and I'd be a lady with some soap. Here, I'm the first."
 - retour {iq 0} Neuf ans. Vous le savez depuis neuf ans. | Nine years. You've known for nine years.
 - . {} Votre secret est bien gardé. | Your secret's safe with me.
@@ -93,7 +93,7 @@ Toujours septième. Je ne suis plus très sûr que ce soit la bonne file, mais a
 - quatre {} Et pendant quatre ans, comment avez-vous fait ? | And how have you managed for four years?
 - peaux {} Qu'est-ce qu'elle est devenue, votre charrette de peaux ? | What became of your cartload of hides?
 - . {} Je vous laisse attendre. | I'll let you wait.
-= cabinets {&CABINO:=1; xp 100}
+= cabinets {&CABINO:=1; xp 80}
 "Pas de file ?" Il regarde la cabane, longtemps, avec une moue. "Personne n'attend ? Alors c'est que ça ne vaut rien. Si c'était bien, il y aurait du monde. Non, non, je ne vais pas quitter une bonne place pour un endroit où on entre comme on veut." | "No line?" He looks at the shed for a long time, and curls his lip. "Nobody's waiting? Then it can't be any good. If it was good, there'd be people. No, no, I'm not giving up a decent spot for some place anybody can just walk into."
 - retour {iq 0} C'est une façon de voir les choses. | That's one way of looking at it.
 = quatre
@@ -130,7 +130,7 @@ Rebonjour. Les affaires sont calmes : personne n'est mort cette semaine, enfin, 
 - . {} Je n'ai besoin de rien. | I don't need anything.
 = place
 Dix dollars pour l'année. C'est cher, mais la vue est dégagée, et vous êtes juste devant la douzième. Je vous préviens, il n'y a pas de onzième : j'ai vendu deux fois la dixième, alors j'ai fait de la place. | Ten dollars for the year. It's expensive, but the view's clear, and you're right ahead of twelfth. I'll warn you, there's no eleventh: I sold tenth twice, so I had to make some room.
-- place_oui {c>=10; caps -10; &PLACEY:=1; xp 100} Voilà dix dollars. | Here's ten dollars.
+- place_oui {c>=10; caps -10; &PLACEY:=1; xp 80} Voilà dix dollars. | Here's ten dollars.
 - retour {} C'est de l'argent jeté par la fenêtre. | That's money down the drain.
 = place_oui
 Elle trace un trait à la craie par terre, elle crache dessus, et elle serre ta main. "Voilà. Vous êtes quelqu'un, maintenant. Si on vous demande ce que vous faites dans la vie, vous pouvez dire que vous attendez." | She draws a chalk line on the ground, spits on it, and shakes your hand. "There. You're somebody now. If anyone asks what you do for a living, you can say you're waiting."
@@ -223,7 +223,7 @@ Toujours personne au guichet. A la Fosse, on est dépouillé en deux minutes, et
 - pille {&PHILIB<1} [Tendre la main.] C'est moi, le pillage. Trente dollars. | [Hold out your hand.] I'm the robbery. Thirty dollars.
 - pourquoi {} Pourquoi vouloir se faire piller ? | Why would anybody want to be robbed?
 - . {} Bonne attente. | Enjoy the wait.
-= erreur {&PHILIB:=2; xp 150; karma 5}
+= erreur {&PHILIB:=2; xp 110; karma 5}
 "Du savon ?" Il regarde son ticket, puis la file, puis son ticket. "Ca fait trois semaines que je dis à tout le monde que ça se passera vite, si on ne se débat pas. Je comprends mieux pourquoi ils me regardaient." Il plie son ticket. "Je vais finir ma journée. Par politesse." | "Soap?" He looks at his ticket, then at the line, then at his ticket. "For three weeks I've been telling everybody it'll be over quickly if they don't struggle. Now I see why they were looking at me." He folds his ticket. "I'll finish out the day. To be polite."
 - retour {iq 0} Le Péage est plus au nord. | The Tollhouse is farther north.
 - . {} [Le laisser à sa politesse.] | [Leave him to his manners.]

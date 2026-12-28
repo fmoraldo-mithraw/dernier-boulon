@@ -39,6 +39,7 @@ public static class Dsl {
    else if(a[0]=="meche") p.Do.Add(Run("add_timer_event(self_obj, "+a[1]+", 90);")); else if(a[0]=="blesse") p.Do.Add(Run("critter_dmg(self_obj, "+a[1]+", 0);"));
    else if(a[0]=="etage") p.Do.Add(Run("add_timer_event(self_obj, 1, "+(70+int.Parse(a[1]))+");")); else if(w=="fond") p.Do.Add(Run("add_timer_event(self_obj, 1, 55);")); else if(w=="vannes") p.Do.Add(Run(Depths.Valves()));
    else if(a[0]=="hurt") p.Do.Add(Run("if (get_critter_stat(dude_obj, 35) > ("+a[1]+" + (get_critter_stat(dude_obj, 7) / 10))) then critter_dmg(dude_obj, "+a[1]+" + (get_critter_stat(dude_obj, 7) / 10), 0); else if (get_critter_stat(dude_obj, 35) > 1) then critter_dmg(dude_obj, get_critter_stat(dude_obj, 35) - 1, 0);"));   // it costs something, at any level
+   else if(a[0]=="bande") p.Do.Add(Run(Trials.Come(a[1])));   // they come while one is still talking (Trials.cs)
    else if(a[0]=="rep") p.Do.Add(Run(Fame.Change(a[1],int.Parse(a[2]))));
    else if(a[0]=="give") p.Do.Add(A.Give(Pid(a[1]),int.Parse(a[2]))); else if(a[0]=="take") p.Do.Add(A.Take(Pid(a[1]),int.Parse(a[2])));
    else if(a[0]=="msg") p.Do.Add(A.Msg(w.Substring(4).Replace("^","¦")));
@@ -64,6 +65,7 @@ public static class Dsl {
  static readonly HashSet<string> Freely=new HashSet<string>{"BOGASPA.des_perd","BOGASPA.part_non","BOCLEME.verite"};
  static string Lock(string who,string node){ uint h=2166136261; foreach(char c in who+"."+node) h=(h^c)*16777619; return "br"+(h&0xffffff).ToString("x6"); }
  /// Some stories live in sfall's globals, which neither the Pip-Boy nor the endings can read: each has a global variable of the game, free in the Restoration Project, that follows it. Set in the talk, and again on entering any map (older saves).
+ public static string Ssl(string x)=>Pids(Shared(Var(x)));
  public static readonly string[] Followed={"RAVIT","RELAIS","CABINE","DOCTEU","MAIRE","COMPTE","CORDES","SEAU","TROIS","SEPT","ACCRE","DOCTR","EPREUV","INSPEC","ARTICL","GRISAI","PATROU","RELIQU","OFFICE","MURPRO","CAISSV","COLONN","RANCON","FINALE","KERMES","SIDONI","SIDDIT","CLASSE","CLAPUR","BLANDI","BLAVRA"};
  public static string Follow(string name){ string S(string n)=>Sg(n); string If(string when,int gvar,string to)=>"   if ("+when+") then set_global_var("+gvar+", "+to+");\n"; string r=S("RELAIS"); switch(name){
    case "RAVIT": return If(S("RAVIT")+" > 0",495,S("RAVIT")); case "MAIRE": return If(S("MAIRE")+" > 0",727,S("MAIRE")); case "SEAU": return If(S("SEAU")+" > 0",515,S("SEAU")); case "TROIS": return If(S("TROIS")+" > 0",297,S("TROIS"));

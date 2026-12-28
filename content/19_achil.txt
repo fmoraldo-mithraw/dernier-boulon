@@ -63,7 +63,7 @@ C'est faux, c'est elle qui l'empoisonne ! Nous en avons encore discuté jeudi, a
 - retour {} Dans le doute, je boirai ailleurs. | To be safe, I'll drink somewhere else.
 = cafe
 Tous les jeudis, dans la cave. Il faut bien que quelqu'un coordonne : si nous criions tous les deux le même jour, les gens ne sauraient plus lequel écouter. | Every Thursday, in the cellar. Somebody has to coordinate: if we both shouted on the same day, people wouldn't know which one to listen to.
-- serein_ok {i%FIOLE>=1; $VIS<3; take %FIOLE 1; $VIS:=4; $DOSE!=5?7; $LETTRES=1?3; $LETTRES=2?3; xp 700; karma -30; rep PA -25; rep IM -25} Jeudi, c'est moi qui ferai le café. [Y verser la Sérénité-7.] | Thursday, I'll make the coffee. [Pour the Serenity-7 into it.]
+- serein_ok {i%FIOLE>=1; $VIS<3; take %FIOLE 1; $VIS:=4; $DOSE!=5?7; $LETTRES=1?3; $LETTRES=2?3; xp 530; karma -30; rep PA -25; rep IM -25} Jeudi, c'est moi qui ferai le café. [Y verser la Sérénité-7.] | Thursday, I'll make the coffee. [Pour the Serenity-7 into it.]
 - q1 {} Et les gens du village sont au courant ? | And do the villagers know about it?
 - . {} J'en ai assez entendu. | I've heard enough.
 = serein_ok
@@ -80,7 +80,7 @@ Et dites-leur de laisser le râteau rouge où il est, il m'appartient. Je l'ai p
 = idee
 Mon idée ? Oui, bien sûr, j'en ai beaucoup... De laquelle est-ce que nous parlons, au juste ? | My idea? Yes, of course, I have so many... Which one are we talking about, exactly?
 - idee2 {} Celle de détester Providence, tous ensemble. | The one about hating Providence, all together.
-= idee2 {$VIS:=3; $LETTRES:=3; xp 1200; karma 10; rep PA 15; rep IM 15}
+= idee2 {$VIS:=3; $LETTRES:=3; xp 900; karma 10; rep PA 15; rep IM 15}
 Tous ensemble... Une haine beaucoup plus grande que nous ! Oui, c'est bien de moi, ça. On arrête les raids entre voisins, et on rouvre l'école. Les enfants y apprendront les chiffres romains, pour pouvoir insulter Providence comme il faut. Et il va nous falloir des lettres, beaucoup de lettres. Célestin ! | All together... A hatred far bigger than ourselves! Yes, that does sound like me. We'll stop the raids between neighbors, and we'll reopen the school. The children will learn Roman numerals there, so they can insult Providence properly. And we're going to need letters, a great many letters. Célestin!
 - retour {iq 0} Eh bien voilà, vous avez la paix. | Well, there you are, you have peace.
 - . {iq 0} Laissez-moi quitter la vallée avant la première lettre. | Let me leave the valley before the first letter.
@@ -93,17 +93,17 @@ Nous avons gardé la barrière entre les deux côtés, au cas où. Mais nous y a
 = serein
 J'avais un numéro sur ma porte, je crois. Quelqu'un m'a dit qu'il manquait de bois, alors je le lui ai donné. Vous cherchez Hortense ? C'est la dame qui sourit. Il faut que je vous prévienne, il y en a plusieurs. | I used to have a number on my door, I think. Somebody told me he was short of wood, so I gave it to him. Are you looking for Hortense? She's the lady who's smiling. I should warn you, there are several of them.
 - . {} Je finirai bien par la trouver. | I'll find her in the end.
-= couple {$SEPA=2?4; $SEPA=1?3; caps 150; xp 150}
+= couple {$SEPA=2?4; $SEPA=1?3; caps 150; xp 110}
 Je l'avais dit ! Un et un, ça fait deux, et c'est comme ça qu'un honnête Impair devient un Pair ! Tenez, voilà cent cinquante dollars pour l'aider à rentrer. Et même cent cinquante et un, pour le principe... Non, tout compte fait, rendez-moi le dernier, j'en ai besoin. | I said so! One and one makes two, and that's how an honest Odd turns into an Even! Here, take a hundred and fifty dollars to help him come home. Make it a hundred and fifty-one, on principle... No, on second thought, give me back the last one, I need it.
 - retour {iq 0} Il vous remercie. | He thanks you.
 = bouton
 Il ferme la porte, puis le volet. "Qui vous l'a dit ? Oui, il y en a six. SIX ! Voilà dix-neuf ans que je porte ce manteau, et que je dors en gilet pour que personne ne les compte. Une fois, Hortense a failli, et j'ai dû faire semblant de m'évanouir." Il sort des ciseaux. "Prenez-en un, vite. Et deux dollars pour votre silence. Non, trois !" | He shuts the door, then the shutter. "Who told you? Yes, there are six. SIX! I've worn this coat for nineteen years, and I sleep in my vest so nobody can count them. Hortense nearly did once, and I had to pretend to faint." He takes out some scissors. "Take one, quickly. And two dollars for your silence. No, three!"
-- bouton_ok {&BOUTON:=1; caps 3; xp 200} Marché conclu. Il vous en reste cinq. | It's a deal. That leaves you five.
+- bouton_ok {&BOUTON:=1; caps 3; xp 150} Marché conclu. Il vous en reste cinq. | It's a deal. That leaves you five.
 - retour {} Gardez vos boutons. | Keep your buttons.
 = bouton_ok
 Cinq... Il les touche du doigt, l'un après l'autre. Au cinquième, il s'arrête, et il n'y en a plus. Il respire comme un homme qu'on vient de sortir de l'eau. "Le numéro 1 était gravé dessus. Où que ce bouton aille, il sera toujours des nôtres." | Five... He touches them with his finger, one after another. At the fifth he stops, and there aren't any more. He breathes like a man who's just been pulled out of the water. "It had the number 1 engraved on it. Wherever that button goes, it will always be one of ours."
 - retour {iq 0} Il ira loin, croyez-moi. | It'll go far, believe me.
-= bouton_vol {&BOUTON:=1; xp 300; karma -3; rep IM -10}
+= bouton_vol {&BOUTON:=1; xp 230; karma -3; rep IM -10}
 Tu donnes un coup de lame pendant qu'il surveille le côté pair. Il se retourne, il voit le fil qui pend, il pâlit et il compte ses boutons. Puis il les recompte, et un immense sourire lui vient. Il ne parlera jamais de ça à personne, et toi non plus, c'est entendu. | You flick your blade while he's watching the Even side. He turns around, sees the dangling thread, goes pale and counts his buttons. Then he counts them again, and an enormous smile comes over him. He'll never speak of this to anybody, and neither will you, that's understood.
 - . {} [Partir en sifflotant.] | [Walk off whistling.]
 = bouton_pris
@@ -111,7 +111,7 @@ Tu donnes un coup de lame pendant qu'il surveille le côté pair. Il se retourne
 - . {} Joli manteau, en tout cas. | It's a nice coat, anyway.
 = rancon
 Denis... Il redresse le numéro 1 de sa porte, qui était déjà droit. "C'est mon neveu qui tenait le sac. Et moi, j'ai signé. On m'a dit que c'était pour le bien de notre côté, et il faut toujours que quelqu'un paie pour ce bien-là." Il compte les billets, et sa voix s'arrête à deux cent quatre-vingts. "Finissez, s'il vous plaît. Je n'y vois plus très clair." | Denis... He straightens the number 1 on his door, which was already straight. "It was my nephew who held the sack. And I signed. They told me it was for the good of our side, and somebody always has to pay for that good." He counts out the bills, and his voice stops at two hundred and eighty. "Finish it, please. I can't see very clearly anymore."
-- retour {iq 0; &RANCIM:=1; caps 301; xp 200} Trois cent un. Le compte y est. | Three hundred and one. It's all there.
+- retour {iq 0; &RANCIM:=1; caps 301; xp 150} Trois cent un. Le compte y est. | Three hundred and one. It's all there.
 - . {} Gardez-les encore un peu, je reviendrai. | Keep them a little longer, I'll be back.
 = table {&QAFILL=0?1}
 Il s'appelait Caporal. L'hiver d'avant, il avait ramené la petite de la mine, en la tirant par la manche, sur deux kilomètres. J'avais dit que tant que je vivrais, ce chien aurait une assiette. Alors oui, je l'ai compté. Hortense ne vous a pas parlé de la petite ? ... Non, elle n'en parle jamais. C'était sa fille. | His name was Corporal. The winter before, he had brought the little girl back from the mine, dragging her by the sleeve, for more than a mile. I'd said that as long as I lived, that dog would have a plate. So yes, I counted him. Hortense didn't tell you about the little girl? ... No, she never talks about her. She was her daughter.
@@ -121,7 +121,7 @@ Il s'appelait Caporal. L'hiver d'avant, il avait ramené la petite de la mine, e
 Que nous buvons du café ? Jamais de la vie ! Ils croient que nous négocions. | That we drink coffee? Never in a million years! They think we're negotiating.
 - retour {} Négocier, c'est plus grave que le café. Compris. | Negotiating is worse than coffee. Understood.
 - . {} Je m'en vais. | I'm leaving.
-= lettre_i {&INDACH:=1; xp 150}
+= lettre_i {&INDACH:=1; xp 110}
 Bien sûr que non, ces choses-là n'arrivent que chez eux ! Il tire de sa poche un papier plié. "Ca, c'est différent, c'est un renseignement. 'Un ami vous prévient : les Pairs comptent vos poules.' Il a une très belle écriture, notre ami. Les P sont bouclés." | Of course not, that sort of thing only happens over there! He takes a folded piece of paper out of his pocket. "This is different, this is intelligence. 'A friend warns you: the Evens are counting your hens.' He has very fine handwriting, our friend. The P's have loops."
 - retour {iq 0} Le même ami a donc le droit de traverser la route. | So the same friend is allowed to cross the road.
 

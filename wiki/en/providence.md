@@ -32,9 +32,9 @@ A rich village that is given everything, and, on the hill, those who are waiting
 
 | How to finish | What you get |
 |---|---|
-| “[Set the needle on Last Bolt.]” | 800 XP, karma +15 |
-| “[Set the needle on Loggerheads.]” | 800 XP |
-| “[Rip out the dial.]” | 500 XP |
+| “[Set the needle on Last Bolt.]” | 600 XP, karma +15 |
+| “[Set the needle on Loggerheads.]” | 600 XP |
+| “[Rip out the dial.]” | 380 XP |
 
 💡 Two days later, Providence gets no more crates: do its other quests first.
 
@@ -53,10 +53,10 @@ A rich village that is given everything, and, on the hill, those who are waiting
 
 | How to finish | What you get |
 |---|---|
-| Give it to Felicity if she takes Lazare back (Speech or Doctor) | 700 XP, karma +25 |
-| Find Lazare a place with Zoé, at the Zero | 600 XP, karma +25 |
-| Cure Lazare | 400 XP, karma +25 |
-| Sell the remedy to Felicity, $600 | 300 XP, karma -5 |
+| Give it to Felicity if she takes Lazare back (Speech or Doctor) | 530 XP, karma +25 |
+| Find Lazare a place with Zoé, at the Zero | 450 XP, karma +25 |
+| Cure Lazare | 300 XP, karma +25 |
+| Sell the remedy to Felicity, $600 | 230 XP, karma -5 |
 
 [Back to top](#providence-and-the-not-yets)
 
@@ -73,10 +73,10 @@ A rich village that is given everything, and, on the hill, those who are waiting
 
 | How to finish | What you get |
 |---|---|
-| “I found you a brass button, from before the War.” | 700 XP, karma +5 |
-| “Lazare told me about the crate, and about the hole under the pocket.” | $400, 500 XP, karma -10 |
-| “Sister Felicity agrees to elect the suit, without you.” | 350 XP, karma +5 |
-| “Just say you gave that button to a poor man.” (Speech) | 350 XP |
+| “I found you a brass button, from before the War.” | 530 XP, karma +5 |
+| “Lazare told me about the crate, and about the hole under the pocket.” | $400, 380 XP, karma -10 |
+| “Sister Felicity agrees to elect the suit, without you.” | 260 XP, karma +5 |
+| “Just say you gave that button to a poor man.” (Speech) | 260 XP |
 
 [Back to top](#providence-and-the-not-yets)
 
@@ -95,11 +95,11 @@ A rich village that is given everything, and, on the hill, those who are waiting
 
 | How to finish | What you get |
 |---|---|
-| Sit down | 1200 XP, three super stimpaks, karma -20; Evariste ends up in the line |
-| Refuse | 1000 XP, karma +20 |
-| “What if we added a thirteenth chair?” (8 Charisma) | 1300 XP, karma +15 |
+| Sit down | 900 XP, three super stimpaks, karma -20; Evariste ends up in the line |
+| Refuse | 750 XP, karma +20 |
+| “What if we added a thirteenth chair?” (8 Charisma) | 980 XP, karma +15 |
 
-💡 Offerings: 600 XP. Reading: 1200 XP.
+💡 Offerings: 450 XP. Reading: 900 XP.
 
 [Back to top](#providence-and-the-not-yets)
 
@@ -117,8 +117,8 @@ A rich village that is given everything, and, on the hill, those who are waiting
 
 | How to finish | What you get |
 |---|---|
-| Victory | $500, 900 XP, karma +10, plus 300 to 400 XP per preparation |
-| Send them $400 | 500 XP |
+| Victory | $500, 680 XP, karma +10, plus 230 to 300 XP per preparation |
+| Send them $400 | 380 XP |
 
 [Back to top](#providence-and-the-not-yets)
 
@@ -136,10 +136,10 @@ A rich village that is given everything, and, on the hill, those who are waiting
 
 | How to finish | What you get |
 |---|---|
-| Hilaire, with two clues (the real culprit) | 1400 XP, karma +15 |
-| Take Hilaire's money: “I'm very fond of flowers.” | $450, 500 XP, karma -20 |
-| Séraphin | 100 XP, karma -5 |
-| Barnabé, who did nothing | 100 XP, karma -25 |
+| Hilaire, with two clues (the real culprit) | 1050 XP, karma +15 |
+| Take Hilaire's money: “I'm very fond of flowers.” | $450, 380 XP, karma -20 |
+| Séraphin | 80 XP, karma -5 |
+| Barnabé, who did nothing | 80 XP, karma -25 |
 
 [Back to top](#providence-and-the-not-yets)
 
@@ -157,11 +157,11 @@ A rich village that is given everything, and, on the hill, those who are waiting
 
 | How to finish | What you get |
 |---|---|
-| Charity opens it herself: “Do it. And take off the other glove too.” | 700 XP, karma +25 |
-| Shout it to the whole line | 400 XP, karma +15 |
-| Keep quiet for $60 | 200 XP, karma -5 |
+| Charity opens it herself: “Do it. And take off the other glove too.” | 530 XP, karma +25 |
+| Shout it to the whole line | 300 XP, karma +15 |
+| Keep quiet for $60 | 150 XP, karma -5 |
 
-💡 Finding out is already worth 300 XP.
+💡 Finding out is already worth 230 XP.
 
 [Back to top](#providence-and-the-not-yets)
 
@@ -178,9 +178,9 @@ A rich village that is given everything, and, on the hill, those who are waiting
 
 | How to finish | What you get |
 |---|---|
-| “Charge them. Ten dollars a visit.” | $150, 500 XP, karma +5 |
-| “Leave this place. At the factory in Last Bolt you get dirty, but they pay you.” | 400 XP, karma +15 |
-| “It's that, or they won't give anything anymore. Here's some mud.” | $150, 200 XP, karma -15 |
+| “Charge them. Ten dollars a visit.” | $150, 380 XP, karma +5 |
+| “Leave this place. At the factory in Last Bolt you get dirty, but they pay you.” | 300 XP, karma +15 |
+| “It's that, or they won't give anything anymore. Here's some mud.” | $150, 150 XP, karma -15 |
 
 [Back to top](#providence-and-the-not-yets)
 
@@ -198,9 +198,9 @@ A rich village that is given everything, and, on the hill, those who are waiting
 
 | How to finish | What you get |
 |---|---|
-| “Somebody from the family has come for number 3.” | 600 XP, karma +20 |
-| “[Take him away tonight, without anybody seeing.]” (Sneak) | 400 XP |
-| “A death has to be reported. I'm going to tell Sister Charity.” | 200 XP |
-| “Leave him where he is. He waits better than any of you.” | 100 XP |
+| “Somebody from the family has come for number 3.” | 450 XP, karma +20 |
+| “[Take him away tonight, without anybody seeing.]” (Sneak) | 300 XP |
+| “A death has to be reported. I'm going to tell Sister Charity.” | 150 XP |
+| “Leave him where he is. He waits better than any of you.” | 80 XP |
 
 [Back to top](#providence-and-the-not-yets)

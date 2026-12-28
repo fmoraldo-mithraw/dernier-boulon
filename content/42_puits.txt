@@ -28,7 +28,7 @@ Y a une pompe, dans la rue, juste à côté. Elle est tombée en panne le jour o
 Va pour l'association. Alors, première décision : on passe à deux dollars le seau. Ils auront pas moins soif pour autant, et depuis que la pompe est cassée, ils ont pas le choix. Repasse demain ou après-demain, je te donnerai ta part. | Partners it is. So, first decision: we go up to two dollars a bucket. They won't be any less thirsty for it, and since the pump broke, they've got no choice. Come back tomorrow or the day after, and I'll give you your cut.
 - retour {iq 0} A bientôt, associée. | See you soon, partner.
 - . {} Deux dollars. Ils vont nous adorer. | Two dollars. They're going to love us.
-= odile {&SEAU:=6; xp 300}
+= odile {&SEAU:=6; xp 230}
 "L'usine ? Parle pas si fort !" Trop tard, la patronne t'a entendu<^e>, et elle arrive. C'est Odile. Elle regarde le puits, le seau, puis la clé à molette. "La moitié pour l'usine", dit-elle, et elle repart. Rosalie se tourne vers toi. "Eh ben voilà. Maintenant, il faut que je vende le seau trois dollars. T'es content<^e> ?" | "The factory? Not so loud!" Too late, the boss heard you, and here she comes. It's Odile. She looks at the well, the bucket, then the wrench. "Half for the factory," she says, and she goes off again. Rosalie turns to you. "Well, there you go. Now I've got to sell a bucket for three dollars. Happy?"
 - retour {iq 0} Pas spécialement, non. | Not especially.
 = odile_non
@@ -42,7 +42,7 @@ L'eau est gratuite, maintenant, puisque la pompe remarche. Alors je vends des se
 ? {&SEAU=4} T'as déjà eu ta part, on est quittes. Et reviens pas me voir tous les jours. Si les gens croient que t'es riche, un matin, tu vas te réveiller et il te manquera un écrou quelque part. | You already got your cut, we're even. And don't come see me every day. If people think you're rich, one morning you're going to wake up and there'll be a nut missing someplace.
 ? {&SEAU=6} C'est trois dollars le seau, et la moitié part à l'usine. Avant, je travaillais pour moi. Maintenant, je travaille pour Odile, comme tout le monde. Merci bien. | It's three dollars a bucket, and half of it goes to the factory. Before, I worked for myself. Now I work for Odile, like everybody else. Thanks a lot.
 - eglise {} Il y a d'autres puits dans la région ? | Are there any other wells around here?
-- part {&SEAU=3; x((game_time / 864000) - &RDVEAU >= 1); &SEAU:=4; caps 250; xp 200; karma -10; rep RI -15} [Prendre ta part.] | [Take your cut.]
+- part {&SEAU=3; x((game_time / 864000) - &RDVEAU >= 1); &SEAU:=4; caps 250; xp 150; karma -10; rep RI -15} [Prendre ta part.] | [Take your cut.]
 - . {} Bonne vente, Rosalie. | Happy selling, Rosalie.
 = part
 Ce sont deux cent cinquante dollars, tout mouillés. Derrière toi, un ouvrier fait la queue avec un seau vide. Il te regarde compter jusqu'au bout. Il a l'air d'avoir très soif. | It's two hundred and fifty dollars, soaking wet. Behind you a worker is standing in line with an empty bucket. He watches you count to the very end. He looks very thirsty.
@@ -77,16 +77,16 @@ Je le tiens toujours, vous voyez, et je change de main quand j'en peux plus, c'e
 - bois {&MILLE=1} [Lui prendre le seau et le boire.] | [Take the bucket from her and drink it.]
 ~ renverse/renverse_non 12 0 {&MILLE=1} Reversez-le. Un seau rendu, ça ne compte pas. | Pour it back in the well. A bucket that goes back doesn't count.
 - . {} Tenez bon. | Hang in there.
-= pair {&MILLE:=2; xp 200}
+= pair {&MILLE:=2; xp 150}
 "Pair !" Elle tend le seau par-dessus la clôture, à droite. A gauche, dix-neuf pierres se lèvent, puis elles redescendent, parce que le prochain seau sera pour eux. "Mille. Dix-neuf ans, et ça tombe sur un chiffre rond. Maintenant, je peux mourir." Elle attend un peu. Comme il ne se passe rien, elle remonte un autre seau. | "Even!" She holds the bucket out over the fence, to the right. On the left nineteen stones go up, then come down again, because the next bucket will be for them. "A thousand. Nineteen years, and it comes out to a round number. I can die now." She waits a little. Since nothing happens, she hauls up another bucket.
 - retour {iq 0} Au suivant, alors. | Next.
-= impair {&MILLE:=3; xp 200}
+= impair {&MILLE:=3; xp 150}
 "Impair !" Elle tend le seau par-dessus la clôture, à gauche, puis elle baisse la voix. "Mille et un. Mais alors, je me suis trompée à partir de l'éternuement, et depuis, j'ai donné trois cent soixante seaux au mauvais côté." Elle regarde les Pairs, qui comptent leurs pierres deux par deux. Tu comprends qu'elle ne leur dira jamais. | "Odd!" She holds the bucket out over the fence, to the left, then she lowers her voice. "A thousand and one. But then I've been wrong ever since the sneeze, and since then I've given three hundred and sixty buckets to the wrong side." She looks at the Evens, who are counting their stones two by two. You understand that she'll never tell them.
 - retour {iq 0} Je n'en parlerai pas non plus. | I won't mention it either.
-= bois {&MILLE:=4; xp 300}
+= bois {&MILLE:=4; xp 230}
 Tu bois tout, jusqu'au fond. Il n'y a plus de seau, donc il n'y a plus de question. Un grand silence se fait des deux côtés de la clôture. Et puis, pour la première fois depuis dix-neuf ans, les Pairs et les Impairs tombent d'accord sur quelque chose : ils te visent tous. | You drink it all, right to the bottom. There's no more bucket, so there's no more question. A great silence falls on both sides of the fence. And then, for the first time in nineteen years, the Evens and the Odds agree on something: they're all aiming at you.
 - . {} [Reculer lentement.] | [Back away slowly.]
-= renverse {&MILLE:=5; xp 400}
+= renverse {&MILLE:=5; xp 300}
 Elle le reverse, et on entend l'eau tomber longtemps. "Il ne compte plus, alors ça fait neuf cent quatre-vingt-dix-neuf, et le prochain, ce sera..." Le seau vide s'arrête à mi-hauteur. "Ou alors, ça fait mille. Mon Dieu." Elle le remplit quand même, et elle recommence à ne pas savoir. | She pours it back, and you can hear the water falling for a long time. "It doesn't count anymore, so that makes nine hundred and ninety-nine, and the next one will be..." The empty bucket stops halfway up. "Or else it makes a thousand. Dear God." She fills it all the same, and she goes back to not knowing.
 - . {} Je vous souhaite bon courage. | Good luck to you.
 = renverse_non
@@ -100,11 +100,11 @@ Je compte, je compte, ne me parlez pas, enfin si, parlez-moi, ça me tient compa
 - . {} Continuez à bien compter. | Keep up the good counting.
 - plumes {$LETTRES=1; &SUSPEC=1; &INDPER=0; &ACCUSE=0} Siméon et la veuve Armande, ils écrivent toujours ? | Siméon and the widow Armande, do they still write?
 - plumes {$LETTRES=1; &SUSPEC=1; &INDPER=0; &ACCUSE>=1} Siméon et la veuve Armande, ils auraient vraiment pu écrire ces lettres ? | Siméon and the widow Armande, could they really have written those letters?
-= secret {&AVOUE:=1; xp 300}
+= secret {&AVOUE:=1; xp 230}
 Elle s'arrête de parler. Tu n'aurais pas cru que c'était possible. "Il y avait un petit, chez les Impairs, qui avait la fièvre. C'était le tour d'un seau pair, et je l'ai porté en face quand même. Deux fois. Après, il a bien fallu que j'aie éternué, sinon les comptes ne tombaient plus juste." Elle change de bras. "Il a dix-neuf ans, maintenant. Il me jette des pierres, et il vise très bien." | She stops talking. You wouldn't have thought it was possible. "There was a little boy, on the Odd side, who had a fever. It was an even bucket's turn, and I carried it across anyway. Twice. Afterward, I had to have sneezed, or else the count wouldn't have come out right." She switches arms. "He's nineteen now. He throws stones at me, and he aims very well."
 - retour {} Je ne le répéterai à personne. | I won't repeat it to anybody.
 - . {karma 5} Moi, je trouve que vous comptez très bien. | If you ask me, you count very well.
-= plumes {&INDPER:=1; xp 150}
+= plumes {&INDPER:=1; xp 110}
 Siméon ? Mais il n'y voit plus rien depuis l'hiver, le pauvre ! Il compte les poules à l'oreille, et il y en a une qui passe deux fois, c'est pour ça qu'on en a toujours une de trop. Et Armande, elle s'est coupé la main droite en ouvrant une boîte, au printemps, elle dicte ses poèmes à son chat ! Non, mon petit, pour écrire tous les mardis, il faut des yeux, une main, et du temps à perdre. | Siméon? But he hasn't been able to see a thing since winter, poor man! He counts the hens by ear, and one of them goes by twice, that's why we always have one too many. And Armande cut her right hand opening a can, back in spring, she dictates her poems to her cat! No, dear, to write every Tuesday you need eyes, a hand, and time to waste.
 ? {&ACCUSE>=1} Siméon ? Mais il n'y voyait plus rien depuis l'hiver, le pauvre, il comptait les poules à l'oreille ! Et Armande, elle s'était coupé la main droite en ouvrant une boîte, au printemps, elle dictait ses poèmes à son chat ! Non, mon petit, pour écrire tous les mardis, il faut des yeux, une main, et du temps à perdre. Vous auriez pu me le demander avant. | Siméon? But he couldn't see a thing since winter, poor man, he counted the hens by ear! And Armande, she'd cut her right hand opening a can, back in the spring, she was dictating her poems to her cat! No, my dear, to write every Tuesday you need eyes, a hand, and time to waste. You might have asked me before.
 - retour {iq 0} Alors il ne reste plus grand monde. | Then there aren't many people left.

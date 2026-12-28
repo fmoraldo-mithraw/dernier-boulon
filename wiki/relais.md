@@ -21,14 +21,15 @@ Loin au sud-est. Onésime, au Tribut, l'indique.
 <table>
 <tr><td width="250" valign="top"><img src="images/BOONESI.jpg" width="230" alt="Onésime, doyen du Tribut"><br><sub>Onésime, doyen du Tribut</sub><br></td><td valign="top"><b>1.</b> « Et la Confrérie, elle n'a pas de quoi se nourrir toute seule ? » Onésime parle des Coupe-Route.</td></tr>
 <tr><td width="250" valign="top"><img src="images/BOCARMI.jpg" width="230" alt="Carmin, chef des Coupe-Route"><br><sub>Carmin, chef des Coupe-Route</sub><br></td><td valign="top"><b>2.</b> Va au Relais et parle à Carmin.</td></tr>
-<tr><td width="250" valign="top"><img src="images/BOONESI.jpg" width="230" alt="Onésime, doyen du Tribut"><br><sub>Onésime, doyen du Tribut</sub><br></td><td valign="top"><b>3.</b> Reviens voir Onésime. <b>Si tu as tué Carmin, ses hommes attaquent le Tribut</b> : reste te battre.</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOCARMI.jpg" width="230" alt="Carmin, chef des Coupe-Route"><br><sub>Carmin, chef des Coupe-Route</sub><br><img src="images/BOCORBI.jpg" width="230" alt="Le docteur Corbin"><br><sub>Le docteur Corbin</sub><br></td><td valign="top"><b>3.</b> <b>Pour empoisonner le bunker</b>, Carmin veut une preuve (deux super-armures, ou le poste avancé vidé), puis un poison sans odeur. Corbin le fabrique en une nuit, avec trois queues de radscorpion ; un très bon Docteur peut s'en passer. Donne la fiole à Carmin.</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOONESI.jpg" width="230" alt="Onésime, doyen du Tribut"><br><sub>Onésime, doyen du Tribut</sub><br></td><td valign="top"><b>4.</b> Reviens voir Onésime. <b>Si tu as tué Carmin, ses hommes attaquent le Tribut</b> : reste te battre.</td></tr>
 </table>
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| Tuer Carmin et repousser la vengeance | 300 $, 600 XP, karma +15 |
-| L'envoyer piller le Péage : « Au nord, des pillards tiennent un péage, et donnent des reçus. » (Troc) | 500 + 500 XP, 150 $ |
-| Faire tomber le bunker avec une brahmine malade. Carmin demande une preuve : deux super-armures, ou le poste avancé vidé | 800 XP, puis 700 $ et une arme, ou 600 $ de Brandt ; karma -40 |
+| Tuer Carmin et repousser la vengeance | 300 $, 450 XP, karma +15 |
+| L'envoyer piller le Péage : « Au nord, des pillards tiennent un péage, et donnent des reçus. » (Troc) | 380 + 380 XP, 150 $ |
+| Faire tomber le bunker avec une brahmine empoisonnée | 600 XP, puis 700 $ et une arme, ou 600 $ de Brandt ; karma -40 |
 
 [Haut de la page](#le-relais-des-coupe-route)
 
@@ -46,8 +47,8 @@ Loin au sud-est. Onésime, au Tribut, l'indique.
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| La fausse feuille : un piège pour les pillards | 600 $, 1400 XP, karma +15 |
-| La vraie : Théobald meurt | 600 $, 700 XP, karma -25 |
+| La fausse feuille : un piège pour les pillards | 600 $, 1050 XP, karma +15 |
+| La vraie : Théobald meurt | 600 $, 530 XP, karma -25 |
 
 [Haut de la page](#le-relais-des-coupe-route)
 
@@ -65,8 +66,8 @@ Loin au sud-est. Onésime, au Tribut, l'indique.
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| « Ton père m'envoie. Suis-moi, et ne chante pas. » (Discrétion, la nuit) | 1300 XP, karma +15 |
-| Payer 600 $, ou 300 $ si tu tombes juste dans ses comptes (528) | 900 XP, karma +15 |
+| « Ton père m'envoie. Suis-moi, et ne chante pas. » (Discrétion, la nuit) | 980 XP, karma +15 |
+| Payer 600 $, ou 300 $ si tu tombes juste dans ses comptes (528) | 680 XP, karma +15 |
 | Garder l'argent du père | karma -15 |
 
 [Haut de la page](#le-relais-des-coupe-route)

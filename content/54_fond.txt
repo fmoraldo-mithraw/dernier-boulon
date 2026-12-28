@@ -26,7 +26,7 @@ Elle a été tapée avec un seul doigt. "ils ne dorment plus. ils se levent quan
 - juste {} [Le dernier. Il porte ton nom.] | [The last one. It has your name on it.]
 ~ juste/faux 12 -60 {} [Forcer la requête.] | [Force the request.]
 - . {} [T'éloigner.] | [Step away.]
-= juste {&FONDB:=1; xp 1000}
+= juste {&FONDB:=1; xp 750}
 Le tube crache un cylindre tiède. "Jour 60 211. Sujet nouveau. Venu à pied. A parlé à tout le monde, a ouvert toutes les portes, a promis de revenir. Remarque : c'est la première fois que quelqu'un a l'air de lire, lui aussi." A l'autre bout de l'étage, l'ascenseur sonne. | The tube spits out a warm cylinder. "Day 60,211. New subject. Came on foot. Talked to everybody, opened every door, promised to come back. Note: this is the first time somebody seems to be reading too." At the other end of the floor, the lift rings.
 - . {iq 0} [Garder le rapport.] | [Keep the report.]
 = faux {x&PUPJOU:=today; hurt 20}
@@ -52,7 +52,7 @@ Le tube crache un cylindre tiède. "Jour 60 211. Sujet nouveau. Venu à pied. A 
 Il sourit. Ils sourient tous, en même temps, avec les dents des autres. "REPONSE ENREGISTREE", dit tout le couloir. | He smiles. They all smile, at the same time, with other people's teeth. "ANSWER RECORDED," says the whole corridor.
 - . {m4:=1} [Te battre.] | [Fight.]
 - . {hurt 25} [Reculer sans dire un mot de plus, jusqu'à ce qu'ils oublient.] | [Back away without another word, until they forget.]
-= silence {&FONDD:=1; xp 1200}
+= silence {&FONDD:=1; xp 900}
 Il attend longtemps. Une minute, peut-être. Puis quelque chose s'éteint derrière ses yeux, et il te tend une clé, comme on rend un objet trouvé. "Pas de réponse", dit-il, et cette fois, ce n'est pas la voix de Basile. "Lui non plus, il n'en a jamais eu." | He waits for a long time. A minute, perhaps. Then something goes out behind his eyes, and he holds out a key to you, the way you return lost property. "No answer," he says, and this time it isn't Basile's voice. "He never got one either."
 - . {iq 0} [Prendre la clé.] | [Take the key.]
 = rendu
@@ -131,7 +131,7 @@ Il a les yeux ouverts, et il ne regarde plus rien. La place de la clé, à sa ce
 ? {&ECCARA=1} "Que Théobald avait mis son chapeau, ce jour-là. C'est dans le rapport, à la ligne quatre. Je l'ai fait barrer, parce que cela n'apportait rien à l'étude." | "That Theobald was wearing his hat that day. It's in the report, on line four. I had it crossed out, because it added nothing to the study."
 ? {&ECBARN=1} "Que Barnabé avait du sucre sur les doigts. Je sais même qui le lui avait donné. Je pourrais vous le dire, mais une information a un prix, et vous ne m'avez encore rien proposé." | "That Barnabe had sugar on his fingers. I even know who gave it to him. I could tell you, but information has a price, and you haven't made me an offer."
 - encore {iq 0} [Ne pas demander la suite.] | [Don't ask for more.]
-= question {&DESQUE:=1; xp 1500; m7:=1}
+= question {&DESQUE:=1; xp 1130; m7:=1}
 Les deux bras s'arrêtent en même temps. Dans la salle d'à côté, une des colonnes rouges cesse de couler. "Je... Pardon. Pouvez-vous répéter la question ?" Une bulle monte dans le bocal, très lentement. "J'ai reçu cinquante-huit mille rapports, et il n'y avait pas un seul point d'interrogation dedans. Je n'ai rien préparé sur ce sujet." | Both arms stop at the same time. In the next room, one of the red columns stops dripping. "I... Excuse me. Could you repeat the question?" A bubble rises in the jar, very slowly. "I've received fifty-eight thousand reports, and there wasn't one question mark in them. I have nothing prepared on that subject."
 - encore {iq 0} Prenez votre temps. | Take your time.
 = veut
@@ -187,7 +187,7 @@ Quatre voyants rouges. "DESTINATAIRE ABSENT. CLOTURE AUTOMATIQUE : DERNIER BOULO
 Il y a un micro dans chaque poutre, et un haut-parleur dans chaque micro. Tu peux parler aux quatre villages en même temps. Il faudra qu'ils te croient, tous, en moins de dix minutes : qu'ils descendent dans leur puits, et qu'ils tournent la roue rouge. Tu te rappelles, un par un, comment tu es <parti^partie> de chez eux. | There's a microphone in every beam, and a speaker in every microphone. You can talk to all four villages at once. They'll have to believe you, all of them, in less than ten minutes: they'll have to go down their well, and turn the red wheel. You remember, one by one, how you left each of them.
 - micro_ok {&FINALE:=1; vannes} "C'est moi. Vous me connaissez." | "It's me. You know me."
 - accueil {} [Reposer le micro.] | [Put the microphone down.]
-= micro_ok {xp 5000}
+= micro_ok {xp 3750}
 Tu parles pendant quatre minutes. Puis tu attends. Les voyants s'éteignent, l'un après l'autre. Pas forcément tous. | You talk for four minutes. Then you wait. The lights go out, one after another. Not necessarily all of them.
 - ep_db {iq 0} [Regarder le premier voyant.] | [Look at the first light.]
 = sacrifier
@@ -197,7 +197,7 @@ Tu parles pendant quatre minutes. Puis tu attends. Les voyants s'éteignent, l'u
 - sacr_ok {&FINALE:=2; &MORTVV:=1; karma -50} Vis-à-Vis. | Loggerheads.
 - sacr_ok {&FINALE:=2; &MORTPR:=1; karma -50} Providence. | Providence.
 - accueil {} [Ne pas choisir. Pas encore.] | [Don't choose. Not yet.]
-= sacr_ok {xp 3000}
+= sacr_ok {xp 2250}
 Trois voyants s'éteignent. Le quatrième devient très blanc. "MERCI", dit l'écran. "RAPPORT A SUIVRE ?" Pour la première fois en cent soixante-quatre ans, il y a un point d'interrogation. | Three lights go out. The fourth turns very white. "THANK YOU," says the screen. "REPORT TO FOLLOW?" For the first time in a hundred and sixty-four years, there is a question mark.
 - ep_db {iq 0} [Ne rien écrire.] | [Write nothing.]
 = chaise {karma -10}
@@ -207,10 +207,10 @@ La chaise est à ta taille. Les quatre voyants repassent au vert, et un tube, au
 - chaise_oui {&FINALE:=3} [Répondre : "Comment allez-vous ?"] | [Answer: "How are you?"]
 - chaise_non {&FINALE:=4} [Répondre : "Continuez."] | [Answer: "Carry on."]
 - accueil {} [Te relever d'un bond.] | [Leap to your feet.]
-= chaise_oui {xp 4000; karma 30}
+= chaise_oui {xp 3000; karma 30}
 Il n'y a plus de bruit dans le tube pendant très longtemps. Puis il en tombe quatre réponses, puis quarante, puis il faut un seau. Les gens ont des tas de choses à dire, quand on leur demande. Tu remontes au matin. Tu as laissé un magnétophone sur la chaise, et une seule phrase dessus, avec ta voix. | There's no sound in the tube for a very long time. Then four answers fall out of it, then forty, then you need a bucket. People have plenty to say, when they're asked. You go back up in the morning. You've left a tape recorder on the chair, with a single sentence on it, in your voice.
 - ep_db {iq 0} [Remonter.] | [Go back up.]
-= chaise_non {xp 4000; karma -40; caps 2000}
+= chaise_non {xp 3000; karma -40; caps 2000}
 "CONTINUEZ", écris-tu, et tu sens, très loin au-dessus, quatre villages reprendre leur souffle et leur place. Ils ne sauront pas pourquoi ils ont obéi. C'est très calme, ici. On t'a déjà écrit trois fois pour te demander ce que tu voulais manger. Tu remontes quand tu veux. Tu redescends, aussi. | "CARRY ON," you write, and you feel, very far above, four villages catch their breath and take their places again. They won't know why they obeyed. It's very quiet down here. They've already written to you three times to ask what you'd like to eat. You go back up whenever you like. You come back down, too.
 - ep_db {iq 0} [Remonter, pour cette fois.] | [Go back up, this time.]
 = livrer
@@ -221,7 +221,7 @@ C'est Auguste qui répond. "Une chaise ? A mon âge, c'est toujours bon à prend
 ? {$PROG=16} "Une chaise ? De direction ?" répond Brandt. Il est déjà dans l'ascenseur. Il s'assoit, il croise les jambes, et il demande où on met les pieds. "Et là, si je leur dis de faire quelque chose, ils le font ? Tous ?" | "A chair? An executive one?" answers Brandt. He's already in the lift. He sits down, crosses his legs, and asks where you put your feet. "And if I tell them to do something, they do it? All of them?"
 - livre_ok {$PROG!=14; &FINALE:=5} [Laisser la chaise.] | [Leave them the chair.]
 - accueil {} [Raccrocher.] | [Hang up.]
-= livre_ok {xp 3500}
+= livre_ok {xp 2630}
 Les quatre voyants repassent au vert. Dans l'ascenseur, tu te retournes une dernière fois. Vu d'ici, on ne distingue pas qui est assis. | The four lights turn green again. In the lift you look back one last time. From here you can't make out who is sitting there.
 - ep_db {iq 0} [Remonter.] | [Go back up.]
 = ep_db
@@ -249,7 +249,7 @@ PROVIDENCE. Personne ne savait où se trouvait le puits. C'est Honorine qui est 
 ? {&FINALE=2} PROVIDENCE. Dimanche, les caisses étaient à l'heure. Quelqu'un a commencé à parler de l'autre village, et on lui a resservi du dessert. | PROVIDENCE. On Sunday the crates were on time. Somebody started to talk about the other village, and was given a second helping of dessert.
 ? {x(&FINALE >= 3)} PROVIDENCE. Une caisse est arrivée le dimanche. Dedans, il n'y avait qu'une carte : "Vous l'avez mérité ?" Dame Félicité a cherché toute la journée la faute de frappe. | PROVIDENCE. A crate arrived on Sunday. All it held was a card: "Did you deserve it?" Sister Felicity spent the whole day looking for the typo.
 - ep_fin {iq 0} [Et toi.] | [And you.]
-= ep_fin {&FINEPI:=1; xp 2000}
+= ep_fin {&FINEPI:=1; xp 1500}
 ET TOI. Tu remontes. L'ascenseur ne joue plus de musique. Dehors, il fait jour, et la route va dans les deux sens. Dans ta poche, il y a un rapport tiède, avec ton nom dessus, et une dernière ligne qui n'y était pas tout à l'heure : "Sujet perdu de vue. Fin de l'observation." | AND YOU. You go back up. The lift has stopped playing music. Outside it's daylight, and the road goes both ways. In your pocket there's a warm report with your name on it, and one last line that wasn't there before: "Subject lost from sight. End of observation."
 ? {&FINALE=4} ET TOI. Tu remontes. Dehors, il fait jour, et la route va dans les deux sens. Tu marches un moment. Puis tu t'aperçois que tu notes tout, dans ta tête : l'heure, le temps qu'il fait, et qui pleure. Tu en es à la ligne neuf. | AND YOU. You go back up. Outside it's daylight, and the road goes both ways. You walk for a while. Then you realize that you're writing it all down in your head: the time, the weather, and who's crying. You're on line nine.
 - . {iq 0} [Reprendre la route.] | [Take to the road again.]
@@ -362,7 +362,7 @@ Un grand frisson de satisfaction parcourt l'assemblée. "Un votant ! Asseyez-vou
 - faux2 {} Pour. | In favor.
 - faux2 {} Je m'abstiens. | I abstain.
 - gagne {} Contre. | Against.
-= gagne {&SERVIC:=1; &FONDC:=1; xp 2500}
+= gagne {&SERVIC:=1; &FONDC:=1; xp 1880}
 Il y a un très long silence. "La motion est rejetée", dit enfin une voix. "Alors la séance est levée ?" "Je crois que oui." On entend vingt-deux soupirs, l'un après l'autre. Puis un bras sort du milieu, et te tend la clé de l'ascenseur, encore chaude. "Merci, Paul. Tu as été long." | There is a very long silence. "The motion is defeated," a voice says at last. "So the meeting's adjourned?" "I believe it is." You hear twenty-two sighs, one after the other. Then an arm comes out of the middle and hands you the key to the lift, still warm. "Thank you, Paul. You took your time."
 - . {iq 0} Il y avait du monde à la machine. | There was a line at the machine.
 - . {iq 0} [Prendre la clé, et sortir à reculons.] | [Take the key and back out of the room.]
@@ -431,19 +431,19 @@ La cabine est là, lumière allumée, comme si on l'avait appelée pour toi. | T
 - . {x(cur_map_index == $M_FC or (cur_map_index == $M_FA and elevation(self_obj) > 0)); etage 4} [Niveau 4 : quartiers.] | [Level 4: living quarters.]
 - . {etage 47} [Remonter à l'Abri 47.] | [Go back up to Vault 47.]
 - . {} [Rester à cet étage.] | [Stay on this floor.]
-= force5 {&FONDA:=1; xp 800}
+= force5 {&FONDA:=1; xp 600}
 Un clapet saute, une ampoule grille, et la cabine réfléchit. "ACCES EXCEPTIONNEL", dit-elle enfin. "MOTIF : LE PORTEUR AVAIT L'AIR DE SAVOIR CE QU'IL FAISAIT." Le bouton s'allume. | A relay pops, a bulb burns out, and the cabin thinks it over. "EXCEPTIONAL ACCESS," it says at last. "REASON: THE BEARER LOOKED LIKE HE KNEW WHAT HE WAS DOING." The button lights up.
 - . {iq 0; etage 5} [Appuyer.] | [Press it.]
 - accueil {iq 0} [Regarder les autres boutons.] | [Look at the other buttons.]
-= force6 {&FONDB:=1; xp 800}
+= force6 {&FONDB:=1; xp 600}
 Un clapet saute, une ampoule grille, et la cabine réfléchit. "ACCES EXCEPTIONNEL", dit-elle enfin. "MOTIF : LE PORTEUR AVAIT L'AIR DE SAVOIR CE QU'IL FAISAIT." Le bouton s'allume. | A relay pops, a bulb burns out, and the cabin thinks it over. "EXCEPTIONAL ACCESS," it says at last. "REASON: THE BEARER LOOKED LIKE HE KNEW WHAT HE WAS DOING." The button lights up.
 - . {iq 0; etage 6} [Appuyer.] | [Press it.]
 - accueil {iq 0} [Regarder les autres boutons.] | [Look at the other buttons.]
-= force7 {&FONDC:=1; xp 800}
+= force7 {&FONDC:=1; xp 600}
 Un clapet saute, une ampoule grille, et la cabine réfléchit. "ACCES EXCEPTIONNEL", dit-elle enfin. "MOTIF : LE PORTEUR AVAIT L'AIR DE SAVOIR CE QU'IL FAISAIT." Le bouton s'allume. | A relay pops, a bulb burns out, and the cabin thinks it over. "EXCEPTIONAL ACCESS," it says at last. "REASON: THE BEARER LOOKED LIKE HE KNEW WHAT HE WAS DOING." The button lights up.
 - . {iq 0; etage 7} [Appuyer.] | [Press it.]
 - accueil {iq 0} [Regarder les autres boutons.] | [Look at the other buttons.]
-= force8 {&FONDD:=1; xp 800}
+= force8 {&FONDD:=1; xp 600}
 Un clapet saute, une ampoule grille, et la cabine réfléchit. "ACCES EXCEPTIONNEL", dit-elle enfin. "MOTIF : LE PORTEUR AVAIT L'AIR DE SAVOIR CE QU'IL FAISAIT." Le bouton s'allume. | A relay pops, a bulb burns out, and the cabin thinks it over. "EXCEPTIONAL ACCESS," it says at last. "REASON: THE BEARER LOOKED LIKE HE KNEW WHAT HE WAS DOING." The button lights up.
 - . {iq 0; etage 8} [Appuyer.] | [Press it.]
 - accueil {iq 0} [Regarder les autres boutons.] | [Look at the other buttons.]

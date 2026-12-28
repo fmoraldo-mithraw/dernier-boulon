@@ -45,13 +45,13 @@ Nous leur vendons ce que nous avons en trop, au triple de son prix. Si nous le d
 Parce qu'il tousse. Ici, quand une personne se met à tousser, c'est qu'elle a cessé de mériter. La règle est la même pour tout le... Elle s'arrête net, la main devant la bouche, et devient toute rouge. "C'est la poussière", dit-elle enfin. | Because he coughs. Around here, when a person starts to cough, it's because they've stopped deserving. The rule is the same for every... She stops short, her hand over her mouth, and turns bright red. "It's the dust," she says at last.
 - tousse {} Mais vous toussez, vous aussi. | You're coughing too.
 - retour {} C'est la poussière, bien sûr. | It's the dust, of course.
-= tousse {$LAZ:=2; xp 100}
+= tousse {$LAZ:=2; xp 80}
 Parlez plus bas ! ... Si les autres l'apprennent, je dormirai ce soir à côté de Lazare. L'ab... je veux dire, le Ciel a sûrement un remède contre cette toux. Trouvez-m'en un flacon, et je vous en donne six cents dollars. Un seul suffira. Pour Lazare, ce serait du gaspillage. | Keep your voice down! ... If the others find out, I'll be sleeping next to Lazare tonight. The Vau... I mean, Heaven surely has a remedy for this cough. Find me a bottle of it, and I'll give you six hundred dollars. Just the one will do. For Lazare it would be a waste.
 - retour {iq 0} Soyez tranquille, je n'ai rien entendu. | Rest easy, I didn't hear a thing.
 - . {} Je vais voir ce que je peux trouver. | I'll see what I can find.
 = remede
 Vous l'avez ? Alors donnez-le-moi, vite, avant que l'office commence. | You have it? Then give it to me, quickly, before the service starts.
-- vendu {take %REMEDE 1; $LAZ:=4; caps 600; xp 300; karma -5; rep PR -5} Le voilà, pour six cents dollars. | Here it is, for six hundred dollars.
+- vendu {take %REMEDE 1; $LAZ:=4; caps 600; xp 230; karma -5; rep PR -5} Le voilà, pour six cents dollars. | Here it is, for six hundred dollars.
 ~ rentre/refus 14 -20 {} Vous reprenez Lazare, ou bien c'est moi qui tousserai à votre place, très fort, au milieu de l'office. | You take Lazare back, or I'll do your coughing for you, very loudly, in the middle of the service.
 ~ rentre/refus 7 -5 {} [L'ausculter devant tout le monde.] Je vous le donne si vous reprenez Lazare. | [Examine her in front of everybody.] I'll give it to you if you take Lazare back.
 - . {} J'ai changé d'avis, je le garde. | I've changed my mind, I'm keeping it.
@@ -63,7 +63,7 @@ Vous n'oseriez pas faire une chose pareille. Vous êtes beaucoup trop bien élev
 Elle boit le flacon d'un trait, et elle respire enfin. "Vous voyez ? La foi guérit. Il faudra le dire à Lazare, cela lui fera du bien." Elle va cacher le flacon vide sous l'autel, à côté de plusieurs autres. | She drinks the bottle in one swallow, and at last she can breathe. "You see? Faith heals. Lazare ought to be told, it will do him good." She goes and hides the empty bottle under the altar, beside several others.
 - retour {iq 0} Ce n'était donc pas le premier. | So it wasn't the first.
 - . {} Je le lui dirai, oui. De votre part. | I'll tell him, yes. With your compliments.
-= rentre {take %REMEDE 1; $LAZ:=5; xp 700; karma 25; rep PR 15}
+= rentre {take %REMEDE 1; $LAZ:=5; xp 530; karma 25; rep PR 15}
 Très bien. Nous dirons qu'il a fini par mériter : c'est toujours possible, quand on y met un peu de pression. Mais nous partagerons le flacon, Lazare et moi. Il en restera bien assez pour lui au fond. | Very well. We'll say that in the end he deserved it: it's always possible, with a little pressure. But we'll share the bottle, Lazare and I. There'll be quite enough left for him at the bottom.
 - retour {iq 0} Vous êtes trop bonne. | You're too kind.
 - . {} La moitié. Je vérifierai. | Half. I'll be checking.
@@ -84,7 +84,7 @@ Par les plus maigres. Ils avaient l'air d'avoir quelque chose à se reprocher. |
 - retour {iq 0} Et les gros sont toujours innocents, bien sûr. | And the fat ones are always innocent, of course.
 = vote
 Sans lui ? Elle ne rit pas, elle fait ses comptes. "Il ne parlerait plus à table. Il ne demanderait plus à lire ce qu'il signe. Il ne tousserait pas non plus..." Elle s'arrête. "C'est une très bonne idée. Il faudrait seulement qu'elle vienne de quelqu'un qui n'est rien du tout, et je ne vois que vous. Allez donc le lui annoncer." | Without him? She doesn't laugh, she does the math. "He wouldn't talk at dinner anymore. He wouldn't ask to read what he signs. He wouldn't cough either..." She stops. "It's a very good idea. It would only have to come from somebody who is nothing at all, and I can think of nobody but you. So go and tell him."
-- . {&COSTUM:=1; xp 150} J'y vais. | I'm on my way.
+- . {&COSTUM:=1; xp 110} J'y vais. | I'm on my way.
 - retour {iq 0} Trouvez <un autre messager^une autre messagère>. | I'd rather not be the messenger.
 + accueil
 - ton_moque {} Et vos bottes à vous, elles ont déjà touché le sol ? | And your own boots, have they ever touched the ground?
@@ -102,7 +102,7 @@ Dame Félicité te regarde des bottes au chapeau. "On ne le devient pas, on le m
 = office_rappel
 Séraphin, le maire, Honorine. Soixante dollars chacun. S'ils vous attendrissent, pensez à ceux qui dorment dehors : eux aussi, ils nous attendrissaient, au début. | Séraphin, the mayor, Honorine. Sixty dollars each. If they move you to pity, think of the ones who sleep outside: they moved us too, at first.
 - retour {iq 0} J'y pense. | I'll think of them.
-= office_dime {&OFFICE:=2; caps -180; xp 600; rep PR 10}
+= office_dime {&OFFICE:=2; caps -180; xp 450; rep PR 10}
 Elle compte sans toucher, du bout des yeux. "Parfait. Dimanche, vous ferez la lecture. Il y a trois règles, et je ne les répète pas : on ne remercie jamais le Ciel, ce serait avouer qu'on doutait. On ne parle pas des pauvres, cela gêne ceux qui en ont vu. Et on finit toujours par nous." | She counts without touching, with the tips of her eyes. "Perfect. On Sunday you'll do the reading. There are three rules, and I won't repeat them: we never thank Heaven, that would be admitting we doubted. We don't mention the poor, it embarrasses those who have seen one. And we always end with ourselves."
 - retour {iq 0} Finir par nous. C'est noté. | End with ourselves. Noted.
 = office_sermon
@@ -121,7 +121,7 @@ Le maire essuie une larme. Il ne reste plus qu'à conclure. | The mayor wipes aw
 - serm_non {} "Que le Ciel nous garde." | "May Heaven keep us."
 - serm_ok {} "Et si tout cela était parfait, c'est que nous étions là." | "And if all of this was perfect, it is because we were here."
 - serm_non {} "Allez en paix, et bonne route." | "Go in peace, and safe travels."
-= serm_ok {&OFFICE:=3; xp 1200; rep PR 15}
+= serm_ok {&OFFICE:=3; xp 900; rep PR 15}
 Personne n'applaudit, ce serait vulgaire. Mais on te laisse sortir en premier. Dame Félicité te prend le bras. "La semaine prochaine, vous viendrez choisir votre chaise." | Nobody applauds, that would be vulgar. But they let you walk out first. Sister Felicity takes your arm. "Next week you'll come and choose your chair."
 - . {iq 0} [Sortir en premier.] | [Walk out first.]
 = serm_non {x&SERJOU:=today; rep PR -3}
@@ -132,13 +132,13 @@ La table du Mérite a douze chaises, et elles sont toutes occupées. "C'est trè
 - table_oui {} [S'asseoir.] | [Sit down.]
 - table_non {} Gardez votre chaise, Evariste. | Keep your chair, Evariste.
 - table_tous {t3>=8} Et si on ajoutait une treizième chaise ? | What if we added a thirteenth chair?
-= table_oui {&OFFICE:=4; xp 1200; karma -20; rep PR 25; rep NY -15; give 144 3}
+= table_oui {&OFFICE:=4; xp 900; karma -20; rep PR 25; rep NY -15; give 144 3}
 Evariste te tient la chaise, par habitude. Puis il sort, et par la fenêtre, tu le vois hésiter au bout de l'allée, tourner vers la colline, et prendre la queue, derrière le dernier. Il a gardé sa serviette autour du cou. | Evariste holds the chair for you, out of habit. Then he leaves, and through the window you see him hesitate at the end of the path, turn toward the hill, and join the line, behind the last one. He still has his napkin around his neck.
 - . {iq 0} [Prendre du dessert.] | [Have some dessert.]
-= table_non {&OFFICE:=5; xp 1000; karma 20; rep PR -10; rep NY 15}
+= table_non {&OFFICE:=5; xp 750; karma 20; rep PR -10; rep NY 15}
 "Vous... ne vous asseyez pas ?" Douze visages se tournent vers toi, puis chacun regarde sa propre chaise. Evariste se rassoit si doucement qu'on ne l'entend pas. Il ne dit pas merci. Il a compris la leçon. | "You're... not sitting down?" Twelve faces turn to you, then each one looks at their own chair. Evariste sits back down so softly that nobody hears it. He doesn't say thank you. He has learned his lesson.
 - . {iq 0} [Sortir debout.] | [Leave on your feet.]
-= table_tous {&OFFICE:=5; xp 1300; karma 15; rep PR 5}
+= table_tous {&OFFICE:=5; xp 980; karma 15; rep PR 5}
 "Une treizième ? Mais si on peut en ajouter une, on aurait pu..." Le maire s'arrête, la fourchette en l'air. On sent que toute la salle est sur le point de comprendre quelque chose. Dame Félicité se lève d'un bond et propose le café. | "A thirteenth? But if you can add one, then we could have..." The mayor stops, his fork in the air. You can feel the whole room on the verge of understanding something. Sister Felicity leaps to her feet and offers coffee.
 ? {&MAIRE=3} "Une treizième ? Mais si on peut en ajouter une, on aurait pu..." L'ancien maire s'arrête, la fourchette en l'air. On sent que toute la salle est sur le point de comprendre quelque chose. Dame Félicité se lève d'un bond et propose le café. | "A thirteenth? But if you can add one, then we could have..." The former mayor stops, his fork in the air. You can feel the whole room on the verge of understanding something. Sister Felicity leaps to her feet and offers coffee.
 - . {iq 0} Avec deux sucres. | Two sugars.

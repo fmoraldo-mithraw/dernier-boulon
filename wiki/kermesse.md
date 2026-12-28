@@ -26,9 +26,9 @@ Une fête foraine qui tue pour rire. On ne la trouve qu'en réunissant les quatr
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| <b>Gagner deux jeux</b>, puis demander « Les prisonniers. » | 2000 XP, karma +40 |
+| <b>Gagner deux jeux</b>, puis demander « Les prisonniers. » | 1500 XP, karma +40 |
 | <b>Le combat</b> contre toute la troupe | karma pour chaque pillard tué ; libère ensuite chaque prisonnier en lui parlant |
-| <b>Faire sauter le tonneau de poudre</b>, au bord du camp | 2500 XP |
+| <b>Faire sauter le tonneau de poudre</b>, au bord du camp | 1880 XP |
 | Prendre la tête de la troupe | karma -300 |
 
 💡 Le couteau : vise la corde. Le barillet se joue à la chance. L'arène est un vrai combat.

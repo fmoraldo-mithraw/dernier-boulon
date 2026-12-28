@@ -6,6 +6,7 @@
 = accueil
 L'écran s'allume. "ABRI 47. L'ENTREE EST RESERVEE AU PERSONNEL ET AUX LIVRAISONS. VEUILLEZ VOUS IDENTIFIER." En dessous, en tout petit, il est écrit : "Cet abri n'existe pas. Merci de ne pas insister." | The screen lights up. "VAULT 47. ENTRY IS RESERVED FOR STAFF AND DELIVERIES. PLEASE IDENTIFY YOURSELF." Underneath, in very small print, it says: "This Vault does not exist. Thank you for not insisting."
 - attendu {$PORTE>=2} "Je viens pour la livraison. L'interphone m'a dit de descendre." | "I'm here for the delivery. The intercom told me to come down."
+~ minuterie/refus 12 -10 {&GUERRE=1; &GUEPOR=0; $PLAN<2} [Programmer une ouverture automatique, cette nuit.] | [Set the door to open by itself tonight.]
 - pipboy {} [Brancher ton Pip-Boy sur la prise.] | [Plug your Pip-Boy into the socket.]
 ~ menu/refus 12 -15 {} [Chercher le menu de maintenance.] | [Look for the maintenance menu.]
 - frappe {} [Frapper à la porte.] | [Knock on the door.]
@@ -44,8 +45,12 @@ L'écran réfléchit. "PIP-BOY 2000 RECONNU. ABRI D'ORIGINE : ABRI 13. OUVERTURE
 Tu frappes. Très loin derrière l'acier, quelqu'un crie : "Entrez !" Puis la même voix ajoute, plus bas : "Ah non, attends, il lui faut un formulaire." Et plus rien. | You knock. Very far behind the steel, somebody shouts: "Come in!" Then the same voice adds, lower: "Oh no, wait, there's a form for that." And then nothing.
 - accueil {} [Revenir à l'écran.] | [Back to the screen.]
 - . {} [Partir.] | [Leave.]
+= minuterie {&GUEPOR:=1; xp 200}
+"OUVERTURE AUTOMATIQUE : 4 H 00. MOTIF : AERATION. L'ABRI VOUS REMERCIE DE PENSER A SES HABITANTS." | "AUTOMATIC OPENING: 4:00 A.M. REASON: VENTILATION. THE VAULT THANKS YOU FOR THINKING OF ITS RESIDENTS."
+- . {iq 0} [Eteindre l'écran.] | [Turn off the screen.]
 = ouvert
 "LA PORTE EST OUVERTE. MERCI DE LA REFERMER DERRIERE VOUS. EN 164 ANS, PERSONNE NE L'A JAMAIS FAIT." | "THE DOOR IS OPEN. PLEASE CLOSE IT BEHIND YOU. IN 164 YEARS, NOBODY EVER HAS."
+~ minuterie/refus 12 -10 {&GUERRE=1; &GUEPOR=0; $PLAN<2} [Programmer une ouverture automatique, cette nuit.] | [Set the door to open by itself tonight.]
 - . {} [Partir.] | [Leave.]
 = libre
 L'écran est toujours allumé, mais il n'y a plus personne pour le lire. "LA PORTE EST DEVERROUILLEE. MOTIF : IL N'Y A PLUS RIEN A PROTEGER." | The screen is still lit, but there's nobody left to read it. "THE DOOR IS UNLOCKED. REASON: THERE IS NOTHING LEFT TO PROTECT."

@@ -8,14 +8,14 @@
 PROGRAMME BON VOISIN. "PARCE QU'IL FAUT BIEN QUE QUELQU'UN VOUS REGARDE." VEUILLEZ SAISIR VOTRE MOT DE PASSE. | GOOD NEIGHBOR PROGRAM. "BECAUSE SOMEBODY HAS TO WATCH OVER YOU." PLEASE ENTER YOUR PASSWORD.
 - menu {m9=1} [Taper "motdepasse2".] | [Type "password2".]
 ~ menu/intrus 12 -20 {} [Forcer l'accès.] | [Force access.]
-- module {$PLAN=1; m10=1; xp 300; m10:=2} [Profiter du noir pour prendre le Coeur d'écoute.] | [Take the Listening Core, in the dark.]
+- module {$PLAN=1; m10=1; xp 230; m10:=2} [Profiter du noir pour prendre le Coeur d'écoute.] | [Take the Listening Core, in the dark.]
 ~ module/alarme 11 10 {$PLAN=1; m10=0; m1=0; s11>=40} [Neutraliser l'alarme, puis démonter le Coeur d'écoute.] | [Disarm the alarm, then remove the Core.]
 ~ module/alarme 13 -20 {$PLAN=1; m10=0; m1=0} [Démonter le Coeur d'écoute.] | [Remove the Listening Core.]
 ~ module/alerte 13 -20 {$PLAN=1; m10=0; m1=1} [Essayer encore de démonter le Coeur d'écoute.] | [Remove the Listening Core. Again.]
-- gros {iq -3; $PROG<12; $PROG:=12; xp 1500; karma 40; rep AB -60; rep DB 30} Gros bouton ! | Big button!
+- gros {iq -3; $PROG<12; $PROG:=12; xp 1130; karma 40; rep AB -60; rep DB 30} Gros bouton ! | Big button!
 - refus {} [Taper "abri47".] | [Type "vault47".]
 - . {} [Partir.] | [Leave.]
-= module {give %COEUR 1; $PLAN:=4; xp 500}
+= module {give %COEUR 1; $PLAN:=4; xp 380}
 Le Coeur d'écoute se détache avec un petit bruit de succion, et tu le sens encore battre dans ta main. Dans la salle derrière toi, vingt personnes enlèvent leur casque au même moment et se regardent. Certaines ont l'air de se voir pour la première fois. | The Listening Core comes loose with a small sucking sound, and you can feel it still beating in your hand. In the room behind you, twenty people take off their headsets at the same moment and look at one another. Some of them seem to be seeing each other for the first time.
 - . {} [Partir sans courir.] | [Leave without running.]
 = alarme {m1:=1}
@@ -62,15 +62,15 @@ DERNIER MESSAGE RECU DU SIEGE : LE 23 OCTOBRE 2077, A 9 H 47. OBJET : "RE: RE: R
 - menu {} [Retour au menu.] | [Back.]
 = stop
 VOULEZ-VOUS VRAIMENT QUITTER LE PROGRAMME ? TOUTE EXPERIENCE NON ENREGISTREE SERA PERDUE. | DO YOU REALLY WANT TO QUIT THE PROGRAM? ANY UNSAVED EXPERIMENT WILL BE LOST.
-- stop_ok {$PROG:=12; xp 1200; karma 40; rep AB -60; rep DB 30} [Oui.] | [Yes.]
+- stop_ok {$PROG:=12; xp 900; karma 40; rep AB -60; rep DB 30} [Oui.] | [Yes.]
 - menu {} [Non.] | [No.]
 = stop_ok
 LE PROGRAMME EST ARRETE. NOUS VOUS REMERCIONS DE VOTRE PARTICIPATION. Quelque part, un ventilateur ralentit et se tait. Puis tu entends des voix dans le couloir, et l'une d'elles demande : "Et maintenant, qu'est-ce qu'on fait ?" | THE PROGRAM HAS BEEN STOPPED. WE THANK YOU FOR YOUR PARTICIPATION. Somewhere a fan slows down and falls silent. Then you hear voices in the corridor, and one of them asks: "So what do we do now?"
 - . {} [S'éloigner.] | [Walk away.]
 = diffuse
 LES MICROS VONT ETRE INVERSES. VOTRE VOIX SERA DIFFUSEE SUR TOUS LES SITES. CETTE FONCTION N'A JAMAIS ETE UTILISEE. VOULEZ-VOUS CONTINUER ? | THE MICROPHONES WILL BE REVERSED. YOUR VOICE WILL BE BROADCAST TO ALL SITES. THIS FUNCTION HAS NEVER BEEN USED. DO YOU WISH TO CONTINUE?
-- diffuse_iris {x(party_member_obj(%IRISPID) != 0); take %BILAN 1; $PROG:=17; $BILAN:=3; xp 3000; karma 60; rep AB -60; rep DB 30} [Donner le micro à Iris.] | [Give Iris the microphone.]
-- diffuse_ok {take %BILAN 1; $PROG:=17; $BILAN:=3; xp 2500; karma 50; rep AB -60; rep DB 30} [Lire le bilan toi-même.] | [Read out the findings yourself.]
+- diffuse_iris {x(party_member_obj(%IRISPID) != 0); take %BILAN 1; $PROG:=17; $BILAN:=3; xp 2250; karma 60; rep AB -60; rep DB 30} [Donner le micro à Iris.] | [Give Iris the microphone.]
+- diffuse_ok {take %BILAN 1; $PROG:=17; $BILAN:=3; xp 1880; karma 50; rep AB -60; rep DB 30} [Lire le bilan toi-même.] | [Read out the findings yourself.]
 - menu {} [Annuler.] | [Cancel.]
 = diffuse_ok
 Tu lis le bilan du début à la fin. Trois villages t'entendent, par les poutres, sous l'autel et au fond du puits. Le quatrième t'entend aussi, mais il n'y a plus personne pour répondre. Après la dernière ligne, le silence dure longtemps. Puis la voix de Basile sort de la console : "Et les caisses, alors, c'est qui qui les avait ?" | You read the findings from beginning to end. Three villages hear you, through the beams, under the altar and at the bottom of the well. The fourth hears you too, but there's nobody left there to answer. After the last line, the silence lasts a long time. Then Basile's voice comes out of the console: "So who was it had the crates, then?"
@@ -84,7 +84,7 @@ PROTOCOLE 9 : CLOTURE DEFINITIVE D'UN SITE ET DE SES OCCUPANTS. LE GAZ EST INODO
 - menu {} [Retour au menu.] | [Back.]
 = p9_sur
 ATTENTION : CE SITE EST OCCUPE PAR LE PERSONNEL DU PROGRAMME, SOIT 43 PERSONNES. VOULEZ-VOUS CONTINUER ? | WARNING: THIS SITE IS OCCUPIED BY PROGRAM STAFF, 43 PEOPLE IN ALL. DO YOU WISH TO CONTINUE?
-- p9_ok {$PROG:=14; m0:=1; xp 800; karma -250; rep AB -60; &NEUFOK:=1} [Oui.] | [Yes.]
+- p9_ok {$PROG:=14; m0:=1; xp 600; karma -250; rep AB -60; &NEUFOK:=1} [Oui.] | [Yes.]
 - menu {} [Non.] | [No.]
 = p9_ok
 LA PROCEDURE EST TERMINEE. AUCUNE OBJECTION N'A ETE ENREGISTREE. Tu n'as rien entendu, pas même un cri. L'écran te demande si tu acceptes de remplir un questionnaire de satisfaction. | THE PROCEDURE IS COMPLETE. NO OBJECTIONS WERE RECORDED. You didn't hear a thing, not even a scream. The screen asks you whether you would agree to fill out a satisfaction survey.
@@ -119,10 +119,10 @@ VEUILLEZ SAISIR LE CODE DE LA DIRECTION, EN SIX CHIFFRES. INDICE : "LE DERNIER J
 CODE INCORRECT. LA DIRIGEANTE CONNAIT SON PROPRE CODE, DONC VOUS N'ETES PAS LA DIRIGEANTE. LA CONSOLE EST PASSEE EN SURVEILLANCE RENFORCEE. CECI EST UN PREMIER AVERTISSEMENT. | INCORRECT CODE. THE OVERSEER KNOWS HER OWN CODE, THEREFORE YOU ARE NOT THE OVERSEER. THIS CONSOLE IS NOW UNDER INCREASED SURVEILLANCE. THIS IS A FIRST WARNING.
 - code {} [Essayer un autre code.] | [Try another code.]
 - . {} [Partir.] | [Leave.]
-= code_ok {&CODE=0?1; xp 200}
+= code_ok {&CODE=0?1; xp 150}
 CODE ACCEPTE. BONJOUR, MADAME LA DIRIGEANTE. VOUS AVEZ 58 214 RAPPORTS NON LUS. | CODE ACCEPTED. GOOD MORNING, MADAM OVERSEER. YOU HAVE 58,214 UNREAD REPORTS.
 - valid {} [Retour aux validations.] | [Back.]
-= salle {&SALLE=0?1; xp 200}
+= salle {&SALLE=0?1; xp 150}
 Tu débranches les vingt casques l'un après l'autre, avec un petit clic à chaque fois. Personne ne se retourne. Par habitude, ils continuent tous à écouter un casque qui ne dit plus rien, et certains hochent même la tête. | You unplug the twenty headsets one after another, with a small click each time. Nobody turns around. Out of habit, they all go on listening to a headset that no longer says anything, and some of them even nod.
 - valid {} [Retourner à la console.] | [Back to the console.]
 = salle_rate {m1:=1}

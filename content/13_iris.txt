@@ -73,9 +73,9 @@ C'est le docteur Corbin. Il me les rend toujours avec des passages soulignés, p
 - . {} Je vais aller le lui demander. | I'm going to go ask him.
 = fiche
 Vous faites une drôle de tête. Et vous respirez comme Basile, les matins où le puits est à sec et où il faut l'annoncer aux autres. Qu'est-ce que vous avez trouvé ? | You look strange. And you're breathing like Basile, on the mornings when the well is dry and he has to tell the others. What did you find?
-- verite {i%FICHE>=1; take %FICHE 1; $FICHE:=3; xp 500; karma 10} [Lui donner la fiche.] C'est grâce à votre rapport qu'ils ont choisi Léo. | [Give her the form.] It's because of your report that they chose Léo.
-- douce {i%FICHE>=1; take %FICHE 1; $FICHE:=4; xp 350} [Lui donner la fiche.] On s'est servi de vos rapports. Vous ne pouviez pas savoir. | [Give her the form.] They used your reports. You couldn't have known.
-- mens {$FICHE:=5; xp 200; karma -10} Rien d'important. Mais dehors, les gens ont besoin de vous. [Mentir.] | Nothing important. But out there, people need you. [Lie.]
+- verite {i%FICHE>=1; take %FICHE 1; $FICHE:=3; xp 380; karma 10} [Lui donner la fiche.] C'est grâce à votre rapport qu'ils ont choisi Léo. | [Give her the form.] It's because of your report that they chose Léo.
+- douce {i%FICHE>=1; take %FICHE 1; $FICHE:=4; xp 260} [Lui donner la fiche.] On s'est servi de vos rapports. Vous ne pouviez pas savoir. | [Give her the form.] They used your reports. You couldn't have known.
+- mens {$FICHE:=5; xp 150; karma -10} Rien d'important. Mais dehors, les gens ont besoin de vous. [Mentir.] | Nothing important. But out there, people need you. [Lie.]
 - . {} Je ne sais pas encore comment vous le dire. | I don't know how to tell you yet.
 = verite {&LEOABR=0?1}
 Elle lit la fiche, puis elle la relit. "Ils ont souligné la page quatre, celle où Firmin compte son fils. C'est la meilleure phrase que j'aie jamais écrite, et c'est elle qui leur a dit quoi lui prendre." Elle plie la feuille en deux, en quatre, puis en huit. "Pendant que le petit appelait son père, moi, je cherchais un adjectif." | She reads the form, then she reads it again. "They underlined page four, the one where Firmin counts his son. It's the best sentence I ever wrote, and it's the one that told them what to take from him." She folds the sheet in two, in four, then in eight. "While that little boy was calling for his father, I was hunting for an adjective."
@@ -104,7 +104,7 @@ Il faut qu'on me raye du registre. C'est Brandt qui le tient, à la sécurité, 
 = libre
 Avec tout ce qui s'est passé, plus personne n'ouvre le registre. Je suis allée voir : on n'y a pas écrit une ligne depuis des jours. Officiellement, je crois que je n'existe plus, et je trouve ça très reposant. On y va ? | With everything that's happened, nobody opens the register anymore. I went to look: not one line has been written in it for days. Officially, I don't think I exist any longer, and I find that very restful. Shall we go?
 - complet {room=0} Pas tout de suite, il y a déjà trop de monde avec moi. | Not right away, there are already too many people with me.
-- avec {room; $IRIS:=3; $IRISP:=1; xp 400; join} Oui, on y va. | Yes, let's go.
+- avec {room; $IRIS:=3; $IRISP:=1; xp 300; join} Oui, on y va. | Yes, let's go.
 - . {} Attendez-moi encore un instant. | Wait for me just a little longer.
 = silence {mark 27}
 Je les ai écoutés pendant six ans, et tout s'est arrêté au milieu d'une phrase. Basile était devant son puits et il disait : "Et en plus..." Puis plus rien, les micros sont morts. Je ne saurai jamais la suite, et vous n'imaginez pas à quel point ça m'occupe. | I listened to them for six years, and it all stopped in the middle of a sentence. Basile was standing at his well, saying: "And what's more..." Then nothing, the microphones went dead. I'll never know the rest, and you can't imagine how much it's been on my mind.
@@ -117,7 +117,7 @@ Je les ai écoutés pendant six ans, et tout s'est arrêté au milieu d'une phra
 = silence2
 Aller lui parler ? Dehors, avec ma vraie voix ? ... C'est vrai que plus personne ne tient le registre. Je n'aurais même pas besoin de m'évader, il me suffirait de monter. J'y pensais depuis des années, c'est presque vexant. | Go and talk to him? Out there, in my real voice? ... It's true that nobody keeps the register anymore. I wouldn't even have to escape, I'd only have to go up. I'd been thinking about it for years, it's almost insulting.
 ? {x(global_var($PROG) == 15 or global_var($PROG) == 17)} Aller leur parler ? Dehors, avec ma vraie voix ? ... C'est vrai que plus personne ne tient le registre. Je n'aurais même pas besoin de m'évader, il me suffirait de monter. J'y pensais depuis des années, c'est presque vexant. | Go and talk to them? Out there, in my real voice? ... It's true that nobody keeps the register anymore. I wouldn't even have to escape, I'd only have to go up. I'd been thinking about it for years, it's almost insulting.
-- avec {room; $IRIS:=3; $IRISP:=1; $FICHE<3?5; xp 300; join} Alors venez avec moi. | Then come with me.
+- avec {room; $IRIS:=3; $IRISP:=1; $FICHE<3?5; xp 230; join} Alors venez avec moi. | Then come with me.
 - complet {room=0; $IRIS:=1; $FICHE<3?5} Il faudra attendre un peu, j'ai déjà trop de monde avec moi. | You'll have to wait a little, there are already too many people with me.
 - phrase_iris {x((global_var($ONCE) bwand 268435456) != 0)} D'ailleurs, j'ai demandé à Basile la fin de sa phrase. | By the way, I asked Basile how his sentence ended.
 - . {} Réfléchissez-y. | Think about it.
@@ -142,7 +142,7 @@ Morte ? Bon, si c'est ce qu'il fallait... Et de quoi est-ce que je suis morte ? 
 - escalier {} Vous êtes tombée dans l'escalier. | You fell down the stairs.
 = escalier
 Mais il n'y a pas d'escalier, dans cet abri. On a un ascenseur. | But there are no stairs in this Vault. We have an elevator.
-- avec {room; $IRIS:=3; $IRISP:=1; xp 400; join} C'est bien pour ça que personne n'ira vérifier. On y va ? | That's exactly why nobody will go and check. Shall we go?
+- avec {room; $IRIS:=3; $IRISP:=1; xp 300; join} C'est bien pour ça que personne n'ira vérifier. On y va ? | That's exactly why nobody will go and check. Shall we go?
 - complet {room=0} Il faut d'abord que je fasse de la place dans le groupe. | I have to make some room in the group first.
 = complet
 Donc, je n'existe plus, et on me met quand même sur liste d'attente. On voit que ça s'est décidé dans l'abri. Allez-y, je ne bouge pas, j'ai l'habitude. | So I no longer exist, and I still get put on a waiting list. You can tell it was decided in the Vault. Go ahead, I'll stay right here, I'm used to it.
@@ -206,7 +206,7 @@ Je n'ai pas encore l'habitude qu'on me réponde. De quoi voulez-vous parler, mai
 = firmin
 Il balaie de gauche à droite. Rien qu'au bruit, je m'en doutais. ... C'est ma page quatre qui leur a donné l'idée de lui prendre son fils. Je devrais aller le lui dire. Mais il a retrouvé Léo, il est tranquille, et il ne sait même pas que quelqu'un a écrit cette page. Vous feriez quoi, à ma place ? | He sweeps from left to right. I'd guessed as much, just from the sound. ... It was my page four that gave them the idea of taking his son. I ought to go and tell him. But he's got Léo back, his mind is at rest, and he doesn't even know that somebody wrote that page. What would you do in my place?
 - avouer {$AVEU:=1} Je lui dirais la vérité. | I'd tell him the truth.
-- taire {$AVEU:=3; xp 300} Ne dites rien. Ca vous soulagerait plus que lui. | Don't say anything. It would ease your mind more than his.
+- taire {$AVEU:=3; xp 230} Ne dites rien. Ca vous soulagerait plus que lui. | Don't say anything. It would ease your mind more than his.
 - . {} Ce n'est pas à moi de décider. | It's not up to me to decide.
 = firmin4 {mark 24}
 Il balaie encore, toujours de gauche à droite, et le soir il ne lui reste plus que la caisse à compter. ... Dans mon rapport, j'aurais dû écrire que c'était à sa caisse qu'il tenait le plus. C'est elle qu'ils lui auraient prise, et le petit serait encore là. | He's still sweeping, always from left to right, and at night he has nothing left to count but the till. ... In my report, I should have written that the till was what he loved most. That's what they'd have taken from him, and the little boy would still be here.
@@ -220,7 +220,7 @@ D'accord. Mais entrez <le premier^la première>, et parlez-lui d'abord. Si c'est
 - . {} Alors appelons ça autrement : de la pitié. | Then let's call it something else: mercy.
 = firmin5
 C'est lui, c'est Firmin ! Regardez, il balaie sa boutique ! Et toutes les trois minutes, il lève la tête pour vérifier que son fils est toujours là. Est-ce que vous savez pourquoi, vous ? | It's him, it's Firmin! Look, he's sweeping his shop! And every three minutes he looks up to check that his son is still there. Do you know why?
-- verite5 {i%FICHE>=1; take %FICHE 1; $FICHE:=3; xp 400} [Lui donner la fiche.] Lisez ça. | [Give her the form.] Read this.
+- verite5 {i%FICHE>=1; take %FICHE 1; $FICHE:=3; xp 300} [Lui donner la fiche.] Lisez ça. | [Give her the form.] Read this.
 - . {i%FICHE>=1; $AVEU:=4; karma -10} Non, je n'en ai aucune idée. [Mentir.] | No, I have no idea. [Lie.]
 - . {i%FICHE=0} Non, je n'en ai aucune idée. | No, I have no idea.
 - . {} On en reparlera plus tard. | We'll talk about it later.

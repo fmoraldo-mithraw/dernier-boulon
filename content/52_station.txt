@@ -19,7 +19,7 @@ SOUS-STATION 61. BONJOUR, OPERATEUR. DERNIERE RELEVE : IL Y A 24 ANS. SUJETS PRE
 = faux {x&STAJOU:=today; hurt 15}
 REPONSE INCORRECTE. L'OPERATEUR EST FATIGUE. Une décharge te remonte dans le bras, juste assez forte pour réveiller quelqu'un. REPOS OBLIGATOIRE JUSQU'A DEMAIN. | INCORRECT ANSWER. THE OPERATOR IS TIRED. A jolt runs up your arm, just strong enough to wake somebody up. MANDATORY REST UNTIL TOMORROW.
 - . {iq 0} [Secouer la main.] | [Shake your hand.]
-= juste {&PUISOU:=1; &STAOFF:=1; xp 900}
+= juste {&PUISOU:=1; &STAOFF:=1; xp 680}
 CONFIRME. UN SUJET. IL FAIT DU CAFE A 6 H, IL LIT UNE LISTE A 21 H. ECART SIGNALE AU SIEGE CHAQUE NUIT DEPUIS 24 ANS. REPONSE DU SIEGE : NEANT. TOURELLE : VEILLE. PUITS : OUVERT. BONNE GARDE, OPERATEUR. | CONFIRMED. ONE SUBJECT. HE MAKES COFFEE AT 6 AM, HE READS A LIST AT 9 PM. DISCREPANCY REPORTED TO HEADQUARTERS EVERY NIGHT FOR 24 YEARS. REPLY FROM HEADQUARTERS: NONE. TURRET: STANDBY. SHAFT: OPEN. HAVE A GOOD SHIFT, OPERATOR.
 ? {&MORTBE=1} CONFIRME. AUCUN SUJET. ECART RESOLU APRES 24 ANS. LE SIEGE SERA CONTENT. TOURELLE : VEILLE. PUITS : OUVERT. VOUS POUVEZ RENTRER CHEZ VOUS, OPERATEUR. | CONFIRMED. NO SUBJECTS. DISCREPANCY RESOLVED AFTER 24 YEARS. HEADQUARTERS WILL BE PLEASED. TURRET: STANDBY. SHAFT: OPEN. YOU MAY GO HOME, OPERATOR.
 ? {$LITS=7} CONFIRME. SOIXANTE ET UN SUJETS. L'OPERATION EST DONC ANNULEE, AVEC 24 ANS D'EFFET RETROACTIF. LE SIEGE N'A PAS DE FORMULAIRE POUR CA. TOURELLE : VEILLE. PUITS : OUVERT. BONNE GARDE, OPERATEUR. | CONFIRMED. SIXTY-ONE SUBJECTS. THE OPERATION IS THEREFORE CANCELED, RETROACTIVELY, 24 YEARS BACK. HEADQUARTERS HAS NO FORM FOR THAT. TURRET: STANDBY. SHAFT: OPEN. HAVE A GOOD SHIFT, OPERATOR.
@@ -42,10 +42,10 @@ PROGRAMME D'AMBIANCE : CHORALE DU VILLAGE, ENREGISTREE UN LUNDI. DIFFUSEE CHAQUE
 - cho_stop {&CHORAL=0} [Arrêter la chorale.] | [Stop the choir.]
 - cho_noms {&CHORAL=0} [Laisser chanter, et y ajouter les soixante et un noms du registre.] | [Let it sing, and add the sixty-one names from the register.]
 - . {} [Ne toucher à rien.] | [Touch nothing.]
-= cho_stop {&CHORAL:=1; xp 300; karma 5}
+= cho_stop {&CHORAL:=1; xp 230; karma 5}
 ARRET CONFIRME. Pour la première fois depuis vingt-quatre ans, le sol se tait. Tu ne savais pas que tu l'entendais. | STOP CONFIRMED. For the first time in twenty-four years, the ground falls silent. You didn't know you were hearing it.
 - . {iq 0} [Remonter.] | [Go back up.]
-= cho_noms {&CHORAL:=2; xp 500; karma 10; rep BE 15}
+= cho_noms {&CHORAL:=2; xp 380; karma 10; rep BE 15}
 LECTURE DU REGISTRE. Une voix de machine commence : "Augustine. Berthe. Clémence." Elle les lit comme des numéros de série, et derrière elle, tous ensemble, ils chantent faux. | READING THE REGISTER. A machine voice begins: "Augustine. Bertha. Clemence." It reads them like serial numbers, and behind it, all together, they sing off key.
 - . {iq 0} [Ecouter jusqu'au bout.] | [Listen to the end.]
 = stock {&SUCOUV:=1}

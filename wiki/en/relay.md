@@ -21,14 +21,15 @@ Far to the southeast. Onésime, in Tribute, tells you where.
 <table>
 <tr><td width="250" valign="top"><img src="../images/BOONESI.jpg" width="230" alt="Onésime, elder of Tribute"><br><sub>Onésime, elder of Tribute</sub><br></td><td valign="top"><b>1.</b> “And the Brotherhood, can't it feed itself?” Onésime tells you about the Roadcutters.</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BOCARMI.jpg" width="230" alt="Carmin, boss of the Roadcutters"><br><sub>Carmin, boss of the Roadcutters</sub><br></td><td valign="top"><b>2.</b> Go to the Relay and talk to Carmin.</td></tr>
-<tr><td width="250" valign="top"><img src="../images/BOONESI.jpg" width="230" alt="Onésime, elder of Tribute"><br><sub>Onésime, elder of Tribute</sub><br></td><td valign="top"><b>3.</b> Go back to Onésime. <b>If you killed Carmin, his men attack Tribute</b>: stay and fight.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOCARMI.jpg" width="230" alt="Carmin, boss of the Roadcutters"><br><sub>Carmin, boss of the Roadcutters</sub><br><img src="../images/BOCORBI.jpg" width="230" alt="Doctor Corbin"><br><sub>Doctor Corbin</sub><br></td><td valign="top"><b>3.</b> <b>To poison the bunker</b>, Carmin wants proof (two suits of power armor, or the forward post emptied), then a poison with no smell. Corbin makes it overnight, with three radscorpion tails; a very good Doctor can do without him. Give Carmin the vial.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOONESI.jpg" width="230" alt="Onésime, elder of Tribute"><br><sub>Onésime, elder of Tribute</sub><br></td><td valign="top"><b>4.</b> Go back to Onésime. <b>If you killed Carmin, his men attack Tribute</b>: stay and fight.</td></tr>
 </table>
 
 | How to finish | What you get |
 |---|---|
-| Kill Carmin and fight off the revenge | $300, 600 XP, karma +15 |
-| Send him to rob the Tollhouse: “Up north some raiders run a tollhouse, and they hand out receipts.” (Barter) | 500 + 500 XP, $150 |
-| Bring down the bunker with a sick brahmin. Carmin wants proof: two suits of power armor, or the forward post emptied | 800 XP, then $700 and a weapon, or $600 from Brandt; karma -40 |
+| Kill Carmin and fight off the revenge | $300, 450 XP, karma +15 |
+| Send him to rob the Tollhouse: “Up north some raiders run a tollhouse, and they hand out receipts.” (Barter) | 380 + 380 XP, $150 |
+| Bring down the bunker with a poisoned brahmin | 600 XP, then $700 and a weapon, or $600 from Brandt; karma -40 |
 
 [Back to top](#the-roadcutters-relay)
 
@@ -46,8 +47,8 @@ Far to the southeast. Onésime, in Tribute, tells you where.
 
 | How to finish | What you get |
 |---|---|
-| The false sheet: a trap for the raiders | $600, 1400 XP, karma +15 |
-| The real one: Théobald dies | $600, 700 XP, karma -25 |
+| The false sheet: a trap for the raiders | $600, 1050 XP, karma +15 |
+| The real one: Théobald dies | $600, 530 XP, karma -25 |
 
 [Back to top](#the-roadcutters-relay)
 
@@ -65,8 +66,8 @@ Far to the southeast. Onésime, in Tribute, tells you where.
 
 | How to finish | What you get |
 |---|---|
-| “Your father sent me. Follow me, and don't sing.” (Sneak, at night) | 1300 XP, karma +15 |
-| Pay $600, or $300 if you get his sums right (528) | 900 XP, karma +15 |
+| “Your father sent me. Follow me, and don't sing.” (Sneak, at night) | 980 XP, karma +15 |
+| Pay $600, or $300 if you get his sums right (528) | 680 XP, karma +15 |
 | Keep the father's money | karma -15 |
 
 [Back to top](#the-roadcutters-relay)
