@@ -35,3 +35,7 @@ there(180,88,98,'Gédéon','v5')
 go(179,96,104,0); shot('v6'); go(177,62,106,0); shot('v7'); go(174,100,100,1); shot('v8'); go(188,133,84,1); shot('v9'); cmd('who 1',wait=1); check(any('Classeur' in p[0] for p in folk(1)),'Classeur est la')
 for k,(m,x,y,e) in enumerate(((173,96,104,0),(175,92,104,0),(182,98,104,0),(182,100,98,1),(182,100,98,2),(184,92,104,0),(174,100,100,2),(174,100,92,0))): go(m,x,y,e); shot('w%d'%k)
 print('ECHECS',FAIL)
+
+# bo_sauve : les etapes et les reputations calculees sur une vraie partie
+for g in (13,15,16,19,60,147,148,199,298,392,394,704,736,746): cmd('gvar %d'%g,wait=.2)
+key('p',wait=2); cmd('click 380 507',wait=1); cmd('click 640 290',wait=1); shot('pb'); key('Escape',wait=1); key('c',wait=2); cmd('click 485 500',wait=1); shot('ka'); key('Escape',wait=1)

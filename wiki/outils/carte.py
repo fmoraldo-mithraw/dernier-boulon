@@ -26,6 +26,26 @@ def fond():
         d=open(R+'/work/get/art_intrface_wrldmp%02d.frm'%i,'rb').read(); w,h=struct.unpack('>HH',d[62:66]); t=Image.frombytes('P',(w,h),d[74:74+w*h]); t.putpalette(pal); im.paste(t.convert('RGB'),((i%4)*350,(i//4)*300))
     return im.crop(CADRE)
 TEXTE=('Une case de la carte du monde fait un carreau du quadrillage. Dernier Boulon se voit dès le début ; les autres lieux apparaissent quand quelqu\'un t\'en parle. Quelques endroits ne sont pas sur cette carte : à toi de les trouver.','A square on the world map is one square of the grid. Last Bolt shows from the start; the other places appear when somebody tells you about them. A few spots are not on this map: they are yours to find.')
+# --- comment chaque lieu apparait : (nom fr, nom en, page, comment fr, comment en). Les reponses citees sont controlees par wiki.py. None : le titre des lieux caches.
+BASILE=('Basile : « Il y a d\'autres villages, dans le coin ? », puis « %s »','Basile: “Are there other villages around here?”, then “%s”')
+DEBLOQUER=[
+ ('Dernier Boulon','Last Bolt','dernier-boulon','Visible dès le début, au sud de la Fosse.','On the map from the start, south of the Den.'),
+ ('Les Rivets','The Rivets','dernier-boulon','À pied, par le bas de Dernier Boulon.','On foot, through the bottom of Last Bolt.'),
+ ('L\'Abri 47','Vault 47','abri-47','Par la trappe, au fond des galeries sous l\'usine de Dernier Boulon. L\'interphone l\'ouvre avec un mot de passe, un mensonge, ou un peu de Science.','Through the hatch, at the far end of the tunnels under the Last Bolt factory. The intercom opens it for a password, a lie, or a little Science.'),
+ ('Bonne-Entente','Harmony','',BASILE[0]%'Parle-moi de Bonne-Entente.'+' Ou Auguste (son journal), Solène ou le frère Lambert (la moisissure), l\'Ancien Hautmont (sa patrouille).',BASILE[1]%'Tell me about Harmony.'+' Or Auguste (his log), Solène or Brother Lambert (the mold), Elder Hautmont (his patrol).'),
+ ('Vis-à-Vis','Loggerheads','vis-a-vis',BASILE[0]%'C\'est comment, Vis-à-Vis ?'+' Ou Firmin, Auguste (les quatre rapports), la console de l\'abri, Sidonie.',BASILE[1]%'What\'s Loggerheads like?'+' Or Firmin, Auguste (the four reports), the Vault console, Sidonie.'),
+ ('Le Zéro','The Zero','vis-a-vis','À pied, par la droite de Vis-à-Vis.','On foot, through the right side of Loggerheads.'),
+ ('Providence','Providence','providence',BASILE[0]%'Et Providence ?'+' Ou Firmin, Auguste, la console de l\'abri.',BASILE[1]%'And Providence?'+' Or Firmin, Auguste, the Vault console.'),
+ ('Les Pas-Encore','The Not-Yets','providence','À pied, par le haut de Providence.','On foot, through the top of Providence.'),
+ ('Neuf-Cents','Nine Hundred','neuf-cents','Accepte de porter la pétition de Basile, ou demande-lui « Où est-ce qu\'elles vivent, les goules de Neuf-Cents ? » Ou Firmin, Sidonie, le coffre de Bonne-Entente.','Agree to carry Basile\'s petition, or ask him “Where do the ghouls of Nine Hundred live?” Or Firmin, Sidonie, the chest in Harmony.'),
+ ('Church-City','Church-City','church-city',BASILE[0]%'Qu\'est-ce qu\'ils prient, à Church-City ?'+' Ou Rosalie, aux Rivets : « Il y a d\'autres puits dans la région ? »',BASILE[1]%'What do they pray to, in Church-City?'+' Or Rosalie, in the Rivets: “Are there any other wells around here?”'),
+ ('Le Tribut et le bunker','Tribute and the bunker','bunker',BASILE[0]%'Et ce bunker secret, il est où ?'+' Ou la patrouille en armure, au nord de Dernier Boulon, ou le frère Anselin.',BASILE[1]%'And this secret bunker, where is it?'+' Or the armored patrol, north of Last Bolt, or Brother Anselin.'),
+ ('Le Péage','The Tollhouse','peage','Firmin, la console de l\'abri, Hortense ou Achille (contre l\'autre côté de la route), Hautmont (il cherche une recrue), Onésime (il lui faut une brahmine), ou Lola, aux Rivets, pour 40 $.','Firmin, the Vault console, Hortense or Achille (against the other side of the road), Hautmont (he wants a recruit), Onésime (he needs a brahmin), or Lola, in the Rivets, for $40.'),
+ ('Le Relais','The Relay','relais','Onésime, au Tribut : « Et la Confrérie, elle n\'a pas de quoi se nourrir toute seule ? » Ou Théobald, à propos de son fils, ou Durance.','Onésime, in Tribute: “And the Brotherhood, can\'t it feed itself?” Or Théobald, about his son, or Durance.'),
+ None,
+ ('La station Sans-Plomb, la Casse, la Ferme morte','The Unleaded station, the Scrapyard, the Dead Farm','bunker','Gontran, devant la porte du bunker : « Qu\'est-ce qu\'ils vous ont pris, ces pillards ? » Les trois apparaissent ensemble.','Gontran, at the bunker door: “What did those raiders take from you?” All three appear together.'),
+ ('Le poste avancé de la Confrérie','The Brotherhood\'s forward post','relais','Carmin, au Relais, quand il demande une preuve.','Carmin, at the Relay, when he asks for proof.'),
+ ('La Kermesse','The Funfair','kermesse','Réunis les quatre morceaux de son affiche : la carte est au dos.','Put together the four pieces of its poster: the map is on the back.')]
 if __name__=='__main__':
   from PIL import Image,ImageDraw,ImageFont
   f=fond()

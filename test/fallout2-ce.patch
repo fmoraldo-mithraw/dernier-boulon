@@ -359,10 +359,10 @@ index af0122d..9033680 100644
      interpreterRegisterOpcode(0x8212, opGetVersionPatch);
 diff --git a/src/testhook.cc b/src/testhook.cc
 new file mode 100644
-index 0000000..fb54b87
+index 0000000..a0b5a42
 --- /dev/null
 +++ b/src/testhook.cc
-@@ -0,0 +1,83 @@
+@@ -0,0 +1,84 @@
 +#include <stdio.h>
 +#include <string.h>
 +#include <unistd.h>
@@ -437,6 +437,7 @@ index 0000000..fb54b87
 +        else if (!strcmp(c, "entre")) { gTestEnter = a; }
 +        else if (!strcmp(c, "find")) { int n = 0; for (int e = 0; e < 3; e++) for (Object* o = objectFindFirstAtElevation(e); o; o = objectFindNextAtElevation()) if (o->pid == a && !(o->flags & OBJECT_HIDDEN)) { n++; fprintf(stderr, "[T] find %d tile %d elev %d\n", a, o->tile, e); } fprintf(stderr, "[T] find %d total %d\n", a, n); }
 +        else if (!strcmp(c, "slides")) { fprintf(stderr, "[T] slides\n"); endgamePlaySlideshow(); fprintf(stderr, "[T] slides end\n"); }
++        else if (!strcmp(c, "gets")) { char k[16] = ""; int v = 0; sscanf(lines[i], "%*s %15s", k); sfall_gl_vars_fetch(k, v); fprintf(stderr, "[T] gets %s = %d\n", k, v); }
 +        else if (!strcmp(c, "sets")) { char k[16] = ""; int v = 0; sscanf(lines[i], "%*s %15s %d", k, &v); fprintf(stderr, "[T] sets %s = %d %d\n", k, v, sfall_gl_vars_store(k, v)); }
 +        else if (!strcmp(c, "hours")) { gameTimeAddTicks(a * 36000); fprintf(stderr, "[T] hours +%d\n", a); }
 +        else if (!strcmp(c, "sneak")) { dudeEnableState(0); fprintf(stderr, "[T] sneak\n"); }

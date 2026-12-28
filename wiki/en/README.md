@@ -31,6 +31,28 @@ Every quest in the mod, step by step, with a picture of each person to talk to a
 
 A square on the world map is one square of the grid. Last Bolt shows from the start; the other places appear when somebody tells you about them. A few spots are not on this map: they are yours to find.
 
+## How to unlock each place
+
+| Town | How to make it appear |
+|---|---|
+| [Last Bolt](last-bolt.md) | On the map from the start, south of the Den. |
+| [The Rivets](last-bolt.md) | On foot, through the bottom of Last Bolt. |
+| [Vault 47](vault-47.md) | Through the hatch, at the far end of the tunnels under the Last Bolt factory. The intercom opens it for a password, a lie, or a little Science. |
+| Harmony | Basile: “Are there other villages around here?”, then “Tell me about Harmony.” Or Auguste (his log), Solène or Brother Lambert (the mold), Elder Hautmont (his patrol). |
+| [Loggerheads](loggerheads.md) | Basile: “Are there other villages around here?”, then “What's Loggerheads like?” Or Firmin, Auguste (the four reports), the Vault console, Sidonie. |
+| [The Zero](loggerheads.md) | On foot, through the right side of Loggerheads. |
+| [Providence](providence.md) | Basile: “Are there other villages around here?”, then “And Providence?” Or Firmin, Auguste, the Vault console. |
+| [The Not-Yets](providence.md) | On foot, through the top of Providence. |
+| [Nine Hundred](nine-hundred.md) | Agree to carry Basile's petition, or ask him “Where do the ghouls of Nine Hundred live?” Or Firmin, Sidonie, the chest in Harmony. |
+| [Church-City](church-city.md) | Basile: “Are there other villages around here?”, then “What do they pray to, in Church-City?” Or Rosalie, in the Rivets: “Are there any other wells around here?” |
+| [Tribute and the bunker](bunker.md) | Basile: “Are there other villages around here?”, then “And this secret bunker, where is it?” Or the armored patrol, north of Last Bolt, or Brother Anselin. |
+| [The Tollhouse](tollhouse.md) | Firmin, the Vault console, Hortense or Achille (against the other side of the road), Hautmont (he wants a recruit), Onésime (he needs a brahmin), or Lola, in the Rivets, for $40. |
+| [The Relay](relay.md) | Onésime, in Tribute: “And the Brotherhood, can't it feed itself?” Or Théobald, about his son, or Durance. |
+| **Hidden places** | |
+| [The Unleaded station, the Scrapyard, the Dead Farm](bunker.md) | Gontran, at the bunker door: “What did those raiders take from you?” All three appear together. |
+| [The Brotherhood's forward post](relay.md) | Carmin, at the Relay, when he asks for proof. |
+| [The Funfair](funfair.md) | Put together the four pieces of its poster: the map is on the back. |
+
 ## Where to start
 
 1. [The rats in the cellar](last-bolt.md#the-rats-in-the-cellar), then [the hatch in the tunnels](last-bolt.md#the-hatch-in-the-tunnels): the main story starts there.

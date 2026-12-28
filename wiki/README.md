@@ -31,6 +31,28 @@ Les quêtes du mod, étape par étape, avec une image de chaque personne à qui 
 
 Une case de la carte du monde fait un carreau du quadrillage. Dernier Boulon se voit dès le début ; les autres lieux apparaissent quand quelqu'un t'en parle. Quelques endroits ne sont pas sur cette carte : à toi de les trouver.
 
+## Comment débloquer chaque lieu
+
+| Ville | Comment le faire apparaître |
+|---|---|
+| [Dernier Boulon](dernier-boulon.md) | Visible dès le début, au sud de la Fosse. |
+| [Les Rivets](dernier-boulon.md) | À pied, par le bas de Dernier Boulon. |
+| [L'Abri 47](abri-47.md) | Par la trappe, au fond des galeries sous l'usine de Dernier Boulon. L'interphone l'ouvre avec un mot de passe, un mensonge, ou un peu de Science. |
+| Bonne-Entente | Basile : « Il y a d'autres villages, dans le coin ? », puis « Parle-moi de Bonne-Entente. » Ou Auguste (son journal), Solène ou le frère Lambert (la moisissure), l'Ancien Hautmont (sa patrouille). |
+| [Vis-à-Vis](vis-a-vis.md) | Basile : « Il y a d'autres villages, dans le coin ? », puis « C'est comment, Vis-à-Vis ? » Ou Firmin, Auguste (les quatre rapports), la console de l'abri, Sidonie. |
+| [Le Zéro](vis-a-vis.md) | À pied, par la droite de Vis-à-Vis. |
+| [Providence](providence.md) | Basile : « Il y a d'autres villages, dans le coin ? », puis « Et Providence ? » Ou Firmin, Auguste, la console de l'abri. |
+| [Les Pas-Encore](providence.md) | À pied, par le haut de Providence. |
+| [Neuf-Cents](neuf-cents.md) | Accepte de porter la pétition de Basile, ou demande-lui « Où est-ce qu'elles vivent, les goules de Neuf-Cents ? » Ou Firmin, Sidonie, le coffre de Bonne-Entente. |
+| [Church-City](church-city.md) | Basile : « Il y a d'autres villages, dans le coin ? », puis « Qu'est-ce qu'ils prient, à Church-City ? » Ou Rosalie, aux Rivets : « Il y a d'autres puits dans la région ? » |
+| [Le Tribut et le bunker](bunker.md) | Basile : « Il y a d'autres villages, dans le coin ? », puis « Et ce bunker secret, il est où ? » Ou la patrouille en armure, au nord de Dernier Boulon, ou le frère Anselin. |
+| [Le Péage](peage.md) | Firmin, la console de l'abri, Hortense ou Achille (contre l'autre côté de la route), Hautmont (il cherche une recrue), Onésime (il lui faut une brahmine), ou Lola, aux Rivets, pour 40 $. |
+| [Le Relais](relais.md) | Onésime, au Tribut : « Et la Confrérie, elle n'a pas de quoi se nourrir toute seule ? » Ou Théobald, à propos de son fils, ou Durance. |
+| **Les lieux cachés** | |
+| [La station Sans-Plomb, la Casse, la Ferme morte](bunker.md) | Gontran, devant la porte du bunker : « Qu'est-ce qu'ils vous ont pris, ces pillards ? » Les trois apparaissent ensemble. |
+| [Le poste avancé de la Confrérie](relais.md) | Carmin, au Relais, quand il demande une preuve. |
+| [La Kermesse](kermesse.md) | Réunis les quatre morceaux de son affiche : la carte est au dos. |
+
 ## Par où commencer
 
 1. [Les rats de la cave](dernier-boulon.md#les-rats-de-la-cave), puis [la trappe des galeries](dernier-boulon.md#la-trappe-des-galeries) : l'histoire principale commence là.
