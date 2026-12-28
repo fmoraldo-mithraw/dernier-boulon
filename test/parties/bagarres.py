@@ -16,7 +16,7 @@ P={ # caracteristiques, armes legeres visees, equipement par niveau : armure, ar
  'combat':dict(st=(6,7,6,4,5,8,6),sk={5:90,10:130,15:165},eq={5:(1,9,29,4,0),10:(2,23,35,6,0),15:(17,23,35,8,2)}),
  'parole':dict(st=(5,6,4,9,8,6,6),sk={5:45,10:60,15:80},eq={5:(74,8,29,4,0),10:(1,18,31,6,0),15:(2,241,34,8,2)}),
  'ombre':dict(st=(5,8,4,4,6,9,7),sk={5:60,10:85,15:110},eq={5:(74,8,29,4,0),10:(1,10,34,6,0),15:(380,143,34,8,2)})}
-ARME={(0,94):(8,30),(0,9):(8,30),(0,15):(8,30),(0,115):(5,0),(0,6):(5,0),(0,7):(4,0),(1,115):(6,0),(1,15):(9,30)}
+ARME={(0,94):(8,30),(0,15):(9,30),(1,15):(9,30),(0,115):(6,0),(1,115):(6,0)}
 XP={5:10000,10:45000,15:105000}
 def prepare(p,n):
     d=P[p]; armor,gun,ammo,st,su=d['eq'][n]
@@ -25,9 +25,9 @@ def prepare(p,n):
     q('porte 0 %d'%armor,'arme 0 %d'%gun,'heal',wait=.5)
 def une(name,b,p,n,slot=None):
     if 'who' in b:
-        k=0 if n<9 else 1 if n<17 else 2; q(*['cree %d %d %d %d %d %d %d %s'%(w[3+k],w[0],w[1],b['e'],249,*ARME.get((k,w[6]),(w[6],w[7])),w[2]) for w in b['who']],wait=.5); team=249
+        k=0 if n<8 else 1 if n<14 else 2; q(*['cree %d %d %d %d %d %d %d %s'%(w[3+k],w[0],w[1],b['e'],249,*ARME.get((k,w[6]),(w[6],w[7])),w[2]) for w in b['who']],wait=.5); team=249
     else: team=b['team']
-    q('tele %d %d'%(h(*b['at']),b['e']),wait=.6); prepare(p,n); t=q('auto 900 127',wait=.3); a=re.search(r'auto pv (-?\d+) ca (\d+) pa (\d+)',t)
+    q('tele %d %d'%(h(*b['at']),b['e']),wait=.6); prepare(p,n); t=q('auto 900 127 %d'%P[p]['eq'][n][2],wait=.3); a=re.search(r'auto pv (-?\d+) ca (\d+) pa (\d+)',t)
     q('vite 12',wait=.1); mark=len(log()); t=q('bagarre %d %d'%(team,b.get('r',0)),wait=.3); e=re.search(r'bagarre (\d+)',t); r=None
     for _ in range(330):
         time.sleep(.3); r=re.search(r'BATAILLE (\w+) tours (\d+) pv (-?\d+)/(\d+) soins (\d+) restent (\d+)',log()[mark:])
