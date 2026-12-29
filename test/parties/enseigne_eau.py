@@ -28,6 +28,6 @@ maps=open(B+'/data/data/maps.txt',encoding='latin1').read(); num=lambda n: int(r
 go(D2,124,120,0); time.sleep(2); shot('eb_0')
 go(num('depot1'),75,117,0); time.sleep(1.5); shot('eb_trou'); go(CO,70,121,0); time.sleep(2); shot('eb_g0'); print('betes',len([p for p in folk(0) if not p[3] and not p[4]]))
 for k,(x,y) in enumerate(((84,110),(116,110),(128,98),(128,88),(100,78),(70,78),(70,95),(90,121))): cmd('tele %d 0'%h(x,y)); time.sleep(1.2); shot('eb_g%d'%(k+1)); cmd('endcombat')
-n=len(log())
+go(CO,96,108,1); time.sleep(1.5); shot('eb_turb'); n=len(log())
 for x,y,e,p in ((94,116,0,1172),(88,115,0,1171),(72,86,1,1019),(106,88,2,835)): cmd('tele %d %d'%(h(x-2,y+2),e)); cmd('nomme %d %d %d'%(h(x,y),e,33554432+p),wait=.8)
 print(log()[n:][-1500:]); print('ECHECS',FAIL)
