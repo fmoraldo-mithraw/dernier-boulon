@@ -1,7 +1,9 @@
 # Dernier Boulon
 
-Un arc de quêtes pour Fallout 2 (avec RPU 2.4.34), en français et en anglais selon la langue du jeu.
-Onze cartes au sud de la Fosse, 36 quêtes au Pip-Boy, une compagne (Iris), l'Abri 47, un bunker de la Confrérie de l'Acier et une ville de goules.
+Une suite de quêtes pour Fallout 2 (avec RPU 2.4.34), en français et en anglais selon la langue du jeu : 42 cartes, 77 quêtes, quatre compagnons.
+
+- **Première partie, Dernier Boulon** : une vallée au sud de la Fosse, l'Abri 47, un bunker de la Confrérie de l'Acier, une ville de goules et des pillards. À jouer dès le début.
+- **Deuxième partie, Dépôtville** : la ville de Fallout 1, devenue une ville de la RNC, et son eau. Pour un personnage de niveau 10 au moins.
 
 Tout le mod est décrit en **texte** (C# et fichiers de dialogue). Les fichiers binaires du jeu
 (`.map`, `.int`, `.pro`) sont fabriqués par le code de [SHELTER](https://github.com/fmoraldo-mithraw/SHELTER-Editor) :
@@ -50,3 +52,7 @@ Pour utiliser une copie de SHELTER déjà présente : `export SHELTER_DIR=/mnt/e
 | `test/` | `verifie.py` relit les dialogues sans le jeu ; `parties/` : des parties jouées toutes seules dans Fallout 2 CE |
 
 Aucun fichier de Fallout 2 n'est dans le dépôt. Le mod fabriqué (`work/`) contient des listes tirées du jeu : ne le mets pas dans un dépôt public. L'installateur, qui le contient, non plus.
+
+## Remerciements
+
+L'armure des Rangers de la RNC utilise les dessins de **Goat_Boy11**, avec son accord : [Fallout Et Tu - Tycho as an NCR Ranger](https://www.nexusmods.com/fallout2/mods/161), faits à l'origine pour **Fallout Yesterday** (PJ et son équipe), et [Desert Rangers of Sonora](https://www.nma-fallout.com/threads/f-i-s-s-i-o-n-fallout-sonora-mods.223302/). Le modèle de l'armure vient de Fallout: New Vegas (Obsidian, Bethesda). Le fichier [thanks to Goat_Boy11.txt](thanks%20to%20Goat_Boy11.txt), livré avec le mod, le dit aussi. Pour fabriquer le mod, dépaqueter les deux dans `../rangers/tycho` et `../rangers/sonora`.
