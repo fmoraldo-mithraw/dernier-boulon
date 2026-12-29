@@ -17,7 +17,11 @@ def parle(name,e=0):
     if w: talk(w[0],w[1],e)
     return w
 def entre(m,n):                         # a l'arrivee, il nous interpelle
-    k=len(log()); go(m,64,109,0); time.sleep(2); shot(N+n); ok='[REPLY]' in log()[k:]; OPEN[0]=ok; return ok
+    k=len(log()); go(m,64,109,0)
+    for _ in range(16):                 # il peut mettre quelques secondes ; lui parler en plus ouvrirait une seconde conversation
+        if '[REPLY]' in log()[k:]: break
+        time.sleep(.5)
+    time.sleep(1); shot(N+n); ok='[REPLY]' in log()[k:]; OPEN[0]=ok; return ok
 def seul(n): time.sleep(5); check(who('noeud papillon') is None,'il a file ('+n+')')
 def nuit():
     for _ in range(24):
@@ -60,10 +64,7 @@ entre(XD,'puits2') or parle('noeud papillon'); shot(N+'toutvit'); P('Et maintena
 # 5. cinq minutes
 if not entre(XE,'arret'): parle('noeud papillon')
 P('dedans'); P('Cinq minutes, alors'); P('Glisser'); sfall('bodocboi',1)
-if MODE==2: cmd('sets bodocboi 2')          # avant les jours : il nous interpelle des qu'il revient
-cmd('days 15'); time.sleep(1)
-entre(XE,'arret2') or parle('noeud papillon')
-if MODE==2: P('Je l\'ai vendue'); P('Cinq minutes'); cmd('days 8'); entre(XE,'arret3') or parle('noeud papillon')
+go(EG,110,92,0); cmd('days 15'); entre(XE,'arret2') or parle('noeud papillon')          # d'une autre ville : sur place, il parle des que les jours passent ; la boite vendue ou ouverte : docteur_boite
 P('Ca fait deux semaines'); P('sixi'); leave(); sfall('bodocque',7)
 # 6. la derniere
 if not entre(XF,'fosse'): parle('noeud papillon')
