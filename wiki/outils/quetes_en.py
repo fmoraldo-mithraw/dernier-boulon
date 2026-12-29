@@ -2,7 +2,7 @@
 """The English text of the quest wiki. Same quests, steps and outcomes as quetes.py, in the same order: the pictures come from there.
 “...”: a reply or a word of the game, word for word; wiki.py checks that it still exists in the English half of content/."""
 EN=[]
-def page(cle,titre,intro): EN.append(dict(cle=cle,titre=titre,intro=intro,q=[]))
+def page(cle,titre,intro,partie=1): EN.append(dict(cle=cle,titre=titre,intro=intro,partie=partie,q=[]))
 def q(num,titre,qui,etapes,issues,note=''): EN[-1]['q'].append(dict(num=num,titre=titre,qui=qui,etapes=etapes,issues=issues,note=note))
 
 page('dernier-boulon','Last Bolt and the Rivets','Last Bolt is south of the Den, and shows on the world map from the start. The Rivets are its lower district: you walk there, through the bottom of the map.')
@@ -443,7 +443,7 @@ q('446','The four quarters of the poster','Suzon, in Last Bolt',[
  [('**Win two games**, then ask for “The prisoners.”','1500 XP, karma +40'),('**Fight** the whole troupe','karma for each raider killed; then free each prisoner by talking to them'),('**Blow up the powder keg**, at the edge of the camp','1880 XP'),('Take over the troupe','karma -300')],
  'Knife throwing: aim for the rope. The barrel is a game of chance. The arena is a real fight.')
 
-NOMS=dict(registre4='The dormitory screen',sous_station='The station machine',terminal_porte='The great door terminal',sacoche='The postman\'s satchel',coffre_seraphin='Séraphin\'s strongbox',BOCHEFD='The dormitory chief',BOBASIL='Basile, the mayor',BOFIRMI='Firmin, the merchant',BOODILE='Odile, at the factory',BONINO='Nino',BOJOSET='Josette',BOLEO='Léo, in the tunnels',BORAT='The cellar rats',BORATG='Big Mama',BOPOLIC='A Providence policeman',BODEBOU='Number 3',BOPRADE='Mister Pradel',BOANSEL='Anselme, the gravedigger',BOTABLO='The booby-trapped stand',
+NOMS=dict(BOGRANG='The barn, in Three Cisterns',trou_motel='The hole at the deep end',fil_repaire='A tripwire',registre4='The dormitory screen',sous_station='The station machine',terminal_porte='The great door terminal',sacoche='The postman\'s satchel',coffre_seraphin='Séraphin\'s strongbox',BOCHEFD='The dormitory chief',BOBASIL='Basile, the mayor',BOFIRMI='Firmin, the merchant',BOODILE='Odile, at the factory',BONINO='Nino',BOJOSET='Josette',BOLEO='Léo, in the tunnels',BORAT='The cellar rats',BORATG='Big Mama',BOPOLIC='A Providence policeman',BODEBOU='Number 3',BOPRADE='Mister Pradel',BOANSEL='Anselme, the gravedigger',BOTABLO='The booby-trapped stand',
  trappe_interphone='The hatch intercom',generatrice='The generator',caisse_piece='The metal crate',caisse_nino='The crate at Nino\'s place',presse='One of the factory presses',puits_boulon='The Last Bolt well',console='The program console',ascenseur='The elevator, level 1',armoire_vasseur='Vasseur\'s cabinet',trappe_bonne_entente='The hatch, near the well',coffre_disque='The disc chest',souche='The right strain',futs='The drums of gray powder',echelle_station='The substation ladder',manne='The Manna',brouette='The wheelbarrow',pompe_rivets='The broken pump',relique='Relic 214',pupitre='The lit lectern',terminal_pause='The break room terminal',valves='The screen of the four villages',coffre_poste1='The filling station chest',coffre_poste2='The Scrapyard chest',coffre_poste3='The farm chest',pompes='One of the three pumps')
 q('201','The Ringmaster\'s list','The Ringmaster, once you\'re in the troupe',[
  'Take your place in the troupe (win two games), then ask: “Do you have any work for me?” The four names come in order, and each can be betrayed.',
@@ -486,3 +486,91 @@ q('287','Late','Filing Unit 9, while he follows you',[
  'Take him to **Nine Hundred**, to the Bicentennial, then talk to him again.'],
  [('He gets his name back, and better','1800 XP in all, karma +15')],
  'If he lost his memories during the repair, the quest works all the same.')
+
+# ---- part two: Junktown
+page('depotville','Junktown','Junktown lies to the south, between Vault 13 and Vault 15. This part starts in the capital of the NCR and is meant for a character of level 10 or more. You can play it before, during or after Last Bolt.',2)
+q('200','The camp in the hills','Ruth Maddox, who commands the garrison',[
+ 'In the capital of the NCR, in President Tandi\'s office, talk to Senator Howard Tibbets: “I\'m looking for work.” He marks Junktown on your map.',
+ 'In Junktown, in the palace quarter, talk to Commander Maddox: “What kind of work?”, then “All right. I\'m going.” Three soldiers and the Ranger Danvers will be waiting for you at the camp.',
+ 'At the camp, one man is guarding far more tents than he needs. Look closely at the tents and at the dust: something is missing.',
+ 'Go back and report. On the way, or outside the town gate, you\'re already needed somewhere else.'],
+ [('Fight, with the soldiers','700 XP'),
+  ('“You\'ve got beds for fifty, and I count six men.” (6 Perception), then talk him into leaving (Speech)','1000 XP, karma +10; the Khans you meet later remember it'),
+  ('Burn the camp\'s supplies, between 8 p.m. and 6 a.m. (Sneak)','1000 XP, karma +5'),
+  ('Your report to Maddox','$500, 500 XP')],
+ 'A camp emptied without killing anybody opens replies at the Station, under the Station, and at the end.')
+q('252','Brown water','Walt Briggs, at the town gate',[
+ 'When you get back from the camp, Briggs comes to meet you: the pumping Station has stopped answering. Say yes, and the wagon takes you there at once.',
+ 'At the Station, masked Khans are pouring out a drum. Fight, or scare them off: “There are twenty soldiers behind me. Run.” (Speech). Either way, it\'s too late.',
+ 'A pale man in a blue jumpsuit puts his hands up. Let him tell you where he comes from: “A Vault. There\'s water in your Vault.” Then decide what becomes of him: “There\'s a doctor in Junktown who doesn\'t know what to give the sick. Go to her.”',
+ 'In town, an angry crowd is besieging Samuel Ott at the Water Office. Ask him “Can you prove that?”, then show the log to Harlan Pike.',
+ 'Go down the hatch, at the back of the Station. Take the service card from Ivo\'s body and insert it in the maintenance desk: the robots stop.',
+ 'Turn the valves in the order given on the wall notice: **blue, yellow, red**. A mistake burns you, and you have to start again. The level below drains.',
+ 'Tessa is hiding in a dry corner: “The way\'s clear. Go on up.”',
+ 'At the very bottom, Orhan and four Khans are waiting. Fight, or treat the one who\'s coughing: “He needs charcoal and clean water. He has an hour left.” (80 Doctor, or Doctor Abbott\'s advice).',
+ 'Read the drums: “[Wipe the label.]”, and taste the trickle of clear water: “[Taste it.]” Open the Khans\' chest too: the letter will come in handy.',
+ 'Go and tell the mayor what you read: “I found the drums. I read what\'s written on them.”, then “There is. Right at the bottom there\'s a trickle of clear water. It isn\'t coming from your reservoir.”'],
+ [('The crowd: “[Show him the log.] Upper street, closed at four past noon. Go and count them.”','450 XP, karma +10'),
+  ('The crowd: “Out. Maddox had sent them all off to take an empty camp. I was there, too.”','600 XP, karma +10; the town holds it against Maddox'),
+  ('Get Ott out: “Put on a guard\'s jacket and go out the back.”','350 XP'),
+  ('Do nothing: “[Step aside.]”','Ott is hanged, karma -60'),
+  ('The verdict, at the mayor\'s','1200 XP, karma +10')],
+ 'At the Station you can also shut down the pump (Repair, or 7 Strength): the fountain stops, and fewer people drink. 400 XP, karma +10.')
+page('eau-claire','Another source','The reservoir is lost for two hundred years, and the town is living off the convoys\' barrels. That trickle of clear water comes from somewhere.',2)
+q('253','The surveyor\'s line','Samuel Ott, at the Water Office',[
+ 'Tell Ott: “Clear water. It comes out of the rock, under your tank.” He wants to know where the same water comes out elsewhere. He needs **two points**, in any order; pick from the steps below.',
+ '**Crane\'s quarry.** The weeping wall is underground: “[Compare it with the glass from the works.]” Crane lets you by for $1000, or $400 with some Barter. Otherwise, raise the prisoners with Nell: a stick of dynamite, the key to the shed (it\'s with Crane\'s register), or a speech.',
+ '**The Spring.** Sarnai only lets you into her cave with proof against Temur: the letter found under the Station, the page from Crane\'s register, or “Look at Orhan\'s hands.” if you spared him.',
+ 'At the back of the cave, settle things with Temur (a duel, a fight, or talk him into facing his people), then compare the water in the river. His chest holds a piece of map: that alone is enough.',
+ '**The Ford.** Jonas Hask has a dead surveyor\'s notebook. Stay and defend the convoy for a night, fix his wheel: “[Rebuild the hub.]”, pay $700, or steal it.',
+ '**The man in blue**, if he told you about his journey, counts as a point too: “The man in blue comes from a place full of water. He walked for two days with the morning sun on his left shoulder.”',
+ 'Go back to Ott: “[Show him what you\'ve found.]” He draws the line, and a ravine appears on your map.',
+ 'In the ravine, clean the grating: “[Scrape off the moss.]”, then go and tell the mayor: “It isn\'t a spring. It\'s a Vault.”'],
+ [('Two points','1800 XP'),('Temur\'s map: “[Give him Temur\'s piece of map.]”','1500 XP'),('The grating, then the mayor','3000 XP, karma +5'),
+  ('Send the soldiers to take the Spring from the Khans','karma -90; thirty people die, and it isn\'t enough')],
+ 'At the Ford as at the quarry, the people you help come back at the end of the story.')
+q('254','What\'s behind the grating','Helen Darkwater, the mayor',[
+ 'Open the grating in the ravine: “[Unscrew the grating.]” (Repair), 8 Strength, or call out. The water duct leads to Vault 48.',
+ 'The Overseer, Nathan Oakes, is on the first level, at the end of the corridor on the right: “Water. A whole town\'s been poisoned.” He agrees, as long as nobody touches the great door.',
+ 'Something is wrong. At the wall of letters: “[Compare two of them, from two different people.]” Then to Ada, on the pumps: “All the letters are in the same handwriting.” She gives you a key.',
+ 'The “maintenance” door goes down to level 4 (Ada\'s key, or Lockpick). Vance and two guards watch it: “There won\'t be a twentieth cross. Let me by.” (Speech), Ada\'s name, or force.',
+ 'In the airlock: “[Look for a green suitcase.]” That is the Vault\'s secret.',
+ 'Decide what the residents should know: the reception microphone tells everything, Oakes can confess himself, or you keep quiet.',
+ 'Outside, Jochi wants to blow up the door. Fight alongside your allies, or talk to him; Sarnai, if you helped her, can stop him.',
+ 'Then Maddox is waiting in front of the cliff: who does the Vault belong to? Your answer decides the ending. Go and see the mayor to finish.'],
+ [('**The Republic**: “You are. The Vault belongs to the Republic.”','2500 XP, $2000; the water runs, and it has to be paid for'),
+  ('**A free Vault**: “They are. They\'re citizens of nowhere. They have a treaty to offer you.” The residents have to know, and you need a good reason (Sarnai, the airlock shown to Maddox, the Spring spared, or Speech, very hard)','5000 XP, $1000, karma +40'),
+  ('**Silence**: “Nobody. The water\'s already running. Leave that door shut.”, then “No. Drink.” to the mayor','2500 XP, karma -50'),
+  ('**The door blows**: “I won\'t stop you.”, then “I don\'t live anywhere. Light it.”','1500 XP, karma -100; the town has no more water')],
+ 'Talk to June before the end: she is the next to leave. If you tell her the truth, Oakes gives in more easily.')
+page('khans','Hunting the Khans','Once the water is back, the last Khans show themselves. Three camps, then their lair. Each can be settled without a fight, and Togoril takes note.',2)
+q('352','Three helmets','Walt Briggs, then Ruth Maddox or the mayor',[
+ 'Briggs shows you three helmets nailed to the sign. Go to Maddox (or the mayor): “Somebody nailed three helmets to your sign.”, then “I\'ll go all the way to the last one.”',
+ '**The camp of bones.** Bayan and six Khans. If Sarnai has laid down her guns, tell him: “The Khans at the Spring have laid down their guns.” (then Speech). Afterwards, read the **painted hide**: it\'s the road to the next camp.',
+ '**Three Cisterns.** Seven hostages are in the barn. First open its bar quietly (Lockpick), then go and see Checheg: “The barn\'s empty. Go and look.” If you shoot first, the hostages die, unless you run very fast (8 Agility). The **motel key** is under the plate on her table.',
+ '**The Dino Motel.** Dorj feeds the beasts. Buy his whistle ($1500), or steal it: it will change the last fight. Go down into the pool and face the striped deathclaw alone: if you win, the others let you by. The way in is the **hole at the deep end**.',
+ '**The lair, level 1.** Odval guards the fence. Show the whistle, treat the boy\'s hand (Doctor), talk, or sneak by. Watch out for the tripwires (Traps).',
+ '**The lair, level 2.** The grate at the back takes the say-so of the three captains, or their deaths. **Bataar**: drink with him (8 Endurance). **Narantsetseg**: “[Shoot the coin.]” (130% Small Guns), or Speech. **Kuchlug**: his dice are loaded (8 Perception), or win with Gambling.',
+ '**Togoril** is waiting at the bottom with four deathclaws. “[Blow two long notes on the whistle.]” makes them lie down, which leaves only him and three guards.',
+ 'Tell Maddox or the mayor: “Togoril\'s dead.”'],
+ [('Each camp settled without a fight','1500 to 2000 XP'),('Togoril','6000 XP, and his chest: $6000'),('The reward','$6000, 4000 XP, karma +25')],
+ 'The other Khans in the lair watch and stay out of it, as long as you don\'t attack them.')
+page('veilleur','The Watchman','A quest of its own, in Junktown, open as soon as you arrive. This is the only place to find the Ranger armor and their sniper rifle.',2)
+q('53','One for the well','Caleb Stroud, a carpenter in Junktown',[
+ 'Caleb has his workshop across from the Crash House: “You wouldn\'t have any work for me?” Have him show you the shell cases, then listen to the rhyme to the end: you\'ll need it four times. “I\'ll look for him. Alive or dead.”',
+ 'Put the eight cases in the order of their notches: the letters spell **Saltfork**. Ask **Ott** for the place: “I\'m looking for a place on your maps. A name with eight letters.” Don\'t ask Wade Hollis: he would follow you.',
+ 'In Saltfork there are three wells. The one that “drinks no more” is **the one with a lid on it**; another is booby-trapped. Open it with 7 Strength, a crowbar, or Repair. Read the whole letter.',
+ 'At the two mines, fix the telephone (Repair or Science) and ring it. In the other tunnel, listen for **which cave-in** it\'s ringing behind, and dig there.',
+ 'Three lamps hold a rope. Take them down from the oldest to the newest: **brass, copper, gray**. The oldest is the shiniest, because it has been rubbed for so long. Or undo the knot (Traps, very hard).',
+ 'On Josiah\'s table: “[Take the page.]” It proves who sold the houses. The notebook gives the last place.',
+ 'If Hollis followed you, the guild is waiting outside. Fight, or send them somewhere else: a false route (Speech), or “[Redraw the sketch, with the crest on the wrong side.] [Science 90%]”.',
+ 'At the mouth of the gorge, Eli asks “How many?” Finish the rhyme: “Four for me, and I watch the door.”',
+ 'Deathclaws are sleeping at the foot of the rope. The crates of food can draw them away (Sneak or Outdoorsman). Climb up to the crest.',
+ 'Josiah is at his post. Take the armor and the rifle, read his notebook to the last page, and bring back the ninth case. If the guild comes, there\'s a fuse ready at the bottom.',
+ 'Go back to Caleb, and choose what to do with the truth.'],
+ [('Take over the watch: “The crest is empty now. They\'re waiting for a rifle shot in the evening.”','3000 XP, $700, karma +20'),
+  ('Clear his name: “The Rangers have to know. His name should be cleared.”','3000 XP, $1500, karma +10'),
+  ('Keep quiet: “Nobody can know where they are. Not even you.”','3000 XP, $500, karma +15'),
+  ('Sell the place to the guild','up to $5500, karma -100 and more; you\'ll have to tell Caleb')],
+ 'The page of accounts, laid in front of Hollis in Junktown, lets you have him arrested: 1500 XP, karma +10.')
+

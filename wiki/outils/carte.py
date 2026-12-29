@@ -46,6 +46,19 @@ DEBLOQUER=[
  ('La station Sans-Plomb, la Casse, la Ferme morte','The Unleaded station, the Scrapyard, the Dead Farm','bunker','Gontran, devant la porte du bunker : « Qu\'est-ce qu\'ils vous ont pris, ces pillards ? » Les trois apparaissent ensemble.','Gontran, at the bunker door: “What did those raiders take from you?” All three appear together.'),
  ('Le poste avancé de la Confrérie','The Brotherhood\'s forward post','relais','Carmin, au Relais, quand il demande une preuve.','Carmin, at the Relay, when he asks for proof.'),
  ('La Kermesse','The Funfair','kermesse','Réunis les quatre morceaux de son affiche : la carte est au dos.','Put together the four pieces of its poster: the map is on the back.')]
+# --- la deuxieme partie
+DEBLOQUER2=[
+ ('Dépôtville','Junktown','depotville','Le sénateur Howard Tibbets, à la capitale de la RNC, dans le bureau de la présidente Tandi : « Je cherche du travail. »','Senator Howard Tibbets, in the capital of the NCR, in President Tandi\'s office: “I\'m looking for work.”'),
+ ('Le camp khan','The Khan camp','depotville','Le commandant Maddox, à Dépôtville, quand tu acceptes sa mission.','Commander Maddox, in Junktown, when you take her mission.'),
+ ('La Station de pompage','The pumping Station','depotville','Briggs, à la porte, ou Maddox, au retour du camp. Le chariot t\'y emmène.','Briggs, at the gate, or Maddox, when you come back from the camp. The wagon takes you there.'),
+ ('La carrière, la Source et le Gué','The quarry, the Spring and the Ford','eau-claire','Samuel Ott : « De l\'eau claire. Elle sort de la roche, sous votre réservoir. » Les trois apparaissent ensemble.','Samuel Ott: “Clear water. It comes out of the rock, under your tank.” All three appear together.'),
+ ('Le ravin','The ravine','eau-claire','Samuel Ott trace la ligne avec deux points, ou avec la carte de Temur.','Samuel Ott draws the line with two points, or with Temur\'s map.'),
+ ('Le camp des os','The camp of bones','khans','Maddox ou la maire, une fois l\'eau revenue et les trois casques trouvés.','Maddox or the mayor, once the water is back and the three helmets have been found.'),
+ ('Trois-Citernes','Three Cisterns','khans','La peau peinte, au camp des os.','The painted hide, at the camp of bones.'),
+ ('Le Dino Motel','The Dino Motel','khans','La clé sous l\'assiette de Checheg, à Trois-Citernes.','The key under Checheg\'s plate, in Three Cisterns.'),
+ ('Saltfork','Saltfork','veilleur','Samuel Ott, quand tu as lu les huit douilles de Caleb.','Samuel Ott, once you have read Caleb\'s eight shell cases.'),
+ ('Les deux mines','The two mines','veilleur','La lettre, au fond du puits couvert de Saltfork.','The letter, at the bottom of the covered well in Saltfork.'),
+ ('La gorge','The gorge','veilleur','Le cahier de Josiah, dans la mine.','Josiah\'s notebook, in the mine.')]
 if __name__=='__main__':
   from PIL import Image,ImageDraw,ImageFont
   f=fond()

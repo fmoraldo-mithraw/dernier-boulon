@@ -53,6 +53,22 @@ A square on the world map is one square of the grid. Last Bolt shows from the st
 | [The Brotherhood's forward post](relay.md) | Carmin, at the Relay, when he asks for proof. |
 | [The Funfair](funfair.md) | Put together the four pieces of its poster: the map is on the back. |
 
+**Part two: Junktown**
+
+| Town | How to make it appear |
+|---|---|
+| [Junktown](junktown.md) | Senator Howard Tibbets, in the capital of the NCR, in President Tandi's office: “I'm looking for work.” |
+| [The Khan camp](junktown.md) | Commander Maddox, in Junktown, when you take her mission. |
+| [The pumping Station](junktown.md) | Briggs, at the gate, or Maddox, when you come back from the camp. The wagon takes you there. |
+| [The quarry, the Spring and the Ford](clear-water.md) | Samuel Ott: “Clear water. It comes out of the rock, under your tank.” All three appear together. |
+| [The ravine](clear-water.md) | Samuel Ott draws the line with two points, or with Temur's map. |
+| [The camp of bones](khans.md) | Maddox or the mayor, once the water is back and the three helmets have been found. |
+| [Three Cisterns](khans.md) | The painted hide, at the camp of bones. |
+| [The Dino Motel](khans.md) | The key under Checheg's plate, in Three Cisterns. |
+| [Saltfork](watchman.md) | Samuel Ott, once you have read Caleb's eight shell cases. |
+| [The two mines](watchman.md) | The letter, at the bottom of the covered well in Saltfork. |
+| [The gorge](watchman.md) | Josiah's notebook, in the mine. |
+
 ## Where to start
 
 1. [The rats in the cellar](last-bolt.md#the-rats-in-the-cellar), then [the hatch in the tunnels](last-bolt.md#the-hatch-in-the-tunnels): the main story starts there.
@@ -60,7 +76,11 @@ A square on the world map is one square of the grid. Last Bolt shows from the st
 
 ## All the quests, by place
 
-### [Last Bolt and the Rivets](last-bolt.md)
+### Part one: Last Bolt
+
+South of the Den. Playable from the start, at any level.
+
+#### [Last Bolt and the Rivets](last-bolt.md)
 
 | Quest | Who gives it |
 |---|---|
@@ -77,7 +97,7 @@ A square on the world map is one square of the grid. Last Bolt shows from the st
 | [Clovis's bunk](last-bolt.md#cloviss-bunk) | Clovis, in his tent (Rivets) |
 | [Rosalie's water](last-bolt.md#rosalies-water) | Rosalie, at the well (Rivets) |
 
-### [Vault 47](vault-47.md)
+#### [Vault 47](vault-47.md)
 
 | Quest | Who gives it |
 |---|---|
@@ -96,7 +116,7 @@ A square on the world map is one square of the grid. Last Bolt shows from the st
 | [The fourth button](vault-47.md#the-fourth-button) | a black envelope, seven days after the end of the program |
 | [Filing Unit 9](vault-47.md#filing-unit-9) | a robot (becomes a companion) |
 
-### [Loggerheads and the Zero](loggerheads.md)
+#### [Loggerheads and the Zero](loggerheads.md)
 
 | Quest | Who gives it |
 |---|---|
@@ -106,7 +126,7 @@ A square on the world map is one square of the grid. Last Bolt shows from the st
 | [The fourth boot](loggerheads.md#the-fourth-boot) | Anicet or Léonie |
 | [Seven of us](loggerheads.md#seven-of-us) | Gédéon (the Zero) |
 
-### [Providence and the Not-Yets](providence.md)
+#### [Providence and the Not-Yets](providence.md)
 
 | Quest | Who gives it |
 |---|---|
@@ -120,7 +140,7 @@ A square on the world map is one square of the grid. Last Bolt shows from the st
 | [A poor man who is too clean](providence.md#a-poor-man-who-is-too-clean) | Sister Charity (Not-Yets) |
 | [Number 3](providence.md#number-3) | Placide, number 2 (Not-Yets) |
 
-### [The Tollhouse](tollhouse.md)
+#### [The Tollhouse](tollhouse.md)
 
 | Quest | Who gives it |
 |---|---|
@@ -129,7 +149,7 @@ A square on the world map is one square of the grid. Last Bolt shows from the st
 | [The man on the post](tollhouse.md#the-man-on-the-post) | Fulbert, tied to the post |
 | [The three signatures](tollhouse.md#the-three-signatures) | Sidonie (becomes a companion) |
 
-### [The Brotherhood bunker and Tribute](bunker.md)
+#### [The Brotherhood bunker and Tribute](bunker.md)
 
 | Quest | Who gives it |
 |---|---|
@@ -143,7 +163,7 @@ A square on the world map is one square of the grid. Last Bolt shows from the st
 | [Relic 214](bunker.md#relic-214) | Scribe Mélisande |
 | [The missing brahmin](bunker.md#the-missing-brahmin) | Onésime, elder of Tribute |
 
-### [The Roadcutters' Relay](relay.md)
+#### [The Roadcutters' Relay](relay.md)
 
 | Quest | Who gives it |
 |---|---|
@@ -152,7 +172,7 @@ A square on the world map is one square of the grid. Last Bolt shows from the st
 | [The third column](relay.md#the-third-column) | Carmin |
 | [Rémi, page nine](relay.md#rémi-page-nine) | Théobald (Tribute) |
 
-### [Nine Hundred](nine-hundred.md)
+#### [Nine Hundred](nine-hundred.md)
 
 | Quest | Who gives it |
 |---|---|
@@ -162,7 +182,7 @@ A square on the world map is one square of the grid. Last Bolt shows from the st
 | [Forty-three beds](nine-hundred.md#forty-three-beds) | Dolores, the mayor |
 | [The divorce](nine-hundred.md#the-divorce) | Hector and Hermine |
 
-### [Church-City](church-city.md)
+#### [Church-City](church-city.md)
 
 | Quest | Who gives it |
 |---|---|
@@ -170,14 +190,14 @@ A square on the world map is one square of the grid. Last Bolt shows from the st
 | [Site 7](church-city.md#site-7) | Vasseur (Vault 47) |
 | [Blandine's Doctor](church-city.md#blandines-doctor) | Blandine (becomes a companion) |
 
-### [The Funfair](funfair.md)
+#### [The Funfair](funfair.md)
 
 | Quest | Who gives it |
 |---|---|
 | [The four quarters of the poster](funfair.md#the-four-quarters-of-the-poster) | Suzon, in Last Bolt |
 | [The Ringmaster's list](funfair.md#the-ringmasters-list) | The Ringmaster, once you're in the troupe |
 
-### [The companions](companions.md)
+#### [The companions](companions.md)
 
 | Quest | Who gives it |
 |---|---|
@@ -185,3 +205,37 @@ A square on the world map is one square of the grid. Last Bolt shows from the st
 | [The first receipt](companions.md#the-first-receipt) | Sidonie, while she follows you |
 | [Tick, tick, tick](companions.md#tick-tick-tick) | Blandine, while she follows you |
 | [Late](companions.md#late) | Filing Unit 9, while he follows you |
+
+### Part two: Junktown
+
+To the south, between Vault 13 and Vault 15, in the NCR. For a character of level 10 or more; you get there by talking to Senator Tibbets, in President Tandi's office.
+
+#### [Junktown](junktown.md)
+
+| Quest | Who gives it |
+|---|---|
+| [The camp in the hills](junktown.md#the-camp-in-the-hills) | Ruth Maddox, who commands the garrison |
+| [Brown water](junktown.md#brown-water) | Walt Briggs, at the town gate |
+
+#### [Another source](clear-water.md)
+
+| Quest | Who gives it |
+|---|---|
+| [The surveyor's line](clear-water.md#the-surveyors-line) | Samuel Ott, at the Water Office |
+| [What's behind the grating](clear-water.md#whats-behind-the-grating) | Helen Darkwater, the mayor |
+
+#### [Hunting the Khans](khans.md)
+
+| Quest | Who gives it |
+|---|---|
+| [Three helmets](khans.md#three-helmets) | Walt Briggs, then Ruth Maddox or the mayor |
+
+#### [The Watchman](watchman.md)
+
+| Quest | Who gives it |
+|---|---|
+| [One for the well](watchman.md#one-for-the-well) | Caleb Stroud, a carpenter in Junktown |
+
+---
+
+The sprites of the NCR Ranger armor are by **Goat_Boy11**, used with his permission; they were originally made for **Fallout Yesterday**.

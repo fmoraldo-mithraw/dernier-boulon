@@ -53,6 +53,22 @@ Une case de la carte du monde fait un carreau du quadrillage. Dernier Boulon se 
 | [Le poste avancé de la Confrérie](relais.md) | Carmin, au Relais, quand il demande une preuve. |
 | [La Kermesse](kermesse.md) | Réunis les quatre morceaux de son affiche : la carte est au dos. |
 
+**Deuxième partie : Dépôtville**
+
+| Ville | Comment le faire apparaître |
+|---|---|
+| [Dépôtville](depotville.md) | Le sénateur Howard Tibbets, à la capitale de la RNC, dans le bureau de la présidente Tandi : « Je cherche du travail. » |
+| [Le camp khan](depotville.md) | Le commandant Maddox, à Dépôtville, quand tu acceptes sa mission. |
+| [La Station de pompage](depotville.md) | Briggs, à la porte, ou Maddox, au retour du camp. Le chariot t'y emmène. |
+| [La carrière, la Source et le Gué](eau-claire.md) | Samuel Ott : « De l'eau claire. Elle sort de la roche, sous votre réservoir. » Les trois apparaissent ensemble. |
+| [Le ravin](eau-claire.md) | Samuel Ott trace la ligne avec deux points, ou avec la carte de Temur. |
+| [Le camp des os](khans.md) | Maddox ou la maire, une fois l'eau revenue et les trois casques trouvés. |
+| [Trois-Citernes](khans.md) | La peau peinte, au camp des os. |
+| [Le Dino Motel](khans.md) | La clé sous l'assiette de Checheg, à Trois-Citernes. |
+| [Saltfork](veilleur.md) | Samuel Ott, quand tu as lu les huit douilles de Caleb. |
+| [Les deux mines](veilleur.md) | La lettre, au fond du puits couvert de Saltfork. |
+| [La gorge](veilleur.md) | Le cahier de Josiah, dans la mine. |
+
 ## Par où commencer
 
 1. [Les rats de la cave](dernier-boulon.md#les-rats-de-la-cave), puis [la trappe des galeries](dernier-boulon.md#la-trappe-des-galeries) : l'histoire principale commence là.
@@ -60,7 +76,11 @@ Une case de la carte du monde fait un carreau du quadrillage. Dernier Boulon se 
 
 ## Toutes les quêtes, par lieu
 
-### [Dernier Boulon et les Rivets](dernier-boulon.md)
+### Première partie : Dernier Boulon
+
+Au sud de la Fosse. À jouer dès le début, à tout niveau.
+
+#### [Dernier Boulon et les Rivets](dernier-boulon.md)
 
 | Quête | Qui la donne |
 |---|---|
@@ -77,7 +97,7 @@ Une case de la carte du monde fait un carreau du quadrillage. Dernier Boulon se 
 | [Le lit de Clovis](dernier-boulon.md#le-lit-de-clovis) | Clovis, sous sa tente (Rivets) |
 | [L'eau de Rosalie](dernier-boulon.md#leau-de-rosalie) | Rosalie, au puits (Rivets) |
 
-### [L'Abri 47](abri-47.md)
+#### [L'Abri 47](abri-47.md)
 
 | Quête | Qui la donne |
 |---|---|
@@ -96,7 +116,7 @@ Une case de la carte du monde fait un carreau du quadrillage. Dernier Boulon se 
 | [Le quatrième bouton](abri-47.md#le-quatrième-bouton) | une enveloppe noire, sept jours après la fin du programme |
 | [Classeur 9](abri-47.md#classeur-9) | un robot (devient un compagnon) |
 
-### [Vis-à-Vis et le Zéro](vis-a-vis.md)
+#### [Vis-à-Vis et le Zéro](vis-a-vis.md)
 
 | Quête | Qui la donne |
 |---|---|
@@ -106,7 +126,7 @@ Une case de la carte du monde fait un carreau du quadrillage. Dernier Boulon se 
 | [La quatrième botte](vis-a-vis.md#la-quatrième-botte) | Anicet ou Léonie |
 | [On est sept](vis-a-vis.md#on-est-sept) | Gédéon (le Zéro) |
 
-### [Providence et les Pas-Encore](providence.md)
+#### [Providence et les Pas-Encore](providence.md)
 
 | Quête | Qui la donne |
 |---|---|
@@ -120,7 +140,7 @@ Une case de la carte du monde fait un carreau du quadrillage. Dernier Boulon se 
 | [Un pauvre trop propre](providence.md#un-pauvre-trop-propre) | Dame Charité (Pas-Encore) |
 | [Le numéro 3](providence.md#le-numéro-3) | Placide, numéro 2 (Pas-Encore) |
 
-### [Le Péage](peage.md)
+#### [Le Péage](peage.md)
 
 | Quête | Qui la donne |
 |---|---|
@@ -129,7 +149,7 @@ Une case de la carte du monde fait un carreau du quadrillage. Dernier Boulon se 
 | [L'homme au poteau](peage.md#lhomme-au-poteau) | Fulbert, attaché au poteau |
 | [Les trois signatures](peage.md#les-trois-signatures) | Sidonie (devient une compagne) |
 
-### [Le bunker de la Confrérie et le Tribut](bunker.md)
+#### [Le bunker de la Confrérie et le Tribut](bunker.md)
 
 | Quête | Qui la donne |
 |---|---|
@@ -143,7 +163,7 @@ Une case de la carte du monde fait un carreau du quadrillage. Dernier Boulon se 
 | [La relique 214](bunker.md#la-relique-214) | Scribe Mélisande |
 | [La brahmine manquante](bunker.md#la-brahmine-manquante) | Onésime, doyen du Tribut |
 
-### [Le Relais des Coupe-Route](relais.md)
+#### [Le Relais des Coupe-Route](relais.md)
 
 | Quête | Qui la donne |
 |---|---|
@@ -152,7 +172,7 @@ Une case de la carte du monde fait un carreau du quadrillage. Dernier Boulon se 
 | [La troisième colonne](relais.md#la-troisième-colonne) | Carmin |
 | [Rémi, page neuf](relais.md#rémi-page-neuf) | Théobald (Tribut) |
 
-### [Neuf-Cents](neuf-cents.md)
+#### [Neuf-Cents](neuf-cents.md)
 
 | Quête | Qui la donne |
 |---|---|
@@ -162,7 +182,7 @@ Une case de la carte du monde fait un carreau du quadrillage. Dernier Boulon se 
 | [Quarante-trois lits](neuf-cents.md#quarante-trois-lits) | Dolorès, la mairesse |
 | [Le divorce](neuf-cents.md#le-divorce) | Hector et Hermine |
 
-### [Church-City](church-city.md)
+#### [Church-City](church-city.md)
 
 | Quête | Qui la donne |
 |---|---|
@@ -170,14 +190,14 @@ Une case de la carte du monde fait un carreau du quadrillage. Dernier Boulon se 
 | [Le site 7](church-city.md#le-site-7) | Vasseur (Abri 47) |
 | [Le Docteur de Blandine](church-city.md#le-docteur-de-blandine) | Blandine (devient une compagne) |
 
-### [La Kermesse](kermesse.md)
+#### [La Kermesse](kermesse.md)
 
 | Quête | Qui la donne |
 |---|---|
 | [Les quatre quarts de l'affiche](kermesse.md#les-quatre-quarts-de-laffiche) | Suzon, à Dernier Boulon |
 | [La liste de Monsieur Loyal](kermesse.md#la-liste-de-monsieur-loyal) | Monsieur Loyal, une fois dans la troupe |
 
-### [Les compagnons](compagnons.md)
+#### [Les compagnons](compagnons.md)
 
 | Quête | Qui la donne |
 |---|---|
@@ -185,3 +205,37 @@ Une case de la carte du monde fait un carreau du quadrillage. Dernier Boulon se 
 | [Le premier reçu](compagnons.md#le-premier-reçu) | Sidonie, quand elle te suit |
 | [Tac, tac, tac](compagnons.md#tac-tac-tac) | Blandine, quand elle te suit |
 | [En retard](compagnons.md#en-retard) | Classeur 9, quand il te suit |
+
+### Deuxième partie : Dépôtville
+
+Au sud, entre l'Abri 13 et l'Abri 15, dans la RNC. Pour un personnage de niveau 10 au moins ; on y va en parlant au sénateur Tibbets, dans le bureau de la présidente Tandi.
+
+#### [Dépôtville](depotville.md)
+
+| Quête | Qui la donne |
+|---|---|
+| [Le camp dans les collines](depotville.md#le-camp-dans-les-collines) | Ruth Maddox, qui commande la garnison |
+| [L'eau brune](depotville.md#leau-brune) | Walt Briggs, à la porte de la ville |
+
+#### [Une autre eau](eau-claire.md)
+
+| Quête | Qui la donne |
+|---|---|
+| [La ligne du géomètre](eau-claire.md#la-ligne-du-géomètre) | Samuel Ott, au Bureau des eaux |
+| [Ce qu'il y a derrière la grille](eau-claire.md#ce-quil-y-a-derrière-la-grille) | Hélène Darkwater, la maire |
+
+#### [La chasse aux Khans](khans.md)
+
+| Quête | Qui la donne |
+|---|---|
+| [Trois casques](khans.md#trois-casques) | Walt Briggs, puis Ruth Maddox ou la maire |
+
+#### [Le Veilleur](veilleur.md)
+
+| Quête | Qui la donne |
+|---|---|
+| [Un, le puits](veilleur.md#un-le-puits) | Caleb Stroud, menuisier à Dépôtville |
+
+---
+
+Les dessins de l'armure des Rangers de la RNC sont de **Goat_Boy11**, avec son accord ; ils ont été faits à l'origine pour **Fallout Yesterday**.
