@@ -390,10 +390,32 @@ index 55150b1..6f760bd 100644
                      objects.push_back(obj);
                  }
 diff --git a/src/sfall_opcodes.cc b/src/sfall_opcodes.cc
-index af0122d..9033680 100644
+index af0122d..8c7eaab 100644
 --- a/src/sfall_opcodes.cc
 +++ b/src/sfall_opcodes.cc
-@@ -874,6 +874,18 @@ static void opResizeArray(Program* program)
+@@ -4,6 +4,7 @@
+ 
+ #include "animation.h"
+ #include "art.h"
++#include "critter.h"
+ #include "color.h"
+ #include "combat.h"
+ #include "dbox.h"
+@@ -108,6 +109,13 @@ static void opGetPcBonusStat(Program* program)
+     programStackPushInteger(program, value);
+ }
+ 
++// get_kill_counter
++static void op_get_kill_counter(Program* program)
++{
++    int type = programStackPopInteger(program);
++    programStackPushInteger(program, killsGetByType(type));
++}
++
+ // tap_key
+ static void op_tap_key(Program* program)
+ {
+@@ -874,6 +882,18 @@ static void opResizeArray(Program* program)
      ResizeArray(arrayId, newLen);
  }
  
@@ -412,7 +434,15 @@ index af0122d..9033680 100644
  // party_member_list
  static void opPartyMemberList(Program* program)
  {
-@@ -1072,6 +1084,8 @@ void sfallOpcodesInit()
+@@ -1045,6 +1065,7 @@ void sfallOpcodesInit()
+     interpreterRegisterOpcode(0x815C, op_get_pc_base_stat);
+     interpreterRegisterOpcode(0x815D, opGetPcBonusStat);
+     interpreterRegisterOpcode(0x8162, op_tap_key);
++    interpreterRegisterOpcode(0x818C, op_get_kill_counter);
+     interpreterRegisterOpcode(0x8163, op_get_year);
+     interpreterRegisterOpcode(0x8164, op_game_loaded);
+     interpreterRegisterOpcode(0x816A, op_set_global_script_repeat);
+@@ -1072,6 +1093,8 @@ void sfallOpcodesInit()
      interpreterRegisterOpcode(0x820D, opListBegin);
      interpreterRegisterOpcode(0x820E, opListNext);
      interpreterRegisterOpcode(0x820F, opListEnd);

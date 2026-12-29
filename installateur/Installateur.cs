@@ -131,6 +131,11 @@ static class Moteur {
     if (!ListesAccordees(jeu, out pq)) { Dire("RPU scripts.lst : " + pq); if (!force) throw new Refus(T.S("This version of the Restoration Project is not the one the mod was made for (RPU 2.4.34): its script lists differ, and the game would run the wrong ones.")); }
     // le dossier data du jeu passe devant les mods : une liste de personnages trop courte y ferait planter le jeu
     string lst = Path.Combine(jeu, @"data\proto\critters\critters.lst"); if (File.Exists(lst)) { int a = Lignes(File.ReadAllBytes(lst)).Count, b = Lignes(DuMod("proto/critters/critters.lst")).Count; if (a < b) throw new Refus(T.S("Another tool left a character list that is too short in {0} ({1} lines, {2} needed). Move that file elsewhere, then try again.", @"data\proto\critters\critters.lst", a, b)); }
+    // une copie de la liste des dessins, laissee par SHELTER : nos numeros (200 a 299) y sont inscrits aussi (tools/liste_dessins.py)
+    string des = Path.Combine(jeu, @"data\art\critters\critters.lst"); if (File.Exists(des)) {
+      var u = Lignes(File.ReadAllBytes(des)); var m = Lignes(DuMod("art/critters/critters.lst")); Func<string, string> nom = x => x.Split(',')[0].Trim().ToLowerInvariant(); var nous = new HashSet<string>(m.Skip(200).Take(100).Select(nom)); nous.Add("reserv");
+      if (u.Skip(200).Take(100).Any(x => !nous.Contains(nom(x)))) throw new Refus(T.S("Another tool already uses the picture numbers 200 to 299 in {0}. Move that file elsewhere, then try again.", @"data\art\critters\critters.lst"));
+      var y = u.Take(200).Concat(Enumerable.Repeat("reserv,11,1", Math.Max(0, 200 - u.Count))).Concat(m.Skip(200).Take(100)).Concat(u.Skip(300)); Garder(jeu, des); Ecrire(des, string.Join("\r\n", y) + "\r\n"); }
     if (Directory.Exists(neuf)) Directory.Delete(neuf, true);   // le reste d'une installation interrompue : ce dossier n'est jamais qu'a nous
     Dire(T.S("Copying the mod files...")); int n = 0; var somme = new Dictionary<string, string>();
     try {

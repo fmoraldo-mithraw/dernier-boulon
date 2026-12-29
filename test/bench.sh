@@ -8,7 +8,8 @@ for q in $(pgrep -x fallout2-ce); do [ "$(readlink /proc/$q/cwd)" = "$PWD/$B" ] 
  cp deps/fallout2-ce/build/fallout2-ce $B/; for f in master critter; do ln -sfn "$(readlink -f $G/$f.dat)" $B/$f.dat; done
 [ -f $B/fallout2.cfg ] || { cp test/fallout2.cfg $B/; cp test/ddraw.ini $B/ddraw.ini; cp test/f2_res.ini $B/f2_res.ini; }
 if [ ! -d $B/base ]; then for d in rpu rpu_french rpu_enhanced_worldmap; do [ -f $G/mods/$d.dat ] && python3 tools/undat.py $G/mods/$d.dat $B/base; done; rm -f $B/base/scripts/gl_*.int; fi  # ces scripts globaux de sfall plantent Fallout 2 CE
-rm -rf $B/data/proto $B/data/maps/*.SAV; mkdir -p $B/data/SAVEGAME; cp -r $B/base/. $B/data/; cp -r $G/mods/dernier_boulon/. $B/data/; chmod -R u+w $B/data; cp $B/data/scripts/gl_*.int $B/data/ 2>/dev/null || true   # CE sous Linux perd le dossier des scripts globaux
+rm -rf $B/data/proto $B/data/maps/*.SAV; mkdir -p $B/data/SAVEGAME; cp -r $B/base/. $B/data/; cp -r $G/mods/dernier_boulon/. $B/data/; chmod -R u+w $B/data; rm -f $B/data/scripts/gl_bocabi.int; cp $B/data/scripts/gl_*.int $B/data/ 2>/dev/null || true   # la cabine (gl_bocabi) ne sert qu'avec sfall : CE n'a pas ces fonctions
+#   # CE sous Linux perd le dossier des scripts globaux
 python3 tools/mkdat.py $B/data $B/patch000.dat proto; cmp -s $G/mods/dernier_boulon/data/maps.txt $B/data/data/maps.txt && [ "$(grep -c "^lookup_name=\|map_name" $B/data/data/maps.txt)" -gt 180 ] || { echo "BANC INCOMPLET : une fabrication tournait pendant la copie ? relancer test/bench.sh"; exit 1; }   # jamais de build.sh pendant bench.sh
 # Le panneau de l'ascenseur du bunker : le fichier du Restoration Project du vrai jeu (lu seulement), plus notre section.
 mkdir -p $B/mods; R="$(dirname "$(readlink -f $G/mods/rpu.dat)")/elevators.ini"

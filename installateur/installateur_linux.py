@@ -165,6 +165,13 @@ def installer(j,force=False):
     if os.path.isfile(l):
         a=len(lignes(open(l,'rb').read())); b=len(lignes(paquet().read('proto/critters/critters.lst')))
         if a<b: raise Refus(S('Another tool left a character list that is too short in {0} ({1} lines, {2} needed). Move that file elsewhere, then try again.',l,a,b))
+    # une copie de la liste des dessins, laissee par SHELTER : nos numeros (200 a 299) y sont inscrits aussi (tools/liste_dessins.py)
+    da=ci(j,'data','art','critters','critters.lst')
+    if os.path.isfile(da):
+        x=open(da,'rb').read(); u=x.decode('latin1').replace('\r','').rstrip('\n').split('\n'); m=paquet().read('art/critters/critters.lst').decode('latin1').replace('\r','').rstrip('\n').split('\n'); ours={y.split(',')[0].lower() for y in m[200:300]}|{'reserv'}
+        if any(y.split(',')[0].lower() not in ours for y in u[200:300]): raise Refus(S('Another tool already uses the picture numbers 200 to 299 in {0}. Move that file elsewhere, then try again.',da))
+        y=('\r\n'.join(u[:200]+['reserv,11,1']*(200-len(u))+m[200:300]+u[300:])+'\r\n').encode('latin1')
+        if y!=x: garder(j,da); open(da,'wb').write(y)
     but=ci(mods,MOD); neuf=os.path.join(mods,MOD+'.nouveau')
     if os.path.isdir(neuf): shutil.rmtree(neuf)   # le reste d'une installation interrompue : ce dossier n'est jamais qu'a nous
     dire(S('Copying the mod files...')); z=paquet(); sommes={x[66:]:x[:64] for x in z.read('sommes.txt').decode('utf-8').splitlines() if len(x)>66}

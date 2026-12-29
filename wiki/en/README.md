@@ -189,6 +189,7 @@ South of the Den. Playable from the start, at any level.
 | [The Box](church-city.md#the-box) | Brother Horace and Sister Clémence |
 | [Site 7](church-city.md#site-7) | Vasseur (Vault 47) |
 | [Blandine's Doctor](church-city.md#blandines-doctor) | Blandine (becomes a companion) |
+| [Six questions](church-city.md#six-questions) | A man in a bow tie |
 
 #### [The Funfair](funfair.md)
 

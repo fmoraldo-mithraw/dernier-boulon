@@ -23,7 +23,7 @@ def beasts(e):                                  # plusieurs passages : ils march
         for q in l: cmd(f'kill {h(q[1],q[2])} {e}',wait=0.15)
     cmd('endcombat','heal'); time.sleep(.6)
 new(); cmd('give 41 900','stat 4 8','stat 5 8'); [cmd(f'sk {k} 220') for k in (7,8,11,12,13,14)]
-cmd('sets bomiskha 1','sets bocampba 3','sets bocamptu 1','sets boalertd 1','sets bostatkh 3','sets bosoif__ 1','sets boeaudep 2','sets bofoule_ 1','sets bomadpay 1')
+cmd('sets bomiskha 1','sets bocampba 3','sets bocamptu 1','sets boalertd 1','sets bostatkh 3','sets bosoif__ 1','sets boeaudep 2','sets bofoule_ 1','sets bomadpay 1','sets bokelvu_ 1')   # Keller a deja parle : il ouvrirait sa conversation pendant l'essai
 go(PO,99,94,0); time.sleep(1); shot(N+'trappe'); usex(97,91,0,S+197,wait=5); w=where(); check(w is not None and str(CC) in str(w),'la trappe descend')
 shot(N+'galerie'); print('  betes :',[(q[0],q[1],q[2]) for q in folk(0)]); beasts(0)
 for x,y,n in ((90,120,'g1'),(98,108,'g2'),(124,106,'g3'),(98,93,'g4'),(74,79,'g5')): cmd('heal'); at(x,y,0,n)
@@ -31,10 +31,10 @@ if MODE==1: usex(72,79,0,S+642); shot(N+'ivo'); P('Déboutonner'); P('Prendre la
 usex(126,78,0,S+197,wait=4); w=where(); shot(N+'vannes'); beasts(1)
 at(100,99,1,'turbine'); usex(92,74,1,S+815); shot(N+'pupitre'); P('carte de service' if MODE==1 else 'Convaincre la machine'); leave(); sfall('borobcol',1)
 usex(120,119,1,S+641); shot(N+'bram'); P('Retenir'); usex(90,87,1,S+803); shot(N+'consigne'); leave()
-usex(83,114,1,S+1019); shot(N+'rouge'); P('Tourner'); shot(N+'vapeur'); leave(); cmd('heal'); sfall('bovansq_' if False else 'bovanseq',0)
+usex(83,112,1,S+1019); shot(N+'rouge'); P('Tourner'); shot(N+'vapeur'); leave(); cmd('heal'); sfall('bovansq_' if False else 'bovanseq',0)
 meet('Tessa',1); shot(N+'tessa'); P("Qu'est-ce qui vous"); P('Vous êtes vivante'); P('Des Khans sont pass'); P('coincés en bas'); P('Comment descend-on'); P("J'ai une autre question"); P('La voie est libre'); shot(N+'tessa2'); leave(); sfall('botessav',2)
 usex(70,73,1,188); shot(N+'casier'); P('code de Tessa'); shot(N+'casier2'); leave()
-usex(72,88,1,S+1019); P('Tourner'); leave(); usex(94,114,1,S+1019); P('Tourner'); leave(); usex(83,114,1,S+1019); P('Tourner'); shot(N+'turbine2'); leave(); sfall('bovannes',1)
+usex(72,86,1,S+1019); P('Tourner'); leave(); usex(94,112,1,S+1019); P('Tourner'); leave(); usex(83,112,1,S+1019); P('Tourner'); shot(N+'turbine2'); leave(); sfall('bovannes',1)
 usex(100,104,1,S+584,wait=4); where(); shot(N+'bas'); at(78,85,2,'lits')
 cmd(f'tele {h(112,100)} 2',wait=2.5); shot(N+'reservoir'); meet('Orhan',2); shot(N+'orhan')
 if MODE==1:
@@ -46,7 +46,7 @@ if MODE==1:
     cmd('endcombat','heal'); cmd('hours 1'); time.sleep(3); sfall('bosabote',3)
 else: P('Vous saviez'); P('Le laisser finir'); P('Celui qui tousse'); shot(N+'orhan2'); leave(); sfall('bosabote',1)
 at(112,97,2,'reservoir2'); usex(106,90,2,S+835); shot(N+'futs'); P('Essuyer'); shot(N+'etiquette'); leave()
-usex(86,79,2,128); shot(N+'caisse'); P("L'ouvrir"); shot(N+'lettre'); leave()
+usex(88,79,2,128); shot(N+'caisse'); P("L'ouvrir"); shot(N+'lettre'); leave()
 at(124,114,2,'claire'); usex(126,112,2,S+1019); P('Goûter'); shot(N+'goute'); leave(); sfall('bofilcla',1)
 usex(70,102,2,S+139,wait=4); where(); usex(130,75,1,S+139,wait=4); where(); usex(68,118,0,S+139,wait=5); w=where(); check(w is not None and str(PO) in str(w),'on remonte a la Station')
 go(D2,81,90,0); check(seen('Tessa'),'Tessa est rentree en ville'); meet('Tessa',0); shot(N+'tessa_ville'); leave(); meet('Samuel Ott',0); shot(N+'ott'); P('laver le réservoir'); leave()

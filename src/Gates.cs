@@ -35,6 +35,13 @@ public static class Gates {
   {"HAMEAU",P(56,107,1,62,111,World('L',42,107))},
   {"SALTFRK",P(56,107,1,62,111,World('L',42,107))},
   {"FRERES",P(56,107,1,62,111,World('L',42,107))},
+  {"COLONNE",P(56,107,1,65,112,World('L',42,107))},
+  {"BALANCO",P(56,107,1,62,111,World('L',42,107))},
+  {"METEO9",P(56,107,1,62,111,World('L',42,107))},
+  {"DEUXPUI",P(56,107,1,62,111,World('L',42,107))},
+  {"ARRETBU",P(56,107,1,62,111,World('L',42,107))},
+  {"FOSSEPA",P(56,107,1,62,111,World('L',42,107))},
+  {"NULPART",P(92,108,1,62,111,World('L',42,107))},
   {"MOTEL",P(50,118,1,56,117,World('L',37,114))},
   {"KERMES2",P(50,118,1,55,123,World('L',37,114))}};
  public static int Car(string map){ var p=Of[map]; return Town.H(p.CX,p.CY); }

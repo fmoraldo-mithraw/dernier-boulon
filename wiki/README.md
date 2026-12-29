@@ -189,6 +189,7 @@ Au sud de la Fosse. À jouer dès le début, à tout niveau.
 | [La Cabine](church-city.md#la-cabine) | Frère Horace et Soeur Clémence |
 | [Le site 7](church-city.md#le-site-7) | Vasseur (Abri 47) |
 | [Le Docteur de Blandine](church-city.md#le-docteur-de-blandine) | Blandine (devient une compagne) |
+| [Six questions](church-city.md#six-questions) | Un homme en noeud papillon |
 
 #### [La Kermesse](kermesse.md)
 

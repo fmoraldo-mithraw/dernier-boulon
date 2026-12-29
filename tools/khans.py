@@ -55,7 +55,77 @@ def khan(P,L,nearest,woman):
         return o.tobytes()
     return paint
 
+def boss(P,L,nearest):
+    """Togoril (Fabien) : une superarmure prise a un paladin, noircie au feu. Les plaques du haut et les cuissards sont tendus de cuir rouge, les aretes frottees au bronze, une bande de peau rayee barre le torse, et deux cornes sont vissees au casque."""
+    def paint(w,h,px,r,down):
+        a=np.frombuffer(px,np.uint8).reshape(h,w); on=(a>0)&(a<229)&(L[a]>9); lum=np.where(L[a]>125,125+(L[a]-125)*.22,L[a]); rgb=P[a].astype(float); yy,xx=np.mgrid[:h,:w]      # l'eclair d'un tir blanchit l'armure : pas la peinture
+        if on.sum()<40: return px,None
+        o=a.copy(); n=noise(h,w,5); top=np.where(on.any(1))[0].min(); foot=np.where(on.any(1))[0].max(); H=max(1,foot-top); u=(yy-top)/H
+        def tint(m,c,k=1.,b=0.): c=np.array(c,float); rgb[m]=(lum[m][:,None]*k+b)*c/np.dot(c,[.30,.59,.11])
+        tint(on,(84,78,74),.56,5)                                               # noircie
+        edge=on&(lum>np.percentile(lum[on],82)); 
+        if not down:
+            cx=int(np.median(np.where(on&(u<.16))[1])); torso=on&(u>.17)&(u<.42); arm=torso&(np.abs(xx-cx)>7); leather=(arm&(u<.33))|(on&(u>.56)&(u<.74)); leather&=lum>26
+            tint(leather,(126,40,30),.78,4)
+            band=on&(u>.19)&(u<.50)&(np.abs((xx-cx)*(1 if r in(1,2,3) else -1)+(yy-top-.34*H)*.9)<2.4); st=((yy+xx)//2)%2==0; tint(band&st,(58,46,40),.60,4); tint(band&~st,(206,188,150),.72,14)
+            edge&=~band
+        else:
+            leather=on&(n>.60)&(lum>26); tint(leather,(126,40,30),.78,4)
+        tint(edge,(190,142,80),.86); worn=on&(n>.72)&(lum>40)&~edge; tint(worn,(104,64,42),.70); rouge=on&(rgb[...,0]>rgb[...,1]*2.1); rgb[rouge]*=np.minimum(1,150/np.maximum(rgb[rouge][:,0],1))[:,None]      # jamais de rouge fluorescent dans l'eclair d'un tir
+        for y,x in zip(*np.where(on)): o[y,x]=nearest(np.clip(rgb[y,x],0,255))
+        return o.tobytes(),(None if down else (cx,top))
+    return paint
+def horns(P,nearest,w,h,ox,oy,px,at,r):
+    """Deux cornes de brahmine, de part et d'autre du casque ; le cadre grandit autour du meme point du sol."""
+    m=11; a=np.zeros((h+m,w+2*m),np.uint8); a[m:,m:-m]=np.frombuffer(px,np.uint8).reshape(h,w); cx,top=at[0]+m,at[1]+m; bone=lambda v: nearest(np.array([214*v,196*v,158*v])); C={0:((-4,3),(4,3)),1:((-2,2),(3,3)),2:((-4,3),(4,3)),3:((-4,3),(4,3)),4:((-3,3),(2,2)),5:((-4,3),(4,3))}[r]
+    for k,(dx,dy) in enumerate(C):
+        g=-1 if k==0 else 1; far=(r==1 and k==0) or (r==4 and k==1)
+        for i,(x,y) in enumerate(((0,0),(1,0),(2,-1),(3,-2),(4,-3),(4,-4),(4,-5),(3,-6),(3,-7))):
+            X,Y=cx+dx+g*x,top+dy+y; v=(.60+.05*i)*(.6 if far else 1)
+            if 4<=i<7 and 0<=Y<a.shape[0] and 0<=X-g<a.shape[1] and (not far or a[Y,X-g]==0): a[Y,X-g]=bone(v*.70)
+            for t in range(3 if i<3 else 2 if i<7 else 1):
+                if 0<=Y+t<a.shape[0] and 0<=X<a.shape[1] and (not far or a[Y+t,X]==0): a[Y+t,X]=bone(v*(1 if t==0 else .62))
+    # les pointes : forgees, vissees aux epaulieres et aux coudes ; l'acier est sombre au pied et use au bout
+    iron=lambda v: nearest(np.array([150*v+14,132*v+10,108*v+6])); body=a>0; foot=np.where(body.any(1))[0].max(); H=foot-top
+    def spike(x,y,vx,vy,n):
+        for i in range(n):
+            X,Y=x+vx*i,y+vy*i; v=.30+.75*i/max(1,n-1)
+            for t in range(3 if i<n*.4 else 2 if i<n*.75 else 1):
+                q=int(round(X+(t if abs(vy)>=abs(vx) else 0))),int(round(Y+(0 if abs(vy)>=abs(vx) else t)))
+                if 0<=q[1]<a.shape[0] and 0<=q[0]<a.shape[1]: a[q[1],q[0]]=iron(v*(1 if t==0 else .60))
+    wide=r not in(1,4)
+    for g in (-1,1):
+        for k,d in enumerate((7,10,13,16) if wide else (3,6,9)):
+            x=cx+g*d
+            if not(0<=x<a.shape[1]): continue
+            col=np.where(body[top+3:top+int(.36*H),x])[0]
+            if len(col): spike(x,top+3+col[0]-1,g*(.18+.24*k),-1.,(6,8,8,6)[k]-(1 if not wide else 0))
+        for u in ((.33,.40) if wide else (.36,)):       # le coude
+            y=top+int(u*H); row=np.where(body[y])[0]; row=row[np.abs(row-cx)<24]
+            if len(row): spike((row.max()+1) if g>0 else (row.min()-1),y,g*1.,-.28,4)
+    return a.shape[1],a.shape[0],ox,oy,a.tobytes()
+
 if __name__=='__main__':
+    if sys.argv[1]=='--chef':         # python3 tools/khans.py --chef DOSSIER color.pal SORTIE NOM
+        src,palpath,out,name=sys.argv[2:6]; pal=palette(palpath); P,L,nearest=tools(pal); os.makedirs(out,exist_ok=True); b=boss(P,L,nearest); n=0
+        for f in sorted(glob.glob(os.path.join(src,'*'))):
+            m=re.match(r'hapowr(..)\.(fr.)$',re.sub(r'^art_critters_','',os.path.basename(f).lower()))
+            if not m: continue
+            anim,ext=m.groups(); hd,rot=read(f); down=anim[0]=='b'; new={}
+            if anim[0]=='r': continue            # le corps au sol : tools/gestes.py le tire de la derniere image de la chute
+            for r,(sx,sy,fr) in rot.items():
+                q=[]
+                for w,h,ox,oy,px in fr:
+                    n_=len(q); tall=h>54 and n_<2 and anim not in('bl','bi','bm'); p,at=b(w,h,px,r,down and not tall)      # il tombe : passe les deux premieres images, ni cornes ni pointes, on ne sait plus ou est la tete
+                    if at: q.append(horns(P,nearest,w,h,ox,oy,p,at,r))
+                    else: q.append((w,h,ox,oy,p))
+                new[r]=(sx,sy,q)
+            path=os.path.join(out,name+anim+'.'+ext); n+=1
+            if ext=='frm': write(path,hd,new)
+            else:                        # une seule direction par fichier : le cadre a grandi, on recrit tout
+                import struct
+                raw=open(f,'rb').read(); fr=new[int(ext[2])][2]; body=b''.join(struct.pack('>HHIhh',w,h,w*h,ox,oy)+px for w,h,ox,oy,px in fr); open(path,'wb').write(raw[:58]+struct.pack('>I',len(body))+body)
+        print('Togoril :',n,'fichiers'); sys.exit(0 if n else 1)
     src,palpath,out,claw,man,woman=sys.argv[1:7]; pal=palette(palpath); P,L,nearest=tools(pal); os.makedirs(out,exist_ok=True); n=0; z=zebra(P,L,nearest); k={'hmmetl':(man,khan(P,L,nearest,False)),'hfmetl':(woman,khan(P,L,nearest,True))}
     for f in glob.glob(os.path.join(src,'*')):
         b=re.sub(r'^art_critters_','',os.path.basename(f).lower()); m=re.match(r'(maclaw|hmmetl|hfmetl)(..)\.(fr.)$',b)

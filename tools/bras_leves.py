@@ -11,7 +11,7 @@ from collections import deque
 import numpy as np
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); T=os.environ.get('TOWN',R+'/bin/Debug/net8.0/town'); D=os.environ.get('BRAS',R+'/work/bras')
 # armure du jeu, place libre de critters.lst (131 a 135, 138, 151 : voir CLAUDE.md et src/Wear.cs), hauteur de la taille et largeur du corps
-ARMURES=(('hfcmbt','nablue',.40,.24),)   # les six autres (hfmaxx, hflthr, hfmetl .40/.24, hapowr .42/.36, hanpwr .42/.38, harobe .40/.30) attendent une place : celles qu'elles avaient sont aux compagnons du jeu (npc_armor)
+ARMURES=(('hfcmbt','nablue',.40,.24),('hfmaxx','blvaul',.40,.24),('hflthr','blleat',.40,.24),('hfmetl','blmeta',.40,.24),('hapowr','blpowr',.42,.36),('hanpwr','bladvp',.42,.38),('harobe','blrobe',.40,.30))   # places : 26, et 200 a 205 (Slots dans src/Depths.cs)
 FINS=['frm']+['fr%d'%i for i in range(6)]
 def extraire():
     os.makedirs(D,exist_ok=True); l=['art/critters/%s%s%s.%s'%(a,x,y,e) for a in [z[0] for z in ARMURES]+['mamtnt','nfbrlp'] for x in 'abcdefghijklmr' for y in string.ascii_lowercase for e in FINS]+['color.pal']

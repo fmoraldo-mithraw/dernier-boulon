@@ -7,6 +7,7 @@ if [ -d work/installe ] && [ -d "$M/dernier_boulon/maps" ]; then n=$(./bin/Debug
 # Le dossier data du jeu passe devant les mods : SHELTER y ecrit ce que sa communaute ajoute. Ce qui masque un fichier du mod est signale (et rien n'est touche).
 (cd "$GAME/data" && find . -type f ! -path './[Ss][Aa][Vv][Ee]*' ! -path './[Mm][Aa][Pp][Ss]/*' -printf '%P\n' | while read -r f; do g=$(echo "$f" | tr 'A-Z' 'a-z'); [ -f "$OLDPWD/work/game/mods/dernier_boulon/$g" ] && echo "ATTENTION : data/$f passe devant le fichier du mod"; done) || true
 L="$GAME/data/proto/critters/critters.lst"; [ -f "$L" ] && { n=$(grep -c . work/game/mods/dernier_boulon/proto/critters/critters.lst); [ "$(grep -c . "$L")" -ge "$n" ] || { echo "ARRET : $L a moins de $n personnages, le jeu planterait."; exit 3; }; }
+python3 tools/liste_dessins.py "$GAME/data/art/critters/critters.lst" work/game/mods/dernier_boulon/art/critters/critters.lst "$GAME/_anciens_mods" || exit 3
 [ -d "$M/dernier_boulon" ] && { mkdir -p "$GAME/_anciens_mods"; mv "$M/dernier_boulon" "$GAME/_anciens_mods/dernier_boulon_$(date +%Y%m%d_%H%M%S)"; }
 cp -r work/game/mods/dernier_boulon "$M/"; grep -q '^dernier_boulon' "$M/mods_order.txt" || printf '\r\ndernier_boulon\r\n' >> "$M/mods_order.txt"
 rm -rf work/installe; mkdir -p work/installe; cp work/game/mods/dernier_boulon/maps/*.[mM][aA][pP] work/installe/; printf '%s' "$GAME" > work/installe/jeu.txt   # la reference pour les prochaines retouches

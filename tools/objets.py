@@ -100,7 +100,29 @@ def casque(p):
     r.append((barre(s,(.60,.02,.05),(.52,-.44,.10),.05),(70,54,38),.1)); r.append((oeuf(s,(.76,.12,-.05),(.09,.20,.20)),A,.35))                                         # la sangle, et la charniere du casque
     col=np.maximum(np.abs(np.hypot(p[...,0],p[...,2]+.02)-(.74+.16*np.clip(-p[...,1]-.6,0,1)))-.055,np.abs(p[...,1]+.86)-.20-.10*np.abs(p[...,0])); col=np.maximum(col,-(boule(p*L(1,1.,1),(0,-.62,1.02),.40))); r.append((col*.8,C,.12)); r.append((np.maximum(np.abs(p[...,1]+1.06)-.07,np.hypot(p[...,0],p[...,2])-.86),(66,46,30),.08))
     return r
-LISTE=[('boranger',casque,dict(taille=78,vue=(-7,17),ech=1.24,sale=.60,haut=1.0)),('bodouill',douilles,dict(taille=74,vue=(-42,-20),ech=1.35,sale=.45)),('boneuvi',neuvieme,dict(taille=60,vue=(-30,-20),ech=1.05,sale=.15)),('bohecate',hecate,dict(taille=196,vue=(-13,24),ech=1.42,sale=.22,haut=.44,fin=3)),('boenvelo',enveloppe,dict(taille=58,vue=(-52,-24),ech=1.15,sale=.12)),('bodoigt',doigt,dict(taille=56,vue=(-34,-30),ech=1.2,sale=.15)),('bobocal',bocal,dict(taille=60,vue=(-14,-20),ech=1.0,sale=.08)),('bopiece',piece,dict(taille=44,vue=(-52,-20),ech=1.0)),('bocasser',casserole,dict(taille=62,vue=(-34,-28),ech=1.62)),('bogrille',grille_pain,dict(taille=60,vue=(-26,-34),ech=1.35,sale=.25)),('botampon',tampon,dict(taille=50,vue=(-16,-20),ech=1.12)),('bojoint',joint,dict(taille=54,vue=(-48,-20),ech=1.05,sale=.45)),('bobouton',bouton,dict(taille=44,vue=(-56,-18),ech=1.05)),('boreveil',reveil,dict(taille=60,vue=(12,-28),ech=1.18,sale=.3))]
+def sonique(p0):
+    """Le tournevis du Docteur, d'apres des photos de la replique : la griffe d'acier ouverte sur deux billes vertes, la cage de cuivre et d'argent, la bague, la poignee de cuir noir, le manche d'ivoire jauni, le pommeau de cuivre."""
+    p=rot(p0,'z',52); A,C,N,I=(184,188,192),(176,104,58),(38,36,40),(214,186,112); V=(28,150,104)
+    r=[(boule(p,(0,1.20,.0),.115),V,1.),(boule(p,(0,1.04,0),.10),V,.9),(barre(p,(0,.62,0),(0,1.0,0),.045),(150,154,158),.9)]
+    for k in range(4):
+        q=rot(p,'y',90*k+45); r+=[(barre(q,(.13,.52,0),(.30,.84,0),.040),A,.9),(barre(q,(.30,.84,0),(.25,1.12,0),.034),A,.9),(barre(q,(.25,1.12,0),(.36,1.20,0),.026),A,.8)]
+    r+=[(cyl(p-L(0,.50,0),.165,.050,.02),A,.9),(cyl(p-L(0,.20,0),.105,.28,.02),(26,70,54),.7)]
+    for k in range(3): q=rot(p,'y',120*k+20); r+=[(box(q-L(.140,.20,0),(.030,.27,.075),.015),C,.7),(box(rot(p,'y',120*k+80)-L(.146,.22,0),(.026,.24,.060),.012),A,.85)]
+    r+=[(cyl(p-L(0,-.10,0),.20,.045,.02),C,.85),(tore(p-L(0,-.17,0),.155,.035),C,.8)]
+    h=np.clip((p[...,1]+.62)/.42,0,1); r.append(((np.maximum(np.hypot(p[...,0],p[...,2])-(.135+.065*np.sin(h*np.pi)+.006*np.sin(p[...,1]*70)),np.abs(p[...,1]+.41)-.22))*.8,N,.18))
+    r+=[(cyl(p-L(0,-.66,0),.165,.035,.02),C,.85),(cone(p-L(0,-.94,0),.105,.140,.25,.02),I,.45),(cyl(p-L(0,-1.22,0),.150,.030,.02),C,.85),(tore(p-L(0,-1.29,0),.105,.050),C,.8),(boule(p*L(1,1.3,1),(0,-1.38*1.3,0),.125),C,.85)]
+    return r
+def clef(p):
+    """La cle de la cabine : une cle de porte ordinaire, trop usee pour son age, au bout d'un cordon."""
+    A=(176,172,160); r=[(np.maximum(np.abs(np.hypot(p[...,0]*.92,p[...,1]-.62)-.30)-.115,np.abs(p[...,2])-.055),A,.8),(box(p-L(0,-.22,0),(.085,.62,.050),.02),A,.8),(box(p-L(0,.24,0),(.15,.06,.062),.02),A,.7)]
+    for y,w in ((-.80,.17),(-.62,.11),(-.46,.19),(-.30,.10)): r.append((box(p-L(.085+w/2,y,0),(w/2+.03,.055,.042),.012),A,.75))
+    t=np.arctan2(p[...,1]-.98,p[...,0]); r.append((np.hypot(np.hypot(p[...,0]*.55,p[...,1]-1.02)-.26,p[...,2]-.05*np.sin(t*2))-.036,(112,40,40),.1)); return r
+def cinqminutes(p):
+    """La boite des cinq minutes : un petit coffret bleu, ferme par une ficelle, avec une etiquette."""
+    B,F,E=(52,82,128),(158,124,74),(208,198,166); c=box(p,(.72,.44,.52),.05); lid=box(p-L(0,.34,0),(.76,.12,.56),.04); r=[(np.maximum(c,-(np.abs(p[...,1]-.22)-.012)),B,.25),(lid,(60,92,140),.3)]
+    r+=[(np.maximum(box(p,(.79,.49,.59),.05),np.abs(p[...,0]+.05+.03*p[...,1])-.032),F,.1),(np.maximum(box(p,(.79,.49,.59),.05),np.abs(p[...,2]-.04)-.032),F,.1),(tore(rot(p-L(-.16,.52,.10),'z',22),.11,.032),F,.1),(tore(rot(p-L(.08,.52,-.02),'z',-22),.11,.032),F,.1)]
+    r.append((box(rot(p-L(.34,-.06,.575),'z',-9),(.23,.13,.010),.004),E,.05)); return r
+LISTE=[('boranger',casque,dict(taille=78,vue=(-7,17),ech=1.24,sale=.60,haut=1.0)),('bodouill',douilles,dict(taille=74,vue=(-42,-20),ech=1.35,sale=.45)),('boneuvi',neuvieme,dict(taille=60,vue=(-30,-20),ech=1.05,sale=.15)),('bohecate',hecate,dict(taille=196,vue=(-13,24),ech=1.42,sale=.22,haut=.44,fin=3)),('boenvelo',enveloppe,dict(taille=58,vue=(-52,-24),ech=1.15,sale=.12)),('bodoigt',doigt,dict(taille=56,vue=(-34,-30),ech=1.2,sale=.15)),('bobocal',bocal,dict(taille=60,vue=(-14,-20),ech=1.0,sale=.08)),('bopiece',piece,dict(taille=44,vue=(-52,-20),ech=1.0)),('bocasser',casserole,dict(taille=62,vue=(-34,-28),ech=1.62)),('bogrille',grille_pain,dict(taille=60,vue=(-26,-34),ech=1.35,sale=.25)),('botampon',tampon,dict(taille=50,vue=(-16,-20),ech=1.12)),('bojoint',joint,dict(taille=54,vue=(-48,-20),ech=1.05,sale=.45)),('bobouton',bouton,dict(taille=44,vue=(-56,-18),ech=1.05)),('boreveil',reveil,dict(taille=60,vue=(12,-28),ech=1.18,sale=.3)),('bosoniqu',sonique,dict(taille=120,vue=(-14,24),ech=1.52,sale=.18,haut=1.0,fin=3)),('boclef',clef,dict(taille=56,vue=(-18,-26),ech=1.32,sale=.45)),('bocinqmi',cinqminutes,dict(taille=62,vue=(-30,-32),ech=1.12,sale=.40))]
 if __name__=='__main__':
     im=[(n,rendu(n,f,**k)) for n,f,k in LISTE if len(sys.argv)<4 or n in sys.argv[3:]]
     if len(sys.argv)>2:

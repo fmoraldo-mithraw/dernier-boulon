@@ -3,10 +3,9 @@ using System; using System.Linq; using System.Text; using System.Collections.Gen
 /// The robobrain wears nothing: the game has no such drawing.
 static class Wear{
  static readonly (string art,int[] pids)[] kinds={ ("hfmaxx",new[]{74,265}), ("hflthr",new[]{1,379}), ("hfmetl",new[]{2,240,380}), ("hfcmbt",new[]{17,239,381}), ("hapowr",new[]{3,232}), ("hanpwr",new[]{348,349}), ("harobe",new[]{113,524}) };
- /// The combat armor with a run of her own for Blandine, arms in the air (Fabien): drawn at every build by tools/bras_leves.py. Seven armors had theirs, in places of the list that turned out to be those of the
- /// companions of the game (see Slots): one place that runs was left. In the others she runs as everybody does.
- static readonly Dictionary<string,(string name,int slot)> raised=new(){ ["hfcmbt"]=("nablue",26) };
- public static void Check(){ foreach(var r in raised.Values) Slots.Check(r.name,r.slot); }
+ /// The seven armors with a run of her own for Blandine, arms in the air (Fabien): drawn at every build by tools/bras_leves.py. Six are in our own block at the end of the list (Slots.Grow).
+ static readonly Dictionary<string,(string name,int slot)> raised=new(){ ["hfcmbt"]=("nablue",26), ["hfmaxx"]=("blvaul",Slots.Of("blvaul")), ["hflthr"]=("blleat",Slots.Of("blleat")), ["hfmetl"]=("blmeta",Slots.Of("blmeta")), ["hapowr"]=("blpowr",Slots.Of("blpowr")), ["hanpwr"]=("bladvp",Slots.Of("bladvp")), ["harobe"]=("blrobe",Slots.Of("blrobe")) };
+ public static void Check(){ foreach(var r in raised.Values.Where(r=>r.slot<Slots.First)) Slots.Check(r.name,r.slot); }
  /// Their own clothes, and what they can hold in them: 1 knife, 2 club, 3 sledge, 4 spear, 5 pistol, 6 submachine gun, 7 rifle, 8 big gun, 9 minigun, 10 rocket launcher.
  static readonly Dictionary<string,(string art,int[] hands)> own=new(StringComparer.OrdinalIgnoreCase){ ["BOIRIS"]=(Suits.Woman,null), ["BOSIDON"]=("hflthr",null), ["BOBLAND"]=("nfbrlp",new[]{0,5,7}) };
  public static string Script(string name,string ssl){ if(!own.TryGetValue(name,out var me)) return ssl; ssl=ssl.Replace("\r",""); const string at="procedure critter_p_proc begin\n"; int i=ssl.IndexOf(at); if(i<0) throw new Exception("Wear: "+name);

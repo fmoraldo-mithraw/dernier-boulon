@@ -42,7 +42,7 @@ public static partial class Quarters{
   GrateIn=t.S(584,104,86,0,false); { var o=Pictured(t,1019,102,89,Drawn.Clean,false); o.Flags=(o.Flags|0x8|0x8000)&~0xF4000; } Many(t,true,(281,107,86),(281,101,85),(280,99,88)); Many(t,false,(278,106,89),(279,98,91),(278,104,92));
   m.GlobalVars.Clear(); m.GlobalVars.AddRange(new int[8]); m.EnteringTile=H(83,94); m.EnteringElevation=0; return t; }
  /// Everything the scripts of the second story must know about its caves (where a beast can stand, where a ladder is) is known before they are written.
- public static Town SQuarry,SCavern,SSpring; public static void SoifMaps(){ SQuarry=Quarry(); SCavern=Cavern(); SSpring=Springs(); HuntMaps(); WatchMaps(); }
+ public static Town SQuarry,SCavern,SSpring; public static void SoifMaps(){ SQuarry=Quarry(); SCavern=Cavern(); SSpring=Springs(); HuntMaps(); WatchMaps(); DoctorMaps(); }
  public static void LookCamp(){ if(!T.Vfs.UseMod(Make.Mod)) throw new Exception("mod"); Drawn.Draw(); T.Open(); if(!T.Vfs.UseMod(Make.Mod)) throw new Exception("mod"); Prog.Learn(); var t=KhanCamp(); Grid.Shot(t.M,0,"shots/ck.png",1900,1300,H(100,102),1f,true,10); }
  public static void LookDungeons(){ if(!T.Vfs.UseMod(Make.Mod)) throw new Exception("mod"); Drawn.Draw(); T.Open(); if(!T.Vfs.UseMod(Make.Mod)) throw new Exception("mod"); Prog.Learn(); TownBuild.Street=Prog.Kit.Streets.Kinds().FirstOrDefault(k=>Prog.Kit.Streets.Best(k,0).Worn); var q=Quarry(); var c=Cavern(); var rv=Ravine(); T.Shot(rv.M,0,"shots/rv.png",1900,1300,H(100,102),1f,true); var sp=Springs(); T.Shot(sp.M,0,"shots/w1.png",1900,1300,H(100,104),1f,true);
   foreach(var l in q.Log.Concat(c.Log).Where(l=>l.Contains("False"))) Console.WriteLine(l);

@@ -11,6 +11,7 @@ To the east. Rosalie, in the Rivets, talks about it. A church, ten faithful, and
 - [The Box](#the-box)
 - [Site 7](#site-7)
 - [Blandine's Doctor](#blandines-doctor)
+- [Six questions](#six-questions)
 
 ## The Box
 
@@ -102,5 +103,31 @@ To the east. Rosalie, in the Rivets, talks about it. A church, ten faithful, and
 | Blandine, ready to go : [Explain to her how a box can be bigger on the inside.] | Church-City +5 |
 
 💡 She is good at science and energy weapons, and carries a plasma pistol.
+
+[Back to top](#church-city)
+
+## Six questions
+
+> **
+
+**Who gives it:** A man in a bow tie.
+
+<table>
+<tr><td width="250" valign="top"><img src="../images/BODOCTE.jpg" width="230" alt="A man in a bow tie"><br><sub>A man in a bow tie</sub><br></td><td valign="top"><b>1.</b> Take a close look at the blue box, then come back another day with at least 400 karma. He isn't always there: the more Luck you have, the more likely you are to meet him. He's hungry, and he's picky: “I've also got breaded gecko. In fingers.”, then “Ask the first question.”</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BODOCTE.jpg" width="230" alt="A man in a bow tie"><br><sub>A man in a bow tie</sub><br></td><td valign="top"><b>2.</b> <b>The Columns, at night.</b> Take the key from the altar and bring it back. The angels move as soon as you turn your back: face them, walk backward, or stand so that two of them look at each other. In daytime nothing happens.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BODOCTE.jpg" width="230" alt="A man in a bow tie"><br><sub>A man in a bow tie</sub><br></td><td valign="top"><b>3.</b> <b>The Swing.</b> Five questions. Tell the truth, even when it's ugly. If he closes his notebook, come back the next day.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOSILEN.jpg" width="230" alt="Somebody"><br><sub>Somebody</sub><br><img src="../images/BOANTEN.jpg" width="230" alt="The weather console"><br><sub>The weather console</sub><br></td><td valign="top"><b>4.</b> <b>The Weather Station.</b> Somebody is there, and you forget it the moment you turn around. Read your own notes, take the tape recorder from the locker and make it talk: “I want you to leave.” Then play the tape at the console, and “[Turn around.]”</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOMARSH.jpg" width="230" alt="Hank Marsh"><br><sub>Hank Marsh</sub><br><img src="../images/BOIDAPE.jpg" width="230" alt="Ida Pell"><br><sub>Ida Pell</sub><br></td><td valign="top"><b>5.</b> <b>Twin Wells.</b> Nobody may die, and you have ten hours. The water is the same on both sides: look at both wells, treat both children, then talk to Hank and Ida. Use a weapon even once and it's over, and he won't be back for a month.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOACHET.jpg" width="230" alt="A polite gentleman"><br><sub>A polite gentleman</sub><br></td><td valign="top"><b>6.</b> <b>The bus stop.</b> Keep his box for two weeks. A very polite gentleman will want to buy it, for more and more money. Don't sell it, don't open it.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BORUDGE.jpg" width="230" alt="Rudge"><br><sub>Rudge</sub><br><img src="../images/BOMACHI.jpg" width="230" alt="The last of her series"><br><sub>The last of her series</sub><br></td><td valign="top"><b>7.</b> <b>The Betting Pit.</b> He gives you an order. Go and talk to her first: pay Rudge, or get in some other way, and read her logs. Then disobey: “She disobeyed, in 2077. She refused to fire.”</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BODOCTE.jpg" width="230" alt="A man in a bow tie"><br><sub>A man in a bow tie</sub><br></td><td valign="top"><b>8.</b> Meet him again in front of the box: “So, about that key?”</td></tr>
+</table>
+
+| How to finish | What you get |
+|---|---|
+| All six questions without a fault | the key to the box and the sonic screwdriver, 4000 XP, karma +50 |
+| With a fault (a death, the box sold or opened, the order obeyed) | the key only, 2000 XP |
+
+💡 The box then takes the place of the car: touch it, the world map opens, and every click takes you there at once, with no encounter and no day lost. The screwdriver adds 40% to Lockpick, Repair and Science while you hold it. Take good care of it: he said he'd be back. This quest has no line in the Pip-Boy.
 
 [Back to top](#church-city)

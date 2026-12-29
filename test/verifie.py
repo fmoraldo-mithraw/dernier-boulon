@@ -3,7 +3,7 @@
 Usage : python3 test/verifie.py [nombre de parties]      (rien n'est ecrit ; code de sortie 1 s'il y a une erreur)"""
 import re,glob,random,sys,os,collections
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
-SRC=''.join(open(f,encoding='utf-8').read() for f in ('src/Dsl.cs','src/Arc.cs','src/Make.cs','src/Content.cs','src/Quests.cs','src/Depths.cs','src/Echo.cs'))
+SRC=''.join(open(f,encoding='utf-8').read() for f in ('src/Dsl.cs','src/Arc.cs','src/Make.cs','src/Content.cs','src/Quests.cs','src/Depths.cs','src/Echo.cs','src/Doctor.cs'))
 def suites(raw):   # comme Dsl.Suites : "% phrase" donne le noeud "suite", ou menent les retours en cours de conversation
     o=[]; a=0
     while a<len(raw):
@@ -29,7 +29,7 @@ def suites(raw):   # comme Dsl.Suites : "% phrase" donne le noeud "suite", ou me
     return o
 G={k:int(v) for k,v in re.findall(r'\["([A-Z]+)"\]=(\d+)',open('src/Dsl.cs',encoding='utf-8').read())}; INV={v:k for k,v in G.items()}
 ITEMS=set(re.findall(r'^\s*Item\("([A-Z]+)"',open('src/Arc.cs',encoding='utf-8').read(),re.M))|{'IRISPID','SIDOPID','CLASPID','BLANPID'}
-AREAS={'A_DB':61,'A_AB':62,'A_BE':63,'A_VV':64,'A_PR':65,'A_PE':66,'A_BK':67,'A_NC':68,'A_RL':69,'A_AV':70,'A_EG':71,'A_KE':72,'A_PA':73,'A_PB':74,'A_PC':75,'A_DP':99,'A_CK':97,'A_CA':101,'A_SO':102,'A_GU':103,'A_DH':104,'A_KA':105,'A_KB':106,'A_KC':107,'A_VA':108,'A_VB':109,'A_VC':110,'A_PO':98,'A_GU':97,'A_SO':96,'A_FE':95,'A_CO':94,'A_VI':93}
+AREAS={'A_DB':61,'A_AB':62,'A_BE':63,'A_VV':64,'A_PR':65,'A_PE':66,'A_BK':67,'A_NC':68,'A_RL':69,'A_AV':70,'A_EG':71,'A_KE':72,'A_PA':73,'A_PB':74,'A_PC':75,'A_DP':99,'A_CK':97,'A_CA':101,'A_SO':102,'A_GU':103,'A_DH':104,'A_KA':105,'A_KB':106,'A_KC':107,'A_VA':108,'A_VB':109,'A_VC':110,'A_XA':111,'A_XB':112,'A_XC':113,'A_XD':114,'A_XE':115,'A_XF':116,'A_PO':98,'A_GU':97,'A_SO':96,'A_FE':95,'A_CO':94,'A_VI':93}
 errors=[]; warns=[]
 def err(f,n,t): errors.append(f'{f}:{n}: {t}')
 def warn(f,n,t): warns.append(f'{f}:{n}: {t}')
@@ -59,7 +59,7 @@ def words(f,n,body,tests):
     out=[w.strip() for w in body.split(';') if w.strip()]
     for w in out:
         known(f,n,w); a=w.split(' ')
-        ok=is_cond(w) or SETQ.match(w) or SET.match(w) or re.match(r'^x\$[A-Z]+:=today$',w) or re.match(r'^\$SF[A-Z]+\+\d+$',w) or w in WORDS or a[0] in('msg','iq','voyage','bande','eau','etage','tue','meche','blesse','recule','souffle') or (a[0]=='rep' and len(a)==3) or (a[0]=='treve' and len(a)==2) or (a[0]=='hurt' and len(a)==2) or (a[0] in('xp','caps','karma','mark','go','barter') and len(a)==2) or (a[0] in('give','take','once') and len(a)==3) or (a[0]=='area' and a[1][0]=='$')
+        ok=is_cond(w) or SETQ.match(w) or SET.match(w) or re.match(r'^x\$[A-Z]+:=today$',w) or re.match(r'^\$SF[A-Z]+\+\d+$',w) or w in WORDS or a[0] in('msg','iq','voyage','bande','eau','etage','tue','meche','blesse','recule','souffle','docteur') or (a[0]=='rep' and len(a)==3) or (a[0]=='treve' and len(a)==2) or (a[0]=='hurt' and len(a)==2) or (a[0] in('xp','caps','karma','mark','go','barter') and len(a)==2) or (a[0] in('give','take','once') and len(a)==3) or (a[0]=='area' and a[1][0]=='$')
         if not ok: err(f,n,'incompris : '+w)
         if tests and not is_cond(w) and a[0]!='iq': err(f,n,'effet dans une condition : '+w)
     return out
@@ -245,7 +245,7 @@ for m in re.finditer(r'd\.(?:N|Line|R|Roll)\("[^"]*","((?:[^"\\]|\\.)*)"',open('
     if m.group(1).replace('\\"','"') not in TR: err('Content.cs',0,'pas d\'anglais : '+m.group(1)[:70])
 # ---- parties au hasard
 OPS={'>=':lambda a,b:a>=b,'<=':lambda a,b:a<=b,'=':lambda a,b:a==b,'!=':lambda a,b:a!=b,'<':lambda a,b:a<b,'>':lambda a,b:a>b}
-MAPS={'M_VI':214,'M_DB':170,'M_AB':171,'M_BE':172,'M_VV':173,'M_PR':174,'M_PE':175,'M_RI':176,'M_ZE':177,'M_PA':178,'M_BK':179,'M_NC':180,'M_RL':181,'M_AV':182,'M_EG':183,'M_ST':184,'M_F1':185,'M_F2':186,'M_FA':185,'M_FB':186,'M_F3':191,'M_FC':191,'M_KE':187}; HERE={61:170,62:171,63:172,64:173,65:174,66:175,67:179,68:180,69:181,70:182,71:183}
+MAPS={'M_VI':214,'M_DB':170,'M_AB':171,'M_BE':172,'M_VV':173,'M_PR':174,'M_PE':175,'M_RI':176,'M_ZE':177,'M_PA':178,'M_BK':179,'M_NC':180,'M_RL':181,'M_AV':182,'M_EG':183,'M_ST':184,'M_F1':185,'M_F2':186,'M_FA':185,'M_FB':186,'M_F3':191,'M_FC':191,'M_KE':187,**{'M_X'+c:229+i for i,c in enumerate('ABCDEFG')}}; HERE={61:170,62:171,63:172,64:173,65:174,66:175,67:179,68:180,69:181,70:182,71:183,**{111+i:229+i for i in range(6)}}
 def evalx(st,w):
     w=re.sub(r'\$(M_[A-Z0-9]+)',lambda m:str(MAPS[m.group(1)]),w).replace('cur_map_index',str(HERE.get(st['area'],0))).replace('elevation(dude_obj)','0').replace('elevation(self_obj)','0')
     e=re.sub(r'\$(SF[A-Z]+)',lambda m:str(st.get('$'+m.group(1),0)),w[1:]); e=re.sub(r'\$([A-Z]+)',lambda m:str(G[m.group(1)]),e)
@@ -255,6 +255,7 @@ def evalx(st,w):
     e=re.sub(r'party_member_obj\(\d+\)','0',e).replace('critter_inven_obj(dude_obj, 0)',str(st['armor'])).replace('elevation(self_obj)','0').replace('bwand','&')
     e=re.sub(r'&([A-Z]+)',lambda m:str(st.get('$SF'+m.group(1),0)),e)
     e=re.sub(r'has_skill\(dude_obj, \d+\)',str(st.get('skill',60)),e); e=re.sub(r'get_pc_stat\(1\)',str(st.get('niveau',10)),e)
+    e=e.replace('get_kill_counter(0)',str(st.get('morts',st['day']*7%31))).replace('get_kill_counter(1)','0').replace('get_kill_counter(2)','0'); e=re.sub(r'get_sfall_global_int\("(\w+)"\)',lambda m:str(st.get('sf'+m.group(1),0)),e); e=re.sub(r'get_critter_stat\(dude_obj, \d+\)',str(st.get('stat',6)),e); e=re.sub(r'obj_is_carrying_obj_pid\(dude_obj, (\d+)\)',lambda m:str(st.get('i'+m.group(1),0)),e)
     e=re.sub(r'map_var\((\d+)\)',lambda m:str(st.get('m'+m.group(1),0)),e)
     e=e.replace('game_time_hour >= 2100 or game_time_hour < 500',str(st['day']%2==1)).replace('game_time_hour < 2100 and game_time_hour >= 500',str(st['day']%2==0))
     e=e.replace('game_time_hour',str(2200 if st['day']%2 else 1000))
@@ -280,11 +281,15 @@ for p in npcs.values():
 ALL=''.join(open(f,encoding='utf-8').read() for f in glob.glob('content/[0-9]*.txt'))
 for v in sorted({x for x in re.findall(r'&([A-Z]+)(?= ?[=!<>])',ALL)}):
     if re.match(r'(BAN|REP)[A-Z]{2}$|EC[A-Z]{4}$|FOND[AC]$',v): continue   # posees par gl_boulon (src/Fame.cs), ou par les cartes (src/Echo.cs)
-    if v not in("BROUIL","CADVU","CLARAN","BLASOI","RASPOA","RASPOB","RASPOC","GINMOR","MARMOR","CARMOR","GUIMOR","SABRAD","MAJPIP","VISVTE","GOUVER","LEVENT","EBOULA") and not re.search(r'&%s(:=|\+|[=!<]+-?\d+\?)'%v,ALL) and not re.search(r'(Key|Knows)\("%s"\)|set_sfall_global\(""bo%s_*""'%(v,v.lower()),SRC): err('content',0,'variable lue mais jamais posee : &'+v)
+    if v not in("BROUIL","CADVU","CLARAN","BLASOI","RASPOA","RASPOB","RASPOC","GINMOR","MARMOR","CARMOR","GUIMOR","SABRAD","MAJPIP","VISVTE","GOUVER","LEVENT","EBOULA") and not re.search(r'&%s(:=|\+|[=!<]+-?\d+\?)'%v,ALL) and not re.search(r'(Key|Knows)\("%s"\)|\bSet\("%s"|set_sfall_global\(""bo%s_*""'%(v,v,v.lower()),SRC): err('content',0,'variable lue mais jamais posee : &'+v)
 WIDE={}; gain=collections.defaultdict(collections.Counter); states=collections.defaultdict(set)
 def effect(st,w,who,key,got):
     a=w.split(' ')
     if w=='met': st['l0'+who]=1
+    elif w=='docteur maitre': st['$SFMAITRE']=1
+    elif w=='docteur salue': st['sfbodocsal']=1
+    elif w=='docteur menti': st['sfbodocmen']=st['day']+1
+    elif w=='docteur puni': st['$SFDOCPUN']=st['day']+30
     elif a[0]=='once':
         if not st.get('$ONCE',0)>>int(a[1])&1: got[('xp',)+key]+=1
         st['$ONCE']=st.get('$ONCE',0)|1<<int(a[1])
@@ -383,7 +388,22 @@ def world(st):
         elif g(v)>1 and st['day']>=g(v) and w: st[v]=1
 # morts, partis ou caches selon l'histoire : on ne leur parle plus
 def with_you(p,st): return p.name=='BOIRIS' and st.get('party') or p.kind=='mate' and st.get('p'+p.name)
+DOCWHO={'BOSILEN':4,'BOANTEN':4,'BOMARSH':5,'BOIDAPE':5,'BOLOUMA':5,'BOTEDPE':5,'BOPUIMA':5,'BOPUIPE':5,'BORUDGE':7,'BOMACHI':7}; DOCAREA={1:71,8:71,2:111,3:112,4:113,5:114,6:115,7:116}   # la quete du Docteur (src/Doctor.cs) : qui est ou, et ce que les scripts posent sans dialogue
+def docteur(p,st):
+    q=st.get('$SFDOCQUE',0)
+    if q==0 and random.random()<.02: st['$SFDOCQUE']=q=1
+    if q==2 and random.random()<.1: st['$SFDOCANG']=2
+    if q==4 and random.random()<.1: st['$SFDOCNOT']=random.randint(0,6); st['$SFDOCMAG']=1
+    if q==5 and st.get('$SFPAIXMA',0)>=1 and st.get('$SFPAIXPE',0)>=1 and st.get('$SFDEUXET',0)==0: st['$SFDEUXET']=random.choice((2,2,3))
+    if p.name=='BODOCTE':
+        if q not in DOCAREA or (q==8 and st['day']%7==3): return True
+        st['docarea']=DOCAREA[q]; return False
+    if p.name=='BOMAITR': st['docarea']=61; return q!=9 or st.get('$SFMAITRE',0)>=1
+    if p.name in DOCWHO: st['docarea']=DOCAREA[DOCWHO[p.name]]; return q!=DOCWHO[p.name]
+    if p.name=='BOACHET': st['docarea']=61; return st.get('$SFDOCBOI',0)!=1 or st.get('$SFACHMOR',0)==1
+    return False
 def absent(p,st):
+    if p.file.startswith('74_'): return docteur(p,st)
     g=lambda k:st.get(k,0); P=g('$PROG'); dead=g('$SFRELAIS') in(6,7) or g('$SFRELAIS')>=10
     if p.kind=='vault': return P in(14,19) or g('$BOS') in(3,8) or p.name=='BOVASSE' and P==16 or p.name=='BOBRAND' and g('m4')>=1
     if p.kind=='fort': return dead
@@ -408,6 +428,7 @@ def play(seed,steps=400):
         if p.kind in('vault','iris','none') and p.name not in('BOINTER','BOMANNE') and st.get('$PORTE',0)<2: continue
         if p.name in GONE and st.get(GONE[p.name][0],0) in GONE[p.name][1]: continue
         st['area']=random.choice((61,61,62,63,64,65,66,67,68,69,70,71)) if with_you(p,st) else WHERE.get(p.kind,random.choice((61,63,64,65,66,68)))
+        if p.file.startswith('74_'): st['area']=st['docarea']
         if with_you(p,st): cur='suit'
         else: cur=next((n for cs,n,l in p.starts if all(cond(st,c,p.name) for c in cs)),None)
         for depth in range(15):

@@ -316,7 +316,7 @@ public static partial class Quarters {
   foreach(var (x,y) in new[]{(123,86),(77,86),(77,112),(123,112),(100,112)}) Gap(x,y); t.Door(100,86);
   WorksWays.Add(t.S(139,130,75)); WorksWays.Add(WorksDown=t.S(584,100,104,0,false));
   t.S(1965,98,96); Many(t,true,(904,78,92),(904,88,92),(904,110,92),(904,120,92),(1172,130,96),(1190,130,106),(1171,72,102),(1174,84,106),(1175,116,106),(656,108,104)); Water((92,102,0),(108,99,1),(76,106,1),(122,102,1),(76,120,1),(100,120,1));
-  ValveP=Pictured(t,1019,72,88,Drawn.Purge); ValveF=Pictured(t,1019,94,114,Drawn.Feed); ValveR=Pictured(t,1019,83,114,Drawn.Press); foreach(var v in new[]{ValveP,ValveF,ValveR}) Stand(v);   // against the walls one sees, not behind those in front (tools/vannes.py)
+  ValveP=Pictured(t,1019,72,86,Drawn.Purge); ValveF=Pictured(t,1019,94,112,Drawn.Feed); ValveR=Pictured(t,1019,83,112,Drawn.Press); foreach(var v in new[]{ValveP,ValveF,ValveR}) Stand(v);   // against the walls one sees, not behind those in front (tools/vannes.py)
   Many(t,true,(1171,72,114),(1938,120,114),(1173,84,122),(414,96,122),(178,106,116),(424,109,116)); WorksLocker=t.Put(0,188,70,73); foreach(int x in new[]{73,76}) t.Put(0,188,x,73); t.S(1603,78,80); t.S(681,84,73); Many(t,true,(815,92,74),(806,96,74),(2320,109,73),(608,104,79)); WorksDesk=t.M.Objects[1].First(o=>o.Pid==(2<<24|815)); Many(t,false,(666,104,77),(281,100,88),(280,98,89),(137,82,87),(137,106,87),(138,118,113),(1230,116,98),(279,80,98),(278,112,110)); WorksSign=t.S(803,90,87,0,false); WorksBram=t.S(641,120,119,0,false);
   Lamps((123,79),(100,79),(77,79),(77,99),(100,99),(123,99),(77,119),(100,119),(123,119)); Rock();
   // ---- level 2: the great tank, and what was poured into it

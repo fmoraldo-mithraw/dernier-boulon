@@ -433,6 +433,17 @@ q('374','Le site 7','Vasseur (Abri 47)',[
 q('372','Le Docteur de Blandine','Blandine (devient une compagne)',[
  ('Elle attend le Docteur, les chaussures aux pieds.',['BOBLAND']),
  ('Il faut **plus de 120 % en Docteur ou en Science**. Examine-la, ou réponds à ses questions.',['BOBLAND'])],[('Elle te reconnaît','600 XP, karma +5'),('Elle part avec toi','380 XP')],'Elle est forte en science et en armes à énergie, et elle a un pistolet à plasma.')
+q('docteur','Six questions','Un homme en noeud papillon',[
+ ('Regarde la cabine bleue de près, puis reviens un autre jour avec un karma d\'au moins 400. Il n\'est pas toujours là : plus tu as de Chance, plus tu le croises. Il a faim, et il a ses goûts : « J\'ai aussi du gecko pané, en bâtonnets. », puis « Posez la première question. »',['BODOCTE']),
+ ('**Les Colonnes, la nuit.** Prends la clé sur l\'autel et ramène-la. Les anges avancent dès que tu leur tournes le dos : fais-leur face, recule, ou place-toi pour que deux d\'entre eux se regardent. Le jour, il ne se passe rien.',['BODOCTE']),
+ ('**La Balançoire.** Cinq questions. Réponds la vérité, même quand elle est laide. S\'il referme son carnet, reviens le lendemain.',['BODOCTE']),
+ ('**La Station météo.** Quelqu\'un est là, et tu l\'oublies dès que tu te retournes. Lis tes propres notes, prends le magnétophone dans le casier, et fais-le parler : « Que vous partiez. » Puis passe la bande au pupitre, et « [Se retourner.] »',['BOSILEN','BOANTEN']),
+ ('**Deux-Puits.** Personne ne doit mourir, et tu as dix heures. L\'eau est la même des deux côtés : regarde les deux puits, soigne les deux enfants, puis parle à Hank et à Ida. Si tu te sers d\'une arme une seule fois, c\'est perdu, et il ne revient que dans un mois.',['BOMARSH','BOIDAPE']),
+ ('**L\'arrêt de bus.** Garde sa boîte deux semaines. Un monsieur très poli voudra te l\'acheter, de plus en plus cher. Ne la vends pas, ne l\'ouvre pas.',['BOACHET']),
+ ('**La Fosse aux Paris.** Il te donne un ordre. Va d\'abord lui parler, à elle : paye Rudge, ou entre autrement, et lis ses journaux. Puis désobéis : « Elle a désobéi, en 2077. Elle a refusé de tirer. »',['BORUDGE','BOMACHI']),
+ ('Retrouve-le devant la cabine : « Alors, cette clé ? »',['BODOCTE'])],
+ [('Les six questions sans faute','la clé de la cabine et le tournevis sonique, 4000 XP, karma +50'),('Avec une faute (un mort, la boîte vendue ou ouverte, l\'ordre obéi)','la clé seulement, 2000 XP')],
+ 'La cabine remplace alors la voiture : touche-la, la carte du monde s\'ouvre, et chaque clic t\'y emmène aussitôt, sans rencontre ni jour perdu. Le tournevis ajoute 40 % en Crochetage, en Réparation et en Sciences quand tu l\'as en main. Prends-en soin : il a dit qu\'il reviendrait. Cette quête n\'a pas de ligne au Pip-Boy.')
 
 page('kermesse','La Kermesse','Une fête foraine qui tue pour rire. On ne la trouve qu\'en réunissant les quatre morceaux de son affiche.')
 q('446','Les quatre quarts de l\'affiche','Suzon, à Dernier Boulon',[
