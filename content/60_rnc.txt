@@ -1,0 +1,49 @@
+@ BOTIBBE | Howard Tibbets, sénateur de Dépôtville | Howard Tibbets, Senator for Junktown | La garde ! | Guards! | none | Howard Tibbets | Howard Tibbets
+! Un homme d'une soixantaine d'années, assez bien habillé pour être élu, et pas assez pour être de la capitale. Il tient deux lettres loin l'une de l'autre, comme si elles risquaient de se battre. | A man of about sixty, dressed well enough to be elected and not well enough to be from the capital. He's holding two letters well apart, as if they might start fighting.
+* retour {met}
+* accueil
+= accueil {met}
+Parlez doucement, la présidente travaille. Howard Tibbets, sénateur de Dépôtville. Chaque ville en envoie un ici, pour rappeler à la République qu'elle existe. J'attends mon tour. Vous attendez quoi, vous ? | Keep your voice down, the President is working. Howard Tibbets, Senator for Junktown. Every town sends one here, to remind the Republic that it exists. I'm waiting my turn. What are you waiting for?
+- travail {} Du travail. | Work.
+- ville {} Dépôtville ? Je ne connais pas. | Junktown? I don't know it.
+- senateur {} Un sénateur, ça sert à quoi ? | What's a senator for?
+- . {} Rien. Excusez-moi. | Nothing. Excuse me.
+= retour
+Toujours mon tour, et toujours pas mon tour. | Still my turn, and still not my turn.
+? {&SOIF>=1} J'ai reçu une troisième lettre. La maire et le commandant l'ont signée ensemble. C'est comme ça que j'ai compris que c'était grave. On m'a fait entrer tout de suite, pour une fois. | I've had a third letter. The mayor and the commander both signed it. That's how I knew it was serious. They let me in right away, for once.
+? {&TIBBET>=2} Vous y êtes allé<^e>, à Dépôtville ? Je n'ai pas reçu d'autre lettre, et je n'arrive pas à décider si c'est bon signe. | Have you been to Junktown? I haven't had another letter, and I can't make up my mind whether that's a good sign.
+% Autre chose ? | Anything else?
++ retour
+- travail {&TIBBET<2} Je cherche du travail. | I'm looking for work.
+- ou {&TIBBET>=2} Où se trouve Dépôtville, déjà ? | Where's Junktown again?
+- lettres {} Que disent ces deux lettres ? | What do those two letters say?
+- ville {} Parlez-moi de Dépôtville. | Tell me about Junktown.
+- senateur {} Un sénateur, ça sert à quoi ? | What's a senator for?
+- . {} Je vous laisse attendre. | I'll let you wait.
+= senateur
+A s'asseoir près de la bonne porte. On m'a élu parce que je sais attendre. Une ville qui n'a personne ici n'obtient rien. Une ville qui a quelqu'un ici n'obtient rien non plus, mais elle sait pourquoi. | To stand near the right door. They elected me because I'm good at waiting. A town with nobody here gets nothing. A town with somebody here gets nothing either, but it knows why.
+- retour {iq 0} Je vois. | I see.
+= ville
+Trois cents personnes derrière un mur de voitures, au sud, entre l'Abri 13 et l'Abri 15. On a une fontaine, un tribunal, et une garnison dont tout le monde se plaint à voix basse. J'y suis né, dans une camionnette. Elle est toujours dans le mur. | Three hundred people behind a wall of cars, to the south, between Vault 13 and Vault 15. We've got a fountain, a courthouse, and a garrison everybody complains about in a low voice. I was born there, in a pickup truck. It's still in the wall.
+- travail {&TIBBET<2} On y trouve du travail ? | Is there any work there?
+- retour {iq 0} C'est bon à savoir. | That's good to know.
+= lettres
+Les Khans pillent notre route. La maire m'écrit : "Reprenez les soldats, ils nous attirent des ennuis." Le commandant m'écrit : "Envoyez-moi d'autres soldats, nous avons des ennuis." Elles habitent la même rue. Je suis censé lire les deux à la présidente, d'une seule voix. | The Khans are raiding our road. The mayor writes: "Take the soldiers back, they're bringing us trouble." The commander writes: "Send me more soldiers, we have trouble." They live on the same street. I'm supposed to read both to the President, in one voice.
+- travail {&TIBBET<2} Il leur manque quelqu'un d'armé. Je cherche du travail. | They need somebody with a gun. I'm looking for work.
+- retour {iq 0} Bon courage. | Good luck.
+= travail {&TIBBET:=2; caps 50; xp 250; area $A_DP}
+Vraiment ? Il range une des deux lettres. "Alors allez à Dépôtville. Demandez le commandant Ruth Maddox, elle cherche quelqu'un qui sache se battre et qui ne soit pas à elle. Dites que c'est moi qui vous envoie, elle fera semblant de ne pas être contente." Il marque la ville sur ta carte, et il te donne cinquante dollars pour la route. | Really? He puts one of the letters away. "Then go to Junktown. Ask for Commander Ruth Maddox, she's looking for somebody who can fight and who isn't one of hers. Tell her I sent you, she'll pretend not to be pleased." He marks the town on your map, and gives you fifty dollars for the road.
+- commandant {} Qu'est-ce qu'elle veut, au juste ? | What does she want, exactly?
+- maire {} Et la maire, je dois m'en méfier ? | And the mayor, should I watch out for her?
+- . {} J'y vais. | I'm on my way.
+= commandant
+La paix sur la route. Elle s'y prend comme on tape sur un clou. Elle a passé vingt ans là-bas, et la capitale la trouve efficace. C'est un mot qu'on emploie, ici, quand on préfère ne pas avoir les détails. | Peace on the road. She goes about it the way you hit a nail. She's spent twenty years out there, and the capital calls her effective. It's a word they use here when they'd rather not have the details.
+- retour {iq 0} C'est bon à savoir. | That's good to know.
+- . {} J'y vais. | I'm on my way.
+= maire
+Hélène Darkwater ? Non. Elle dit la vérité, et ça surprend, au début. C'est l'arrière-petite-fille de Killian, celui du magasin. Elle n'écrit jamais pour se plaindre. C'est pour cela que j'ai relu sa lettre trois fois. | Helen Darkwater? No. She tells the truth, and that takes some getting used to. She's the great-granddaughter of Killian, the one with the store. She never writes to complain. That's why I read her letter three times.
+- retour {iq 0} C'est bon à savoir. | That's good to know.
+- . {} J'y vais. | I'm on my way.
+= ou
+Au sud d'ici, entre l'Abri 13 et l'Abri 15. Je l'ai marquée sur votre carte, à l'encre. Les anciens plans la mettent trop bas, ne les écoutez pas. L'entrée est faite avec des voitures, vous ne pouvez pas la manquer. | South of here, between Vault 13 and Vault 15. I marked it on your map, in ink. The old maps put it too far down, don't listen to them. The gate's made of cars, you can't miss it.
+- retour {iq 0} Merci. | Thank you.

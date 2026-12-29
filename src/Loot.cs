@@ -26,6 +26,14 @@ neufcent casier : 48x1 41x20
 neufcent pot   : 71x3
 pasenc  livres : 41x1
 pasenc  pot    : 103x1 | 273x1
+depot1  livres : 86x1
+depot1  casier : 40x1 41x12 | 48x2
+depot2  casier : 29x3 | 8x1 | 41x18 | 40x1 | 5x1 | 124x2 | 29x2 | 126x1
+depot2  coffre : 41x60 40x1
+depot2  livres : 80x1 | 86x1
+depot3  casier : 41x25 124x1
+depot3  rayon  : 79x2 127x1 | 126x2
+depot3  livres : 102x1
 peage   caisse : 29x2 79x3
 peage   livres : 102x1
 peage   pot    : 45x3

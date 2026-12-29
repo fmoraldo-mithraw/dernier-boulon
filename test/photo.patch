@@ -1,0 +1,97 @@
+--- src/game_dialog.cc	2026-12-25 16:13:36.805239330 +0100
++++ src/game_dialog.cc	2026-12-29 14:58:58.498195993 +0100
+@@ -43,6 +43,7 @@
+ #include "window_manager.h"
+ 
+ namespace fallout {
++extern int gTestPeace;
+ 
+ #define DIALOG_REVIEW_ENTRIES_CAPACITY 80
+ 
+@@ -672,6 +673,7 @@
+ // 0x444D3C
+ void gameDialogEnter(Object* speaker, int a2)
+ {
++    if (gTestPeace) return;
+     if (speaker == nullptr) {
+         debugPrint("\nError: gdialogEnter: target was NULL!");
+         return;
+--- src/object.cc	2026-12-25 16:13:36.805453917 +0100
++++ src/object.cc	2026-12-29 14:31:58.639719488 +0100
+@@ -29,6 +29,7 @@
+ #include "worldmap.h"
+ 
+ namespace fallout {
++extern int gTestPeace;
+ 
+ static int objectLoadAllInternal(File* stream);
+ static void _object_fix_weapon_ammo(Object* obj);
+@@ -769,6 +770,14 @@
+         return;
+     }
+ 
++    if (gTestPeace) { // photo : toute la carte, case par case, dans l'ordre des numeros, comme le tableau du jeu
++        int ambient = lightGetAmbientIntensity(); _outlineCount = 0;
++        for (int pass = 0; pass < 2; pass++) for (int tile = 0; tile < HEX_GRID_SIZE; tile++) for (ObjectListNode* n = gObjectListHeadByTile[tile]; n != nullptr; n = n->next) {
++            Object* o = n->obj; if (o == gGameMouseHexCursor || o == gGameMouseBouncingCursor || o->elevation != elevation || (o->flags & OBJECT_HIDDEN) != 0 || ((o->flags & OBJECT_FLAT) != 0) != (pass == 0)) continue;
++            _obj_render_object(o, &updatedRect, std::max(ambient, lightGetTileIntensity(elevation, tile))); }
++        return;
++    }
++
+     int ambientIntensity = lightGetAmbientIntensity();
+     int minX = updatedRect.left - 320;
+     int minY = updatedRect.top - 240;
+@@ -874,6 +883,7 @@
+         objectDrawOutline(_outlinedObjects[index], &updatedRect);
+     }
+ 
++    if (gTestPeace) return;
+     textObjectsRenderInRect(&updatedRect);
+ 
+     ObjectListNode* objectListNode = gObjectListHead;
+--- src/scripts.cc	2026-12-25 16:13:36.752949570 +0100
++++ src/scripts.cc	2026-12-29 14:21:32.613273109 +0100
+@@ -1097,8 +1097,10 @@
+ }
+ 
+ // 0x4A457C
++int gTestPeace = 0;
+ int scriptsRequestCombat(CombatStartData* combat)
+ {
++    if (gTestPeace) return -1;
+     if ((gScriptsRequests & SCRIPT_REQUEST_0x0400) != 0) {
+         return -1;
+     }
+@@ -1221,6 +1223,7 @@
+ // 0x4A4754
+ void scriptsRequestDialog(Object* obj)
+ {
++    if (gTestPeace) return;
+     gScriptsRequestedDialogWith = obj;
+     gScriptsRequests |= SCRIPT_REQUEST_DIALOG;
+ }
+--- src/testhook.cc	2026-12-28 18:21:45.269296707 +0100
++++ src/testhook.cc	2026-12-29 14:24:04.530006905 +0100
+@@ -24,7 +24,11 @@
+ #include "stat.h"
+ #include "worldmap.h"
+ #include "skill.h"
++#include "game_mouse.h"
++#include "light.h"
++#include "interface.h"
+ namespace fallout {
++extern int gTestPeace;
+ extern int gTestEnter; extern int gTestWorld; bool wmTestInCar(); extern int gTestClick; extern int gTestBtn; void _mouse_set_position(int x, int y); int lsgSaveGame(int mode); int lsgLoadGame(int mode);
+ static Object* at(int tile, int elev, int type, int pid = 0) { for (Object* o = objectFindFirstAtElevation(elev); o; o = objectFindNextAtElevation()) if (o->tile == tile && o != gDude && (type < 0 || PID_TYPE(o->pid) == type) && (!pid || o->pid == pid)) return o; return nullptr; }
+ void testQuick(int slot);
+@@ -113,6 +117,10 @@
+         else if (!strcmp(c, "hours")) { gameTimeAddTicks(a * 36000); fprintf(stderr, "[T] hours +%d\n", a); }
+         else if (!strcmp(c, "sneak")) { dudeEnableState(0); fprintf(stderr, "[T] sneak\n"); }
+         else if (!strcmp(c, "days")) { gameTimeAddTicks(a * 864000); fprintf(stderr, "[T] days +%d\n", a); }
++        else if (!strcmp(c, "photo")) { // photo CASE NIVEAU : toits retires, pleine lumiere, joueur et souris caches, et la place de chacun sur l'image
++            gTestPeace = 1; interfaceBarHide(); Rect r; objectHide(gDude, &r); gameMouseObjectsHide(); mapSetElevation(b); if (tileRoofIsVisible()) tile_toggle_roof(false); lightSetAmbientIntensity(65536, false); tileSetCenter(a, 3); lightSetAmbientIntensity(65536, true); tileWindowRefresh();
++            for (Object* o = objectFindFirstAtElevation(b); o; o = objectFindNextAtElevation()) { if (o == gDude || o->tile < 0 || (o->flags & OBJECT_HIDDEN)) continue; int ty = PID_TYPE(o->pid); if (ty > OBJ_TYPE_WALL) continue; int x, y; tileToScreenXY(o->tile, &x, &y, b); fprintf(stderr, "[P] %d %d %d %d %d %d %s\n", ty, o->pid & 0xffffff, x + 16, y + 8, ty == OBJ_TYPE_CRITTER ? (critterIsDead(o) ? 1 : 0) : 0, o->sid != -1 ? 1 : 0, ty == OBJ_TYPE_CRITTER || o->sid != -1 ? objectGetName(o) : "-"); }
++            fprintf(stderr, "[P] fin\n"); }
+         else if (!strcmp(c, "where")) { fprintf(stderr, "[T] map %d elev %d tile %d light %d\n", gMapHeader.index, gElevation, gDude->tile, 0); }
+         else fprintf(stderr, "[T] ? %s\n", c);
+     }

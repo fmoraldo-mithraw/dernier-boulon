@@ -1,6 +1,9 @@
 using System; using System.Linq; using System.Text; using System.Collections.Generic; using OFFalloutEditor;
 /// The places in the game's list of creature pictures that nobody uses (town inutiles).
-static class Slots{ public static void Check(string name,int slot){ string l=ProtoDatabase.SplitLines(T.Vfs.ReadFile("art/critters/critters.lst"))[slot]; if(!l.Split(',')[0].Trim().Equals(name,StringComparison.OrdinalIgnoreCase)) throw new Exception("critters.lst "+slot+" : "+l+", not "+name); } }
+static class Slots{
+ /// The companions of the game change their looks with their armor (mods/npcarmor.ini of the Restoration Project): Sulik, Vic, Cassidy, Myron, Kitsune and Cat Jules take these numbers, though no prototype and no map does. Eight of ours stood there until the end of December 2026.
+ static readonly HashSet<int> taken=new(){3,5,6,7,44,62,64,88,89,91,97,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,130,131,132,133,134,135,138,151,152};
+ public static void Check(string name,int slot){ if(taken.Contains(slot)) throw new Exception("critters.lst "+slot+" : pris par npc_armor ou par un script du Restoration Project"); string l=ProtoDatabase.SplitLines(T.Vfs.ReadFile("art/critters/critters.lst"))[slot]; if(!l.Split(',')[0].Trim().Equals(name,StringComparison.OrdinalIgnoreCase)) throw new Exception("critters.lst "+slot+" : "+l+", not "+name); } }
 /// The Director of Vault-Tec, the one the reports are addressed to: the robobrain of the game, a third larger, its metal repainted in the blue of the vaults.
 static class Addressee{
  public const string Name="reserv", From="marobo"; public const int Slot=18; // the burning stick figure of the developers, never seen; at this number it is its own stand-in

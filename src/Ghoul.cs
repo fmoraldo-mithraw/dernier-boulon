@@ -2,8 +2,8 @@ using System; using System.Linq; using System.Text; using System.Collections.Gen
 /// The game has no picture of a ghoul woman: both of its ghouls are men. This one is the lady in the evening dress of New Reno, every animation of it, with the
 /// skin colors of the game's own ghoul and what is left of her hair. Made at every build from the player's files, never kept in git. Preview: tools/goule.py.
 static class Ghoul{
- /// The list of creature pictures is never touched: SHELTER keeps a copy of it in the data folder of the game, which hides the one of a mod. The ghoul takes the place of a blue robe that no prototype, no map and no script uses.
- public const string Name="nablue", From="nfnice"; public const int Slot=26;
+ /// The list of creature pictures is never touched: SHELTER keeps a copy of it in the data folder of the game, which hides the one of a mod. The ghoul takes the place of the dead Horrigan, that no map and no script uses and that cannot run: she stands behind her counter.
+ public const string Name="mabos2", From="nfnice"; public const int Slot=102, Before=26;
  static readonly int[] Flesh={195,194,193,192,191,190}, Green={75,74,73,72,71,70}, Hair={204,78,77,203,76};
  static int[] red=new int[256],green=new int[256],blue=new int[256];
  static int Kind(int c){ int r=red[c],g=green[c],b=blue[c]; if(c>=229||r<36||r-b<14) return 0; return r-g<=Math.Max(12,r*0.24)&&b<g*0.62?2:1; }

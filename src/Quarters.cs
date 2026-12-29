@@ -1,6 +1,6 @@
 using System; using System.IO; using System.Linq; using System.Collections.Generic; using OFFalloutEditor;
 /// The second zones of the towns (the Rivets, the Zero, the Not-Yets) and the bunker of the Brotherhood of Steel.
-public static class Quarters {
+public static partial class Quarters {
  static int H(int x,int y)=>Town.H(x,y); static int Sq(int x,int y)=>BuildingGeometry.SquareOf(x,y);
  /// The kind of street of the next Ground, among those of ./build.sh streets; null for the old road of the valley. A place gets the ways it can afford: the highway for the towns along it, narrow worn streets for the ghouls' suburb, the paved lanes of Vault City (Town.Paths) for Providence, bare ground for the Not-Yets.
  static string Kind=null;
@@ -126,10 +126,10 @@ public static class Quarters {
  public static Town Fairground(){ Kind=null; Trail=new[]{(46,111,96,116),(88,106,112,121)}; var t=Ground("KERMES2.MAP",157,60,114,new[]{(98,80,3),(118,86,3),(124,138,3),(58,140,2)},FairLots);
   void Sign(int slot,int x,int y){ var o=t.S(1626,x,y,0,false); o.Fid=2<<24|slot; FairSigns.Add(o); }
   // the way in
-  Sign(26,69,109); Many(t,true,(1,70,119),(1,79,109),(1,93,109),(1,79,118),(1,94,117),(1,111,107),(1,111,118),(527,64,124),(528,117,115));
+  Sign(26,70,109); Many(t,true,(1,70,119),(1,79,109),(1,93,109),(1,79,118),(1,94,117),(1,111,107),(1,111,118),(527,64,124),(528,117,115));
   for(int x=56;x<=66;x++){ t.Put(3,x==56?149:x==66?152:x%2==0?151:150,x,108); t.Put(3,x==56?149:x==66?152:x%2==0?151:150,x,119); }   // the visitors go in one by one
   // the shooting stand: the counter, then the three posts (FairFolk)
-  Sign(27,FairStand.x,FairStand.y); Many(t,true,(4,79,105),(398,83,105),(4,87,105),(398,91,105)); Many(t,false,(1321,Fair.Posts[0].x,Fair.Posts[0].y+3),(1324,Fair.Posts[1].x+1,Fair.Posts[1].y+3),(1322,Fair.Posts[2].x,Fair.Posts[2].y+3),(1328,86,94),(641,93,97),(642,76,98));
+  Sign(27,FairStand.x,FairStand.y); Many(t,true,(4,79,105),(398,83,105),(4,87,105),(398,91,105)); Many(t,false,(1321,Fair.Posts[0].x,Fair.Posts[0].y+3),(1324,Fair.Posts[1].x+1,Fair.Posts[1].y+3),(1322,Fair.Posts[2].x,Fair.Posts[2].y+3),(1328,86,94),(641,93,97),(642,73,101));
   // musical chairs: seven of them, and those who were too slow
   foreach(var (x,y) in new[]{(98,122),(101,121),(104,122),(105,125),(103,128),(99,128),(97,125)}) t.S(x<100?41:x>103?42:(y<124?39:40),x+1,y-4); Many(t,false,(1327,102,121),(642,102,120),(644,109,123),(643,94,123),(1325,96,118),(1329,108,117));
   // the ring
@@ -285,6 +285,85 @@ public static class Quarters {
   Chest(t,1); Many(t,true,(323,90,94),(225,82,104),(226,82,114),(228,106,118),(7,90,117),(7,88,104),(7,108,99),(401,102,96),(403,100,95),(331,110,112),(1,94,102),(612,97,108)); Many(t,false,(101,92,112),(101,101,104),(1326,96,114));
   return t; }
  /// The dead farm: a house, a field nobody weeds, a pen with nothing in it, and the owners, in a row behind the well.
+ /// The pumping station of Dépôtville: a sheet-metal hall and two tanks, in the middle of nothing. The pump stands at the back, with its box, and the cabinet of filters beside it.
+ public static MapObject PumpBox; public static Town Pump(){ Kind=null; Trail=new[]{(46,108,104,112)}; var t=Ground("POMPE.MAP",251,60,110,new[]{(66,72,3),(138,132,3),(76,138,2)},new[]{("Junk, CITY5",124,120)}); House(t,"ware",94,86,114,102,104,102);
+  PumpBox=t.S(904,104,90); t.S(904,110,91); Many(t,false,(248,101,88),(248,113,88)); t.S(607,98,96); t.S(673,101,96); foreach(var (x,y) in new[]{(122,94),(122,104)}) t.S(331,x,y); Many(t,true,(286,90,108)); return t; }
+ /// The Khan camp of act 1: ten tents round a fire, and only six men to sleep in them. The supplies are out of the way, the tent with the rings too.
+ public static MapObject CampStore,CampMask; public static Town KhanCamp(){ Kind=null; Trail=new[]{(46,108,96,106)}; var t=Ground("CAMPKH.MAP",331,58,110,new[]{(62,72,3),(66,140,3),(142,92,3),(134,128,3),(100,62,3)},new[]{("Tent, DESERT4",88,86),("Tent, DESRT10 1",106,80),("Tent, DESERT5",122,94),("Tent, DESERT7 1",118,114),("Tent, DESRT10 4",98,124),("Tent, DESERT7 1",80,118),("Rocks and bones, DESERT8",134,78)});
+  Many(t,true,(1,101,102),(1,112,106)); Many(t,true,(368,92,112),(366,110,96),(401,94,96),(5,108,110)); Many(t,false,(1250,104,112),(279,104,108)); t.S(612,98,106);
+  CampStore=t.S(402,122,78); Many(t,true,(401,124,80),(366,120,76),(367,125,77)); CampMask=t.S(5,132,104); Many(t,false,(82,130,108)); return t; }
+ // ---- the works under the pumping station (Works.cs)
+ public static readonly List<MapObject> WorksWays=new(),WorksDrums=new(); public static MapObject ValveP,ValveF,ValveR,WorksSign,WorksDesk,WorksChest,WorksSpring,WorksIvo,WorksBram,WorksLocker,WorksDown; 
+ /// Three levels, one under the other. 0: the galleries, half drowned, two long halls and small rooms, one way through. 1: the hall of the turbine, three valves in three corners. 2: the great tank.
+ public static Town Collector(){ Kind=null; WorksWays.Clear(); WorksDrums.Clear(); var t=Ground("COLLEC.MAP",317,100,98,new[]{(66,70,3)},new (string,int,int)[0]); int e=0;
+  void Tile(int x,int y,int id)=>t.M.Tiles[e][Sq(x,y)]=(uint)id|0x10000;
+  void Shell(int at,string W,int floor){ e=at; t.M.EnsureElevation(e); t.E=e; foreach(var o in t.M.Objects[e].ToList()) t.M.RemoveObject(o); for(int y=0;y<200;y+=2) for(int x=0;x<200;x+=2) Tile(x,y,y/2%2==0&&x/2%2==1?71:70); t.House(W,66,72,134,126);
+   for(int y=72;y<126;y+=2) for(int x=66;x<134;x+=2) Tile(x,y,floor==18?18+(x/2+y/2)%2:floor); for(int x=64;x<138;x+=2){ Tile(x,126,70); Tile(x,128,70); } }
+  void Rock(){ for(int x=65;x<=134;x++) t.Put(3,x%2==1?new[]{225,227,229}[(x-65)/2%3]:new[]{226,228,224}[(x-66)/2%3],x,x%2==1?126:127,0,false); for(int y=72;y<=126;y++) t.Put(3,new[]{232,233,230,231}[(y+3)%4],64,y,0,false); t.Put(3,653,64,127,0,false); for(int i=0;i<t.M.Tiles[e].Length;i++) t.M.Tiles[e][i]=t.M.Tiles[e][i]&0xFFFF|0x10000; }
+  // a doorway that lost its door a long time ago
+  void Gap(int x,int y){ t.Door(x,y); foreach(var d in t.M.Objects[e].Where(o=>o.Tile>=0&&BuildingTemplate.IsDoor(T.Db,o.Pid)&&Away(o.Tile,H(x,y))<=2).ToList()) t.M.RemoveObject(d); }
+  void Water(params (int x,int y,int k)[] all){ foreach(var (x,y,k) in all){ var o=Pictured(t,1019,x,y,k==0?Drawn.Flood:Drawn.FloodB,false); o.Flags=(o.Flags|0x8|0x8000|unchecked((int)0xA0000000))&~0xF4000; } }
+  void Lamps(params (int x,int y)[] all){ foreach(var (x,y) in all) t.S(141,x,y,0,false); }
+  // ---- level 0: the galleries
+  Shell(0,"plaster",Junktown.Slab); foreach(int y in new[]{86,100,114}) Wall(t,66,y,134,y,"plaster"); foreach(var (x,y0,y1) in new[]{(82,72,86),(82,86,100),(82,100,114),(82,114,126),(98,72,86),(98,114,126),(114,72,86),(114,86,100),(114,100,114),(114,114,126)}) Wall(t,x,y0,x,y1,"plaster");
+  foreach(var (x,y) in new[]{(82,120),(90,114),(82,107),(114,107),(124,100),(114,93),(82,93),(74,86),(82,79),(98,79),(114,79),(114,120)}) Gap(x,y); t.Door(124,114);
+  WorksWays.Add(t.S(139,68,118)); WorksWays.Add(t.S(197,126,78,0,false));
+  Water((90,108,0),(104,106,1),(108,110,1),(124,104,0),(122,94,1),(106,92,0),(94,95,1),(92,90,1),(72,92,0),(90,80,0),(106,78,1),(74,120,1));
+  Many(t,true,(1171,88,102),(1171,100,102),(1938,120,88),(1171,86,88),(1171,102,88),(1172,130,90),(1190,70,104),(414,70,76),(1173,130,117),(904,92,75)); Many(t,false,(137,76,87),(137,92,73),(138,108,73),(137,124,87),(281,96,111),(280,71,110),(279,110,97),(278,88,97),(281,128,96),(278,104,83),(279,70,82),(85,76,108),(84,72,107),(82,78,104),(1921,112,96),(1922,90,84));
+  WorksIvo=t.S(642,72,79,0,false); Lamps((74,120),(90,120),(90,107),(108,107),(124,107),(124,93),(106,93),(90,93),(74,93),(74,79),(90,79),(106,79),(124,79),(124,120),(74,107)); Rock();
+  // ---- level 1: the hall of the valves
+  Shell(1,"plaster",Junktown.Slab); foreach(int y in new[]{86,112}) Wall(t,66,y,134,y,"plaster"); foreach(int x in new[]{88,112}){ Wall(t,x,72,x,86,"plaster"); Wall(t,x,112,x,126,"plaster"); }
+  foreach(var (x,y) in new[]{(123,86),(77,86),(77,112),(123,112),(100,112)}) Gap(x,y); t.Door(100,86);
+  WorksWays.Add(t.S(139,130,75)); WorksWays.Add(WorksDown=t.S(584,100,104,0,false));
+  t.S(1965,98,96); Many(t,true,(904,78,92),(904,88,92),(904,110,92),(904,120,92),(1172,130,96),(1190,130,106),(1171,72,102),(1174,84,106),(1175,116,106),(656,108,104)); Water((92,102,0),(108,99,1),(76,106,1),(122,102,1),(76,120,1),(100,120,1));
+  ValveP=Pictured(t,1019,72,88,Drawn.Purge); ValveF=Pictured(t,1019,94,114,Drawn.Feed); ValveR=Pictured(t,1019,83,114,Drawn.Press); foreach(var v in new[]{ValveP,ValveF,ValveR}) Stand(v);   // against the walls one sees, not behind those in front (tools/vannes.py)
+  Many(t,true,(1171,72,114),(1938,120,114),(1173,84,122),(414,96,122),(178,106,116),(424,109,116)); WorksLocker=t.Put(0,188,70,73); foreach(int x in new[]{73,76}) t.Put(0,188,x,73); t.S(1603,78,80); t.S(681,84,73); Many(t,true,(815,92,74),(806,96,74),(2320,109,73),(608,104,79)); WorksDesk=t.M.Objects[1].First(o=>o.Pid==(2<<24|815)); Many(t,false,(666,104,77),(281,100,88),(280,98,89),(137,82,87),(137,106,87),(138,118,113),(1230,116,98),(279,80,98),(278,112,110)); WorksSign=t.S(803,90,87,0,false); WorksBram=t.S(641,120,119,0,false);
+  Lamps((123,79),(100,79),(77,79),(77,99),(100,99),(123,99),(77,119),(100,119),(123,119)); Rock();
+  // ---- level 2: the great tank, and what was poured into it
+  Shell(2,"plaster",Junktown.Slab); Wall(t,90,72,90,126,"plaster"); Wall(t,90,104,134,104,"plaster"); Wall(t,66,98,90,98,"plaster"); foreach(var (x,y) in new[]{(90,115),(78,98)}) Gap(x,y); t.Door(112,104);
+  WorksWays.Add(t.S(139,70,102)); Water((78,116,0),(104,118,1),(72,108,1));
+  // the tank itself: open water, wall to wall, that nobody can walk through; the drums lie on its edge
+  { var o=Pictured(t,1019,114,82,Drawn.Tank,false); o.Flags=(o.Flags|0x8|0x8000|unchecked((int)0xA0000000))&~0xF4000; for(int x=105;x<=123;x++) for(int y=78;y<=86;y++) t.S(344,x,y,0,false); }
+  foreach(var (x,y) in new[]{(104,89),(106,90),(109,89),(111,91),(114,90),(102,87),(117,91)}) WorksDrums.Add(t.S(835,x,y)); 
+  Many(t,true,(1171,94,74),(1938,132,77),(1172,130,100),(1190,94,100)); t.S(206,84,74); t.S(206,78,74); WorksChest=t.Put(0,128,86,79); t.Put(0,188,70,75); Many(t,false,(278,96,98),(281,130,94),(280,68,112),(279,86,120),(82,108,120),(279,124,96));
+  // the crack in the far corner: the only clean thing down there
+  WorksSpring=Pictured(t,1019,126,112,Drawn.Clean,false); WorksSpring.Flags=(WorksSpring.Flags|0x8|0x8000)&~0xF4000; Many(t,false,(281,131,109),(280,130,113),(278,121,113),(279,125,117)); Many(t,true,(281,132,111));
+  Lamps((78,110),(78,120),(78,85),(104,115),(126,113),(126,113),(100,94),(114,94),(126,94)); Rock();
+  t.E=0; t.M.EnteringTile=H(70,121); t.M.EnteringElevation=0; foreach(var l in t.Log.Where(l=>l.Contains("False"))) Console.WriteLine("collecteur "+l); return t; }
+ public static void LookWorks(){ if(!T.Vfs.UseMod(Make.Mod)) throw new Exception("mod"); Drawn.Draw(); T.Open(); if(!T.Vfs.UseMod(Make.Mod)) throw new Exception("mod"); Prog.Learn(); TownBuild.Street=Prog.Kit.Streets.Kinds().FirstOrDefault(k=>Prog.Kit.Streets.Best(k,0).Worn); var t=Collector(); foreach(var (z,x,y) in new[]{(0,70,121),(1,127,78),(2,73,104)}){ Grid.Shot(t.M,z,"shots/co"+z+".png",1700,1150,H(100,99),1f,false,10); var b=CaveCheck.Blocked(t.M,z,T.Db); foreach(var o in t.M.Objects[z].Where(o=>o.Tile>=0&&BuildingTemplate.IsDoor(T.Db,o.Pid))) b.Remove(o.Tile); var w=new HashSet<int>(CaveCheck.Walk(H(x,y),b)); Console.WriteLine("niveau "+z+" : "+w.Count+" cases depuis l'echelle"); foreach(var (what,o) in new[]{("ivo",WorksIvo),("bram",WorksBram),("purge",ValveP),("alimentation",ValveF),("pression",ValveR),("casier",WorksLocker),("bureau",WorksDesk),("descente",WorksDown),("futs",WorksDrums[2]),("source",WorksSpring),("caisse",WorksChest)}.Concat(WorksWays.Select(q=>("echelle",q)))) if(t.M.Objects[z].Contains(o)&&!HexLattice.Ring1(o.Tile).Any(w.Contains)) Console.WriteLine("!!! hors d'atteinte : "+what+" "+Hx(o.Tile)+","+Hy(o.Tile)); } }
+ // ---- Vault 48 (Vault48.cs)
+ public static Town Bare4(){ var g=Ground("NIVO48.MAP",359,100,98,new[]{(66,70,3)},new (string,int,int)[0]); g.E=0; return g; } public static MapObject Shown(Town t,int x,int y,int slot,bool block)=>Pictured(t,1019,x,y,slot,block);
+ public static Town Bare48()=>Ground("ABRI48.MAP",307,100,98,new[]{(66,70,3)},new (string,int,int)[0]);
+ // ---- the campaign of Dépôtville (scenario/LA-SOIF-ACTES.md, act 2)
+ public static MapObject FordGrass,FordWell,KhanChest,TullyWagon,SpringPool; public static readonly List<MapObject> TullyWells=new();
+ /// Grass that grew by itself: a round patch with a ragged edge, never a square, and nothing dry left in it.
+ static void Lawn(Town t,int cx,int cy,double r,int seed){ uint g=T.Map("NCR2.MAP").Tiles[0][BuildingGeometry.SquareOf(98,96)]&0xFFFF; var rnd=new Random(seed); double a1=rnd.NextDouble()*6,a2=rnd.NextDouble()*6; bool In(int x,int y,double k){ double dx=x-cx,dy=y-cy,a=Math.Atan2(dy,dx); return Math.Sqrt(dx*dx+dy*dy)<r*k*(1+.16*Math.Sin(3*a+a1)+.10*Math.Sin(5*a+a2)); }
+  for(int y=(cy-(int)(r*1.4))&~1;y<=cy+r*1.4;y+=2) for(int x=(cx-(int)(r*1.4))&~1;x<=cx+r*1.4;x+=2){ bool deep=In(x,y,.78),rim=In(x,y,1.08); if(!rim||!deep&&rnd.NextDouble()<.38) continue; int q=BuildingGeometry.SquareOf(x,y); t.M.Tiles[0][q]=t.M.Tiles[0][q]&0xFFFF0000|g; }
+  foreach(var o in t.M.Objects[0].Where(o=>o.Tile>=0&&o.Pid>>24==2&&(o.Pid&0xffffff) is >=100 and <=126&&In(BuildingGeometry.Hx(o.Tile),BuildingGeometry.Hy(o.Tile),1)).ToList()) t.M.RemoveObject(o); }
+ public static MapObject Pictured(Town t,int pid,int x,int y,int slot,bool block=true){ var o=t.S(pid,x,y,0,block); o.Fid=2<<24|slot; return o; }
+ /// "town wilds": the four maps of the campaign alone, in a few seconds.
+ public static void LookWild(){ if(!T.Vfs.UseMod(Make.Mod)) throw new Exception("mod"); Drawn.Draw(); T.Open(); if(!T.Vfs.UseMod(Make.Mod)) throw new Exception("mod"); Prog.Learn(); TownBuild.Street=Prog.Kit.Streets.Kinds().FirstOrDefault(k=>Prog.Kit.Streets.Best(k,0).Worn); var all=new[]{Ford(),Springs(),Farm(),Post()}; System.Threading.Tasks.Parallel.For(0,4,k=>{}); for(int k=0;k<4;k++){ foreach(var l in all[k].Log.Where(l=>l.Contains("False")||l.StartsWith("wall")||l.StartsWith("cloison"))) Console.WriteLine(l); all[k].Snug(); T.Shot(all[k].M,0,"shots/w"+k+".png",1900,1300,H(98,104),1f,true); } }
+ /// The Ford: one track, five houses along it, and a barn whose grass is too green.
+ public static Town Ford(){ Kind=null; Trail=new[]{(46,107,136,110)}; var t=Ground("GUE.MAP",263,60,110,new[]{(64,72,3),(134,130,3),(58,136,2),(92,142,2)},new[]{("Garden, DESERT8",122,126),("Shed, DESRT11 1",92,80)});
+  House(t,"patched",72,90,84,101,78,101); Fit(t,72,90,84,101,0); House(t,"shack",89,90,101,101,95,101); Fit(t,89,90,101,101,1); House(t,"shack",106,85,122,101,114,101); Many(t,true,(401,111,90),(402,114,89),(494,117,96)); Many(t,false,(607,110,94));
+  House(t,"shack",104,117,115,127,109,117); t.S(206,112,118); t.S(2061,106,124); House(t,"patched",84,117,96,128,88,117); t.S(206,93,118); t.S(2061,86,124); t.S(5,94,123);
+  Pen(t,64,116,78,128,71); FordWell=t.S(383,99,109); Lawn(t,128,93,7,3); FordGrass=Pictured(t,1019,128,93,Drawn.Carrion,false); FordGrass.Flags=(FordGrass.Flags|0x8000)&~0xF4000; Many(t,false,(943,130,88),(944,133,93),(943,125,97),(944,131,97));
+  Many(t,true,(528,124,110)); return t; }
+ /// The Spring: water in the open, tents round it, graves above it, and one ditch dug very straight.
+ public static Town Springs(){ Kind=null; Trail=new[]{(46,110,84,112)}; var t=Ground("SOURCE.MAP",277,60,112,new[]{(64,70,3),(142,76,3),(140,136,3),(70,140,3),(108,64,3)},new[]{("Tent, DESERT4",86,88),("Tent, DESRT10 1",108,80),("Tent, DESERT5",126,92),("Tent, DESERT7 1",120,118),("Tent, DESRT10 4",98,126),("Graves, DESERT6",130,72),("Garden, DESERT8",78,124)});
+  Lawn(t,103,105,15,8); SpringPool=Pictured(t,1019,103,105,Drawn.Spring,false); SpringPool.Flags=(SpringPool.Flags|0x8|0x8000)&~0xF4000; foreach(int x in Enumerable.Range(94,19)) foreach(int y in Enumerable.Range(99,13)){ double u=(x-103+y-105)*16/118.0,v=(y-105-(x-103))*12/50.0; if(u*u+v*v<1) t.S(344,x,y,0,false); }
+  SpringCrack=t.S(584,112,90,0,false); Many(t,true,(281,109,88),(281,115,89),(280,110,92)); Many(t,true,(1,96,116),(1,113,95),(368,88,118)); Many(t,false,(943,92,99),(944,113,112),(943,98,93),(944,116,101)); foreach(int by in new[]{119,121,123}) for(int bx=78;bx<=84;bx+=2) t.S(by==121?366:367,bx,by,0,false); return t; }
+ /// The Tully farm: nobody, two wells with a lid of cement, and a wagon that never came home.
+ public static Town Farm(){ Kind=null; Trail=new[]{(46,107,124,110)}; var t=Ground("FERME.MAP",281,60,110,new[]{(68,72,3),(140,128,3),(74,140,2)},new[]{("Garden, COAST7",122,122),("Shed, DESRT11 1",130,92),("Graves, DESERT6",76,90)});
+  House(t,"patched",92,88,106,100,99,100); Fit(t,92,88,106,100,2); Pen(t,86,118,102,130,94); t.S(77,95,130); TullyWells.Clear(); foreach(var (x,y) in new[]{(112,106),(116,130)}) TullyWells.Add(Pictured(t,383,x,y,Drawn.Sealed));
+  t.S(527,82,107); { var lyle=TullyWagon=Pictured(t,1019,79,111,Drawn.Driver,false); lyle.Flags=(lyle.Flags|0x8|0x8000)&~0xF4000; }   // that prototype is water, and see-through
+   Many(t,true,(401,80,104),(368,108,112)); return t; }
+ /// The trading post of San Francisco: a brick house kept very clean, tea, and a workshop that is not.
+ public static Town Post(){ Kind=null; Trail=new[]{(46,107,104,110)}; var t=Ground("COMPTO.MAP",293,60,110,new[]{(66,70,3),(142,96,3),(130,138,3),(66,138,2)},new[]{("Garden, COAST7",78,92),("Shed, DESRT11 1",130,112)});
+  House(t,"brick",92,84,122,102,101,102);
+  Junktown.Pavement(t,92,84,122,102); Many(t,false,(943,94,107),(944,95,107),(943,108,107),(944,109,107),(943,118,107),(944,119,107)); Many(t,true,(528,74,112),(401,82,110),(402,84,111),(403,83,108)); Lawn(t,132,96,6,5); Many(t,true,(1843,131,95)); Many(t,false,(943,128,98),(944,134,98)); t.S(2061,112,108); t.S(666,111,106,0,false);
+  Junktown.Wall(t,"brick",false,107,84,102); t.Door(107,95); t.S(1643,98,92); Many(t,false,(607,95,97),(248,94,86),(248,105,86)); t.S(5,104,88); t.S(666,97,95,0,false); t.S(2061,101,86);   // the office
+  Many(t,true,(815,120,90),(815,120,94),(494,113,97),(494,113,90),(806,110,86)); Many(t,false,(248,118,86)); t.S(401,117,99); t.S(402,119,99); return t; }
  public static Town PostC(){ Kind=null; Trail=new[]{(46,108,100,112)}; var t=Ground("POSTE3.MAP",239,60,110,new[]{(68,70,3),(138,96,3),(110,140,3),(58,138,2)},new[]{("Garden, DESERT8",78,92),("Garden, COAST7",112,112),("Graves, DESERT6",116,88),("Shed, DESRT11 1",122,104),("Tent, DESERT4",84,122)});
   House(t,"patched",92,88,106,100,99,100); Chest(t,2); t.S(680,102,88); t.S(682,94,88); t.S(4,97,94); t.S(666,99,95,0,false); Pen(t,104,106,114,116,109);
   Many(t,true,(77,92,116),(896,82,98),(1,96,105),(401,89,104),(383,88,108),(397,107,102)); Many(t,false,(1326,98,114),(1327,101,117));

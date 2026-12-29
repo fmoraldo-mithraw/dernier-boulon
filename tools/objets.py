@@ -22,9 +22,9 @@ def bruit(p,s):
         for b in (0,1):
             for c in (0,1): o=o+g[i[...,0]+a,i[...,1]+b,i[...,2]+c]*np.abs(1-a-f[...,0])*np.abs(1-b-f[...,1])*np.abs(1-c-f[...,2])
     return o
-def rendu(nom,scene,taille=64,vue=(-28,-32),ech=1.5,seed=1,sale=.35):
+def rendu(nom,scene,taille=64,vue=(-28,-32),ech=1.5,seed=1,sale=.35,haut=1.0,fin=4):
     """scene(p) rend une liste de (distance, couleur, brillance)"""
-    Z=4; n=taille*Z; u=(np.arange(n)+.5)/n*2-1; X,Y=np.meshgrid(u*ech,-u*ech); o=np.stack([X,Y,np.full_like(X,4.)],-1); d=L(0,0,-1.)
+    Z=fin; n=taille*Z; u=(np.arange(n)+.5)/n*2-1; H=int(round(taille*haut)); v=u[(n-H*Z)//2:(n-H*Z)//2+H*Z]; X,Y=np.meshgrid(u*ech,-v*ech); o=np.stack([X,Y,np.full_like(X,4.)],-1); d=L(0,0,-1.)
     M=lambda q:rot(rot(q,'x',vue[0]),'y',vue[1]); f=lambda q:np.min([k[0] for k in scene(M(q))],0); t=np.zeros_like(X)
     for _ in range(90): t=t+np.clip(f(o+t[...,None]*d),-.05,.4)*.85
     p=o+t[...,None]*d; touche=(f(p)<.012)&(t<7.5); e=.012; nm=np.stack([f(p+L(*(e*np.eye(3)[k])))-f(p-L(*(e*np.eye(3)[k]))) for k in range(3)],-1); nm/=np.maximum(norm(nm),1e-6)[...,None]
@@ -33,7 +33,7 @@ def rendu(nom,scene,taille=64,vue=(-28,-32),ech=1.5,seed=1,sale=.35):
     for _ in range(22): h=f(p+nm*.03+l*q); ombre=np.minimum(ombre,np.clip(9*h/q,0,1)); q+=.09
     hv=l+L(0,0,1.); hv/=norm(hv); spe=np.clip(nm@hv,0,1)**(14+30*G); ao=np.clip(f(p+nm*.14)/.14,0,1)*.5+.5; b=bruit(M(p),seed); fin=bruit(M(p)*2.7,seed+1)
     c=c*(1-sale*np.clip((b-.42)*2.2,0,1)[...,None]*.6)+L(70,50,30)*(sale*np.clip((b-.42)*2.2,0,1)*.6)[...,None]; k=(.20+.86*dif*ombre)*ao*(.90+.2*fin); c=c*k[...,None]+255*(spe*G*ombre*.75)[...,None]
-    a=touche.reshape(taille,Z,taille,Z).mean((1,3)); c=(c*touche[...,None]).reshape(taille,Z,taille,Z,3).sum((1,3))/np.maximum(touche.reshape(taille,Z,taille,Z).sum((1,3)),1)[...,None]; c=np.clip(c,0,255); m=a>.45
+    a=touche.reshape(H,Z,taille,Z).mean((1,3)); c=(c*touche[...,None]).reshape(H,Z,taille,Z,3).sum((1,3))/np.maximum(touche.reshape(H,Z,taille,Z).sum((1,3)),1)[...,None]; c=np.clip(c,0,255); m=a>.45
     ys,xs=np.nonzero(m); y0,y1,x0,x1=ys.min(),ys.max()+1,xs.min(),xs.max()+1; c=c[y0:y1,x0:x1]; m=m[y0:y1,x0:x1]; dist=((PAL[LIB][None,None]-c[:,:,None])**2*L(3,5,2)).sum(-1); ix=np.where(m,LIB[dist.argmin(-1)],0).astype(np.uint8); h,wd=ix.shape
     open(OUT+'/'+nom+'.frm','wb').write(struct.pack('>IHHH6h6h6II',4,10,0,1,*([0]*18),12+h*wd)+struct.pack('>HHIhh',wd,h,h*wd,0,0)+ix.tobytes()); return ix
 FER,CHROME,BOIS,CUIVRE,NOIR,GOMME=(120,120,124),(186,190,196),(122,76,40),(178,106,54),(44,42,44),(50,48,50)
@@ -62,11 +62,49 @@ def enveloppe(p):
     for a in ((-1,-1),(1,-1)): r.append((barre(p,(a[0]*.96,.05,-.60),(0,.075,.10),.022),(92,92,102),.4))
     for a in (-1,1): r.append((barre(p,(a*.96,.05,.60),(a*.26,.055,.06),.012),(70,70,80),.3))
     return r+[(cyl(p-L(0,.09,.10),.20,.035,.02),(206,166,44),.9),(tore(p-L(0,.12,.10),.13,.022),(60,78,140),.6)]
-LISTE=[('boenvelo',enveloppe,dict(taille=58,vue=(-52,-24),ech=1.15,sale=.12)),('bodoigt',doigt,dict(taille=56,vue=(-34,-30),ech=1.2,sale=.15)),('bobocal',bocal,dict(taille=60,vue=(-14,-20),ech=1.0,sale=.08)),('bopiece',piece,dict(taille=44,vue=(-52,-20),ech=1.0)),('bocasser',casserole,dict(taille=62,vue=(-34,-28),ech=1.62)),('bogrille',grille_pain,dict(taille=60,vue=(-26,-34),ech=1.35,sale=.25)),('botampon',tampon,dict(taille=50,vue=(-16,-20),ech=1.12)),('bojoint',joint,dict(taille=54,vue=(-48,-20),ech=1.05,sale=.45)),('bobouton',bouton,dict(taille=44,vue=(-56,-18),ech=1.05)),('boreveil',reveil,dict(taille=60,vue=(12,-28),ech=1.18,sale=.3))]
+def hecate(p):
+    """Le fusil de precision de la RNC, d'apres le PGM Hecate II : frein de bouche a trou, canon lourd, lunette, chargeur droit, bipied, crosse en tubes avec sa bequille. La bouche est a gauche."""
+    A,G,S,T=(66,68,74),(92,94,100),(40,41,45),(126,104,70); y=L(0,1,0)
+    r=[(np.maximum(box(p-L(-1.26,.05,0),(.085,.062,.058),.02),-barre(p,(-1.27,.05,-.2),(-1.27,.05,.2),.034)),G,.6),(barre(p,(-1.18,.05,0),(-.30,.05,0),.036),A,.7)]
+    for x in (-1.02,-.86,-.70,-.54): r.append((barre(p,(x-.05,.074,.016),(x+.05,.074,.016),.011),(24,24,26),.2))
+    r+=[(box(p-L(-.20,.045,0),(.125,.062,.056),.02),T,.15),(box(p-L(.17,.045,0),(.27,.074,.062),.02),A,.5),(box(p-L(.08,.135,0),(.30,.018,.034),.006),S,.4),(barre(p,(.20,.075,.058),(.36,.075,.058),.016),(28,28,30),.3)]
+    r+=[(barre(p,(-.12,.285,0),(.42,.285,0),.040),S,.75),(barre(p,(-.30,.285,0),(-.17,.285,0),.068),S,.8),(barre(p,(.40,.285,0),(.50,.285,0),.054),S,.7),(boule(p,(-.352,.285,0),.052),(96,60,120),1.),(cyl(p-L(.13,.355,0),.042,.035,.01),G,.6),(barre(p,(.13,.285,.03),(.13,.285,.085),.034),G,.6)]
+    for x in (.0,.29): r.append((box(p-L(x,.20,0),(.026,.060,.044),.01),A,.5))
+    r+=[(box(rot(p-L(.05,-.125,0),'z',-7),(.092,.115,.042),.015),S,.5),(barre(p,(.42,-.02,0),(.49,-.24,0),.050),S,.25),(tore(rot(p-L(.31,-.075,0),'x',90),.062,.011),A,.5),(barre(p,(.31,-.03,0),(.30,-.09,0),.010),G,.5)]
+    r+=[(barre(p,(.40,.05,0),(1.04,.04,0),.034),A,.6),(barre(p,(.55,-.03,0),(1.04,-.13,0),.022),A,.6),(box(p-L(1.08,-.035,0),(.030,.150,.048),.015),S,.2),(box(p-L(.80,.115,0),(.150,.034,.042),.015),T,.15),(barre(p,(1.00,-.15,0),(1.00,-.30,0),.019),G,.5),(boule(p,(1.00,-.31,0),.032),S,.3)]
+    r+=[(barre(p,(.34,.05,.06),(.38,.03,.15),.014),G,.8),(boule(p,(.39,.01,.17),.030),S,.7)]
+    for z in (-1,1): r+=[(barre(p,(-.29,.0,z*.03),(-.35,-.36,z*.17),.018),A,.5),(boule(p,(-.352,-.375,z*.175),.030),S,.3)]
+    return r
+def douille(p,sale=True):
+    """Une douille de .223 : corps, epaule, collet ouvert, gorge et culot. Des encoches au couteau pres du culot."""
+    c=(150,112,54) if sale else (178,138,70); d=np.minimum.reduce([cyl(p-L(0,-.18,0),.200,.52,.02),cone(p-L(0,.42,0),.200,.125,.09,.01),cyl(p-L(0,.62,0),.122,.14,.01)]); d=np.maximum(d,-cyl(p-L(0,.70,0),.092,.14,.01)); d=np.maximum(d,-tore(p-L(0,-.62,0),.205,.026)); return d,c
+def douilles(p):
+    r=[]
+    for k,(x,y,z,a,b) in enumerate(((-.62,-.30,.35,84,20),(-.20,-.32,.62,96,-35),(.34,-.30,.48,88,60),(.72,-.32,.05,92,-10),(-.70,-.32,-.30,86,-60),(.10,-.02,.12,80,35),(-.28,-.04,-.10,98,-15),(.42,-.32,-.45,90,80))):
+        q=rot(rot(p-L(x,y,z),'y',b),'z',a); d,c=douille(q); d=np.minimum.reduce([d]); 
+        for n in range(k+1): d=np.maximum(d,-box(q-L(0,-.52+.075*n,.20),(.16,.012,.03),.004))
+        r.append((d,tuple(int(v*(.84+.05*(k%5))) for v in c),.55))
+    return r+[(box(p-L(0,-.60,0),(1.10,.07,.80),.06)+.03*np.sin(p[...,0]*7)*np.sin(p[...,2]*6),(124,112,92),.02)]
+def neuvieme(p): d,c=douille(p,False); return [(d,c,.8)]
+def oeuf(p,c,r): q=p-L(*c); k0=norm(q/L(*r)); k1=norm(q/L(*r)/L(*r))+1e-9; return k0*(k0-1)/k1
+def fondre(a,b,k): h=np.clip(.5+.5*(b-a)/k,0,1); return b+(a-b)*h-k*h*(1-h)
+def casque(p):
+    """Le casque des Rangers de la RNC : coque noire cabossee, masque a gaz a deux verres rouges, cartouche de filtre au menton, deux filtres sur les joues, et le col du manteau."""
+    N,A,G,C,K=(78,76,72),(104,98,88),(58,56,54),(118,84,54),(112,96,66); z=lambda q:rot(q,'x',90); r=[]; m=L(np.array(1.),1.,1.) if False else None; s=np.stack([np.abs(p[...,0]),p[...,1],p[...,2]],-1)
+    coque=oeuf(p,(0,.26,-.06),(.76,.62,.82)); coque=np.maximum(coque,-(p[...,1]+.02+.10*p[...,2])); bord=np.maximum(np.maximum(oeuf(p,(0,.26,-.06),(.84,.70,.92)),-(p[...,1]+.03+.10*p[...,2])),p[...,1]-.12+.10*p[...,2]); crete=np.maximum(np.maximum(oeuf(p,(0,.26,-.06),(.80,.67,.87)),np.abs(p[...,0])-.10),-(p[...,1]-.40)); ecaille=np.where((bruit(p*2.4,31)*.6+bruit(p*5.,32)*.4>.60)[...,None],L(120,112,98),np.where((bruit(p*1.6,33)>.62)[...,None],L(66,52,40),L(*N))); r+=[(coque,ecaille,.32),(bord,A,.35),(crete,A,.35)]
+    face=fondre(oeuf(p,(0,-.18,.22),(.60,.60,.56)),oeuf(p,(0,-.52,.34),(.40,.34,.44)),.12); face=np.maximum(face,p[...,1]-.20); r.append((face,G,.30)); r.append((np.maximum(np.maximum(oeuf(p,(0,-.18,.22),(.64,.64,.60)),np.abs(p[...,1]-.17)-.045),-(p[...,2]-.1)),A,.35))   # la charniere du masque
+    e=s-L(.27,-.06,.72); e=rot(e,'y',-20); e=rot(e,'x',6); r+=[(cyl(z(e),.215,.10,.03),(60,58,56),.45),(tore(z(e-L(0,0,.10)),.195,.045),(104,98,90),.6),(oeuf(e,(0,0,.06),(.165,.165,.085)),(214,30,18),1.0)]
+    q=p-L(0,-.52,.80); q=rot(q,'x',14); r+=[(cyl(z(q),.225,.17,.04),(70,68,64),.4),(tore(z(q-L(0,0,.16)),.185,.035),(112,104,92),.6),(cyl(z(q-L(0,0,.13)),.16,.06,.02),(34,33,33),.2)]
+    for k in (-.09,0,.09): r.append((barre(q,(-.12,k,.20),(.12,k,.20),.016),(92,86,78),.4))
+    j=s-L(.50,-.48,.40); j=rot(j,'y',-52); r+=[(cyl(z(j),.165,.13,.03),(82,80,72),.4),(tore(z(j-L(0,0,.12)),.135,.028),(116,106,90),.5)]
+    r.append((barre(s,(.60,.02,.05),(.52,-.44,.10),.05),(70,54,38),.1)); r.append((oeuf(s,(.76,.12,-.05),(.09,.20,.20)),A,.35))                                         # la sangle, et la charniere du casque
+    col=np.maximum(np.abs(np.hypot(p[...,0],p[...,2]+.02)-(.74+.16*np.clip(-p[...,1]-.6,0,1)))-.055,np.abs(p[...,1]+.86)-.20-.10*np.abs(p[...,0])); col=np.maximum(col,-(boule(p*L(1,1.,1),(0,-.62,1.02),.40))); r.append((col*.8,C,.12)); r.append((np.maximum(np.abs(p[...,1]+1.06)-.07,np.hypot(p[...,0],p[...,2])-.86),(66,46,30),.08))
+    return r
+LISTE=[('boranger',casque,dict(taille=78,vue=(-7,17),ech=1.24,sale=.60,haut=1.0)),('bodouill',douilles,dict(taille=74,vue=(-42,-20),ech=1.35,sale=.45)),('boneuvi',neuvieme,dict(taille=60,vue=(-30,-20),ech=1.05,sale=.15)),('bohecate',hecate,dict(taille=196,vue=(-13,24),ech=1.42,sale=.22,haut=.44,fin=3)),('boenvelo',enveloppe,dict(taille=58,vue=(-52,-24),ech=1.15,sale=.12)),('bodoigt',doigt,dict(taille=56,vue=(-34,-30),ech=1.2,sale=.15)),('bobocal',bocal,dict(taille=60,vue=(-14,-20),ech=1.0,sale=.08)),('bopiece',piece,dict(taille=44,vue=(-52,-20),ech=1.0)),('bocasser',casserole,dict(taille=62,vue=(-34,-28),ech=1.62)),('bogrille',grille_pain,dict(taille=60,vue=(-26,-34),ech=1.35,sale=.25)),('botampon',tampon,dict(taille=50,vue=(-16,-20),ech=1.12)),('bojoint',joint,dict(taille=54,vue=(-48,-20),ech=1.05,sale=.45)),('bobouton',bouton,dict(taille=44,vue=(-56,-18),ech=1.05)),('boreveil',reveil,dict(taille=60,vue=(12,-28),ech=1.18,sale=.3))]
 if __name__=='__main__':
-    im=[(n,rendu(n,f,**k)) for n,f,k in LISTE]
+    im=[(n,rendu(n,f,**k)) for n,f,k in LISTE if len(sys.argv)<4 or n in sys.argv[3:]]
     if len(sys.argv)>2:
-        W=Image.new('RGB',(len(im)*400,400),(40,60,60)); C=PAL.astype(np.uint8).copy(); C[0]=(40,60,60)
-        for i,(n,a) in enumerate(im): W.paste(Image.fromarray(C[a]).resize((a.shape[1]*6,a.shape[0]*6),0),(i*400+5,5))
+        W=Image.new('RGB',(len(im)*600,500),(40,60,60)); C=PAL.astype(np.uint8).copy(); C[0]=(40,60,60)
+        for i,(n,a) in enumerate(im): W.paste(Image.fromarray(C[a]).resize((a.shape[1]*6,a.shape[0]*6),0),(i*600+5,5))
         W.save(sys.argv[2])
     print(len(im),'icones')

@@ -4,12 +4,12 @@ from drv import *
 import drv,io,contextlib
 def q(*a,**k):
     with contextlib.redirect_stdout(io.StringIO()): return cmd(*a,**k)
-src=open('src/Trials.cs',encoding='utf-8').read(); M={'BOULON2':173,'ABRI47':174,'BONENT':175,'VISAVIS':176,'PROVID':177,'PEAGE':178,'RIVETS':179,'ZERO':180,'PASENC':181,'BUNKER':182,'NEUFCENT':183,'RELAIS':184,'AVANT':185,'EGLISE':186,'FOND1':188,'KERMES2':190}
+src=open('src/Trials.cs',encoding='utf-8').read(); M={'BOULON2':173,'ABRI47':174,'BONENT':175,'VISAVIS':176,'PROVID':177,'PEAGE':178,'RIVETS':179,'ZERO':180,'PASENC':181,'BUNKER':182,'NEUFCENT':183,'RELAIS':184,'AVANT':185,'EGLISE':186,'FOND1':188,'KERMES2':190,'POMPE':198,'CAMPKH':199,'COLLEC':200}
 B={}
 for b in re.findall(r'new Band\{(.*?)\}\}[,;}]',src,re.S):
     g=lambda k,d=0:(re.search(k+r'="?(\w+)',b) or [0,d])[1]
     who=[(int(m[0]),int(m[1]),m[3].strip('"').replace('Suits.Woman','nmprmb').replace('Suits.Man','nmjmpb'),*map(int,m[4:9])) for m in re.findall(r'\((\d+),(\d+),(\d+),([\w."]+),(\d+),(\d+),(\d+),(\d+),(\d+)\)',b)]
-    x,y=who[0][:2]; B[g('Key').lower()]=dict(map=M[g('Map')],e=int(g('E')),at=(x-7,y+2),who=who)
+    x,y=who[0][:2]; B[g('Key').lower()]=dict(map=M.get(g('Map'),0),e=int(g('E')),at=(x-7,y+2),who=who)
 S=lambda m,at,team,e=0,sets=(),r=0:dict(map=m,e=e,at=at,team=team,sets=sets,r=r)
 B.update(embuscade=S(182,(80,112),237,0,('sets boembus_ 1',)), relais=S(184,(96,112),235), avant=S(185,(92,108),236), corde=S(180,(87,102),236,0,('sets bocompte 2','sets bojeudi_ 1','days 4')), poste1=S(191,(76,112),235), poste2=S(192,(76,110),235), poste3=S(193,(78,110),235), fanfare=S(186,(70,116),0), colosse=S(190,(100,100),244), loyal=S(190,(100,100),241), bunker=S(182,(99,110),236,2), abri=S(174,(111,100),232,1), peage=S(178,(90,100),235))
 P={ # caracteristiques, armes legeres visees, equipement par niveau : armure, arme, munition, soins, super soins

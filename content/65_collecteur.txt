@@ -1,0 +1,274 @@
+@ BOCORIV | Le corps d'Ivo | Ivo's body | ... | ... | none | Ivo | Ivo
+! Un homme en salopette, face contre terre. Il a encore une lampe à la main, et elle est éteinte depuis plusieurs jours. | A man in overalls, face down. There's still a lamp in his hand, and it went out several days ago.
+* vu {&IVOVU=1}
+* accueil
+= accueil
+Les piqûres sont petites, et il y en a beaucoup. Sur sa poche, une étiquette du Bureau des eaux : "IVO". La poche est boutonnée, et il y a quelque chose dedans. | The stings are small, and there are a lot of them. On his pocket there's a label from the Water Office: "IVO." The pocket is buttoned, and there's something in it.
+- fouille {} [Déboutonner la poche.] | [Unbutton the pocket.]
+- . {} [Le laisser.] | [Leave him.]
+= fouille {&IVOVU:=1; xp 250}
+Un carnet, et une vieille carte de service en métal : "MAINTENANCE, 0417". Dans le carnet : "On est trois, pour une vanne. Ott a dit : deux jours. Tessa a trouvé la carte dans un casier, elle dit que les machines d'en bas l'écoutent. Bram est parti devant. Il part toujours devant." | A notebook, and an old metal service card: "MAINTENANCE, 0417." In the notebook: "There's three of us, for one valve. Ott said two days. Tessa found the card in a locker, she says the machines down below listen to it. Bram went on ahead. He always goes on ahead."
+- . {} [Prendre la carte, et lui fermer les yeux.] | [Take the card, and close his eyes.]
+= vu
+Il n'a plus rien dans les poches. Quelqu'un devrait le remonter. | There's nothing left in his pockets. Somebody ought to bring him up.
+- . {} [Continuer.] | [Go on.]
+
+@ BOCORBR | Le corps de Bram | Bram's body | ... | ... | none | Bram | Bram
+! Un homme couché sur le dos, à deux pas d'un volant jaune. Son bras droit est brûlé jusqu'au coude. | A man lying on his back, two steps from a yellow wheel. His right arm is burned up to the elbow.
+* accueil
+= accueil
+Ce n'est pas une bête qui a fait cela, c'est de la vapeur. Sur sa main gauche, il a écrit au crayon gras, en grosses lettres, pour lui-même ou pour le suivant : "PAS LA ROUGE EN PREMIER." | No animal did this. It was steam. On his left hand he wrote, in grease pencil, in big letters, for himself or for whoever came next: "NOT THE RED ONE FIRST."
+- . {&BRAMVU=0; &BRAMVU:=1; xp 200} [Retenir la leçon.] | [Learn from it.]
+- . {&BRAMVU=1} [Le laisser.] | [Leave him.]
+
+@ BOCONSI | Consigne murale | Wall notice | ... | ... | none | Consigne | Notice
+! Un panneau d'affichage, à moitié mangé par le sel. | A notice board, half eaten away by salt.
+* accueil
+= accueil
+"CONSIGNE 12. ON PURGE AVANT D'ALIMENTER. ON ALIM..." La suite est partie avec la peinture. En bas, une main plus récente, il y a peut-être quarante ans, a ajouté : "Et surtout, dans l'ordre." | "PROCEDURE 12. BLEED BEFORE YOU FEED. FEED BEF..." The rest came off with the paint. At the bottom a more recent hand, maybe forty years ago, has added: "And above all, in order."
+- . {} [Regarder les tuyaux.] | [Look at the pipes.]
+
+@ BOVANNP | Vanne bleue | Blue valve | ... | ... | none | Vanne bleue | Blue valve
+! Un volant bleu, plus grand que tes deux mains. Sur la plaque : "PURGE". | A blue wheel, bigger than both your hands. On the plate: "BLEED."
+* fini {&VANNES=1}
+* ouverte {&VANSEQ>=1}
+* accueil
+= accueil
+Il est dur, mais il n'est pas bloqué. Le tuyau part dans le mur, et il est froid. | It's stiff, but it isn't stuck. The pipe runs into the wall, and it's cold.
+- tourne {} [Tourner.] | [Turn it.]
+- . {} [Ne pas y toucher.] | [Leave it alone.]
+= tourne {&VANSEQ:=1}
+Un tour, deux tours. Derrière le mur, quelque chose se vide, longuement, comme un homme qui expire. Au plafond, les tuyaux arrêtent de trembler. | One turn, two turns. Behind the wall something empties, on and on, like a man breathing out. Overhead the pipes stop shaking.
+- . {} [Lâcher le volant.] | [Let go of the wheel.]
+= ouverte
+La purge est ouverte. Il n'y a plus rien à faire ici. | The bleed is open. There's nothing more to do here.
+- . {} [Partir.] | [Leave.]
+= fini
+Le volant tourne tout seul, d'un quart de tour, puis il revient. La station respire. | The wheel turns by itself, a quarter turn, and comes back. The station is breathing.
+- . {} [Partir.] | [Leave.]
+
+@ BOVANNF | Vanne jaune | Yellow valve | ... | ... | none | Vanne jaune | Yellow valve
+! Un volant jaune. Sur la plaque : "ALIMENTATION". | A yellow wheel. On the plate: "FEED."
+* fini {&VANNES=1}
+* ouverte {&VANSEQ>=2}
+* accueil
+= accueil
+Le tuyau tremble sous ta main. Il y a de la pression derrière, et elle attend. | The pipe shakes under your hand. There's pressure behind it, waiting.
+? {&VANSEQ=1} Le tuyau ne tremble plus. Derrière, c'est vide, et cela sonne creux. | The pipe isn't shaking anymore. It's empty behind, and it sounds hollow.
+- tournef {&VANSEQ=1} [Tourner.] | [Turn it.]
+- vapeur {&VANSEQ=0} [Tourner.] | [Turn it.]
+- . {} [Ne pas y toucher.] | [Leave it alone.]
+= tournef {&VANSEQ:=2}
+L'eau arrive par en dessous. On l'entend monter le long du mur, chercher son chemin, et remplir un à un des tuyaux vides depuis très longtemps. | The water comes from underneath. You can hear it climb along the wall, look for its way, and fill, one by one, pipes that have been dry for a very long time.
+- . {} [Lâcher le volant.] | [Let go of the wheel.]
+= vapeur {&VANSEQ:=0; hurt 25}
+Un joint lâche, et un jet blanc te passe sur l'épaule. Tu refermes le volant avec le coude. Quelque part, deux autres volants tournent tout seuls et se remettent à zéro. | A gasket gives, and a white jet goes across your shoulder. You shut the wheel with your elbow. Somewhere, two other wheels turn by themselves and go back to zero.
+- . {} [Reculer.] | [Step back.]
+= ouverte
+L'eau passe. Le tuyau est froid, et il transpire. | The water's going through. The pipe is cold, and it's sweating.
+- . {} [Partir.] | [Leave.]
+= fini
+L'eau passe. Le tuyau est froid, et il transpire. | The water's going through. The pipe is cold, and it's sweating.
+- . {} [Partir.] | [Leave.]
+
+@ BOVANNR | Vanne rouge | Red valve | ... | ... | none | Vanne rouge | Red valve
+! Un volant rouge. Sur la plaque : "PRESSION". La peinture est cloquée, comme si elle avait eu chaud récemment. | A red wheel. On the plate: "PRESSURE." The paint is blistered, as if it had been hot not long ago.
+* fini {&VANNES=1}
+* accueil
+= accueil
+Le volant est tiède. Un gant y est resté collé, et le bout des doigts a fondu. | The wheel is warm. A glove is still stuck to it, and the fingertips have melted.
+- tourner {&VANSEQ=2} [Tourner.] | [Turn it.]
+- vapeur {&VANSEQ<2} [Tourner.] | [Turn it.]
+- . {} [Ne pas y toucher.] | [Leave it alone.]
+= vapeur {&VANSEQ:=0; hurt 30}
+Le volant part tout seul. Un jet de vapeur coupe la pièce en deux, exactement à la hauteur où tu tenais la main. Quand on y voit de nouveau, les trois volants sont revenus à zéro. | The wheel takes off by itself. A jet of steam cuts the room in two, exactly at the height where your hand was. When you can see again, all three wheels have gone back to zero.
+- . {} [Souffler sur ta main.] | [Blow on your hand.]
+= tourner {&VANNES:=1; xp 900}
+La grande turbine fait un tour, comme pour voir. Puis un deuxième. Sous le plancher, une pompe se réveille, et l'eau qui noyait l'étage du dessous s'en va en grondant. Au milieu de la salle, autour de la grille, le sol est déjà presque sec. | The big turbine makes one turn, as if to see. Then a second. Under the floor a pump wakes up, and the water that had been drowning the level below goes off with a rumble. In the middle of the hall, around the grating, the floor is already drying.
+- . {} [Ecouter la turbine.] | [Listen to the turbine.]
+= fini
+La turbine tourne. L'aiguille est dans le vert, et elle a l'air surprise d'y être. | The turbine's turning. The needle's in the green, and looks surprised to be there.
+- noie {&NOYECO=0; &SABOTE=0} [Refermer d'un quart de tour, et laisser l'eau redescendre à l'étage du dessous.] | [Close it a quarter turn, and let the water run back down to the level below.]
+- . {} [Ne plus y toucher.] | [Don't touch it again.]
+= noie {&NOYECO:=1; karma -30; xp 150}
+L'eau redescend. Tu comptes jusqu'à deux cents, et tu rouvres. En dessous, on a crié, et puis on a arrêté. | The water runs back down. You count to two hundred, and open it again. Below, there was shouting, and then there wasn't.
+- . {} [Attendre que cela s'écoule.] | [Wait for it to drain.]
+
+@ BOPUPIC | Pupitre de maintenance | Maintenance desk | ... | ... | none | Pupitre | Desk
+! Un pupitre allumé. Cinq petites lumières se promènent sur un plan de la salle. | A desk, switched on. Five little lights are wandering around a map of the hall.
+* eteint {&ROBCOL=1}
+* accueil
+= accueil
+"CINQ UNITES EN RONDE. CONSIGNE : EVACUER LE PERSONNEL NON AUTORISE. PERSONNEL AUTORISE PRESENT : AUCUN. PRESENTEZ VOTRE CARTE DE SERVICE." | "FIVE UNITS ON ROUNDS. ORDERS: REMOVE UNAUTHORIZED PERSONNEL. AUTHORIZED PERSONNEL PRESENT: NONE. PRESENT YOUR SERVICE CARD."
+- arret {&IVOVU=1} [Glisser la carte de service 0417.] | [Insert service card 0417.]
+~ arret/arret_non 12 -25 {&IVOVU=0} [Convaincre la machine que tu fais partie du personnel.] | [Convince the machine that you're on the staff.]
+~ arret/arret_non 13 -30 {&IVOVU=0} [Débrancher ce qui dépasse.] | [Unplug whatever sticks out.]
+- . {} [Ne pas y toucher.] | [Leave it alone.]
+= arret {&ROBCOL:=1; xp 400}
+"BONJOUR, 0417. VOUS AVEZ CENT SOIXANTE-QUATRE ANS DE RETARD. RONDE SUSPENDUE." Les cinq lumières s'arrêtent, chacune à sa place. Dans la salle, on n'entend plus que l'eau. | "HELLO, 0417. YOU ARE ONE HUNDRED AND SIXTY-FOUR YEARS LATE. ROUNDS SUSPENDED." The five lights stop, each in its place. In the hall there's nothing to be heard now but the water.
+- . {} [Retirer la carte.] | [Take the card back.]
+= arret_non {hurt 8}
+"PERSONNEL NON AUTORISE." Le pupitre te le dit, puis il te le fait sentir, par le bout des doigts. | "UNAUTHORIZED PERSONNEL." The desk tells you so, and then makes you feel it, through your fingertips.
+- . {} [Secouer ta main.] | [Shake your hand.]
+= eteint
+"RONDE SUSPENDUE. BONNE JOURNEE, 0417." | "ROUNDS SUSPENDED. HAVE A NICE DAY, 0417."
+- . {} [Laisser le pupitre.] | [Leave the desk.]
+
+@ BOCASIC | Casier fermé | Locked locker | ... | ... | none | Casier | Locker
+! Un casier à code, avec une tête de mort dessinée au marqueur, et dessous : "C'est une blague. Ou pas." | A locker with a combination lock and a skull drawn on it in marker. Underneath: "Just kidding. Or not."
+* vide {&CASCOL=1}
+* accueil
+= accueil
+Quatre molettes. La porte est froide, sauf à un endroit, près de la charnière. | Four dials. The door is cold, except in one spot, near the hinge.
+- ouvreh {&TESSAV>=1; x(get_pc_stat(1) >= 12)} [Composer le code de Tessa.] | [Dial in Tessa's code.]
+- ouvreb {&TESSAV>=1; x(get_pc_stat(1) < 12)} [Composer le code de Tessa.] | [Dial in Tessa's code.]
+~ ouvreh/ouvre_non 11 -25 {&TESSAV=0; x(get_pc_stat(1) >= 12)} [Désarmer ce qui chauffe, puis ouvrir.] | [Disarm whatever's warm, then open it.]
+~ ouvreb/ouvre_non 11 -25 {&TESSAV=0; x(get_pc_stat(1) < 12)} [Désarmer ce qui chauffe, puis ouvrir.] | [Disarm whatever's warm, then open it.]
+- . {} [Laisser le casier.] | [Leave the locker.]
+= ouvreh {&CASCOL:=1; give 24 1; give 38 3; give 144 2; xp 350}
+Ce n'était pas une blague : il y a une grenade, attachée à la charnière par un fil. Elle ne servira plus. Derrière elle, l'arme de service du chef d'équipe, graissée et emballée en octobre 2077, avec trois recharges, et deux grosses seringues. | It wasn't a joke: there's a grenade, wired to the hinge. It won't be needed anymore. Behind it is the shift supervisor's sidearm, greased and wrapped up in October of 2077, with three spare cells and two big syringes.
+- . {} [Tout prendre.] | [Take everything.]
+= ouvreb {&CASCOL:=1; give 379 1; give 16 1; give 38 2; give 40 3; xp 350}
+Ce n'était pas une blague : il y a une grenade, attachée à la charnière par un fil. Elle ne servira plus. Derrière elle, une bonne veste de cuir renforcée, le pistolet laser du chef d'équipe, deux recharges et trois stimpaks. | It wasn't a joke: there's a grenade, wired to the hinge. It won't be needed anymore. Behind it are a good reinforced leather jacket, the shift supervisor's laser pistol, two spare cells and three stimpaks.
+- . {} [Tout prendre.] | [Take everything.]
+= ouvre_non {hurt 35}
+Ce n'était pas une blague. Tu as eu le temps de te tourner, et c'est ton dos qui a tout pris. La porte, elle, n'a pas bougé. | It wasn't a joke. You had time to turn around, and your back took all of it. The door hasn't budged.
+- . {} [Te relever.] | [Get up.]
+= vide
+Il reste une odeur de graisse, et une photo d'équipe : onze personnes, devant une turbine neuve. | All that's left is a smell of grease, and a photograph of the crew: eleven people, in front of a brand new turbine.
+- . {} [Refermer.] | [Close it.]
+
+@ BOTESSA | Tessa, du Bureau des eaux | Tessa, of the Water Office | N'approchez pas ! | Stay back! | depot | Tessa | Tessa
+! Une jeune femme en salopette, une clé anglaise à la main. Elle la tient par le mauvais bout, et elle ne s'en est pas aperçue. | A young woman in overalls with a wrench in her hand. She's holding it by the wrong end, and she hasn't noticed.
+* ville {&TESSAV=2}
+* retour {&TESSAV=1}
+* accueil
+= accueil {&TESSAV:=1}
+Vous parlez. Les autres ne parlent pas. Elle met un moment à baisser la clé. "Tessa. Je suis là depuis six jours. J'ai mangé une boîte de cirage. C'est Ott qui vous envoie ? Il nous a cherchés ?" | You talk. The others don't talk. It takes her a moment to lower the wrench. "Tessa. I've been here six days. I ate a tin of boot polish. Did Ott send you? Has he been looking for us?"
+= retour
+Elles sont toujours là ? Je les entends passer. Toutes les onze minutes. | Are they still out there? I can hear them go by. Every eleven minutes.
+? {&ROBCOL=1} Elles se sont arrêtées. J'ai compté douze minutes, puis treize. J'ai pleuré à quatorze. | They've stopped. I counted to twelve minutes, then thirteen. I cried at fourteen.
+% Oui ? | Yes?
++ accueil,retour
+- equipe {} Qu'est-ce qui vous est arrivé ? | What happened to you?
+- vannes {&VANNES=0} Comment descend-on plus bas ? | How do you get further down?
+- khans {} Des Khans sont passés par ici. | Some Khans came through here.
+- machines {&ROBCOL=0} Comment arrêter ces machines ? | How do I stop those machines?
+- libre {x(&ROBCOL == 1 or &VANNES == 1)} La voie est libre. Remontez. | The way's clear. Go on up.
+- . {} Ne bougez pas d'ici. | Stay right here.
+= equipe
+Ott nous a choisis, parce qu'on ne pose pas de questions. Ivo a été piqué dans les galeries. Bram est allé droit sur la vanne rouge, parce que c'était la plus grosse. Moi, j'ai fermé la porte. Je l'ai entendu, et je n'ai pas rouvert. | Ott picked us because we don't ask questions. Ivo got stung in the galleries. Bram went straight for the red valve, because it was the biggest. Me, I shut the door. I heard him, and I didn't open it again.
+? {&BRAMVU=1} Ott nous a choisis, parce qu'on ne pose pas de questions. Ivo a été piqué dans les galeries. Bram est allé droit sur la vanne rouge. Vous l'avez vu, n'est-ce pas ? Il avait écrit sur sa main. C'est pour moi qu'il l'avait écrit. Et moi, je n'ai pas rouvert la porte. | Ott picked us because we don't ask questions. Ivo got stung in the galleries. Bram went straight for the red valve. You saw him, didn't you? He'd written on his hand. It was me he wrote it for. And I didn't open the door.
+- retour {iq 0} Vous êtes vivante. C'est déjà ça. | You're alive. That's something.
+= khans
+Je les ai entendus. J'ai cru que c'était Ott, et j'ai failli ouvrir. Ils couraient, ils toussaient, et il y en a un qui priait. Ils ont levé la grille, et ils sont descendus quand il restait encore un peu de place au-dessus de l'eau. Ensuite, elle a monté derrière eux. | I heard them. I thought it was Ott, and I nearly opened up. They were running, they were coughing, and one of them was praying. They lifted the grating and went down while there was still some room above the water. Then it rose behind them.
+- retour {iq 0} Ils sont donc coincés en bas. | So they're trapped down there.
+= vannes
+Il y a trois volants, et une grille au milieu de la salle. En dessous, c'est plein d'eau. Il faut vider, remplir, et pousser. Vider, remplir, pousser. Je me le répète depuis six jours. Le casier à tête de mort, à côté, c'est 1-0-2-3. Si vous allez en bas, prenez ce qu'il y a dedans. | There are three wheels, and a grating in the middle of the hall. It's full of water underneath. You have to empty, fill, and push. Empty, fill, push. I've been saying it to myself for six days. The locker with the skull on it, next door, is 1-0-2-3. If you're going down, take what's in it.
+- retour {iq 0} J'ai une autre question. | I have another question.
+- . {} J'y vais. | I'm going.
+= machines
+Le pupitre, là. Il demande une carte de service. J'en avais trouvé une, et je l'ai donnée à Ivo, pour lui porter chance. Elle regarde la clé anglaise. "Il faudrait retourner la lui prendre. Je n'ai pas pu." | The desk there. It wants a service card. I'd found one, and I gave it to Ivo, for luck. She looks at the wrench. "Somebody would have to go back and take it off him. I couldn't."
+? {&IVOVU=1} Le pupitre, là. Il demande une carte de service. Celle que vous avez dans la main. Elle la reconnaît, et elle ne demande pas où tu l'as trouvée. | The desk there. It wants a service card. The one in your hand. She recognizes it, and doesn't ask you where you found it.
+- retour {iq 0} J'ai une autre question. | I have another question.
+- . {} Je m'en occupe. | I'll take care of it.
+= libre {&TESSAV:=2; xp 600; karma 15; fade}
+Elle passe la porte la première, en rasant le mur. Au pied de l'échelle, elle se retourne. "L'eau, ce matin, elle n'avait pas la même odeur", dit-elle. "J'en ai bu quand même, au tuyau. Il y en a un, tout au fond, qui n'a jamais le même goût que les autres. C'est celui-là que j'ai choisi." Puis elle monte, et elle ne s'arrête plus. | She goes through the door first, keeping close to the wall. At the foot of the ladder she turns around. "The water smelled different this morning," she says. "I drank some anyway, from a pipe. There's one, way down at the bottom, that never tastes like the others. That's the one I picked." Then she climbs, and doesn't stop.
+- . {} [L'écouter monter.] | [Listen to her climb.]
+= ville
+J'ai repris le travail. Ott voulait que je dorme, mais quand je dors, je compte onze minutes. Elle tient sa clé par le bon bout. "Merci. Je le dirai à qui voudra, et même aux autres." | I've gone back to work. Ott wanted me to sleep, but when I sleep, I count eleven minutes. She's holding her wrench by the right end. "Thank you. I'll tell anybody who wants to hear it, and even the ones who don't."
+- . {} Prenez soin de vous, Tessa. | Take care of yourself, Tessa.
+
+@ BOORHAN | Orhan, sous la Station | Orhan, under the Station | Debout ! | On your feet! | none | Orhan | Orhan
+! Un Khan trempé jusqu'à la taille, un foulard noué sur la bouche. Ses mains sont brûlées, comme s'il avait lavé quelque chose de brûlant. | A Khan soaked to the waist, with a scarf tied over his mouth. His hands are burned, as if he'd been washing something hot.
+* fini {&SABOTE>=1}
+* accueil
+= fini
+On s'en va. On ne boira plus jamais dans un seau, je crois. | We're going. I don't think we'll ever drink from a bucket again.
+- . {} [Les laisser passer.] | [Let them by.]
+= accueil
+N'approchez pas de l'eau. Il l'a dit avant de lever son fusil, et cela le surprend autant que toi. "C'est monté derrière nous. On est cinq. Il y en avait deux de plus, ce matin, ils ont glissé dedans." Derrière lui, quelqu'un tousse sans arriver à finir. | Keep away from the water. He said it before he raised his rifle, and it surprises him as much as it does you. "It came up behind us. There are five of us. There were two more this morning. They slipped into it." Behind him somebody's coughing and can't get to the end of it.
+- pourquoi {} Vous saviez ce que c'était ? | Did you know what it was?
+~ sort/sort_non 14 -25 {} La voie est ouverte. Posez les armes, et montez. | The way out's open. Put down your guns, and climb.
+- sortsain {&CAMPTU>=2} Au camp, je les ai laissés partir. Je peux recommencer. | At the camp, I let them go. I can do it again.
+- soigne {x(&ABBDIT == 1 or has_skill(dude_obj, 7) >= 80)} Il lui faut du charbon et de l'eau propre. Il lui reste une heure. | He needs charcoal and clean water. He has an hour left.
+- bat {&SABOTE:=2} Il y a des enfants dans ces lits. [Se battre.] | There are children in those beds. [Fight.]
+= pourquoi {&TEMNOM:=1}
+Temur a dit : ils vomiront trois jours, et ils partiront. C'est tout. Trois jours. Il lève ses mains. "Il ne nous a pas dit de mettre des gants. Il n'en avait pas, lui non plus. Je crois qu'il ne savait pas." | Temur said: they'll throw up for three days, and they'll leave. That's all. Three days. He holds up his hands. "He didn't tell us to wear gloves. He wasn't wearing any either. I don't think he knew."
+- accueil2 {} [Le laisser finir.] | [Let him finish.]
+= accueil2
+Et vous, vous venez pour quoi ? Pour nous, ou pour l'eau ? | So what did you come for? Us, or the water?
+~ sort/sort_non 14 -20 {} Pour l'eau. Posez les armes, et montez. | The water. Put down your guns, and climb.
+- sortsain {&CAMPTU>=2} Pour l'eau. Au camp, j'ai laissé partir les vôtres. | The water. At the camp, I let your people go.
+- soigne {x(&ABBDIT == 1 or has_skill(dude_obj, 7) >= 80)} Celui qui tousse a une heure devant lui. Il lui faut du charbon et de l'eau propre. | The one who's coughing has an hour left. He needs charcoal and clean water.
+- bat {&SABOTE:=2} Pour vous. [Se battre.] | You. [Fight.]
+= sort {&SABOTE:=1; &ORHSAI:=1; xp 900; karma 5; fade}
+Il pose son fusil dans l'eau, sans y penser, et il regarde le canon devenir brun. Ils passent un par un, en te laissant le mur. Le dernier porte celui qui tousse. "La caisse est à côté", dit Orhan. "Prenez-la. On ne veut rien garder de cette journée." | He lays his rifle down in the water without thinking, and watches the barrel turn brown. They go by one at a time, leaving you the wall. The last one is carrying the one who coughs. "The chest is next door," says Orhan. "Take it. We don't want to keep anything from today."
+- . {} [Les regarder monter.] | [Watch them climb.]
+= sortsain {&SABOTE:=1; &ORHSAI:=1; xp 800; karma 10; fade}
+"Ma femme était au camp", dit-il. Il attend, et tu hoches la tête. Il pose son fusil contre le mur, au sec, avec soin, comme on range un outil qu'on ne reprendra pas. "Alors on monte." | "My wife was at the camp," he says. He waits, and you nod. He leans his rifle against the wall, where it's dry, carefully, the way you put away a tool you won't be using again. "Then we'll climb."
+- . {} [Les laisser passer.] | [Let them by.]
+= soigne {&SABOTE:=1; &ORHSAI:=2; xp 1000; karma 15; fade}
+Ils te regardent t'accroupir à côté d'un homme qui, ce matin, empoisonnait une ville. Quand il respire mieux, personne ne parle. Orhan pose les cinq fusils en tas, il réfléchit, et il pose aussi son couteau. "Je dirai à Sarnaï que c'est vous", dit-il. "Elle ne le croira pas, alors j'apporterai mes mains." | They watch you crouch down beside a man who, this morning, was poisoning a town. When he's breathing better, nobody speaks. Orhan puts the five rifles in a pile, thinks about it, and adds his knife. "I'll tell Sarnai it was you," he says. "She won't believe me, so I'll bring my hands."
+- . {} Montez. Lentement. | Climb. Slowly.
+= sort_non
+"On nous a déjà dit de poser les armes", répond-il. "Au printemps. Ils étaient trente." Les fusils se lèvent, l'un après l'autre. | "We've been told to put our guns down before," he answers. "In the spring. There were thirty of them." The rifles come up, one after another.
+- accueil2 {iq 0} Attendez. | Wait.
+- bat {&SABOTE:=2} [Se battre.] | [Fight.]
+= bat
+"Oui", dit-il. "Je sais." Il a l'air de te comprendre très bien. | "Yes," he says. "I know." He seems to understand you perfectly.
+- . {} [Tirer.] | [Shoot.]
+
+@ BOFUTSV | Fûts vides | Empty drums | ... | ... | none | Fûts | Drums
+! Sept fûts militaires, au bord du grand réservoir. La peinture a tenu mieux que le métal. | Seven military drums on the edge of the great tank. The paint has held up better than the metal.
+* lu {&FUTVU=1}
+* accueil
+= accueil
+Ils les ont ouverts à la hache, l'un après l'autre. Dans le grand réservoir, à côté, l'eau est lisse et brune, et rien ne s'y reflète. | They opened them with an ax, one after another. In the big tank beside them the water is smooth and brown, and nothing is reflected in it.
+- lit {} [Essuyer l'étiquette.] | [Wipe the label.]
+- . {} [T'éloigner.] | [Step away.]
+= lit {&FUTVU:=1; &INDCAR:=1; xp 500}
+"DEFOLIANT, USAGE MILITAIRE. NE PAS UTILISER A MOINS DE DIX KILOMETRES D'UNE NAPPE D'EAU. PERSISTANCE : 200 ANS." En dessous, au pochoir, quelqu'un a ajouté une adresse : "CARRIERE CRANE, HANGAR 2". | "DEFOLIANT, MILITARY USE. DO NOT USE WITHIN SIX MILES OF GROUNDWATER. PERSISTENCE: 200 YEARS." Below that, in stencil, somebody has added an address: "CRANE QUARRY, SHED 2."
+- . {} [Relire le dernier chiffre.] | [Read the last figure again.]
+= lu
+Deux cents ans. Le métal, lui, commence déjà à céder. | Two hundred years. The metal's already starting to give.
+- . {} [T'éloigner.] | [Step away.]
+
+@ BOFILCL | Filet d'eau claire | Trickle of clear water | ... | ... | none | Eau claire | Clear water
+! Une fente dans la roche, au ras du sol. L'eau qui en sort est si claire qu'on voit d'abord le bruit. | A crack in the rock, level with the floor. The water coming out of it is so clear that the sound reaches you first.
+* vu {&FILCLA=1}
+* accueil
+= accueil
+Elle coule doucement, et elle pousse l'eau brune devant elle, sans s'y mélanger. Il y a, tout autour, une petite plage de pierre propre. | It runs gently, pushing the brown water ahead of it without mixing. All around it is a small beach of clean stone.
+- goute {} [Goûter.] | [Taste it.]
+- sentir {} [La regarder à la lumière, avant.] | [Hold it up to the light first.]
+- . {} [T'éloigner.] | [Step away.]
+= sentir
+Rien ne flotte, rien ne brille, rien ne sent. C'est la première chose propre que tu vois depuis ce matin. | Nothing floats, nothing shines, nothing smells. It's the first clean thing you've seen since this morning.
+- goute {} [Goûter.] | [Taste it.]
+= goute {&FILCLA:=1; heal; xp 700}
+Elle est froide, et elle n'a pas du tout le même goût que la fontaine. Celle-ci n'a jamais vu le réservoir. Elle vient de loin, d'en haut, à travers la roche, et elle continue comme si de rien n'était. Tu en remplis un verre. | It's cold, and it doesn't taste anything like the fountain. This water's never seen the tank. It comes from a long way off, from higher up, through the rock, and it goes on running as if nothing had happened. You fill a glass.
+- . {} [Garder le verre bien droit.] | [Keep the glass level.]
+= vu
+Elle coule toujours. Tu as l'impression idiote qu'elle t'attendait. | It's still running. You have the silly feeling that it was waiting for you.
+- . {} [T'éloigner.] | [Step away.]
+
+@ BOCOFSA | Caisse des Khans | The Khans' chest | ... | ... | none | Caisse | Chest
+! Une caisse en bois, au sec, sur un lit de camp. C'est la seule chose qu'ils aient pensé à mettre en hauteur. | A wooden chest, dry, up on a cot. It's the only thing they thought to keep off the floor.
+* vide {&SABORD=1}
+* accueil
+= accueil
+Pas de cadenas. Ils n'attendaient personne. | No padlock. They weren't expecting anybody.
+? {&SABOTE=0} Pas de cadenas. A côté, on entend des voix, et une toux. | No padlock. Next door you can hear voices, and a cough.
+- ordre {x(&SABOTE == 1 or &SABOTE == 3)} [L'ouvrir.] | [Open it.]
+~ ordre/ordre_non 8 -20 {&SABOTE=0} [L'ouvrir sans bruit.] | [Open it quietly.]
+- . {} [La laisser.] | [Leave it.]
+= ordre {&SABORD:=1; &TEMNOM:=1; give 51 2; give 40 3; caps 400; xp 500}
+Deux bâtons de dynamite, trois stimpaks, quatre cents dollars, et une feuille d'une très belle écriture : "Le camp restera debout, avec six hommes. Ils viendront, parce qu'ils viennent toujours. Quand leurs soldats seront en haut, vous serez en bas. Trois jours, et ils partiront. T." | Two sticks of dynamite, three stimpaks, four hundred dollars, and a sheet in very fine handwriting: "The camp will stay up, with six men in it. They'll come, because they always come. When their soldiers are at the top, you'll be at the bottom. Three days, and they'll leave. T."
+- . {} [Garder la feuille.] | [Keep the paper.]
+= ordre_non
+Le couvercle grince. A côté, les voix s'arrêtent, mais la toux continue. | The lid creaks. Next door the voices stop, but the coughing goes on.
+- . {} [Ne plus bouger.] | [Keep still.]
+= vide
+Une caisse vide, encore sèche. | An empty chest, still dry.
+- . {} [Refermer.] | [Close it.]

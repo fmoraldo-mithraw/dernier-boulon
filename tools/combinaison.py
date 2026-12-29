@@ -13,7 +13,7 @@ def extraire():
     for i in range(0,len(l),900): subprocess.run([T,'cat',SRC]+l[i:i+900],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 def palette():
     p=np.frombuffer(open(SRC+'/color.pal','rb').read()[:768],np.uint8).reshape(256,3).astype(int)*4; return np.minimum(p,255)
-PAL=None; JAUNE=None; BLEU=None
+NUM=os.environ.get('NUMERO','47'); TROUS=None; PAL=None; JAUNE=None; BLEU=None
 def classes():
     global PAL,JAUNE,BLEU
     PAL=palette(); r,g,b=PAL.T; JAUNE=(r>b+24)&(g>b+20)&(abs(r-g)<52); JAUNE[0]=False; JAUNE[229:]=False; JAUNE[[89,90,91,74,72,75,79,73]]=True; BLEU=(b>r+8)&(b>=g); BLEU[0]=False; BLEU[229:]=False; lu=(PAL@np.array([3,5,2]))/10; CHEVEUX[:]=(lu>8)&(lu<74)&(r>=b)&(r<118)|((g>r)&(lu<26)&(lu>8)); CHEVEUX[0]=False; CHEVEUX[229:]=False
@@ -64,19 +64,28 @@ def grille(rows): return np.array([[c=='#' for c in r] for r in rows],float)
 QUATRE_SEPT=grille(['##...##..#########.','##...##..##########','##...##.........###','##...##........###.','##...##.......###..','##...##.......###..','#########....###...','#########....###...','.....##.....###....','.....##.....###....','.....##.....###....','.....##.....###....'])
 # le meme, au pixel pres : a cette taille, un dessin tourne et reduit ne se lit plus
 PIXELS={'hmjmps':('#..#.####','#..#....#','#..#...#.','####...#.','...#..#..','...#..#..','...#..#..'),'hfjmps':('#.#.###','#.#...#','###..#.','..#..#.','..#.#..','..#.#..')}; NOM='hmjmps'
+# L'Abri 48 : le meme 4, et un 8. Ses habitants gardent le dessin sans numero du jeu (nmvalt, nfvalt) ; seuls debout et la marche changent, ranges sous la pose de la mitrailleuse (l), que ces deux dessins n'ont pas :
+# la place dans critters.lst est la leur, il n'en restait plus de libre (voir CLAUDE.md, npc_armor)
+if os.environ.get('NUMERO')=='48':
+    HUIT=['.########.','##########','##......##','##......##','##......##','.########.','.########.','##......##','##......##','##......##','##########','.########.']
+    QUATRE_SEPT=grille([('##...##..' if k<6 else '#########' if k<8 else '.....##..')+HUIT[k] for k in range(12)]); SUITS=(('hmjmps','nmvalt'),('hfjmps','nfvalt'))
+    # o : l'interieur des boucles du 8, ou le tissu reste sombre ; sans cela, le jaune y deteint et le chiffre se bouche (Fabien)
+    PIXELS={'hmjmps':('#..#..##.','#..#.#oo#','#..#.#oo#','####..##.','...#.#oo#','...#.#oo#','...#..##.'),'hfjmps':('#.#.###','#.#.#o#','#.#.#o#','###.###','..#.#o#','..#.#o#','..#.###')}
 def pixels(A,m,shape):
     """le 47 au pixel pres, decale le long du dos (lignes) et des epaules (colonnes). None quand le dos est trop couche ou trop de profil."""
     g,v=A[:,0],A[:,1]; e=v/np.linalg.norm(v); u=g/np.linalg.norm(g)
     if e[1]<.74 or u[0]<.6: return None
-    R=PIXELS[NOM]; H,W=len(R),len(R[0]); y,x=np.nonzero(m); large=x.max()-x.min()+1
+    global TROUS; TROUS=np.zeros(shape,bool); R=PIXELS[NOM]; H,W=len(R),len(R[0]); y,x=np.nonzero(m); large=x.max()-x.min()+1
     if large<W-1: return None
     dx=np.clip(e[0]/e[1],-.75,.75); dy=np.clip(u[1]/u[0],-.45,.45); c=A[:,2]+(g+v)/2; o=np.zeros(shape)
     for i in range(H):
         for j in range(W):
-            if R[i][j]!='#': continue
+            if R[i][j] not in '#o': continue
             a=i-(H-1)/2; b=j-(W-1)/2; marche=0 if j<W/2 else round(W*.55*dy)   # un chiffre ne se casse pas : c'est le 7 entier qui monte ou descend
             X=int(np.floor(c[0]+b+round(a*dx))); Y=int(np.floor(c[1]+a+marche-round(W*.55*dy)/2))
-            if 0<=X<shape[1] and 0<=Y<shape[0]: o[Y,X]=1
+            if 0<=X<shape[1] and 0<=Y<shape[0]:
+                if R[i][j]=='#': o[Y,X]=1
+                else: TROUS[Y,X]=True
     return o
 def lire(g,u,v):
     h,w=g.shape; x=np.floor(u*w).astype(int); y=np.floor(v*h).astype(int); ok=(x>=0)&(y>=0)&(x<w)&(y<h); o=np.zeros(u.shape); o[ok]=g[y[ok],x[ok]]; return o
@@ -168,12 +177,24 @@ def image(p,avant):
     L,_=flou(L[...,None],L>0,3); L=L[...,0]; moyen=np.median((tissu[m]@POIDS)/10); plis=np.clip(((tissu@POIDS)/10)/max(moyen,1),.72,1.18); L=np.clip(L*plis**.8,.30,1.)
     B=A.copy(); B[:,2]=A[:,2]+(A[:,0]+A[:,1])*(1-TAILLE)/2; B[:,:2]*=TAILLE
     net=pixels(A,m,p.shape)
+    if net is not None and NUM=='48':   # au bord d'un dos etroit, la derniere colonne du 8 tombait hors du dos : le numero se decale d'un pixel ou deux pour rester entier
+        global TROUS
+        vu=voisins(ferme(m))&(p!=0)&(BLEU[p]|m); best=None
+        for a in (0,-1,1,-2,2):
+            for b in (0,-1,1,-2,2):
+                n2=np.roll(np.roll(net,a,0),b,1); s=(n2*vu).sum()-1.4*(abs(a)+abs(b))
+                if best is None or s>best[0]+1e-6: best=(s,n2,np.roll(np.roll(TROUS,a,0),b,1))
+        net,TROUS=best[1],best[2]
     if net is not None:   # un vetement, pas une affiche : le jaune suit les plis, s'eteint vers le bas et du cote de l'ombre, et deteint sur ses bords
-        yy,xx=np.nonzero(net); q=np.pad(net,1); bord=np.maximum(np.maximum(q[1:-1,:-2],q[:-2,1:-1]),np.maximum(q[1:-1,2:],q[2:,1:-1])*.6)*(1-net); lt=(tissu@POIDS)/10; ref=np.percentile(lt[yy,xx],80); creux=np.clip(lt/max(ref,1),.55,1.12)**1.35
+        yy,xx=np.nonzero(net); q=np.pad(net,1); bord=np.maximum(np.maximum(q[1:-1,:-2],q[:-2,1:-1]),np.maximum(q[1:-1,2:],q[2:,1:-1])*.6)*(1-net)*(1-(TROUS&(net==0))); lt=(tissu@POIDS)/10; ref=np.percentile(lt[yy,xx],80); creux=np.clip(lt/max(ref,1),.55,1.12)**1.35
         hauteur=np.clip((np.arange(p.shape[0])-yy.min())/max(1,yy.max()-yy.min()),0,1)[:,None]; grain=np.array([[((x*7+y*13)%5)/5 for x in range(p.shape[1])] for y in range(p.shape[0])]); L=np.clip(L*creux*(.95-.16*hauteur)-.08*grain,.40,.97)
     v=net*.90+bord*.20 if net is not None else np.clip((poser(QUATRE_SEPT,B,p.shape,6)-.17)*1.5,0,1)
     v=v*(voisins(ferme(m))&(p!=0)&(BLEU[p]|m)); ou=v>.08
-    c=v[...,None]*JAUNE_PUR*L[...,None]+(1-v[...,None])*tissu; o[ou]=proche(c[ou]); return o,A,note
+    c=v[...,None]*JAUNE_PUR*L[...,None]+(1-v[...,None])*tissu; o[ou]=proche(c[ou])
+    if net is not None:
+        t=TROUS&(net==0)&(p!=0)&(BLEU[p]|m)
+        if t.any(): o[t]=proche(tissu[t]*.74)
+    return o,A,note
 def direction(b,q,n):
     out=bytearray(); A=None; notes=[]
     for i in range(n):
@@ -192,9 +213,9 @@ def main():
     from concurrent.futures import ProcessPoolExecutor
     sortie=sys.argv[1]; os.makedirs(sortie,exist_ok=True)
     if not os.path.exists(SRC+'/hmjmpsaa.frm'): extraire()
-    l=[(SRC+'/'+f,b+f[6:],a,sortie) for a,b in SUITS for f in sorted(os.listdir(SRC)) if f.startswith(a)]; notes=[]
+    l=[(SRC+'/'+f,b+f[6:] if NUM!='48' else b+'l'+f[7:],a,sortie) for a,b in SUITS for f in sorted(os.listdir(SRC)) if f.startswith(a) and (NUM!='48' or f[6:8] in('aa','ab'))]; notes=[]
     with ProcessPoolExecutor(max(1,min(6,(os.cpu_count() or 2)-1))) as ex:
         for k in ex.map(un,l,chunksize=4): notes+=k
-    v=[z for z in notes if z>0]; print('combinaisons : %d fichiers, %d images avec un 47, %d de profil'%(len(l),len(v),notes.count(0)))
-    if len(l)<150 or len(v)<500: sys.exit('combinaisons : il manque des dessins')
+    v=[z for z in notes if z>0]; print('combinaisons : %d fichiers, %d images avec un %s, %d de profil'%(len(l),len(v),NUM,notes.count(0)))
+    if len(l)<(4 if NUM=='48' else 150) or len(v)<(80 if NUM=='48' else 500): sys.exit('combinaisons : il manque des dessins')
 if __name__=='__main__': main()

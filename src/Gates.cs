@@ -26,6 +26,16 @@ public static class Gates {
   {"POSTE1",P(56,107,1,62,110,World('L',42,107),World('R',140,104))},
   {"POSTE2",P(52,113,1,56,118,World('L',40,110))},
   {"POSTE3",P(52,113,1,56,118,World('L',40,110))},
+  {"POMPE",P(56,107,1,62,110,World('L',42,107),World('R',140,104))},
+  {"CAMPKH",P(56,107,1,62,111,World('L',42,107))},
+  {"CARRIE",P(56,107,1,62,111,World('L',42,107))},
+  {"SOURCE",P(56,111,1,61,117,World('L',42,111))},
+  {"GUE",P(56,107,1,62,111,World('L',42,107))},
+  {"CAMPOS",P(56,107,1,62,111,World('L',42,107))},
+  {"HAMEAU",P(56,107,1,62,111,World('L',42,107))},
+  {"SALTFRK",P(56,107,1,62,111,World('L',42,107))},
+  {"FRERES",P(56,107,1,62,111,World('L',42,107))},
+  {"MOTEL",P(50,118,1,56,117,World('L',37,114))},
   {"KERMES2",P(50,118,1,55,123,World('L',37,114))}};
  public static int Car(string map){ var p=Of[map]; return Town.H(p.CX,p.CY); }
  static string Key(string map)=>Path.GetFileNameWithoutExtension(map).ToUpperInvariant();

@@ -1,0 +1,631 @@
+@ BOHELEN | Hélène Darkwater, maire de Dépôtville | Helen Darkwater, mayor of Junktown | Gardes ! Ici ! | Guards! In here! | depot | Hélène Darkwater | Helen Darkwater
+! La maire. Elle a les yeux de quelqu'un qui recompte la nuit, et une robe reprise aux coudes, avec du fil de la bonne couleur. | The mayor. She has the eyes of somebody who does sums at night, and a dress mended at the elbows with thread of the right color.
+* bilan {&SOIF>=5; &CLOSOI=0}
+* fin {&SOIF>=5}
+* silence {&CAMPFI=4}
+* coule {&SOIF=4}
+* abri {&SOIF>=3}
+* tonneaux {&SOIF=2}
+* brune {&SOIF=1}
+* retour {met}
+* accueil
+= accueil {met}
+Entrez, et laissez la porte ouverte, qu'on entende la fontaine. Hélène Darkwater, maire de Dépôtville. Si vous venez pour un permis, c'est au tribunal. Si vous venez pour vous battre, c'est au bout de la rue, chez le commandant Maddox. | Come in, and leave the door open so we can hear the fountain. Helen Darkwater, mayor of Junktown. If you're here for a permit, that's the courthouse. If you're here to fight, that's down the street, with Commander Maddox.
+? {&TIBBET>=2} Vous avez la poussière de la capitale sur vos bottes. C'est Tibbets qui vous envoie ? Il attend toujours devant la même porte, et quelquefois, il en sort quelqu'un. Hélène Darkwater. Entrez, et laissez la porte ouverte, qu'on entende la fontaine. | You've got the capital's dust on your boots. Did Tibbets send you? He's always waiting outside the same door, and now and then somebody comes out of it. Helen Darkwater. Come in, and leave the door open so we can hear the fountain.
+= retour
+Je vous écoute. | I'm listening.
+? {x(&CAMPBA == 1 or &CAMPBA == 3); &ALERTD=1} Pourquoi êtes-vous encore ici ? La Station ne répond pas. Allez-y, je vous en prie. | Why are you still here? The Station isn't answering. Go, please.
+? {&MISKHA=1; &CAMPBA=0} On me dit que vous avez accepté la mission du commandant. Je ne vous en veux pas. Je vous demande seulement de regarder qui vous avez en face. | I'm told you took the commander's mission. I don't hold it against you. I only ask you to look at who's in front of you.
+% Autre chose ? | Anything else?
++ accueil,retour
+- ville {} Comment va la ville ? | How's the town doing?
+- khans {} Les Khans vous causent des ennuis ? | Are the Khans giving you trouble?
+- soldats {} Vous n'aimez pas avoir une garnison chez vous ? | You don't like having a garrison in town?
+- killian {} Darkwater, comme sur l'enseigne du magasin ? | Darkwater, like the sign on the store?
+- . {} Je repasserai. | I'll come back.
+= ville
+Elle boit, elle dort, elle paie ses impôts en retard. Une ville qui va bien, ça ne fait pas de bruit. Ecoutez : la fontaine, les enfants, et quelqu'un qui se dispute pour une clôture. Je signerais pour que ça dure. | It drinks, it sleeps, it pays its taxes late. A town that's doing well doesn't make any noise. Listen: the fountain, the children, and somebody arguing about a fence. I'd sign anything to have it last.
+- retour {iq 0} C'est une belle ville. | It's a nice town.
+= khans {&SEPTKH:=1}
+Ils prennent une caravane sur cinq. Avant, c'était une sur vingt. Je peux vous dire quand ça a changé : au printemps, l'armée est montée jusqu'à leur source, un matin, à trente. Il y a eu sept morts. Le rapport dit "engagement". Il y avait un puits à prendre, et ils ne l'ont même pas pris. | They take one caravan in five. It used to be one in twenty. I can tell you when that changed: in the spring, the army went up to their spring one morning, thirty of them. Seven people died. The report says "engagement." There was a water hole to be taken, and they didn't even take it.
+- khans2 {} Vous en avez parlé au commandant ? | Did you talk to the commander about it?
+- retour {iq 0} Je comprends. | I understand.
+= khans2
+Tous les jours. Elle dit que c'était une erreur, et elle le pense. Ensuite, elle dit qu'il faut finir ce qui est commencé, et elle le pense aussi. | Every day. She says it was a mistake, and she means it. Then she says you have to finish what's been started, and she means that, too.
+- retour {iq 0} Je vois. | I see.
+= soldats
+Quarante soldats, dans une ville de trois cents. Ils sont polis, ils paient leur bière. Seulement, depuis qu'ils sont là, les Khans savent où habite la République. C'est écrit au-dessus de ma porte. | Forty soldiers, in a town of three hundred. They're polite, they pay for their beer. Only, since they came, the Khans know where the Republic lives. It's written over my door.
+- retour {iq 0} Je vois. | I see.
+= killian
+Killian était mon arrière-grand-père. C'est ma cousine Rose qui tient le magasin. Il a été maire, lui aussi, et on raconte qu'il a chassé Gizmo de la ville. D'autres racontent le contraire. Dans la famille, on n'en parle pas à table. | Killian was my great-grandfather. My cousin Rose runs the store. He was mayor too, and they say he ran Gizmo out of town. Others say it was the other way around. In the family we don't talk about it at dinner.
+- retour {iq 0} Je comprends. | I understand.
+= brune
+Ils ont bu. C'est l'heure où tout le monde remplit sa cruche, et ils ont bu. J'en ai onze à l'hôpital, et la docteure me demande des lits que je n'ai pas. Qu'est-ce qu'ils ont mis là-dedans ? | They drank. It's the time of day when everybody fills their jug, and they drank. I have eleven in the hospital, and the doctor's asking me for beds I haven't got. What did they put in it?
+? {&FOULE=3} Samuel Ott est mort. Nous étions à l'école ensemble, il me prêtait sa gomme. Je ne vous demande pas où vous étiez. Dites-moi seulement ce qu'il y a dans cette eau. | Samuel Ott is dead. We were at school together, he used to lend me his eraser. I'm not asking you where you were. Just tell me what's in that water.
+? {&FILCLA=1} Vous avez de la boue jusqu'aux épaules. Dites-moi. | You're muddy up to the shoulders. Tell me.
+? {&FOULE>=1} La rue s'est calmée, et je vous en remercie. Maintenant, il me faut une réponse, et elle est là-dessous, au fond de la Station. | The street's calmed down, and I thank you for it. Now I need an answer, and it's down there, at the bottom of the Station.
+- cesoir {} Des fûts. Je les ai vus verser le dernier. | Drums. I saw them pour the last one.
+- foule {&FOULE=0} Il y a du monde devant le Bureau des eaux. | There's a crowd outside the Water Office.
+- fond {&FOULE>=1; &FILCLA=0} Qu'est-ce qu'il y a, sous la Station ? | What's under the Station?
+- verdict {&FILCLA=1; &FUTVU=1} J'ai trouvé les fûts. J'ai lu ce qui est écrit dessus. | I found the drums. I read what's written on them.
+- . {} J'y retourne. | I'm going back.
+= cesoir
+Vous y étiez. Elle ne le dit pas comme un reproche, elle le range. "Alors vous savez déjà ce que je vais dire aux gens, et moi, pas encore." | You were there. She doesn't say it as a reproach, she files it. "Then you already know what I'm going to tell people, and I don't, yet."
+- brune {iq 0} Je vais chercher à savoir. | I'm going to find out.
+= foule
+Ils veulent Ott, parce que c'est lui, l'eau. Celui qui parle s'appelle Harlan Pike. Il n'est pas méchant : sa fille est dans le troisième lit. Si j'envoie des gardes, il y aura un mort de plus. | They want Ott, because Ott is the water. The one doing the talking is Harlan Pike. He's not a bad man: his daughter's in the third bed. If I send guards, there'll be one more dead.
+- . {} Je m'en occupe. | I'll take care of it.
+= fond
+Des galeries d'avant la guerre. Personne n'y va, à part les gens d'Ott, et ils ne sont pas remontés depuis six jours. C'est là que les Khans se sont sauvés. Si on peut encore nettoyer quelque chose, c'est là-dessous qu'on le saura. | Tunnels from before the War. Nobody goes down there except Ott's people, and they haven't come back up in six days. That's where the Khans ran to. If there's anything that can still be cleaned, that's where we'll find out.
+- . {} Je descends. | I'm going down.
+- brune {iq 0} J'ai encore une question. | I have one more question.
+= verdict
+Alors lisez-le-moi. | Then read it to me.
+- verdict2 {} "Défoliant. Ne pas approcher d'une nappe d'eau. Persistance : deux cents ans." | "Defoliant. Do not use near groundwater. Persistence: two hundred years."
+= verdict2
+Elle s'appuie à la table. "Deux cents ans", dit-elle. "Ott va me demander s'il peut frotter." Dehors, on a arrêté la fontaine avec une planche, et la ville fait un bruit qu'elle ne lui connaissait pas. "Il n'y a donc plus rien à sauver." | She leans on the table. "Two hundred years," she says. "Ott's going to ask me whether he can scrub it." Outside, they've stopped up the fountain with a board, and the town is making a sound she's never heard it make. "So there's nothing left to save."
+? {&POMARR=1} Elle s'appuie à la table. "Deux cents ans", dit-elle. "Ott va me demander s'il peut frotter." Dehors, la fontaine est arrêtée, et la ville fait un bruit qu'elle ne lui connaissait pas. "Il n'y a donc plus rien à sauver." | She leans on the table. "Two hundred years," she says. "Ott's going to ask me whether he can scrub it." Outside, the fountain has stopped, and the town is making a sound she's never heard it make. "So there's nothing left to save."
+- clair {} Si. Tout au fond, il y a un filet d'eau claire. Il ne vient pas de votre réservoir. | There is. Right at the bottom there's a trickle of clear water. It isn't coming from your reservoir.
+= clair {&SOIF:=2; eau 1; xp 1200; karma 10}
+Elle prend le verre que tu as rempli, et elle le lève vers la fenêtre. On voit la rue à travers. "D'où ?" demande-t-elle. Tu ne sais pas. "Alors trouvez", dit-elle. "Je fais venir des tonneaux. Ce sera cher, ce sera tiède, et cela nous laisse du temps. Pas toute la vie." | She takes the glass you filled and lifts it to the window. You can see the street through it. "From where?" she asks. You don't know. "Then find out," she says. "I'll have barrels brought in. It'll be expensive, it'll be warm, and it gives us time. Not a lifetime of it."
+- . {} Je trouverai. | I'll find it.
+= coule
+Vous l'entendez ? Elle a rouvert la porte. La fontaine fait un bruit irrégulier, comme quelqu'un qui réapprend à marcher. "Ott pleure dans le bassin. Il dit que c'est pour vérifier le sel." Puis elle redevient sérieuse. "Maddox a suivi le tuyau." | Can you hear it? She's opened the door again. The fountain is making an uneven sound, like somebody learning to walk again. "Ott's crying into the basin. He says it's to check the salt." Then she turns serious again. "Maddox followed the pipe."
+- coule2 {} Qu'est-ce qu'elle veut ? | What does she want?
+- . {} Je vais lui parler. | I'll talk to her.
+= coule2
+Une porte avec un soldat devant. Elle dit que les Khans la feront sauter si elle ne la prend pas, et le pire, c'est que c'est peut-être vrai. J'envoie mes policiers là-haut. Il y en a trois. Ils ont demandé à y aller. | A door with a soldier in front of it. She says the Khans will blow it up if she doesn't take it, and the worst of it is that it may be true. I'm sending my policemen up there. There are three of them. They asked to go.
+- . {} J'y vais aussi. | I'm going, too.
+= silence
+Il y a une chose que vous ne me dites pas. Elle ne le reproche pas, elle a elle-même des tiroirs. "Est-ce que quelqu'un paie, pour cette eau ?" | There's something you're not telling me. It isn't a reproach, she has drawers of her own. "Is somebody paying for this water?"
+- sil_non {} Non. Buvez. | No. Drink.
+- sil_oui {} Oui. Une fois par an. | Yes. Once a year.
+- . {} Je repasserai. | I'll come back.
+= sil_non {&FINSOI:=3; &SOIF:=5; xp 1000; karma -30}
+Elle boit. "Elle est bonne", dit-elle, et elle a l'air de quelqu'un qui goûte la fin d'une phrase. Le même jour, dans l'abri, une fille avec une valise fait signe par une petite vitre. | She drinks. "It's good," she says, and she looks like somebody tasting the end of a sentence. That same day, in the Vault, a girl with a suitcase is waving through a little window.
+? {&SECRET=2} Elle boit. "Elle est bonne", dit-elle. Ta part arrive le lendemain, dans une enveloppe, avec une montre. Le même jour, dans l'abri, une fille avec une valise fait signe par une petite vitre. | She drinks. "It's good," she says. Your share arrives the next day, in an envelope, with a watch. That same day, in the Vault, a girl with a suitcase is waving through a little window.
+- . {} [Finir ton verre.] | [Finish your glass.]
+= sil_oui {karma 5}
+Elle repose son verre. Il est encore plein. Tu lui racontes la porte, et les valises, et elle ne prend pas de notes. "Je ne sais pas boire ça", dit-elle enfin. "Retournez là-bas. Faites-le parler. Je préfère qu'on ait soif." | She puts her glass down. It's still full. You tell her about the door, and the suitcases, and she doesn't take notes. "I don't know how to drink that," she says at last. "Go back there. Make him talk. I'd rather we were thirsty."
+- . {&CAMPFI:=0; &PORMAD:=0} J'y retourne. | I'm going back.
+= bilan {&CLOSOI:=1; caps 1500; xp 2000}
+Il y a une fille de vingt ans qui dessine la fontaine depuis ce matin. Elle a demandé si on pouvait y tremper les pieds. J'ai dit que c'était interdit, et je me suis entendue rire. Elle pousse quinze cents dollars vers toi. "Il manque une ligne dans le budget, pour ça. J'ai écrit : saules." | There's a girl of twenty who's been drawing the fountain since this morning. She asked if she could put her feet in it. I said it was forbidden, and I heard myself laugh. She pushes fifteen hundred dollars toward you. "There was no line in the budget for this. I wrote: willows."
+? {&FINSOI=1} L'eau coule, et il y a un soldat devant. Un dollar le seau. "Pour l'entretien", m'a dit la capitale. Je leur ai demandé l'entretien de quoi. Elle pousse quinze cents dollars vers toi, sans plaisir. "Tibbets avait promis cent hommes. Ils sont arrivés." | The water's running, and there's a soldier in front of it. A dollar a bucket. "For maintenance," the capital told me. I asked them, maintenance of what. She pushes fifteen hundred dollars toward you, without pleasure. "Tibbets promised a hundred men. They've arrived."
+? {&FINSOI=2} Il reste onze familles. Elle a déjà décroché le portrait de Killian. "Je ne vous demande pas ce qui s'est passé là-haut. On m'a parlé d'une falaise." Elle pose l'argent sur le bureau, et elle s'en va la première. "Fermez la porte. Non. Laissez-la ouverte, on n'entend plus rien, de toute façon." | There are eleven families left. She's already taken down Killian's portrait. "I'm not asking you what happened up there. I heard something about a cliff." She puts the money on the desk, and is the first to leave. "Shut the door. No. Leave it open, there's nothing to hear anymore anyway."
+? {&FINSOI=3} La fontaine n'a jamais été aussi claire. J'ai fait un discours. On a applaudi. Elle pousse l'argent vers toi. "Un monsieur de l'abri nous écrit, maintenant. Très gentiment. Il parle beaucoup de saules." | The fountain has never been so clear. I made a speech. People clapped. She pushes the money toward you. "A gentleman from the Vault writes to us now. Very kindly. He goes on a great deal about willows."
+- . {} Au revoir, Hélène. | Goodbye, Helen.
+= fin
+Je laisse la porte ouverte. On l'entend de partout. | I leave the door open. You can hear it from everywhere.
+? {&FINSOI=2} Il n'y a plus rien à administrer. Je balaie. | There's nothing left to run. I'm sweeping.
+- chasse {&PORMAD=3; &CASQUE=1; &CHASSE=0} On a cloué trois casques sur votre panneau. | Somebody nailed three helmets to your sign.
+- finie {&PORMAD=3; &CHASSE=5} Togoril est mort. | Togoril's dead.
+- . {} Au revoir. | Goodbye.
+= chasse
+Je sais ce que cela veut dire. Mon arrière-grand-père en a trouvé un, une fois, sur la porte du magasin. Il y a un vieil homme, dans l'est, que tous les Khans appellent Khan : Togoril. Il a regardé la ville avoir soif, et maintenant il sait qu'elle peut avoir peur. | I know what it means. My great-grandfather found one once, on the door of the store. There's an old man out east that all the Khans call Khan: Togoril. He watched this town go thirsty, and now he knows it can be scared.
+- chasse3 {&CHASSE:=1; area $A_KA; caps 1000} Dites-moi où commencer. | Tell me where to start.
+- . {} Je vais y réfléchir. | I'll think about it.
+= chasse3
+Les soldats ont suivi des traces, avant de rentrer chez eux. Au nord-est, un camp. Ensuite, il faudra trouver le suivant, et le suivant. Elle te donne une enveloppe. "C'est l'argent de la fête. Il n'y aura pas de fête cette année." | The soldiers followed some tracks before they went home. There's a camp to the northeast. After that you'll have to find the next one, and the next. She gives you an envelope. "It's the money for the fair. There won't be a fair this year."
+- . {} [Prendre l'enveloppe.] | [Take the envelope.]
+= finie {&CHASSE:=6; caps 6000; xp 4000; karma 25}
+Elle va à la fenêtre et elle l'ouvre en grand. On entend la rue, et rien d'autre. "On fera la fête quand même", dit-elle. Elle compte l'argent deux fois, parce qu'elle ne voit pas très bien les billets. | She goes to the window and opens it wide. You can hear the street, and nothing else. "We'll have the fair after all," she says. She counts the money twice, because she can't see the bills very well.
+- . {} Au revoir. | Goodbye.
+= abri
+Vous avez frappé ? Je n'en ai parlé à personne. J'ai seulement dit à Ott de garder un tuyau. | Did you knock? I haven't told anybody. I only told Ott to set some pipe aside.
+- . {} Pas encore. | Not yet.
+= tonneaux
+Six tonneaux ce matin, et trois cents personnes. Corrigan a augmenté ses prix en s'excusant. Vous avez du nouveau ? | Six barrels this morning, and three hundred people. Corrigan raised his prices, and apologized. Any news?
+? {&GRILLV=1} Vous avez trouvé quelque chose. Vous êtes entré<^e> sans frapper. | You've found something. You came in without knocking.
+? {&LIGNE=1} Ott m'a montré sa ligne. Il l'a tracée au rouge à lèvres, parce qu'on n'a plus d'encre. Allez au bout, je vous en prie. | Ott showed me his line. He drew it in lipstick, because we're out of ink. Go to the end of it, please.
+= tonneaux2
+Et à part ça ? | And apart from that?
++ tonneaux,tonneaux2
+- ailleurs {&GRILLV=0} Il n'y a pas d'autre eau, dans la région ? | Isn't there any other water around here?
+- maddox {&MADPRE=1} Le commandant veut prendre la source des Khans. | The commander wants to take the Khans' spring.
+- prise {&PRISES=3} On a pris la source. | We took the spring.
+- nellr {&EVADES=1; &NELDIT=0} Des gens vont arriver, avec des rubans coupés. | Some people are on their way, with their ribbons cut off.
+- grille {&GRILLV=1} Ce n'est pas une source. C'est un abri. | It isn't a spring. It's a Vault.
+- . {} Pas encore. | Not yet.
+= ailleurs
+J'ai fait la liste avec Ott. Un puits : le poison est dans la nappe, on creuserait dedans. La capitale : elle nous envoie six tonneaux par jour et une promesse, c'est tout ce qu'elle a. Les Khans : leur mare suffit à trente personnes. | I went through the list with Ott. A well: the poison's in the groundwater, we'd be digging right into it. The capital: it sends us six barrels a day and a promise, and that's all it's got. The Khans: their pool is enough for thirty people.
+- abri13 {} Et l'Abri 13 ? Il y avait de l'eau, là-bas. | What about Vault 13? There was water there.
+- tonneaux2 {iq 0} Il reste donc l'eau claire. | So that leaves the clear water.
+= abri13
+Ott a ri, et ça faisait longtemps. Un abri ne produit pas d'eau, il fait tourner la même. Mille personnes boivent, on nettoie, et elles reboivent. C'est pour cela qu'une puce cassée était si grave. Celui-là est vide, et ce qui habite dedans maintenant ne partage pas. | Ott laughed, and it had been a while. A Vault doesn't make water, it keeps the same water going around. A thousand people drink, it gets cleaned, and they drink it again. That's why one broken chip was such a disaster. That one's empty, and what lives in it now doesn't share.
+- tonneaux2 {iq 0} Il reste donc l'eau claire. | So that leaves the clear water.
+= maddox
+Elle me l'a dit aussi. Elle avait la carte sous le bras. J'ai demandé : pour combien de gens ? Elle a répondu : pour trente. J'ai demandé : et les autres ? Elle a roulé la carte. Ne faites pas ça. S'il vous plaît. | She told me, too. She had the map under her arm. I asked: for how many people? She said: for thirty. I asked: what about the others? She rolled up the map. Don't do it. Please.
+- tonneaux2 {iq 0} Je n'ai pas décidé. | I haven't decided.
+= prise {&PRIDIT:=1}
+Je sais. Un soldat m'a apporté un seau. Je l'ai donné à l'hôpital, et la docteure m'a demandé d'où il venait. Elle s'arrête. "On sera trente à boire, ce soir. Je tirerai les noms au sort. Je voulais que vous sachiez comment ça se passe, après." | I know. A soldier brought me a bucket. I gave it to the hospital, and the doctor asked me where it came from. She stops. "Thirty of us will drink tonight. I'll be drawing the names out of a hat. I wanted you to know how it goes, afterward."
+- tonneaux2 {iq 0} [Baisser les yeux.] | [Look down.]
+= nellr {&NELDIT:=1; xp 200}
+Vingt-six bouches de plus. Elle a compté tout de suite, et elle a honte d'avoir compté. "La grange de l'hôpital. Dites-leur que c'est provisoire. Non. Ne leur dites pas ça, on a dû le leur dire souvent." | Twenty-six more mouths. She did the sum at once, and she's ashamed of having done it. "The barn by the hospital. Tell them it's temporary. No. Don't tell them that, they must have heard it often enough."
+- tonneaux2 {iq 0} Merci. | Thank you.
+= grille {&SOIF:=3; xp 1500; karma 5}
+Un abri. Elle va fermer la porte, puis la fenêtre. "Avec des gens dedans ?" Tu lui parles de la chanson. Elle ne dit rien pendant un moment. "Alors ce n'est pas une eau qu'on prend", dit-elle. "C'est une eau qu'on demande. N'en parlez pas à Maddox. Pas avant d'avoir frappé." | A Vault. She goes and shuts the door, then the window. "With people in it?" You tell her about the song. For a while she doesn't say anything. "Then it isn't water you take," she says. "It's water you ask for. Don't tell Maddox. Not before you've knocked."
+- . {} Je vais frapper. | I'll go and knock.
+
+@ BOMADDO | Commandant Ruth Maddox, de la RNC | Commander Ruth Maddox, of the NCR | A moi, la garnison ! | Garrison, to me! | depot | Ruth Maddox | Ruth Maddox
+! Une femme sèche, la soixantaine, en armure de cuir. Elle se tient comme si quelqu'un allait la photographier, ou lui tirer dessus. | A lean woman of about sixty in leather armor. She stands as if somebody were about to take her picture, or shoot at her.
+* fin {&SOIF>=5}
+* parti {&MADVT=1}
+* tuyau {&SOIF=4}
+* tard {&SOIF>=2}
+* faute {&SOIF=1}
+* alerte {x(&CAMPBA == 1 or &CAMPBA == 3); &ALERTD=1}
+* rapport {x(&CAMPBA == 1 or &CAMPBA == 3)}
+* part {&MISKHA=1}
+* retour {met}
+* accueil
+= accueil {met}
+Commandant Maddox. Vous portez une arme, vous tenez debout, et personne ne vous commande. J'ai quarante hommes qui rêvent d'au moins une de ces trois choses. Vous cherchez du travail ? | Commander Maddox. You're carrying a weapon, you're on your feet, and nobody gives you orders. I have forty men who dream of at least one of those three things. Looking for work?
+? {&TIBBET>=2} Commandant Maddox. C'est le sénateur qui vous envoie ? Il m'avait promis cent hommes, et il m'en trouve un. Enfin, vous portez une arme et vous tenez debout. Vous cherchez du travail ? | Commander Maddox. Did the senator send you? He promised me a hundred men, and he's found me one. Still, you're carrying a weapon and you're on your feet. Looking for work?
+= retour
+Vous avez réfléchi ? | Thought it over?
+% Et ensuite ? | What else?
++ accueil,retour
+- mission {} Quel genre de travail ? | What kind of work?
+- sept {&SEPTKH=1} On m'a parlé de sept morts, à la source des Khans. | I heard about seven dead, at the Khans' spring.
+- maire {} La maire voudrait que vous partiez. | The mayor would like you to leave.
+- . {} Pas aujourd'hui. | Not today.
+= maire
+Elle a raison. Moi aussi, je voudrais partir. Le jour où une caravane arrivera entière trois fois de suite, je plie bagage, et je lui rends sa rue. | She's right. I'd like to leave, too. The day a caravan gets through in one piece three times running, I'll pack up and give her back her street.
+- retour {iq 0} Je vois. | I see.
+= sept
+Trente soldats, à l'aube, avec un ordre de reconnaissance. Un des miens a eu peur et il a tiré. Il avait dix-neuf ans. Les sept n'étaient pas tous armés, je l'ai écrit, et la capitale a remplacé ma phrase. Je n'ai pas d'autre réponse, et je ne la donne pas deux fois. | Thirty soldiers, at dawn, with orders to reconnoiter. One of mine got scared and fired. He was nineteen. The seven weren't all armed. I put that in writing, and the capital replaced my sentence. I have no other answer, and I don't give it twice.
+- retour {iq 0} Je ne vous la redemanderai pas. | I won't ask again.
+- sept2 {} Et maintenant, vous voulez finir le travail ? | And now you want to finish the job?
+= sept2
+Non. Je veux qu'il s'arrête. Je ne connais qu'une façon de faire cesser un travail, et on ne m'en a pas appris d'autre. | No. I want it to stop. I only know one way of making a job stop, and nobody ever taught me another.
+- retour {iq 0} Je vois. | I see.
+= mission
+Un camp de Khans, dans les collines, à une journée d'ici. C'est de là que partent les attaques. J'y envoie trois hommes et je voudrais quelqu'un qui réfléchisse. Vous détruisez le camp. Comment, cela vous regarde. Cinq cents dollars. | A Khan camp, up in the hills, a day from here. That's where the raids start. I'm sending three men, and I'd like somebody who thinks. You destroy the camp. How is up to you. Five hundred dollars.
+- accepte {} D'accord. | All right.
+- combien {} Combien sont-ils ? | How many are there?
+- fuir {} "Détruire", ça veut dire les tuer ? | Does "destroy" mean kill them?
+- . {} Je vais y réfléchir. | I'll think about it.
+= combien
+Quinze à vingt, d'après les pisteurs. Il y a deux jours, ils ont vu des mules monter là-haut avec des fûts. De l'eau, sans doute, ou de l'alcool. Un homme qui a bu tire à côté. | Fifteen to twenty, according to the trackers. Two days ago they saw mules going up there with drums. Water, most likely, or liquor. A man who's been drinking shoots wide.
+- accepte {&FUTDIT:=1} D'accord. J'y vais. | All right. I'm going.
+- fuir {&FUTDIT:=1} "Détruire", ça veut dire les tuer ? | Does "destroy" mean kill them?
+- . {&FUTDIT:=1} Je vais y réfléchir. | I'll think about it.
+= fuir
+Cela veut dire que demain, il n'y ait plus de camp. S'ils partent en courant, je ne les compterai pas. S'ils restent, vous non plus, vous n'aurez pas le temps de compter. | It means there's no camp there tomorrow. If they run, I won't count them. If they stay, you won't have time to count, either.
+- accepte {} D'accord. | All right.
+- . {} Je vais y réfléchir. | I'll think about it.
+= accepte {&MISKHA:=1; &DANVER:=1; area $A_CK; xp 150}
+Elle marque la colline sur ta carte. "Danvers va avec vous. C'est un Ranger : il ne parle pas beaucoup, et on l'entend de loin. Mes trois hommes partent maintenant, ils vous attendront en bas de la pente. J'envoie le reste sur la route, des deux côtés, pour que personne ne s'échappe." Elle réfléchit. "La ville sera vide pendant deux jours. Elle s'en remettra." | She marks the hill on your map. "Danvers is going with you. He's a Ranger: he doesn't say much, and you can hear him a long way off. My three men are leaving now, they'll wait for you at the foot of the slope. I'm putting the rest on the road, on both sides, so nobody gets away." She thinks about it. "The town will be empty for two days. It'll live."
+- . {} J'y vais. | I'm on my way.
+= part
+Le camp est toujours debout. Mes hommes vous attendent en bas de la pente. | The camp's still standing. My men are waiting for you at the foot of the slope.
+- . {} J'y vais. | I'm going.
+= rapport
+C'est fait ? | Is it done?
+- rapport2 {&CAMPTU=1} Il n'y a plus de camp. Et plus personne dedans. | There's no camp anymore. And nobody left in it.
+- rapport2 {&CAMPTU=2} Ils sont partis. Ils n'ont pas eu besoin qu'on le leur dise deux fois. | They've gone. They didn't need telling twice.
+- rapport2 {&CAMPTU=3} J'ai brûlé leurs réserves. Ils ont levé le camp dans la nuit. | I burned their supplies. They broke camp during the night.
+= rapport2
+Bien. Combien ? | Good. How many?
+- vide {} Six. Le camp était à moitié vide. | Six. The camp was half empty.
+= vide {caps 500; xp 500; &MADPAY:=1; &ALERTD:=1; area $A_PO}
+"Six." Elle compte sur la carte les hommes qui ne sont pas là. Tu vois le moment exact où elle comprend. Un garde entre sans frapper : la Station de pompage ne répond plus depuis ce matin. "Ils n'étaient pas partis", dit-elle. "Ils étaient déjà arrivés. Prenez le chariot de service. Tout de suite !" | "Six." She counts the men who aren't there on the map. You see the exact moment when she understands. A guard comes in without knocking: the pumping station hasn't answered since this morning. "They hadn't left," she says. "They'd already arrived. Take the service wagon. Now!"
+- . {voyage PO 105 100 0} [Sauter dans le chariot.] | [Jump into the wagon.]
+= alerte
+Mes hommes sont à une journée d'ici, et c'est moi qui les y ai mis. Vous êtes la seule personne armée de cette ville. Allez à la Station ! | My men are a day from here, and I'm the one who put them there. You're the only armed person in this town. Get to the Station!
+? {&MADPAY=0} Elle te tend cinq cents dollars sans les compter. "Pour le camp. Mes hommes sont à une journée d'ici, et c'est moi qui les y ai mis. Vous êtes la seule personne armée de cette ville. Allez à la Station !" | She hands you five hundred dollars without counting. "For the camp. My men are a day from here, and I'm the one who put them there. You're the only armed person in this town. Get to the Station!"
+- . {&MADPAY=0; caps 500; xp 500; &MADPAY:=1; voyage PO 105 100 0} J'y vais. | I'm going.
+- . {&MADPAY=1; voyage PO 105 100 0} J'y vais. | I'm going.
+= faute
+Quarante soldats dehors, sur deux routes, et personne devant une pompe. Il savait que j'attaquerais son camp. Il l'a vidé, il m'a regardée partir, et il est entré par la porte que je laissais ouverte. | Forty soldiers outside, on two roads, and nobody in front of one pump. He knew I'd attack his camp. He emptied it, he watched me leave, and he walked in through the door I'd left open.
+? {&MADCUL=1} Vous l'avez dit à la rue. C'était à moi de le faire, et je cherchais encore mes mots. Je leur ai donné mon nom, et l'adresse du poste. | You told the street. That was my job, and I was still looking for the words. I gave them my name, and told them where the post is.
+- temur {} Qui ça, "il" ? | Who's "he"?
+- apresc {} Et maintenant ? | What now?
+- . {&MADPAY=0; caps 500; xp 500; &MADPAY:=1} Vous me devez cinq cents dollars. | You owe me five hundred dollars.
+- . {&MADPAY=1} Je vous laisse. | I'll leave you to it.
+= temur {&TEMNOM:=1}
+Temur. Le second de Sarnaï, qui les mène. Il a porté le corps de son frère sur son dos depuis la source, ce matin-là, et il a marché devant mes hommes pour être sûr qu'on le voie. J'aurais dû l'écouter marcher. | Temur. Second to Sarnai, who leads them. He carried his brother's body on his back all the way from the spring that morning, and he walked past my men to make sure we saw him. I should have listened to him walk.
+- faute {iq 0} Je vois. | I see.
+= apresc
+Maintenant, je monte la garde devant une pompe qui ne sert plus à rien. Allez voir la maire. Elle voudra savoir si ça se nettoie, et moi, je voudrais bien qu'on me réponde oui. | Now I'm standing guard over a pump that's no use to anybody. Go and see the mayor. She'll want to know whether it can be cleaned, and I'd very much like somebody to tell me it can.
+- faute {iq 0} J'ai une autre question. | I have another question.
+- . {} J'y vais. | I'm going.
+= tuyau
+J'ai suivi le tuyau. Il entre dans une falaise, et derrière la falaise, on chante. Vous auriez pu me le dire. Non. Vous avez bien fait de ne pas me le dire. Quinze Khans campent là-haut depuis hier, avec de quoi raser la capitale. | I followed the pipe. It goes into a cliff, and behind the cliff somebody's singing. You could have told me. No. You were right not to tell me. Fifteen Khans have been camped up there since yesterday, with enough powder to level the capital.
+? {&KELSOR=2} Votre homme en bleu m'a dit : un ravin, de l'herbe verte. Alors, quand le tuyau est arrivé, je l'ai suivi. Il entre dans une falaise, et derrière la falaise, on chante. Quinze Khans campent là-haut depuis hier, avec de quoi raser la capitale. | Your man in blue told me: a ravine, green grass. So when the pipe turned up, I followed it. It goes into a cliff, and behind the cliff somebody's singing. Fifteen Khans have been camped up there since yesterday with enough to level the capital.
+- tuyau2 {} Qu'est-ce que vous allez faire ? | What are you going to do?
+= tuyau2
+Prendre la porte. Si elle est à nous, je peux la défendre. Si elle est à tout le monde, elle sera à celui qui a la plus grosse caisse. J'ai laissé partir l'eau une fois, en regardant ailleurs. | Take the door. If it's ours, I can defend it. If it belongs to everybody, it'll belong to whoever has the biggest crate. I let the water go once, looking the other way.
+- avec {} D'accord. Vos hommes avec moi, contre les Khans. Ensuite, la porte est à vous. | All right. Your men with me, against the Khans. Then the door's yours.
+- sans {} Vos hommes dehors, et personne ne touche à la porte. | Your men stay outside, and nobody touches the door.
+= avec {&MADVT:=1; &MADALL:=1; &CAMPFI:=1; xp 500}
+Six hommes, les meilleurs. Le reste suivra. Elle met son casque sous son bras. "Quand ce sera fini, vous me l'ouvrirez vous-même. Je ne veux pas avoir l'air d'entrer." | Six men, my best. The rest will follow. She tucks her helmet under her arm. "When it's over, you'll open it for me yourself. I don't want to look as if I were breaking in."
+- . {} J'y vais. | I'm on my way.
+= sans
+Et si je dis non ? | And if I say no?
+- sans2 {} Alors vous serez du même côté qu'eux. | Then you'll be on the same side as them.
+~ sans_ok/sans2 14 -30 {} Battez-vous une fois pour des gens, au lieu d'une porte. | Fight for people for once, instead of a door.
+- sans_ok {&PRISES=4} Dites-leur qu'il y a du brouillard. | Tell them it's foggy.
+= sans2 {&MADVT:=1}
+Je n'ai jamais été d'aucun côté, dit-elle. "J'ai été devant." Elle te laisse partir. "Je serai sur la crête. Quand vous aurez fini, nous reparlerons de cette porte." | I've never been on a side, she says. "I've been in front." She lets you go. "I'll be on the ridge. When you've finished, we'll talk about that door again."
+- . {} J'y vais. | I'm on my way.
+= sans_ok {&MADVT:=1; &MADALL:=1; xp 1200; karma 5}
+Elle réfléchit, debout, pendant toute une minute. "Six hommes", dit-elle. "Dehors. Ils ne mettront pas un pied sur le seuil. Et nous reparlerons de cette porte, vous et moi, après." | She thinks it over, on her feet, for a whole minute. "Six men," she says. "Outside. They won't set foot on the threshold. And we'll talk about that door, you and I, afterward."
+- . {} D'accord. | Agreed.
+= parti
+Ils sont au ravin. Allez-y. | They're at the ravine. Go.
+- . {} J'y vais. | I'm going.
+= fin
+J'ai rangé la carte. | I've put the map away.
+? {&FINSOI=1} Je garde une porte. C'est plus facile à garder que des gens. | I'm guarding a door. It's easier to guard than people.
+? {&FINSOI=2} J'ai donné l'ordre de partir. C'était le seul que la maire attendait. | I gave the order to leave. It was the only one the mayor was waiting for.
+? {&FINSOI=4} Trois caravanes, entières, trois fois de suite. J'ai commencé à plier bagage. Mes hommes traînent, je crois qu'ils ont des amies. | Three caravans, in one piece, three times running. I've started packing. My men are dragging their feet, I think they've got sweethearts.
+- rangers {&RANGDO=0; x(&FINSOI == 1 or &FINSOI == 4)} Il y a un manteau sur votre chaise. | There's a coat on your chair.
+- chasse {&CASQUE=1; &CHASSE=0} On a cloué trois casques sur votre panneau. | Somebody nailed three helmets to your sign.
+- finie {&CHASSE=5} Togoril est mort. | Togoril's dead.
+- . {} Au revoir, commandant. | Goodbye, Commander.
+= chasse
+Je les ai décloués moi-même. Je connais les trois noms. Elle les dit, et elle attend un peu après chacun. "Il y a un vieil homme, dans l'est, que tous les Khans appellent Khan. Togoril. Temur était un gamin à côté de lui. Il a regardé la ville avoir soif, et maintenant il sait qu'elle peut avoir peur." | I pulled the nails out myself. I know all three names. She says them, and waits a little after each. "There's an old man out east that all the Khans call Khan. Togoril. Next to him, Temur was a boy. He watched this town go thirsty, and now he knows it can be scared."
+- chasse2 {} Envoyez la garnison. | Send the garrison.
+- . {} Je vais y réfléchir. | I'll think about it.
+= chasse2
+La dernière fois que j'ai envoyé la garnison contre un camp, j'ai perdu l'eau. Elle ne sortira plus de cette rue. Elle pose un doigt sur la carte, au nord-est. "On a suivi leurs traces jusqu'ici. Après, il faudra trouver le camp suivant, et le suivant, jusqu'à lui. Je ne peux pas vous l'ordonner. Je peux seulement vous payer." | The last time I sent the garrison against a camp, I lost the water. It isn't leaving this street again. She lays a finger on the map, to the northeast. "We followed their tracks to here. After that you'll have to find the next camp, and the next, until you get to him. I can't order you to. I can only pay you."
+- chasse3 {&CHASSE:=1; area $A_KA; caps 1000} J'irai jusqu'au dernier. | I'll go all the way to the last one.
+- . {} Pas maintenant. | Not now.
+= chasse3
+Elle compte mille dollars, et elle ajoute trois morceaux de papier, avec un nom sur chacun. "S'il en reste quelque chose", dit-elle. | She counts out a thousand dollars, and adds three slips of paper with a name on each. "If there's anything left of them," she says.
+- . {} [Les prendre.] | [Take them.]
+= finie {&CHASSE:=6; caps 6000; xp 4000; karma 25}
+Elle ne demande pas comment. Elle ouvre son registre, elle raye trois noms, et elle reste le crayon en l'air, parce qu'il n'y a plus de ligne en dessous. "Je ne sais pas ce qu'on fait, après", dit-elle. Puis elle te paie, et pour la première fois elle s'assure que la porte est ouverte. | She doesn't ask how. She opens her register, crosses out three names, and stops with the pencil in the air, because there are no more lines below. "I don't know what comes next," she says. Then she pays you, and for the first time she checks that the door is open.
+- . {} Au revoir, commandant. | Goodbye, Commander.
+= rangers {&RANGDO:=1; give %PERFO 2; caps 1500; xp 500}
+Celui des Rangers. Douze ans avec, avant qu'on me donne une garnison. Au ravin, je l'ai remis parce que j'avais peur, et ça n'a pas marché. Elle ne te le donne pas. Elle te donne ce qu'il y avait dans les poches. "On n'en porte pas un parce qu'on vous l'offre. Il y en a un qui l'a mérité, dans cette ville : Josiah Stroud. J'ai signé sa radiation. Son fils ne me salue plus." | It's a Ranger's. Twelve years in it, before they gave me a garrison. At the ravine I put it back on because I was scared, and it didn't help. She doesn't give it to you. She gives you what was in the pockets. "You don't wear one because somebody hands it to you. There's one man from this town who earned his: Josiah Stroud. I signed the order striking him off. His son doesn't say hello to me anymore."
+- . {} Merci, commandant. | Thank you, Commander.
+= tard
+On m'a dit : deux cents ans. J'ai fait un calcul, et puis je l'ai jeté. Trouvez-nous de l'eau. Cette fois, je saurai la garder. | They tell me: two hundred years. I worked it out on paper, and threw the paper away. Find us some water. This time I'll know how to guard it.
+? {&PRISES=3} On tient la source. Trente gourdes par jour, et douze soldats pour les surveiller. Je voulais une victoire. J'ai un trou d'eau avec un drapeau. | We hold the spring. Thirty canteens a day, and twelve soldiers to watch over them. I wanted a victory. I've got a water hole with a flag on it.
+? {&PRISES=4} Le sergent me dit qu'il y avait du brouillard. Elle te regarde longtemps, et tu ne baisses pas les yeux. "Il y en a souvent, là-bas", dit-elle enfin. "J'aurais dû en avoir, au printemps." | The sergeant tells me it was foggy. She looks at you, and you don't look down. "It often is, up there," she says at last. "I could have done with some in the spring."
+- source {&PRISES=0} Vous avez une idée, vous. | You've got an idea of your own.
+- . {} Je cherche. | I'm looking.
+= source {&MADPRE:=1}
+La source des Khans. De l'eau propre, à une journée d'ici, et je sais où elle est. Ce n'est pas assez, je le sais aussi. Mais c'est de l'eau, elle existe, et vous, vous cherchez un filet dans la roche. Donnez-moi un signal, et j'y vais. | The Khans' spring. Clean water, a day from here, and I know where it is. It isn't enough, I know that, too. But it's water, it exists, and you're out looking for a trickle in a rock. Give me the word, and I'll go.
+- source_oui {} Envoyez vos hommes. Je les retrouve là-haut. | Send your men. I'll meet them up there.
+- source_non {} Trente personnes boiraient, et trente autres mourraient. | Thirty people would drink, and thirty others would die.
+- . {} Laissez-moi encore du temps. | Give me some more time.
+= source_oui {&PRISES:=1; area $A_SO; karma -10}
+Elle ne sourit pas. Elle a l'air plus vieille que tout à l'heure. "Le sergent Ames attendra votre signal, sur le sentier. C'est vous qui le donnerez. Je l'ai donné une fois, et je n'ai pas aimé ma voix." | She doesn't smile. She looks older than she did a minute ago. "Sergeant Ames will wait for your signal, on the trail. You'll be the one to give it. I gave it once, and I didn't like the sound of my voice."
+- . {} J'y serai. | I'll be there.
+= source_non
+Oui. C'est ce que dit la maire. Elle a raison, et mes hommes ont soif. J'attendrai encore, mais je ne range pas la carte. | Yes. That's what the mayor says. She's right, and my men are thirsty. I'll wait a while longer, but I'm not putting the map away.
+- . {} Je fais vite. | I'll be quick.
+
+@ BOBRIGG | Walt Briggs, garde de la porte | Walt Briggs, gate guard | Alerte à la porte ! | Alarm at the gate! | depot | Walt Briggs | Walt Briggs
+! Un garde, la main sur la porte de tôle comme sur l'épaule d'un vieux cheval. | A guard, with his hand on the sheet-metal gate as if it were the shoulder of an old horse.
+* casques {&SOIF>=5; &CHASSE=0; &CASQUE=0}
+* apres {&SOIF>=1}
+* alerte {x(&CAMPBA == 1 or &CAMPBA == 3); &SOIF=0}
+* retour {met}
+* accueil
+= accueil {met}
+Bienvenue à Dépôtville. Arme rangée, mains visibles. Le reste, on verra. | Welcome to Junktown. Weapon holstered, hands where I can see them. The rest, we'll see about.
+= retour
+Arme rangée, mains visibles. | Weapon holstered, hands where I can see them.
+% Quoi d'autre ? | What else?
++ accueil,retour
+- enceinte {} C'est solide, votre enceinte ? | Is that wall of yours solid?
+- ou {} Qui commande, ici ? | Who's in charge here?
+- . {} Je passe. | I'm going through.
+= enceinte
+Cent dix carcasses, empilées du temps de mon arrière-grand-père. Elles sont numérotées. En quatre-vingts ans, personne n'est entré sans qu'on l'ait vu. C'est ce que je dis aux enfants, et c'est vrai. | A hundred and ten wrecks, stacked in my great-grandfather's day. They're numbered. In eighty years nobody's come in without being seen. That's what I tell the children, and it's true.
+- retour {iq 0} Je vous crois. | I believe you.
+= ou
+Ca dépend de l'heure. La maire est au palais, dans la rue de la fontaine. Le commandant Maddox est au poste, la baraque de planches, tout au bout de la même rue. Si elles se parlent, attendez qu'elles aient fini. | Depends what time it is. The mayor's in the palace, on the street with the fountain. Commander Maddox is at the post, the plank hut at the far end of the same street. If they're talking to each other, wait until they're done.
+- retour {iq 0} Merci. | Thanks.
+= casques {&CASQUE:=1}
+Il te montre le panneau d'accueil, et il ne le regarde pas lui-même. "Cette nuit", dit-il. "Trois casques de la RNC, cloués sous le mot Bienvenue, avec une queue de brahmine sous chacun. C'était l'escorte du convoi du nord. En quatre-vingts ans, personne n'était venu jusqu'ici sans que je le voie." | He points you to the welcome sign, and doesn't look at it himself. "Last night," he says. "Three NCR helmets, nailed up under the word Welcome, with a brahmin tail under each one. That was the escort of the northern convoy. In eighty years nobody had ever got this close without my seeing them."
+- casques2 {} C'étaient encore des Khans ? | Khans again?
+- . {} Je vais voir ça. | I'll look into it.
+= casques2
+La queue de brahmine, c'est leur signature. Mais ceux de Temur ne signaient pas, ils se cachaient. Il baisse la voix. "Allez voir le commandant. Elle a décloué les casques elle-même, et elle n'a pas dit un mot." | The brahmin tail's their signature. But Temur's people never signed anything, they hid. He lowers his voice. "Go and see the commander. She pulled the nails out herself, and didn't say a word."
+? {&PORMAD=3} La queue de brahmine, c'est leur signature. Mais ceux de Temur ne signaient pas, ils se cachaient. Il baisse la voix. "Allez voir la maire. Il n'y a plus de commandant pour s'occuper de ça." | The brahmin tail's their signature. But Temur's people never signed anything, they hid. He lowers his voice. "Go and see the mayor. There's no commander left to deal with it."
+- . {} J'y vais. | I'm going.
+= alerte {&ALERTD:=1; area $A_PO}
+Il court vers toi, et il court mal, comme un homme qui n'a jamais eu à quitter sa porte. "La Station ! La pompe ! Ils devaient répondre à midi, et personne ne répond. Tous les soldats sont sur la route, à cause de votre camp. Il n'y a plus que vous ! Le chariot de service est attelé, montez !" | He runs up to you, and he runs badly, like a man who's never had to leave his gate. "The Station! The pump! They were supposed to answer at noon, and nobody's answering. All the soldiers are out on the road, because of that camp of yours. There's only you! The service wagon's hitched up, get in!"
+- . {voyage PO 105 100 0} [Sauter dans le chariot.] | [Jump into the wagon.]
+= apres
+Quatre-vingts ans que personne n'entre sans qu'on le voie. Il regarde la porte. "Ils ne sont pas entrés. C'est l'eau qui les a fait passer." | Eighty years, and nobody's come in without being seen. He looks at the gate. "They didn't come in. The water let them through."
+- . {} Vous ne pouviez pas savoir. | You couldn't have known.
+- . {} [Passer.] | [Go through.]
+
+@ BOOTTSA | Samuel Ott, technicien des eaux | Samuel Ott, water technician | Lâchez-moi ! | Let go of me! | depot | Samuel Ott | Samuel Ott
+! Un homme large, avec des mains de graisseur et des lunettes propres. Il tape de l'index sur tout ce qui a un cadran. | A broad man with a greaser's hands and clean glasses. He taps his forefinger on anything with a dial.
+* coule {&SOIF>=4; x(&FINSOI != 2)}
+* perdu {&SOIF>=2}
+* assiege {&SOIF=1; &FOULE=0}
+* libre {&SOIF=1}
+* retour {met}
+* accueil
+= accueil {met}
+Touchez pas au manomètre, il est réglé. Samuel Ott, les eaux. Ca fait trente ans que je fais boire cette ville, et la seule fois où on m'a dit merci, on me prenait pour le facteur. Vous voulez quoi ? | Don't touch the gauge, it's set. Samuel Ott, water. Thirty years I've kept this town drinking, and the only time anybody said thank you they thought I was the mailman. What do you want?
+= retour
+Encore vous. Bon. Faites vite, j'ai une vanne qui m'attend. | You again. All right. Make it quick, I've got a valve waiting for me.
+% Quoi d'autre ? | What else?
++ accueil,retour
+- machine {} D'où vient l'eau de la fontaine ? | Where does the fountain's water come from?
+- equipe {} Vous travaillez tout seul ? | Do you work alone?
+- lieu {&VEILLE=1} Je cherche un endroit sur vos cartes. Un nom de huit lettres. | I'm looking for a place on your maps. A name with eight letters.
+- . {} Je vous laisse à votre vanne. | I'll leave you to your valve.
+= machine
+De la Station, au nord-ouest, par un tuyau gros comme ma cuisse. Il fait un geste pour montrer le tuyau, puis un autre pour montrer la cuisse. En dessous, il y a des galeries d'avant la guerre, une turbine, et un réservoir où on pourrait noyer le palais. C'est la seule belle chose de cette ville, et personne ne l'a vue. | From the Station, northwest, through a pipe as thick as my thigh. He makes one gesture to show you the pipe, and another to show you the thigh. Underneath there are tunnels from before the War, a turbine, and a tank you could drown the palace in. It's the only beautiful thing in this town, and nobody's ever seen it.
+- retour {iq 0} J'aimerais bien la voir. | I'd like to see it.
+= equipe {&EQUIPE:=1}
+J'en ai trois en bas, sous la Station, pour une vanne grippée. Ivo, Bram et Tessa. Ils devaient remonter mardi. Le commandant dit qu'elle n'a pas de soldats à me prêter avant d'avoir réglé son affaire de camp. Son doigt tape sur le cadran, trois fois. | I've got three of them down under the Station, for a stuck valve. Ivo, Bram and Tessa. They were supposed to be up Tuesday. The commander says she can't lend me any soldiers until she's settled this business with the camp. His finger taps the dial, three times.
+- retour {iq 0} Je peux y aller, moi. | I could go.
+- retour {iq 0} J'espère qu'ils vont bien. | I hope they're all right.
+= assiege
+Ils sont combien ? Il parle sans quitter la porte des yeux. "J'ai fermé la vanne de la rue haute dès que j'ai vu la couleur. J'ai couru. J'ai pas couru assez vite." | How many are out there? He talks without taking his eyes off the door. "I shut off the upper street as soon as I saw the color. I ran. I didn't run fast enough."
+- registre {&REGIST=0} Vous avez de quoi le prouver ? | Can you prove that?
+- veste {} Mettez une veste de garde, et sortez par-derrière. | Put on a guard's jacket and go out the back.
+- . {} Restez ici. Je leur parle. | Stay here. I'll talk to them.
+= registre {&REGIST:=1}
+Le registre des vannes. "Rue haute, fermée, 12 h 04." C'est de ma main, et elle tremble, ça se voit. Il y a dix-huit maisons, dans la rue haute. Ils sont tous debout, dans la rue haute. | The valve log. "Upper street, closed, 12:04." It's my handwriting, and it's shaking, you can see it. There are eighteen houses on the upper street. They're all on their feet, on the upper street.
+- . {} [Prendre le registre.] | [Take the log.]
+= veste {&FOULE:=2; xp 350; fade}
+La veste est trop petite, et il marche comme un homme qui porte un plateau. Personne ne regarde un garde. Dix minutes plus tard, la rue s'aperçoit qu'elle crie devant une maison vide, et cela lui fait un drôle d'effet. | The jacket's too small, and he walks like a man carrying a tray. Nobody looks at a guard. Ten minutes later the street realizes it's shouting at an empty house, and that has a strange effect on it.
+- . {} [Attendre qu'ils se dispersent.] | [Wait for them to break up.]
+= libre
+Ils sont toujours en bas, mes trois. Et maintenant, il y a les autres, avec eux. La trappe est au fond du hangar. Je viendrais bien, mais je suis large, et j'ai peur. | They're still down there, my three. And now there are the others, down there with them. The hatch is at the back of the shed. I'd come with you, but I'm wide, and I'm afraid.
+? {&TESSAV=2} Tessa est remontée. Elle a mangé, elle a compté jusqu'à onze, et elle s'est endormie sur ma chaise. Pour les deux autres... elle m'a dit. Merci d'être descendu<^e>. | Tessa made it up. She ate, she counted to eleven, and she fell asleep on my chair. As for the other two... she told me. Thank you for going down.
+- vannes {&VANNES=0} Comment marche la machine, en bas ? | How does the machinery work down there?
+- laver {} On peut laver le réservoir ? | Can the tank be washed out?
+- . {} Je descends. | I'm going down.
+= vannes
+Trois volants. On vide, on remplit, on pousse. La vraie consigne est sur le mur, enfin, ce qu'il en reste. Et regardez la couleur de vos mains avant de les mettre quelque part : là-dessous, c'est la vapeur qui tue le plus de monde. | Three wheels. You empty, you fill, you push. The real procedure's on the wall, or what's left of it. And look where you're putting your hands before you put them there: down below, it's the steam that kills the most people.
+- libre {iq 0} J'ai une autre question. | I have another question.
+- . {} Je m'en souviendrai. | I'll remember.
+= laver
+Ca dépend de ce qu'ils ont versé. Du mazout, on frotte. Du sel, on rince. Rapportez-moi ce qui est écrit sur les fûts. Moi, je veux bien frotter jusqu'à Noël. | Depends what they poured. If it's oil, you scrub. If it's salt, you rinse. Bring me whatever's written on the drums. I'm willing to scrub until Christmas.
+- libre {iq 0} D'accord. | All right.
+= coule
+J'ai remis le manomètre. Il monte ! Son doigt tape sur le cadran, tac, tac, tac. "Ada, là-haut, elle a des vannes en bronze. En bronze ! On s'écrit. Enfin, on s'envoie des joints." | I put the gauge back. It's climbing! His finger taps the dial, tap, tap, tap. "Ada, up there, she's got bronze valves. Bronze! We write to each other. Well, we send each other gaskets."
+- lieu {&VEILLE=1} Je cherche un endroit sur vos cartes. Un nom de huit lettres. | I'm looking for a place on your maps. A name with eight letters.
+- . {} C'est comme ça que ça commence. | That's how it starts.
+= perdu
+Deux cents ans. J'ai démonté le manomètre. Il était réglé. Il l'a posé sur la table, entre vous deux, comme on pose un chapeau. Puis il voit ton verre. "C'est quoi, ça ?" | Two hundred years. I took down the gauge. It was set. He's put it on the table between the two of you, the way you set down a hat. Then he sees your glass. "What's that?"
+? {&LIGNE=1} Elle est droite, ma ligne. Je l'ai refaite trois fois, j'espérais me tromper pour avoir une raison de recommencer. Allez voir au bout. | It's a straight line. I did it over three times, I was hoping I'd get it wrong so I'd have a reason to start again. Go and look at the end of it.
+? {&ENQEAU=1} J'ai la carte, et j'ai le rouge à lèvres de Tessa. Il me faut des points. Deux, au moins. | I've got the map, and I've got Tessa's lipstick. I need points. Two, at least.
+- claire {&ENQEAU=0} De l'eau claire. Elle sort de la roche, sous votre réservoir. | Clear water. It comes out of the rock, under your tank.
+- marche {&KELEAU=1; &KELOTT=0; &ENQEAU=1; &LIGNE=0} L'homme en bleu vient d'un endroit plein d'eau. Il a marché deux jours, le soleil du matin sur l'épaule gauche. | The man in blue comes from a place full of water. He walked for two days with the morning sun on his left shoulder.
+- rappel {&ENQEAU=1; &LIGNE=0} Où faut-il chercher ? | Where should I look?
+- trace {&LIGNE=0; &ENQEAU=1; x((&PTCARR == 1) + (&PTGROT == 1) + (&CARGEO == 1) + (&KELOTT == 1) >= 2)} [Lui montrer ce que tu as trouvé.] | [Show him what you've found.]
+- carte {&BOUCAR=1; &LIGNE=0} [Lui donner le morceau de carte de Temur.] | [Give him Temur's piece of map.]
+- lieu {&VEILLE=1} Je cherche un endroit sur vos cartes. Un nom de huit lettres. | I'm looking for a place on your maps. A name with eight letters.
+- . {} J'y vais. | I'm going.
+= claire {&ENQEAU:=1; xp 300; area $A_CA; area $A_SO; area $A_GU}
+Il goûte, il ferme les yeux, et il fait une grimace d'homme heureux. "Elle vient de loin, celle-là. Une eau qui coule, ça ressort. Si on la retrouve ailleurs, je trace une ligne, et au bout de la ligne, il y a la source." Il écrase trois fois son doigt sur la carte. | He tastes it, closes his eyes, and makes the face of a happy man. "This one's come a long way. Running water always comes out somewhere. If we find it again somewhere else, I draw a line, and at the end of the line there's the spring." He plants his finger on the map three times.
+- rappel {} Où faut-il chercher ? | Where should I look?
+= marche {&KELOTT:=1; xp 500}
+Le soleil à gauche, le matin, ça veut dire qu'il descendait vers le sud. Il pose son doigt sur l'endroit où les Khans l'ont ramassé, et il le fait remonter, lentement. "Donc ça vient du nord. Ce n'est pas un point, c'est un ivrogne qui marche. Mais ça compte. Trouvez-m'en un autre, un vrai." | The sun on his left in the morning means he was heading south. He puts his finger on the spot where the Khans picked the man up, and slides it slowly upward. "So it comes from the north. It isn't a point, it's a drunk out walking. But it counts. Find me another one, a real one."
+? {x((&PTCARR == 1) + (&PTGROT == 1) + (&CARGEO == 1) >= 1)} Le soleil à gauche, le matin, ça veut dire qu'il descendait vers le sud. Donc ça vient du nord. Il pose son doigt sur l'endroit où les Khans l'ont ramassé, puis sur celui que tu lui as rapporté, et il cherche déjà sa règle. "Avec ça, je peux tracer." | The sun on his left in the morning means he was heading south. So it comes from the north. He puts his finger on the spot where the Khans picked the man up, then on the one you brought him, and he's already looking for his ruler. "I can draw a line with that."
+- trace {x((&PTCARR == 1) + (&PTGROT == 1) + (&CARGEO == 1) >= 1)} Tracez. | Draw it.
+- rappel {} Où chercher l'autre ? | Where do I look for the other one?
+- . {} J'y vais. | I'm going.
+= rappel
+La carrière de Crane, au sud : ses ouvriers ne meurent pas de soif, et il ne leur donne presque rien. La source des Khans, dans les collines : c'est peut-être la même. Et au Gué, il y a eu un géomètre qui mettait l'oreille par terre. S'il a écrit quelque chose, je veux le lire. | Crane's quarry, to the south: his workers don't die of thirst, and he gives them next to nothing. The Khans' spring, up in the hills: it might be the same water. And at the Ford there was a surveyor who used to put his ear to the ground. If he wrote anything down, I want to read it.
+- perdu2 {} Deux points suffisent ? | Are two points enough?
+- . {} J'y vais. | I'm going.
+= perdu2
+Avec le nôtre, ça fait trois. Avec trois points, même un plombier trace droit. | With ours that makes three. With three points, even a plumber can draw a straight line.
+- . {} J'y vais. | I'm going.
+= trace {&LIGNE:=1; area $A_DH; xp 1800}
+Il pose la règle, il change d'avis, il la repose. Puis il trace, d'un seul coup, avec le rouge à lèvres. La ligne passe par la Station, elle grimpe vers le nord, et elle s'arrête dans un pli des collines où il n'y a rien. "Rien", répète-t-il, ravi. "Sur aucune carte. Il n'y a jamais rien écrit, là où il y a quelque chose." | He lays down the ruler, changes his mind, lays it down again. Then he draws it, in one stroke, with the lipstick. The line goes through the Station, climbs north, and stops in a fold of the hills where there's nothing. "Nothing," he repeats, delighted. "Not on any map. They never write anything in the places where there's something."
+- . {} Je vais voir. | I'll go and see.
+= carte {&LIGNE:=1; area $A_DH; xp 1500}
+Il pose le morceau sur la grande carte, et il le tourne jusqu'à ce que la ligne bleue rejoigne sa Station. "Vault-Tec. Ils savaient. Ils l'avaient dessinée avant la guerre." Il prolonge le trait avec le rouge à lèvres, jusqu'à un pli des collines où il n'y a rien. "Et eux, le Khan et ses amis, ils ont l'autre moitié ?" | He lays the piece on the big map, and turns it until the blue line meets his Station. "Vault-Tec. They knew. They'd drawn it before the War." He carries the line on in lipstick, up to a fold of the hills where there's nothing. "And that lot, the Khan and his friends, they've got the other half?"
+- . {} J'espère que non. | I hope not.
+- . {} J'y vais. Vite. | I'm going. Fast.
+= lieu
+Toutes mes cartes sont des cartes d'eau. S'il y a eu un puits, un robinet ou une flaque, il est dessus. Il a déjà ouvert le grand tiroir. "Le nom ?" | All my maps are water maps. If there was ever a well, a tap or a puddle, it's on there. He's already opened the big drawer. "What's the name?"
+- osalt {} Saltfork. | Saltfork.
+- ofaux {} Softlark. | Softlark.
+- ofaux {} Fort Salk. | Fort Salk.
+- . {} Je dois encore y réfléchir. | I still have to think about it.
+= ofaux
+Il suit les noms du doigt, et son doigt revient bredouille. "Connais pas. Et si je connais pas, c'est qu'il n'y a jamais eu une goutte. Vous êtes sûr<^e> d'avoir lu dans le bon sens ?" | He follows the names with his finger, and the finger comes back empty. "Don't know it. And if I don't know it, there was never a drop there. Are you sure you read it the right way around?"
+- lieu {} Laissez-moi recommencer. | Let me try again.
+- . {} Je reviendrai. | I'll be back.
+= osalt {&VEILLE<2?2; area $A_VA; xp 500}
+"Saltfork, relais. Trois puits. Barré en 2068, à sec." Il tape deux fois sur la croix rouge. "A l'ouest, derrière la carrière. Personne ne m'a jamais demandé celui-là. C'est drôle, il n'y a pas de poussière sur la carte." Il fronce les sourcils. "Ah si. Hollis l'a regardée, l'année dernière. Il cherchait un coin pour la pêche." | "Saltfork, relay. Three wells. Crossed out in 2068, dry." He taps the red cross twice. "Out west, past the quarry. Nobody's ever asked me for that one. Funny, there's no dust on the map." He frowns. "Oh, wait. Hollis looked at it last year. He wanted somewhere to go fishing."
+- . {} A la pêche. Dans trois puits à sec. | Fishing. In three dry wells.
+
+@ BOMENEU | Harlan Pike, un voisin en colère | Harlan Pike, an angry neighbor | Il est avec lui ! | He's with him! | depot | Harlan Pike | Harlan Pike
+! Un homme en bras de chemise, une cruche à la main. Il reste un fond d'eau brune dedans, et il ne sait pas où la vider. | A man in his shirtsleeves with a jug in his hand. There's some brown water left in the bottom, and he doesn't know where to empty it.
+* parti {&FOULE>=1}
+* accueil
+= parti
+C'est fini. On rentre. | It's over. We're going home.
+- . {} [Le laisser partir.] | [Let him go.]
+= accueil
+Restez en dehors de ça. Ma fille a bu à midi. A midi et quart, elle m'a demandé pourquoi je parlais sous l'eau. Trente ans qu'Ott nous dit que tout va bien. Il est là-dedans. Il va en boire un verre devant nous, ou il va sortir. | Stay out of this. My daughter had a drink at noon. At a quarter past she asked me why I was talking under water. Thirty years Ott's been telling us everything's fine. He's in there. He's going to drink a glass of it in front of us, or he's coming out.
+- croit {} Vous croyez vraiment que c'est lui ? | Do you really think it was him?
+- khans {} Ce sont les Khans. Je les ai vus verser les fûts. | It was the Khans. I saw them pour the drums.
+~ calme/calme_non 14 -35 {&REGIST=0} Rentrez chez vous. Il n'y est pour rien. | Go home. He had nothing to do with it.
+- calme_reg {&REGIST=1} [Montrer le registre.] Rue haute, fermée à midi quatre. Allez les compter. | [Show him the log.] Upper street, closed at four past noon. Go and count them.
+- laisse {} Je ne m'en mêle pas. | I'm staying out of it.
+- . {} [Reculer. Ils attendent encore.] | [Step back. They're still waiting.]
+= croit
+Je crois rien. J'ai une fille dans le troisième lit. Il faut bien commencer par quelqu'un, et lui, au moins, on sait où il est. | I don't think anything. I've got a daughter in the third bed. You have to start with somebody, and him, at least, we know where he is.
+- accueil {iq 0} Attendez. | Wait.
+= khans
+"Vous y étiez ?" La cruche s'arrête. Derrière lui, tout le monde écoute, maintenant. "Et les soldats, ils étaient où, les soldats ?" | "You were there?" The jug stops moving. Behind him everybody's listening now. "And where were the soldiers? Where were they?"
+- maddit {} Dehors. Maddox les avait tous envoyés prendre un camp vide. J'y étais aussi. | Out. Maddox had sent them all off to take an empty camp. I was there, too.
+- soldnon {} Je ne sais pas. | I don't know.
+= maddit {&FOULE:=1; &MADCUL:=1; xp 600; karma 10; fade}
+Personne ne crie. C'est plus difficile à crier, une histoire comme celle-là. Pike pose sa cruche par terre. "Vous auriez pu dire que vous ne saviez pas", dit-il. Ils s'en vont vers le poste de la garnison, sans courir, et ils y restent jusqu'au soir, debout, à regarder. | Nobody shouts. It's harder to shout, a story like that. Pike sets his jug on the ground. "You could have said you didn't know," he says. They head for the garrison's post, without running, and stay there until evening, on their feet, looking.
+- . {} [Les laisser passer.] | [Let them by.]
+= soldnon
+"Alors on commence par lui", dit Pike. Il a presque l'air soulagé. | "Then we start with him," says Pike. He looks almost relieved.
+- accueil {iq 0} Attendez. | Wait.
+- . {} [Reculer.] | [Step back.]
+= calme {&FOULE:=1; xp 500; karma 10; fade}
+Tu parles bas, et ils doivent se taire pour t'entendre. C'est la première fois depuis midi qu'ils se taisent. Dans le silence, on entend tousser, à l'hôpital, deux rues plus loin. Pike regarde sa cruche, puis il s'en va dans cette direction, et les autres le suivent. | You speak low, and they have to hush to hear you. It's the first time they've been quiet since noon. In the silence you can hear somebody coughing at the hospital, two streets away. Pike looks at his jug, then walks off in that direction, and the others follow.
+- . {} [Les laisser partir.] | [Let them go.]
+= calme_reg {&FOULE:=1; xp 450; karma 10; fade}
+Il suit la ligne du doigt. "Ma soeur habite la rue haute", dit-il. Quelqu'un y court, et revient. Ils sont dix-huit maisons, et ils sont tous debout. Pike te rend le registre avec beaucoup de soin. "Quatre minutes", dit-il. "S'il était parti quatre minutes plus tôt." | He follows the line with his finger. "My sister lives on the upper street," he says. Somebody runs there and comes back. Eighteen houses, and they're all on their feet. Pike hands the log back with great care. "Four minutes," he says. "If he'd set out four minutes sooner."
+- . {} [Les laisser partir.] | [Let them go.]
+= calme_non
+"Vous êtes de sa famille ?" demande quelqu'un, derrière. Ils ont fait un pas. Ce n'est pas un grand pas, mais ils l'ont fait tous ensemble. | "You family of his?" somebody asks from the back. They've taken a step. It isn't a big step, but they all took it together.
+- accueil {iq 0} Attendez. | Wait.
+- . {} [Reculer.] | [Step back.]
+= laisse
+"Alors écartez-vous", dit Pike. Il change la cruche de main. Derrière lui, quelqu'un a apporté une corde, et personne ne lui a demandé pourquoi. | "Then step aside," says Pike. He moves the jug to his other hand. Behind him somebody's brought a rope, and nobody's asked them why.
+- accueil {iq 0} Attendez. | Wait.
+- pendu {} [S'écarter.] | [Step aside.]
+= pendu {&FOULE:=3; karma -60; fade}
+Ca dure moins longtemps que tu ne l'aurais cru. Ensuite, l'eau est toujours brune. Ils restent là, les bras ballants, et l'un d'eux ramasse une paire de lunettes par terre et ne sait pas où la poser. Pike est rentré chez lui le premier. | It takes less time than you'd have thought. Afterward, the water's still brown. They stand there with their arms hanging, and one of them picks a pair of glasses up off the ground and doesn't know where to put them. Pike's gone home, before anybody else.
+- . {} [Partir.] | [Leave.]
+
+@ BOFONTA | Fontaine de Dépôtville | Junktown fountain | ... | ... | none | Fontaine | Fountain
+! Un seau, au bord du bassin. Il est attaché à la margelle par une chaîne, et la chaîne est usée d'un seul côté. | A bucket on the edge of the basin. It's chained to the rim, and the chain is worn on one side only.
+* sec {&EAUDEP=1}
+* brune {&EAUDEP=2}
+* claire
+= claire
+L'eau tombe dans le bassin avec un bruit régulier. Elle est fraîche. Au fond, il y a des pièces, et une cuillère. | The water falls into the basin with a steady sound. It's cool. There are coins at the bottom, and a spoon.
+- bu {heal} [Boire.] | [Drink.]
+- . {} [Laisser le seau.] | [Leave the bucket.]
+= bu
+Elle a un léger goût de métal. C'est la meilleure depuis longtemps. | It has a slight taste of metal. It's the best you've had in a long time.
+- . {} [Reposer le seau.] | [Put the bucket back.]
+= sec
+Le bassin est vide. On voit une ligne brune, là où l'eau s'arrêtait. Quelqu'un a posé une croix faite de deux planches, pour ceux qui ne savent pas lire. | The basin is empty. There's a brown line where the water used to stop. Somebody's put up a cross made of two boards, for people who can't read.
+- . {} [Reposer le seau.] | [Put the bucket back.]
+= brune
+L'eau est brune, et elle fume un peu, comme une route après la pluie. Elle a une odeur d'amande et de vieux garage. La cuillère, au fond, est déjà noire. | The water's brown, and it's steaming a little, like a road after rain. It smells of almonds and old garage. The spoon at the bottom has already gone black.
+- gorgee {hurt 20} [Boire.] | [Drink.]
+- . {} [Reposer le seau.] | [Put the bucket back.]
+= gorgee
+Tu le savais, et tu l'as fait quand même. La place tourne un peu, dans un sens, puis dans l'autre. Quelqu'un te parle, et il parle sous l'eau. | You knew, and you did it anyway. The square turns a little, one way, then the other. Somebody's talking to you, and they're talking under water.
+- . {} [T'appuyer à la margelle.] | [Lean on the rim.]
+
+@ BOMARJO | Marjorie Quint, hôtelière | Marjorie Quint, hotelkeeper | A l'aide ! | Help! | depot | Marjorie Quint | Marjorie Quint
+! Une femme ronde, un torchon sur l'épaule. Elle penche la tête vers le mur quand on se tait. | A round woman with a dishcloth on her shoulder. Whenever the talk stops, she tilts her head toward the wall.
+* retour {met}
+* accueil
+= accueil {met}
+Bienvenue au Crash House. Vous voulez une chambre avec... des draps, oui, tout le monde veut des draps. Marjorie Quint. C'est vingt dollars la nuit. Les murs sont en brique, mais c'est de la brique mince. | Welcome to the Crash House. You want a room with... sheets, yes, everybody wants sheets. Marjorie Quint. It's twenty dollars a night. The walls are brick, but it's thin brick.
+= retour
+Vous revoilà. Vous voulez... non, laissez-moi deviner. | You're back. You want... no, let me guess.
+% Et avec ça ? | And what else?
++ accueil,retour
+- nuitb {c>=20} Une chambre pour la nuit. [20 $] | A room for the night. [$20]
+- bruits {} Qu'est-ce qu'on entend, à travers les murs ? | What do you hear through the walls?
+- nom {} Crash House, c'est un drôle de nom pour un hôtel. | Crash House is a funny name for a hotel.
+- . {} Plus tard. | Later.
+= nuitb {caps -20; nuit; heal}
+Tu dors bien. Au matin, il y a une serviette pliée au pied du lit, et un petit savon. | You sleep well. In the morning there's a folded towel at the foot of the bed, and a little bar of soap.
+? {&SOIF>=1} Tu dors mal. Au matin, il y a une serviette sèche au pied du lit, et un mot : "Pour l'eau, nous sommes désolés." | You sleep badly. In the morning there's a dry towel at the foot of the bed, and a note: "About the water, we're sorry."
+- . {} [Se lever.] | [Get up.]
+= bruits
+La chambre quatre, c'est un sergent. Il écrit à sa mère, et il lit à voix haute. "Tout va bien", trois fois par page. La chambre deux vend des mules. Il en a vendu douze la semaine dernière, à des gens qui n'ont pas marchandé. | Room four's a sergeant. He writes to his mother, and he reads it aloud. "Everything's fine," three times a page. Room two sells mules. He sold twelve last week, to people who didn't haggle.
+? {&SOIF>=1} A midi, dans toutes les chambres, j'ai entendu la même chose : le robinet, un silence, et quelqu'un qui tombe. J'ai couru avec mes clés. Je n'ai pas ouvert les bonnes portes dans le bon ordre. | At noon, in every room, I heard the same thing: the tap, a silence, and somebody falling. I ran with my keys. I didn't open the right doors in the right order.
+- retour {iq 0} Vous avez l'oreille fine. | You've got sharp ears.
+= nom
+C'était un dortoir. On y tombait, on ne s'y couchait pas. J'ai mis de la moquette, des lampes et des draps, et j'ai gardé l'enseigne, parce que les gens savent où c'est... même quand ils ne savent plus où ils sont. | It used to be a flophouse. You didn't go to bed here, you fell over. I put in carpet and lamps and sheets, and I kept the sign, because people know where it is... even when they don't know where they are.
+- retour {iq 0} Ca se défend. | Makes sense.
+
+@ BOABBOT | Docteure Lena Abbott | Doctor Lena Abbott | Pas dans mon hôpital ! | Not in my hospital! | depot | Lena Abbott | Lena Abbott
+! Une femme brève, les manches remontées. Sur l'étagère, derrière elle, une rangée de verres d'eau, avec une date sur chacun. | A brisk woman with her sleeves rolled up. On the shelf behind her is a row of glasses of water, each with a date on it.
+* sec {&SOIF>=1; x(&EAUDEP != 2)}
+* brune {&SOIF>=1}
+* retour {met}
+* accueil
+= accueil {met}
+Lena Abbott. Une table, trois chaises, et moi pour toute la ville. Vous avez mal où ? | Lena Abbott. One table, three chairs, and me for the whole town. Where does it hurt?
+= retour
+Personne sur la table, personne sur les chaises. C'est une bonne journée. | Nobody on the table, nobody on the chairs. It's a good day.
+% Oui ? | Yes?
++ accueil,retour
+- verres {} A quoi servent ces verres ? | What are those glasses for?
+- soin {x(get_critter_stat(dude_obj, 35) < get_critter_stat(dude_obj, 7)); c>=30} J'aurais besoin de soins. [30 $] | I could use some treatment. [$30]
+- . {} Je vous laisse. | I'll leave you to it.
+= verres
+Un par rue, le premier de chaque mois. Je les regarde à la lumière. Vingt-deux mois, et ils se ressemblent tous. C'est la collection la plus ennuyeuse de la ville. J'aimerais qu'elle le reste. | One for each street, on the first of every month. I hold them up to the light. Twenty-two months, and they all look alike. It's the dullest collection in town. I'd like it to stay that way.
+- retour {iq 0} Je comprends. | I understand.
+= soin {caps -30; heal}
+Elle travaille vite, sans parler. "C'est propre", dit-elle à la fin. Chez elle, cela a l'air d'un compliment. | She works fast, without talking. "That's clean," she says when she's done. From her it sounds like a compliment.
+- retour {iq 0} Merci, docteure. | Thank you, doctor.
+= brune {met}
+Elle tient un verre à la lumière, et on ne voit pas la lumière. "Onze. Ils entendent mal, ils voient double, et ils tombent. Ceux qui ont bu un verre se relèveront. Ceux qui en ont bu trois, je ne sais pas encore. La fontaine coule toujours, et il y en a qui se disent que ça va passer." | She holds a glass up to the light, and you can't see the light. "Eleven. They can't hear properly, they see double, and they fall over. The ones who had one glass will get up again. The ones who had three, I don't know yet. The fountain's still running, and there are people telling themselves it'll pass."
+- arreter {} Comment l'arrêter ? | How do we stop it?
+- aide {&KELSOR=1} Vous avez un nouvel aide, en bleu. | You have a new helper, in blue.
+- ditfut {&FUTVU=1} C'est un défoliant. Un fût militaire, de 2076. | It's a defoliant. A military drum, from 2076.
+- soin {x(get_critter_stat(dude_obj, 35) < get_critter_stat(dude_obj, 7)); c>=30} J'en ai bu aussi. [30 $] | I drank some too. [$30]
+- . {} Je m'en occupe. | I'll see to it.
+= sec {met}
+La fontaine est arrêtée, et je n'ai pas eu de nouveau malade depuis. Dix-neuf, en tout. Ils ont soif, et moi aussi, mais cela, je sais que ça se soigne. | The fountain's been stopped, and I haven't had a new patient since. Nineteen, all told. They're thirsty, and so am I, but thirst, at least, I know there's a cure for.
+- aide {&KELSOR=1} Vous avez un nouvel aide, en bleu. | You have a new helper, in blue.
+- ditfut {&FUTVU=1; &SOIF=1} C'est un défoliant. Un fût militaire, de 2076. | It's a defoliant. A military drum, from 2076.
+- soin {x(get_critter_stat(dude_obj, 35) < get_critter_stat(dude_obj, 7)); c>=30} J'aurais besoin de soins. [30 $] | I could use some treatment. [$30]
+- . {} Tenez bon. | Hang in there.
+= aide
+Il est arrivé à pied, il m'a dit ce qu'il avait fait, et il m'a donné la dose exacte, au gramme. Depuis, personne ne tombe plus. Je ne lui ai pas pardonné. Je lui ai donné un tabouret. | He came in on foot, told me what he'd done, and gave me the exact dose, to the gram. Nobody's gone down since. I haven't forgiven him. I gave him a stool.
+- . {&KELLEN=0; &KELLEN:=1; xp 300; karma 5} C'est déjà beaucoup. | That's a lot already.
+- . {&KELLEN=1} Je vous laisse travailler. | I'll let you work.
+= arreter
+La pompe, à la Station. Coupez-la. Ils auront soif, et ils vous détesteront un peu. Je préfère cela. | The pump, at the Station. Shut it off. They'll be thirsty, and they'll hate you a little. I prefer that.
+- . {} J'y vais. | I'm going.
+= ditfut {&ABBDIT:=1}
+Un produit pour les feuilles. Elle ouvre un livre, elle trouve la page, et elle ne la lit pas à voix haute. "Au moins, je sais quoi leur donner. Du charbon, et beaucoup d'eau." Elle entend ce qu'elle vient de dire. "Il va m'en falloir. De la vraie." | A thing for leaves. She opens a book, finds the page, and doesn't read it aloud. "At least now I know what to give them. Charcoal, and plenty of water." She hears what she's just said. "I'm going to need some. The real kind."
+- . {&ABBPRI=0; &ABBPRI:=1; xp 300; karma 5} Je vous en trouverai. | I'll find you some.
+- . {&ABBPRI=1} Je sais. | I know.
+
+@ BOCORRI | Elias Corrigan, marchand d'eau | Elias Corrigan, water merchant | On me vole ! | I'm being robbed! | depot | Elias Corrigan | Elias Corrigan
+! Un homme bien nourri, à côté d'un tonneau. Il a une louche accrochée à la ceinture, comme d'autres ont un pistolet. | A well-fed man standing next to a barrel. He has a ladle hanging from his belt, the way other men have a pistol.
+* repos {&SOIF>=4}
+* cher {&SOIF>=1}
+* retour {met}
+* accueil
+= accueil {met}
+Elias Corrigan. Je vends de l'eau. Oui, dans une ville qui a une fontaine. Je fais surtout les fermes, et ici, je me repose. Vous voulez un verre ? Non, bien sûr, elle est gratuite à dix pas. | Elias Corrigan. I sell water. Yes, in a town with a fountain. I mostly do the farms, and I come here to rest. Would you like a glass? No, of course not, it's free ten steps from here.
+= retour
+Toujours gratuite, à dix pas. | Still free, ten steps from here.
+% Oui ? | Yes?
++ accueil,retour
+- route {} Les Khans ne vous attaquent pas ? | Don't the Khans attack you?
+- . {} Bonne journée. | Good day.
+= route
+Moi ? Jamais. Ils ont une source, qu'est-ce qu'ils feraient de mes tonneaux ? La semaine dernière, ils m'ont même acheté des fûts vides. Payés comptant. Des gens charmants, quand on ne transporte rien d'autre. | Me? Never. They have a spring, what would they do with my barrels? Last week they even bought some empty drums from me. Cash. Charming people, as long as that's all you're carrying.
+- retour {iq 0} Des fûts vides. | Empty drums.
+= repos
+Elle est revenue, et elle est gratuite, à dix pas. J'ai rendu quelques dollars. Pas tous. Je dors mieux, mais pas tout à fait bien. | It's back, and it's free, ten steps from here. I gave back a few dollars. Not all of them. I sleep better, but not altogether well.
+- . {} Bonne journée. | Good day.
+= cher
+Cinq dollars le verre. Hier, c'était un. Je sais. Je me suis entendu le dire, et ma bouche a continué. | Five dollars a glass. Yesterday it was one. I know. I heard myself say it, and my mouth went right on.
+? {&SOIF>=2} Quinze dollars. J'ai fait doubler les convois, il faut payer les hommes, les mules, et la peur. J'en laisse six tonneaux par jour à la maire, à crédit. Ne le répétez pas. | Fifteen dollars. I've doubled the convoys, and there's the men to pay, and the mules, and the fear. I let the mayor have six barrels a day on credit. Don't spread it around.
+- verrec {c>=15; &SOIF>=2} Un verre. [15 $] | A glass. [$15]
+- verre {c>=5; &SOIF=1} Un verre. [5 $] | A glass. [$5]
+- futs {&FUTVU=1; &CORFUT=0} Vous avez vendu des fûts aux Khans. | You sold drums to the Khans.
+- . {} [Partir.] | [Leave.]
+= verre {caps -5; heal}
+Il te sert lui-même, à ras bord, et il regarde ailleurs pendant que tu bois. | He pours it himself, right to the brim, and looks away while you drink.
+- . {} Merci. | Thanks.
+= verrec {caps -15; heal}
+Il te sert lui-même, à ras bord, et il ne regarde nulle part. | He pours it himself, right to the brim, and doesn't look anywhere.
+- . {} Merci. | Thanks.
+= futs {&CORFUT:=1; xp 150}
+Vides ! Ils étaient vides ! Il pose la louche. "Pour transvaser. C'est ce qu'il m'a dit, le grand, avec sa belle écriture. Les siens fuyaient, et ils venaient d'une carrière, au sud. Je lui ai demandé ce qu'il y avait dedans, et il m'a répondu : du passé." | Empty! They were empty! He puts down the ladle. "To pour something from one into another. That's what he told me, the tall one with the fine handwriting. His were leaking, and they came from a quarry down south. I asked him what was in them, and he said: the past."
+- . {} Vous auriez dû en parler. | You should have told somebody.
+- . {} [Le laisser compter.] | [Leave him to his counting.]
+
+@ BOROSED | Rose Darkwater, marchande | Rose Darkwater, storekeeper | Pas dans mon magasin ! | Not in my store! | depot | Rose Darkwater | Rose Darkwater
+! Une femme sèche, derrière un comptoir bien rangé. Au mur, il y a une place vide, de la taille d'un fusil. | A lean woman behind a tidy counter. On the wall there's an empty space the size of a rifle.
+* accueil
+= accueil
+Rose Darkwater. Tout ce qui est sur les tables est à vendre. Ce qui est sous le comptoir était à Killian, et vous ne le verrez que si vous faites une bêtise. | Rose Darkwater. Everything on the tables is for sale. What's under the counter was Killian's, and you'll only see it if you do something stupid.
+- . {barter 60} Montrez-moi ce que vous avez. | Show me what you've got.
+- creditz {&SOIF>=1} Vous vendez de l'eau ? | Do you sell water?
+- . {} Je regarde, c'est tout. | Just looking.
+= creditz
+A crédit. J'ai un carnet, il est déjà plein, et je ne l'ai pas montré à ma cousine. Si elle le voyait, elle voudrait payer. | On credit. I've got a notebook, it's full already, and I haven't shown it to my cousin. If she saw it, she'd want to pay.
+- accueil {iq 0} Je ne dirai rien. | I won't say a word.

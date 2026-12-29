@@ -1,0 +1,374 @@
+@ BOMARTI | Martin Bell, de l'Abri 48 | Martin Bell, of Vault 48 | Au secours ! | Help! | depot | Martin Bell | Martin Bell
+! Un homme en combinaison bleue, repassée. Il tient une enveloppe des deux mains, comme un plateau. | A man in a pressed blue suit. He's holding an envelope in both hands, like a tray.
+* sait {&SECRET>=3}
+* mens {&SASVU=1; &MARVER=0}
+* retour {met}
+* accueil
+= accueil {met; &VUMART:=1; &VTENTR:=1}
+Il laisse tomber son seau. "Vous êtes revenu<^e>", dit-il. Puis il regarde ton visage, et il se corrige. "Non. Vous n'êtes pas d'ici. Vous venez de dehors." Il a les larmes aux yeux, et il sourit. "Vous avez vu ma fille ? Clara. Elle est partie il y a neuf ans. Elle avait une valise verte." | He drops his bucket. "You came back," he says. Then he looks at your face and corrects himself. "No. You're not from here. You're from outside." There are tears in his eyes, and he's smiling. "Have you seen my daughter? Clara. She left nine years ago. She had a green suitcase."
+- sait_pas {} Non. Je suis désolé<^e>. | No. I'm sorry.
+- menti {&SURFAC:=2; karma -5} Clara ? Oui. Elle va bien. [Mentir.] | Clara? Yes. She's doing fine. [Lie.]
+- partie {} Partie comment ? | Left how?
+= sait_pas
+Bien sûr. C'est grand, dehors. Elle nous l'a écrit : "C'est tellement grand, papa, qu'on ne finit jamais de regarder." Il ramasse son seau. "Venez. Il faut que tout le monde vous voie. On n'a jamais eu de visite. Jamais." | Of course. It's big, out there. She wrote and told us: "It's so big, Dad, you never get done looking at it." He picks up his bucket. "Come on. Everybody has to see you. We've never had a visitor. Not ever."
+- . {} Je vous suis. | I'm right behind you.
+- partie {} Elle vous écrit ? | She writes to you?
+= menti
+Il s'appuie au mur. Il rit, et il pleure, et il te demande si elle a gardé la valise. Tu dis oui. Il va falloir que tu te souviennes de cette valise, maintenant. | He leans on the wall. He's laughing, and crying, and he asks you whether she's kept the suitcase. You say yes. You're going to have to remember that suitcase now.
+- . {} [Le suivre.] | [Follow him.]
+- partie {} Racontez-moi son départ. | Tell me about the day she left.
+= partie
+Comme tous les voyageurs. Un par an, celui qu'on a choisi. On fait une fête, il prend sa valise, il entre dans le sas, et il nous fait signe par la petite vitre. Ensuite, il nous écrit. Le Dirigeant lit les lettres à voix haute, le premier dimanche du mois. | The way all the travelers do. One a year, whoever's been picked. There's a party, they take their suitcase, they step into the airlock, and they wave to us through the little window. Afterward they write. The Overseer reads the letters out loud, on the first Sunday of the month.
+- lettre {&MARLET=0} Et vous, vous lui répondez ? | And do you write back?
+- . {} Je vois. | I see.
+= retour
+Vous avez fait le tour ? C'est propre, hein ? On savait que quelqu'un viendrait, un jour. On a gardé propre. | Have you had a look around? It's clean, isn't it? We knew somebody would come one day. We kept it clean.
+% Oui ? | Yes?
++ retour
+- partie {} Parlez-moi encore de Clara. | Tell me about Clara again.
+- lettre {&MARLET=0} Vous lui répondez, à Clara ? | Do you write back to Clara?
+- conduit {} Je suis entré<^e> par le conduit d'eau. | I came in through the water duct.
+- . {} A plus tard, Martin. | See you later, Martin.
+= lettre {&MARLET:=1}
+Toutes les semaines. Il te tend l'enveloppe. "Je les donne au Dirigeant, il les envoie. Mais vous, vous allez ressortir. Si vous la croisez... Il n'y a rien d'important dedans. Je lui dis que le robinet de la cuisine est réparé." | Every week. He holds the envelope out to you. "I give them to the Overseer, and he sends them. But you'll be going back out. If you run into her... There's nothing important in it. I'm telling her the kitchen tap's been fixed."
+- retour {iq 0} [Prendre la lettre.] | [Take the letter.]
+= conduit
+Par le conduit ? Il réfléchit, et tu vois la pensée arriver, s'arrêter, et repartir. "C'est drôle", dit-il. "On nous a toujours dit qu'on ne pouvait pas passer par là." | Through the duct? He thinks about it, and you see the thought arrive, stop, and go away again. "That's funny," he says. "They always told us you couldn't get through that way."
+- retour {iq 0} C'est drôle, oui. | It is funny, yes.
+= mens
+Vous l'avez croisée ? Il a vu ton visage avant que tu aies le temps d'en changer. Il pose son seau très doucement. | Did you run into her? He saw your face before you had time to change it. He sets his bucket down very gently.
+- verite {} Martin. La porte du dehors ne s'est jamais ouverte. | Martin. The outer door has never opened.
+- mens2 {&MARVER:=2; karma -10} Pas encore. C'est grand, dehors. | Not yet. It's big out there.
+= verite {&MARVER:=1; xp 500; karma 5}
+Il ne crie pas. Il demande si la valise était là. Verte. Tu dis oui. Il demande si elle était ouverte ou fermée. "Fermée", dis-tu. Il hoche la tête plusieurs fois. "Alors elle a attendu", dit-il. "Elle a cru qu'on allait venir." | He doesn't shout. He asks whether the suitcase was there. A green one. You say yes. He asks whether it was open or closed. "Closed," you say. He nods several times. "Then she waited," he says. "She thought somebody would come."
+- . {} [Lui rendre la lettre.] | [Give him back the letter.]
+- . {} [Rester avec lui un moment.] | [Stay with him for a while.]
+= mens2
+"Oui", dit-il. "C'est grand." Il reprend son seau. Il ne te demandera plus rien. | "Yes," he says. "It's big." He picks up his bucket. He won't ask you anything again.
+- . {} [Partir.] | [Leave.]
+= sait
+J'ai écrit une autre lettre. Celle-là, je suis allé la poser moi-même. Le robinet de la cuisine refuit. Je le lui ai dit. | I wrote another letter. This one I went and delivered myself. The kitchen tap's leaking again. I told her so.
+- . {} [Lui serrer la main.] | [Shake his hand.]
+
+@ BOJUNEE | June, la prochaine voyageuse | June, the next traveler | Papa ! | Dad! | depot | June | June
+! Une fille de vingt ans, incapable de rester en place. Il y a une valise à ses pieds, avec son nom dessus. | A girl of twenty who can't stand still. There's a suitcase at her feet with her name on it.
+* libre {&SECRET>=3}
+* prevenue {&JUNEEE=1}
+* retour {met}
+* accueil
+= accueil {met}
+C'est vous ! C'est vraiment vous ! Quelqu'un de dehors ! Je pars dans un mois. C'est moi, cette année. June. J'ai déjà fait ma valise, trois fois. Dites-moi tout. Est-ce qu'il faut un manteau ? | It's you! It's really you! Somebody from outside! I'm leaving in a month. It's me, this year. June. I've already packed my suitcase, three times. Tell me everything. Do I need a coat?
+? {&SURFAC=2} C'est vous ! Martin m'a dit que vous aviez vu Clara ! Je pars dans un mois. June. Je vais la retrouver. Dites-moi tout. Est-ce qu'il faut un manteau ? | It's you! Martin told me you'd seen Clara! I'm leaving in a month. June. I'm going to find her. Tell me everything. Do I need a coat?
+- vrai {} C'est un désert. Il fait chaud, il y a des pillards, et l'eau vaut plus cher que les gens. | It's a desert. It's hot, there are raiders, and water costs more than people do.
+- beau {&SURFAC:=2; karma -5} Il y a des prairies, et des rivières. [Mentir.] | There are meadows, and rivers. [Lie.]
+- choix {} Comment avez-vous été choisie ? | How were you picked?
+= vrai {&SURFAC:=1; xp 300}
+Elle rit, puis elle voit que tu ne ris pas. "Mais les lettres", dit-elle. "Il y a des prairies, dans toutes les lettres. Il y a une rivière, chez Clara, avec des saules." Elle regarde sa valise. "J'ai pris un maillot de bain." | She laughs, then sees you aren't laughing. "But the letters," she says. "There are meadows in all the letters. There's a river where Clara lives, with willows." She looks at her suitcase. "I packed a swimsuit."
+- choix {} Qui choisit les voyageurs ? | Who picks the travelers?
+- lettres {} Je peux les voir, ces lettres ? | Can I see those letters?
+= beau
+Je le savais ! Elle bat des mains, comme une enfant. "Papa dit que j'exagère. Je n'exagère pas du tout." | I knew it! She claps her hands like a child. "Dad says I get carried away. I don't get carried away at all."
+- choix {} Qui vous a choisie ? | Who picked you?
+- . {} Bon voyage, June. | Safe travels, June.
+= choix
+Le Dirigeant. Il prend quelqu'un qui en a très envie, et qui n'a pas d'enfants. Il est venu me le dire lui-même. Il avait les mains froides. Je crois qu'il est ému, chaque fois. | The Overseer. He picks somebody who really wants to go, and who hasn't got any children. He came and told me himself. His hands were cold. I think it moves him, every time.
+- lettres {} Et les lettres des autres, on peut les lire ? | And the others' letters, can people read them?
+- . {} Je vois. | I see.
+= lettres
+Elles sont au mur, dans la salle des voyageurs, au milieu. Je les connais par coeur. Celle de l'année dernière, il y a une faute à "horizon". Il y avait la même dans celle de Clara. C'est mignon, non ? | They're on the wall, in the travelers' room, in the middle. I know them by heart. In last year's there's a mistake in "horizon." There was the same one in Clara's. It's sweet, isn't it?
+- . {} Oui. C'est mignon. | Yes. It's sweet.
+= retour
+J'ai rajouté un pull. Au cas où. | I've put in a sweater. Just in case.
+% Oui ? | Yes?
++ retour
+- choix {} Comment avez-vous été choisie ? | How were you picked?
+- lettres {} Parlez-moi des lettres. | Tell me about the letters.
+- pars {&SASVU=1} June. Ne partez pas. | June. Don't go.
+- . {} A plus tard. | See you later.
+= pars
+Elle attend la suite, avec un sourire prêt. "Pourquoi ?" | She waits for the rest, with a smile at the ready. "Why?"
+- pars2 {} Parce que la porte du dehors ne s'ouvre pas. Je l'ai vue. Je les ai vus. | Because the outer door doesn't open. I've seen it. I've seen them.
+- retour {iq 0} Pour rien. Prenez le pull. | No reason. Take the sweater.
+= pars2 {&JUNEEE:=1; xp 700; karma 10}
+Le sourire reste un moment, tout seul. Elle s'accroupit, elle ouvre la valise, et elle en sort les choses une par une : le pull, le maillot de bain, une photo. "Combien ?" demande-t-elle. Tu lui dis. "Moi, j'aurais fait cent soixante-cinq", dit-elle. | The smile stays for a while, all by itself. She crouches down, opens the suitcase, and takes the things out one by one: the sweater, the swimsuit, a photograph. "How many?" she asks. You tell her. "I'd have made a hundred and sixty-five," she says.
+- . {} Vous ne ferez rien du tout. Attendez-moi. | You won't make anything. Wait for me.
+= prevenue
+Je n'ai rien dit. J'ai refermé la valise, et je souris quand on me regarde. Je ne savais pas que c'était si facile. Je me demande depuis combien de temps il le fait, lui. | I haven't told anybody. I shut the suitcase, and I smile when people look at me. I didn't know it was so easy. I wonder how long he's been doing it.
+- . {} Encore un peu de patience. | Just a little longer.
+= libre
+Je suis sortie. Par le conduit, à quatre pattes. J'ai regardé pendant une heure. Il n'y a pas de prairie, et pas de rivière. Elle réfléchit. "Il ne fallait pas de manteau." | I went out. Through the duct, on my hands and knees. I looked for an hour. There's no meadow, and no river. She thinks about it. "I didn't need a coat."
+- . {} Non. | No.
+
+@ BOADAVT | Ada Novak, aux pompes | Ada Novak, on the pumps | A moi, les outils ! | Grab your tools! | depot | Ada Novak | Ada Novak
+! Une femme à la combinaison tachée, la seule de tout l'abri. Elle regarde tes bottes, puis le conduit, puis tes bottes. | A woman in a stained suit, the only one in the whole Vault. She looks at your boots, then the duct, then your boots.
+* libre {&SECRET>=3}
+* retour {met}
+* accueil
+= accueil {met}
+Vous êtes passé<^e> par mon conduit. Vous avez dévissé ma grille. Elle n'a pas l'air fâchée, elle a l'air de faire une addition. "Ada Novak. Les pompes. On a une rivière, sous les pieds. On en prend une goutte, et le reste s'en va. Je me suis toujours demandé où." | You came in through my duct. You unscrewed my grating. She doesn't look angry, she looks as if she were doing a sum. "Ada Novak. Pumps. We've got a river under our feet. We take a drop, and the rest runs off. I always wondered where to."
+- ville {} Dans une ville qui meurt de soif. On lui a empoisonné son eau. | To a town that's dying of thirst. Somebody poisoned its water.
+- addition {} Vous comptez quoi ? | What are you adding up?
+- . {} A plus tard. | Later.
+= ville {&ADAEAU:=1}
+Combien de gens ? Trois cents ? Elle compte sur ses doigts, et elle n'en a pas besoin. "Je pourrais leur en donner cent fois plus sans qu'on s'en aperçoive ici. Il me faudrait une vanne, un tuyau, et l'accord du Dirigeant. Les deux premiers, je les ai." | How many people? Three hundred? She counts on her fingers, and doesn't need to. "I could give them a hundred times that, and nobody here would notice. I'd need a valve, some pipe, and the Overseer's say-so. The first two I've got."
+- addition {} Et le troisième ? | And the third?
+- . {} Je vais le voir. | I'll go and see him.
+= addition {&ADADOU:=1}
+Vous êtes entré<^e> par le conduit. Un adulte, avec un sac. Donc on peut sortir par là. Alors pourquoi, depuis toujours, on nous dit que le seul chemin, c'est le sas ? Elle baisse la voix. "Et pourquoi un seul par an ? L'air est bon. Je l'ai mesuré il y a six ans. Je n'ai pas osé le dire." | You came in by the duct. A grown person, with a bag. So people can get out that way. Then why have they always told us the only way is the airlock? She lowers her voice. "And why only one a year? The air's good. I measured it six years ago. I didn't dare tell anybody."
+- clek {&KELOUT=1; &CLEQUA=0} Simon Keller est vivant. Il n'a jamais écrit de lettre. | Simon Keller is alive. He never wrote a letter.
+- cle {&LETVUE=1; &CLEQUA=0} Toutes les lettres ont la même écriture. | All the letters are in the same handwriting.
+- cle0 {&LETVUE=0; &CLEQUA=0} Qu'est-ce qu'il y a, au quatrième niveau ? | What's on the fourth level?
+- retour {iq 0} Je me pose la même question. | I'm asking myself the same thing.
+= cle0
+Une fuite. Depuis cent soixante-quatre ans. Moi, je répare les fuites, et on ne m'a jamais appelée. Apportez-moi quelque chose. Une seule chose qui ne soit pas dans ma tête. | A leak. For a hundred and sixty-four years. I'm the one who fixes the leaks, and they've never called me. Bring me something. Just one thing that isn't inside my head.
+- . {} Je vais chercher. | I'll look.
+= cle {&CLEQUA:=1; xp 600}
+Elle ne répond pas tout de suite. Elle va fermer la porte de l'atelier. "J'ai gardé la lettre de ma soeur sous mon matelas pendant vingt ans", dit-elle. "Je n'ai jamais voulu la comparer." Elle détache une clé de sa ceinture. "La maintenance, au niveau trois. L'échelle est derrière. Dites-moi si j'ai une soeur." | She doesn't answer right away. She goes and shuts the workshop door. "I kept my sister's letter under my mattress for twenty years," she says. "I never wanted to compare it." She unhooks a key from her belt. "Maintenance, on level three. The ladder's behind it. Tell me if I have a sister."
+- . {} Je vous le dirai. | I'll tell you.
+= clek {&CLEQUA:=1; xp 900}
+Simon ? Elle pose sa clé à molette, et elle regarde le conduit. "Il y a onze mois, j'ai trouvé ma grille dévissée de l'intérieur, et quatre vis bien rangées à côté. J'ai cru à des rats. J'ai écrit "rats" dans le registre." Elle détache une autre clé de sa ceinture, une petite. "La maintenance, au niveau trois. L'échelle est derrière. J'ai une soeur qui est partie, elle aussi." | Simon? She puts down her wrench and looks at the duct. "Eleven months ago I found my grate unscrewed from the inside, and four screws lined up neatly next to it. I thought it was rats. I wrote 'rats' in the log." She unhooks a key from her belt, a small one. "Maintenance, on level three. The ladder's behind it. I have a sister who left, too."
+- . {} J'irai voir. | I'll go and look.
+= retour
+Je n'ai rien dit à personne. Je le remarque, que je n'ai rien dit. | I haven't told anybody. I notice that I haven't told anybody.
+? {&SASVU=1} Vous êtes descendu<^e>. Elle voit la réponse, et elle tend la main pour que tu ne la dises pas. "Laissez-moi finir de serrer cette vanne", dit-elle. | You went down there. She sees the answer, and holds up her hand so you won't say it. "Let me finish tightening this valve," she says.
+% Oui ? | Yes?
++ retour
+- ville {&ADAEAU=0} Il y a une ville, plus bas, qui meurt de soif. | There's a town farther down that's dying of thirst.
+- addition {&CLEQUA=0} Vous aviez commencé une addition. | You'd started adding something up.
+- micro {&SASVU=1; &SECRET=0} Comment parle-t-on à tout le monde en même temps, ici ? | How do you talk to everybody at once in here?
+- . {} A plus tard. | Later.
+= micro {&MICROV:=1}
+Le micro, sur le bureau de l'accueil. Il sert à souhaiter les anniversaires. Elle s'essuie les mains. "Si vous le faites, faites-le pendant le repas. Que personne ne soit tout seul." | The microphone on the reception desk. It's for wishing people happy birthday. She wipes her hands. "If you're going to do it, do it at mealtime. So nobody's alone."
+- . {} D'accord. | All right.
+= libre
+J'ai ouvert la vanne de la ville. Cent fois plus, et personne ne s'en est aperçu ici. J'avais raison pour ça aussi. | I opened the valve for the town. A hundred times more, and nobody here noticed. I was right about that, too.
+- . {} Merci, Ada. | Thank you, Ada.
+
+@ BOOAKES | Nathan Oakes, Dirigeant de l'Abri 48 | Nathan Oakes, Overseer of Vault 48 | La sécurité ! | Security! | depot | Nathan Oakes | Nathan Oakes
+! Un homme aux cheveux gris, très soigné. Il a des taches d'encre sur deux doigts, et il les cache quand il voit qu'on les regarde. | A gray-haired man, very neat. There are ink stains on two of his fingers, and he hides them when he sees you looking.
+* apres {&SECRET>=1}
+* secret {&SASVU=1}
+* accord {&ACCORD=1}
+* retour {met}
+* accueil
+= accueil {met}
+Il se lève si vite que sa chaise bouge. "Bienvenue. Bienvenue ! Nathan Oakes, je suis le Dirigeant." Il te serre la main, et la sienne est glacée. "Par où êtes-vous entré<^e> ?" C'est la première chose qu'il demande. Il ne demande pas comment c'est, dehors. | He gets up so fast that his chair moves. "Welcome. Welcome! Nathan Oakes, I'm the Overseer." He shakes your hand, and his is like ice. "How did you get in?" It's the first thing he asks. He doesn't ask what it's like outside.
+- conduit {} Par le conduit d'eau. | Through the water duct.
+- porte {} Par la porte. [Mentir.] | Through the door. [Lie.]
+= conduit
+Ses épaules descendent d'un coup. "Le conduit. Oui. Bien sûr." Puis il se redresse. "C'est dangereux. Je vais y mettre quelqu'un, pour la sécurité de tous. Qu'est-ce qui vous amène ?" | His shoulders come down. "The duct. Yes. Of course." Then he straightens up. "It's dangerous. I'll post somebody there, for everyone's safety. What brings you here?"
+- eau {} De l'eau. Une ville entière a été empoisonnée. | Water. A whole town's been poisoned.
+- dehors {} Vous ne me demandez pas comment c'est, dehors ? | Aren't you going to ask me what it's like outside?
+= porte {&OAKPOR:=1; xp 200}
+Il devient blanc. Pas pâle : blanc. Il regarde tes bottes, tes mains, comme s'il y cherchait quelque chose. "C'est impossible", dit-il. Puis il se reprend, trop tard. "Je veux dire : elle est très lourde." | He goes white. Not pale: white. He looks at your boots, and your hands, as if he were searching them for something. "That's impossible," he says. Then he catches himself, too late. "I mean: it's very heavy."
+- conduit {} Je plaisantais. Par le conduit d'eau. | I was joking. Through the water duct.
+= dehors
+Nous le savons. Les voyageurs nous écrivent. Il a répondu très vite, et il a rangé un papier sous un autre. "Des prairies", dit-il. "Beaucoup de prairies." | We know. The travelers write to us. He answered very quickly, and slid one paper under another. "Meadows," he says. "A great many meadows."
+- eau {&OAKEAU=0} Il y a une ville qui meurt de soif, dans vos prairies. | There's a town dying of thirst in those meadows of yours.
+- retour {&OAKEAU=1} Parlons plutôt de l'eau. | Let's talk about the water instead.
+- . {} Je vois. | I see.
+= eau {&OAKEAU:=1}
+Il écoute jusqu'au bout. Il a l'air d'un homme bon, et cela rend la suite plus étrange. "Nous avons plus d'eau qu'il n'en faut. Prenez-la. Ada vous posera un tuyau, par le conduit. A une condition : personne ne touche à la grande porte. Personne. Ni vous, ni votre ville, ni votre armée." | He listens to the end. He seems like a good man, and that makes what comes next stranger. "We have more water than we need. Take it. Ada will lay you a pipe, through the duct. On one condition: nobody touches the big door. Nobody. Not you, not your town, not your army."
+- accepte {} D'accord. | Agreed.
+- pourquoi {} Pourquoi ? | Why?
+= pourquoi
+Parce que c'est par là que partent les voyageurs. C'est un endroit... Il cherche le mot longtemps. "C'est un endroit solennel." Il y a une goutte de sueur sur sa tempe, et il fait dix-neuf degrés. | Because that's the way the travelers go. It's a... He takes a long time looking for the word. "It's a solemn place." There's a drop of sweat on his temple, and it's sixty-six degrees in here.
+- accepte {} D'accord. Personne n'y touchera. | All right. Nobody will touch it.
+- . {} Je dois y réfléchir. | I have to think about it.
+= accepte {&ACCORD:=1; &SOIF:=4; eau 0; xp 2000; karma 10}
+Merci. Il le dit comme on dit merci à un médecin. Il signe un papier, il le fait porter à Ada, et le soir même, un tuyau neuf descend le ravin. A cette heure-ci, à Dépôtville, une fontaine tousse, crache un peu de rouille, et se remet à parler. | Thank you. He says it the way you'd thank a doctor. He signs a paper, has it taken to Ada, and that same evening a new pipe is running down the ravine. At about this moment, in Junktown, a fountain coughs, spits out a little rust, and starts talking again.
+- . {} [Lui serrer la main.] | [Shake his hand.]
+= retour
+Vous avez vu l'école ? Et le potager ? On est fiers du potager. | Have you seen the school? And the garden? We're proud of the garden.
+% Oui ? | Yes?
++ retour
+- eau {&OAKEAU=0} Je suis venu<^e> pour de l'eau. | I came for water.
+- accepte {&OAKEAU=1; &ACCORD=0} D'accord pour l'eau. Personne ne touchera à la porte. | Agreed, about the water. Nobody will touch the door.
+- keller {&KELOUT=1; &OAKKEL=0} Simon Keller vous donne le bonjour. | Simon Keller says hello.
+- dehors {} Vous savez comment c'est, dehors ? | Do you know what it's like outside?
+- . {} A plus tard. | Later.
+= keller {&OAKKEL:=1; xp 600}
+Il s'appuie au bureau. "Vivant ?" demande-t-il, et c'est le premier mot qu'il te dit sans l'avoir préparé. Il ouvre un tiroir, il en sort une feuille couverte de colonnes, et il cherche un nom avec un doigt taché d'encre. "Je lui ai donné une barque", dit-il. "Je le voyais bien, avec une barque." | He leans on the desk. "Alive?" he asks, and it's the first word he's said to you that he hadn't rehearsed. He opens a drawer, takes out a sheet covered with columns, and looks for a name with an ink-stained finger. "I gave him a rowboat," he says. "I could just see him with a rowboat."
+- . {} Il n'a pas de barque. | He hasn't got a rowboat.
+= accord
+L'eau coule bien, chez vous ? J'y pense, le soir. Je me dis : au moins, il y a cela. | Is the water running well, where you are? I think about it in the evening. I tell myself: at least there's that.
+- . {} Elle coule. | It's running.
+- keller {&KELOUT=1; &OAKKEL=0} Simon Keller vous donne le bonjour. | Simon Keller says hello.
+- . {} [Regarder ses doigts tachés d'encre.] | [Look at his ink-stained fingers.]
+= secret
+Il a su au premier regard. Il ferme la porte, il s'assure qu'elle est fermée, et il ne dit rien. Il est très soulagé, et il a très peur, et cela se voit en même temps. "Vous les avez vus", dit-il. | He knew at first glance. He shuts the door, makes sure it's shut, and says nothing. He's very relieved, and very frightened, and it shows all at once. "You've seen them," he says.
+- histoire {} Cent soixante-quatre. | A hundred and sixty-four.
+= histoire
+Dix-neuf sont à moi. On trouve une enveloppe dans le bureau, le premier soir. "Un par an, ou ils ouvriront tous." Ils voulaient savoir combien de temps des gens restent enfermés, si on leur laisse l'espoir de sortir. La réponse est : toujours. J'ai voulu arrêter, la première année. Le lendemain, il aurait fallu dire où étaient les autres. | Nineteen of them are mine. You find an envelope in the desk, the first night. "One a year, or they'll all open it." They wanted to know how long people will stay locked in if you leave them the hope of getting out. The answer is: forever. I wanted to stop, the first year. The next day I'd have had to say where the others were.
+? {&DESMOR=1} Dix-neuf sont à moi. On trouve une enveloppe dans le bureau, le premier soir. "Un par an, ou ils ouvriront tous." Et tous les matins, à 9 h 47, une machine disait : "TOUT VA BIEN." Depuis quelque temps, elle ne dit plus rien. J'ai attendu un ordre. Il n'y a plus personne pour en donner. Je pourrais arrêter. J'ai peur d'avoir pu arrêter depuis toujours. | Nineteen of them are mine. You find an envelope in the desk, the first night. "One a year, or they'll all open it." And every morning at 9:47 a machine used to say: "ALL IS WELL." For some time now it hasn't said anything. I waited for an order. There's nobody left to give one. I could stop. I'm afraid I could always have stopped.
+- taire {} Je ne dirai rien. L'eau coule, et la porte reste fermée. | I won't say anything. The water runs, and the door stays shut.
+- chante {} Alors, à partir d'aujourd'hui, vous travaillez pour moi. | Then as of today, you work for me.
+- avoue {&DESMOR=1} Plus personne ne vous donne d'ordre. Dites-le-leur vous-même. | Nobody's giving you orders anymore. Tell them yourself.
+~ avoue/avoue_non 14 -35 {&DESMOR=0} Dites-le-leur vous-même. Ce soir, pendant le repas. | Tell them yourself. Tonight, at dinner.
+- avoue {&KELOUT=1; &OAKKEL=1; &JUNEEE=0; &DESMOR=0} Il y en a un qui est sorti, et il est vivant. Il le leur dira, si ce n'est pas vous. | One of them got out, and he's alive. He'll tell them, if you don't.
+- avoue {&JUNEEE=1} June a rouvert sa valise. Elle sait. Dites-le-leur vous-même. | June's unpacked her suitcase. She knows. Tell them yourself.
+- . {} Je n'ai pas décidé. | I haven't decided.
+= taire {&SECRET:=1; xp 500; karma -25}
+Il prend ta main dans les deux siennes. "Merci", dit-il. Il y a de l'encre sur ta paume, maintenant. Sur son bureau, une lettre est commencée. "Chers tous", dit-elle. "Ici, les saules..." Elle est signée June. | He takes your hand in both of his. "Thank you," he says. There's ink on your palm now. On his desk a letter has been started. "Dear everybody," it says. "The willows here..." It's signed June.
+- . {} [T'essuyer la main.] | [Wipe your hand.]
+= chante {&SECRET:=2; caps 2000; xp 500; karma -40}
+Il ouvre un tiroir, et il en sort de l'argent d'avant la guerre, puis des bijoux, puis une montre. "Je fais tout ce qu'on me dit", répond-il. "Depuis dix-neuf ans." Il a l'air de trouver que ce n'est pas très différent. | He opens a drawer and takes out prewar money, then jewelry, then a watch. "I do everything I'm told," he answers. "I have for nineteen years." He seems to find it isn't very different.
+- . {} [Prendre la montre.] | [Take the watch.]
+= avoue {&SECRET:=4; xp 2500; karma 30; fade}
+Il change de chemise. Il demande si la cravate est droite. A midi, il entre dans la cantine, et il ne prend pas le micro. Il parle debout, sans papier, et il dit les noms, dans l'ordre, les cent soixante-quatre. Cela prend onze minutes. Personne ne l'interrompt. Au dernier nom, une petite voix demande : "Et la porte ?" Il pose la clé sur la table, à côté du pain. | He changes his shirt. He asks whether his tie is straight. At noon he walks into the canteen, and he doesn't use the microphone. He speaks on his feet, without a paper, and he says the names, in order, all one hundred and sixty-four. It takes eleven minutes. Nobody interrupts. After the last name a small voice asks: "What about the door?" He lays the key on the table, next to the bread.
+- . {} [Regarder la clé, comme tout le monde.] | [Look at the key, like everybody else.]
+= avoue_non
+"Je ne pourrai pas", dit-il. "J'ai essayé, devant la glace. Je n'arrive pas à finir la phrase." | "I couldn't," he says. "I've tried it, in front of the mirror. I can't get to the end of the sentence."
+- histoire {iq 0} Essayez encore. | Try again.
+- . {} Alors je le ferai. | Then I'll do it.
+= apres
+Je dors, maintenant. Ils ont fermé ma chambre à clé, et je dors. C'est étrange, ce qui repose. | I sleep now. They've locked my room, and I sleep. It's strange what turns out to be restful.
+? {&SECRET=1} Tout va bien. C'est ce qu'il faut dire, non ? Tout va bien. | All is well. That's what one's supposed to say, isn't it? All is well.
+? {&SECRET=2} Dites-moi seulement ce qu'il faut faire. C'est plus simple. | Just tell me what to do. It's simpler.
+- libere {x(&SECRET == 1 or &SECRET == 2)} J'ai changé d'avis. Vous allez le leur dire. | I've changed my mind. You're going to tell them.
+- . {} [Partir.] | [Leave.]
+= libere {&SECRET:=4; xp 1500; karma 15; fade}
+Il ne proteste pas. Il range la lettre commencée, il remet le bouchon sur l'encre, et il va à la cantine. Il dit les noms. Il en manque un, il se trompe, il recommence. Personne ne l'aide, et personne ne l'arrête. | He doesn't protest. He puts away the letter he'd started, caps the ink, and goes to the canteen. He says the names. He misses one, gets confused, starts over. Nobody helps him, and nobody stops him.
+- . {} [Ecouter jusqu'au bout.] | [Listen to the end.]
+
+@ BOMICRO | Micro de l'accueil | Reception microphone | ... | ... | none | Micro | Microphone
+! Un micro, avec un petit noeud en papier autour du pied. A côté, une liste d'anniversaires. | A microphone with a little paper bow around its stand. Beside it is a list of birthdays.
+* fait {&SECRET>=3}
+* accueil
+= accueil
+La liste s'arrête à la fin du mois. En dessous, d'une autre encre : "June : le grand jour !" | The list stops at the end of the month. Below it, in a different ink: "June: the big day!"
+- parle {&SASVU=1} [Allumer le micro, et tout dire.] | [Switch on the microphone, and tell them everything.]
+- . {} [Ne pas y toucher.] | [Leave it alone.]
+= parle {&SECRET:=3; xp 2000; karma 15; fade}
+Tu commences par ton nom, parce qu'il faut bien commencer. Ensuite, tu racontes la porte, et les valises. Quelque part dans l'abri, une assiette tombe, puis plus rien. Quand tu lâches le bouton, on entend courir. Ce n'est pas vers toi. C'est vers le bureau du Dirigeant, et il n'a pas fermé sa porte. | You start with your name, because you have to start somewhere. Then you tell them about the door, and the suitcases. Somewhere in the Vault a plate falls, and then nothing. When you let go of the button you can hear running. It isn't toward you. It's toward the Overseer's office, and he hasn't shut his door.
+- . {} [Aller voir.] | [Go and see.]
+= fait
+Quelqu'un a enlevé le noeud en papier. | Somebody's taken off the paper bow.
+- . {} [Partir.] | [Leave.]
+
+@ BOLETTR | Le mur des lettres | The wall of letters | ... | ... | none | Lettres | Letters
+! Un mur de lettres encadrées. Au-dessus, une phrase peinte à la main : "ILS PENSENT A NOUS." | A wall of framed letters. Above them, a sentence painted by hand: "THEY'RE THINKING OF US."
+* vu {&LETVUE=1}
+* accueil
+= accueil
+"Chers tous. Ici, les prairies vont jusqu'à l'orizon." Une autre : "La rivière chante sous les saules." Une autre encore : "Ne vous inquiétez pas pour moi." Il y en a des centaines, et quelqu'un dépoussière les cadres. | "Dear everybody. The meadows here go all the way to the horizen." Another: "The river sings under the willows." And another: "Don't worry about me." There are hundreds of them, and somebody dusts the frames.
+- barque {&KELOUT=1; &LETVUE=0} [Chercher celle de Simon Keller.] | [Look for Simon Keller's.]
+- compare {} [En comparer deux, de deux personnes différentes.] | [Compare two of them, from two different people.]
+- . {} [Lire encore un peu, et partir.] | [Read a little more, and go.]
+= barque {&LETVUE:=1; xp 700}
+Elle est tout en bas, c'est la plus récente. "Chers tous. J'ai une barque, et le soir je regarde l'orizon. Ne vous inquiétez pas pour moi. Simon." Il t'a dit qu'il n'avait jamais écrit. La lettre d'à côté est d'une autre personne, et elle a la même faute, la même encre, et les mêmes "t" penchés. | It's at the very bottom, the most recent one. "Dear all. I have a rowboat, and in the evening I watch the orizon. Don't worry about me. Simon." He told you he'd never written. The letter next to it is from somebody else, and it has the same mistake, the same ink, and the same slanting t's.
+- . {} [Remettre le cadre droit.] | [Straighten the frame.]
+= compare {&LETVUE:=1; xp 600}
+Clara, il y a neuf ans. Un certain Peter, il y a deux ans. Les mêmes "t" penchés, la même encre, la même faute à "horizon". Au-dessus de vingt ans, l'écriture change d'un coup, sur tout le mur. Puis elle change encore, plus haut. Il y a eu sept écritures. Il y a eu sept Dirigeants. | Clara, nine years ago. Somebody called Peter, two years ago. The same slanted "t"s, the same ink, the same mistake in "horizon." Past twenty years back the handwriting changes all at once, right across the wall. Then it changes again, higher up. There have been seven handwritings. There have been seven Overseers.
+- . {} [Remettre les cadres droits.] | [Straighten the frames.]
+= vu
+"Ne vous inquiétez pas pour moi." | "Don't worry about me."
+- . {} [Partir.] | [Leave.]
+
+@ BOVANCE | Vance, de la sécurité | Vance, of Security | Je ne voulais pas ! | I didn't want this! | none | Vance | Vance
+! Un homme en gilet, au pied d'une échelle. Il a une arme, et il la tient loin de lui. Il y a un calendrier derrière lui, avec dix-neuf croix. | A man in a vest at the foot of a ladder. He has a gun, and he's holding it away from himself. There's a calendar behind him with nineteen crosses on it.
+* fini {&SECNIV>=1}
+* accueil
+= fini
+Allez-y. Moi, je ne regarde pas. | Go ahead. I'm not looking.
+- . {} [Passer.] | [Go by.]
+= accueil
+Il ne faut pas descendre ici. Il y a une fuite. Il l'a dit d'une voix égale, en regardant un point au-dessus de ta tête. "S'il vous plaît. Il y a une fuite." | You mustn't come down here. There's a leak. He said it in a level voice, looking at a point above your head. "Please. There's a leak."
+- croix {} Qu'est-ce que c'est, ces croix ? | What are those crosses?
+- outils {&KELOUT=1; &VANOUT=0} Celui de l'année dernière est vivant. | Last year's is alive.
+- ada {&CLEQUA=1} C'est Ada qui m'a donné la clé. Elle veut savoir pour sa soeur. | Ada gave me the key. She wants to know about her sister.
+- . {&SECNIV:=2} [Se battre.] | [Fight.]
+- . {} [Remonter.] | [Go back up.]
+= croix
+Il se retourne, comme si quelqu'un d'autre les avait faites. "C'est moi qui ferme la porte intérieure", dit-il. "Une fois par an. Ils me disent merci. Ils me serrent la main, et ils me disent merci." | He turns around, as if somebody else had made them. "I'm the one who shuts the inner door," he says. "Once a year. They thank me. They shake my hand, and they thank me."
+~ laisse/laisse_non 14 -20 {} Il n'y aura pas de vingtième croix. Laissez-moi passer. | There won't be a twentieth cross. Let me by.
+- laisse {&JUNEEE=1} June a rouvert sa valise. | June's unpacked her suitcase.
+- . {&SECNIV:=2} [Se battre.] | [Fight.]
+= outils {&VANOUT:=1; xp 500}
+Il ne répond pas tout de suite. "Le monsieur avec la valise lourde", dit-il enfin. "Elle faisait un bruit de ferraille. Je l'ai entendu, et je n'ai rien dit. J'ai pensé : pourvu que ce soit des outils." C'est la seule fois qu'il a l'air fier de quelque chose. | He doesn't answer right away. "The gentleman with the heavy suitcase," he says at last. "It clanked. I heard it, and I didn't say anything. I thought: please let it be tools." It's the only time he looks proud of something.
+- laisse {} C'étaient des outils. Laissez-moi passer. | They were tools. Let me through.
+- . {&SECNIV:=2} [Se battre.] | [Fight.]
+- . {} [Remonter.] | [Climb back up.]
+= ada {xp 400}
+"Ruth", dit-il aussitôt. "La treizième. Non, pour moi, la première. Elle avait des chaussures neuves." Il pose son arme sur l'échelle. Il ne la reprend pas. | "Ruth," he says at once. "The thirteenth. No, for me, the first. She had new shoes." He lays his gun on the ladder. He doesn't pick it up again.
+- laisse {} Laissez-moi passer, Vance. | Let me by, Vance.
+= laisse {&SECNIV:=1; xp 1500; karma 10; fade}
+Il renvoie les deux autres. Il coupe quelque chose, dans une boîte, au mur, et au fond du couloir, un petit moteur s'arrête de tourner. "Les tourelles", dit-il. "Elles ne sont pas là pour les gens qui entrent." | He sends the other two away. He cuts something in a box on the wall, and at the end of the corridor a small motor stops turning. "The turrets," he says. "They aren't there for people coming in."
+- . {} [Avancer.] | [Go on.]
+= laisse_non
+"L'année dernière, je me suis dit la même chose", répond-il. | "I told myself the same thing last year," he answers.
+- . {&SECNIV:=2} [Se battre.] | [Fight.]
+- . {} [Remonter.] | [Go back up.]
+
+@ BOBROUI | Bureau des lettres | The letter desk | ... | ... | none | Bureau | Desk
+! Un petit bureau, une lampe, et beaucoup d'encre. Les murs sont couverts de cartes postales d'avant la guerre : des prairies, des rivières, des saules. | A small desk, a lamp, and a great deal of ink. The walls are covered with prewar postcards: meadows, rivers, willows.
+* accueil
+= accueil
+Il y a une liste, avec des colonnes. "Clara : saules, rivière, robinet de son père (réparé ?)." "Peter : a appris à nager." "Ruth : ne plus écrire, la soeur compare." En bas, à l'encre fraîche : "June : manteau inutile. Penser au maillot de bain." | There's a list, in columns. "Clara: willows, river, her father's tap (fixed?)." "Peter: has learned to swim." "Ruth: stop writing, the sister is comparing." At the bottom, in fresh ink: "June: no coat needed. Remember the swimsuit."
+- . {&LETFAU=0; &LETFAU:=1; xp 800} [Prendre la liste.] | [Take the list.]
+- . {&LETFAU=1} [La reposer.] | [Put it back.]
+
+@ BOSASMO | Le sas | The airlock | ... | ... | none | Sas | Airlock
+! Une porte ronde, énorme, au bout du sas. Contre elle, il y a des valises. Beaucoup de valises. | A round door, enormous, at the end of the airlock. There are suitcases against it. A great many suitcases.
+* vu {&SASVU=1}
+* accueil
+= accueil
+Les plus anciens sont au fond, contre la porte. Ils ont gardé leur chapeau. Les autres se sont mis à côté d'eux, chaque année, bien rangés, parce qu'on ne savait pas où se mettre. Sur le métal, à hauteur de main, il y a des traces, et personne n'a jamais répondu. | The oldest are at the back, against the door. They've kept their hats on. The others took their places beside them, year after year, very orderly, because nobody knew where else to go. On the metal, at the height of a hand, there are marks, and nobody ever answered.
+- grille {&KELOUT=1} [Chercher une grille dévissée.] | [Look for an unscrewed grate.]
+- valise {} [Chercher une valise verte.] | [Look for a green suitcase.]
+= grille
+Elle est au-dessus de la dernière valise. Il manque la grille, et les quatre vis sont alignées par terre, du plus petit écart au plus grand. La valise est restée ouverte. Dedans, il y a la place d'une clé, la place d'un tournevis, et pas un seul vêtement. Tous les autres avaient emporté de quoi être beaux en arrivant. | It's above the last suitcase. The grate is gone, and the four screws are lined up on the floor, evenly spaced. The suitcase was left open. In it there's the hollow of a wrench, the hollow of a screwdriver, and not one piece of clothing. All the others had packed something to look nice in when they arrived.
+- valise {} [Chercher une valise verte.] | [Look for a green suitcase.]
+= valise {&SASVU:=1; xp 2000}
+Elle est fermée. L'étiquette dit : "Clara Bell. A renvoyer à l'expéditeur en cas d'absence." Elle s'est couchée dessus pour dormir. Sur le mur, au crayon, très petit, elle a écrit la date, puis celle du lendemain, puis celle du jour d'après. | It's shut. The label says: "Clara Bell. Return to sender if undeliverable." She lay down on it to sleep. On the wall, in pencil, very small, she wrote the date, and then the next day's, and then the day after that.
+- . {} [Compter, parce qu'il faut bien que quelqu'un compte.] | [Count, because somebody ought to.]
+= vu
+Cent soixante-quatre. Tu as compté deux fois. | A hundred and sixty-four. You counted twice.
+- . {} [Remonter.] | [Go back up.]
+
+@ BOASCVT | Ascenseur de l'Abri 48 | Vault 48 lift | ... | ... | none | Ascenseur | Lift
+! Un ascenseur très propre. Les boutons sont usés, sauf un. | A very clean lift. The buttons are worn, all but one.
+* accueil
+= accueil
+"NIVEAU 1. VIE COMMUNE. NIVEAU 2. ATELIERS. NIVEAU 3. LOGEMENTS." Le quatrième bouton est recouvert d'un morceau de ruban adhésif, et le ruban est neuf. | "LEVEL 1. COMMON ROOMS. LEVEL 2. WORKSHOPS. LEVEL 3. HOMES." The fourth button is covered with a piece of tape, and the tape is new.
+- . {voyage VT 98 113 0} [Niveau 1.] | [Level 1.]
+- . {voyage VT 98 113 1} [Niveau 2.] | [Level 2.]
+- . {voyage VT 98 108 2} [Niveau 3.] | [Level 3.]
+- . {} [Ressortir.] | [Step out.]
+
+@ BOCONVT | Le conduit d'eau | The water duct | ... | ... | none | Conduit | Duct
+! Le bout du conduit. On sent l'air du dehors, et personne d'autre que toi n'a l'air de le remarquer. | The end of the duct. You can smell the outside air, and nobody but you seems to notice.
+* accueil
+= accueil
+Dix minutes à quatre pattes, et tu es dehors. | Ten minutes on your hands and knees, and you're outside.
+- . {voyage DH 101 91 0} [Sortir.] | [Go out.]
+- . {} [Rester.] | [Stay.]
+
+@ BOMAINT | Porte "maintenance" | "Maintenance" door | ... | ... | none | Maintenance | Maintenance
+! Une trappe, derrière la porte marquée "MAINTENANCE". Il n'y a pas une trace d'humidité. | A hatch behind the door marked "MAINTENANCE." There isn't a trace of damp.
+* ouvert {&NIVOUV=1}
+* accueil
+= accueil
+Un cadenas, et une pancarte : "FUITE. DANGER." Le cadenas est graissé, et la pancarte est époussetée. | A padlock, and a sign: "LEAK. DANGER." The padlock's oiled, and the sign's been dusted.
+- ouvre {&CLEQUA=1} [Prendre la clé d'Ada.] | [Use Ada's key.]
+~ ouvre/ouvre_non 9 -30 {} [Crocheter le cadenas.] | [Pick the padlock.]
+- . {} [La laisser.] | [Leave it.]
+= ouvre {&NIVOUV:=1; xp 500}
+Il s'ouvre sans un bruit. En dessous, il y a une échelle, et une petite lumière. | It opens without a sound. Below there's a ladder, and a little light.
+- . {voyage N4 81 91 0} [Descendre.] | [Go down.]
+- . {} [Pas encore.] | [Not yet.]
+= ouvre_non
+Il résiste. Derrière toi, quelqu'un demande si tu cherches les toilettes. | It holds. Behind you somebody asks if you're looking for the bathroom.
+- . {} Oui. Merci. | Yes. Thank you.
+= ouvert
+L'échelle descend. | The ladder goes down.
+- . {voyage N4 81 91 0} [Descendre.] | [Go down.]
+- . {} [Pas encore.] | [Not yet.]
+
+@ BOREMON | Echelle du niveau 4 | Level 4 ladder | ... | ... | none | Echelle | Ladder
+! L'échelle. Les barreaux du milieu brillent. | The ladder. The middle rungs shine.
+* accueil
+= accueil
+En haut, on entend des assiettes, et quelqu'un qui rit. | From up above come the sounds of plates, and somebody laughing.
+- . {voyage VT 131 86 2} [Remonter.] | [Climb back up.]
+- . {} [Rester.] | [Stay.]

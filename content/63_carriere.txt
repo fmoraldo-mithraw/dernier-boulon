@@ -1,0 +1,133 @@
+@ BOCRANE | Silas Crane, acheteur de dettes | Silas Crane, debt buyer | Ne les abîmez pas ! | Don't damage them! | none | Silas Crane | Silas Crane
+! Un homme en costume clair, propre jusqu'aux semelles, au milieu d'une carrière. Il sent la lavande, et cela se remarque. | A man in a light suit, clean down to the soles, in the middle of a quarry. He smells of lavender, and you notice.
+* paye {&CARRBA=1}
+* accueil
+= accueil
+Silas Crane. J'achète des dettes. Les gens ne peuvent plus payer, je paie pour eux, et ils viennent casser des cailloux chez moi, le temps de rembourser. Tout est écrit. Vous devez de l'argent à quelqu'un ? | Silas Crane. I buy debts. People can't pay anymore, so I pay for them, and they come and break rocks at my place until they've paid it back. It's all in writing. Do you owe anybody money?
+- eau {} Je cherche de l'eau. Il y en a dans votre carrière. | I'm looking for water. There's some in your quarry.
+- futs {&INDCAR=1} Sept fûts, hangar 2. Ils viennent de chez vous. | Seven drums, shed 2. They came from here.
+- gens {} Et ces gens-là, ils ont fini de payer quand ? | And these people, when do they finish paying?
+- . {&CARRBA:=2} [Se battre.] | [Fight.]
+- . {} Je me suis trompé<^e> de route. | I took a wrong turn.
+= futs
+Les défoliants ? Ils étaient dans le hangar quand j'ai acheté la carrière. Un grand Khan, très bien élevé, les a pris contre douze mules. Je ne demande jamais ce qu'on fait de ce que je vends. Sinon, je ne vendrais plus rien. | The defoliants? They were in the shed when I bought the quarry. A tall Khan, very well-mannered, took them in exchange for twelve mules. I never ask what people do with what I sell. If I did, I'd never sell anything.
+- gens {} Et eux, vous les vendez aussi ? | And them, do you sell them, too?
+- eau {} Vous allez vous rattraper. Montrez-moi l'eau. | You're going to make up for it. Show me the water.
+- . {&CARRBA:=2} Il y a des morts, à Dépôtville. [Se battre.] | People are dead in Junktown. [Fight.]
+= gens
+Cela dépend d'eux. Il y a la nourriture, le logement, et le ruban, qu'il faut bien payer aussi. Il sourit avec beaucoup de patience. "Personne n'a encore tout à fait fini." | That depends on them. There's the food, and the lodging, and the ribbon, which has to be paid for, too. He smiles with great patience. "Nobody has quite finished yet."
+- accueil2 {} [Regarder les rubans bleus, aux poignets.] | [Look at the blue ribbons on their wrists.]
+= accueil2
+Bleu, parce que c'est la couleur de l'espoir. J'ai beaucoup réfléchi à la couleur. Vous vouliez autre chose ? | Blue, because it's the color of hope. I gave the color a lot of thought. Did you want something else?
+- eau {} L'eau. Dans votre carrière. | The water. In your quarry.
+- . {&CARRBA:=2} [Se battre.] | [Fight.]
+- . {} Non. | No.
+= eau
+Un mur qui pleure, dans l'ancienne galerie, sous la poudrière. Mes gens y boivent en cachette, ils croient que je ne le sais pas. Vous voulez le voir ? C'est mille dollars. Une curiosité, cela se paie. | A wall that weeps, in the old gallery, under the powder house. My people go and drink there in secret, they think I don't know. You want to see it? That's a thousand dollars. A curiosity has its price.
+- paie {c>=1000; &CARPAY=0} Voilà mille dollars. [1000 $] | Here's a thousand dollars. [$1000]
+~ marchande/marchande_non 15 -20 {c>=400} Quatre cents, et je ne raconte à personne d'où viennent les fûts. [400 $] | Four hundred, and I don't tell anybody where those drums came from. [$400]
+- . {&CARRBA:=2} [Se battre.] | [Fight.]
+- . {} Je vais y réfléchir. | I'll think about it.
+= paie {caps -1000; &CARRBA:=1; &CARPAY:=1; xp 300; karma -5}
+Il compte les billets sans les toucher, du bout d'un crayon. "La trappe est au fond de la poudrière. N'emportez rien, et ne parlez pas aux gens : ils croient tout ce qu'on leur dit, et ensuite ils travaillent moins bien." | He counts the bills without touching them, with the tip of a pencil. "The hatch is at the back of the powder house. Don't take anything, and don't talk to the people: they believe whatever they're told, and then they don't work as well."
+- . {} [Aller voir.] | [Go and see.]
+= marchande {caps -400; &CARRBA:=1; &CARPAY:=1; xp 600}
+"C'est du chantage", dit-il. Il y réfléchit, et il a l'air de trouver que c'est un métier. "La trappe est au fond de la poudrière. Vous devriez m'écrire, quand vous chercherez une place." | "That's blackmail," he says. He thinks it over, and seems to decide that it's a profession. "The hatch is at the back of the powder house. You ought to write to me when you're looking for a position."
+- . {} [Aller voir.] | [Go and see.]
+= marchande_non
+"Racontez-le", dit-il. "Cela fera venir des clients." Il a l'air sincère. | "Do tell them," he says. "It'll bring in customers." He seems to mean it.
+- eau {iq 0} Reparlons du prix. | Let's talk about the price again.
+- . {} Je reviendrai. | I'll be back.
+= paye
+Vous avez vu mon mur ? On me dit que l'eau est bonne. Je n'en bois pas, je ne sais pas d'où elle vient. | Have you seen my wall? They tell me the water's good. I don't drink it. I don't know where it comes from.
+- . {&CARRBA:=2} J'ai changé d'avis, pour vos gens. [Se battre.] | I've changed my mind about your people. [Fight.]
+- . {} Bonne journée. | Good day.
+
+@ BONELLH | Nell Hobbs, à la carrière | Nell Hobbs, at the quarry | Maintenant ! | Now! | depot | Nell Hobbs | Nell Hobbs
+! Une femme maigre, avec un ruban bleu au poignet. Elle a gardé le geste de quelqu'un qui conduit : les mains un peu en avant, comme sur des rênes. | A thin woman with a blue ribbon on her wrist. She still has the hands of somebody who drives: held a little forward, as if there were reins in them.
+* partie {&EVADES>=1}
+* libre {&CARRBA=3}
+* retour {met}
+* accueil
+= accueil {met}
+Ne me regardez pas en parlant, regardez les cailloux. Nell Hobbs. Je conduisais un chariot, pour Corrigan. J'ai perdu trente tonneaux dans un ravin, et trente tonneaux, ça fait quatre ans. J'en ai fait sept. | Don't look at me while you talk, look at the rocks. Nell Hobbs. I used to drive a wagon, for Corrigan. I lost thirty barrels in a ravine, and thirty barrels comes to four years. I've done seven.
+= retour
+Les cailloux. Regardez les cailloux. | The rocks. Look at the rocks.
+% Oui ? | Yes?
++ accueil,retour
+- mur {&PTCARR=0} On dit qu'il y a de l'eau, sous la carrière. | They say there's water under the quarry.
+- combien {} Vous êtes combien ? | How many of you are there?
+- revolte {&CARRBA<2} Et si vous arrêtiez de payer ? | What if you stopped paying?
+- . {} [Regarder les cailloux.] | [Look at the rocks.]
+= mur
+Le mur qui pleure. On y va la nuit, par la vieille galerie. Elle s'ouvre dehors, dans la plaine, à côté des arbres morts, au sud de la barrière. Les gardes l'ont oubliée. Les bêtes, non. | The weeping wall. We go there at night, through the old gallery. It opens outside, on the plain, by the dead trees, south of the fence. The guards have forgotten about it. The animals haven't.
+- retour {iq 0} C'est bon à savoir. | That's good to know.
+= combien
+Vingt-six. On était trente au printemps. Ils disent qu'ils ont fini de payer, et on ne les revoit pas. Une fois, j'ai retrouvé un ruban dans la sciure. | Twenty-six. There were thirty of us in the spring. They tell us they've finished paying, and we never see them again. I found a ribbon in the sawdust once.
+- retour {iq 0} Je vois. | I see.
+= revolte
+Avec quoi ? Ils sont huit, et ils ont des fusils. Nous, le soir, on nous compte les pioches. Pour que les gens se lèvent, il faut qu'ils entendent quelque chose. Un bruit qu'on ne peut pas reprendre. | With what? There are eight of them, and they've got guns. Every evening they count our picks. For people to get up, they need to hear something. A noise nobody can take back.
+- signal {&REVOLT=0; i51>=1} [Lui montrer un bâton de dynamite.] | [Show her a stick of dynamite.]
+- signal2 {&REVOLT=0; &CLEFCA=1} J'ai la clé de la remise aux pioches. | I have the key to the tool shed.
+~ signal3/signal_non 14 -30 {&REVOLT=0} Vous êtes vingt-six. Levez-vous, et comptez-les, eux. | There are twenty-six of you. Get up, and count them for a change.
+- retour {iq 0} Je chercherai. | I'll look for something.
+= signal {take 51 1; &REVOLT:=1; &CARRBA:=2; xp 900; karma 15}
+Elle le prend comme on prend un enfant qui dort. Elle le pose contre la remise, elle l'allume avec la lampe d'un garde, et elle revient à sa place, les yeux sur les cailloux. Quand la remise s'ouvre en deux, vingt-six personnes ont déjà une pioche dans les mains. | She takes it the way you'd take a sleeping child. She sets it against the tool shed, lights it off a guard's lamp, and goes back to her place with her eyes on the rocks. By the time the shed splits in two, twenty-six people already have picks in their hands.
+- . {} [Se battre avec eux.] | [Fight alongside them.]
+= signal2 {&REVOLT:=1; &CARRBA:=2; xp 900; karma 15}
+Elle regarde la clé, et elle ne la prend pas tout de suite. "Elle est petite", dit-elle. Puis elle la passe à son voisin, qui la passe au sien. Cinq minutes plus tard, un garde demande pourquoi tout le monde s'est arrêté de taper. | She looks at the key, and doesn't take it right away. "It's small," she says. Then she passes it to the man next to her, who passes it on. Five minutes later a guard asks why everybody's stopped hammering.
+- . {} [Se battre avec eux.] | [Fight alongside them.]
+= signal3 {&REVOLT:=1; &CARRBA:=2; xp 1100; karma 15}
+Elle compte, tout bas. Un, deux, jusqu'à huit. Et elle recommence de l'autre côté, jusqu'à vingt-six. Elle doit s'y reprendre à deux fois, parce qu'elle rit. "On n'avait jamais compté dans ce sens-là", dit-elle, et elle se lève. | She counts, under her breath. One, two, up to eight. Then she starts again on the other side, up to twenty-six. She has to do it twice, because she's laughing. "We'd never counted that way around," she says, and gets to her feet.
+- . {} [Se battre avec eux.] | [Fight alongside them.]
+= signal_non
+"C'est joli", dit-elle. "Le dernier qui a parlé comme ça, on l'a entendu pendant deux jours." | "That's pretty," she says. "The last one who talked like that, we could hear him for two days."
+- retour {iq 0} Je trouverai autre chose. | I'll find something else.
+= libre
+Ils restent là, debout, et ils ne savent pas où regarder. Personne ne nous dit de reprendre. Elle a coupé son ruban, et elle le garde dans sa main. "Et maintenant ? On n'a plus de maison. Il les a vendues." | They're standing around, and don't know where to look. Nobody's telling us to get back to work. She's cut off her ribbon, and she's keeping it in her hand. "What now? We haven't got houses anymore. He sold them."
+- ville {} Dépôtville a soif, et elle a peur. Elle a besoin de gens qui n'ont plus peur. | Junktown is thirsty, and it's scared. It needs people who aren't scared anymore.
+- rentre {} Rentrez chez vous. Vous ne devez rien à personne. | Go home. You don't owe anybody anything.
+= ville {&EVADES:=1; xp 700; karma 15; fade}
+Elle le répète aux autres, et la phrase fait le tour. Ils prennent les fusils des gardes, les couvertures, et les mules qui restent. "On ne va pas vous dire merci", dit Nell. "On va vous dire : où est-ce qu'on se met ?" | She repeats it to the others, and the sentence goes around. They take the guards' rifles, and the blankets, and what mules are left. "We're not going to say thank you," says Nell. "We're going to say: where do you want us?"
+- . {} Derrière le mur de voitures. Demandez Hélène Darkwater. | Behind the wall of cars. Ask for Helen Darkwater.
+= rentre {&EVADES:=2; xp 500; karma 20; fade}
+Ils partent dans toutes les directions à la fois, comme de l'eau renversée. Il y en a un qui revient, et qui range les pioches. "L'habitude", dit-il. | They set off in every direction at once, like spilled water. One of them comes back and puts the picks away. "Habit," he says.
+- . {} [Les regarder partir.] | [Watch them go.]
+= partie
+On nous a donné une grange, et des casseroles. Personne ne nous compte, le soir. Je me réveille quand même à l'heure du compte. | They gave us a barn, and some pots. Nobody counts us in the evening. I still wake up when it's time for the count.
+- . {} Prenez soin d'eux, Nell. | Take care of them, Nell.
+
+@ BOREGCA | Registre de Crane | Crane's register | ... | ... | none | Registre | Register
+! Un registre, sur une table bien propre. Les colonnes sont tracées à la règle. | A register on a metal desk. The columns are ruled in ink.
+* lu {&PRETEM=1}
+* accueil
+= accueil
+Il est ouvert à la bonne page, comme un livre qu'on relit. Par la fenêtre, on voit les gardes. | It's open at the right page, like a book somebody keeps rereading. Through the window you can see the guards.
+? {x(&CARRBA == 1 or &CARRBA == 3)} Il est ouvert à la bonne page, comme un livre qu'on relit. Personne ne te surveille. | It's open at the right page, like a book somebody keeps rereading. Nobody's watching you.
+- lit {x(&CARRBA == 1 or &CARRBA == 3)} [Le lire.] | [Read it.]
+~ lit/lit_non 8 -20 {&CARRBA=0} [Le lire, dos à la fenêtre.] | [Read it with your back to the window.]
+- . {} [Le laisser.] | [Leave it.]
+= lit {&PRETEM:=1; &CLEFCA:=1; xp 500}
+Une page pour les noms, une autre pour les ventes. "Fûts, hangar 2, sept. Douze mules. Acheteur : TEMUR, pour les Khans. A demandé si c'était dangereux. Répondu : surtout pour les feuilles." Dans la reliure, il y a une petite clé, avec une étiquette : "PIOCHES". | One page for the names, another for the sales. "Drums, shed 2, seven. Twelve mules. Buyer: TEMUR, for the Khans. Asked if it was dangerous. Answered: mainly to leaves." In the binding is a small key with a tag: "PICKS."
+- . {} [Prendre la page, et la clé.] | [Take the page, and the key.]
+= lit_non
+Le bureau grince. Dehors, un garde tourne la tête, et tu admires le plafond. | The desk creaks. Outside a guard turns his head, and you admire the ceiling.
+- . {} [Reculer.] | [Step back.]
+= lu
+Trente noms. Quatre sont rayés, avec un chiffre en face. | Thirty names. Four are crossed out, with a figure next to them.
+- . {} [Le refermer.] | [Close it.]
+
+@ BOMURHU | Le mur qui pleure | The weeping wall | ... | ... | none | Mur qui pleure | Weeping wall
+! De l'eau claire, qui suinte de la roche et remplit une petite cuvette. Quelqu'un y a laissé une tasse. | Clear water seeping out of the rock and filling a small hollow. Somebody's left a cup there.
+* vu {&PTCARR=1}
+* accueil
+= accueil
+La tasse n'a pas d'anse, et elle est usée par beaucoup de bouches. L'eau est froide, claire, et tu reconnais ce goût. | The cup has no handle, and has been worn smooth by a great many mouths. The water's cold and clear, and you know that taste.
+- point {} [Comparer avec le verre du collecteur.] | [Compare it with the glass from the works.]
+- . {} [T'éloigner.] | [Step away.]
+= point {&PTCARR:=1; heal; xp 900}
+C'est la même. La même eau, à une journée de marche. Elle descend de la gauche, d'un endroit plus haut que la carrière, et sur la roche, quelqu'un a gravé vingt-six traits, avec un trait de plus, plus petit, tout au bout. | It's the same. The same water, a day's walk away. It's coming down from the left, from somewhere higher than the quarry, and on the rock somebody has scratched twenty-six marks, with one more, smaller, at the very end.
+- . {} [Noter la direction.] | [Note the direction.]
+= vu
+Vingt-six traits, et un plus petit. L'eau vient de la gauche. | Twenty-six marks, and a smaller one. The water comes from the left.
+- . {heal} [Boire, et repartir.] | [Drink, and go.]

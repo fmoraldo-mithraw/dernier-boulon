@@ -1,0 +1,59 @@
+@ BODANVE | Danvers, Ranger de la RNC | Danvers, NCR Ranger | A droite ! | On the right! | depot | Danvers | Danvers
+! Un Ranger de la RNC : un long manteau, une armure noire, un masque à gaz aux verres rouges. Il porte un Marteau-piqueur en travers de la poitrine et, dans le dos, quelque chose de long, roulé dans une couverture. | An NCR Ranger: a long coat, black armor, a gas mask with red lenses. He carries a Jackhammer across his chest and, on his back, something long, rolled up in a blanket.
+* ravin {&DANVER=2}
+* adieu {&DANVER=1; &SOIF>=1}
+* station {&DANVER=1; &ALERTD=1}
+* apres {&DANVER=1; x(&CAMPBA == 1 or &CAMPBA == 3)}
+* attend {&DANVER=0}
+* retour {met}
+* accueil
+= attend
+C'est au commandant qu'il faut parler. Moi, j'attends qu'on me dise où. | It's the commander you want to talk to. Me, I'm waiting to be told where.
+- . {} D'accord. | All right.
+= accueil {met}
+Danvers. Elle vous a dit que j'étais bavard ? Non. Il vérifie son chargeur, il le remet, et il le vérifie encore. "Je reste à côté de vous, et je tire quand vous tirez. Pour le reste, c'est vous qui décidez. Moi, j'ai assez décidé." | Danvers. Did she tell you I was a talker? No. He checks his magazine, puts it back, and checks it again. "I stay beside you, and I shoot when you shoot. The rest is up to you. I've done enough deciding."
+- arme {} C'est quoi, cette arme ? | What's that gun?
+- dos {} Et dans votre dos ? | And on your back?
+- masque {} Vous n'enlevez jamais ce masque ? | Don't you ever take that mask off?
+- . {} Allons-y. | Let's go.
+= arme
+Un Marteau-piqueur. Dix cartouches, et beaucoup de bruit. La plupart du temps, le bruit suffit. | A Jackhammer. Ten shells, and a great deal of noise. Most of the time the noise is enough.
+- retour {iq 0} [Hocher la tête.] | [Nod.]
+- . {} Allons-y. | Let's go.
+= dos
+Un fusil. Un bon. Avec ça, on voit la couleur des yeux à six cents mètres. Il remonte la couverture sur son épaule. "Je ne l'ai pas déroulé depuis le printemps." | A rifle. A good one. With that you can see the color of somebody's eyes at six hundred yards. He hitches the blanket up on his shoulder. "I haven't unrolled it since the spring."
+- printemps {} Que s'est-il passé, au printemps ? | What happened in the spring?
+- . {} Allons-y. | Let's go.
+= printemps
+On nous a dit de prendre une source. Il y avait des gens dedans, jusqu'aux genoux. Il s'arrête là, et tu crois que c'est fini. "J'ai vu la couleur de leurs yeux", dit-il. | They told us to take a spring. There were people in it, up to their knees. He stops there, and you think that's all. "I saw the color of their eyes," he says.
+- retour {iq 0} [Ne rien dire.] | [Say nothing.]
+- . {} Allons-y. | Let's go.
+= masque
+Pour manger. Pour dormir. Là-dessous, je n'ai pas de tête à faire. Il tourne les verres rouges vers toi. "Et les gosses courent quand ils le voient. Ils courent tôt. C'est ce que je veux." | To eat. To sleep. Under here I don't have to make a face. He turns the red lenses toward you. "And kids run when they see it. They run early. That's what I want."
+- retour {iq 0} C'est une façon de voir. | That's one way to look at it.
+- . {} Allons-y. | Let's go.
+= retour
+Je suis là. | I'm here.
+% Oui ? | Yes?
++ retour
+- arme {} C'est quoi, cette arme ? | What's that gun?
+- dos {} Qu'est-ce que vous avez dans le dos ? | What's that on your back?
+- masque {} Vous n'enlevez jamais ce masque ? | Don't you ever take that mask off?
+- . {} Allons-y. | Let's go.
+= apres
+Il a retourné une couverture avec le bout du canon. Dessous, le lit est fait. "Cinquante lits, et six hommes. Ils ne se cachaient pas. Ils nous attendaient." Il regarde vers la ville, et il se met à marcher avant toi. "On rentre. Vite." | He's turned back a blanket with the end of his barrel. Underneath, the bed is made. "Fifty beds, and six men. They weren't hiding. They were waiting for us." He looks toward the town, and starts walking before you do. "We're going back. Fast."
+? {&CAMPTU=2} Vous les avez laissés partir en parlant. Je n'avais jamais vu faire. Il regarde les tentes vides, et cela lui revient. "Cinquante lits, et six hommes. Ils nous attendaient. On rentre. Vite." | You talked them into leaving. I'd never seen it done. He looks at the empty tents, and it comes back to him. "Fifty beds, and six men. They were waiting for us. We're going back. Fast."
+- . {} On y va. | We're going.
+= station
+Ils ont des masques. Moi aussi. Vous, restez au vent. Il ôte la sécurité du Marteau-piqueur, et il a l'air presque soulagé que ce soit simple. | They've got masks. So have I. You stay upwind. He takes the safety off the Jackhammer, and seems almost relieved that it's simple.
+- . {} On y va. | Let's go.
+= adieu
+Il a enlevé son masque. En dessous, il est plus jeune que tu ne croyais. "J'ai rempli ma gourde à la fontaine, ce matin", dit-il. Il la débouche, il la vide par terre, et il regarde la terre changer de couleur. "Je n'ai pas bu. Je n'avais pas soif. C'est tout ce qui nous sépare d'eux." | He's taken off his mask. He's younger than you thought underneath. "I filled my canteen at the fountain this morning," he says. He uncorks it, empties it on the ground, and watches the earth change color. "I didn't drink. I wasn't thirsty. That's all the difference there is between us and them."
+? {&DANFON=1} Il a enlevé son masque. Il est plus jeune que tu ne croyais. "Il faut que j'y aille." | He's taken off his mask. He's younger than you thought. "I have to go."
+- adieu2 {} Qu'est-ce que vous allez faire ? | What are you going to do?
+= adieu2 {&DANFON:=1}
+Quelqu'un doit le dire à la capitale, avant qu'un charretier ne le fasse. Trois jours de marche. Deux, si je ne dors pas. Il défait trois boîtes de sa ceinture, et il te les donne. "Des perforantes. Elles pèsent, et je n'ai plus envie de tirer. C'est Josiah Stroud qui m'a appris à m'en servir. Le Veilleur. Son fils fait des tables, en face du Crash House. Si vous cherchez un vrai ranger, cherchez celui-là." | Somebody has to tell the capital before some wagon driver does. Three days on foot. Two, if I don't sleep. He undoes three boxes from his belt and gives them to you. "Armor-piercing. They're heavy, and I don't feel like shooting anymore. It was Josiah Stroud who taught me how to use them. The Watchman. His son makes tables, across from the Crash House. If you're looking for a real Ranger, look for that one."
+- . {&DANVER:=2; give %PERFO 3; xp 400; &STRDAN:=1; fade} [Prendre les balles.] | [Take the rounds.]
+= ravin
+On m'a fait attendre quatre heures dans un couloir, à la capitale. Il y avait une affiche sur l'hygiène. Il a remis son masque. "Alors je suis revenu. Il y a encore du monde ici à qui je peux être utile." | They kept me waiting four hours in a corridor in the capital. There was a poster about hygiene. He's put his mask back on. "So I came back. There are still people here I can be some use to."
+- . {} Content<^e> de vous revoir, Danvers. | Good to see you again, Danvers.

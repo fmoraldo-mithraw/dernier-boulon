@@ -1,0 +1,142 @@
+@ BOTOLUI | Tolui, qui garde le camp | Tolui, who guards the camp | Les voilà ! | Here they are! | none | Tolui | Tolui
+! Un Khan d'une cinquantaine d'années, assez calme pour que ce soit inquiétant. Il a mis sa plus belle veste. | A Khan of about fifty, calm enough to be worrying. He's wearing his best jacket.
+* fini {&CAMPBA>=1}
+* accueil
+= fini
+On démonte. Vous n'avez pas besoin de regarder. | We're taking it down. You don't have to watch.
+- . {} [Les laisser faire.] | [Let them get on with it.]
+= accueil
+Vous êtes en retard. On vous attendait hier. Ses hommes se sont placés derrière les tentes, sans se presser, comme des gens qui ont répété. "Combien êtes-vous, en bas ?" | You're late. We were expecting you yesterday. His men have taken their places behind the tents, in no hurry, like people who've rehearsed. "How many of you are there, down below?"
+- trois {} Assez. | Enough.
+- vide {t1>=6} Vous avez de quoi coucher cinquante personnes, et je compte six hommes. | You've got beds for fifty, and I count six men.
+~ part/part_non 14 -25 {} La garnison entière est sur la route. Partez maintenant, par le nord. | The whole garrison's on the road. Leave now, by the north.
+- . {&CAMPBA:=2; &CAMPTU:=1} [Se battre.] | [Fight.]
+= trois
+"Quarante ?" demande-t-il, et il y a de l'espoir dans sa voix. C'est une drôle de chose à entendre chez un homme qu'on vient attaquer. | "Forty?" he asks, and there's hope in his voice. It's a strange thing to hear from a man you've come to attack.
+- quarante {} Pourquoi voudriez-vous qu'on soit quarante ? | Why would you want there to be forty of us?
+~ part/part_non 14 -15 {} Quarante. Partez maintenant, par le nord. | Forty. Leave now, by the north.
+- . {&CAMPBA:=2; &CAMPTU:=1} [Se battre.] | [Fight.]
+= vide {&TOLDOU:=1; xp 200}
+Il regarde ses tentes, l'une après l'autre. "Les autres sont partis chasser", dit-il. Il a répondu un peu trop vite, et il le sait. | He looks at his tents, one after another. "The others have gone hunting," he says. He answered a little too fast, and he knows it.
+~ part/part_non 14 -10 {} Alors personne n'a besoin de mourir pour des tentes vides. | Then nobody needs to die for empty tents.
+- quarante {} Chasser quoi, avec des fûts ? | Hunting what, with drums?
+- . {&CAMPBA:=2; &CAMPTU:=1} [Se battre.] | [Fight.]
+= quarante
+"Parce que vous êtes ici", dit-il doucement. Il n'explique pas. Il lève deux doigts, et derrière les tentes, on entend six culasses. | "Because you're here," he says gently. He doesn't explain. He raises two fingers, and behind the tents you hear six rifle bolts.
+~ part/part_non 14 -25 {} Vous avez gagné le temps que vous vouliez. Partez. | You've bought the time you wanted. Go.
+- . {&CAMPBA:=2; &CAMPTU:=1} [Se battre.] | [Fight.]
+= part {&CAMPBA:=1; &CAMPTU:=2; xp 800; karma 10; fade}
+Il regarde le soleil, il fait un calcul, et il hoche la tête. "Oui. Cela suffit." Ils démontent en vingt minutes, sans un mot. Au moment de partir, il se retourne. "Vous êtes ici", dit-il. "Donc vous n'êtes pas là-bas. Je suis désolé. J'ai une fille, moi aussi." | He looks at the sun, works something out, and nods. "Yes. That's long enough." They take the camp down in twenty minutes without a word. As he leaves he turns around. "You're here," he says. "So you aren't there. I'm sorry. I have a daughter, too."
+- . {} Où ça, "là-bas" ? | Where's "there"?
+- . {} [Le regarder partir.] | [Watch him go.]
+= part_non
+"Pas encore", dit-il. "Ce soir, peut-être. On m'a demandé de tenir jusqu'à ce soir." | "Not yet," he says. "Tonight, maybe. I've been asked to hold out until tonight."
+- quarante {} Qui vous l'a demandé ? | Who asked you?
+- . {&CAMPBA:=2; &CAMPTU:=1} [Se battre.] | [Fight.]
+
+@ BOBLESK | Un Khan blessé | A wounded Khan | Non... | No... | depot | Khan blessé | Wounded Khan
+! Un jeune Khan, le dos contre un piquet de tente. Il tient son côté à deux mains, avec beaucoup d'attention. | A young Khan with his back against a tent pole. He's holding his side with both hands, very carefully.
+* fini {&BLESSK>=1}
+* accueil
+= accueil
+C'est vous, le chef ? Il parle entre deux respirations. "Vous pouvez leur dire que ça a marché. Non. Attendez. C'est à moi qu'on doit le dire." | Are you the one in charge? He talks between breaths. "You can tell them it worked. No. Wait. I'm the one who's supposed to be told."
+- quoi {} Qu'est-ce qui a marché ? | What worked?
+- soigne {i40>=1} [Lui donner un stimpak.] | [Give him a stimpak.]
+~ soigne2/soigne_non 7 -10 {} [Fermer la plaie.] | [Close the wound.]
+- . {} [Le laisser.] | [Leave him.]
+= quoi
+Vous êtes ici. Donc vous n'êtes pas là-bas. Il sourit, et il a l'air d'avoir quinze ans. | You're here. So you aren't there. He smiles, and looks about fifteen.
+- soigne {i40>=1} [Lui donner un stimpak.] | [Give him a stimpak.]
+~ soigne2/soigne_non 7 -10 {} [Fermer la plaie.] | [Close the wound.]
+- . {} [Repartir en courant.] | [Set off at a run.]
+= soigne {take 40 1; &BLESSK:=1; xp 300; karma 15}
+Il regarde la seringue, puis toi, et tout à coup il n'est plus fier du tout. "Les mules sont parties hier", dit-il. "Avec les fûts. A la Station. Il a dit que ça les ferait seulement vomir." | He looks at the syringe, then at you, and suddenly he isn't proud at all. "The mules left yesterday," he says. "With the drums. For the Station. He said it would only make them throw up."
+- . {} Ne bouge pas d'ici. | Stay right here.
+= soigne2 {&BLESSK:=1; xp 450; karma 15}
+Il serre les dents sur sa manche. Quand tu as fini, il n'est plus fier du tout. "Les mules sont parties hier", dit-il. "Avec les fûts. A la Station. Il a dit que ça les ferait seulement vomir." | He bites down on his sleeve. When you've finished he isn't proud at all. "The mules left yesterday," he says. "With the drums. For the Station. He said it would only make them throw up."
+- . {} Ne bouge pas d'ici. | Stay right here.
+= soigne_non
+Il se vide entre tes doigts plus vite que tu ne le fermes. "C'est pas grave", dit-il, pour te rassurer. | It's running out between your fingers faster than you can close it. "It's all right," he says, to reassure you.
+- . {} [Aller chercher autre chose.] | [Go and find something else.]
+= fini
+Il dort, je crois. Il a posé la main sur la terre, à plat, comme on tient quelqu'un. | He's asleep, you think. He's laid his hand flat on the ground, the way you hold on to somebody.
+- . {} [Le laisser dormir.] | [Let him sleep.]
+
+@ BOTRACE | Une tente vide | An empty tent | ... | ... | none | Tente | Tent
+! Un tonneau vide, à côté d'une tente vide. On a accroché un masque à gaz dessus, et les verres ont été essuyés. | An empty barrel next to an empty tent. Somebody's hung a gas mask on it, and the lenses have been wiped.
+* vu {&TRACEF=1}
+* accueil
+= accueil {&TRACEF:=1; xp 250}
+Par terre, il y a sept ronds dans la poussière, bien alignés, larges comme des fûts. L'herbe est morte à l'intérieur des ronds. Elle est morte aussi autour, sur deux pas. | On the ground there are seven rings in the dust, neatly lined up, as wide as drums. The grass inside the rings is dead. So is the grass around them, for two paces.
+- . {} [Reculer de deux pas.] | [Step back two paces.]
+= vu
+Sept ronds. Il y a des traces de mules, et elles descendent vers la plaine. | Seven rings. There are mule tracks, and they lead down toward the plain.
+- . {} [Les suivre des yeux.] | [Follow them with your eyes.]
+
+@ BORESKH | Réserves du camp | Camp supplies | ... | ... | none | Réserves | Supplies
+! Des caisses de vivres et un tonneau d'huile, sous une bâche. C'est un peu à l'écart, et le garde a l'air de le savoir. | Crates of food and a barrel of oil under a tarp. It's a little out of the way, and the guard seems to know it.
+* fini {&CAMPBA>=1}
+* accueil
+= accueil
+Trois semaines de nourriture, à vue d'oeil. Sans cela, un camp n'est plus qu'un endroit où l'on a froid. | Three weeks of food, by the look of it. Without this a camp's just a place to be cold in.
+~ brule/brule_non 8 -10 {x(game_time_hour >= 2000 or game_time_hour < 600)} [Y mettre le feu, et disparaître.] | [Set fire to it, and vanish.]
+- . {} [Ne pas y toucher.] | [Leave it alone.]
+= brule {&CAMPBA:=1; &CAMPTU:=3; xp 1000; karma 5; fade}
+L'huile prend d'un coup. Dans la lumière, tu en comptes six, qui courent dans tous les sens avec des seaux, et pas un de plus. Personne ne sort des autres tentes. Avant l'aube, ils ont levé le camp. L'un d'eux dit, tout haut, à quelqu'un qui n'est pas là : "On a tenu. On a tenu presque jusqu'au bout." | The oil goes up all at once. By its light you count six of them running every which way with buckets, and not one more. Nobody comes out of the other tents. Before dawn they've broken camp. One of them says, out loud, to somebody who isn't there: "We held out. We held out nearly to the end."
+- . {} [Attendre que ce soit fini.] | [Wait for it to be over.]
+= brule_non {&CAMPBA:=2; &CAMPTU:=1}
+Une allumette, c'est très petit, sauf la nuit. Quelqu'un crie. | A match is a very small thing, except at night. Somebody shouts.
+- . {} [Souffler dessus, trop tard.] | [Blow it out, too late.]
+= fini
+Il ne reste que de la cendre, et une boîte de haricots qui a trop chaud. | There's nothing left but ash, and one can of beans that's much too hot.
+? {&CAMPTU<3} Des haricots, de l'huile, et une lettre pour quelqu'un. Tu ne l'ouvres pas. | Beans, oil, and a letter to somebody. You don't open it.
+- . {} [Partir.] | [Leave.]
+
+@ BOVERSK | Le Khan au dernier fût | The Khan with the last drum | Finissez ! | Finish it! | none | Khan au fût | Khan with the drum
+! Un Khan en masque à gaz, les deux bras autour d'un fût. Il ne te regarde pas : il compte. | A Khan in a gas mask with both arms around a drum. He isn't looking at you: he's counting.
+* fini {&STATKH>=1}
+* accueil
+= fini
+C'est fait. C'est fait. | It's done. It's done.
+- . {} [Les laisser courir.] | [Let them run.]
+= accueil
+"Sept", dit-il dans son masque. Le fût bascule. On entend l'eau, très loin en dessous, changer de voix. Alors seulement, il te regarde. "Trop tard. Ce n'est plus la peine. Vous pouvez rentrer chez vous." | "Seven," he says inside his mask. The drum tips over. You hear the water, a long way below, change its voice. Only then does he look at you. "Too late. There's no point now. You can go home."
+- quoi {} Qu'est-ce que vous avez mis dans l'eau ? | What did you put in the water?
+~ fuite/fuite_non 14 -20 {} Il y a vingt soldats derrière moi. Courez. | There are twenty soldiers behind me. Run.
+- . {&STATKH:=2} [Se battre.] | [Fight.]
+= quoi
+Du passé. C'est ce qu'il a dit. Il soulève son masque pour respirer, et il le remet aussitôt. "Trois jours. Ils vont vomir trois jours, et ils partiront, et personne ne mourra. Vous, vous étiez trente, au printemps." | The past. That's what he said. He lifts his mask to breathe, and puts it straight back on. "Three days. They'll throw up for three days, and they'll leave, and nobody will die. There were thirty of you, in the spring."
+~ fuite/fuite_non 14 -15 {} Vous avez vu l'herbe, là où étaient les fûts ? Partez. | Did you see the grass where the drums had been? Go.
+- . {&STATKH:=2} [Se battre.] | [Fight.]
+= fuite {&STATKH:=1; xp 700; fade}
+Il regarde ses gants. Ils ont commencé à fondre. "Descendez !" crie-t-il aux autres, et ils soulèvent la trappe, au fond du hangar, et ils sautent. Un seul est resté, un homme pâle en combinaison bleue, qui a mis les mains en l'air. Le fût roule encore un peu, tout seul, et il s'arrête contre ton pied. | He looks at his gloves. They've started to melt. "Down!" he yells to the others, and they lift the hatch at the back of the shed, and jump. Only one has stayed behind, a pale man in a blue jumpsuit, who has put his hands up. The drum goes on rolling for a moment by itself, and stops against your foot.
+- . {} [Regarder dans le tuyau de verre.] | [Look into the glass pipe.]
+= fuite_non
+"Vingt", répète-t-il. "Ils sont sur la route. On les a comptés." | "Twenty," he repeats. "They're out on the road. We counted them."
+- . {&STATKH:=2} [Se battre.] | [Fight.]
+
+@ BOPUCEE | Pompe de la Station | Station pump | ... | ... | none | Pompe | Pump
+! La pompe de Dépôtville. Un tuyau de verre permet de voir l'eau passer. | Junktown's pump. A length of glass pipe lets you see the water go by.
+* arretee {&POMARR=1}
+* brune {&EAUDEP=2}
+* accueil
+= accueil
+L'eau monte dans le tuyau de verre, claire et pressée. La pompe ronronne comme un gros chat. | The water climbs through the glass pipe, clear and in a hurry. The pump is purring like a big cat.
+- . {} [La laisser travailler.] | [Let it work.]
+= brune
+La pompe fait très bien son travail. L'eau brune monte dans le tuyau de verre, et elle part vers la ville. | The pump is doing its job very well. The brown water climbs the glass pipe, and sets off for town.
+~ coupe/coupe_non 13 0 {} [Couper la pompe proprement.] | [Shut the pump down properly.]
+- casse {t0>=7} [Tordre la commande à deux mains.] | [Wrench the control rod with both hands.]
+- . {} [La laisser tourner.] | [Leave it running.]
+= coupe {&POMARR:=1; &EAUDEP:=1; xp 400; karma 10}
+Le chat s'endort. Dans le tuyau de verre, l'eau brune redescend, et elle laisse une trace. En ville, à cette seconde, une fontaine s'est arrêtée au milieu d'une phrase. | The cat goes to sleep. In the glass pipe the brown water goes back down, leaving a mark. In town, at this very second, a fountain has stopped in mid-sentence.
+- . {} [Retirer la clé.] | [Take out the key.]
+= casse {&POMARR:=1; &EAUDEP:=1; xp 250; karma 10}
+Quelque chose lâche, et ce n'est pas toi. La pompe tousse, elle s'arrête, et elle ne repartira jamais. Cela n'a plus beaucoup d'importance. | Something gives, and it isn't you. The pump coughs, stops, and will never start again. It doesn't matter much anymore.
+- . {} [Lâcher la barre.] | [Let go of the rod.]
+= coupe_non {hurt 8}
+La commande te mord les doigts et revient à sa place. La pompe n'a même pas ralenti. | The control bites your fingers and springs back. The pump hasn't even slowed down.
+- brune {iq 0} [Secouer ta main.] | [Shake your hand.]
+= arretee
+Elle est froide. Au fond du tuyau de verre, il reste un doigt d'eau brune, et elle ne bouge plus. | It's cold. At the bottom of the glass pipe there's an inch of brown water, and it isn't moving.
+- . {} [Partir.] | [Leave.]

@@ -29,7 +29,7 @@ def suites(raw):   # comme Dsl.Suites : "% phrase" donne le noeud "suite", ou me
     return o
 G={k:int(v) for k,v in re.findall(r'\["([A-Z]+)"\]=(\d+)',open('src/Dsl.cs',encoding='utf-8').read())}; INV={v:k for k,v in G.items()}
 ITEMS=set(re.findall(r'^\s*Item\("([A-Z]+)"',open('src/Arc.cs',encoding='utf-8').read(),re.M))|{'IRISPID','SIDOPID','CLASPID','BLANPID'}
-AREAS={'A_DB':61,'A_AB':62,'A_BE':63,'A_VV':64,'A_PR':65,'A_PE':66,'A_BK':67,'A_NC':68,'A_RL':69,'A_AV':70,'A_EG':71,'A_KE':72,'A_PA':73,'A_PB':74,'A_PC':75}
+AREAS={'A_DB':61,'A_AB':62,'A_BE':63,'A_VV':64,'A_PR':65,'A_PE':66,'A_BK':67,'A_NC':68,'A_RL':69,'A_AV':70,'A_EG':71,'A_KE':72,'A_PA':73,'A_PB':74,'A_PC':75,'A_DP':99,'A_CK':97,'A_CA':101,'A_SO':102,'A_GU':103,'A_DH':104,'A_KA':105,'A_KB':106,'A_KC':107,'A_VA':108,'A_VB':109,'A_VC':110,'A_PO':98,'A_GU':97,'A_SO':96,'A_FE':95,'A_CO':94,'A_VI':93}
 errors=[]; warns=[]
 def err(f,n,t): errors.append(f'{f}:{n}: {t}')
 def warn(f,n,t): warns.append(f'{f}:{n}: {t}')
@@ -47,7 +47,7 @@ def two(f,n,s):
 COND=re.compile(r'^(\$[A-Z0-9]+|[mlst]\d+|i%?\w+|c)(>=|<=|!=|=|<|>)(-?\d+)$')
 SETQ=re.compile(r'^\$([A-Z]+)(=|!=|<)(-?\d+)\?(\d+)$'); SET=re.compile(r'^(\$[A-Z0-9]+|[ml]\d+):=(-?\d+)$')
 WORDS={'hostile','fight','heal','healher','solde','fade','vanish','vanish1','meurt','relance','embuscade','charge','down','gate','join','waitf','leavef','near','far','barter'}
-WORDS=set(WORDS)|{'coeurneuf','fond','vannes','etage','cede'}
+WORDS=set(WORDS)|{'coeurneuf','fond','vannes','etage','cede','nuit','soir','matin','veillee'}
 def is_cond(w): return w.startswith('x(') or w.startswith('ou(') or re.match(r'^b\d+(>=|<=|!=|=|<|>)\d+$',w) or w in('met','room','room=0','sans_quart') or w.startswith('fresh ') or re.match(r'^area \d',w) or COND.match(w)
 def known(f,n,w):
     for v in re.findall(r'\$([A-Z_]+)',w):
@@ -59,7 +59,7 @@ def words(f,n,body,tests):
     out=[w.strip() for w in body.split(';') if w.strip()]
     for w in out:
         known(f,n,w); a=w.split(' ')
-        ok=is_cond(w) or SETQ.match(w) or SET.match(w) or re.match(r'^x\$[A-Z]+:=today$',w) or re.match(r'^\$SF[A-Z]+\+\d+$',w) or w in WORDS or a[0] in('msg','iq','bande','etage','tue','meche','blesse') or (a[0]=='rep' and len(a)==3) or (a[0]=='treve' and len(a)==2) or (a[0]=='hurt' and len(a)==2) or (a[0] in('xp','caps','karma','mark','go','barter') and len(a)==2) or (a[0] in('give','take','once') and len(a)==3) or (a[0]=='area' and a[1][0]=='$')
+        ok=is_cond(w) or SETQ.match(w) or SET.match(w) or re.match(r'^x\$[A-Z]+:=today$',w) or re.match(r'^\$SF[A-Z]+\+\d+$',w) or w in WORDS or a[0] in('msg','iq','voyage','bande','eau','etage','tue','meche','blesse','recule','souffle') or (a[0]=='rep' and len(a)==3) or (a[0]=='treve' and len(a)==2) or (a[0]=='hurt' and len(a)==2) or (a[0] in('xp','caps','karma','mark','go','barter') and len(a)==2) or (a[0] in('give','take','once') and len(a)==3) or (a[0]=='area' and a[1][0]=='$')
         if not ok: err(f,n,'incompris : '+w)
         if tests and not is_cond(w) and a[0]!='iq': err(f,n,'effet dans une condition : '+w)
     return out
@@ -175,6 +175,7 @@ def load():
                 z=[x.strip() for x in s[1:].split('|')]
                 if len(z)!=8: err(f,n,'en-tete a %d champs'%len(z)); z+=['']*8
                 for x in z[1:5]+z[6:8]: letters(f,n,x,'en-tete')
+                if z[0] in npcs: err(f,n,'deux personnages portent le meme script : '+z[0])
                 who=npcs[z[0]]=Npc(z[0],z[5],f); continue
             if s[0]=='!': two(f,n,s[1:].strip()); who.look=1; continue
             if s[0]=='+' and s[1:2].isupper():
@@ -244,16 +245,16 @@ for m in re.finditer(r'd\.(?:N|Line|R|Roll)\("[^"]*","((?:[^"\\]|\\.)*)"',open('
     if m.group(1).replace('\\"','"') not in TR: err('Content.cs',0,'pas d\'anglais : '+m.group(1)[:70])
 # ---- parties au hasard
 OPS={'>=':lambda a,b:a>=b,'<=':lambda a,b:a<=b,'=':lambda a,b:a==b,'!=':lambda a,b:a!=b,'<':lambda a,b:a<b,'>':lambda a,b:a>b}
-MAPS={'M_DB':170,'M_AB':171,'M_BE':172,'M_VV':173,'M_PR':174,'M_PE':175,'M_RI':176,'M_ZE':177,'M_PA':178,'M_BK':179,'M_NC':180,'M_RL':181,'M_AV':182,'M_EG':183,'M_ST':184,'M_F1':185,'M_F2':186,'M_FA':185,'M_FB':186,'M_F3':191,'M_FC':191,'M_KE':187}; HERE={61:170,62:171,63:172,64:173,65:174,66:175,67:179,68:180,69:181,70:182,71:183}
+MAPS={'M_VI':214,'M_DB':170,'M_AB':171,'M_BE':172,'M_VV':173,'M_PR':174,'M_PE':175,'M_RI':176,'M_ZE':177,'M_PA':178,'M_BK':179,'M_NC':180,'M_RL':181,'M_AV':182,'M_EG':183,'M_ST':184,'M_F1':185,'M_F2':186,'M_FA':185,'M_FB':186,'M_F3':191,'M_FC':191,'M_KE':187}; HERE={61:170,62:171,63:172,64:173,65:174,66:175,67:179,68:180,69:181,70:182,71:183}
 def evalx(st,w):
-    w=re.sub(r'\$(M_[A-Z]+)',lambda m:str(MAPS[m.group(1)]),w).replace('cur_map_index',str(HERE.get(st['area'],0)))
+    w=re.sub(r'\$(M_[A-Z0-9]+)',lambda m:str(MAPS[m.group(1)]),w).replace('cur_map_index',str(HERE.get(st['area'],0))).replace('elevation(dude_obj)','0').replace('elevation(self_obj)','0')
     e=re.sub(r'\$(SF[A-Z]+)',lambda m:str(st.get('$'+m.group(1),0)),w[1:]); e=re.sub(r'\$([A-Z]+)',lambda m:str(G[m.group(1)]),e)
     e=re.sub(r'global_var\((\d+)\)',lambda m:str(st.get('$'+INV.get(int(m.group(1)),m.group(1)),0)),e)
     e=re.sub(r'obj_is_carrying_obj_pid\(dude_obj, %([A-Z]+)\)',lambda m:str(st.get('i%'+m.group(1),0)),e)
     e=e.replace('(game_time / 864000)',str(st['day'])).replace('party_member_obj(%IRISPID) == self_obj','0').replace('party_member_obj(%SIDOPID)',str(st.get('pBOSIDON',0))).replace('party_member_obj(%CLASPID)',str(st.get('pBOCLASS',0))).replace('party_member_obj(%BLANPID)',str(st.get('pBOBLAND',0))).replace('item_caps_total(dude_obj)',str(st.get('c',0))).replace('party_member_obj(%IRISPID)',str(st.get('party',0)))
     e=re.sub(r'party_member_obj\(\d+\)','0',e).replace('critter_inven_obj(dude_obj, 0)',str(st['armor'])).replace('elevation(self_obj)','0').replace('bwand','&')
     e=re.sub(r'&([A-Z]+)',lambda m:str(st.get('$SF'+m.group(1),0)),e)
-    e=re.sub(r'has_skill\(dude_obj, \d+\)',str(st.get('skill',60)),e)
+    e=re.sub(r'has_skill\(dude_obj, \d+\)',str(st.get('skill',60)),e); e=re.sub(r'get_pc_stat\(1\)',str(st.get('niveau',10)),e)
     e=re.sub(r'map_var\((\d+)\)',lambda m:str(st.get('m'+m.group(1),0)),e)
     e=e.replace('game_time_hour >= 2100 or game_time_hour < 500',str(st['day']%2==1)).replace('game_time_hour < 2100 and game_time_hour >= 500',str(st['day']%2==0))
     e=e.replace('game_time_hour',str(2200 if st['day']%2 else 1000))
@@ -279,7 +280,7 @@ for p in npcs.values():
 ALL=''.join(open(f,encoding='utf-8').read() for f in glob.glob('content/[0-9]*.txt'))
 for v in sorted({x for x in re.findall(r'&([A-Z]+)(?= ?[=!<>])',ALL)}):
     if re.match(r'(BAN|REP)[A-Z]{2}$|EC[A-Z]{4}$|FOND[AC]$',v): continue   # posees par gl_boulon (src/Fame.cs), ou par les cartes (src/Echo.cs)
-    if v not in("BROUIL","CADVU","CLARAN","BLASOI","RASPOA","RASPOB","RASPOC","GINMOR","MARMOR","CARMOR","GUIMOR","SABRAD") and not re.search(r'&%s(:=|\+|[=!<]+-?\d+\?)'%v,ALL) and not re.search(r'(Key|Knows)\("%s"\)|set_sfall_global\(""bo%s_*""'%(v,v.lower()),SRC): err('content',0,'variable lue mais jamais posee : &'+v)
+    if v not in("BROUIL","CADVU","CLARAN","BLASOI","RASPOA","RASPOB","RASPOC","GINMOR","MARMOR","CARMOR","GUIMOR","SABRAD","MAJPIP","VISVTE","GOUVER","LEVENT","EBOULA") and not re.search(r'&%s(:=|\+|[=!<]+-?\d+\?)'%v,ALL) and not re.search(r'(Key|Knows)\("%s"\)|set_sfall_global\(""bo%s_*""'%(v,v.lower()),SRC): err('content',0,'variable lue mais jamais posee : &'+v)
 WIDE={}; gain=collections.defaultdict(collections.Counter); states=collections.defaultdict(set)
 def effect(st,w,who,key,got):
     a=w.split(' ')
@@ -307,6 +308,7 @@ def effect(st,w,who,key,got):
         v,o,x,y=SETQ.match(w).groups()
         if OPS[o](st.get('$'+v,0),int(x)): st['$'+v]=int(y); states[v].add(int(y))
     elif re.match(r'^b\d+:=\d+$',w): v,y=w.split(':='); st[v]=int(y)
+    elif re.match(r'^eau \d$',w): st['$SFEAUDEP']=int(w[4]); states['SFEAUDEP'].add(int(w[4]))
     elif SET.match(w):
         v,y=SET.match(w).groups(); st[v+(who if v[0]=='l' else '')]=int(y)
         if v[0]=='$': states[v[1:]].add(int(y))
@@ -316,6 +318,12 @@ def world(st):
     st['c']=st.get('c',0)+random.choice((0,0,200)); st['day']+=random.choice((0,0,1,3))
     if st.get('$DOSE',0)==1 and random.random()<.1 and st.get('i%FIOLE',0): st['$DOSE']=2; st['$EAU']=1; st['i%FIOLE']-=1
     if st.get('$DOSE',0)==1 and random.random()<.05: st['$SFCAPTEU']=1              # le capteur bricole au puits
+    if st.get('$SFPRISES',0)==2: st['$SFPRISES']=3; states['SFPRISES'].add(3)
+    for k in('CAMPBA','STATKH','SABOTE','CARRBA','TEMUBA','CONVOI'):
+        if st.get('$SF'+k,0)==2: st['$SF'+k]=3; states['SF'+k].add(3)      # la bande est battue
+    if st.get('$SFTEMUBA',0)==3 and not st.get('$SFTEMFIN',0): st['$SFTEMFIN']=1; states['SFTEMFIN'].add(1)      # il est mort
+    if st.get('$SFSTATKH',0) in(1,3) and st.get('$SFSOIF',0)==0: st.update({'$SFSOIF':1,'$SFEAUDEP':2})      # le dernier fut est verse : la carte de la Station le dit
+    if st.get('$SFDESMOR',0) and random.random()<.1: st['$SFMAJPIP']=1             # le Pip-Boy se met a jour, une semaine apres le Directeur
     if st.get('$SFSEAU',0)<2 and random.random()<.04: st['$SFSEAU']=2; st['$SFSUPOMP']=1      # la pompe reparee dans la rue
     if random.random()<.04: st['$SFCRAN']=1                                   # le cran de la presse
     if st.get('$SFPUITS',0)==1 and random.random()<.04: st['$SFPUITS']=2      # la pompe du Tribut

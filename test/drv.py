@@ -81,6 +81,9 @@ def meet(name,e,n=0):
     print('== ',f[n][0],f[n][1:3]); r=talk(f[n][1],f[n][2],e); OPEN[0]=1 if r else 0; return r
 def usex(x,y,e,pid,wait=1.5): 
     close(); cmd(f'tele {h(x+1,y+1)} {e}'); n=len(log()); cmd(f'use {h(x,y)} {e} {pid}',wait=wait)
+    for _ in range(12):                      # a plusieurs parties a la fois, la fenetre met du temps a s'ouvrir
+        if '[REPLY]' in log()[n:] or '[MSG]' in log()[n:] or 'can only look' in log()[n:]: break
+        time.sleep(.25)
     if 'can only look' in log()[n:]: print('!!! pas utilisable d un clic',x,y,e); FAIL.append(('clic',x,y,e))
     if '[REPLY]' in log()[n:]: time.sleep(.6); show(); OPEN[0]=1
 def go(m,x,y,e):

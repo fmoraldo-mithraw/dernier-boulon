@@ -189,7 +189,7 @@ for x,w,h,c in ((9,15,24,(120,126,140)),(28,11,30,(74,84,110)),(43,18,20,(176,16
 save(322,lean(l,LEFT,.8))
 save(559,posts(lean(board(['REPAIRS','ANYTHING'],10,(196,206,214),(64,78,92),(120,130,138),R,4,rust=(118,58,26)),FRONT),20))
 for id,t,ink in ((582,'CLINIC',(170,40,32)),(851,'SUPPLY',(30,44,84))):   # enamel plates of the Vault, a blue edge and a yellow line
-    q=board([t],11,ink,(206,212,206),(44,64,120),random.Random(id),6,age=.4,rust=(118,58,26)); d=ImageDraw.Draw(q); d.rectangle((1,1,q.width-2,q.height-2),outline=(44,64,120,255)); d.line((3,q.height-4,q.width-4,q.height-4),fill=(214,176,40,255)); save(id,lean(q,FRONT),dy=-54)
+    q=board([t],9 if id==582 else 11,ink,(206,212,206),(44,64,120),random.Random(id),6,age=.4,rust=(118,58,26)); d=ImageDraw.Draw(q); d.rectangle((1,1,q.width-2,q.height-2),outline=(44,64,120,255)); d.line((3,q.height-4,q.width-4,q.height-4),fill=(214,176,40,255)); save(id,lean(q,FRONT),dy=-54)
 # the post of the Tollhouse, and the rope that goes over whoever is tied to it (drawn one hex in front of him, lifted to the height of his chest)
 q=Image.new('RGBA',(16,86)); d=ImageDraw.Draw(q)
 for y in range(82):

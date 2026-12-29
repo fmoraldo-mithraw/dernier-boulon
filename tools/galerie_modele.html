@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Dernier Boulon, toutes les zones</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--nuit:#0c1a33;--bleu:#1d4f9f;--jaune:#ffd84a;--papier:#f3efe1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--nuit);color:var(--papier);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+header{background:var(--bleu);padding:28px clamp(16px,4vw,56px) 20px}
+h1{margin:0;font-size:clamp(30px,4vw,46px);line-height:1.05;color:var(--jaune)}
+header p{margin:8px 0 16px;max-width:68ch}
+input{font:inherit;padding:10px 14px;width:min(420px,100%);border:2px solid var(--papier);border-radius:6px;background:var(--nuit);color:var(--papier)}
+main{padding:8px clamp(16px,4vw,56px) 56px}
+h2{margin:32px 0 12px;font-size:26px}
+.grille{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+.vue{padding:0;border:0;border-radius:6px;overflow:hidden;background:#14284d;color:inherit;font:inherit;text-align:left;cursor:zoom-in}
+.vue img{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:#05080f}
+.vue span{display:block;padding:10px 12px 2px;font-weight:600}.vue small{display:block;padding:0 12px 12px;font-size:14px;opacity:.8}
+.vue:hover,.vue:focus-visible{outline:3px solid var(--jaune)}
+#loupe{position:fixed;inset:0;background:#05080f;display:none;overflow:hidden;touch-action:none;cursor:grab}
+#loupe.ouverte{display:block}#loupe.prise{cursor:grabbing}
+#toile{position:absolute;left:0;top:0;transform-origin:0 0}
+#toile img{display:block;-webkit-user-drag:none;user-select:none}
+#toile.gros img{image-rendering:pixelated}
+#noms b{position:absolute;transform:translate(-50%,-50%) scale(var(--i));transform-origin:50% 50%;margin-top:-78px;padding:1px 7px;border-radius:4px;background:#0c1a33e0;color:var(--jaune);font:600 13px/1.4 "Segoe UI",sans-serif;white-space:nowrap;pointer-events:none}
+#barre{position:absolute;left:0;right:0;top:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;background:#0c1a33e6;cursor:default}
+#barre strong{flex:1 1 180px;font-size:18px}
+#barre button{font:600 15px "Segoe UI",sans-serif;min-height:40px;min-width:44px;padding:0 13px;border:0;border-radius:6px;background:var(--bleu);color:#fff;cursor:pointer}
+#barre button:hover,#barre button:focus-visible{background:var(--jaune);color:var(--nuit)}#barre button[aria-pressed=true]{background:var(--jaune);color:var(--nuit)}
+</style></head><body>
+<header><h1>Dernier Boulon, toutes les zones</h1><p>Chaque zone telle que le moteur du jeu la dessine, en taille réelle, sans les toits. Clique sur une image : molette pour zoomer, glisser pour se déplacer, double-clic pour la taille du jeu, flèches pour passer à la suivante, N pour les noms.</p>
+<input id="cherche" type="search" placeholder="Chercher une zone ou un personnage" aria-label="Chercher une zone ou un personnage"></header>
+<main id="page"></main>
+<div id="loupe" role="dialog" aria-modal="true" aria-label="Image agrandie"><div id="toile"><img id="image" alt=""><div id="noms" hidden></div></div>
+<div id="barre"><strong id="titre"></strong><button id="moins" aria-label="Réduire">−</button><button id="plus" aria-label="Agrandir">+</button><button id="reel">Taille du jeu</button><button id="tout">Voir tout</button><button id="qui" aria-pressed="false">Noms</button><button id="avant" aria-label="Zone précédente">←</button><button id="apres" aria-label="Zone suivante">→</button><button id="ferme">Fermer</button></div></div>
+<script>{
+const D=/*DONNEES*/[],$=i=>document.getElementById(i),V=D.flatMap(g=>g.vues),loupe=$('loupe'),toile=$('toile'),page=$('page');
+const net=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+let n=0,z=1,x=0,y=0,vises=[];
+const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
+function liste(){const q=net($('cherche').value.trim());page.replaceChildren();for(const g of D){const l=g.vues.filter(v=>!q||net(v.nom+' '+g.nom).includes(q)||v.g.some(p=>net(p[2]).includes(q)));if(!l.length)continue;
+ const r=el('div','grille');for(const v of l){const b=el('button','vue'),i=el('img');i.src='img/'+v.f+'_v.jpg';i.loading='lazy';i.alt='';const k=q?v.g.filter(p=>net(p[2]).includes(q)):[];b.append(i,el('span','',v.nom),el('small','',k.length?[...new Set(k.map(p=>p[2]))].slice(0,3).join(', '):v.g.length?v.g.length+(v.g.length>1?' êtres vivants':' être vivant'):'personne'));b.onclick=()=>ouvre(V.indexOf(v),k[0]);r.append(b)}
+ page.append(el('h2','',g.nom),r)}if(!page.children.length)page.append(el('p','','Rien ne porte ce nom.'))}
+function pose(){toile.style.transform=`translate(${x}px,${y}px) scale(${z})`;toile.style.setProperty('--i',1/Math.min(1.4,Math.max(z,.05)));toile.classList.toggle('gros',z>=1)}
+function borne(){const v=V[n],W=innerWidth,H=innerHeight,m=80;x=Math.min(W-m,Math.max(m-v.w*z,x));y=Math.min(H-m,Math.max(m-v.h*z,y))}
+function vers(k,cx=innerWidth/2,cy=innerHeight/2){k=Math.min(6,Math.max(.05,k));x=cx-(cx-x)*k/z;y=cy-(cy-y)*k/z;z=k;borne();pose()}
+function tout(){const v=V[n],h=$('barre').offsetHeight;z=Math.min(innerWidth/v.w,(innerHeight-h)/v.h);x=(innerWidth-v.w*z)/2;y=h+(innerHeight-h-v.h*z)/2;pose()}
+function ouvre(i,p){n=(i+V.length)%V.length;const v=V[n];$('image').src='img/'+v.f+'.png';$('image').width=v.w;$('image').height=v.h;$('image').alt=v.nom;$('titre').textContent=v.nom;loupe.classList.add('ouverte');document.body.style.overflow='hidden';
+ $('noms').replaceChildren(...v.g.map(p=>{const b=el('b','',p[2]);b.style.left=p[0]+'px';b.style.top=p[1]+'px';return b}));if(p){noms(true);z=1.5;x=innerWidth/2-p[0]*z;y=innerHeight/2-p[1]*z;pose()}else tout()}
+function noms(o){$('noms').hidden=!o;$('qui').setAttribute('aria-pressed',o)}
+function ferme(){loupe.classList.remove('ouverte');document.body.style.overflow=''}
+$('moins').onclick=()=>vers(z/1.4);$('plus').onclick=()=>vers(z*1.4);$('reel').onclick=()=>vers(1);$('tout').onclick=tout;$('qui').onclick=()=>noms($('noms').hidden);$('avant').onclick=()=>ouvre(n-1);$('apres').onclick=()=>ouvre(n+1);$('ferme').onclick=ferme;$('cherche').oninput=liste;
+loupe.addEventListener('wheel',e=>{e.preventDefault();vers(z*Math.exp(-e.deltaY*(e.deltaMode?.05:.0016)),e.clientX,e.clientY)},{passive:false});
+loupe.addEventListener('dblclick',e=>{if(!e.target.closest('#barre'))vers(z<.99?1:z<1.99?2:1,e.clientX,e.clientY)});
+loupe.addEventListener('pointerdown',e=>{if(e.target.closest('#barre'))return;loupe.setPointerCapture(e.pointerId);vises.push({id:e.pointerId,x:e.clientX,y:e.clientY});loupe.classList.add('prise')});
+loupe.addEventListener('pointermove',e=>{const p=vises.find(p=>p.id===e.pointerId);if(!p)return;if(vises.length===1){x+=e.clientX-p.x;y+=e.clientY-p.y;borne();pose()}else{const o=vises.find(o=>o!==p),a=Math.hypot(p.x-o.x,p.y-o.y),b=Math.hypot(e.clientX-o.x,e.clientY-o.y);if(a)vers(z*b/a,(e.clientX+o.x)/2,(e.clientY+o.y)/2)}p.x=e.clientX;p.y=e.clientY});
+for(const t of['pointerup','pointercancel'])loupe.addEventListener(t,e=>{vises=vises.filter(p=>p.id!==e.pointerId);if(!vises.length)loupe.classList.remove('prise')});
+addEventListener('keydown',e=>{if(!loupe.classList.contains('ouverte'))return;const f={ArrowLeft:()=>ouvre(n-1),ArrowRight:()=>ouvre(n+1),Escape:ferme,n:()=>noms($('noms').hidden),'+':()=>vers(z*1.4),'-':()=>vers(z/1.4),0:tout,1:()=>vers(1)}[e.key];if(f){e.preventDefault();f()}});
+addEventListener('resize',()=>loupe.classList.contains('ouverte')&&(borne(),pose()));
+liste();
+}</script></body></html>
