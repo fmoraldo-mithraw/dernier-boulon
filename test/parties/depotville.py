@@ -8,7 +8,7 @@ maps=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','bench','
 def number(name): return int(re.search(r'(?is)\[Map (\d+)\](?:(?!\[Map).)*?map_name\s*=\s*'+name+r'\b',maps).group(1))
 N,D1,D2,D3=number('ncr2'),number('depot1'),number('depot2'),number('depot3'); print('cartes',N,D1,D2,D3)
 new(); go(N,140,88,0); time.sleep(2); p=folk(0); check(any('Tibbets' in str(q[0]) for q in p),'Tibbets est dans le bureau de Tandi'); shot('dep_tandi')
-meet('Tibbets',0); shot('dep_tibbets'); pick("Qu'est-ce qui se passe"); shot('dep_eau'); pick('Je peux passer voir'); shot('dep_accord'); leave()
+meet('Tibbets',0); shot('dep_tibbets'); pick('Du travail'); shot('dep_accord'); leave()
 for n,m,x,y in (('dep_1a',D1,92,136),('dep_1b',D1,100,112),('dep_1c',D1,104,84),('dep_2a',D2,108,84),('dep_2b',D2,82,114),('dep_2c',D2,80,100),('dep_2d',D2,85,133),('dep_2e',D2,125,119),('dep_3a',D3,100,110),('dep_3b',D3,100,98),('dep_3c',D3,112,146)): go(m,x,y,0); time.sleep(1.5); shot(n)
 def where():
     for _ in range(6):

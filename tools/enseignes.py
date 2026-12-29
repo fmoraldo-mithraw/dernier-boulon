@@ -172,12 +172,12 @@ def relief(lines,seed=5):
                 x+=len(g[0])+1
     return im
 save(1633,lean(relief(['TOWN','HALL']),FRONT),dy=-52)
-save(1621,posts(lean(board([' 1 '],24,RED,(150,130,100),(80,62,44),R,4,(30,26,22)),FRONT),20))
-save(1625,posts(lean(board([' 2 '],24,BLUE,(150,130,100),(80,62,44),R,4,(30,26,22)),FRONT),20))
-save(1626,posts(lean(board(['PAY HERE','NO REFUNDS'],9,(150,30,20),(196,186,160),(80,62,44),R,4),FRONT),22))
+# save(1621,posts(lean(board([' 1 '],24,RED,(150,130,100),(80,62,44),R,4,(30,26,22)),FRONT),20))   # en volume maintenant : tools/planches.py
+# save(1625,posts(lean(board([' 2 '],24,BLUE,(150,130,100),(80,62,44),R,4,(30,26,22)),FRONT),20))   # en volume maintenant : tools/planches.py
+# save(1626,posts(lean(board(['PAY HERE','NO REFUNDS'],9,(150,30,20),(196,186,160),(80,62,44),R,4),FRONT),22))   # en volume maintenant : tools/planches.py
 for id,n in ((357,1),(358,2),(488,3),(576,4),(1547,5),(577,6),(578,7),(579,8),(580,9),(1546,10)): save(id,ground(old(word(str(n),30,(214,208,190),'DejaVuSans-Bold.ttf'),id,{1:.38,10:.03}.get(n,.16),.1 if n==10 else .6,0)),dy=8)
 for id,c in ((1627,BLUE),(1656,RED)): save(id,ground(old(Image.new('RGBA',(96,7),c+(255,)),id,.2,.6,0)),dy=6)
-save(1538,posts(lean(board(['IGUANA','ON A STICK'],9,(214,190,110),(96,34,24),(180,150,80),R,4),FRONT),18))
+# save(1538,posts(lean(board(['IGUANA','ON A STICK'],9,(214,190,110),(96,34,24),(180,150,80),R,4),FRONT),18))   # en volume maintenant : tools/planches.py
 # washing on a line, between two posts, along the pavement (the posts stand one behind the other: the line goes down to the right)
 l=Image.new('RGBA',(96,56)); d=ImageDraw.Draw(l)
 for x in (0,93): d.rectangle((x,2,x+2,55),fill=(98,76,52,255)); d.line((x+2,2,x+2,55),fill=(56,42,30,255))
@@ -187,7 +187,7 @@ for x,w,h,c in ((9,15,24,(120,126,140)),(28,11,30,(74,84,110)),(43,18,20,(176,16
         for j in range(h-(i*3%4)):
             k=R.uniform(.82,1.05)*(.8 if i%5==4 else 1); l.putpixel((x+i,10+int(5*(1-((x+i-48)/45)**2))+j),tuple(int(v*k) for v in c)+(255,))
 save(322,lean(l,LEFT,.8))
-save(559,posts(lean(board(['REPAIRS','ANYTHING'],10,(196,206,214),(64,78,92),(120,130,138),R,4,rust=(118,58,26)),FRONT),20))
+# save(559,posts(lean(board(['REPAIRS','ANYTHING'],10,(196,206,214),(64,78,92),(120,130,138),R,4,rust=(118,58,26)),FRONT),20))   # en volume maintenant : tools/planches.py
 for id,t,ink in ((582,'CLINIC',(170,40,32)),(851,'SUPPLY',(30,44,84))):   # enamel plates of the Vault, a blue edge and a yellow line
     q=board([t],9 if id==582 else 11,ink,(206,212,206),(44,64,120),random.Random(id),6,age=.4,rust=(118,58,26)); d=ImageDraw.Draw(q); d.rectangle((1,1,q.width-2,q.height-2),outline=(44,64,120,255)); d.line((3,q.height-4,q.width-4,q.height-4),fill=(214,176,40,255)); save(id,lean(q,FRONT),dy=-54)
 # the post of the Tollhouse, and the rope that goes over whoever is tied to it (drawn one hex in front of him, lifted to the height of his chest)
@@ -201,9 +201,9 @@ for y in (4,8,18):
     for t in range(2): d.arc((5,y-3+t,22,y+3+t),15,165,fill=((116,102,76),(64,54,40))[t]+(255,))
 d.line((20,18,22,27),fill=(94,82,60,255)); save(897,q,dx=-16,dy=-28)
 # the stands of the Funfair: f + a place of scenery.lst that nothing uses (Drawn.cs)
-save('f26',posts(lean(board(['THE FUNFAIR','FREE ADMISSION'],12,(168,26,18),(204,176,92),(120,34,24),random.Random(26),5),FRONT),26))
-save('f27',posts(lean(board(['3 THROWS','1 PRIZE'],9,(168,26,18),(204,176,92),(120,34,24),random.Random(27),4),FRONT),20))
-save('f28',posts(lean(board(['LITTLE PAUL','WILL TUCK YOU IN'],8,(40,60,110),(204,176,92),(120,34,24),random.Random(28),4),FRONT),20))
+# save('f26',posts(lean(board(['THE FUNFAIR','FREE ADMISSION'],12,(168,26,18),(204,176,92),(120,34,24),random.Random(26),5),FRONT),26))   # en volume maintenant : tools/planches.py
+# save('f27',posts(lean(board(['3 THROWS','1 PRIZE'],9,(168,26,18),(204,176,92),(120,34,24),random.Random(27),4),FRONT),20))   # en volume maintenant : tools/planches.py
+# save('f28',posts(lean(board(['LITTLE PAUL','WILL TUCK YOU IN'],8,(40,60,110),(204,176,92),(120,34,24),random.Random(28),4),FRONT),20))   # en volume maintenant : tools/planches.py
 # a small bunch of flowers, tied with a rag
 f=Image.new('RGBA',(26,24)); d=ImageDraw.Draw(f)
 for x0,y0,x1,y1 in ((12,21,5,8),(13,21,12,5),(13,21,20,8),(12,21,8,11),(13,21,17,11)): d.line((x0,y0,x1,y1),fill=(62,92,40,255))

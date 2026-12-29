@@ -23,7 +23,7 @@ def beasts(e):                                  # plusieurs passages : ils march
         for q in l: cmd(f'kill {h(q[1],q[2])} {e}',wait=0.15)
     cmd('endcombat','heal'); time.sleep(.6)
 new(); cmd('give 41 900','stat 4 8','stat 5 8'); [cmd(f'sk {k} 220') for k in (7,8,11,12,13,14)]
-cmd('sets bomiskha 1','sets bocampba 3','sets bocamptu 1','sets boalertd 1','sets bostatkh 3','sets bosoif__ 1','sets boeaudep 2','sets bofoule_ 1','sets bomadpay 1')
+cmd('sets bomiskha 1','sets bocampba 3','sets bocamptu 1','sets boalertd 1','sets bostatkh 3','sets bosoif__ 1','sets boeaudep 2','sets bofoule_ 1','sets bomadpay 1','sets bokelvu_ 1')   # Keller a deja parle : il ouvrirait sa conversation pendant l'essai
 go(PO,99,94,0); time.sleep(1); shot(N+'trappe'); usex(97,91,0,S+197,wait=5); w=where(); check(w is not None and str(CC) in str(w),'la trappe descend')
 shot(N+'galerie'); print('  betes :',[(q[0],q[1],q[2]) for q in folk(0)]); beasts(0)
 for x,y,n in ((90,120,'g1'),(98,108,'g2'),(124,106,'g3'),(98,93,'g4'),(74,79,'g5')): cmd('heal'); at(x,y,0,n)
@@ -46,7 +46,7 @@ if MODE==1:
     cmd('endcombat','heal'); cmd('hours 1'); time.sleep(3); sfall('bosabote',3)
 else: P('Vous saviez'); P('Le laisser finir'); P('Celui qui tousse'); shot(N+'orhan2'); leave(); sfall('bosabote',1)
 at(112,97,2,'reservoir2'); usex(106,90,2,S+835); shot(N+'futs'); P('Essuyer'); shot(N+'etiquette'); leave()
-usex(86,79,2,128); shot(N+'caisse'); P("L'ouvrir"); shot(N+'lettre'); leave()
+usex(88,79,2,128); shot(N+'caisse'); P("L'ouvrir"); shot(N+'lettre'); leave()
 at(124,114,2,'claire'); usex(126,112,2,S+1019); P('Goûter'); shot(N+'goute'); leave(); sfall('bofilcla',1)
 usex(70,102,2,S+139,wait=4); where(); usex(130,75,1,S+139,wait=4); where(); usex(68,118,0,S+139,wait=5); w=where(); check(w is not None and str(PO) in str(w),'on remonte a la Station')
 go(D2,81,90,0); check(seen('Tessa'),'Tessa est rentree en ville'); meet('Tessa',0); shot(N+'tessa_ville'); leave(); meet('Samuel Ott',0); shot(N+'ott'); P('laver le réservoir'); leave()

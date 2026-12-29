@@ -610,7 +610,7 @@ index 2929cc0..871d4e3 100644
          sfall_gl_scr_process_worldmap();
  
 +        if (gTestEnter > 0) { // as a click on a place does
-+            map = gTestEnter; gTestEnter = 0; int city; wmMatchAreaContainingMapIdx(map, &city); wmTeleportToArea(city);
++            map = gTestEnter; gTestEnter = 0; int city; wmMatchAreaContainingMapIdx(map, &city); wmTeleportToArea(city); wmAreaInfoList[city].visitedState = 2; wmAreaSetVisibleState(city, 1, true);
 +            if (wmGenData.isInCar) { wmGenData.isInCar = false; wmGenData.currentCarAreaId = city; }
 +            wmFadeOut(); mapLoadById(map); break;
 +        }

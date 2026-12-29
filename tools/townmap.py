@@ -43,5 +43,5 @@ def label(text,path):
     W=Image.new('RGB',(82,18),(24,48,96)); d=ImageDraw.Draw(W); d.rectangle((0,0,81,17),outline=(14,28,60)); b=d.textbbox((0,0),text,font=f); d.text(((82-(b[2]-b[0]))/2-b[0],(18-(b[3]-b[1]))/2-b[1]),text,font=f,fill=(176,196,226)); frm(W,path)
 z='work/shots/z%d.png'
 for path,k in (('art/',1),('art/french/',0)):
-    for n,a,t,l1,l2 in (('twnboul',0,('Dernier Boulon','Last Bolt'),('Grand-rue','Main Street'),('Les Rivets','The Rivets')),('twnvisv',2,('Vis-à-Vis','Loggerheads'),('La route','The road'),('Le Zéro','The Zero')),('twnprov',4,('Providence','Providence'),('Le village','The village'),('Les Pas-Encore','The Not-Yets'))): random.seed(a); town(n,z%a,z%(a+1),t[k],l1[k],l2[k],path+n+'.frm')
+    # les plans de ville sont maintenant des scenes en volume, une par lieu : tools/plans.py
     for n,t in (('wm_boul',('DERNIER BOULON','LAST BOLT')),('wm_abr47',('ABRI 47','VAULT 47')),('wm_bonne',('BONNE-ENTENTE','HARMONY')),('wm_visav',('VIS-A-VIS','LOGGERHEADS')),('wm_provi',('PROVIDENCE','PROVIDENCE')),('wm_peage',('LE PEAGE','TOLLHOUSE')),('wm_bunkr',('BUNKER','BUNKER')),('wm_neufc',('NEUF-CENTS','NINE HUNDRED'))): label(t[k],path+n+'.frm')

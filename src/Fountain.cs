@@ -23,12 +23,6 @@ static partial class Drawn{
  static void Flat(int slot,string name,int rx,int ry,int below,Func<double,double,(double r,double g,double b,bool on)> at){ int w=2*rx+5,h=2*ry+below+5; var o=new byte[74+w*h]; void P16(int q,int v){ o[q]=(byte)(v>>8); o[q+1]=(byte)v; } void P32(int q,int v){ P16(q,v>>16); P16(q+2,v); }
   P32(0,4); P16(4,10); P16(8,1); for(int i=0;i<6;i++){ P16(10+i*2,0); P16(22+i*2,h/2+below/2-1); } P32(58,12+w*h); P16(62,w); P16(64,h); P32(66,w*h);
   for(int y=0;y<h;y++) for(int x=0;x<w;x++){ double R=0,G=0,B=0; int n=0; for(int q=0;q<9;q++){ var c=at(x-w/2.0+(q%3)/3.0,y-ry-2+(q/3)/3.0); if(!c.on) continue; R+=c.r; G+=c.g; B+=c.b; n++; } o[74+y*w+x]=n<5?(byte)0:Near(R/n,G/n,B/n); } Slot(slot,name,o); }
- /// Water nobody has built anything around: an uneven edge, wet sand, stones, and a sky in it.
- static (double r,double g,double b,bool on) Pool(double x,double y){ const double rx=150,ry=66; double a=Math.Atan2(y/ry,x/rx), e=Math.Sqrt(x*x/(rx*rx)+y*y/(ry*ry)); double wob=.80+.07*Math.Sin(a*3+1)+.05*Math.Sin(a*5+2.2)+.04*Math.Sin(a*9), d=e/wob; int X=(int)x+600,Y=(int)(y*2)+600; double rough=Noise(X,Y,3)*18+Noise(X,Y,11)*20-19;
-  if(d>1.16+Noise(X,Y,7)*.10) return (0,0,0,false);
-  bool stone=d>.96&&d<1.15&&Noise(X,Y,9)>.60; if(stone){ double l=118+rough+26*(Noise(X-3,Y-4,9)-Noise(X+3,Y+4,9))*3; return (l,l*.95,l*.84,true); }
-  if(d>1){ double l=84+rough*.8-(1.16-d)*110; return (l*1.02,l*.84,l*.60,true); }   // wet sand
-  double wave=Noise((int)(x*.5)+500,(int)(y*2.2)+500,9), glint=Math.Sin(x*.04+y*.2+wave*5)*.5+.5, deep=Math.Min(1,(1-d)*2.4), s=wave*14+(glint>.92?44:glint>.83?16:0); return (74-34*deep+s*.8,104-14*deep+s,92+14*deep+s,true); }
  /// The kerb of a well, and what is in the middle: cement, or black water a long way down.
  static (double r,double g,double b,bool on) Kerb(double x,double y,bool open){ const double rx=44,ry=20,lip=10,high=15; int X=(int)x+300,Y=(int)y+300; double rough=Noise(X,Y,2)*12+Noise(X,Y,6)*18-15,k=(rx-lip)/rx,a=Math.Atan2(y/ry,x/rx),joint=(a+Math.PI)/(2*Math.PI)*14,near=Math.Abs(joint-Math.Round(joint)); bool In(double px,double py,double s)=>px*px/(rx*rx*s*s)+py*py/(ry*ry*s*s)<=1;
   if(In(x,y,1)&&!In(x,y,k)){ double l=138+rough+18*Math.Cos(a+.9)-(near<.035?48:0); return (l,l*.93,l*.80,true); }
@@ -42,7 +36,8 @@ static partial class Drawn{
   double fx=x*.62*8,fy=(y+2)*.62*8; if(Math.Abs(x)<26&&Math.Abs(y+2)<13){ var f=Basin(fx,fy,0); if(f.on) return f; }
   if(Math.Abs(u)<S&&Math.Abs(v)<S){ bool wall=Math.Abs(u)>S-3||Math.Abs(v)>S-3; return wall?C(104,74,56):C(142,120,88); }
   double d=0; while(d<26&&!(Math.Abs(u-d)<S&&Math.Abs(v-d)<S)) d++; if(d<26){ bool side=u-d>S-3||v-d>S-3; double w=d<5?70:0; if(d<5) return C(w+18,w-8,w-28); bool leg=Math.Abs(x)>66||Math.Abs(x)<5; return leg&&side?C(52,40,30):(0,0,0,false); } return (0,0,0,false); }
- static void Waters(){ Works(); Motel(); Watch(); Flat(Model,"wa4",82,42,26,Table); Flat(Spring,"bike4",150,66,0,Pool); Flat(Sealed,"bike5",44,20,15,(x,y)=>Kerb(x,y,false)); Flat(Opened,"wa1",44,20,15,(x,y)=>Kerb(x,y,true));
+ static void Waters(){ Works(); Motel(); Watch(); Flat(Model,"wa4",82,42,26,Table); Slot(Spring,"bike4",System.IO.File.ReadAllBytes(Paths.Full("art/depot/source.frm")));   // tools/eaux.py
+  Flat(Sealed,"bike5",44,20,15,(x,y)=>Kerb(x,y,false)); Flat(Opened,"wa1",44,20,15,(x,y)=>Kerb(x,y,true));
   foreach(var (slot,name,file,dir) in new[]{(Carrion,"wa2","mabromra",2),(Driver,"wa3","nmbrlpra",3)}){ var d=T.Vfs.ReadFile("art/critters/"+file+".frm"); if(d==null) throw new Exception(file); Slot(slot,name,One(d,dir,(c,x,y)=>slot==Carrion?Near(r[c]*.72+14,g[c]*.72+10,b[c]*.66+6):(byte)c)); } }
  /// The sign of Killian's store. Our own mod wears the place of that picture (582) for the infirmary of the Vault: the real one is read again from the game's archive and gets a place of its own.
  static byte[] killian; static void Own(){ byte[] d=killian; if(System.IO.File.Exists("work/tmp/dwsign.frm")) d=System.IO.File.ReadAllBytes("work/tmp/dwsign.frm"); if(d==null) throw new Exception("dwsign.frm : l'enseigne de Killian"); Slot(Darkwaters,"slide2se",d); Greeting(); }
