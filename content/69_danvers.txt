@@ -2,8 +2,8 @@
 ! Un Ranger de la RNC : un long manteau, une armure noire, un masque à gaz aux verres rouges. Il porte un Marteau-piqueur en travers de la poitrine et, dans le dos, quelque chose de long, roulé dans une couverture. | An NCR Ranger: a long coat, black armor, a gas mask with red lenses. He carries a Jackhammer across his chest and, on his back, something long, rolled up in a blanket.
 * ravin {&DANVER=2}
 * adieu {&DANVER=1; &SOIF>=1}
-* station {&DANVER=1; &ALERTD=1}
-* apres {&DANVER=1; x(&CAMPBA == 1 or &CAMPBA == 3)}
+* station {&DANVER=1; &ALERTD=1; x(cur_map_index == $M_PO)}
+* apres {&DANVER=1; x((&CAMPBA == 1 or &CAMPBA == 3) and cur_map_index == $M_CK)}
 * attend {&DANVER=0}
 * retour {met}
 * accueil

@@ -248,6 +248,7 @@ def melt(im,seed):   # three years of rain on soap: the joints close, the corner
             if b[x,y][3]<200: continue
             k=max(0,(m(x+40,y+9)-.44)*1.5)+max(0,(y/h-.55))*.42; b[x,y]=mix(b[x,y][:3],(96,80,58),min(.5,k))+(255,)
     return o
+q=board(['WATER','OFFICE'],10,(206,214,220),(44,74,104),(150,160,166),random.Random(1886),5,age=.32,rust=(118,58,26)); save('f1873',lean(q,LEFT,.8),dx=-24,dy=-88)   # pose trois rangees plus bas que sa place a l'ecran : sinon les pans du mur d'adobe, que le moteur dessine apres, le recouvrent. Le Bureau des eaux de Depotville (Fabien), a cote de sa porte
 save(360,grime(melt(soap(),360),360,None,.36))
 if len(sys.argv)>2:
     im=Image.new('RGB',(900,420),(96,80,64)); x=y=8; m=0

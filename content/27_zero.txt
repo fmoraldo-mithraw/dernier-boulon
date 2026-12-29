@@ -3,8 +3,12 @@
 * union {$VIS=3}
 * calme {$VIS=4}
 * fini {$SEPA>=5}
+* chaleur {met; x(&REPZE >= 50 and &CHZOEE == 0)}
 * retour {met}
 * accueil
+= chaleur {&CHZOEE:=1}
+Zoé te prend dans ses bras, puis elle recule d'un pas et te regarde de haut en bas. "Pas une bosse ? Tu passes ici depuis tout ce temps, et pas une seule bosse ? Zéphyrin, viens voir ! Il y a des gens qui savent se baisser !" | Zoé throws her arms around you, then steps back and looks you up and down. "Not one bump? All this time you've been coming here, and not a single bump? Zéphyrin, come look! Some people do know how to duck!"
+- retour {iq 0} J'ai eu de bons professeurs. | I had good teachers.
 = calme {$SEPA=1?6; $SEPA=2?6; $SEPA=3?6}
 Vous n'allez pas me croire : on nous a invités à dîner. Les deux côtés, à la même table ! J'ai lancé une assiette sur Zéphyrin, pour voir, et tout le monde a applaudi. Ca faisait neuf ans qu'on vivait de ce numéro-là, et il ne nous reste plus un seul client. | You're not going to believe me: we got invited to dinner. Both sides, at the same table! I threw a plate at Zéphyrin, just to see, and everybody clapped. We'd been living off that act for nine years, and we haven't got a single customer left.
 - paix {$SEPA=4; c>=200; $SEPA:=5; caps -200; xp 380; karma 10; rep ZE 15} Voilà vos deux cents dollars, ma part est déjà partie. | Here's your two hundred dollars. My share's already gone.

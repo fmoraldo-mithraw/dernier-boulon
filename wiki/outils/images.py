@@ -5,7 +5,7 @@ from PIL import Image,ImageDraw
 R=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..')); W=os.environ.get('TOWN',R+'/bin/Debug/net8.0/town'); OUT=R+'/wiki/images'; os.makedirs(OUT,exist_ok=True)
 CARTES='BOULON2 ABRI47 BONENT VISAVIS PROVID PEAGE RIVETS ZERO PASENC BUNKER NEUFCENT RELAIS AVANT EGLISE STATION FOND1 FOND2 LABO47 KERMES2 METEO9 DEUXPUI FOSSEPA'.split()
 # objets : nom, carte, niveau, x, y, hauteur a entourer (en pixels du jeu)
-OBJETS={'BOANTEN':('METEO9',0,116,82,24),'trappe_interphone':('BOULON2',2,127,67,40),'generatrice':('BOULON2',0,128,80,40),'caisse_piece':('BOULON2',1,119,96,36),'caisse_nino':('BOULON2',0,114,119,14),'presse':('BOULON2',0,116,92,34),'puits_boulon':('BOULON2',0,80,94,20),
+OBJETS={'BOTERRI':('DEPOT1',0,73,114,14),'BOANTEN':('METEO9',0,116,82,24),'trappe_interphone':('BOULON2',2,127,67,40),'generatrice':('BOULON2',0,128,80,40),'caisse_piece':('BOULON2',1,119,96,36),'caisse_nino':('BOULON2',0,114,119,14),'presse':('BOULON2',0,116,92,34),'puits_boulon':('BOULON2',0,80,94,20),
  'console':('ABRI47',2,142,110,46),'ascenseur':('ABRI47',0,95,69,40),'terminal_porte':('ABRI47',0,99,101,30),'armoire_vasseur':('ABRI47',2,102,104,34),
  'coffre_disque':('BONENT',0,127,87,12),'puits_bonne_entente':('BONENT',0,110,117,20),'souche':('STATION',1,103,118,10),'futs':('STATION',0,96,84,16),'sous_station':('STATION',0,117,77,24),'echelle_station':('STATION',0,118,105,30),
  'manne':('PROVID',0,103,88,34),'poteau':('PEAGE',0,79,109,34),'brouette':('RIVETS',0,92,52,14),'pompe_rivets':('RIVETS',0,111,128,24),'pompe_tribut':('BUNKER',0,102,120,20),'porte_bunker':('BUNKER',0,99,95,36),'relique':('BUNKER',2,87,84,24),
@@ -31,7 +31,7 @@ def pose(nom,carte,niv,x,y,art,sens):
     e=shot(nom,carte,niv,x,y,26)
     if e: return e
     f=OUT+'/'+nom+'.jpg'; im=Image.open(f).convert('RGB'); i=i.convert('RGB').resize((int(w*z),int(h*z)),0); im.paste(i,(230-i.width//2,165+6-i.height),m.resize(i.size,0)); im.save(f,quality=85,optimize=True); return None
-CAPTURES={'BOIMPAT':('obst_a/a0',848,250,26),'BOCOMIT':('obst_b/cx',1040,252,26),'sacoche':('obst_b/d1',600,329,8),'coffre_seraphin':('obst_b/e0',662,338,14),'BOSUZON':('kermesse/k2',529,310,26),'BOPIPOO':('kermesse/k6',688,238,26),'BOTABLO':('kermesse/k10',752,382,26),'BOTROMP':('kermesse/k14',911,214,26),'trappe_bonne_entente':('station/trappe',560,292,6)}
+CAPTURES={'terminal_tourelles':('tourelles/to_entree',562,276,38),'BOIMPAT':('obst_a/a0',848,250,26),'BOCOMIT':('obst_b/cx',1040,252,26),'sacoche':('obst_b/d1',600,329,8),'coffre_seraphin':('obst_b/e0',662,338,14),'BOSUZON':('kermesse/k2',529,310,26),'BOPIPOO':('kermesse/k6',688,238,26),'BOTABLO':('kermesse/k10',752,382,26),'BOTROMP':('kermesse/k14',911,214,26),'trappe_bonne_entente':('station/trappe',560,292,6)}
 def capture(nom,f,x,y,haut):
     f=R+'/test/vues/'+f+'.jpg'
     if not os.path.exists(f): return nom+' : pas de capture (jouer la partie '+f.split('/')[-2]+')'

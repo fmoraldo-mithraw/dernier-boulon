@@ -193,7 +193,7 @@ def load():
                     if z not in who.nodes: err(f,n,'pas de noeud '+z)
                 continue
             a,b=rest.find('{'),rest.find('}'); head=rest if a<0 else rest[:a].strip(); body='' if a<0 else rest[a+1:b]; text='' if a<0 else rest[b+1:].strip()
-            if s[0]=='*': who.starts.append((words(f,n,body,True),head,n))
+            if s[0]=='*': who.starts.append((words(f,n,body,True),head.lstrip('! '),n)) if not head.startswith('!') else who.starts.insert(0,(words(f,n,body,True),head.lstrip('! '),n))
             elif s[0]=='=':
                 if head in who.nodes: err(f,n,'deux fois '+head)
                 w=words(f,n,body,False); cur=head; attach=[head]; who.nodes[head]=node(f,n,w); wants=True
@@ -245,7 +245,7 @@ for m in re.finditer(r'd\.(?:N|Line|R|Roll)\("[^"]*","((?:[^"\\]|\\.)*)"',open('
     if m.group(1).replace('\\"','"') not in TR: err('Content.cs',0,'pas d\'anglais : '+m.group(1)[:70])
 # ---- parties au hasard
 OPS={'>=':lambda a,b:a>=b,'<=':lambda a,b:a<=b,'=':lambda a,b:a==b,'!=':lambda a,b:a!=b,'<':lambda a,b:a<b,'>':lambda a,b:a>b}
-MAPS={'M_VI':214,'M_DB':170,'M_AB':171,'M_BE':172,'M_VV':173,'M_PR':174,'M_PE':175,'M_RI':176,'M_ZE':177,'M_PA':178,'M_BK':179,'M_NC':180,'M_RL':181,'M_AV':182,'M_EG':183,'M_ST':184,'M_F1':185,'M_F2':186,'M_FA':185,'M_FB':186,'M_F3':191,'M_FC':191,'M_KE':187,**{'M_X'+c:229+i for i,c in enumerate('ABCDEFG')}}; HERE={61:170,62:171,63:172,64:173,65:174,66:175,67:179,68:180,69:181,70:182,71:183,**{111+i:229+i for i in range(6)}}
+MAPS={'M_VI':214,'M_PO':212,'M_CK':213,'M_DB':170,'M_AB':171,'M_BE':172,'M_VV':173,'M_PR':174,'M_PE':175,'M_RI':176,'M_ZE':177,'M_PA':178,'M_BK':179,'M_NC':180,'M_RL':181,'M_AV':182,'M_EG':183,'M_ST':184,'M_F1':185,'M_F2':186,'M_FA':185,'M_FB':186,'M_F3':191,'M_FC':191,'M_KE':187,**{'M_X'+c:229+i for i,c in enumerate('ABCDEFG')}}; HERE={61:170,62:171,63:172,64:173,65:174,66:175,67:179,68:180,69:181,70:182,71:183,**{111+i:229+i for i in range(6)}}
 def evalx(st,w):
     w=re.sub(r'\$(M_[A-Z0-9]+)',lambda m:str(MAPS[m.group(1)]),w).replace('cur_map_index',str(HERE.get(st['area'],0))).replace('elevation(dude_obj)','0').replace('elevation(self_obj)','0')
     e=re.sub(r'\$(SF[A-Z]+)',lambda m:str(st.get('$'+m.group(1),0)),w[1:]); e=re.sub(r'\$([A-Z]+)',lambda m:str(G[m.group(1)]),e)

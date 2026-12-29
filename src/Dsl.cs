@@ -126,10 +126,10 @@ public static class Dsl {
     string rest=s.Substring(1).Trim(); if(s[0]=='+'){ attach=rest; if(!rest.Contains(',')) node=rest; else if(rest=="retour,suite") node="retour";   // "+ retour" of a file with a "%": the "?" that follow are greetings
      foreach(string z in rest.Split(',')){ if(!d.ids.ContainsKey(z)) throw new Exception("no node "+z); if(who!=null&&who.D==d) added.Add(d.ids[z]); } continue; }
     int open=rest.IndexOf('{'),shut=rest.IndexOf('}'); string head=open<0?rest:rest.Substring(0,open).Trim(), body=open<0?"":rest.Substring(open+1,shut-open-1), text=open<0?"":rest.Substring(shut+1).Trim();
-    if(s[0]=='*') d.Start(head,Read(body,true).If.ToArray());
+    if(s[0]=='*'){ bool first=head.StartsWith("!"); d.Start(first?head.Substring(1).Trim():head,Read(body,true).If.ToArray()); if(first){ var z=d.G.Starts[^1]; d.G.Starts.RemoveAt(d.G.Starts.Count-1); d.G.Starts.Insert(0,z); } }   // "*! node": before the beginnings the code already gave
     else if(s[0]=='='){ if(d.ids.ContainsKey(head)) throw new Exception("twice "+head); node=attach=head; var p=Read(body,false); if(p.If.Count>0) throw new Exception("test in a node"); d.N(head,"",p.Do.ToArray()); wants=true; }
     else if(s[0]=='?') { var p=Read(body,true); d.Line(node,Both(text),p.If.ToArray()); }
-    else if(s[0]=='-'){ var p=Read(body,false); plain.Add((d,head)); d.R(attach,Both(text),To(head),p.All,p.Iq!=int.MinValue?p.Iq:head=="."?0:4); }
+    else if(s[0]=='-'){ if(head=="."&&body.Contains("barter")) throw new Exception("echange sans retour au menu ('- .') : la fenetre reste ouverte et le jeu plante (Rose Darkwater). "+s); var p=Read(body,false); plain.Add((d,head)); d.R(attach,Both(text),To(head),p.All,p.Iq!=int.MinValue?p.Iq:head=="."?0:4); }
     else if(s[0]=='~'){ var h=head.Split(' '); var t=h[0].Split('/'); var p=Read(body,false); if(!Freely.Contains(d.G.ScriptName+"."+t[1])){ p.If.Add(new DialogueCondition{Kind=CondKind.Script,Text="("+"get_sfall_global_int(\""+Lock(d.G.ScriptName,t[1])+"\") != ((game_time / 864000) + 1))"}); failed.Add((d,t[1])); } d.Roll(attach,Both(text),int.Parse(h[1]),int.Parse(h[2]),To(t[0]),To(t[1]),p.All); }
     else throw new Exception("line?"); } catch(Exception e){ throw new Exception(file+":"+line+": "+e.Message+"\n"+s+"\n"+e.StackTrace); } }
    foreach(var x in failed){ var n=x.d.ids[x.id]; bool chosen=plain.Contains(x); n.OnEnter.Add(Run("set_sfall_global(\""+Lock(x.d.G.ScriptName,x.id)+"\", (game_time / 864000) + 1);")); if(!chosen) n.OnEnter.Add(A.Msg(Rolls.Tomorrow)); }

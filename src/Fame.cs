@@ -15,6 +15,7 @@ public static class Fame {
  public static string Guard(string name,string ssl){ string c=Of(name); if(c==null) return ssl; ssl=ssl.Replace("\r","");
   ssl=Into(ssl,"talk_p_proc","   if (("+Get("ban",c)+" == 1)"+(c=="CO"?" and not (("+Dsl.Sg("CHUTE")+" >= 1) and ("+Dsl.Sg("CHUTE")+" <= 7))":"")+") then begin\n      float_msg(self_obj, message_str(NAME, "+Refusal+"), 0);\n      return;\n   end\n   if (("+Get("rep",c)+" <= -25) and (bo_cold == 0)) then begin\n      bo_cold := 1;\n      display_msg(message_str(NAME, "+Cold+"));\n   end\n",false);
   ssl=ssl.Insert(ssl.IndexOf("procedure talk_p_proc begin\n"),"variable bo_cold := 0;\n");
+  ssl=Warm.Hail(name,c,ssl);
   ssl=Into(ssl,"destroy_p_proc","   if (source_obj == dude_obj) then "+Change(c,-Kill)+"\n",true);
   // Dearer for those who are not liked, a little cheaper for a friend of the place.
   return Regex.Replace(ssl,@"gdialog_mod_barter\((\(-\d+\)|\d+)\);",m=>"gdialog_mod_barter("+m.Groups[1].Value+" + (30 * ("+Get("rep",c)+" <= -25)) - (10 * ("+Get("rep",c)+" >= 50)));"); }

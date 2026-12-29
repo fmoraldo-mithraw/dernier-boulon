@@ -3,8 +3,12 @@
 * bouteilles {$PRUD=6}
 * apres {$RAID>=1}
 * cible {$PRUD>=4}
+* chaleur {met; x(&REPPE >= 50 and &CHPRUD == 0)}
 * retour {met}
 * accueil
+= chaleur {&CHPRUD:=1}
+Prudence ouvre son carnet à une page presque vide. "Colonne des dettes : rien. Colonne des plaintes : rien. Je ne sais plus où vous ranger." Elle trace une nouvelle colonne, à la règle, et elle hésite sur le titre. "Disons : à protéger. C'est gratuit. N'en parlez à personne." | Prudence opens her book to a nearly empty page. "Debts: none. Complaints: none. I don't know where to file you anymore." She rules a new column and hesitates over the heading. "Let's say: to be protected. It's free of charge. Don't tell anyone."
+- retour {iq 0} Je ne dirai rien. | I won't say a word.
 = accueil {met; $PRUD=0?1}
 Halte, ceci est une attaque ! Enfin, c'est un péage. Je suis la capitaine Prudence, et voici les Imprévus. Nous faisons du pillage sur commande depuis quatorze ans. Pour vous, ce sera cinquante dollars, et je vous fais un reçu. | Freeze, this is a stickup! Well, it's a toll, really. I'm Captain Prudence, and these are the Contingencies. We've been doing custom raiding for fourteen years. For you that'll be fifty dollars, and I'll write you a receipt.
 - paie {c>=50; caps -50; xp 50} Voilà vos cinquante dollars. | Here's fifty dollars.

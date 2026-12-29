@@ -83,8 +83,12 @@ M'asseoir. Ca fait onze ans que je me demande si mes jambes s'en souviennent. Ap
 ! Une dame de Providence. Elle porte des gants, et un panier avec un seul savon dedans. | A lady from Providence. She wears gloves, and carries a basket with a single bar of soap in it.
 * affaire {$SAVO=3}
 * parti {$SAVO=4}
+* chaleur {met; x(&REPNY >= 50 and &CHCHAR == 0)}
 * retour {met}
 * accueil
+= chaleur {&CHCHAR:=1}
+Dame Charité te serre longuement la main, puis elle la regarde. "Même vos mains sont propres. Je devrais vous en vouloir, et je n'y arrive pas. Dites-moi ce qui vous manque. Il vous manque bien quelque chose ? N'importe quoi ?" | Sister Charity shakes your hand for a long while, then looks at it. "Even your hands are clean. I ought to resent you for it, and I can't. Tell me what you're lacking. You must be lacking something? Anything at all?"
+- retour {iq 0} Je vous dirai si je trouve. | I'll tell you if I think of anything.
 = accueil {met}
 Ah, <un visiteur^une visiteuse> ! Je suis Dame Charité. Vous venez voir les pauvres ? C'est le dimanche, après l'office. Chacune de ces dames donne un savon, nous pleurons un peu, et nous rentrons avant la grosse chaleur. Enfin, nous pleurions. Barnabé, notre meilleur pauvre, s'est mis à se laver. | Ah, a visitor! I'm Sister Charity. Have you come to see the poor? That's on Sunday, after the service. Each of the ladies gives a bar of soap, we cry a little, and we go home before the worst of the heat. Well, we used to cry. Barnabé, our best poor man, has started washing.
 = retour

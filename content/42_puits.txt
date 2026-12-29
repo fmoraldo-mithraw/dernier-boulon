@@ -5,8 +5,12 @@
 * sabot2 {&SEAU=2; x(&SABOT == 1 or &SABOT == 2)}
 * metier {&SEAU=2; &SABOT=3}
 * fini {&SEAU>=2}
+* chaleur {met; x(&REPRI >= 50 and &CHROSA == 0)}
 * retour {met}
 * accueil
+= chaleur {&CHROSA:=1}
+"Garde ton dollar." Rosalie repousse ta main, et tout le monde se retourne, parce qu'on ne l'avait jamais entendue dire ça. "Regardez pas comme ça, vous autres ! C'est pour une personne, et c'est pour aujourd'hui !" | "Keep your dollar." Rosalie pushes your hand away, and everybody turns around, because nobody has ever heard her say that. "What are you all staring at! It's one person, and it's only today!"
+- retour {iq 0} Merci, Rosalie. | Thank you, Rosalie.
 = accueil {met; &SEAU=0?1}
 C'est un dollar le seau. Oui, je sais, c'est de l'eau, mais c'est mon puits : c'est moi qui l'ai trouvé, sous une plaque de tôle. L'eau de l'usine, elle a un goût de boulon. La mienne, elle a un goût de rien du tout. Et de nos jours, une eau qui a un goût de rien, ça se paie. | A dollar a bucket. Yeah, I know, it's water, but it's my well: I'm the one who found it, under a sheet of tin. The factory's water tastes like bolts. Mine tastes like nothing at all. And these days, water that tastes like nothing, that costs money.
 = retour

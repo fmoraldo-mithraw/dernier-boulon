@@ -186,12 +186,12 @@ q('90','Le quatrième bouton','une enveloppe noire, sept jours après la fin du 
  ('**Niveau 5.** Au bout du couloir, derrière la vitre brisée, un seul pupitre est allumé. Reprends « Le dernier. Il porte ton nom. » Une mauvaise réponse blesse et bloque jusqu\'au lendemain.',['pupitre']),
  ('**Niveau 6.** Lis le terminal de la salle de pause : il donne le nom de l\'absent. Va ensuite dans la salle vitrée et vote au nom de Paul Vernier : « Contre. » On peut aussi se battre.',['terminal_pause','BOSERVI']),
  ('**Niveau 7.** Le faux Basile a la clé à la ceinture. Parle-lui, et choisis « [Ne pas répondre.] » Si tu réponds, tout l\'étage attaque.',['BOFIGBA']),
- ('**Niveau 8.** Dans la salle de lecture, le Directeur. Arrête d\'abord les trois pompes, sinon il se soigne. Il y a une façon de le vaincre avec des mots : pose-lui la question que personne ne lui a jamais posée.',['BODESTI','pompes']),
+ ('**Niveau 8.** Dans la salle de lecture, le Directeur. Arrête d\'abord les trois pompes, sinon il se soigne. Quatre tourelles se lèvent avec lui : le terminal contre le mur, juste avant son bureau, les arrête ou les retourne contre lui (Sciences, ou la signature de l\'archiviste). Il y a une façon de le vaincre avec des mots : pose-lui la question que personne ne lui a jamais posée.',['BODESTI','pompes','terminal_tourelles']),
  ('Assieds-toi devant l\'écran, derrière lui, et choisis le sort des quatre villages. « [Demander à l\'écran quels villages te croiraient.] » t\'aide à décider.',['valves'])],
  [('**Le micro** : chaque village se sauve s\'il t\'aime assez','réputation 15 à Dernier Boulon, 5 à Bonne-Entente, 5 chez les Pairs et chez les Impairs, 10 à Providence ; 3750 XP'),
   ('**T\'asseoir** : les quatre sont sauvés','« Comment allez-vous ? » : karma +30 ; « Continuez. » : 2000 $, karma -40 ; 3000 XP'),
   ('**Appeler celui qui tient l\'abri**','les quatre sont sauvés ; impossible après le Protocole 9 ; 2630 XP'),
-  ('**Sacrifier un village**','les trois autres vivent ; karma -20 à -50 ; 2250 XP')],'À chaque refus de la cabine, tu peux forcer son panneau en Réparation ou en Science. C\'est difficile.')
+  ('**Sacrifier un village**','les trois autres vivent ; karma -20 à -50 ; 2250 XP')],'À chaque refus de la cabine, tu peux forcer son panneau en Réparation ou en Science. C\'est difficile. Chaque village épargné gagne 60 de réputation, sauf avec « Continuez. » : à partir de 50, on t\'y accueille à bras ouverts.')
 q('447','Classeur 9','un robot (devient un compagnon)',[
  ('Il est au niveau 5. Sa chenille est coincée dans un tiroir. Dégage-la (Réparation, plus facile avec des outils) ou relance son programme (Science).',['BOCLASS']),
  ('Propose-lui de partir : il attend sa relève. Auguste peut signer l\'ordre : « Sous cet abri, un robot attend qu\'un archiviste signe sa relève. »',['BOAUGUS']),
@@ -525,6 +525,14 @@ q('252','L\'eau brune','Walt Briggs, à la porte de la ville',[
   ('Ne rien faire : « [S\'écarter.] »','Ott est pendu, karma -60'),
   ('Le verdict, chez la maire','1200 XP, karma +10')],
  'Dans la Station, tu peux aussi couper la pompe (Réparation, ou 7 en Force) : la fontaine s\'arrête, et moins de gens boivent. 400 XP, karma +10.')
+q('sherif','Les affaires du shérif','Le shérif Amos Lars, au tribunal de Dépôtville',[
+ ('Son bureau est dans l\'aile de brique du tribunal, sur la place. « Vous auriez du travail pour quelqu\'un comme moi ? » Il a trois affaires, dans l\'ordre que tu veux.',['BOSHERI']),
+ ('**Le fusil de Killian.** Parle au vagabond, dans la cellule d\'à côté, puis à Rose Darkwater. « [Regarder le mur.] » t\'aide à comprendre qui ment. Ensuite, dis la vérité au shérif, ou rachète le fusil à Elias Corrigan (six cents dollars, moins en Troc, rien en Vol) et rends-le à Rose.',['BOPRISO']),
+ ('**Ce qui creuse sous l\'enceinte.** Le terrier est à l\'intérieur du mur, derrière l\'hôpital, entre deux épaves. Bouche-le (Réparation), fais sortir les bêtes et bats-toi, ou « [S\'allonger et écouter.] » (Perception 6) pour trouver une autre idée.',['BOTERRI']),
+ ('**Onze dollars.** Josef Adler est barricadé chez lui, au bout du quartier de Killian. Demande-lui d\'abord ce que sont ces onze dollars, puis parle à la docteure Abbott et à Samuel Ott. Payer à sa place ne l\'arrange pas du tout.',['BOADLER'])],
+ [('Le fusil est rendu, ou la vérité est dite','100 $, 700 à 900 XP, karma +10 ou +15'),('Accuser le vagabond','50 $, karma -25'),('Le mur est sauvé','150 $ ; les bêtes laissées en vie valent un karma de +10'),('Adler pose son fusil','100 $, jusqu\'à 900 XP, karma +20')],
+ 'Ces affaires n\'ont pas de ligne au Pip-Boy : le shérif garde tout dans son registre. « Où en sont mes affaires ? »')
+
 page('eau-claire','Une autre eau','Le réservoir est perdu pour deux cents ans, et la ville tient sur les tonneaux des convois. Le filet d\'eau claire vient de quelque part.',2)
 q('253','La ligne du géomètre','Samuel Ott, au Bureau des eaux',[
  ('Dis à Ott : « De l\'eau claire. Elle sort de la roche, sous votre réservoir. » Il cherche où la même eau ressort ailleurs. Il lui faut **deux points**, dans l\'ordre que tu veux ; les étapes suivantes sont au choix.',['BOOTTSA']),

@@ -39,7 +39,7 @@ static class Junktown{
  // ---- the gate
  static Town Gate(){ var t=Read(0); Raze(t,76,12,109,42); Raze(t,154,40,188,94); Raze(t,28,110,34,116);   // houses that the edge of the map of Fallout 1 cut in two
   Gone(t,70,100,95,122,Junk);
-  Board=t.S(1259,102,143); Board.Fid=2<<24|Drawn.Welcome; Many(t,true,(1657,113,136)); Many(t,false,(1658,116,131)); t.S(332,91,76,0,false);
+  Board=t.S(1259,102,143); Board.Fid=2<<24|Drawn.Welcome; Many(t,true,(1657,113,136)); Many(t,false,(1658,116,131)); t.S(406,91,75,0,false);   // in the hole, as in Broken Hills (Fabien: "la porte de l'hopital n'est pas au bon endroit")
   return t; }
 
  // ---- the square of the Republic, on the ashes of the casino

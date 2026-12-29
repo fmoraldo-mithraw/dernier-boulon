@@ -10,6 +10,7 @@ Junktown lies to the south, between Vault 13 and Vault 15. This part starts in t
 
 - [The camp in the hills](#the-camp-in-the-hills)
 - [Brown water](#brown-water)
+- [The sheriff's cases](#the-sheriffs-cases)
 
 ## The camp in the hills
 
@@ -63,5 +64,29 @@ Junktown lies to the south, between Vault 13 and Vault 15. This part starts in t
 | The verdict, at the mayor's | 1200 XP, karma +10 |
 
 💡 At the Station you can also shut down the pump (Repair, or 7 Strength): the fountain stops, and fewer people drink. 400 XP, karma +10.
+
+[Back to top](#junktown)
+
+## The sheriff's cases
+
+> **
+
+**Who gives it:** Sheriff Amos Lars, at the Junktown courthouse.
+
+<table>
+<tr><td width="250" valign="top"><img src="../images/BOSHERI.jpg" width="230" alt="Sheriff Amos Lars"><br><sub>Sheriff Amos Lars</sub><br></td><td valign="top"><b>1.</b> His office is in the brick wing of the courthouse, on the square. “Would you have any work for somebody like me?” He has three cases, in any order you like.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOPRISO.jpg" width="230" alt="Eli Novak, drifter"><br><sub>Eli Novak, drifter</sub><br></td><td valign="top"><b>2.</b> <b>Killian's rifle.</b> Talk to the drifter in the cell next door, then to Rose Darkwater. “[Look at the wall.]” helps you work out who's lying. Then tell the sheriff the truth, or buy the rifle back from Elias Corrigan (six hundred dollars, less with Barter, nothing with Steal) and return it to Rose.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOTERRI.jpg" width="230" alt="Burrow"><br><sub>Burrow</sub><br></td><td valign="top"><b>3.</b> <b>What's digging under the wall.</b> The burrow is inside the wall, behind the hospital, between two wrecks. Block it (Repair), bring the animals out and fight, or “[Lie down and listen.]” (Perception 6) to find another idea.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOADLER.jpg" width="230" alt="Josef Adler"><br><sub>Josef Adler</sub><br></td><td valign="top"><b>4.</b> <b>Eleven dollars.</b> Josef Adler has barricaded himself in at the end of Killian's quarter. Ask him first what the eleven dollars are for, then talk to Doctor Abbott and Samuel Ott. Paying for him doesn't help at all.</td></tr>
+</table>
+
+| How to finish | What you get |
+|---|---|
+| The rifle is returned, or the truth is told | $100, 700 to 900 XP, karma +10 or +15 |
+| Accusing the drifter | $50, karma -25 |
+| The wall is saved | $150; leaving the animals alive is worth +10 karma |
+| Adler puts down his rifle | $100, up to 900 XP, karma +20 |
+
+💡 These cases have no line in the Pip-Boy: the sheriff keeps it all in his ledger. “Where do my cases stand?”
 
 [Back to top](#junktown)

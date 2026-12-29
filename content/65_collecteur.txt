@@ -120,17 +120,17 @@ L'eau redescend. Tu comptes jusqu'à deux cents, et tu rouvres. En dessous, on a
 * accueil
 = accueil
 Quatre molettes. La porte est froide, sauf à un endroit, près de la charnière. | Four dials. The door is cold, except in one spot, near the hinge.
-- ouvreh {&TESSAV>=1; x(get_pc_stat(1) >= 12)} [Composer le code de Tessa.] | [Dial in Tessa's code.]
-- ouvreb {&TESSAV>=1; x(get_pc_stat(1) < 12)} [Composer le code de Tessa.] | [Dial in Tessa's code.]
-~ ouvreh/ouvre_non 11 -25 {&TESSAV=0; x(get_pc_stat(1) >= 12)} [Désarmer ce qui chauffe, puis ouvrir.] | [Disarm whatever's warm, then open it.]
-~ ouvreb/ouvre_non 11 -25 {&TESSAV=0; x(get_pc_stat(1) < 12)} [Désarmer ce qui chauffe, puis ouvrir.] | [Disarm whatever's warm, then open it.]
+- ouvreh {x((&CODTES == 1 or &TESSAV == 2) and get_pc_stat(1) >= 12)} [Composer le code de Tessa.] | [Dial in Tessa's code.]
+- ouvreb {x((&CODTES == 1 or &TESSAV == 2) and get_pc_stat(1) < 12)} [Composer le code de Tessa.] | [Dial in Tessa's code.]
+~ ouvreh/ouvre_non 11 -25 {x(&CODTES == 0 and &TESSAV != 2 and get_pc_stat(1) >= 12)} [Désarmer ce qui chauffe, puis ouvrir.] | [Disarm whatever's warm, then open it.]
+~ ouvreb/ouvre_non 11 -25 {x(&CODTES == 0 and &TESSAV != 2 and get_pc_stat(1) < 12)} [Désarmer ce qui chauffe, puis ouvrir.] | [Disarm whatever's warm, then open it.]
 - . {} [Laisser le casier.] | [Leave the locker.]
 = ouvreh {&CASCOL:=1; give 24 1; give 38 3; give 144 2; xp 350}
 Ce n'était pas une blague : il y a une grenade, attachée à la charnière par un fil. Elle ne servira plus. Derrière elle, l'arme de service du chef d'équipe, graissée et emballée en octobre 2077, avec trois recharges, et deux grosses seringues. | It wasn't a joke: there's a grenade, wired to the hinge. It won't be needed anymore. Behind it is the shift supervisor's sidearm, greased and wrapped up in October of 2077, with three spare cells and two big syringes.
-- . {} [Tout prendre.] | [Take everything.]
+- . {msg Le casier à tête de mort est ouvert. Il n'y a plus qu'à se servir.^The locker with the skull is open. All that's left is to help yourself.} [Ouvrir la porte en grand.] | [Swing the door open.]
 = ouvreb {&CASCOL:=1; give 379 1; give 16 1; give 38 2; give 40 3; xp 350}
 Ce n'était pas une blague : il y a une grenade, attachée à la charnière par un fil. Elle ne servira plus. Derrière elle, une bonne veste de cuir renforcée, le pistolet laser du chef d'équipe, deux recharges et trois stimpaks. | It wasn't a joke: there's a grenade, wired to the hinge. It won't be needed anymore. Behind it are a good reinforced leather jacket, the shift supervisor's laser pistol, two spare cells and three stimpaks.
-- . {} [Tout prendre.] | [Take everything.]
+- . {msg Le casier à tête de mort est ouvert. Il n'y a plus qu'à se servir.^The locker with the skull is open. All that's left is to help yourself.} [Ouvrir la porte en grand.] | [Swing the door open.]
 = ouvre_non {hurt 35}
 Ce n'était pas une blague. Tu as eu le temps de te tourner, et c'est ton dos qui a tout pris. La porte, elle, n'a pas bougé. | It wasn't a joke. You had time to turn around, and your back took all of it. The door hasn't budged.
 - . {} [Te relever.] | [Get up.]
@@ -163,8 +163,8 @@ Ott nous a choisis, parce qu'on ne pose pas de questions. Ivo a été piqué dan
 = khans
 Je les ai entendus. J'ai cru que c'était Ott, et j'ai failli ouvrir. Ils couraient, ils toussaient, et il y en a un qui priait. Ils ont levé la grille, et ils sont descendus quand il restait encore un peu de place au-dessus de l'eau. Ensuite, elle a monté derrière eux. | I heard them. I thought it was Ott, and I nearly opened up. They were running, they were coughing, and one of them was praying. They lifted the grating and went down while there was still some room above the water. Then it rose behind them.
 - retour {iq 0} Ils sont donc coincés en bas. | So they're trapped down there.
-= vannes
-Il y a trois volants, et une grille au milieu de la salle. En dessous, c'est plein d'eau. Il faut vider, remplir, et pousser. Vider, remplir, pousser. Je me le répète depuis six jours. Le casier à tête de mort, à côté, c'est 1-0-2-3. Si vous allez en bas, prenez ce qu'il y a dedans. | There are three wheels, and a grating in the middle of the hall. It's full of water underneath. You have to empty, fill, and push. Empty, fill, push. I've been saying it to myself for six days. The locker with the skull on it, next door, is 1-0-2-3. If you're going down, take what's in it.
+= vannes {&CODTES:=1}
+Il y a trois volants, et une grille au milieu de la salle. En dessous, c'est plein d'eau. Il faut vider, remplir, et pousser. Vider, remplir, pousser. Je me le répète depuis six jours. Dans la chambre d'à côté, il y a trois casiers. Celui de gauche, avec la tête de mort, c'est 1-0-2-3 : c'était l'arme du chef d'équipe. Si vous allez en bas, prenez-la. | There are three wheels, and a grating in the middle of the hall. It's full of water underneath. You have to empty, fill, and push. Empty, fill, push. I've been saying it to myself for six days. There are three lockers in the bedroom next door. The one on the left, with the skull on it, is 1-0-2-3: it was the supervisor's gun. If you're going down, take it.
 - retour {iq 0} J'ai une autre question. | I have another question.
 - . {} J'y vais. | I'm going.
 = machines
@@ -173,11 +173,15 @@ Le pupitre, là. Il demande une carte de service. J'en avais trouvé une, et je 
 - retour {iq 0} J'ai une autre question. | I have another question.
 - . {} Je m'en occupe. | I'll take care of it.
 = libre {&TESSAV:=2; xp 600; karma 15; fade}
-Elle passe la porte la première, en rasant le mur. Au pied de l'échelle, elle se retourne. "L'eau, ce matin, elle n'avait pas la même odeur", dit-elle. "J'en ai bu quand même, au tuyau. Il y en a un, tout au fond, qui n'a jamais le même goût que les autres. C'est celui-là que j'ai choisi." Puis elle monte, et elle ne s'arrête plus. | She goes through the door first, keeping close to the wall. At the foot of the ladder she turns around. "The water smelled different this morning," she says. "I drank some anyway, from a pipe. There's one, way down at the bottom, that never tastes like the others. That's the one I picked." Then she climbs, and doesn't stop.
+Elle passe la porte la première, en rasant le mur. Au pied de l'échelle, elle se retourne. "L'eau, ce matin, elle n'avait pas la même odeur", dit-elle. "J'en ai bu quand même. Elle montait de l'étage du dessous, par une fente, derrière la salle du réservoir. Celle-là n'a jamais le même goût que les autres. Elle vient d'ailleurs, et si vous descendez, allez la goûter." Puis elle monte, et elle ne s'arrête plus. | She goes through the door first, keeping close to the wall. At the foot of the ladder she turns around. "The water smelled different this morning," she says. "I drank some anyway. It was coming up from the floor below, from a crack behind the reservoir room. That one never tastes like the others. It comes from somewhere else, and if you go down there, go and taste it." Then she climbs, and doesn't stop.
 - . {} [L'écouter monter.] | [Listen to her climb.]
 = ville
 J'ai repris le travail. Ott voulait que je dorme, mais quand je dors, je compte onze minutes. Elle tient sa clé par le bon bout. "Merci. Je le dirai à qui voudra, et même aux autres." | I've gone back to work. Ott wanted me to sleep, but when I sleep, I count eleven minutes. She's holding her wrench by the right end. "Thank you. I'll tell anybody who wants to hear it, and even the ones who don't."
+- tuyau {&FILCLA=0; x(&SOIF >= 1 and &SOIF <= 2)} Vous disiez qu'une des eaux avait un autre goût. Où est-elle ? | You said one of the waters tasted different. Where is it?
 - . {} Prenez soin de vous, Tessa. | Take care of yourself, Tessa.
+= tuyau
+A l'étage du dessous. Vous prenez la grille, à côté de la turbine, et vous arrivez au réservoir. Dans la salle du bassin, il y a une porte, au milieu du mur du bas. Derrière, tout au bout à droite, l'eau sort de la roche, au ras du sol. Elle est claire, celle-là. Je n'ai jamais su d'où elle venait. | On the floor below. You take the grating, next to the turbine, and you come out at the reservoir. In the room with the tank there's a door in the middle of the bottom wall. Behind it, all the way to the right, water comes out of the rock, level with the floor. That one's clear. I never found out where it came from.
+- . {} J'y vais. | I'm on my way.
 
 @ BOORHAN | Orhan, sous la Station | Orhan, under the Station | Debout ! | On your feet! | none | Orhan | Orhan
 ! Un Khan trempé jusqu'à la taille, un foulard noué sur la bouche. Ses mains sont brûlées, comme s'il avait lavé quelque chose de brûlant. | A Khan soaked to the waist, with a scarf tied over his mouth. His hands are burned, as if he'd been washing something hot.

@@ -4,8 +4,12 @@
 * tombe {&RELAIS=7}
 * tombe {&RELAIS>=10}
 * attaque {&EMBUS>=1; &EMBUS<4; &RELAIS=2}
+* chaleur {met; x(&REPTR >= 50 and &CHONES == 0)}
 * retour {met}
 * accueil
+= chaleur {&CHONES:=1}
+"MERCI, LA CONFRERIE !" crie Onésime vers la première tourelle. Puis il baisse la voix, et il a les yeux qui brillent. "Et merci à toi. Je le dis tout bas, mais je le pense plus fort que l'autre." | "THANK YOU, BROTHERHOOD!" Onésime shouts at the nearest turret. Then he lowers his voice, and his eyes are shining. "And thank you. I'm saying it quietly, but I mean it louder than the other one."
+- retour {iq 0} J'avais entendu la différence. | I could hear the difference.
 = accueil {met}
 "QUELLE CHANCE NOUS AVONS D'ETRE PROTEGES !" Puis il ajoute, sans bouger les lèvres : "Bienvenue au Tribut. La Confrérie habite en dessous, et elle nous défend. En trente ans, ses tourelles ont tiré une fois, sur notre âne. En échange, on lui doit une brahmine par mois, dix geckos, et le sourire. Le sourire, c'est le plus dur. Ca donne des crampes." | "HOW LUCKY WE ARE TO BE PROTECTED!" Then he adds, without moving his lips: "Welcome to Tribute. The Brotherhood lives underneath, and it defends us. In thirty years its turrets have fired once, at our donkey. In return we owe them a brahmin a month, ten geckos, and the smile. The smile's the hardest part. It gives you cramps."
 = attaque {embuscade}

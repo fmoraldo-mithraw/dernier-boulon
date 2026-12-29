@@ -1,8 +1,12 @@
 @ BOFELIC | Dame Félicité, de Providence | Sister Felicity, of Providence | Vous frappez le mérite en personne ! | You are striking merit itself! | town | Dame Félicité | Sister Felicity
 ! Une femme en robe impeccable. Elle te regarde comme on regarde une tache. | A woman in a spotless dress. She looks at you the way people look at a stain.
 * coupe {x((global_var($MANNE) >= 3 and ((game_time / 864000) - global_var($MANNEJ)) >= 2) or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)}
+* chaleur {met; x(&REPPR >= 50 and &CHFELI == 0)}
 * retour {met}
 * accueil
+= chaleur {&CHFELI:=1}
+Dame Félicité ouvre son grand cahier, tourne beaucoup de pages, et le referme sans rien écrire. "J'ai cherché ce que vous n'aviez pas mérité. Je n'ai rien trouvé. C'est très contrariant, vous savez, et j'en suis ravie." | Sister Felicity opens her big book, turns a great many pages, and closes it without writing a thing. "I was looking for something you hadn't earned. I couldn't find anything. It's most vexing, you know, and I'm delighted."
+- retour {iq 0} Cherchez encore, on ne sait jamais. | Keep looking, you never know.
 = accueil {met}
 Soyez <le bienvenu^la bienvenue> à Providence. Je suis Dame Félicité. N'ayez pas honte de vos bottes : on voit que vous avez beaucoup marché, et c'est très courageux. Nous, nous marchons peu. Les choses viennent d'elles-mêmes à ceux qui les méritent, et beaucoup moins vite à ceux qui leur courent après. Vous devez courir énormément. | Welcome to Providence. I am Sister Felicity. Don't be ashamed of your boots: one can see that you've walked a great deal, and it's very brave. We walk very little ourselves. Things come of their own accord to those who deserve them, and a good deal slower to those who run after them. You must run an enormous amount.
 = retour

@@ -36,7 +36,7 @@ static partial class Drawn{
   double fx=x*.62*8,fy=(y+2)*.62*8; if(Math.Abs(x)<26&&Math.Abs(y+2)<13){ var f=Basin(fx,fy,0); if(f.on) return f; }
   if(Math.Abs(u)<S&&Math.Abs(v)<S){ bool wall=Math.Abs(u)>S-3||Math.Abs(v)>S-3; return wall?C(104,74,56):C(142,120,88); }
   double d=0; while(d<26&&!(Math.Abs(u-d)<S&&Math.Abs(v-d)<S)) d++; if(d<26){ bool side=u-d>S-3||v-d>S-3; double w=d<5?70:0; if(d<5) return C(w+18,w-8,w-28); bool leg=Math.Abs(x)>66||Math.Abs(x)<5; return leg&&side?C(52,40,30):(0,0,0,false); } return (0,0,0,false); }
- static void Waters(){ Works(); Motel(); Watch(); Flat(Model,"wa4",82,42,26,Table); Slot(Spring,"bike4",System.IO.File.ReadAllBytes(Paths.Full("art/depot/source.frm")));   // tools/eaux.py
+ static void Waters(){ Works(); Town_(); Motel(); Watch(); Flat(Model,"wa4",82,42,26,Table); Slot(Spring,"bike4",System.IO.File.ReadAllBytes(Paths.Full("art/depot/source.frm")));   // tools/eaux.py
   Flat(Sealed,"bike5",44,20,15,(x,y)=>Kerb(x,y,false)); Flat(Opened,"wa1",44,20,15,(x,y)=>Kerb(x,y,true));
   foreach(var (slot,name,file,dir) in new[]{(Carrion,"wa2","mabromra",2),(Driver,"wa3","nmbrlpra",3)}){ var d=T.Vfs.ReadFile("art/critters/"+file+".frm"); if(d==null) throw new Exception(file); Slot(slot,name,One(d,dir,(c,x,y)=>slot==Carrion?Near(r[c]*.72+14,g[c]*.72+10,b[c]*.66+6):(byte)c)); } }
  /// The sign of Killian's store. Our own mod wears the place of that picture (582) for the infirmary of the Vault: the real one is read again from the game's archive and gets a place of its own.

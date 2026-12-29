@@ -144,7 +144,7 @@ def main():
     for base,place,LT,lar in ARMURES:
         l=[f for f in os.listdir(D) if f.startswith(base)]
         if base in('hapowr','hanpwr'): eu={f[6:8] for f in l}; l+=[f for f in os.listdir(D) if f.startswith('mamtnt') and f[6:8] not in eu]   # ce que l'armure n'a pas, le jeu le prend a cette autre silhouette
-        l=[f for f in l if f[6] in 'ac' or f[6:8] in ('ba','bb','ra','rb') or (f[6] in 'defghijklm' and f[7] in 'abcd')]   # hors du combat seulement : au combat elle reprend le dessin du jeu (src/Wear.cs)
+        l=[f for f in l if f[6:8]!='at']   # tout, attaques et chutes comprises : elle garde ce dessin au combat (Fabien : les bras en l'air aussi quand elle court en se battant)
         for f in l: shutil.copyfile(D+'/'+f,sortie+'/'+place+f[6:]); n+=1
         ecrire(base,monter(base,LT,lar)[0],sortie+'/'+place+'at.frm')
     print('bras leves : %d armures, %d fichiers'%(len(ARMURES),n))

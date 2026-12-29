@@ -3,6 +3,10 @@
 - pompiste {&SABOT=2} Est-ce que le village paierait quelqu'un pour entretenir les pompes ? | Would the village pay somebody to look after the pumps?
 + accueil,retour
 %
+*! chaleur {met; x(&REPDB >= 50 and &CHBASI == 0)}
+= chaleur {&CHBASI:=1}
+Basile se lève, il s'essuie les mains sur son pantalon, puis il s'essuie le pantalon. "J'avais préparé un discours. Il était long, y avait même un proverbe. Et là, tu arrives, et je trouve que ça : on est contents. Voilà. On est tous drôlement contents." | Basile gets up, wipes his hands on his trousers, then wipes the trousers. "I had a speech ready. It was a long one, it even had a proverb in it. And here you are, and this is all I can come up with: we're glad. That's it. We're all awfully glad."
+- retour {iq 0} C'est un très bon discours, Basile. | That's a very good speech, Basile.
 = pompiste
 Il se frotte le dos. "La nuit, quand le puits s'arrête, je me couche à côté, pour rassurer les gens. Ca fait onze ans. J'ai jamais su réparer quoi que ce soit, moi. Je ronfle." Il baisse la voix. "Combien elle veut ? C'est que les gens, il faut leur dire pourquoi ils paient quand ça marche." | He rubs his back. "At night, when the well stops, I lie down next to it, to reassure people. Eleven years of that. I never knew how to fix a thing, me. I snore." He lowers his voice. "How much does she want? See, you've got to tell people why they're paying when it works."
 - pompiste_ok {c>=100; caps -100} Voilà cent dollars pour les deux premiers mois. Après, ils auront pris l'habitude. | Here's a hundred dollars for the first two months. After that, they'll be used to it.
@@ -259,6 +263,10 @@ Il la tient par un coin, comme un rat. "Moi aussi, j'en ai eu une. Elle disait s
 - enveloppe {$PROG=14; &ECFINA=1; &FINALE=0; &COLIS=0} J'ai trouvé une enveloppe noire dans ma poche. | I found a black envelope in my pocket.
 +Firmin
 %
+*! chaleur {met; x(&REPDB >= 50 and &CHFIRM == 0)}
+= chaleur {&CHFIRM:=1}
+Firmin sort une boîte de sous le comptoir et souffle sur la poussière. "C'est le bon café. Le vrai, celui d'avant. J'en ai vendu à personne, parce que si j'en vendais, les gens sauraient ce qu'ils boivent d'habitude. Tiens. C'est pour toi, et c'est pas pour revendre." | Firmin takes a tin out from under the counter and blows the dust off. "This is the good coffee. The real stuff, from before. I never sold any, because if I did, people would know what they usually drink. Here. It's for you, and it's not for resale."
+- retour {iq 0} [Le boire avec lui, sans se presser.] | [Drink it with him, taking your time.]
 = abri
 Basile m'a raconté. Des gens enfermés depuis cent soixante ans, qui n'ont jamais rien pu acheter ! Tu te rends compte ? Quarante-trois clients, tous neufs, à deux pas de ma boutique ! Dis-moi, toi qui les as vus... ils chaussent du combien ? | Basile told me. People who've been locked up for a hundred and sixty years, and never got to buy anything! Can you imagine? Forty-three customers, all brand new, two steps from my store! Tell me, you've seen them... what shoe size do they take?
 ? {x(global_var($PROG) == 14 or global_var($PROG) == 19)} Quarante-trois clients à deux pas de ma boutique, et ils sont morts sans m'avoir rien acheté. Ne me regarde pas comme ça. J'avais commandé des chaussettes, moi. | Forty-three customers two steps from my store, and they died without buying a thing from me. Don't look at me like that. I'd ordered socks.

@@ -150,7 +150,8 @@ Les deux bras s'arrêtent en même temps. Dans la salle d'à côté, une des col
 - encore {iq 0} [Ne pas demander lequel.] | [Don't ask which one.]
 = fin
 "Dans ce cas, l'étude est close, et une étude close, on la range. C'est le Protocole 9 : les quatre villages, le même jour, sans odeur. Je n'ai rien contre eux, je ne les ai jamais rencontrés." Il déplie les deux bras, et une arme sort de l'un d'eux. Dans les coins de la pièce, quatre tourelles relèvent leurs canons. "C'est la première décision que je prends depuis la guerre. Vous devriez être <flatté^flattée>." | "In that case the study is closed, and a closed study gets put away. That's Protocol 9: all four villages, on the same day, odorless. I have nothing against them, I've never met them." He unfolds both arms, and a weapon slides out of one of them. In the corners of the room, four turrets raise their barrels. "This is the first decision I've made since the war. You should be flattered."
-? {&TOURDI>=4} "Dans ce cas, l'étude est close, et une étude close, on la range. C'est le Protocole 9 : les quatre villages, le même jour, sans odeur. Je n'ai rien contre eux, je ne les ai jamais rencontrés." Il déplie les deux bras, et une arme sort de l'un d'eux. Il attend quelque chose, qui ne vient pas. Dans les coins, les quatre tourelles restent le nez au sol. "Tiens", dit-il. "C'est la première décision que je prends depuis la guerre. Vous devriez être <flatté^flattée>." | "In that case the study is closed, and a closed study gets put away. That's Protocol 9: all four villages, on the same day, odorless. I have nothing against them, I've never met them." He unfolds both arms, and a weapon slides out of one of them. He waits for something that doesn't come. In the corners, the four turrets keep their noses to the floor. "Well, well," he says. "This is the first decision I've made since the war. You should be flattered."
+? {&TOURET=2} "Dans ce cas, l'étude est close, et une étude close, on la range. C'est le Protocole 9 : les quatre villages, le même jour, sans odeur. Je n'ai rien contre eux, je ne les ai jamais rencontrés." Il déplie les deux bras, et une arme sort de l'un d'eux. Dans les coins, les tourelles relèvent leurs canons, et c'est lui qu'elles visent. Le bocal pivote de l'une à l'autre. "Tiens", dit-il. "Qui a signé ça ?" Il se reprend aussitôt. "C'est la première décision que je prends depuis la guerre. Vous devriez être <flatté^flattée>." | "In that case the study is closed, and a closed study gets put away. That's Protocol 9: all four villages, on the same day, odorless. I have nothing against them, I've never met them." He unfolds both arms, and a weapon slides out of one of them. In the corners, the turrets raise their barrels, and he's the one they're aiming at. The jar swivels from one to the next. "Well, well," he says. "Who signed that?" He recovers at once. "This is the first decision I've made since the war. You should be flattered."
+? {x(&TOURDI >= 4 or &TOURET == 1)} "Dans ce cas, l'étude est close, et une étude close, on la range. C'est le Protocole 9 : les quatre villages, le même jour, sans odeur. Je n'ai rien contre eux, je ne les ai jamais rencontrés." Il déplie les deux bras, et une arme sort de l'un d'eux. Il attend quelque chose, qui ne vient pas. Dans les coins, les quatre tourelles restent le nez au sol. "Tiens", dit-il. "C'est la première décision que je prends depuis la guerre. Vous devriez être <flatté^flattée>." | "In that case the study is closed, and a closed study gets put away. That's Protocol 9: all four villages, on the same day, odorless. I have nothing against them, I've never met them." He unfolds both arms, and a weapon slides out of one of them. He waits for something that doesn't come. In the corners, the four turrets keep their noses to the floor. "Well, well," he says. "This is the first decision I've made since the war. You should be flattered."
 - . {m6:=1} [Te battre.] | [Fight.]
 - encore {iq 0} Attendez. J'ai encore des questions. | Wait. I have more questions.
 
@@ -317,7 +318,7 @@ L'écran est noir. La chaise est vide, ou c'est la lumière. | The screen is bla
 "FISSUREE DEPUIS LE 1ER MARS 2096. DEBIT : UN VERRE PAR JOUR. LA MOITIE REMONTE PAR L'EAU DE LA SOUPE. L'AUTRE MOITIE DESCEND AU NIVEAU 8, CHEZ LA DIRECTION, QUI S'EN SERT POUR LE BOCAL." | "CRACKED SINCE MARCH 1, 2096. FLOW: ONE GLASS A DAY. HALF OF IT GOES BACK UP IN THE SOUP WATER. THE OTHER HALF RUNS DOWN TO LEVEL 8, TO MANAGEMENT, WHICH USES IT FOR THE JAR."
 - accueil {iq 0} [Revenir.] | [Go back.]
 = ordre
-"ORDRE DU JOUR. UN : QUI A FELE LA CUVE. DEUX : QUI LA REPARE. TROIS : QUI NETTOIE LE SOL DE LA SALLE DE REUNION, PARCE QUE CA MONTE. RAPPEL : LE VOTE EXIGE LES VINGT-TROIS VOIX DU SERVICE. SI LA MOTION EST REJETEE, LA SEANCE EST LEVEE." | "AGENDA. ONE: WHO CRACKED THE VAT. TWO: WHO WILL FIX IT. THREE: WHO WILL MOP THE FLOOR OF THE MEETING ROOM, BECAUSE IT IS RISING. REMINDER: A VOTE REQUIRES ALL TWENTY-THREE VOICES OF THE DEPARTMENT. IF THE MOTION IS DEFEATED, THE MEETING IS ADJOURNED."
+"ORDRE DU JOUR. UN : QUI A FELE LA CUVE. DEUX : QUI LA REPARE. TROIS : QUI NETTOIE LE SOL DE LA SALLE DE REUNION, PARCE QUE CA MONTE. RAPPEL : ON NE VOTE QUE SI LE SERVICE EST AU COMPLET, SOIT VINGT-TROIS PERSONNES. LA SEANCE NE SE PROLONGE QU'A L'UNANIMITE. UNE SEULE VOIX CONTRE, ET ELLE EST LEVEE." | "AGENDA. ONE: WHO CRACKED THE VAT. TWO: WHO WILL FIX IT. THREE: WHO WILL MOP THE FLOOR OF THE MEETING ROOM, BECAUSE IT IS RISING. REMINDER: NO VOTE UNLESS THE WHOLE DEPARTMENT IS PRESENT, THAT IS, TWENTY-THREE PEOPLE. THE MEETING CAN ONLY BE EXTENDED UNANIMOUSLY. ONE VOTE AGAINST, AND IT IS ADJOURNED."
 - accueil {iq 0} [Revenir.] | [Go back.]
 
 @ BOTERMD | Terminal de la salle de pause | Break room terminal | ERREUR. | ERROR. | none | Terminal de la salle de pause | Break room terminal
@@ -328,7 +329,7 @@ L'écran est noir. La chaise est vide, ou c'est la lumière. | The screen is bla
 - zero {} [Lire la suite.] | [Read on.]
 - . {} [Eteindre l'écran.] | [Turn off the screen.]
 = zero
-"Ils sont toujours en séance. Ils votent pour savoir si on prolonge, et il leur manque une voix : la mienne. Moi, je voterais contre, et ils seraient bien obligés de se lever. Mais je n'entre pas là-dedans. Par la vitre, Georges m'a fait signe qu'il restait une place. Les cafés refroidissent." | "They're still in session. They keep voting on whether to go on, and they're one voice short: mine. I'd vote against, and then they'd have to get up. But I'm not going in there. Through the glass, Georges waved to show me there was still a seat. The coffee's getting cold."
+"Ils sont toujours en séance. Ils veulent voter pour savoir si on prolonge, mais il faut être vingt-trois, et il leur manque une voix : la mienne. Il suffirait que je vote contre, et ils seraient bien obligés de se lever. Mais je n'entre pas là-dedans. Par la vitre, Georges m'a fait signe qu'il restait une place. Les cafés refroidissent." | "They're still in session. They want to vote on whether to go on, but it takes twenty-three, and they're one voice short: mine. All I'd have to do is vote against, and then they'd have to get up. But I'm not going in there. Through the glass, Georges waved to show me there was still a seat. The coffee's getting cold."
 - accueil {iq 0} [Revenir.] | [Go back.]
 - . {iq 0} [Eteindre l'écran.] | [Turn off the screen.]
 
@@ -339,55 +340,78 @@ L'écran est noir. La chaise est vide, ou c'est la lumière. | The screen is bla
 * retour {met}
 * accueil
 = accueil {met}
-Des têtes, des bras et des badges se tournent vers toi, dans le désordre. "La séance est ouverte !" annonce une bouche. "Depuis le 14 mars 2096", précise une autre, plus bas. "Nous ne sommes que vingt-deux, et il faut être vingt-trois pour voter. Est-ce que vous venez pour voter ?" | Heads, arms and badges turn toward you, in no particular order. "The meeting is in session!" one mouth announces. "Since March 14, 2096," adds another, lower down. "There are only twenty-two of us, and it takes twenty-three to vote. Are you here to vote?"
+Des têtes, des bras et des badges se tournent vers toi, dans le désordre. "La séance est ouverte !" annonce une bouche. "Depuis le 14 mars 2096", précise une autre, plus bas. "Nous sommes vingt-deux, et il faut être vingt-trois pour voter. Tant qu'on ne peut pas voter, on ne peut pas s'arrêter. Vous venez pour ça ?" | Heads, arms and badges turn toward you, in no particular order. "The meeting is in session!" one mouth announces. "Since March 14, 2096," adds another, lower down. "There are twenty-two of us, and it takes twenty-three to vote. As long as we can't vote, we can't stop. Is that why you're here?"
 = retour
-"Point d'ordre ! Il y a quelqu'un à la porte." "Est-ce que c'est le vingt-troisième ?" "Demandez-lui, vous, vous avez une bouche de ce côté." | "Point of order! There's somebody at the door." "Is it the twenty-third?" "You ask, you've got a mouth on that side."
+"Il y a quelqu'un à la porte", signale une bouche. "C'est la personne de l'autre fois", répond une autre. "Elle vient peut-être voter, maintenant." | "There's somebody at the door," one mouth reports. "It's the person from last time," says another. "Maybe they've come to vote now."
+? {&REUPAU=1} "C'est Paul !" annonce une bouche. "Il a les cafés ?" demande une autre. "Non." On entend vingt-deux petits soupirs. | "It's Paul!" one mouth announces. "Has he got the coffee?" asks another. "No." You hear twenty-two little sighs.
 % "Nous vous écoutons. Pas tous, mais nous vous écoutons." | "We're listening. Not all of us, but we're listening."
 + accueil,retour
 - qui {} Qu'est-ce qui vous est arrivé ? | What happened to you?
+- motion {} Vous voulez voter sur quoi ? | What do you want to vote on?
 - cle {&FONDC=0} Je cherche la clé de l'ascenseur, pour descendre. | I'm looking for the key to the lift, so I can go down.
-- vote1 {} D'accord, je viens voter. | All right, I'm here to vote.
-- bataille {} Votre réunion est terminée. | Your meeting is over.
+- vote1 {&REUPAU=0; x((game_time / 864000) != &REUJOU)} D'accord, je viens voter. | All right, I'm here to vote.
+- vote3 {&REUPAU=1; x((game_time / 864000) != &REUJOU)} Je viens voter. | I'm here to vote.
+- bataille {} Levez-vous, ou c'est moi qui vous lève. | Get up, or I'll get you up.
 - . {} Continuez sans moi. | Carry on without me.
 = qui
-"La cuve numéro deux fuyait, et nous nous sommes réunis pour savoir qui la réparerait. Le liquide montait, mais personne ne voulait sortir avant le vote, parce que les absents ont toujours tort." Une autre voix prend la suite : "Au bout de trois jours, on a voulu se lever. On s'est levés tous ensemble." | "Vat number two was leaking, and we met to decide who would fix it. The fluid was rising, but nobody wanted to leave before the vote, because the one who's out of the room always gets the job." Another voice takes over: "After three days we tried to get up. We all got up together."
-- absent {iq 0} Et personne n'a quitté la salle ? | And nobody left the room?
+"La cuve numéro deux fuyait, et nous nous sommes réunis pour savoir qui la réparerait", dit une voix. "Le liquide montait, mais personne ne voulait sortir le premier, parce que c'est toujours l'absent qu'on désigne." Une autre voix prend la suite. "Au bout de trois jours, on a voulu se lever. On s'est levés tous ensemble." | "Vat number two was leaking, and we met to decide who would fix it," says a voice. "The fluid was rising, but nobody wanted to be the first to leave, because it's always whoever's out of the room who gets the job." Another voice takes over. "After three days we tried to get up. We all got up together."
+- absent {iq 0; &REUPAU=0} Et la vingt-troisième personne ? | And the twenty-third person?
 - retour {iq 0} J'ai connu des réunions comme ça. | I've been in meetings like that.
+= motion
+"Sur la prolongation de la séance", explique une voix. "Il faut l'unanimité. Si tout le monde est pour, on continue. S'il y a une seule voix contre, on rentre chez soi." "Et qui voterait contre ?" demande une autre. Personne ne répond, et le silence dure un peu trop longtemps. | "On extending the meeting," a voice explains. "It has to be unanimous. If everybody's in favor, we go on. If there's a single vote against, we all go home." "And who would vote against?" asks another. Nobody answers, and the silence lasts a little too long.
+- absent {iq 0; &REUPAU=0} Il vous manque qui, pour voter ? | Who's missing for the vote?
+- retour {iq 0} Je vois. | I see.
 = absent
-"Le stagiaire. On l'a envoyé chercher les cafés." "Ca fait cent quarante-cinq ans qu'on les attend !" "C'est sa voix qui nous manque, pour finir." Personne ne se rappelle son nom, et ils ont l'air d'en avoir un peu honte, chacun de son côté. | "The intern. We sent him for coffee." "We've been waiting for it for a hundred and forty-five years!" "His is the voice we're missing, to finish." Nobody can remember his name, and they seem a little ashamed of it, each on his own side.
-- retour {iq 0} Je vais voir ce que je peux faire. | I'll see what I can do.
+"Le stagiaire", dit une voix. "On l'a envoyé chercher les cafés." "Il y a cent quarante-cinq ans !" proteste une autre. Personne ne se rappelle son nom, et ils ont l'air d'en avoir un peu honte, chacun de son côté. | "The intern," says a voice. "We sent him for coffee." "A hundred and forty-five years ago!" another protests. Nobody can remember his name, and they seem a little ashamed of it, each on his own side.
+- nom {&PAULVE=1} Il s'appelait Paul Vernier. | His name was Paul Vernier.
+- retour {iq 0} Je vais voir si je le trouve. | I'll see if I can find him.
+= nom
+"Paul !" Le nom fait le tour de l'assemblée, et chaque bouche veut le dire à son tour. "Paul Vernier. Deux sucres." "Et il vient voter ?" demande quelqu'un, tout au fond. | "Paul!" The name goes around the assembly, and every mouth wants its turn at saying it. "Paul Vernier. Two sugars." "And is he coming to vote?" asks somebody, deep inside.
+- vote3 {x((game_time / 864000) != &REUJOU); &REUPAU:=1} C'est moi qui vote en son nom. | I'm voting in his name.
+- retour {iq 0} Il ne viendra plus. | He won't be coming.
 = cle
-"La clé de l'étage est sous la responsabilité du service." "C'est Georges qui l'a." "Et Georges est au milieu." Un bras fouille quelque part, puis renonce. "Le règlement dit qu'on la rend quand la séance est levée. Pas avant." | "The floor key is the responsibility of the department." "Georges has it." "And Georges is in the middle." An arm rummages around somewhere, then gives up. "Regulations say we hand it back when the meeting is adjourned. Not before."
+"La clé de l'étage est sous la responsabilité du service", dit une voix. "C'est Georges qui l'a", dit une autre. "Et Georges est au milieu." Un bras fouille quelque part, puis renonce. "Le règlement dit qu'on la rend quand la séance est levée. Pas avant." | "The floor key is the responsibility of the department," says a voice. "Georges has it," says another. "And Georges is in the middle." An arm rummages around somewhere, then gives up. "Regulations say we hand it back when the meeting is adjourned. Not before."
 - retour {iq 0} Alors il faut lever la séance. | Then somebody has to adjourn the meeting.
 = vote1
-Un grand frisson de satisfaction parcourt l'assemblée. "Un votant ! Asseyez-vous. Non, pas si près." Un doigt se lève, avec un stylo. "Pour le procès-verbal : au nom de qui votez-vous ?" | A great shiver of satisfaction runs through the assembly. "A voter! Have a seat. No, not that close." A finger goes up, holding a pen. "For the minutes: in whose name are you voting?"
-- vote2 {&PAULVE=1} De Paul Vernier, le stagiaire. | Paul Vernier's, the intern.
-- faux {} En mon nom. | My own.
-- faux {} Au nom de la direction. | In the name of management.
+Un grand frisson de satisfaction parcourt l'assemblée. "Un votant ! Asseyez-vous. Non, pas si près." Un doigt se lève, avec un stylo. "Seul le service a le droit de vote. Alors, pour le procès-verbal : au nom de qui votez-vous ?" | A great shiver of satisfaction runs through the assembly. "A voter! Have a seat. No, not that close." A finger goes up, holding a pen. "Only the department may vote. So, for the minutes: in whose name are you voting?"
+- vote2 {&PAULVE=1} Au nom de Paul Vernier, le stagiaire. | In the name of Paul Vernier, the intern.
+- faux {} En mon nom. | In my own name.
+- direction {} Au nom de la direction. | In the name of management.
 - retour {iq 0} Je ne suis pas encore prêt<^e>. | I'm not ready yet.
-= vote2
-"Paul !" "Il a grandi." "Il n'a pas les cafés." Le stylo gratte longtemps. "La motion est la suivante : le service prolonge la séance jusqu'à ce que tout le monde soit d'accord. Vingt-deux voix pour. Paul ?" | "Paul!" "He's grown." "He hasn't got the coffee." The pen scratches for a long time. "The motion is as follows: the department shall extend the meeting until everybody agrees. Twenty-two in favor. Paul?"
-- faux2 {} Pour. | In favor.
-- faux2 {} Je m'abstiens. | I abstain.
+= vote2 {&REUPAU:=1}
+"Paul !" s'écrie une bouche. "Il a changé", dit une autre. "On a tous un peu changé", répond une troisième. Le stylo gratte, puis s'arrête. "La motion est la suivante : le service prolonge la séance jusqu'à ce que tout le monde soit d'accord. Vingt-deux voix pour. Et toi, Paul ?" | "Paul!" cries one mouth. "He's changed," says another. "We've all changed a little," says a third. The pen scratches, then stops. "The motion is as follows: the department shall extend the meeting until everybody agrees. Twenty-two in favor. And you, Paul?"
+- pour {} Pour. | In favor.
+- abst {} Je m'abstiens. | I abstain.
+- gagne {} Contre. | Against.
+= vote3
+Un doigt se lève, avec un stylo, et tout le monde se tait. "La motion est la suivante : le service prolonge la séance jusqu'à ce que tout le monde soit d'accord. Vingt-deux voix pour. Et toi, Paul ?" | A finger goes up, holding a pen, and everybody falls silent. "The motion is as follows: the department shall extend the meeting until everybody agrees. Twenty-two in favor. And you, Paul?"
+- pour {} Pour. | In favor.
+- abst {} Je m'abstiens. | I abstain.
 - gagne {} Contre. | Against.
 = gagne {&SERVIC:=1; &FONDC:=1; xp 1880}
-Il y a un très long silence. "La motion est rejetée", dit enfin une voix. "Alors la séance est levée ?" "Je crois que oui." On entend vingt-deux soupirs, l'un après l'autre. Puis un bras sort du milieu, et te tend la clé de l'ascenseur, encore chaude. "Merci, Paul. Tu as été long." | There is a very long silence. "The motion is defeated," a voice says at last. "So the meeting's adjourned?" "I believe it is." You hear twenty-two sighs, one after the other. Then an arm comes out of the middle and hands you the key to the lift, still warm. "Thank you, Paul. You took your time."
+"Vingt-deux pour", lit le stylo. "Et un contre." Il y a un très long silence. "Il n'y a pas l'unanimité", dit enfin une voix. "Alors la séance est levée ?" demande une autre, qui n'ose pas y croire. "Je crois que oui." On entend vingt-deux soupirs, l'un après l'autre. Puis un bras sort du milieu et te tend la clé de l'ascenseur, encore chaude. "Merci, Paul. Tu as été long." | "Twenty-two in favor," the pen reads out. "And one against." There is a very long silence. "It isn't unanimous," a voice says at last. "So the meeting's adjourned?" asks another, hardly daring to believe it. "I think it is." You hear twenty-two sighs, one after the other. Then an arm comes out of the middle and hands you the key to the lift, still warm. "Thank you, Paul. You took your time."
 - . {iq 0} Il y avait du monde à la machine. | There was a line at the machine.
 - . {iq 0} [Prendre la clé, et sortir à reculons.] | [Take the key and back out of the room.]
-= faux {x&REUJOU:=today; hurt 15}
-"Cette personne n'est pas du service ! Vice de forme !" Plusieurs mains te raccompagnent à la porte, et il y en a au moins une qui pince. "La séance est suspendue jusqu'à demain. Que le vingt-troisième vienne lui-même, ou qu'il se fasse représenter." | "This person isn't with the department! Point of procedure!" Several hands see you to the door, and at least one of them pinches. "The meeting stands in recess until tomorrow. Let the twenty-third come in person, or send a proxy."
-- . {iq 0} [Te frotter le bras.] | [Rub your arm.]
-= faux2 {x&REUJOU:=today; hurt 15}
-"La motion est adoptée !" Ils applaudissent, avec un nombre impair de mains, et il y en a une qui te serre l'épaule un peu trop longtemps. "La séance continue. Le prochain vote est demain. N'oublie pas les cafés, Paul." | "The motion is carried!" They applaud, with an odd number of hands, and one of them squeezes your shoulder a little too long. "The meeting goes on. The next vote is tomorrow. Don't forget the coffee, Paul."
+= pour {x&REUJOU:=today; hurt 15}
+"Vingt-trois voix pour ! La motion est adoptée à l'unanimité !" Ils applaudissent, avec un nombre impair de mains, et il y en a une qui te serre l'épaule un peu trop fort. "La séance continue. On revote demain. Et n'oublie pas les cafés, Paul." | "Twenty-three in favor! The motion is carried unanimously!" They applaud, with an odd number of hands, and one of them squeezes your shoulder a little too hard. "The meeting goes on. We vote again tomorrow. And don't forget the coffee, Paul."
 - . {iq 0} [Dégager ton épaule.] | [Free your shoulder.]
+= abst {x&REUJOU:=today}
+"Une abstention", note le stylo. "D'après le règlement, une abstention n'est pas une voix contre." "Donc on continue", conclut quelqu'un, et tu entends des chaises qui n'existent plus se rapprocher de la table. "On revote demain. Et réfléchis un peu, d'ici là, Paul." | "One abstention," the pen notes. "According to the regulations, an abstention isn't a vote against." "So we go on," somebody concludes, and you hear chairs that no longer exist being pulled up to the table. "We vote again tomorrow. And do some thinking until then, Paul."
+- . {iq 0} [Promettre d'y réfléchir.] | [Promise to think about it.]
+= faux {x&REUJOU:=today; hurt 15}
+"Alors ça ne compte pas !" s'indigne une voix. "Vous n'êtes pas du service." Plusieurs mains te raccompagnent à la porte, et il y en a au moins une qui pince. "Séance suspendue jusqu'à demain. Il nous faut le vingt-troisième, ou quelqu'un qui vote en son nom." | "Then it doesn't count!" says an indignant voice. "You aren't with the department." Several hands see you to the door, and at least one of them pinches. "Meeting suspended until tomorrow. We need the twenty-third, or somebody voting in his name."
+- . {iq 0} [Te frotter le bras.] | [Rub your arm.]
+= direction {x&REUJOU:=today}
+"La direction ne vote pas", dit une voix, devenue très polie. "Elle attend le compte rendu." Toutes les mains se mettent à ranger des papiers qui ont fondu depuis longtemps, et l'une d'elles te pousse doucement vers la porte. "Il sera prêt demain." | "Management doesn't vote," says a voice that has suddenly become very polite. "It's waiting for the minutes." All the hands start tidying up papers that melted long ago, and one of them gently pushes you toward the door. "They'll be ready tomorrow."
+- . {iq 0} [Dire que la direction peut attendre.] | [Say that management can wait.]
 = demain
-"La séance est suspendue jusqu'à demain", dit une voix très lasse. Derrière elle, les autres discutent toujours, mais tout bas. | "The meeting stands in recess until tomorrow," says a very weary voice. Behind it the others are still arguing, only in whispers.
-- bataille {iq 0} Non. Elle est terminée. | No. It's over.
+"Pas de vote avant demain", dit une voix très lasse. Derrière elle, les autres discutent toujours, mais tout bas. | "No vote until tomorrow," says a very weary voice. Behind it the others are still arguing, only in whispers.
+- bataille {iq 0} Levez-vous, ou c'est moi qui vous lève. | Get up, or I'll get you up.
 - . {} Alors à demain. | Tomorrow, then.
 = bataille
-"Est-ce que c'est une menace ?" "Non, c'est une candidature !" Toutes les mains s'ouvrent en même temps. "Il reste une place, entre Martine et le comptable. Vous seriez très bien, là." Et ils se lèvent. | "Is that a threat?" "No, it's an application!" All the hands open at the same time. "There's room for one more, between Martine and the accountant. You'd be very comfortable there." And they get up.
+Toutes les conversations s'arrêtent. "Nous lever ?" répète une voix, presque avec envie. "On ne sait plus comment on fait." Les mains s'ouvrent en même temps, et elles se tendent vers toi. "Asseyez-vous plutôt avec nous. Il reste une place, entre Martine et le comptable." | Every conversation stops. "Get up?" a voice repeats, almost longingly. "We don't know how anymore." All the hands open at the same time and reach out toward you. "Why don't you sit down with us instead? There's room for one more, between Martine and the accountant."
 - . {&SERVIC:=2} [Te battre.] | [Fight.]
-- retour {iq 0} [Baisser ton arme.] Je retire ma motion. | [Lower your weapon.] I withdraw my motion.
+- . {iq 0} [Reculer jusqu'à la porte.] | [Back away to the door.]
 = leve
 La salle est calme. Il y a vingt-deux respirations, et elles ont enfin trouvé le même rythme. Quelqu'un ronfle, au milieu, et les autres le laissent dormir. | The room is quiet. There are twenty-two people breathing, and they've finally found the same rhythm. Somebody is snoring, in the middle, and the others let him sleep.
 - . {} [Refermer la porte doucement.] | [Close the door gently.]
@@ -421,6 +445,76 @@ La salle est calme. Il y a vingt-deux respirations, et elles ont enfin trouvé l
 = note2
 "L'eau du lavabo est sucrée, et je ne suis plus jamais fatigué. Je lis à voix haute du matin au soir. M. Whitlock écoute tout, et il ne dit jamais ce qu'il faut répondre. Je commence par les rapports de mon fils. Je crois que M. Whitlock ne l'a pas remarqué." | "The water from the sink is sweet, and I'm never tired anymore. I read out loud from morning to night. Mr. Whitlock listens to all of it, and he never says what to answer. I start with my son's reports. I don't think Mr. Whitlock has noticed."
 - accueil {iq 0} [Revenir.] | [Go back.]
+
+@ BOTERMG | Terminal de sécurité du bureau | Office security terminal | ERREUR. | ERROR. | none | Terminal de sécurité | Security terminal
+! Un terminal contre le mur, juste avant le bureau du Directeur. Quatre voyants bleus, quatre câbles bleus. L'écran demande un mot de passe avec beaucoup de courtoisie. | A terminal against the wall, just before the Director's office. Four blue lights, four blue cables. The screen is asking for a password, very courteously.
+* mort {&DESMOR=1}
+* tourne {&TOURET=2}
+* coupe {&TOURET=1}
+* menu {&TOURAC=1}
+* accueil
+= accueil
+"SECURITE DU BUREAU DE LA DIRECTION. TOURELLES : 4, EN VEILLE. MENACE ENREGISTREE : TOUT VISITEUR. POUR MODIFIER LA MENACE, SAISIR LE MOT DE PASSE. MERCI DE NE PAS VOUS SENTIR VISE." | "EXECUTIVE OFFICE SECURITY. TURRETS: 4, ON STANDBY. REGISTERED THREAT: ANY VISITOR. TO CHANGE THE THREAT, ENTER THE PASSWORD. PLEASE DO NOT TAKE THIS PERSONALLY."
+~ ouvert/refus 12 -20 {} [Contourner le mot de passe.] | [Get around the password.]
+- signe {&DELMAS=1} [Signer : E. Delmas, archiviste en chef.] | [Sign: E. Delmas, head archivist.]
+~ cable/cable_non 13 -15 {} [Ouvrir le boîtier et arracher les câbles bleus.] | [Open the casing and tear out the blue cables.]
+- . {} [S'éloigner.] | [Walk away.]
+= refus
+"MOT DE PASSE INCORRECT. UN COURRIER VOUS EXPLIQUERA POURQUOI." | "INCORRECT PASSWORD. A LETTER WILL EXPLAIN WHY."
+- . {} [Ne pas attendre le courrier.] | [Not wait for the letter.]
+= signe {&TOURAC:=1; xp 900}
+"SIGNATURE RECONNUE. BONJOUR, MONSIEUR DELMAS. VOUS AVEZ PLUS DE CENT ANS DE RETARD. CE SERA RETENU SUR VOTRE PAIE." | "SIGNATURE RECOGNIZED. GOOD MORNING, MR. DELMAS. YOU ARE MORE THAN ONE HUNDRED YEARS LATE. THIS WILL BE DEDUCTED FROM YOUR PAY."
+- menu {} [Ouvrir le menu.] | [Open the menu.]
+= ouvert {&TOURAC:=1; xp 900}
+Le mot de passe était "MOTDEPASSE". Il a été changé deux fois : une fois en "MOTDEPASSE2", une fois en arrière. | The password was "PASSWORD." It has been changed twice: once to "PASSWORD2," and once back.
+- menu {} [Ouvrir le menu.] | [Open the menu.]
+= menu
+"MENACE ENREGISTREE : TOUT VISITEUR. QUE SOUHAITEZ-VOUS FAIRE ?" | "REGISTERED THREAT: ANY VISITOR. WHAT WOULD YOU LIKE TO DO?"
+- arret {} [Supprimer la menace.] | [Remove the threat.]
+- motif {} [Désigner une autre menace.] | [Name another threat.]
+- . {} [Fermer la session.] | [Log off.]
+= arret {&TOURET:=1}
+"AUCUNE MENACE. LES TOURELLES PASSENT EN VEILLE PROLONGEE. LA DIRECTION VOUS SOUHAITE UN AGREABLE SEJOUR." Dans le bureau, on entend quatre petits soupirs, l'un après l'autre. | "NO THREAT. TURRETS SWITCHING TO EXTENDED STANDBY. THE MANAGEMENT WISHES YOU A PLEASANT STAY." From the office come four little sighs, one after the other.
+- . {} [Fermer la session.] | [Log off.]
+= motif
+"NOM DE LA NOUVELLE MENACE ? PERSONNE PRESENTE DANS LE BUREAU : T. WHITLOCK." | "NAME OF THE NEW THREAT? PERSON PRESENT IN THE OFFICE: T. WHITLOCK."
+- motif2 {} [Taper : T. Whitlock.] | [Type: T. Whitlock.]
+- menu {iq 0; &TOURET=0} [Revenir.] | [Go back.]
+- . {} [Fermer la session.] | [Log off.]
+= motif2
+"M. WHITLOCK EST LE DIRECTEUR GENERAL. UN MOTIF EST EXIGE." | "MR. WHITLOCK IS THE CHIEF EXECUTIVE. A REASON IS REQUIRED."
+- village {} Il a abandonné ses employés, dans les étages. | He abandoned his employees, up there.
+- corps {} Il n'a plus de corps. | He no longer has a body.
+- badge {} Il n'a pas de badge. | He isn't wearing a badge.
+= village
+"CE N'EST PAS UNE MENACE. C'EST UNE ECONOMIE. AUTRE MOTIF ?" | "THAT IS NOT A THREAT. IT IS A COST SAVING. ANOTHER REASON?"
+- corps {} Il n'a plus de corps. | He no longer has a body.
+- badge {} Il n'a pas de badge. | He isn't wearing a badge.
+= corps
+"LE REGLEMENT INTERIEUR N'EXIGE PAS DE CORPS. AUTRE MOTIF ?" | "COMPANY POLICY DOES NOT REQUIRE A BODY. ANOTHER REASON?"
+- badge {} Il n'a pas de badge. | He isn't wearing a badge.
+= badge {&TOURET:=2}
+"VERIFICATION... BADGE EXPIRE EN OCTOBRE 2078. MENACE CONFIRMEE. LES TOURELLES TIRERONT AU PREMIER INCIDENT." Dans le bureau, des canons pivotent vers le fauteuil, sans un bruit. Il continue sa lecture. | "CHECKING... BADGE EXPIRED IN OCTOBER 2078. THREAT CONFIRMED. TURRETS WILL FIRE AT THE FIRST INCIDENT." In the office, gun barrels swing toward the chair without a sound. He goes on reading.
+- . {m6:=1} [Déclarer un incident.] | [Report an incident.]
+- . {} [Fermer la session. Il finira bien par y en avoir un.] | [Log off. There's bound to be one sooner or later.]
+= tourne
+"MENACE EN COURS : T. WHITLOCK, BADGE EXPIRE. LES TOURELLES ATTENDENT UN INCIDENT." | "CURRENT THREAT: T. WHITLOCK, EXPIRED BADGE. TURRETS ARE WAITING FOR AN INCIDENT."
+- . {m6=0; m6:=1} [Déclarer un incident.] | [Report an incident.]
+- arret {} [Tout arrêter.] | [Stop everything.]
+- . {} [Fermer la session.] | [Log off.]
+= coupe
+"AUCUNE MENACE. LES TOURELLES DORMENT." | "NO THREAT. THE TURRETS ARE ASLEEP."
+- motif {&TOURAC=1} [Désigner une menace, finalement.] | [Name a threat after all.]
+- . {} [Les laisser dormir.] | [Let them sleep.]
+= cable {&TOURET:=1; xp 500}
+Tu tires, et les quatre câbles viennent d'un coup. L'écran affiche : "MERCI DE VOTRE VISITE." Dans le bureau, on entend quatre petits soupirs. | You pull, and all four cables come out at once. The screen reads: "THANK YOU FOR YOUR VISIT." From the office come four little sighs.
+- . {} [Lâcher les câbles.] | [Drop the cables.]
+= cable_non {hurt 12}
+Un éclair bleu te remonte jusqu'au coude. "TENTATIVE DE MAINTENANCE NON AUTORISEE", dit l'écran. "ELLE A ETE NOTEE. ELLE N'ETAIT PAS TRES BONNE." | A blue spark runs all the way up to your elbow. "UNAUTHORIZED MAINTENANCE ATTEMPT," says the screen. "IT HAS BEEN GRADED. IT WAS NOT VERY GOOD."
+- . {} [Souffler sur tes doigts.] | [Blow on your fingers.]
+= mort
+"LE POSTE DE DIRECTEUR GENERAL EST VACANT. LES CANDIDATURES SONT A ADRESSER AU DIRECTEUR GENERAL." | "THE POSITION OF CHIEF EXECUTIVE IS VACANT. APPLICATIONS SHOULD BE SENT TO THE CHIEF EXECUTIVE."
+- . {} [Ne pas postuler.] | [Not apply.]
 
 @ BOETAGE | Ascenseur de l'Abri 47-B | Vault 47-B lift | ERREUR. | ERROR. | none | Ascenseur | Lift
 ! Un ascenseur d'origine. Sous la rouille, les boutons vont jusqu'à huit. | An original lift. Under the rust, the buttons go down to eight.

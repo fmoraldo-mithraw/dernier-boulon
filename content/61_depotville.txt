@@ -147,7 +147,7 @@ Un abri. Elle va fermer la porte, puis la fenêtre. "Avec des gens dedans ?" Tu 
 - . {} Je vais frapper. | I'll go and knock.
 
 @ BOMADDO | Commandant Ruth Maddox, de la RNC | Commander Ruth Maddox, of the NCR | A moi, la garnison ! | Garrison, to me! | depot | Ruth Maddox | Ruth Maddox
-! Une femme sèche, la soixantaine, en armure de cuir. Elle se tient comme si quelqu'un allait la photographier, ou lui tirer dessus. | A lean woman of about sixty in leather armor. She stands as if somebody were about to take her picture, or shoot at her.
+! Une femme sèche, la soixantaine, en armure de combat. Elle se tient comme si quelqu'un allait la photographier, ou lui tirer dessus. | A lean woman of about sixty in combat armor. She stands as if somebody were about to take her picture, or shoot at her.
 * fin {&SOIF>=5}
 * parti {&MADVT=1}
 * tuyau {&SOIF=4}
@@ -356,8 +356,23 @@ Encore vous. Bon. Faites vite, j'ai une vanne qui m'attend. | You again. All rig
 - lieu {&VEILLE=1} Je cherche un endroit sur vos cartes. Un nom de huit lettres. | I'm looking for a place on your maps. A name with eight letters.
 - . {} Je vous laisse à votre vanne. | I'll leave you to your valve.
 = machine
-De la Station, au nord-ouest, par un tuyau gros comme ma cuisse. Il fait un geste pour montrer le tuyau, puis un autre pour montrer la cuisse. En dessous, il y a des galeries d'avant la guerre, une turbine, et un réservoir où on pourrait noyer le palais. C'est la seule belle chose de cette ville, et personne ne l'a vue. | From the Station, northwest, through a pipe as thick as my thigh. He makes one gesture to show you the pipe, and another to show you the thigh. Underneath there are tunnels from before the War, a turbine, and a tank you could drown the palace in. It's the only beautiful thing in this town, and nobody's ever seen it.
+De la Station, juste au nord, par un tuyau gros comme ma cuisse. Il fait un geste pour montrer le tuyau, puis un autre pour montrer la cuisse. En dessous, il y a des galeries d'avant la guerre, une turbine, et un réservoir où on pourrait noyer le palais. C'est la seule belle chose de cette ville, et personne ne l'a vue. | From the Station, just north of here, through a pipe as thick as my thigh. He makes one gesture to show you the pipe, and another to show you the thigh. Underneath there are tunnels from before the War, a turbine, and a tank you could drown the palace in. It's the only beautiful thing in this town, and nobody's ever seen it.
 - retour {iq 0} J'aimerais bien la voir. | I'd like to see it.
+= adlo
+Je pose les tuyaux, moi, je fais pas les comptes. Mais le registre est là. Adler, Adler... trois seaux, l'hôpital, tarif des commerces. Il remonte ses lunettes. "C'est écrit comme ça. Si c'est écrit, c'est dû. A moins que quelqu'un trouve pourquoi ça l'est pas." | I lay the pipes, I don't do the accounts. But the ledger's right here. Adler, Adler... three buckets, the hospital, commercial rate. He pushes up his glasses. "That's how it's written. If it's written, it's owed. Unless somebody finds out why it isn't."
+- adlpaie {c>=11; caps -11} Je paie pour lui. [11 $] | I'll pay it for him. [$11]
+~ adltrouve/adlrate 12 -10 {&ADLFAC=1} [Lire le règlement, à la fin du registre.] | [Read the regulations at the back of the ledger.]
+- adltrouve {&ADLHOP=1} La docteure Abbott dit que l'eau de l'hôpital n'a jamais été payante. | Doctor Abbott says the hospital's water was never charged for.
+- . {} Je vais voir ça. | I'll look into it.
+= adlpaie {&ADLPAP:=2; xp 100}
+Il tamponne, il souffle dessus, et il a l'air content d'avoir fini quelque chose. "Voilà. Adler, onze dollars, payé. Il va être soulagé, le vieux." | He stamps it, blows on it, and looks pleased to have finished something. "There. Adler, eleven dollars, paid. The old man'll be relieved."
+- . {} J'espère. | I hope so.
+= adltrouve {&ADLPAP:=1; xp 400}
+"L'eau de l'hôpital est due par la ville." Il lit deux fois, avec le doigt. "Personne ne lit la fin. Alors ils l'ont envoyé, l'huissier, pour rien." Il barre la ligne, il écrit "Annulée, erreur du Bureau", et il signe si fort que la page d'après est signée aussi. | "Water used by the hospital is owed by the town." He reads it twice, with his finger. "Nobody reads the end. So they sent him, the bailiff, for nothing." He crosses out the line, writes "Canceled, error by the Office," and signs it so hard that the next page is signed too.
+- . {} [Prendre la facture barrée.] | [Take the canceled bill.]
+= adlrate
+Quarante articles, écrits petit, et le quarante et unième renvoie au douzième. Ott te reprend le registre avant que tu t'endormes dessus. | Forty articles in small print, and the forty-first refers you back to the twelfth. Ott takes the ledger back before you fall asleep on it.
+- . {} Je réessaierai. | I'll try again.
 = equipe {&EQUIPE:=1}
 J'en ai trois en bas, sous la Station, pour une vanne grippée. Ivo, Bram et Tessa. Ils devaient remonter mardi. Le commandant dit qu'elle n'a pas de soldats à me prêter avant d'avoir réglé son affaire de camp. Son doigt tape sur le cadran, trois fois. | I've got three of them down under the Station, for a stuck valve. Ivo, Bram and Tessa. They were supposed to be up Tuesday. The commander says she can't lend me any soldiers until she's settled this business with the camp. His finger taps the dial, three times.
 - retour {iq 0} Je peux y aller, moi. | I could go.
@@ -437,6 +452,9 @@ Il suit les noms du doigt, et son doigt revient bredouille. "Connais pas. Et si 
 = osalt {&VEILLE<2?2; area $A_VA; xp 500}
 "Saltfork, relais. Trois puits. Barré en 2068, à sec." Il tape deux fois sur la croix rouge. "A l'ouest, derrière la carrière. Personne ne m'a jamais demandé celui-là. C'est drôle, il n'y a pas de poussière sur la carte." Il fronce les sourcils. "Ah si. Hollis l'a regardée, l'année dernière. Il cherchait un coin pour la pêche." | "Saltfork, relay. Three wells. Crossed out in 2068, dry." He taps the red cross twice. "Out west, past the quarry. Nobody's ever asked me for that one. Funny, there's no dust on the map." He frowns. "Oh, wait. Hollis looked at it last year. He wanted somewhere to go fishing."
 - . {} A la pêche. Dans trois puits à sec. | Fishing. In three dry wells.
++ accueil,retour,libre,coule,perdu
+- adlo {&ADLER=1; &ADLPAP=0} Onze dollars, au nom d'Adler. | Eleven dollars, in the name of Adler.
+
 
 @ BOMENEU | Harlan Pike, un voisin en colère | Harlan Pike, an angry neighbor | Il est avec lui ! | He's with him! | depot | Harlan Pike | Harlan Pike
 ! Un homme en bras de chemise, une cruche à la main. Il reste un fond d'eau brune dedans, et il ne sait pas où la vider. | A man in his shirtsleeves with a jug in his hand. There's some brown water left in the bottom, and he doesn't know where to empty it.
@@ -549,6 +567,9 @@ Personne sur la table, personne sur les chaises. C'est une bonne journée. | Nob
 - verres {} A quoi servent ces verres ? | What are those glasses for?
 - soin {x(get_critter_stat(dude_obj, 35) < get_critter_stat(dude_obj, 7)); c>=30} J'aurais besoin de soins. [30 $] | I could use some treatment. [$30]
 - . {} Je vous laisse. | I'll leave you to it.
+= adlh {&ADLHOP:=1; &ADLALL:=1; xp 200}
+Le neuf janvier, à cinq heures du matin. Elle s'arrête de travailler, ce qui n'arrive jamais. "On lui a facturé l'eau ? L'hôpital n'a jamais payé son eau, c'est dans le règlement. J'aurais dû le voir." Elle ouvre un tiroir. "Il est parti si vite qu'il a oublié ceci. C'est l'alliance de sa femme. Je n'ai jamais trouvé le temps d'y aller. Ce n'est pas vrai : je n'ai jamais trouvé le courage." | The ninth of January, at five in the morning. She stops working, which never happens. "They billed him for the water? The hospital has never paid for its water, it's in the regulations. I should have noticed." She opens a drawer. "He left so fast he forgot this. It's his wife's ring. I never found the time to go. That's not true: I never found the courage."
+- . {} [Prendre l'alliance.] | [Take the ring.]
 = verres
 Un par rue, le premier de chaque mois. Je les regarde à la lumière. Vingt-deux mois, et ils se ressemblent tous. C'est la collection la plus ennuyeuse de la ville. J'aimerais qu'elle le reste. | One for each street, on the first of every month. I hold them up to the light. Twenty-two months, and they all look alike. It's the dullest collection in town. I'd like it to stay that way.
 - retour {iq 0} Je comprends. | I understand.
@@ -579,6 +600,9 @@ La pompe, à la Station. Coupez-la. Ils auront soif, et ils vous détesteront un
 Un produit pour les feuilles. Elle ouvre un livre, elle trouve la page, et elle ne la lit pas à voix haute. "Au moins, je sais quoi leur donner. Du charbon, et beaucoup d'eau." Elle entend ce qu'elle vient de dire. "Il va m'en falloir. De la vraie." | A thing for leaves. She opens a book, finds the page, and doesn't read it aloud. "At least now I know what to give them. Charcoal, and plenty of water." She hears what she's just said. "I'm going to need some. The real kind."
 - . {&ABBPRI=0; &ABBPRI:=1; xp 300; karma 5} Je vous en trouverai. | I'll find you some.
 - . {&ABBPRI=1} Je sais. | I know.
++ accueil,retour,sec,brune
+- adlh {&ADLER=1; &ADLHOP=0; &ADLFAC=1} Vous vous souvenez de Madame Adler ? | Do you remember Mrs. Adler?
+
 
 @ BOCORRI | Elias Corrigan, marchand d'eau | Elias Corrigan, water merchant | On me vole ! | I'm being robbed! | depot | Elias Corrigan | Elias Corrigan
 ! Un homme bien nourri, à côté d'un tonneau. Il a une louche accrochée à la ceinture, comme d'autres ont un pistolet. | A well-fed man standing next to a barrel. He has a ladle hanging from his belt, the way other men have a pistol.
@@ -597,6 +621,25 @@ Toujours gratuite, à dix pas. | Still free, ten steps from here.
 = route
 Moi ? Jamais. Ils ont une source, qu'est-ce qu'ils feraient de mes tonneaux ? La semaine dernière, ils m'ont même acheté des fûts vides. Payés comptant. Des gens charmants, quand on ne transporte rien d'autre. | Me? Never. They have a spring, what would they do with my barrels? Last week they even bought some empty drums from me. Cash. Charming people, as long as that's all you're carrying.
 - retour {iq 0} Des fûts vides. | Empty drums.
+= gage
+Je garde beaucoup de choses. C'est lourd, un secret, et moi, je loue la place. Six cents dollars, et vous l'emportez dans une couverture. | I keep a lot of things. A secret's a heavy thing, and I rent out the space. Six hundred dollars, and you carry it off in a blanket.
+- gagepris {c>=600; caps -600} Voilà six cents dollars. | Here's six hundred dollars.
+~ gage3/gage_non 15 -15 {c>=350} Personne ne vous l'achètera ici : toute la ville le connaît. Trois cent cinquante. | Nobody here will buy it from you: the whole town knows it. Three hundred and fifty.
+- gagepris {&FUTVU=1; karma 0} Vous avez vendu les fûts aux Khans. Le shérif aimerait beaucoup le savoir. | You sold the drums to the Khans. The sheriff would very much like to know that.
+~ gagepris/gage_vol 10 -20 {} [Soulever la bâche derrière le tonneau, et sortir avec.] | [Lift the tarp behind the barrel and walk out with it.]
+- . {} C'est trop cher. | That's too much.
+= gage3
+Il fait semblant de compter, puis il soupire. "Trois cent cinquante. Vous m'enlevez un poids, et je vous déteste un peu." | He pretends to do the sum, then sighs. "Three hundred and fifty. You're taking a load off me, and I hate you a little."
+- gagepris {caps -350} Marché conclu. [350 $] | It's a deal. [$350]
+= gage_non
+Toute la ville le connaît, et c'est bien pour cela que quelqu'un finira par payer. Six cents. | The whole town knows it, and that's exactly why somebody will pay in the end. Six hundred.
+- . {} J'y réfléchirai. | I'll think about it.
+= gage_vol
+La louche te tape sur les doigts avant que tu aies touché la bâche. "Demain", dit-il, "je la rangerai ailleurs. Aujourd'hui, je vous regarde." | The ladle raps your fingers before you've touched the tarp. "Tomorrow," he says, "I'll put it somewhere else. Today, I'm watching you."
+- . {} [Retirer sa main.] | [Take your hand away.]
+= gagepris {&FUSPRI:=1; xp 300}
+Le fusil est enroulé dans un sac à grain. Il est plus léger que tu ne pensais. Sur la crosse, il y a deux lettres, et beaucoup de petites encoches que personne n'a envie de compter. | The rifle is wrapped in a grain sack. It's lighter than you expected. On the stock there are two letters, and a lot of little notches that nobody feels like counting.
+- . {} [Le prendre.] | [Take it.]
 = repos
 Elle est revenue, et elle est gratuite, à dix pas. J'ai rendu quelques dollars. Pas tous. Je dors mieux, mais pas tout à fait bien. | It's back, and it's free, ten steps from here. I gave back a few dollars. Not all of them. I sleep better, but not altogether well.
 - . {} Bonne journée. | Good day.
@@ -617,15 +660,68 @@ Il te sert lui-même, à ras bord, et il ne regarde nulle part. | He pours it hi
 Vides ! Ils étaient vides ! Il pose la louche. "Pour transvaser. C'est ce qu'il m'a dit, le grand, avec sa belle écriture. Les siens fuyaient, et ils venaient d'une carrière, au sud. Je lui ai demandé ce qu'il y avait dedans, et il m'a répondu : du passé." | Empty! They were empty! He puts down the ladle. "To pour something from one into another. That's what he told me, the tall one with the fine handwriting. His were leaking, and they came from a quarry down south. I asked him what was in them, and he said: the past."
 - . {} Vous auriez dû en parler. | You should have told somebody.
 - . {} [Le laisser compter.] | [Leave him to his counting.]
++ accueil,retour,repos,cher
+- gage {&FUSCOR=1; &FUSIL=2; &FUSPRI=0} Vous avez un fusil en gage. Celui de Killian. | You're holding a rifle in pawn. Killian's.
+
 
 @ BOROSED | Rose Darkwater, marchande | Rose Darkwater, storekeeper | Pas dans mon magasin ! | Not in my store! | depot | Rose Darkwater | Rose Darkwater
 ! Une femme sèche, derrière un comptoir bien rangé. Au mur, il y a une place vide, de la taille d'un fusil. | A lean woman behind a tidy counter. On the wall there's an empty space the size of a rifle.
+* retour {&ROSEDW=1}
 * accueil
-= accueil
-Rose Darkwater. Tout ce qui est sur les tables est à vendre. Ce qui est sous le comptoir était à Killian, et vous ne le verrez que si vous faites une bêtise. | Rose Darkwater. Everything on the tables is for sale. What's under the counter was Killian's, and you'll only see it if you do something stupid.
-- . {barter 60} Montrez-moi ce que vous avez. | Show me what you've got.
+= accueil {&ROSEDW:=1}
+Rose Darkwater. Tout ce que j'ai est à vendre. Sauf ce qui est sous le comptoir : c'était à Killian, et vous ne le verrez que si vous faites une bêtise. | Rose Darkwater. Everything I've got is for sale. Except what's under the counter: it was Killian's, and you'll only see it if you do something stupid.
+= retour
+Vous revoilà. Le comptoir est toujours là, moi aussi, et je n'ai rien baissé. Les prix non plus. | You're back. The counter's still here, so am I, and I haven't lowered a thing. The prices either.
+% Autre chose ? | Anything else?
++ accueil,retour
+- retour {barter 60} Montrez-moi ce que vous avez. | Show me what you've got.
 - creditz {&SOIF>=1} Vous vendez de l'eau ? | Do you sell water?
+- fusilr {x(&FUSIL == 1)} Le shérif dit qu'on vous a volé le fusil de Killian. | The sheriff says Killian's rifle was stolen from you.
+- fusilrend {&FUSIL=2; &FUSPRI=1} [Lui rendre le fusil.] | [Give her the rifle back.]
+- fusilou {&FUSIL=2; &FUSPRI=0} Qui a le fusil ? | Who has the rifle?
+- fusilfin {&FUSIL=3} Le shérif est venu vous voir ? | Did the sheriff come to see you?
 - . {} Je regarde, c'est tout. | Just looking.
 = creditz
 A crédit. J'ai un carnet, il est déjà plein, et je ne l'ai pas montré à ma cousine. Si elle le voyait, elle voudrait payer. | On credit. I've got a notebook, it's full already, and I haven't shown it to my cousin. If she saw it, she'd want to pay.
-- accueil {iq 0} Je ne dirai rien. | I won't say a word.
+- retour {iq 0} Je ne dirai rien. | I won't say a word.
+= fusilr
+Mardi, dans la nuit. Quatre vis, et plus rien au mur. Elle le dit vite, comme on récite. "Cent ans qu'il était là. Le shérif a déjà quelqu'un, non ? Alors je ne vois pas ce que je peux ajouter." | Tuesday, in the night. Four screws, and nothing left on the wall. She says it fast, the way you recite something. "It had been there a hundred years. The sheriff already has somebody, doesn't he? So I don't see what I can add."
+? {&FUSCAR=1} Elle a remis le carnet droit sous le comptoir, d'un geste, sans le regarder. "Il vous fallait autre chose ?" | She has straightened the notebook under the counter with one hand, without looking at it. "Was there something else you needed?"
+? {&FUSVIS=1} Vous avez fini de regarder mon mur ? Il n'y a rien à voir. C'est bien le problème. | Are you done looking at my wall? There's nothing to see. That's the trouble.
+- fusilvis {&FUSVIS=0} [Regarder le mur.] | [Look at the wall.]
+~ fusilaveu/fusilnon 14 -40 {&FUSCLE=0; &FUSVIS=0; &FUSCAR=0} Je crois que vous me mentez. | I think you're lying to me.
+~ fusilaveu/fusilnon 14 -10 {x((&FUSCLE == 1) + (&FUSVIS == 1) == 1); &FUSCAR=0} Votre voleur a de drôles de manières. Racontez-moi encore cette nuit-là. | Your thief has odd manners. Tell me about that night again.
+- fusilaveu {&FUSCLE=1; &FUSVIS=1} Il avait la clé, il a refermé derrière lui, et il a rangé vos vis dans une soucoupe. | He had the key, he locked up behind him, and he put your screws away in a saucer.
+- fusilaveu {&FUSCAR=1} "E. C., six cents, contre K." C'est écrit dans votre carnet. | "E. C., six hundred, against K." It's written in your notebook.
+~ fusilcar/fusilpris 10 -10 {&FUSCAR=0} [Prendre le carnet sous le comptoir pendant qu'elle se retourne.] | [Take the notebook from under the counter while her back is turned.]
+- retour {iq 0} Je vois. | I see.
+= fusilvis {&FUSVIS:=1; xp 100}
+La trace du fusil est nette, sans une rayure. Les quatre vis sont dans une soucoupe, sur l'étagère du dessous, rangées par taille. Celui qui a fait cela avait un bon tournevis et tout son temps. | The outline of the rifle is clean, without a scratch. The four screws are in a saucer on the shelf below, sorted by size. Whoever did this had a good screwdriver and all the time in the world.
+- fusilr {} [Se retourner vers elle.] | [Turn back to her.]
+= fusilcar {&FUSCAR:=1; xp 200}
+Quarante pages de noms, et deux mille quatre cents dollars que la ville lui doit. A la dernière ligne, une autre écriture : "E. C., six cents, contre K." | Forty pages of names, and twenty-four hundred dollars that the town owes her. On the last line, in another hand: "E. C., six hundred, against K."
+- fusilr {} [Remettre le carnet à sa place.] | [Put the notebook back.]
+= fusilpris
+Elle pose sa main sur la tienne, à plat, et elle appuie. "Sous le comptoir, c'était à Killian", dit-elle. "Je vous avais prévenu<^e>. Revenez demain, quand je serai de meilleure humeur." | She lays her hand flat on yours and presses down. "What's under the counter was Killian's," she says. "I did warn you. Come back tomorrow, when I'm in a better mood."
+- . {} [Retirer sa main.] | [Take your hand away.]
+= fusilnon
+Croyez ce que vous voulez. J'ai signé ma déposition, et j'ai du monde à servir. Il n'y a personne d'autre dans le magasin. | Believe what you like. I signed my statement, and I've got people to serve. There's nobody else in the store.
+- . {} Je reviendrai. | I'll be back.
+= fusilaveu {&FUSIL:=2; &FUSCOR:=1; xp 400}
+Elle va fermer la porte. "La moitié de la ville mange à crédit chez moi, et mes fournisseurs, eux, veulent être payés. Alors j'ai mis le fusil en gage. Moi, une Darkwater. Quand on m'a demandé où il était, j'ai dit volé, et je pensais qu'on chercherait trois jours. Je ne savais pas qu'il y avait quelqu'un sous l'auvent." | She goes and closes the door. "Half the town eats on credit here, and my suppliers want to be paid. So I pawned the rifle. Me, a Darkwater. When people asked me where it was I said stolen, and I thought they'd look for three days. I didn't know there was somebody under the awning."
+- fusilou {} A qui l'avez-vous donné ? | Who did you give it to?
+- fusildire {} Alors allez le dire au shérif. | Then go and tell the sheriff.
+= fusilou
+Elias Corrigan, le marchand d'eau, près de la place. Six cents dollars. Il garde tout ce qu'on lui laisse, et il n'en parle pas, c'est sa seule qualité. Si le fusil revenait, je dirais que je l'ai retrouvé, et ce garçon sortirait. | Elias Corrigan, the water merchant, by the square. Six hundred dollars. He keeps whatever people leave with him, and he doesn't talk about it. It's his only virtue. If the rifle came back, I'd say I'd found it, and that boy would get out.
+- fusildire {} Ce serait plus simple de dire la vérité. | It'd be simpler to tell the truth.
+- . {} Je vais voir Corrigan. | I'll go and see Corrigan.
+= fusildire
+Vous êtes de passage. Moi, je dois encore vivre ici, derrière ce comptoir, avec ce nom-là au-dessus de la porte. Dites-le, si vous y tenez. Je n'aurai pas le courage, et je n'aurai pas non plus celui de vous en vouloir. | You're passing through. I still have to live here, behind this counter, with that name over the door. Tell him if you must. I won't have the courage to do it, and I won't have the courage to hold it against you either.
+- . {} J'y réfléchirai. | I'll think about it.
+= fusilrend {&FUSPRI:=2; xp 300; karma 5; give 144 1}
+Elle le prend à deux mains, elle vérifie la culasse, et elle le glisse sous le comptoir au lieu de le remettre au mur. "Là, au moins, je le verrai tous les jours, et personne ne me demandera rien. Je retire ma plainte. Tenez, prenez ça. Ce n'est pas un paiement, c'est de la honte." | She takes it in both hands, checks the breech, and slides it under the counter instead of hanging it back on the wall. "There, at least, I'll see it every day, and nobody will ask me anything. I'm withdrawing my complaint. Here, take this. It isn't a payment, it's shame."
+- . {} Prévenez vos clients que le crédit est fini. | Tell your customers there's no more credit.
+- retour {iq 0} Je le dirai au shérif. | I'll tell the sheriff.
+= fusilfin
+Il est resté debout là où vous êtes. Il n'a pas crié. Il m'a fait relire ma déposition à voix haute, et il est reparti. Le garçon est passé après lui, et il m'a acheté une couverture. Je n'ai pas réussi à la lui offrir : il a payé. | He stood right where you're standing. He didn't shout. He had me read my statement out loud, and he left. The boy came in after him and bought a blanket. I couldn't get him to take it for free: he paid.
+- retour {iq 0} [Hocher la tête.] | [Nod.]

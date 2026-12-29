@@ -471,7 +471,7 @@ new file mode 100644
 index 0000000..fc402a7
 --- /dev/null
 +++ b/src/testhook.cc
-@@ -0,0 +1,120 @@
+@@ -0,0 +1,123 @@
 +#include <stdio.h>
 +#include <string.h>
 +#include <unistd.h>
@@ -557,6 +557,9 @@ index 0000000..fc402a7
 +        else if (!strcmp(c, "encombat")) { fprintf(stderr, "[T] encombat %d\n", isInCombat() ? 1 : 0); }
 +        else if (!strcmp(c, "heal")) { critterAdjustHitPoints(gDude, 500); }
 +        else if (!strcmp(c, "porte") || !strcmp(c, "arme")) { bool worn = !strcmp(c, "porte"); for (Object* o = objectFindFirst(); o; o = objectFindNext()) if (PID_TYPE(o->pid) == OBJ_TYPE_CRITTER && (o->pid & 0xffffff) == a) { Object* old = worn ? critterGetArmor(o) : critterGetItem2(o); if (old) { if (worn) old->flags &= ~OBJECT_WORN; else _inven_unwield(o, 1); } if (b) { Object* it; if (objectCreateWithPid(&it, b) == 0) { itemAdd(o, it, 1); _obj_disconnect(it, nullptr); if (worn) { it->flags |= OBJECT_WORN; if (o == gDude) { _adjust_ac(o, old, it); int look = armorGetMaleFid(it); if (look != -1) objectSetFid(o, buildFid(OBJ_TYPE_CRITTER, look & 0xFFF, ANIM_STAND, 0, o->rotation + 1), nullptr); } } else if (o == gDude) { for (int k = 0; k < o->data.inventory.length; k++) o->data.inventory.items[k].item->flags &= ~OBJECT_IN_RIGHT_HAND; it->flags |= OBJECT_IN_RIGHT_HAND; } else _inven_wield(o, it, 1); } } fprintf(stderr, "[T] habille %s\n", objectGetName(o)); break; } }
++        else if (!strcmp(c, "sac")) { for (Object* o = objectFindFirst(); o; o = objectFindNext()) if (PID_TYPE(o->pid) == OBJ_TYPE_CRITTER && o->data.inventory.length > 0 && strstr(objectGetName(o), "Rose")) { Inventory* v = &o->data.inventory; fprintf(stderr, "[T] sac %s tile %d:", objectGetName(o), o->tile); for (int k = 0; k < v->length; k++) fprintf(stderr, " %d x%d;", v->items[k].item->pid, v->items[k].quantity); fprintf(stderr, "\n"); } }
++        else if (!strcmp(c, "meilleure")) { for (Object* o = objectFindFirst(); o; o = objectFindNext()) if (PID_TYPE(o->pid) == OBJ_TYPE_CRITTER && (o->pid & 0xffffff) == a) { Object* w = _ai_search_inven_weap(o, false, nullptr); Object* n = critterGetItem2(o); fprintf(stderr, "[T] meilleure %d en main %d\n", w ? w->pid : -1, n ? n->pid : -1); break; } }
++        else if (!strcmp(c, "nomme")) { Object* o = at(a, b, d >> 24, d); if (o) _obj_look_at(gDude, o); else fprintf(stderr, "[T] nomme nothing\n"); }
 +        else if (!strcmp(c, "dessin")) { for (Object* o = objectFindFirst(); o; o = objectFindNext()) if (PID_TYPE(o->pid) == OBJ_TYPE_CRITTER && (o->pid & 0xffffff) == a) { char nm[64] = ""; artCopyFileName(OBJ_TYPE_CRITTER, o->fid & 0xFFF, nm); fprintf(stderr, "[T] dessin %d %d %s\n", o->fid & 0xFFF, (o->fid & 0xF000) >> 12, nm); break; } }
 +        else if (!strcmp(c, "who")) { for (Object* o = objectFindFirstAtElevation(a); o; o = objectFindNextAtElevation()) if (PID_TYPE(o->pid) == OBJ_TYPE_CRITTER) fprintf(stderr, "[T] %s tile %d (%d,%d) dead %d hidden %d team %d hp %d\n", critterGetName(o), o->tile, 199 - o->tile % 200, o->tile / 200, critterIsDead(o), (o->flags & OBJECT_HIDDEN) != 0, o->data.critter.combat.team, critterGetHitPoints(o)); }
 +        else if (!strcmp(c, "see")) { for (Object* o = objectFindFirstAtElevation(a); o; o = objectFindNextAtElevation()) if (PID_TYPE(o->pid) == OBJ_TYPE_CRITTER && o != gDude) { Object* ob = nullptr; _make_straight_path(o, o->tile, gDude->tile, nullptr, &ob, 16); Script* sc = nullptr; scriptGetScript(o->sid, &sc); fprintf(stderr, "[T] see %s (%d,%d) dist %d within %d obst %s %x sid %x scr %d combat %d\n", critterGetName(o), 199 - o->tile % 200, o->tile / 200, objectGetDistanceBetween(o, gDude), isWithinPerception(o, gDude), ob ? objectGetName(ob) : "-", ob ? ob->pid : 0, o->sid, sc ? sc->index : -1, isInCombat()); } }

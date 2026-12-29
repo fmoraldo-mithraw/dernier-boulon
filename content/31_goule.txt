@@ -1,8 +1,12 @@
 @ BODOLOR | Dolorès, mairesse de Neuf-Cents | Dolores, mayor of Nine Hundred | <Jeune homme^Jeune fille> ! On ne frappe pas une dame de cent quatre-vingt-dix ans ! | <Young man^Young lady>! You do not hit a lady of a hundred and ninety! | town | Dolorès | Dolores
 ! Une goule en tablier fleuri. Il lui manque une oreille, mais pas la boucle qui allait avec : elle l'a accrochée ailleurs. | A ghoul in a flowered apron. She's missing an ear, but not the earring: she put it somewhere else.
 * fini {$PETI=5; met; x(global_var($LITS) < 6 and global_var($DIVORCE) != 3 and global_var($DIVORCE) != 5 and &PRADEL != 2)}
+* chaleur {met; x(&REPNC >= 50 and &CHDOLO == 0)}
 * retour {met}
 * accueil
+= chaleur {&CHDOLO:=1}
+"Regardez qui revient !" crie Dolorès vers les fenêtres. "Vous voyez, je vous l'avais dit ! J'ai gagné trois paris et une paire de gants." Elle te tapote le bras avec beaucoup de précaution, pour ne pas y laisser un doigt. | "Look who's back!" Dolorès shouts at the windows. "See, I told you! I've just won three bets and a pair of gloves." She pats your arm with great care, so as not to leave a finger behind.
+- retour {iq 0} Gardez les gants, ils vous iront bien. | Keep the gloves, they'll suit you.
 = accueil {met}
 Ne marchez pas sur la pelouse ! ... Enfin, c'en était une, avant la guerre. Moi, c'est Dolorès, et je m'occupe un peu de tout le monde, ici. Bienvenue à Neuf-Cents. Vous prendrez bien une part de tarte ? Vous n'êtes pas obligé<^e> de la regarder, seulement de la finir. | Keep off the lawn! ... Well, it was one, before the war. I'm Dolores, and I look after everybody a little around here. Welcome to Nine Hundred. You'll have a slice of pie, won't you? You don't have to look at it, only to finish it.
 ? {x(party_member_obj(16777323) != 0)} Ne marchez pas sur la pelouse ! ... Oh, mais vous nous amenez un docteur ! Un vrai ! Dites, docteur, vous n'auriez pas une oreille sur vous, par hasard ? Non, pas pour m'écouter. Pour me la poser. ... Bon, tant pis. Moi, c'est Dolorès. Bienvenue à Neuf-Cents, et prenez donc une part de tarte. | Keep off the lawn! ... Oh, but you've brought us a doctor! A real one! Say, doctor, you wouldn't happen to have an ear on you, would you? No, not to listen to me. To put on me. ... Well, never mind. I'm Dolores. Welcome to Nine Hundred, and do have a slice of pie.

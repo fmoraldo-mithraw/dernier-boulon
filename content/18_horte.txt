@@ -2,8 +2,12 @@
 ! Une femme solide, plantée devant la maison numéro 2. Elle a peint le 2 elle-même, très gros, pour qu'on le voie d'en face. | A sturdy woman, planted in front of house number 2. She painted the 2 herself, very large, so it could be seen from across the road.
 * union {$VIS=3}
 * serein {$VIS=4}
+* chaleur {met; x(&REPPA >= 50 and &CHHORT == 0)}
 * retour {met}
 * accueil
+= chaleur {&CHHORT:=1}
+Hortense se lève sur la pointe des pieds et t'embrasse sur la joue gauche, puis sur la droite. "Deux fois. Je ne le fais qu'aux gens de la famille. Vous avez bonne mine, <mon petit^ma petite>. Vous avez surtout l'air de quelqu'un d'ici." | Hortense gets up on tiptoe and kisses you on the left cheek, then on the right. "Twice. I only do that with family. You look well, dear. Most of all, you look like somebody from here."
+- retour {iq 0} Ca me touche, madame. | I'm touched, ma'am.
 = accueil {met}
 Stop ! Vous êtes pair ou impair ? ... Comment ça, vous n'avez pas de numéro ? Alors restez au milieu de la route, je vous prie. C'est la zone neutre. C'est aussi là qu'on jette les ordures, mais il fallait bien les mettre quelque part. | Stop! Are you even or odd? ... What do you mean, you don't have a number? Then stay in the middle of the road, please. That's the neutral zone. It's also where we throw the garbage, but it had to go somewhere.
 = retour

@@ -217,6 +217,7 @@ Au sud, entre l'Abri 13 et l'Abri 15, dans la RNC. Pour un personnage de niveau 
 |---|---|
 | [Le camp dans les collines](depotville.md#le-camp-dans-les-collines) | Ruth Maddox, qui commande la garnison |
 | [L'eau brune](depotville.md#leau-brune) | Walt Briggs, à la porte de la ville |
+| [Les affaires du shérif](depotville.md#les-affaires-du-shérif) | Le shérif Amos Lars, au tribunal de Dépôtville |
 
 #### [Une autre eau](eau-claire.md)
 

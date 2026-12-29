@@ -2,8 +2,12 @@
 ! Un vieil homme devant une cabine bleue. Il lui tourne le dos par respect, et il se retourne toutes les dix secondes par inquiétude. | An old man in front of a blue box. He keeps his back to it out of respect, and turns around every ten seconds out of worry.
 * docteur {&DOCTEU=2}
 * savant {&DOCTEU=3}
+* chaleur {met; x(&REPEG >= 50 and &CHHORA == 0)}
 * retour {met}
 * accueil
+= chaleur {&CHHORA:=1}
+Horace vient à ta rencontre dans l'allée, ce qu'il ne fait pour personne. "Nous prions pour qu'on vienne, et vous venez. Du point de vue de la foi, vous nous compliquez un peu les choses. Mais asseyez-vous donc, et restez." | Horace comes down the aisle to meet you, which he doesn't do for anybody. "We pray for somebody to come, and you come. From the point of view of faith, you're making things a little complicated. But do sit down, and stay."
+- retour {iq 0} Je ne fais que passer. Mais je repasserai. | I'm only passing through. But I'll be back.
 = accueil {met; &DOCTEU=0?1}
 Bienvenue à Church-City. Je suis frère Horace, et voici la Cabine. Elle est apparue un matin, avec un bruit étrange. A l'intérieur, il y a le Docteur. Il en est sorti une seule fois, il a dit "je reviens", et il est rentré. Alors nous l'attendons, depuis cent soixante-quatre ans. Vous ne seriez pas docteur, par hasard ? | Welcome to Church-City. I'm Brother Horace, and this is the Box. It appeared one morning, with a strange noise. Inside is the Doctor. He came out just once, he said "I'll be right back", and he went back in. So we've been waiting for him, for a hundred and sixty-four years. You wouldn't happen to be a doctor?
 = retour

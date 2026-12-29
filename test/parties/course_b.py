@@ -30,6 +30,6 @@ def court(p,a,b):
     cmd('tele %d 0'%h(*a),wait=1); time.sleep(3); mate(131); dit("J'ai une consigne"); dit('Attendez-moi ici'); bye(); time.sleep(1); meet('Blandine',0); cmd('tele %d 0'%h(*b),wait=1); dit('On repart'); OPEN[0]=0
     for k in range(9): shot('%s%02d'%(p,k)); 
     time.sleep(1)
-for p,q,a in (('c',17,'nablue'),('p',3,'hapowr'),('m',2,'hfmetl')):
+for p,q,a in (('c',17,'nablue'),('p',3,'blpowr'),('m',2,'blmeta')):
     cmd('porte 131 %d'%q,wait=2.5); n=len(log()); cmd('dessin 131',wait=.8); check(a in log()[n:],'armure %d : son dessin aux bras leves'%q); court(p,(84,112),(106,107))
 print('ECHECS',FAIL)

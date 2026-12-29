@@ -6,7 +6,7 @@ import numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from dinosaure import palette,noise,frm,cone,egg,melt,quant,ROOT
 from veilleur import box,tube,ring,wire
-from volume import render,write,sheet,ink,lit,RUST
+from volume import render,write,sheet,ink,lit,bande,RUST
 def dress(z): return 7.6-.062*z+2.2*np.exp(-z/7.)          # la robe, plus large en bas
 def ange(p,pose,a):
     """Tournee de a : elle regarde vers -y quand a = 0."""
@@ -43,12 +43,12 @@ def visage(pose,a):
     return f
 def six(name,pose,pal):
     """Un dessin de decor a six directions : le jeu prend celle ou l'objet est tourne."""
-    made=[]; W,H=78,118; body=b''; off=[]; sx=[]
+    made=[]; W,H=78,118; rangs=[]
     for r in range(6):
         # direction r du jeu : 0 en haut a droite, 1 a droite, 2 en bas a droite, 3 en bas a gauche, 4 a gauche, 5 en haut a gauche ; ici -y va en haut a gauche
         a=-np.radians(60*(r-5)); R=render(lambda p,a=a: ange(p,pose,a),{0:pierre,1:pierre,2:visage(pose,a),3:lambda p,g,b: pierre(p,g,b,(150,148,140))},W,H,39,98,seed=31+pose,n=3,bump=.26,dust=.35,shadow=30)
-        rgb,on,fx,fy=R; px=quant(rgb,on,pal); ys,xs=np.where(px>0); y0,y1=ys.min(),ys.max()+1; half=max(fx-xs.min(),xs.max()+1-fx); px=px[y0:y1,fx-half:fx+half]; dy=y1-fy-1; off.append(len(body)); body+=struct.pack('>HHIhh',px.shape[1],px.shape[0],px.size,0,dy)+px.astype(np.uint8).tobytes(); made.append(px)
-    open(os.path.join(ROOT,'art/depot',name+'.frm'),'wb').write(struct.pack('>IHHH',4,10,0,1)+bytes(24)+struct.pack('>6I',*off)+struct.pack('>I',len(body))+body); print(name,[m.shape[::-1] for m in made]); return made
+        rgb,on,fx,fy=R; px=quant(rgb,on,pal); ys,xs=np.where(px>0); y0,y1=ys.min(),ys.max()+1; half=max(fx-xs.min(),xs.max()+1-fx); px=px[y0:y1,fx-half:fx+half]; rangs.append([(px,y1-fy-1)]); made.append(px)
+    open(os.path.join(ROOT,'art/depot',name+'.frm'),'wb').write(bande(rangs)); print(name,[m.shape[::-1] for m in made]); return made
 def balance(p):
     """Une balancoire : deux A de tube, une poutre, un siege qui pend, l'autre ne tient plus que d'un cote."""
     x,y,z=p.T; o=[]; T=[]
@@ -146,16 +146,16 @@ def oeil(ouvert): return lambda p,g,b: ((np.array([110,170,214]) if ouvert else 
 def dalek(pal,parts=None):
     """Le personnage : debout (six directions, trois images ou la tete cherche), et eteinte, la tige baissee."""
     out=os.path.join(ROOT,'art/critters'); os.makedirs(out,exist_ok=True); made=[]
-    def bande(name,frames,mort,ouvert=False):
-        body=b''; off=[]
+    def poses(name,frames,mort,ouvert=False):
+        rangs=[]
         for r in range(6):
-            off.append(len(body))
+            rangs.append([])
             for w in frames:
-                a=-np.radians(60*(r-5))+w; rgb,on,fx,fy=render(lambda p,a=a: machine(p,a,mort),{0:bronze,1:fer,2:bosse,3:noir_,4:lampe(mort),5:oeil(ouvert),6:chaine},170,130,85,104,seed=41,n=2,bump=.2,dust=.45,shadow=46); px=quant(rgb,on,pal); ys,xs=np.where(px>0); y0,y1=ys.min(),ys.max()+1; h=max(fx-xs.min(),xs.max()+1-fx); px=px[y0:y1,fx-h:fx+h]; body+=struct.pack('>HHIhh',px.shape[1],px.shape[0],px.size,0,y1-fy-1)+px.astype(np.uint8).tobytes()
+                a=-np.radians(60*(r-5))+w; rgb,on,fx,fy=render(lambda p,a=a: machine(p,a,mort),{0:bronze,1:fer,2:bosse,3:noir_,4:lampe(mort),5:oeil(ouvert),6:chaine},170,130,85,104,seed=41,n=2,bump=.2,dust=.45,shadow=46); px=quant(rgb,on,pal); ys,xs=np.where(px>0); y0,y1=ys.min(),ys.max()+1; h=max(fx-xs.min(),xs.max()+1-fx); px=px[y0:y1,fx-h:fx+h]; rangs[-1].append((px,y1-fy-1))
                 if r==3: made.append(px)
-        open(out+'/machine_'+name+'.frm','wb').write(struct.pack('>IHHH',4,2,0,len(frames))+bytes(24)+struct.pack('>6I',*off)+struct.pack('>I',len(body))+body); print('dalekk'+name)
-    if not parts or 'aa' in parts: bande('aa',(0,.14,0,-.16),False)
-    if not parts or 'ra' in parts: bande('ra',(0,),True)
+        open(out+'/machine_'+name+'.frm','wb').write(bande(rangs,2)); print('dalekk'+name)
+    if not parts or 'aa' in parts: poses('aa',(0,.14,0,-.16),False)
+    if not parts or 'ra' in parts: poses('ra',(0,),True)
     return made
 if __name__=='__main__':
     pal=palette(sys.argv[1]); only=sys.argv[3:]; made=[]; want=lambda n: not only or n in only

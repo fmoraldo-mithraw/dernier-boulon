@@ -1,0 +1,205 @@
+@ BOSHERI | Shérif Amos Lars | Sheriff Amos Lars | Lâchez votre arme ! | Drop your weapon! | depot | Shérif Lars | Sheriff Lars
+! Un homme noir d'une cinquantaine d'années, en chemise rouge, avec une étoile découpée dans une boîte de conserve. Il lit un registre, et il tourne les pages avec beaucoup de respect. | A black man of about fifty in a red shirt, with a star cut out of a tin can. He's reading a ledger, and turns the pages with great respect.
+* retour {met}
+* accueil
+= accueil {met}
+Amos Lars, shérif. Mon arrière-grand-père commandait les gardes de Killian. La RNC a gardé les gardes, elle leur a donné un uniforme, et moi, on m'a laissé l'étoile. Vous venez déposer une plainte, ou vous êtes la plainte ? | Amos Lars, sheriff. My great-grandfather commanded Killian's guards. The NCR kept the guards and gave them a uniform, and me, they let me keep the star. Are you here to file a complaint, or are you the complaint?
+= retour
+Le registre est ouvert, et il n'a pas maigri. Je vous écoute. | The ledger's open, and it hasn't gotten any thinner. I'm listening.
+% Autre chose ? | Anything else?
++ accueil,retour
+- travail {x(&FUSIL == 0 or &TERRI == 0 or &ADLER == 0)} Vous auriez du travail pour quelqu'un comme moi ? | Would you have any work for somebody like me?
+- affaires {x((&FUSIL >= 1 and &FUSIL <= 2) or (&TERRI >= 1 and &TERRI <= 2) or (&ADLER == 1 or &ADLER == 7))} Où en sont mes affaires ? | Where do my cases stand?
+- verite {&FUSIL=2; &FUSPRI=0} Votre prisonnier n'a rien volé. Rose Darkwater a mis le fusil en gage elle-même. | Your prisoner didn't steal anything. Rose Darkwater pawned the rifle herself.
+- rendu {&FUSIL=2; &FUSPRI=2} Rose Darkwater a retrouvé son fusil. Elle retire sa plainte. | Rose Darkwater has found her rifle. She's withdrawing her complaint.
+- coupable {&FUSIL=1} Pour le fusil, c'est votre prisonnier. Il n'y a rien à chercher. | About the rifle, it's your prisoner. There's nothing to look for.
+- terpaye {x(&TERRI >= 3); &TERPAY=0} Plus rien ne creuse sous l'enceinte. | Nothing's digging under the wall anymore.
+- adlfini {x(&ADLER == 3 or &ADLER == 4 or &ADLER == 6); &ADLPAY=0} C'est réglé, chez Adler. | It's settled at Adler's.
+- ville {} Il y a beaucoup de crimes, ici ? | Is there much crime here?
+- . {} Je vous laisse à votre registre. | I'll leave you to your ledger.
+= ville
+Des portefeuilles, des poings, une brahmine peinte en noir pour être vendue deux fois. Les vrais crimes, dans une ville comme celle-ci, on les commet avec un tampon, et ils ne passent pas par mon bureau. | Wallets, fists, a brahmin painted black so it could be sold twice. In a town like this one the real crimes are committed with a rubber stamp, and they don't come through my office.
+- retour {iq 0} Je vois. | I see.
+= travail
+J'ai trois agents. Deux gardent la porte du tribunal, et le troisième garde les deux autres. Alors les petites affaires s'entassent, et personne ne vient les réclamer, sauf ceux à qui elles arrivent. | I have three officers. Two of them guard the courthouse door, and the third guards the other two. So the small cases pile up, and nobody comes asking after them, except the people they happen to.
+? {x(&FUSIL + &TERRI + &ADLER >= 1)} Il mouille son doigt, et il tourne une page. "Il en reste, oui. Il en reste toujours. Laquelle ?" | He wets a finger and turns a page. "There are some left, yes. There are always some left. Which one?"
+- fusil {&FUSIL=0} Il y a quelqu'un dans votre cellule ? | Is there somebody in your cell?
+- terrier {&TERRI=0} Quelque chose de dangereux ? | Anything dangerous?
+- adler {&ADLER=0} La plus urgente ? | The most urgent one?
+- retour {iq 0} Pas aujourd'hui. | Not today.
+= fusil {&FUSIL:=1; xp 50}
+Eli Novak, un vagabond. Il dormait sous l'auvent de Rose Darkwater, la nuit où on lui a volé le fusil de Killian. Quatre vis, pas une vitre cassée. Le juge passe bientôt, et un vagabond, pour un juge, c'est déjà une preuve. Moi, il m'en faut une autre. | Eli Novak, a drifter. He was sleeping under Rose Darkwater's awning the night Killian's rifle was stolen from her. Four screws, not one broken window. The judge is due soon, and to a judge, a drifter is already evidence. Me, I need another kind.
+- travail {x(&TERRI == 0 or &ADLER == 0)} Je m'en occupe. Et les autres affaires ? | I'll look into it. What about the other cases?
+- . {} Je vais lui parler. | I'll go talk to him.
+= terrier {&TERRI:=1; xp 50}
+Quelque chose creuse sous l'enceinte, du côté des épaves, à gauche quand on sort de l'hôpital. Trois chiens ont disparu, et un gamin y a laissé une chaussure, heureusement sans rien dedans. Si la terre s'en va, les voitures tombent, et une ville sans mur, c'est un campement. | Something's digging under the wall, over by the wrecks, on the left as you come out of the hospital. Three dogs have gone missing, and a kid left a shoe there, with nothing in it, luckily. If the earth goes, the cars come down, and a town without a wall is a campsite.
+- travail {x(&FUSIL == 0 or &ADLER == 0)} J'irai voir. Et les autres affaires ? | I'll have a look. What about the other cases?
+- . {} J'irai voir. | I'll have a look.
+= adler {&ADLER:=1; xp 50}
+Josef Adler, dans le quartier de Killian. Il doit onze dollars au Bureau des eaux depuis l'hiver. On a envoyé un huissier, et le vieux l'a reçu avec un fusil. Demain, la loi m'oblige à enfoncer sa porte. J'aimerais bien ne pas avoir à le faire, pour onze dollars. | Josef Adler, over in Killian's quarter. He's owed the Water Office eleven dollars since the winter. They sent a bailiff, and the old man met him with a rifle. Before long the law's going to make me kick his door in. I'd just as soon not do that over eleven dollars.
+- adler2 {} Pourquoi ne paie-t-il pas ? | Why doesn't he pay?
+- . {} Je vais essayer. | I'll try.
+= adler2
+C'est la question que l'huissier n'a pas posée. Sa femme est morte à l'hôpital, cet hiver. Depuis, il ne parle plus à personne, et je ne suis pas sûr que les deux choses n'aient rien à voir. | That's the question the bailiff didn't ask. His wife died at the hospital this winter. He hasn't talked to anybody since, and I'm not sure the two things have nothing to do with each other.
+- . {} Je vais essayer. | I'll try.
+= affaires
+J'ai tout écrit, comme ça, on ne pourra pas dire que je l'ai oublié. | I've written it all down. That way nobody can say I forgot.
+- aff_fusil {x(&FUSIL >= 1 and &FUSIL <= 2)} Le fusil de Killian. | Killian's rifle.
+- aff_terre {x(&TERRI >= 1 and &TERRI <= 2)} Ce qui creuse sous le mur. | Whatever's digging under the wall.
+- aff_adler {x(&ADLER == 1 or &ADLER == 7)} Le vieil Adler. | Old Adler.
+- retour {iq 0} Rien, merci. | Nothing, thanks.
+= aff_fusil
+Le vagabond est à côté, dans la cellule. Rose est dans son magasin. L'un des deux ne m'a pas tout dit, et je crois savoir lequel, mais je ne peux pas l'écrire. Trouvez-moi quelque chose que je puisse écrire. | The drifter's next door, in the cell. Rose is in her store. One of them hasn't told me everything, and I think I know which, but I can't write that down. Find me something I can write down.
+- retour {iq 0} D'accord. | All right.
+= aff_terre
+A l'intérieur du mur, derrière l'hôpital, entre deux épaves. Il y a de la terre fraîche. Ne mettez pas la main dedans pour voir. | Inside the wall, behind the hospital, between two wrecks. There's fresh earth. Don't put your hand in to check.
+- retour {iq 0} D'accord. | All right.
+= aff_adler
+La baraque à deux pièces, au bout du quartier de Killian, avec un tas de pierres contre le mur. Frappez avant d'entrer, et restez à côté de la porte, pas devant. | The two-room shack at the end of Killian's quarter, with a pile of rocks against the wall. Knock before you go in, and stand beside the door, not in front of it.
+- retour {iq 0} D'accord. | All right.
+= verite {&FUSIL:=3; xp 700; karma 15; caps 100}
+Rose. Il pose son crayon, et il regarde longtemps la chaise vide où elle s'est assise pour porter plainte. "Elle a signé. Elle savait qu'il était dans la cellule, et elle a signé." Il se lève, il prend ses clés, et tu entends la grille s'ouvrir à côté. "Cent dollars. C'est ce que coûtait le juge." | Rose. He puts down his pencil and looks at the empty chair she sat in to file her complaint. "She signed it. She knew he was in the cell, and she signed it." He gets up and takes his keys, and you hear the bars open next door. "A hundred dollars. That's what the judge would have cost."
+- punir {} Qu'est-ce que vous allez lui faire ? | What are you going to do to her?
+- . {} Il était innocent. C'est tout. | He was innocent. That's all.
+= punir
+La moitié de la ville mange à crédit chez elle, moi compris. Je vais aller la voir, je vais lui faire relire sa déposition à voix haute, et je crois que cela suffira. Elle a encore honte. Le jour où elle n'aura plus honte, je reviendrai avec la clé. | Half the town eats on credit at her store, me included. I'm going to go see her and have her read her statement out loud, and I think that'll do. She's still ashamed. The day she isn't, I'll come back with the key.
+- . {} C'est votre ville, shérif. | It's your town, sheriff.
+= rendu {&FUSIL:=4; xp 900; karma 10; caps 100}
+Retrouvé. Il regarde tes mains, puis la porte, puis le registre, où il écrit un seul mot. "Mon arrière-grand-père disait qu'un bon shérif sait tout, et qu'un très bon shérif n'en écrit que la moitié." Il va ouvrir la cellule lui-même. | Found. He looks at your hands, then at the door, then at the ledger, where he writes a single word. "My great-grandfather used to say a good sheriff knows everything, and a very good one only writes down half of it." He goes to open the cell himself.
+- . {} C'était un homme prudent. | He was a careful man.
+- retour {iq 0} Je n'ai rien dit. | I didn't say anything.
+= coupable
+Vous l'avez interrogé ? Vous avez parlé à Rose ? Je vous demande cela parce que, si j'écris votre phrase dans ce registre, il part casser des cailloux pour six ans, et que votre nom sera à côté du sien. | Did you question him? Did you talk to Rose? I'm asking because if I write that down in this ledger, he goes off to break rocks for six years, and your name will be next to his.
+- condamne {} Ecrivez. | Write it down.
+- retour {iq 0} Attendez. Je vais vérifier. | Wait. Let me check.
+= condamne {&FUSIL:=5; xp 100; karma -25; caps 50}
+Il écrit lentement, et il souffle sur l'encre. Deux agents passent dans la pièce d'à côté. Il y a une voix qui dit "Mais je dormais", deux fois, et puis une porte. "Cinquante dollars", dit le shérif. "C'est le tarif pour une réponse rapide." | He writes slowly, and blows on the ink. Two officers go into the next room. A voice says "But I was asleep," twice, and then there's a door. "Fifty dollars," says the sheriff. "That's the rate for a quick answer."
+- . {} [Prendre l'argent.] | [Take the money.]
+= terpaye {&TERPAY:=1; xp 500; karma 5; caps 150}
+J'ai envoyé quelqu'un poser l'oreille par terre. Il n'a rien entendu, et il s'est endormi, alors je veux bien vous croire. Cent cinquante dollars, sur le budget de la peinture. | I sent somebody to put his ear to the ground. He heard nothing, and fell asleep, so I'm inclined to believe you. A hundred and fifty dollars, out of the paint budget.
+? {&TERRI=5} Un fermier les a vues passer, ce matin : la mère devant, trois petits derrière, qui s'éloignaient vers les collines. Il a cru que c'était un mirage, et moi, je sais à qui je le dois. Cent cinquante dollars. | A farmer saw them go by this morning: the mother in front, three little ones behind, heading off to the hills. He thought it was a mirage, and I know who I owe it to. A hundred and fifty dollars.
+- retour {iq 0} Le mur tiendra. | The wall will hold.
+- . {} Bonne journée, shérif. | Good day, sheriff.
+= adlfini {&ADLPAY:=1; xp 200; caps 100}
+Je l'ai vu passer dans la rue, à midi, avec son chapeau. Il est allé jusqu'à la tombe de sa femme, et il est revenu. C'est la plus belle arrestation que je n'aie jamais faite. Voilà cent dollars. | I saw him go by in the street at noon with his hat on. He walked as far as his wife's grave, and he came back. It's the finest arrest I never made. Here's a hundred dollars.
+? {&ADLER=4} Onze dollars. Il ferme le registre sans rien écrire. "On va vendre la baraque pour payer l'enterrement, et il restera de quoi payer la facture. Voilà votre argent. Je vous demande seulement de ne pas me dire merci." | Eleven dollars. He closes the ledger without writing anything. "They'll sell the shack to pay for the burial, and there'll be enough left to pay the bill. Here's your money. I only ask that you don't thank me."
+? {&ADLER=6} Il a pris la route avec une couverture. Personne n'est mort, la loi est contente, et le Bureau des eaux a une baraque de plus. Voilà cent dollars. Je n'ai pas dit que c'était une bonne journée. | He took to the road with a blanket. Nobody's dead, the law is satisfied, and the Water Office has one more shack. Here's a hundred dollars. I didn't say it was a good day.
+- travail {x(&FUSIL == 0 or &TERRI == 0)} Il y a d'autres affaires ? | Are there any other cases?
+- . {} Au revoir, shérif. | Goodbye, sheriff.
+
+@ BOPRISO | Eli Novak, vagabond | Eli Novak, drifter | Je n'ai rien fait ! | I didn't do anything! | depot | Eli Novak | Eli Novak
+! Un homme maigre, assez jeune, qui a plié sa couverture en quatre, comme s'il devait la rendre. | A thin man, fairly young, who has folded his blanket in four as if he'd have to give it back.
+* retour {met}
+* accueil
+= accueil {met}
+C'est propre, ici, il n'y a pas à dire. Si vous venez pour le fusil, je dormais. Je l'ai dit au shérif, je le dirai au juge, et je crois que ça ne servira à rien les deux fois. | It's clean in here, I'll say that. If you've come about the rifle, I was asleep. I told the sheriff, I'll tell the judge, and I don't think it'll do me any good either time.
+= retour
+Toujours là. On me nourrit, on ne me crie pas dessus. J'ai connu des villes où j'étais libre et où c'était pire. | Still here. They feed me, and nobody shouts at me. I've known towns where I was free and it was worse.
+% Oui ? | Yes?
++ accueil,retour
+- nuit {&FUSIL=1; &FUSCLE=0} Vous n'avez rien entendu, cette nuit-là ? | You didn't hear anything that night?
+- fusilp {&FUSIL=1} Vous saviez qu'il y avait un fusil sur ce mur ? | Did you know there was a rifle on that wall?
+- espoir {&FUSIL=2} Je sais que ce n'est pas vous. | I know it wasn't you.
+- . {} Tenez bon. | Hang in there.
+= nuit {&FUSCLE:=1; xp 100}
+Si. Une clé. Il réfléchit, et on voit que personne ne le lui avait demandé. "Quelqu'un a ouvert la porte du magasin avec une clé, il est resté un moment, et il a refermé à clé derrière lui. J'ai pensé que c'était la patronne, alors je me suis rendormi. Un voleur, ça ne referme pas." | I did. A key. He thinks about it, and you can tell nobody had asked him. "Somebody opened the store with a key, stayed a while, and locked up again behind them. I figured it was the owner, so I went back to sleep. A thief doesn't lock up."
+- retour {iq 0} Non, en effet. | No, he doesn't.
+= fusilp
+Tout le monde le sait. Il paraît qu'il y a une plaque dessous. Moi, je regardais surtout les couvertures, à côté. S'il fallait que je vole, je volerais une couverture. | Everybody knows that. I hear there's a plaque under it. Me, I was mostly looking at the blankets next to it. If I had to steal, I'd steal a blanket.
+- retour {iq 0} Je comprends. | I understand.
+= espoir
+Il ne répond pas tout de suite. Il déplie la couverture, puis il la replie. "Alors dites-le à quelqu'un qui a une clé", dit-il. | He doesn't answer right away. He unfolds the blanket, then folds it up again. "Then tell somebody who has a key," he says.
+- . {} J'y vais. | I'm on my way.
+
+@ BOADLER | Josef Adler | Josef Adler | Sortez de chez moi ! | Get out of my house! | depot | Josef Adler | Josef Adler
+! Un vieil homme très droit, rasé de près, avec un fusil de chasse. Sur le lit, dans l'autre pièce, il n'y a de draps que d'un seul côté. | A very upright old man, close-shaven, with a hunting rifle. On the bed in the other room, only one side has sheets.
+* calme {&ADLER=3}
+* retour {met}
+* accueil
+= accueil {met}
+Pas un pas de plus. Le fusil est chargé, et je vois encore bien de près. Si c'est pour les onze dollars, vous pouvez repartir, et si c'est pour me plaindre, aussi. | Not one step further. The rifle's loaded, and I still see fine up close. If it's about the eleven dollars you can turn around, and if it's to pity me, the same goes.
+? {&ADLER=0} Je ne vous connais pas, et la porte n'était pas ouverte. Sortez, s'il vous plaît. | I don't know you, and the door wasn't open. Leave, please.
+= retour
+Encore vous. Restez où vous êtes. | You again. Stay where you are.
+% Dites-le, et partez. | Say it, and go.
++ accueil,retour
+- facture {&ADLER=1; &ADLFAC=0} C'est quoi, ces onze dollars ? | What are the eleven dollars for?
+- papier {&ADLER=1; &ADLPAP=1} [Lui donner la facture barrée.] La facture n'aurait jamais dû exister. | [Give him the canceled bill.] This bill should never have existed.
+- payee {&ADLER=1; &ADLPAP=2} La facture est payée. Vous ne devez plus rien. | The bill's been paid. You don't owe anything anymore.
+- alliance {&ADLER=1; &ADLALL=1} [Lui tendre l'alliance.] La docteure Abbott a gardé ceci pour vous. | [Hold out the ring.] Doctor Abbott kept this for you.
+~ calme1/non 14 -40 {&ADLER=1; &ADLFAC=1; &ADLALL=0; &ADLPAP!=1} Votre femme ne voudrait pas qu'on vous enterre à côté d'elle pour onze dollars. | Your wife wouldn't want you buried next to her over eleven dollars.
+~ calme1/non 14 0 {&ADLER=1; &ADLFAC=1; &ADLALL=2} Elle vous attend depuis l'hiver, Monsieur Adler. Personne ne va plus la voir. | She's been waiting for you since the winter, Mister Adler. Nobody goes to see her anymore.
+~ desarme/non 10 -25 {&ADLER=1; &ADLPAP!=1; &ADLALL=0} [Retirer les cartouches du fusil pendant qu'il regarde la porte.] | [Slip the shells out of the rifle while he's watching the door.]
+- force {&ADLER=1; &ADLPAP!=1; &ADLALL=0} Donnez-moi ce fusil, ou je le prends. | Give me that rifle, or I'll take it.
+- . {} Je m'en vais. | I'm leaving.
+= facture {&ADLFAC:=1; xp 100}
+De l'eau. Trois seaux, à l'hôpital, le neuf janvier. Il connaît la facture par coeur. "On ne boit pas trois seaux, quand on meurt. Ils les ont pris après, pour la laver. Ils me l'ont comptée au tarif des commerces." | Water. Three buckets, at the hospital, on the ninth of January. He knows the bill by heart. "You don't drink three buckets when you're dying. They used them afterward, to wash her. They charged me for it at the commercial rate."
+- retour {iq 0} Quelqu'un aurait dû venir vous l'expliquer. | Somebody should have come and explained it to you.
+- . {} [Reculer jusqu'à la porte.] | [Back away to the door.]
+= papier {&ADLER:=3; &ADLPAP:=3; xp 900; karma 20}
+"Annulée. Erreur du Bureau." Il lit la ligne plusieurs fois, et il passe le pouce sur la signature, pour voir si l'encre est vraie. Puis il ouvre le fusil, il pose les deux cartouches sur la table, l'une à côté de l'autre, et il s'appuie contre le mur. "Ils ont écrit erreur", dit-il. "C'est tout ce que je voulais. Qu'ils l'écrivent." | "Canceled. Error by the Office." He reads the line several times, and runs his thumb over the signature to see if the ink is real. Then he opens the rifle, puts the two shells on the table side by side, and leans against the wall. "They wrote error," he says. "That's all I wanted. For them to write it."
+- . {} Reposez-vous, Monsieur Adler. | Get some rest, Mister Adler.
+= payee
+Payée ? Le canon remonte. "Alors je la devais. C'est ce que ça veut dire, payer. Vous avez signé à ma place que ma femme me devait de l'eau. Reprenez votre argent." | Paid? The barrel comes up. "Then I owed it. That's what paying means. You signed, in my place, that I owed for the water on my wife. Take your money back."
+~ calme1/non 14 -30 {} Je ne savais pas. Expliquez-moi. | I didn't know. Explain it to me.
+- . {} [Reculer.] | [Back away.]
+= alliance {&ADLALL:=2; xp 200; karma 5}
+Il baisse le fusil d'une main, parce qu'il a besoin de l'autre. "Je la croyais vendue", dit-il. Il la met à son petit doigt, où elle s'arrête à la première articulation. "Vous pouvez parler, maintenant. Pas trop fort." | He lowers the rifle with one hand, because he needs the other. "I thought it had been sold," he says. He puts it on his little finger, where it stops at the first joint. "You can talk now. Not too loud."
+- retour {iq 0} [Attendre un peu.] | [Wait a moment.]
+= calme1 {&ADLER:=3; xp 700; karma 15}
+Il ne dit rien pendant un moment, puis il ouvre le fusil et il en sort les cartouches, une par une. "Elle aurait trouvé cela ridicule", dit-il. "Elle m'aurait envoyé payer avec un gâteau." Il pose le fusil contre le mur, et c'est la première fois qu'il a l'air vieux. | He says nothing for a moment, then opens the rifle and takes out the shells, one by one. "She'd have found it ridiculous," he says. "She'd have sent me to pay with a cake." He leans the rifle against the wall, and it's the first time he looks old.
+- . {} Je préviendrai le shérif. | I'll let the sheriff know.
+= non {hurt 12}
+Le coup part dans le plancher, et le plancher t'arrive dans les jambes. "La prochaine, je viserai", dit-il. Sa main tremble, mais il recharge vite. | The shot goes into the floor, and the floor goes into your legs. "Next time I'll aim," he says. His hand is shaking, but he reloads fast.
+- . {} [Sortir.] | [Get out.]
+= desarme {&ADLER:=6; xp 400; karma -5}
+Il presse la détente, et on entend un petit clic. Il regarde le fusil, puis tes mains. Il ne crie pas. Il va prendre une couverture sur le lit, du côté où il y a des draps, et il s'arrête sur le seuil. "Dites-leur que c'est ouvert", dit-il. | He pulls the trigger, and there's a small click. He looks at the rifle, then at your hands. He doesn't shout. He goes and takes a blanket from the bed, on the side that has sheets, and stops in the doorway. "Tell them it's open," he says.
+- . {fade} [Le laisser passer.] | [Let him go by.]
+= force
+Il lève le canon à la hauteur de ta poitrine. Il ne tremble plus du tout. "J'ai soixante et onze ans", dit-il. "Vous croyez que vous me menacez de quoi ?" | He raises the barrel level with your chest. He isn't shaking at all anymore. "I'm seventy-one years old," he says. "What is it you think you're threatening me with?"
+- . {&ADLER:=7} [Lui prendre le fusil.] | [Go for the rifle.]
+- retour {iq 0} Vous avez raison. Je recule. | You're right. I'm backing off.
+= calme
+Asseyez-vous donc, si vous trouvez où. Je n'ai qu'une chaise de propre. Le café est mauvais, mais il est à l'eau de la fontaine, et ils ne me l'ont pas facturée. | Have a seat, if you can find one. I only have the one clean chair. The coffee's bad, but it's made with fountain water, and they didn't bill me for it.
+? {&SOIF>=1} Je n'ai plus de quoi faire du café, comme tout le monde. Mais la porte est ouverte. C'est déjà un changement. | I've got nothing to make coffee with, same as everybody. But the door's open. That's a change, at least.
+- . {} Portez-vous bien. | Take care of yourself.
+
+@ BOTERRI | Terrier | Burrow | ... | ... | none | Terrier | Burrow
+! De la terre fraîche, entre deux épaves, et un trou assez large pour un chien. Il en sort une odeur chaude. | Fresh earth between two wrecks, and a hole wide enough for a dog. A warm smell is coming out of it.
+* fini {x(&TERRI >= 3)}
+* rien {&TERRI=0}
+* accueil
+= rien
+Un trou, au pied du mur. Quelque chose l'a creusé, et ce n'est pas un enfant. | A hole at the foot of the wall. Something dug it, and it wasn't a child.
+- . {} [Ne pas y mettre la main.] | [Not put your hand in it.]
+= fini
+La terre est tassée, et rien ne bouge en dessous. | The earth is packed down, and nothing's moving underneath.
+- . {} [Partir.] | [Leave.]
+= accueil
+Le trou passe sous une voiture, et l'essieu ne repose déjà plus que d'un côté. Au bord, il y a des poils gris, et une laisse. | The hole runs under a car, and the axle is already resting on one side only. There's gray hair around the edge, and a leash.
+? {&TERRI=2} Elles sont là, au bout : la grosse respiration, et les trois petites. De l'autre côté du mur, la terre est meuble. | They're in there, at the far end: the big breath and the three little ones. On the other side of the wall the earth is loose.
++ accueil
+- ecoute {&TERRI=1; t1>=6} [S'allonger et écouter.] | [Lie down and listen.]
+~ bouche/bouche_non 13 -10 {} [Boucher le trou avec de la tôle et caler l'essieu.] | [Block the hole with sheet metal and shore up the axle.]
+~ ouvre/ouvre_non 17 -10 {&TERRI=2} [Dégager une sortie de l'autre côté du mur, pour qu'elles s'en aillent.] | [Dig a way out on the other side of the wall, so that they'll leave.]
+- sort {} [Frapper sur la carrosserie jusqu'à ce que ça sorte.] | [Bang on the bodywork until something comes out.]
+- . {} [Partir.] | [Leave.]
+= ecoute {&TERRI:=2; xp 100}
+Tu colles l'oreille au sol. Il y a une grosse respiration, lente, et trois petites, qui se bousculent. Ce n'est pas une bête qui chasse. C'est une mère qui n'a pas trouvé mieux. | You press your ear to the ground. There's one big breath, slow, and three little ones, jostling each other. It isn't an animal on the hunt. It's a mother who couldn't find anything better.
+- accueil {} [Se relever.] | [Get up.]
+= bouche {&TERRI:=3; xp 600}
+Une portière, deux jantes, et des pierres par-dessus. L'essieu remonte d'un cran, et la voiture arrête de grincer. En dessous, on gratte pendant une minute, puis on n'entend plus rien. | A car door, two rims, and rocks on top. The axle comes up a notch, and the car stops creaking. Underneath, something scratches for a minute, and then you can't hear anything.
+- . {} [S'essuyer les mains.] | [Wipe your hands.]
+= bouche_non {hurt 10}
+Tu as presque fini quand la tôle se soulève. Tu vois des dents, puis ta manche, puis la tôle retombe à côté du trou. | You're almost done when the sheet metal lifts. You see teeth, then your sleeve, then the metal drops next to the hole.
+- . {} [Reculer.] | [Back away.]
+= ouvre {&TERRI:=5; xp 800; karma 10}
+Tu fais le tour, et tu creuses là où la terre est molle. Au bout d'une heure, un museau sort, puis tout le reste, et trois boules grises derrière. La mère te regarde assez longtemps pour que tu comptes ses dents. Puis elle part vers les collines, et elle ne se retourne pas. | You go around and dig where the earth is soft. After an hour a snout comes out, then all the rest, and three gray balls behind it. The mother looks at you long enough for you to count her teeth. Then she sets off for the hills and doesn't look back.
+- . {} [Reboucher derrière elles.] | [Fill it in behind them.]
+= ouvre_non {hurt 10}
+Tu creuses trop près. La terre s'ouvre sous ta main, et quelque chose la referme. | You dig too close. The earth opens under your hand, and something closes it.
+- . {} [Retirer sa main.] | [Get your hand back.]
+= sort
+La tôle sonne comme une cloche. Dessous, les petites respirations se taisent, et la grosse s'arrête. | The metal rings like a bell. Underneath, the little breaths go quiet, and the big one stops.
+- . {bande TERRIE} [Frapper encore, et sortir son arme.] | [Bang again, and draw your weapon.]
+- . {} [S'arrêter, et reculer sans bruit.] | [Stop, and back away quietly.]

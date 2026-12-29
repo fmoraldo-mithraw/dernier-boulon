@@ -2,8 +2,12 @@
 ! Un homme maigre, devant la maison numéro 1. Il se tient aussi droit que possible, pour ressembler à son chiffre. | A thin man in front of house number 1. He stands as straight as he can, to look like his number.
 * union {$VIS=3}
 * serein {$VIS=4}
+* chaleur {met; x(&REPIM >= 50 and &CHACHI == 0)}
 * retour {met}
 * accueil
+= chaleur {&CHACHI:=1}
+Achille retire son chapeau. Il ne l'avait pas fait depuis la clôture. "Je vous dois un mot gentil, et je n'en ai qu'un, alors écoutez bien." Il réfléchit. "Bienvenue." Il remet son chapeau, soulagé que ce soit fait. | Achille takes off his hat. He hasn't done that since the fence went up. "I owe you a kind word, and I've only got one, so listen carefully." He thinks. "Welcome." He puts his hat back on, relieved to have it over with.
+- retour {iq 0} Un seul suffit. | One is enough.
 = accueil {met}
 Halte ! Vous arrivez du côté pair ? Alors essuyez vos pieds, on ne sait jamais dans quoi vous avez marché. Je suis Achille, et vous êtes ici au numéro 1. C'est par nous que tout commence. D'ailleurs, est-ce que vous connaissez un seul nombre avant le 1 ? | Halt! Are you coming from the Even side? Then wipe your feet, you never know what you've stepped in. I'm Achille, and this is number 1. Everything starts with us. By the way, do you know a single number that comes before 1?
 - zero {} Oui : zéro. | Yes: zero.

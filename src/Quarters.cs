@@ -304,13 +304,17 @@ public static partial class Quarters {
   void Gap(int x,int y){ t.Door(x,y); foreach(var d in t.M.Objects[e].Where(o=>o.Tile>=0&&BuildingTemplate.IsDoor(T.Db,o.Pid)&&Away(o.Tile,H(x,y))<=2).ToList()) t.M.RemoveObject(d); }
   void Water(params (int x,int y,int k)[] all){ foreach(var (x,y,k) in all){ var o=Pictured(t,1019,x,y,k==0?Drawn.Flood:Drawn.FloodB,false); o.Flags=(o.Flags|0x8|0x8000|unchecked((int)0xA0000000))&~0xF4000; } }
   void Lamps(params (int x,int y)[] all){ foreach(var (x,y) in all) t.S(141,x,y,0,false); }
-  // ---- level 0: the galleries
-  Shell(0,"plaster",Junktown.Slab); foreach(int y in new[]{86,100,114}) Wall(t,66,y,134,y,"plaster"); foreach(var (x,y0,y1) in new[]{(82,72,86),(82,86,100),(82,100,114),(82,114,126),(98,72,86),(98,114,126),(114,72,86),(114,86,100),(114,100,114),(114,114,126)}) Wall(t,x,y0,x,y1,"plaster");
-  foreach(var (x,y) in new[]{(82,120),(90,114),(82,107),(114,107),(124,100),(114,93),(82,93),(74,86),(82,79),(98,79),(114,79),(114,120)}) Gap(x,y); t.Door(124,114);
+  // ---- level 0: the galleries. A corridor that goes round, cut by walls into short stretches, with a few small rooms on its side (Fabien did not like the first one, a big square of rooms to cross in zigzag, where one beast woke up half the floor).
+  // Two ways round from the foot of the ladder: by the south and the east, or by the west and the north, where Ivo lies. The middle is solid ground.
+  Shell(0,"plaster",Junktown.Slab); foreach(int y in new[]{82,104,114}) Wall(t,66,y,134,y,"plaster");
+  foreach(var (x,y0,y1) in new[]{(76,72,82),(92,72,82),(108,72,82),(122,72,82),(76,82,104),(122,82,104),(90,104,114),(108,104,114),(80,114,126),(98,114,126),(116,114,126)}) Wall(t,x,y0,x,y1,"plaster"); foreach(var (x,y) in new[]{(66,92),(122,92)}) Wall(t,x,y,x+(x==66?10:12),y,"plaster");
+  for(int y=82;y<104;y+=2) for(int x=76;x<122;x+=2) Tile(x,y,y/2%2==0&&x/2%2==1?71:70);
+  foreach(var (x,y) in new[]{(76,114),(80,121),(90,109),(108,110),(102,114),(70,104),(128,104),(72,92),(126,92),(70,82),(76,78),(92,79),(108,77),(122,79)}) Gap(x,y); t.Door(124,82); t.Door(126,114);
   WorksWays.Add(t.S(139,68,118)); WorksWays.Add(t.S(197,126,78,0,false));
-  Water((90,108,0),(104,106,1),(108,110,1),(124,104,0),(122,94,1),(106,92,0),(94,95,1),(92,90,1),(72,92,0),(90,80,0),(106,78,1),(74,120,1));
-  Many(t,true,(1171,88,102),(1171,100,102),(1938,120,88),(1171,86,88),(1171,102,88),(1172,130,90),(1190,70,104),(414,70,76),(1173,130,117),(904,92,75)); Many(t,false,(137,76,87),(137,92,73),(138,108,73),(137,124,87),(281,96,111),(280,71,110),(279,110,97),(278,88,97),(281,128,96),(278,104,83),(279,70,82),(85,76,108),(84,72,107),(82,78,104),(1921,112,96),(1922,90,84));
-  WorksIvo=t.S(642,72,79,0,false); Lamps((74,120),(90,120),(90,107),(108,107),(124,107),(124,93),(106,93),(90,93),(74,93),(74,79),(90,79),(106,79),(124,79),(124,120),(74,107)); Rock();
+  Water((84,110,0),(116,109,1),(98,110,1),(128,99,0),(72,99,1),(84,78,1),(100,79,0),(108,121,1),(74,121,1));
+  // every pipe ends in a wall or in a tank, every tank stands in a far corner, every drain is at the foot of a far wall
+  Many(t,true,(1171,88,73),(1938,118,73),(1171,104,105),(1171,88,115),(1172,94,116),(904,110,116),(1173,130,116),(1190,131,84),(1174,130,95)); Many(t,false,(137,70,72),(137,106,72),(137,80,104),(137,122,104),(137,122,114),(85,86,120),(84,104,121),(82,124,121),(281,114,112),(280,71,110),(279,112,79),(278,84,112),(1921,106,112),(1922,73,90));
+  WorksIvo=t.S(642,72,79,0,false); Lamps((74,120),(88,120),(106,120),(124,120),(78,109),(98,109),(120,109),(70,98),(70,87),(128,98),(128,87),(70,77),(84,77),(100,77),(115,77),(128,77)); Rock();
   // ---- level 1: the hall of the valves
   Shell(1,"plaster",Junktown.Slab); foreach(int y in new[]{86,112}) Wall(t,66,y,134,y,"plaster"); foreach(int x in new[]{88,112}){ Wall(t,x,72,x,86,"plaster"); Wall(t,x,112,x,126,"plaster"); }
   foreach(var (x,y) in new[]{(123,86),(77,86),(77,112),(123,112),(100,112)}) Gap(x,y); t.Door(100,86);

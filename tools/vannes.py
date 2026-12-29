@@ -56,12 +56,14 @@ def shoot(pal,paint,seed,n=4):
     # la rouille qui a coule sur le sol, au pied du tuyau
     ring_=(D<15+3*np.sin(gx*.7)+3*np.cos(gy))&~solid&(noise(gx,gy*2,gx*0,1.5,seed+9)>.46)&(np.add.outer(np.arange(H),np.arange(W))%2==1); rgb[ring_]=np.array([70,46,32])*(.7+.6*noise(gx,gy,gx*0,.8,seed+4)[ring_])[:,None]; mask=solid|shade|ring_
     return np.clip(rgb,0,255),mask,(ax+10,ay+8)   # le dessin est pousse contre le mur, une demi-case derriere sa case (Fabien)
+# la bleue et la jaune sont sur une case de x pair, plus haute sur l'ecran que celle de la rouge : sans cela, leur pied flotte sur le mur (Fabien : "seule la rouge est parfaite")
+BAS={'vanne1':6,'vanne2':6}
 if __name__=='__main__':
     from PIL import Image
     from dinosaure import quant
     pal=palette(sys.argv[1]); made=[]
     for name,paint,seed in (('vanne1',(60,104,156),11),('vanne2',(190,152,50),23),('vanne3',(156,50,40),37)):
-        rgb,on,(fx,fy)=shoot(pal,paint,seed); px=quant(rgb,on,pal); ys,xs=np.where(px>0); y0,y1,x0,x1=ys.min(),ys.max()+1,xs.min(),xs.max()+1; px=px[y0:y1,x0:x1]; frm(os.path.join(ROOT,'art/depot',name+'.frm'),px,fx-x0,fy-1-y0); made.append(px); print(name,px.shape[::-1])
+        rgb,on,(fx,fy)=shoot(pal,paint,seed); px=quant(rgb,on,pal); ys,xs=np.where(px>0); y0,y1,x0,x1=ys.min(),ys.max()+1,xs.min(),xs.max()+1; px=px[y0:y1,x0:x1]; frm(os.path.join(ROOT,'art/depot',name+'.frm'),px,fx-x0,fy-1-y0-BAS.get(name,0)); made.append(px); print(name,px.shape[::-1])
     if len(sys.argv)>2:
         fond=np.array([70,70,70]); im=Image.new('RGB',(1300,520),tuple(fond)); x=10
         for px in made: g=Image.fromarray(np.where(px[...,None]>0,pal[px],fond).astype(np.uint8)); im.paste(g.resize((g.width*5,g.height*5),0),(x,10)); im.paste(g,(x+4,440)); x+=g.width*5+20

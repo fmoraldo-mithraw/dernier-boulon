@@ -5,7 +5,7 @@ static partial class Drawn{
  static readonly double[] r=new double[256],g=new double[256],b=new double[256]; static readonly Dictionary<int,byte> known=new();
  static byte Near(double R,double G,double B){ R=Math.Max(0,Math.Min(255,R)); G=Math.Max(0,Math.Min(255,G)); B=Math.Max(0,Math.Min(255,B)); int key=((int)R>>1)<<16|((int)G>>1)<<8|(int)B>>1; if(known.TryGetValue(key,out byte have)) return have; int best=1; double least=1e9; for(int i=1;i<229;i++){ double d=3*(r[i]-R)*(r[i]-R)+5*(g[i]-G)*(g[i]-G)+2*(b[i]-B)*(b[i]-B); if(d<least){ least=d; best=i; } } return known[key]=(byte)best; }
  static double Lum(int c)=>.3*r[c]+.5*g[c]+.2*b[c]; static int U16(byte[] d,int p)=>d[p]<<8|d[p+1]; static int S16(byte[] d,int p)=>(short)U16(d,p); static int I32(byte[] d,int p)=>d[p]<<24|d[p+1]<<16|d[p+2]<<8|d[p+3];
- static void Slot(int slot,string name,byte[] frm){ string l=ProtoDatabase.SplitLines(T.Vfs.ReadFile("art/scenery/scenery.lst"))[slot].Split(',',' ',';','\t')[0].Trim(); if(!l.Equals(name+".frm",StringComparison.OrdinalIgnoreCase)) throw new Exception("scenery.lst "+slot+" : "+l+", not "+name); GameList.Write(T.Vfs,"art/scenery/"+name+".frm",frm,false,true); }
+ static void Slot(int slot,string name,byte[] frm){ if(name.Length>8) throw new Exception("dessin "+slot+" : \""+name+"\" a plus de huit lettres, le moteur ne le trouvera pas"); string l=ProtoDatabase.SplitLines(T.Vfs.ReadFile("art/scenery/scenery.lst"))[slot].Split(',',' ',';','\t')[0].Trim(); if(!l.Equals(name+".frm",StringComparison.OrdinalIgnoreCase)) throw new Exception("scenery.lst "+slot+" : "+l+", not "+name); GameList.Write(T.Vfs,"art/scenery/"+name+".frm",frm,false,true); }
 
  // ---- the number on the great door
  public const int Door=455, Door48=457; // vats6, vats8

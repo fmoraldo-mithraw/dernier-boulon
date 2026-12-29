@@ -44,6 +44,17 @@ def render(scene,mats,W,H,ax,ay,seed=1,n=4,light=(-.50,.52,.70),bump=.20,dust=.5
     return np.clip(rgb,0,255),on,ax,ay
 def write(name,R,pal,folder='art/depot'):
     rgb,on,fx,fy=R; px=quant(rgb,on,pal); ys,xs=np.where(px>0); y0,y1,x0,x1=ys.min(),ys.max()+1,xs.min(),xs.max()+1; px=px[y0:y1,x0:x1]; frm(os.path.join(ROOT,folder,name+'.frm'),px,fx-x0,fy-1-y0); print(name,px.shape[::-1]); return px
+HEX=((16,-12),(32,0),(16,12),(-16,12),(-32,0),(-16,-12))          # un pas, dans chacune des six directions
+def bande(rangs,fps=10,act=0,pas=0.):
+    """Un FRM a six directions. rangs[direction] = [(pixels, bas de l'image sous le pied)...]. Le jeu ADDITIONNE le decalage de chaque image : la place du pied va dans l'en-tete, une fois, et les images ne portent que ce qui change de l'une a
+    l'autre (Fabien : le Directeur glissait de 66 pixels en mourant, et on cliquait a cote de lui). pas : la part d'un hexagone parcourue a chaque image, pour la marche et la course ; sans elle, le personnage n'avance pas."""
+    import struct
+    body=b''; off=[]; hy=[]; n=len(rangs[0])
+    for s,l in enumerate(rangs):
+        off.append(len(body)); hy.append(int(l[0][1])); avant=l[0][1]; fx=fy=0
+        for k,(px,bas) in enumerate(l):
+            x,y=(int(round(HEX[s][i]*pas*(k+1))) for i in (0,1)); body+=struct.pack('>HHIhh',px.shape[1],px.shape[0],px.size,x-fx,int(bas-avant)+y-fy)+px.astype(np.uint8).tobytes(); fx,fy,avant=x,y,bas
+    return struct.pack('>IHHH',4,fps,act,n)+struct.pack('>6h',*[0]*6)+struct.pack('>6h',*hy)+struct.pack('>6I',*off)+struct.pack('>I',len(body))+body
 def sheet(made,pal,path,bg=(86,74,58),z=5,W=1700):
     from PIL import Image
     im=Image.new('RGB',(W,1400),bg); x=y=10; hh=0

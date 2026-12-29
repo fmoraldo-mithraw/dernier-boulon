@@ -10,6 +10,7 @@ Dépôtville est au sud, entre l'Abri 13 et l'Abri 15. Cette partie commence à 
 
 - [Le camp dans les collines](#le-camp-dans-les-collines)
 - [L'eau brune](#leau-brune)
+- [Les affaires du shérif](#les-affaires-du-shérif)
 
 ## Le camp dans les collines
 
@@ -63,5 +64,29 @@ Dépôtville est au sud, entre l'Abri 13 et l'Abri 15. Cette partie commence à 
 | Le verdict, chez la maire | 1200 XP, karma +10 |
 
 💡 Dans la Station, tu peux aussi couper la pompe (Réparation, ou 7 en Force) : la fontaine s'arrête, et moins de gens boivent. 400 XP, karma +10.
+
+[Haut de la page](#dépôtville)
+
+## Les affaires du shérif
+
+> **
+
+**Qui la donne :** Le shérif Amos Lars, au tribunal de Dépôtville.
+
+<table>
+<tr><td width="250" valign="top"><img src="images/BOSHERI.jpg" width="230" alt="Shérif Amos Lars"><br><sub>Shérif Amos Lars</sub><br></td><td valign="top"><b>1.</b> Son bureau est dans l'aile de brique du tribunal, sur la place. « Vous auriez du travail pour quelqu'un comme moi ? » Il a trois affaires, dans l'ordre que tu veux.</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOPRISO.jpg" width="230" alt="Eli Novak, vagabond"><br><sub>Eli Novak, vagabond</sub><br></td><td valign="top"><b>2.</b> <b>Le fusil de Killian.</b> Parle au vagabond, dans la cellule d'à côté, puis à Rose Darkwater. « [Regarder le mur.] » t'aide à comprendre qui ment. Ensuite, dis la vérité au shérif, ou rachète le fusil à Elias Corrigan (six cents dollars, moins en Troc, rien en Vol) et rends-le à Rose.</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOTERRI.jpg" width="230" alt="Terrier"><br><sub>Terrier</sub><br></td><td valign="top"><b>3.</b> <b>Ce qui creuse sous l'enceinte.</b> Le terrier est à l'intérieur du mur, derrière l'hôpital, entre deux épaves. Bouche-le (Réparation), fais sortir les bêtes et bats-toi, ou « [S'allonger et écouter.] » (Perception 6) pour trouver une autre idée.</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOADLER.jpg" width="230" alt="Josef Adler"><br><sub>Josef Adler</sub><br></td><td valign="top"><b>4.</b> <b>Onze dollars.</b> Josef Adler est barricadé chez lui, au bout du quartier de Killian. Demande-lui d'abord ce que sont ces onze dollars, puis parle à la docteure Abbott et à Samuel Ott. Payer à sa place ne l'arrange pas du tout.</td></tr>
+</table>
+
+| Comment finir | Ce que tu gagnes |
+|---|---|
+| Le fusil est rendu, ou la vérité est dite | 100 $, 700 à 900 XP, karma +10 ou +15 |
+| Accuser le vagabond | 50 $, karma -25 |
+| Le mur est sauvé | 150 $ ; les bêtes laissées en vie valent un karma de +10 |
+| Adler pose son fusil | 100 $, jusqu'à 900 XP, karma +20 |
+
+💡 Ces affaires n'ont pas de ligne au Pip-Boy : le shérif garde tout dans son registre. « Où en sont mes affaires ? »
 
 [Haut de la page](#dépôtville)

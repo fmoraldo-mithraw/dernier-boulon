@@ -7,7 +7,7 @@ import numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from dinosaure import palette,noise,cone,egg,melt,quant
 from veilleur import box,tube,ring,wire
-from volume import render,sheet,RUST
+from volume import render,sheet,bande,RUST,bande
 CUIR,ACIER,LAITON,VESTE,CHEMISE,CRAVATE,VERRE,CHENILLE,PLAQUE,NOIR,FEU,CUVE,FUMEE=range(13)
 def corps(p,a,run=0.,bob=0.,tir=0,bras=0.,chute=0.,spin=0.,recul=0.,douilles=(),fumee=0.):
     s,c=np.sin(a),np.cos(a); q=np.stack([p[:,0]*c+p[:,1]*s,-p[:,0]*s+p[:,1]*c,p[:,2]],1)
@@ -84,12 +84,9 @@ A={'aa':(4,0,[dict(t=i*PI/3,bob=.5*S(i*PI/3)) for i in range(6)]),'ab':(10,0,[di
  'rafale':(16,2,[dict(bras=.5,spin=.4),dict(bras=.5,spin=1.3)]+[dict(bras=.52+.05*(i%2),spin=1.9+i*.86,tir=(1.,.72,1.1,.8,1.,.75)[i],recul=.6+.4*(i%2),bob=-.9+.7*(i%2),douilles=tuple(k for k in (.3+.0*i,1.2,2.2,3.) if k<=.3+i)) for i in range(6)]+[dict(bras=.56,spin=7.4,recul=.3,bob=.4,douilles=(1.3,2.3),fumee=.8),dict(bras=.48,spin=7.6,douilles=(3.,),fumee=1.25)]),'vise':(10,0,[dict(bras=.15),dict(bras=.5)]),'baisse':(10,0,[dict(bras=.5),dict(bras=.15)]),'tenu':(4,0,[dict(t=i*PI/3,bob=.5*S(i*PI/3),bras=.12) for i in range(6)]),
  'mort':(8,0,[dict(bob=-1.),dict(chute=.10,mort=True),dict(chute=.24,mort=True),dict(chute=.42,mort=True),dict(chute=.36,mort=True),dict(chute=.40,mort=True)]),'corps':(8,0,[dict(chute=.40,mort=True)])}
 # quel fichier du jeu recoit laquelle : src/Depths.cs (Addressee)
+PAS={'ab':.25,'at':.375}          # il roule : un hexagone en quatre images, et une fois et demie plus vite en course
 def fait(args):
-    pal,out,n=args; fps,act,F=A[n]; body=b''; off=[]; show=[]
-    for r in range(6):
-        off.append(len(body))
-        for k in F: px,dy=image(pal,r,**dict(k)); body+=struct.pack('>HHIhh',px.shape[1],px.shape[0],px.size,0,dy)+px.astype(np.uint8).tobytes(); show.append((r,px))
-    d=struct.pack('>IHHH',4,fps,act,len(F))+bytes(24)+struct.pack('>6I',*off)+struct.pack('>I',len(body))+body
+    pal,out,n=args; fps,act,F=A[n]; R=[[image(pal,r,**dict(k)) for k in F] for r in range(6)]; show=[(r,px) for r in range(6) for px,_ in R[r]]; d=bande(R,fps,act,PAS.get(n,0))
     open(os.path.join(out,'directeur_'+n+'.frm'),'wb').write(d)
     print(n,flush=True); return show
 if __name__=='__main__':

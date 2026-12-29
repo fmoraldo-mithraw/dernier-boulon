@@ -217,6 +217,7 @@ To the south, between Vault 13 and Vault 15, in the NCR. For a character of leve
 |---|---|
 | [The camp in the hills](junktown.md#the-camp-in-the-hills) | Ruth Maddox, who commands the garrison |
 | [Brown water](junktown.md#brown-water) | Walt Briggs, at the town gate |
+| [The sheriff's cases](junktown.md#the-sheriffs-cases) | Sheriff Amos Lars, at the Junktown courthouse |
 
 #### [Another source](clear-water.md)
 

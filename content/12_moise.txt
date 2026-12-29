@@ -1,8 +1,12 @@
 @ BOMOISE | Moïse, de Bonne-Entente | Moses, of Harmony | Enfin ! Quelqu'un qui se décide ! | Finally! Somebody made up their mind! | camp | Moïse | Moses
 ! Un vieil homme soigneusement coiffé, avec de la terre sous les ongles. | An old man with carefully combed hair and earth under his fingernails.
 * apres {$HLOG>=1; met}
+* chaleur {met; x(&REPBE >= 50 and &CHMOIS == 0)}
 * retour {met}
 * accueil
+= chaleur {&CHMOIS:=1}
+Moïse pose son balai contre le mur et te serre la main à deux mains. "Je leur ai raconté ta visite, au cimetière. Je raconte bien, tu sais. Dans ma version, tu restes dîner." | Moïse leans his broom against the wall and shakes your hand with both of his. "I told them about your visit, over at the graveyard. I tell it well, you know. In my version, you stay for dinner."
+- retour {iq 0} La prochaine fois, je reste dîner. | Next time I'll stay for dinner.
 = accueil {&CHAMOI=0?1; met}
 Bienvenue à Bonne-Entente. Je m'appelle Moïse. Avant, nous étions soixante-deux à vivre ici, et maintenant il n'y a plus que moi. Dis-moi, est-ce que tu viens de l'abri ? C'est pour ma chambre ? | Welcome to Harmony. My name is Moses. There used to be sixty-two of us living here, and now there's only me. Tell me, do you come from the Vault? Is it about my room?
 ? {x(&ARTICL == 4 or &ARTICL == 7)} Bienvenue à Bonne-Entente. Je m'appelle Moïse. Avant, nous étions soixante-deux à vivre ici, et pendant longtemps il n'y a plus eu que moi. Maintenant, j'ai un voisin, Odilon. Il vient de l'abri, et il compte tout, même les cuillères. Et toi, tu viens de l'abri aussi ? C'est pour ma chambre ? | Welcome to Harmony. My name is Moses. There used to be sixty-two of us living here, and for a long time there was only me. Now I've got a neighbor, Odilon. He comes from the Vault, and he counts everything, even the spoons. And you, do you come from the Vault too? Is it about my room?
