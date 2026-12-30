@@ -28,7 +28,7 @@ public static class Gates {
   {"POSTE3",P(52,113,1,56,118,World('L',40,110))},
   {"POMPE",P(56,107,1,62,110,World('L',42,107),World('R',140,104))},
   {"CAMPKH",P(56,107,1,62,111,World('L',42,107))},
-  {"CARRIE",P(56,107,1,62,111,World('L',42,107))},
+  {"CARRIE2",P(56,107,1,62,111,World('L',42,107))},
   {"SOURCE",P(56,111,1,61,117,World('L',42,111))},
   {"GUE",P(56,107,1,62,111,World('L',42,107))},
   {"CAMPOS",P(56,107,1,62,111,World('L',42,107))},
@@ -52,7 +52,7 @@ public static class Gates {
  static readonly Dictionary<char,(string map,int x0,int y0,int x1,int y1)> Models=new Dictionary<char,(string,int,int,int,int)>{['L']=("BROKEN1.MAP",27,76,41,99),['R']=("KLADWTWN.MAP",133,117,145,137),['B']=("MODMAIN.MAP",35,129,60,145),['T']=("MODMAIN.MAP",126,45,153,57)};
  static Dictionary<string,int> looks;   // picture -> fid
  static int Look(string art){ if(looks==null){ looks=new Dictionary<string,int>(); foreach(string n in new[]{"BROKEN1.MAP","KLADWTWN.MAP","MODMAIN.MAP","DENBUS1.MAP","DENBUS2.MAP"}) foreach(var o in T.Map(n).Objects[0].Where(o=>PidUtil.IsExitGrid(o.Pid))) looks[Town.Art(o)]=o.Fid; } return looks[art]; }
- static float X(int t){ MapScenePainter.HexCenter(t,out float x,out _); return x; } static float Y(int t){ MapScenePainter.HexCenter(t,out _,out float y); return y; }
+ public static float X(int t){ MapScenePainter.HexCenter(t,out float x,out _); return x; } public static float Y(int t){ MapScenePainter.HexCenter(t,out _,out float y); return y; }
  /// The hexes of a patch: the model of that side, its outer row near the last hexes one can walk on, its middle at the given place, then that outer row again and again
  /// up to the edge of the map (Fabien: the zone goes right to the end of its side, with no strip of ground behind it).
  static List<(int tile,MapObject like)> Lay(Out w){ var (map,x0,y0,x1,y1)=Models[w.Side]; var model=T.Map(map).Objects[0].Where(o=>PidUtil.IsExitGrid(o.Pid)&&BuildingGeometry.Hx(o.Tile)>=x0&&BuildingGeometry.Hx(o.Tile)<=x1&&BuildingGeometry.Hy(o.Tile)>=y0&&BuildingGeometry.Hy(o.Tile)<=y1).GroupBy(o=>o.Tile).Select(g=>g.First()).ToList();

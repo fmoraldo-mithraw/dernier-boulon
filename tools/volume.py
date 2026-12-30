@@ -19,9 +19,9 @@ def march(near,o,look,far=300,steps=150,k_=.78):
         p=o[live]+t[live,None]*look; v=near(p); t[live]+=v*k_; done=v<.05; hit[live[done]]=True; live=live[~done&(t[live]<far)]
         if len(live)==0: break
     return t,hit
-def render(scene,mats,W,H,ax,ay,seed=1,n=4,light=(-.50,.52,.70),bump=.20,dust=.5,dusty=(100,90,74),shadow=48,amb=.26,sun=1.04,glow=None,foot=None):
+def render(scene,mats,W,H,ax,ay,seed=1,n=4,light=(-.50,.52,.70),bump=.20,dust=.5,dusty=(100,90,74),shadow=48,amb=.26,sun=1.04,glow=None,foot=None,depth=(150,300)):
     right,far,up,look=axes(); light=np.array(light,float); light/=np.linalg.norm(light); X,Y=np.meshgrid((np.arange(W*n)+.5)/n-ax,(np.arange(H*n)+.5)/n-ay); near=lambda p: np.min([d for _,d in scene(p)],0)
-    o=X.ravel()[:,None]*right-Y.ravel()[:,None]*up-look*150; t,hit=march(near,o,look); h=np.where(hit)[0]; p=o[h]+t[h,None]*look; S=scene(p); kind=np.array([m for m,_ in S])[np.stack([d for _,d in S]).argmin(0)]
+    o=X.ravel()[:,None]*right-Y.ravel()[:,None]*up-look*depth[0]; t,hit=march(near,o,look,depth[1]); h=np.where(hit)[0]; p=o[h]+t[h,None]*look; S=scene(p); kind=np.array([m for m,_ in S])[np.stack([d for _,d in S]).argmin(0)]
     e=.2; g=np.stack([near(p+np.eye(3)[i]*e)-near(p-np.eye(3)[i]*e) for i in range(3)],1); g/=np.linalg.norm(g,axis=1)[:,None]+1e-9; flat=g.copy(); x,y,z=p.T
     b=N(); b.n1=noise(x,y,z,1.5,seed); b.n2=noise(x,y,z,4.6,seed+1); b.n3=noise(x,y,z,.7,seed+2); b.run=noise(x*1.2,y*1.2,z*.11,1.3,seed+3); b.big=noise(x,y,z,11,seed+4)
     if bump: g=g+bump*np.stack([b.n3-.5,noise(x,y,z,.7,seed+5)-.5,noise(x,y,z,.7,seed+6)-.5],1); g/=np.linalg.norm(g,axis=1)[:,None]

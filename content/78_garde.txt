@@ -1,0 +1,25 @@
+@ BOGARDR | Harvey Stubbs, garde du magasin | Harvey Stubbs, store guard | Pas devant la vitrine ! | Not in front of the window! | depot | Harvey Stubbs | Harvey Stubbs
+! Un homme en cuir, planté à côté de la porte. Il regarde les poches des gens avant de regarder leur figure. | A man in leather, planted beside the door. He looks at people's pockets before he looks at their faces.
+* retour {met}
+* accueil
+= accueil {met; &GARDVU:=1}
+Harvey Stubbs. Je garde le magasin de madame Darkwater. Vous pouvez entrer avec votre arme, tant qu'elle reste où elle est. En sortant, je regarde les poches, et je commence toujours par les gens polis. | Harvey Stubbs. I guard Mrs. Darkwater's store. You can go in with your weapon, as long as it stays where it is. On the way out I look at pockets, and I always start with the polite ones.
+= retour
+Vous ressortez avec les mêmes poches que tout à l'heure. J'apprécie. | You're leaving with the same pockets you came in with. I appreciate that.
+? {&EAUDEP>=1} Bonjour. Depuis que l'eau manque, on me propose dix dollars pour regarder ailleurs. J'ai regardé ailleurs, il n'y avait rien. Alors je regarde les poches. | Hello. Since the water ran short, people have been offering me ten dollars to look the other way. I looked the other way, and there was nothing there. So I look at pockets.
+% Autre chose ? | Anything else?
++ accueil,retour
+- metier {} Pourquoi un magasin a-t-il besoin d'un garde ? | Why does a store need a guard?
+- embauche {} Comment avez-vous eu cette place ? | How did you get this job?
+- . {} Bonne garde. | Keep a good watch.
+= metier
+A cause de monsieur Pell. Depuis qu'il fabrique des munitions au fond, il y a plus de poudre dans ce magasin que de farine. Madame Darkwater craint les voleurs. Moi, je crains surtout les fumeurs. | Because of Mr. Pell. Since he started making ammunition in the back, there's more powder in this store than flour. Mrs. Darkwater is afraid of thieves. Me, I'm mostly afraid of smokers.
+- retour {iq 0} Je ne fume pas. | I don't smoke.
+- embauche {} Et elle vous a choisi, vous. | And she picked you.
+= embauche
+Je l'ai volée pendant deux ans. Des conserves, surtout. Le jour où elle m'a pris, elle m'a demandé de lui montrer comment j'entrais. Je lui ai montré, il y avait quatre façons. Elle en a bouché trois, et elle m'a mis devant la dernière. | I stole from her for two years. Canned food, mostly. The day she caught me, she asked me to show her how I got in. I showed her. There were four ways. She boarded up three of them, and stood me in front of the last one.
+- vole {} Et maintenant, vous ne volez plus ? | And now you don't steal anymore?
+- retour {iq 0} C'est une femme pratique. | She's a practical woman.
+= vole
+De temps en temps, une boîte de haricots, pour garder la main. Je la remets le lendemain. Elle le sait, elle les marque au crayon. | A can of beans, now and then, to keep my hand in. I put it back the next day. She knows. She marks them in pencil.
+- retour {iq 0} C'est honnête, à votre façon. | That's honest, in your own way.

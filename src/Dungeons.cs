@@ -14,18 +14,32 @@ public static partial class Quarters{
  static HashSet<MapObject> dug; static void Clear(Town t,int e,int from,HashSet<MapObject> raw){ int was=t.E; t.E=e; Make.Unbury(t.M,e,raw,()=>new HashSet<int>(CaveCheck.Walk(from,Shut(t,e))),t.Move); t.E=was; }
  static MapObject Spot(Town t,string name,int e,int from,int x,int y){ spots[name]=Near(t,e,from,x,y); return null; }
  public static int At(string name)=>spots.TryGetValue(name,out int z)?z:H(100,100);
- /// Crane's quarry: "to the south, my place, for as long as it takes to pay". A gate, a face of stone where thirty people work, the house of the man who counts, and the powder.
- public static Town Quarry(){ Kind=null; Trail=new[]{(46,108,112,110)}; var want=new[]{("Tent, DESERT7 1",80,86),("Rocks and bones, DESERT8",72,94),("Rocks and bones, DESERT5",88,94),("Shed, DESRT11 1",132,78)}; var t=Ground("CARRIE.MAP",347,58,110,new[]{(62,70,3),(64,140,3)},want.Where(z=>Prog.Kit.Lots.Concat(Prog.Kit.Small).Any(k=>k.Label==z.Item1)).ToArray());
-  House(t,"plaster",108,74,124,88,115,88); House(t,"patched",90,74,102,86,95,86); House(t,"ware",116,108,128,120,116,114); Pen(t,88,122,108,136,97);
-  // the wall of the yard: whatever was at hand, and one gap for the wagons
-  foreach(int y in Enumerable.Range(98,24)) if(y<106||y>112) t.Put(3,y%2==0?144:145,82,y);
+ /// Crane's quarry: "to the south, my place, for as long as it takes to pay". Fabien: "j'aimerais que la carrière ressemble plus à une carrière, une pelleteuse, des gros cubes de pierre, de grandes cloisons de pierre lisse".
+ /// Then, of the first drawing: "j'aime beaucoup le visuel, mais le reste de la map n'est pas cohérent, il faudrait que ce soit comme une falaise". So a cliff closes the north from one side to the other (tools/carriere.py), as on the
+ /// mountain maps of the game: natural rock to the west, the sawn corner of the quarry, and the rock again to the east, fourteen rows closer. What is above it is a plateau; every house stands at its foot, along one track.
+ /// The first map had a few heaps of stones in a field: this one has a file of its own, so that a game already begun gets it too.
+ public const int FaceX=100,FaceY=88,FaceW=24,FaceD=14;
+ public static Town Quarry(){ Kind=null; Trail=new[]{(46,109,84,110),(84,110,132,121)}; var want=new[]{("Shed, DESRT11 1",112,130)}; var t=Ground("CARRIE2.MAP",347,58,110,new[]{(62,68,4),(116,74,4),(96,66,3),(64,140,3)},want.Where(z=>Prog.Kit.Lots.Concat(Prog.Kit.Small).Any(k=>k.Label==z.Item1)).ToArray());
+  House(t,"patched",57,93,68,104,62,104); House(t,"plaster",103,107,114,118,109,118); House(t,"ware",117,107,127,118,122,118); Pen(t,84,124,102,138,92);
+  // nothing grows on the face, nor on the floor of the pit
+  int Foot0(int x)=>x<FaceX?FaceY:FaceY+FaceD; bool Weed(MapObject o)=>o.Pid>>24==2&&!PidUtil.IsExitGrid(o.Pid)&&!((o.Pid&0xffffff) is 67 or 344 or 49||(T.Art.ResolveObjectArt(o.Fid)??"").ToLowerInvariant().Contains("block"));   // never the invisible border of the map foreach(var o in t.M.Objects[0].Where(o=>{ if(!Weed(o)) return false; int x=Hx(o.Tile),y=Hy(o.Tile); return (y>=Foot0(x)-14&&y<=Foot0(x)+3)||(x>=FaceX-FaceW-2&&x<=FaceX+6&&y>=FaceY&&y<=112&&(T.Art.ResolveObjectArt(o.Fid)??"").Contains("weed")); }).ToList()) t.M.RemoveObject(o);
+  // the rock: a wall from one side of the map to the other, thick enough for nobody to look or walk through it
+  var had=t.M.Objects[0].Where(o=>o.Pid>>24==3).Select(o=>o.Tile).ToHashSet(); void Rock(int x,int y){ if(had.Add(H(x,y))) t.Put(3,621,x,y); }
+  for(int x=20;x<=FaceX;x++) for(int y=FaceY-2;y<=FaceY+(x<FaceX-FaceW?1:0);y++) Rock(x,y); for(int x=FaceX;x<=180;x++) for(int y=FaceY+FaceD-2;y<=FaceY+FaceD+1;y++) Rock(x,y); for(int y=FaceY;y<=FaceY+FaceD;y++) for(int x=FaceX;x<=FaceX+2;x++) Rock(x,y);
+  for(int k=0;k<Drawn.Face.Length;k++){ var (x,y)=Drawn.FaceAt(k); var o=Pictured(t,1019,x,y,Drawn.Face[k],false); Stand(o); }
+  // the digger, its bucket against the lower bench, and what it was made to lift
+  void Big(int slot,int x,int y,params (int dx,int dy)[] under){ var o=Pictured(t,1019,x,y,slot,false); Stand(o); foreach(var (dx,dy) in under) if(had.Add(H(x+dx,y+dy))) t.Put(3,621,x+dx,y+dy); }
+  Big(Drawn.Digger,91,95,(0,0),(1,0),(-1,0),(2,0),(-2,0),(0,-1),(1,-1),(-1,-1),(0,1),(1,1),(-1,1),(2,-1),(-2,-1),(2,1),(-2,1),(0,-2),(1,-2),(2,-2),(1,-3),(2,-3),(2,-4));
+  foreach(var (k,x,y) in new[]{(1,81,92),(2,85,92),(0,79,97),(3,97,96),(0,97,101),(2,81,119),(0,76,120),(3,94,115)}) Big(Drawn.Block[k],x,y,k==2?new[]{(0,0),(1,0),(-1,0),(0,-1),(1,-1),(-1,-1)}:new[]{(0,0),(1,0),(-1,0),(0,-1),(1,-1)});
+  // the wall of the yard: whatever was at hand, from the rock to the plain, and one gap for the wagons
+  foreach(int y in Enumerable.Range(91,33)) if(y<106||y>113) t.Put(3,y%2==0?144:145,72,y);
   // the house of accounts, tidy; the men's hut, not at all
-  QuarryBook=t.S(3,116,79); t.S(666,116,77,0,false); t.S(2320,119,75); t.S(680,112,74); t.S(680,112,76,1); t.Put(0,128,110,78); Many(t,false,(248,122,84),(246,110,85)); QuarryPowder=t.S(401,124,111);
-  t.S(681,99,74); t.S(681,99,76,1); t.S(206,93,76); t.S(4,95,81); t.S(663,93,82); t.S(494,99,82);
-  Many(t,true,(402,121,110),(403,124,114),(401,121,117),(494,124,117)); foreach(var (x,y) in new[]{(92,126),(97,126),(102,126),(105,130),(92,131),(98,131)}) t.S(206,x,y); Many(t,false,(1250,95,134),(82,104,133));
-  // the face: broken stone in heaps, carts, and paths worn between them
-  Many(t,true,(281,96,97),(281,99,96),(281,102,97),(281,105,96),(281,108,97),(281,111,98),(280,94,101),(281,97,101),(280,100,100),(281,107,101),(281,110,102),(280,112,105),(281,94,105),(368,100,106),(368,107,106)); Many(t,false,(278,96,100),(279,101,99),(278,106,101),(279,93,101),(278,100,104),(279,108,106),(278,111,100),(279,90,99),(278,95,107)); Many(t,true,(1,103,112),(366,86,103),(367,87,115),(366,87,117));
-  QuarryHole=t.S(584,124,117,0,false); QuarryPlain=t.S(584,72,126,0,false); t.M.EnteringTile=H(58,110);
+  QuarryBook=t.S(3,108,112); t.S(666,108,110,0,false); t.S(2320,106,108); t.S(34,111,109); t.Put(0,128,111,112);   /* a bed always stands with its head to the back wall (Fabien), clear of the shelves */ QuarryPowder=t.S(401,125,109);
+  t.S(681,65,93); t.S(681,65,95,1); t.S(206,61,94); t.S(4,62,98); t.S(666,62,96);
+  Many(t,true,(402,123,108),(403,126,111)); foreach(var (x,y) in new[]{(88,128),(93,128),(98,128),(99,133),(88,133),(94,133)}) t.S(206,x,y); Many(t,false,(1250,91,136),(82,98,135));
+  // what falls from the saw, two carts, a fire for the guards of the gate
+  Many(t,true,(281,88,104),(280,93,104),(368,84,103),(368,97,111)); Many(t,false,(278,90,100),(279,95,99),(278,87,99),(279,83,97),(278,94,106),(279,89,107),(278,99,104),(279,82,104),(278,96,92),(279,85,96)); Many(t,true,(1,76,103),(366,75,99),(367,75,117),(366,78,122));
+  QuarryHole=t.S(584,123,111,0,false); QuarryPlain=t.S(584,70,125,0,false); t.M.EnteringTile=H(58,110);
   // under it: the first gallery, given up when the roof came down. It opens on the plain, and it ends under the powder.
   int es=t.M.EnteringTile; QuarryMouth=Cave(t,1,23,new[]{(5,9,2),(6,8,1),(7,8,1),(8,7,2),(9,7,1),(10,8,1),(11,9,2),(8,9,1),(8,10,2),(12,7,1),(12,6,2)},30,48,out QuarryUp); t.E=1; int d=Near(t,1,QuarryMouth,126,66); QuarryDown=t.S(139,Hx(d),Hy(d)); { int w=Near(t,1,QuarryMouth,104,86); QuarryWall=Pictured(t,1019,Hx(w),Hy(w),Drawn.Clean,false); QuarryWall.Flags=(QuarryWall.Flags|0x8|0x8000)&~0xF4000; } foreach(var (n,x,y) in new[]{("q1",84,78),("q2",92,72),("q3",104,84),("q4",116,94),("q5",120,90),("q6",86,104),("q7",90,108),("q8",122,74)}) Spot(t,n,1,QuarryMouth,x,y); Litter(t,1,QuarryMouth,17); Clear(t,1,QuarryMouth,dug); t.E=0; t.M.EnteringTile=es; t.M.EnteringElevation=0; return t; }
  static void Litter(Town t,int e,int from,int seed){ var b=CaveCheck.Blocked(t.M,e,T.Db); var free=CaveCheck.Walk(from,b).ToList(); var r=new Random(seed); for(int k=0;k<34;k++){ int z=free[r.Next(free.Count)]; t.S(new[]{82,84,83,85,278,279,280,278,279,85}[r.Next(10)],Hx(z),Hy(z),0,false); } }
@@ -49,3 +63,10 @@ public static partial class Quarters{
   void See(Town t,int e,string n,int start,params (string,MapObject)[] all){ Grid.Shot(t.M,e,"shots/"+n+".png",1900,1300,H(100,99),1f,false,10); var b=CaveCheck.Blocked(t.M,e,T.Db); foreach(var o in t.M.Objects[e].Where(o=>o.Tile>=0&&BuildingTemplate.IsDoor(T.Db,o.Pid))) b.Remove(o.Tile); var w=new HashSet<int>(CaveCheck.Walk(start,b)); Console.WriteLine(n+" : "+w.Count+" cases, depart "+Hx(start)+","+Hy(start)); foreach(var (what,o) in all) Console.WriteLine((HexLattice.Ring1(o.Tile).Any(w.Contains)?"  ":"!!! hors d'atteinte ")+what+" "+Hx(o.Tile)+","+Hy(o.Tile)); }
   See(q,0,"ca0",H(58,110),("registre",QuarryBook),("poudre",QuarryPowder),("trou",QuarryHole),("plaine",QuarryPlain)); See(q,1,"ca1",QuarryMouth,("echelle",QuarryUp),("sortie",QuarryDown),("mur",QuarryWall)); See(c,0,"gr0",CaveMouth,("echelle",CaveUp),("trou",CaveDown),("coffre",CaveChest)); See(c,1,"gr1",NestMouth,("echelle",CaveBack),("riviere",CaveRiver));  Console.WriteLine(string.Join(" ",spots.Select(z=>z.Key+"="+Hx(z.Value)+","+Hy(z.Value)))); }
 }
+/// The pictures of the quarry (tools/carriere.py). The engine forgets the pixels an object is shifted by: each slice of the face carries, in its own header, the way from the hex it stands on to its place.
+static partial class Drawn{ public static readonly int[] Face={221,222,223,224,225,226,227,509,510,511,512,524,525}, Block={514,520,521,522}; public const int Digger=513;
+ const int Slice=192, Turn=224; // the width of a slice, and the column where the right wall of the pit ends
+ public static (int x,int y) FaceAt(int k){ int col=(k-6)*Slice; return (Quarters.FaceX+(col<0?(int)Math.Round(col/24.0):col>Turn?(int)Math.Round((col-Turn)/24.0):0),Quarters.FaceY+(col>Turn?Quarters.FaceD:col>0?(int)Math.Round(col/16.0):0)); }
+ static void Pit(){ var l=ProtoDatabase.SplitLines(T.Vfs.ReadFile("art/scenery/scenery.lst")); void Put(int slot,string file,int dx,int dy){ var d=System.IO.File.ReadAllBytes(Paths.Full("art/depot/"+file+".frm")); for(int i=0;i<6;i++) foreach(var (at,by) in new[]{(10+i*2,dx),(22+i*2,dy)}){ int v=S16(d,at)+by; d[at]=(byte)(v>>8); d[at+1]=(byte)v; } Slot(slot,l[slot].Split(',',' ',';','\t','.')[0].Trim(),d); }
+  int corner=BuildingGeometry.Tile(Quarters.FaceX,Quarters.FaceY); for(int k=0;k<Face.Length;k++){ int col=(k-6)*Slice; var (x,y)=FaceAt(k); int at=BuildingGeometry.Tile(x,y); double down=col<=0?-col*.25:col<=Turn?col*.75:Turn*.75-(col-Turn)*.25; Put(Face[k],"front"+k,(int)Math.Round(col-(Gates.X(at)-Gates.X(corner))),(int)Math.Round(down-(Gates.Y(at)-Gates.Y(corner)))); }
+  for(int k=0;k<4;k++) Put(Block[k],"bloc"+(k+1),0,0); Put(Digger,"pelle",0,0); } }
