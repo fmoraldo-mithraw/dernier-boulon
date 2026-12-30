@@ -37,7 +37,8 @@ S={ # scene : (fichier, couchee, pieces x0 x1 y0 y1 (dx,dy)), a l'echelle d'ECH 
  'station':('station',0,[(-238,27,None,None,(-4,2)),(27,245,None,None,(4,4)),(245,470,None,None,(14,1))]),
  'bassin':('station_brune',0,[(27,245,None,None,(4,4))]),
  'citernes':('trois_citernes',0,[(-392,-130,None,None,(-9,1)),(-130,84,None,None,(-1,1)),(84,480,None,None,(8,2))]),
- 'cheminee':('cheminee',0,[(-512,512,None,None,(-3,0))]), 'poutres':('poutres',0,[(-432,432,None,None,(-4,3))]), 'eolienne':('eolienne',0,[(-512,512,None,None,(9,2))])}
+ 'cheminee':('cheminee',0,[(-512,512,None,None,(-3,0))]), 'poutres':('poutres',0,[(-432,432,None,None,(-4,3))]), 'eolienne':('eolienne',0,[(-512,512,None,None,(9,2))]),
+ 'peau':('peau',0,[(-75,75,None,None,(0,0))])}      # une piece de plus va a la fin : une sauvegarde garde le numero des autres
 if __name__=='__main__':
     pal=palette(sys.argv[1]); D=sys.argv[2]; os.makedirs(OUT,exist_ok=True); [os.remove(os.path.join(OUT,f)) for f in os.listdir(OUT) if f.startswith('sc')]
     cle={}

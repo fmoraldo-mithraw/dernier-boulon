@@ -187,6 +187,15 @@ LIEUX={ # nom : (scene, matieres, largeur, hauteur, x du pied, y du pied, profon
  'poutres':(poutres,{2:NOIR},640,400,320,280,(400,900)), 'cheminee':(cheminee,{1:SUIE},640,400,320,280,(400,900)), 'eolienne':(eolienne,{3:ACIER},640,400,320,280,(400,900)),
  'gorge':(tresteau,{0:BOIS,1:PLANCHE,2:ACIER,3:BLEU},640,400,300,285,(400,850))}
 ECH={'station':1.25,'station_brune':1.25,'trois_citernes':1.35,'pont':1.75,'os_loin':1.4,'os_pres':1.4,'os_fosse':1.4,'cheminee':1.6,'poutres':1.35,'eolienne':1.6}      # la taille d'un personnage : 67 unites (Fabien : « trop petits par rapport au reste »)
+def peau(p):
+    """La carte du camp des os : une peau de brahmine tendue sur une caisse, attachee aux coins, avec les pattes qui pendent."""
+    x,y,z=p.T; o=[(0,box(p,(0,0,17),(30,22,16),.8))]; u,v=x/40.,y/31.; r=np.hypot(u,v*1.0)*(1-.22*np.abs(np.sin(2*np.arctan2(v,u)))**3)-.98-.10*(noise(x,y,z*0,9,131)-.5); bord=np.maximum(np.abs(x)-31,np.abs(y)-23); h=35.5-np.clip(bord,0,40)*1.75+1.3*noise(x,y,z*0,12,132); d=np.maximum(np.abs(z-h)*.48-.9,r*26); o.append((1,np.maximum(d,-z)))
+    o.append((2,np.min([wire(p,[(sx*24,sy*17,37),(sx*33,sy*25,30),(sx*33,sy*25,6)],.8) for sx in (-1,1) for sy in (-1,1)],0))); return o
+def PEAU(p,g,b):
+    """Du cuir brun et blanc, le poil parti par plaques ; la route au charbon, le puits, les quatre maisons, et la tache a la place de la ville."""
+    x,y,z=p.T; n1=noise(x,y,z,1.6,133); n2=noise(x,y,z*.4,13,134); c=np.array([176,136,96])*(.46+.42*n1)[:,None]; k=n2>.60+.13*(z>33); c[k]=np.array([92,56,38])*(.5+.5*n1[k])[:,None]; k=n2<.30-.10*(z>33); c[k]=np.array([196,176,146])*(.5+.42*n1[k])[:,None]
+    ch=np.abs(y-9*np.sin(x*.085+.6)-1)-1.15; m=np.min([ch+99*((x<-27)|(x>21))]+[np.maximum(np.abs(x-a)-2.6,np.abs(y-b_)-2.2) for a,b_ in ((23,8),(27,2),(21,1),(27,10))]+[np.abs(np.hypot(x-15,y-13)-3.)-.8],0); k=(m<0)&(z>30); c[k]=np.array([24,20,18]); t=np.hypot(x+9,(y+11)*1.2)<6.5+3*n1; k=t&(z>30); c[k]*=.42; e=np.clip(1-z/16,0,1)*.45; return c*(1-e[:,None])+np.array([100,80,62])*.6*e[:,None],.03
+LIEUX['peau']=(peau,{0:BOIS,1:PEAU,2:ACIER},150,110,75,70,(260,560))
 def faire(a):
     name,pal,out=a; from PIL import Image; import time; t0=time.time(); f0,m,W,H,ax,ay,depth=LIEUX[name]; e=ECH.get(name,1.); W,H,ax,ay=(int(round(v*e)) for v in (W,H,ax,ay)); depth=tuple(v*e for v in depth); f=lambda p:[(k,d*e) for k,d in f0(p/e)]; m={k:((lambda p,n,b,F=F:F(p/e,n,b)) if F is SUIE else F) for k,F in m.items()}
     rgb,on,ax,ay=render(f,m,W,H,ax,ay,seed=3,n=FIN,dust=.10,bump=.14,shadow=0 if name in ('source','gue','pont','os_loin','os_pres','os_fosse') else 420*e,amb=.30,depth=depth)
