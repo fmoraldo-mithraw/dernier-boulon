@@ -49,7 +49,7 @@ print('=== Anselme'); go(179,96,104,0); meet('Anselme',0); dit('Lucien'); shot('
 mate(127); dit('Il a une tombe'); shot('s8'); dit('Donnez-lui le reçu'); bye(); sv('boamisid',6)
 meet('Marcel',0); dit('parler de Lucien'); shot('s9'); dit('Se taire'); shot('s10'); dit('Te mettre entre eux'); shot('s10b'); dit('Ramasser'); dit('Les laisser'); bye(); sv('boamisid',7)
 meet('Marcel',0); shot('s11'); bye()
-mate(127); dit("n'avez rien écrit"); shot('s12'); dit('très réussi'); bye(); sv('boamisid',8); gv(341,2); gv(351,5)
+mate(127); dit("n'avez rien écrit"); shot('s12'); dit('très réussi'); bye(); sv('boamisid',8); gv(341,1); cmd('sets bosidluf 1'); gv(351,5)
 print('=== plus de paie'); n=len(log()); cmd('days 1',wait=3); check('quinze dollars' not in log()[n:],'elle ne preleve plus rien')
 print('=== romance'); mate(127); dit('plus près du feu'); shot('s13'); dit("ne l'écrivez nulle part"); shot('s14'); dit("J'espérais"); bye(); sv('boromsid',1); sv('boamour_',2); gv(351,6)
 nuit(); mate(127); dit('Ca sent bon'); shot('s15'); dit('Je suis revenu'); time.sleep(2); shot('s16'); dit('plus de sept ans'); bye(); sv('boromsid',2)

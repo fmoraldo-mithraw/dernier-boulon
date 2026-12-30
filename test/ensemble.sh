@@ -9,7 +9,7 @@ if [ "$1" = "--une" ]; then   # dans l'espace isole
  [ -n "$XKB" ] && ln -sfn "$XKB" /tmp/xkb
  mount -t overlay overlay -o "lowerdir=$R/test/bench,upperdir=/tmp/haut,workdir=/tmp/travail,userxattr" "$R/test/bench" || exit 8
  "${XVFB:-Xvfb}" ":$n" -screen 0 1280x800x24 -listen tcp >/dev/null 2>&1 & sleep 2
- F2DISPLAY=":$n" DISPLAY=":$n" timeout 900 python3 -u "test/parties/$p.py" > "test/parties/$q.out" 2>&1 < /dev/null; c=$?
+ NOM="$q" F2DISPLAY=":$n" DISPLAY=":$n" timeout 900 python3 -u "test/parties/$p.py" > "test/parties/$q.out" 2>&1 < /dev/null; c=$?
  cp test/bench/*.jpg "$V"/ 2>/dev/null; cp test/bench/ce.log "$V"/ 2>/dev/null; echo "== $q : code $c, OK $(grep -a -c '^   OK' "test/parties/$q.out"), !!! $(grep -a -c '!!!' "test/parties/$q.out")"; exit 0
 fi
 J=4; [ "$1" = "-j" ] && { J=$2; shift 2; }

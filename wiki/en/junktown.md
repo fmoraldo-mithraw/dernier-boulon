@@ -13,6 +13,7 @@ Junktown lies to the south, between Vault 13 and Vault 15. This part starts in t
 - [The sheriff's cases](#the-sheriffs-cases)
 - [Erdem's hide](#erdems-hide)
 - [Gizmo's ledger](#gizmos-ledger)
+- [The color of their eyes](#the-color-of-their-eyes)
 - [Any ammunition you like](#any-ammunition-you-like)
 
 ## The camp in the hills
@@ -105,13 +106,15 @@ Junktown lies to the south, between Vault 13 and Vault 15. This part starts in t
 <tr><td width="250" valign="top"><img src="../images/BOERDEM.jpg" width="230" alt="Erdem, a Khan painter"><br><sub>Erdem, a Khan painter</sub><br></td><td valign="top"><b>2.</b> Once he follows you, ask about his fingers or the hides he used to paint, then: “You only paint what you've seen. Have you always followed the rule?”</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BOTEMUR.jpg" width="230" alt="Temur, under the Spring"><br><sub>Temur, under the Spring</sub><br></td><td valign="top"><b>3.</b> The hide is with Temur, in the cave under the Spring. Once Temur is dealt with: “[Look for the hide with him.]”</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BOHOLMP.jpg" width="230" alt="Anton Holm, carpenter"><br><sub>Anton Holm, carpenter</sub><br></td><td valign="top"><b>4.</b> Ask Doctor Abbott: “I need the names of the people who drank.” Speech, three stimpaks, or a lie.</td></tr>
-<tr><td width="250" valign="top"><img src="../images/BOERDEM.jpg" width="230" alt="Erdem, a Khan painter"><br><sub>Erdem, a Khan painter</sub><br></td><td valign="top"><b>5.</b> Anton Holm is waiting outside the hospital: talk to him while Erdem is following you. What you do then shows in the painting. Give him a day, then ask: “Is it dry?”</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOERDEM.jpg" width="230" alt="Erdem, a Khan painter"><br><sub>Erdem, a Khan painter</sub><br></td><td valign="top"><b>5.</b> Anton Holm is waiting outside the hospital: talk to him while Erdem is following you. What you do then shows in the painting. Give him a day, then ask: “Is it dry?”, and “And now, where do we hang it?”</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOERDEM.jpg" width="230" alt="Erdem, a Khan painter"><br><sub>Erdem, a Khan painter</sub><br></td><td valign="top"><b>6.</b> <b>At the Khan camp, the confrontation.</b> “[Hang the hide with him.]” His old master turns up with three Khans, and wants it turned over. Erdem can answer him by himself, unless you shielded him in front of Holm. Otherwise: Speech, hand over the hide, or fight.</td></tr>
 </table>
 
 | How to finish | What you get |
 |---|---|
 | He follows you | 500 XP, karma +10; a marksman who hunts once a day |
-| The hide is painted | 900 XP, karma +10, a suit of Khan armor |
+| The master tightens the cord | 900 XP, karma +10 |
+| The hide is hung | 900 XP, karma +10, a suit of Khan armor |
 
 💡 A romance is possible afterwards if you play a man. No line in the Pip-Boy.
 
@@ -128,7 +131,8 @@ Junktown lies to the south, between Vault 13 and Vault 15. This part starts in t
 <tr><td width="250" valign="top"><img src="../images/BOSHERI.jpg" width="230" alt="Sheriff Amos Lars"><br><sub>Sheriff Amos Lars</sub><br></td><td valign="top"><b>2.</b> Go and see the sheriff: “Gil Moretti signs your ledger every morning.” One of his cases solved is enough. Otherwise, $400 bail, Speech, or the page torn out (Steal).</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BOGILMO.jpg" width="230" alt="Gil Moretti, who signs"><br><sub>Gil Moretti, who signs</sub><br></td><td valign="top"><b>3.</b> Once he follows you: “You were looking at that palace as if you'd lost something there.” Then, in the collector under the Station: “[Look for the wall with him.]” The strongbox is trapped: Traps, Lockpick, or Perception 8.</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BOSHERI.jpg" width="230" alt="Sheriff Amos Lars"><br><sub>Sheriff Amos Lars</sub><br><img src="../images/BOHELEN.jpg" width="230" alt="Helen Darkwater, mayor of Junktown"><br><sub>Helen Darkwater, mayor of Junktown</sub><br></td><td valign="top"><b>4.</b> Choose what to do with the ledger: “We burn it.”, or show it, with Gil, to Rose Darkwater, the sheriff or the mayor.</td></tr>
-<tr><td width="250" valign="top"><img src="../images/BOGILMO.jpg" width="230" alt="Gil Moretti, who signs"><br><sub>Gil Moretti, who signs</sub><br></td><td valign="top"><b>5.</b> A day later: “You haven't said a word since the ledger.”</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOGILMO.jpg" width="230" alt="Gil Moretti, who signs"><br><sub>Gil Moretti, who signs</sub><br></td><td valign="top"><b>5.</b> A day later: “You haven't said a word since the ledger.”, then “You didn't read all of it out loud that day.” There was a contract left.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOGILMO.jpg" width="230" alt="Gil Moretti, who signs"><br><sub>Gil Moretti, who signs</sub><br></td><td valign="top"><b>6.</b> <b>At the Ford, the confrontation.</b> Go there with him. Kenji and Sons have been waiting for their money for eighty years, and they intend to do the job. If Rose has paid, or if the sheriff has copied the ledger, tell them so. Otherwise: $4000, Barter, Speech, or guns. First ask how much, and what happens afterward.</td></tr>
 </table>
 
 | How to finish | What you get |
@@ -137,9 +141,33 @@ Junktown lies to the south, between Vault 13 and Vault 15. This part starts in t
 | Rose pays | $500, 500 XP, karma +5 |
 | The sheriff copies it | 600 XP, karma +10 |
 | The mayor buys it | $1000, 300 XP, karma -5 |
+| The house of Kenji leaves | 900 to 1200 XP |
 | The end | 900 XP, karma +10 |
 
 💡 A romance is possible afterwards if you play a woman. No line in the Pip-Boy.
+
+[Back to top](#junktown)
+
+## The color of their eyes
+
+> **
+
+**Who gives it:** Danvers, at the barracks in Junktown, once it's all over.
+
+<table>
+<tr><td width="250" valign="top"><img src="../images/BODANVE.jpg" width="230" alt="Danvers, NCR Ranger"><br><sub>Danvers, NCR Ranger</sub><br></td><td valign="top"><b>1.</b> He's handing in his armor on Saturday, and has one visit left to make: “I'll take you there.” Ask him first: “What will you tell them?”</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOCOFTE.jpg" width="230" alt="Temur&#x27;s chest"><br><sub>Temur&#x27;s chest</sub><br></td><td valign="top"><b>2.</b> <b>The cave under the Spring.</b> The names are missing. The photograph is still in Temur's chest: “[Take the photograph, for Danvers.]”</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOSARNA.jpg" width="230" alt="Sarnai, who leads the Khans"><br><sub>Sarnai, who leads the Khans</sub><br></td><td valign="top"><b>3.</b> <b>At the Spring, the confrontation.</b> Tell Sarnai: “I've brought somebody. He was here, the morning of the seven.” A mother steps forward with her rifle.</td></tr>
+</table>
+
+| How to finish | What you get |
+|---|---|
+| “[Give Danvers the photograph.]” | 1500 XP, karma +20, and he stays at the Spring |
+| A bucket, like Temur, if Temur is carrying water | 1000 XP, karma +10 |
+| Speech | 900 XP, karma +5 |
+| Step aside | 600 XP |
+
+💡 Only if Sarnai and her people are still at the Spring. No line in the Pip-Boy.
 
 [Back to top](#junktown)
 

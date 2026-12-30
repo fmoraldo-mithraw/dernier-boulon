@@ -242,12 +242,8 @@ Tribute is the village on the surface. The bunker is underneath. The armored pat
 |---|---|
 | Elder Hautmont : I brought back one of your brothers. | The Brotherhood +25 |
 | Elder Hautmont : Your patrol is dead. All three of them. | The Brotherhood +10 |
-| Brother Anselin : Hautmont sent me. He&#x27;s kept your plate. | The Brotherhood +5 |
-| Brother Anselin : Come on, Brother Anselin. I&#x27;m taking you back to your bunker. | The Brotherhood +5 |
-| Brother Anselin : Come on. We&#x27;re going home. | The Brotherhood +5 |
 | Brother Anselin : [Take his weapon and set it down out of his reach.] Stay where you are. Listen to the end. | The Brotherhood -5 |
 | Brother Anselin : [Take his weapon.] Stay where you are. Listen to the end. | The Brotherhood -5 |
-| Brother Anselin : Come on. I&#x27;m taking you back to your bunker. | The Brotherhood +5 |
 
 💡 Bringing him back untreated has consequences, a few days later.
 

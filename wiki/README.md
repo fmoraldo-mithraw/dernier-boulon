@@ -220,6 +220,7 @@ Au sud, entre l'Abri 13 et l'Abri 15, dans la RNC. Pour un personnage de niveau 
 | [Les affaires du shérif](depotville.md#les-affaires-du-shérif) | Le shérif Amos Lars, au tribunal de Dépôtville |
 | [La peau d'Erdem](depotville.md#la-peau-derdem) | Erdem, au camp khan (devient un compagnon) |
 | [Le registre de Gizmo](depotville.md#le-registre-de-gizmo) | Gil Moretti, sur la place de Dépôtville (devient un compagnon) |
+| [La couleur des yeux](depotville.md#la-couleur-des-yeux) | Danvers, à la caserne de Dépôtville, une fois que tout est fini |
 | [Toutes les munitions](depotville.md#toutes-les-munitions) | Ezra Pell, dans le magasin de Rose Darkwater |
 
 #### [Une autre eau](eau-claire.md)

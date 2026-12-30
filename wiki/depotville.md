@@ -13,6 +13,7 @@ Dépôtville est au sud, entre l'Abri 13 et l'Abri 15. Cette partie commence à 
 - [Les affaires du shérif](#les-affaires-du-shérif)
 - [La peau d'Erdem](#la-peau-derdem)
 - [Le registre de Gizmo](#le-registre-de-gizmo)
+- [La couleur des yeux](#la-couleur-des-yeux)
 - [Toutes les munitions](#toutes-les-munitions)
 
 ## Le camp dans les collines
@@ -105,13 +106,15 @@ Dépôtville est au sud, entre l'Abri 13 et l'Abri 15. Cette partie commence à 
 <tr><td width="250" valign="top"><img src="images/BOERDEM.jpg" width="230" alt="Erdem, peintre khan"><br><sub>Erdem, peintre khan</sub><br></td><td valign="top"><b>2.</b> Quand il te suit, parle-lui de ses doigts ou des peaux qu'il peignait, puis demande : « On ne peint que ce qu'on a vu. Vous avez toujours suivi la règle ? »</td></tr>
 <tr><td width="250" valign="top"><img src="images/BOTEMUR.jpg" width="230" alt="Temur, sous la Source"><br><sub>Temur, sous la Source</sub><br></td><td valign="top"><b>3.</b> La peau est avec Temur, dans la grotte sous la Source. Une fois Temur réglé : « [Chercher la peau avec lui.] »</td></tr>
 <tr><td width="250" valign="top"><img src="images/BOHOLMP.jpg" width="230" alt="Anton Holm, charpentier"><br><sub>Anton Holm, charpentier</sub><br></td><td valign="top"><b>4.</b> Demande à la docteure Abbott : « Il me faudrait les noms de ceux qui ont bu. » Discours, trois stimpaks, ou un mensonge.</td></tr>
-<tr><td width="250" valign="top"><img src="images/BOERDEM.jpg" width="230" alt="Erdem, peintre khan"><br><sub>Erdem, peintre khan</sub><br></td><td valign="top"><b>5.</b> Anton Holm attend devant l'hôpital : parle-lui quand Erdem te suit. Ce que tu fais à ce moment-là se voit sur la peinture. Laisse-lui un jour, puis demande : « Elle est sèche ? »</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOERDEM.jpg" width="230" alt="Erdem, peintre khan"><br><sub>Erdem, peintre khan</sub><br></td><td valign="top"><b>5.</b> Anton Holm attend devant l'hôpital : parle-lui quand Erdem te suit. Ce que tu fais à ce moment-là se voit sur la peinture. Laisse-lui un jour, puis demande : « Elle est sèche ? », et « Et maintenant, où est-ce qu'on l'accroche ? »</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOERDEM.jpg" width="230" alt="Erdem, peintre khan"><br><sub>Erdem, peintre khan</sub><br></td><td valign="top"><b>6.</b> <b>Au camp khan, l'affrontement.</b> « [Accrocher la peau avec lui.] » Son vieux maître arrive avec trois Khans, et il veut qu'on la retourne. Erdem sait lui répondre tout seul, sauf si tu l'as protégé devant Holm. Sinon : du Discours, rendre la peau, ou se battre.</td></tr>
 </table>
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
 | Il te suit | 500 XP, karma +10 ; un tireur d'élite, qui chasse une fois par jour |
-| La peau est peinte | 900 XP, karma +10, une armure khan |
+| Le maître resserre la corde | 900 XP, karma +10 |
+| La peau est accrochée | 900 XP, karma +10, une armure khan |
 
 💡 Une romance est possible ensuite, si tu joues un homme. Pas de ligne au Pip-Boy.
 
@@ -128,7 +131,8 @@ Dépôtville est au sud, entre l'Abri 13 et l'Abri 15. Cette partie commence à 
 <tr><td width="250" valign="top"><img src="images/BOSHERI.jpg" width="230" alt="Shérif Amos Lars"><br><sub>Shérif Amos Lars</sub><br></td><td valign="top"><b>2.</b> Va voir le shérif : « Gil Moretti signe votre registre tous les matins. » Une de ses affaires réglée suffit. Sinon, 400 $ de caution, du Discours, ou la page arrachée (Vol).</td></tr>
 <tr><td width="250" valign="top"><img src="images/BOGILMO.jpg" width="230" alt="Gil Moretti, qui signe"><br><sub>Gil Moretti, qui signe</sub><br></td><td valign="top"><b>3.</b> Quand il te suit : « Vous regardiez ce palais comme si vous y aviez perdu quelque chose. » Puis, au collecteur, sous la Station : « [Chercher le mur avec lui.] » Le coffret est piégé : Pièges, Crochetage, ou 8 en Perception.</td></tr>
 <tr><td width="250" valign="top"><img src="images/BOSHERI.jpg" width="230" alt="Shérif Amos Lars"><br><sub>Shérif Amos Lars</sub><br><img src="images/BOHELEN.jpg" width="230" alt="Hélène Darkwater, maire de Dépôtville"><br><sub>Hélène Darkwater, maire de Dépôtville</sub><br></td><td valign="top"><b>4.</b> Choisis quoi faire du registre : « On le brûle. », ou montre-le, avec Gil, à Rose Darkwater, au shérif ou à la maire.</td></tr>
-<tr><td width="250" valign="top"><img src="images/BOGILMO.jpg" width="230" alt="Gil Moretti, qui signe"><br><sub>Gil Moretti, qui signe</sub><br></td><td valign="top"><b>5.</b> Un jour plus tard : « Vous ne dites plus rien, depuis le registre. »</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOGILMO.jpg" width="230" alt="Gil Moretti, qui signe"><br><sub>Gil Moretti, qui signe</sub><br></td><td valign="top"><b>5.</b> Un jour plus tard : « Vous ne dites plus rien, depuis le registre. », puis « Vous n'avez pas tout lu à voix haute, ce jour-là. » Il restait un contrat.</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOGILMO.jpg" width="230" alt="Gil Moretti, qui signe"><br><sub>Gil Moretti, qui signe</sub><br></td><td valign="top"><b>6.</b> <b>Au Gué, l'affrontement.</b> Vas-y avec lui. Kenji et fils attendent leur argent depuis quatre-vingts ans, et ils comptent faire le travail. Si Rose a payé, ou si le shérif a recopié le registre, dis-le-leur. Sinon : 4000 $, du Troc, du Discours, ou les armes. Demande d'abord combien, et ce qui se passe après.</td></tr>
 </table>
 
 | Comment finir | Ce que tu gagnes |
@@ -137,9 +141,33 @@ Dépôtville est au sud, entre l'Abri 13 et l'Abri 15. Cette partie commence à 
 | Rose paie | 500 $, 500 XP, karma +5 |
 | Le shérif le recopie | 600 XP, karma +10 |
 | La maire l'achète | 1000 $, 300 XP, karma -5 |
+| La maison Kenji s'en va | 900 à 1200 XP |
 | La fin | 900 XP, karma +10 |
 
 💡 Une romance est possible ensuite, si tu joues une femme. Pas de ligne au Pip-Boy.
+
+[Haut de la page](#dépôtville)
+
+## La couleur des yeux
+
+> **
+
+**Qui la donne :** Danvers, à la caserne de Dépôtville, une fois que tout est fini.
+
+<table>
+<tr><td width="250" valign="top"><img src="images/BODANVE.jpg" width="230" alt="Danvers, Ranger de la RNC"><br><sub>Danvers, Ranger de la RNC</sub><br></td><td valign="top"><b>1.</b> Il rend son armure samedi, et il lui reste une visite à faire : « Je vous y conduis. » Demande-lui d'abord : « Qu'est-ce que vous leur direz ? »</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOCOFTE.jpg" width="230" alt="Coffre de Temur"><br><sub>Coffre de Temur</sub><br></td><td valign="top"><b>2.</b> <b>La grotte, sous la Source.</b> Il manque des noms. La photo est encore dans le coffre de Temur : « [Prendre la photo, pour Danvers.] »</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOSARNA.jpg" width="230" alt="Sarnaï, qui mène les Khans"><br><sub>Sarnaï, qui mène les Khans</sub><br></td><td valign="top"><b>3.</b> <b>A la Source, l'affrontement.</b> Dis à Sarnaï : « J'amène quelqu'un. Il était là, le matin des sept. » Une mère s'avance, avec son fusil.</td></tr>
+</table>
+
+| Comment finir | Ce que tu gagnes |
+|---|---|
+| « [Donner la photo à Danvers.] » | 1500 XP, karma +20, et il reste à la Source |
+| Un seau, comme Temur, si Temur porte de l'eau | 1000 XP, karma +10 |
+| Discours | 900 XP, karma +5 |
+| T'écarter | 600 XP |
+
+💡 Seulement si Sarnaï et les siens sont toujours à la Source. Pas de ligne au Pip-Boy.
 
 [Haut de la page](#dépôtville)
 

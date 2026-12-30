@@ -26,12 +26,16 @@ Iris, Sidonie, Blandine and Filing Unit 9 each have something to settle. It star
 <tr><td width="250" valign="top"><img src="../images/sous_station.jpg" width="230" alt="The station machine"><br><sub>The station machine</sub><br></td><td valign="top"><b>4.</b> Go down into the station under Harmony: the microphone in the tree kept everything.</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BORELEV.jpg" width="230" alt="Rolande, recovery"><br><sub>Rolande, recovery</sub><br></td><td valign="top"><b>5.</b> <b>On the way out, four Vault agents</b> want the tape back. Fight, hand over a blank tape (Steal), prove the tape no longer exists (Speech, hard), or let Iris talk to Rolande.</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BOIRIS.jpg" width="230" alt="Iris Delmas"><br><sub>Iris Delmas</sub><br></td><td valign="top"><b>6.</b> Outdoors, give Iris the tape, and choose what you tell her about her grandfather.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOIRIS.jpg" width="230" alt="Iris Delmas"><br><sub>Iris Delmas</sub><br></td><td valign="top"><b>7.</b> <b>The next day</b>, “You listened to the tape again last night.” Four minutes are missing at the end, and she knows the voice of the man who cut them out.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOBASSE.jpg" width="230" alt="Basset, gardener"><br><sub>Basset, gardener</sub><br></td><td valign="top"><b>8.</b> <b>In Providence, the confrontation.</b> Go south with her, behind the last house: a gardener is singing off key. His three old colleagues don't want him to talk. First ask him if that's his voice, then lift the tape from his pocket (Steal), shame them (Speech), pay $600, tell them the Vault will never pay another pension if that's true, or fight.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOIRIS.jpg" width="230" alt="Iris Delmas"><br><sub>Iris Delmas</sub><br></td><td valign="top"><b>9.</b> Talk to Iris about the four minutes.</td></tr>
 </table>
 
 | How to finish | What you get |
 |---|---|
 | Tell her the truth | 750 XP, karma +5; she writes to Auguste |
 | Protect Auguste | 750 XP |
+| The four minutes found | 830 to 1200 XP |
 | <b>Romance</b>, as a man or a woman: the next day, then outdoors, in the evening after nine | 450 XP |
 
 [Back to top](#the-companions)
@@ -49,11 +53,16 @@ Iris, Sidonie, Blandine and Filing Unit 9 each have something to settle. It star
 <tr><td width="250" valign="top"><img src="../images/BOINSPE.jpg" width="230" alt="Modeste, ground inspector"><br><sub>Modeste, ground inspector</sub><br></td><td valign="top"><b>4.</b> <b>At the slightest noise, or if you paid</b>, four inspectors show up. Fight, pay $300, or let Sidonie quote them the regulations (Barter).</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BOANSEL.jpg" width="230" alt="Anselme, the gravedigger"><br><sub>Anselme, the gravedigger</sub><br></td><td valign="top"><b>5.</b> <b>Anselme</b>, in the Rivets, gives the seller a grave ($50), or dig it yourselves.</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BOMARCE.jpg" width="230" alt="Marcel, retired from the press"><br><sub>Marcel, retired from the press</sub><br><img src="../images/BOSIDON.jpg" width="230" alt="Sidonie, receipts"><br><sub>Sidonie, receipts</sub><br></td><td valign="top"><b>6.</b> Take Sidonie to talk to Marcel. If you keep quiet, he raises the bottle: calm him down (Speech), step between them, or let her answer for it.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOSIDON.jpg" width="230" alt="Sidonie, receipts"><br><sub>Sidonie, receipts</sub><br></td><td valign="top"><b>7.</b> “You haven't written anything since the Rivets.” Then, <b>the next day</b>: “You've opened the book again.” Years ago, a pilgrim saw Lucien alive.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOFAUXL.jpg" width="230" alt="Lucien, pans"><br><sub>Lucien, pans</sub><br></td><td valign="top"><b>8.</b> <b>In Church-City, the confrontation.</b> South of the church, a man sells pans under that name. With 7 Perception, turn one of his pans over: the rest settles without an argument. Otherwise tell him about the partner, then ask for half on Marcel's behalf (Barter), or talk him into owning up (Speech), or fight.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOSIDON.jpg" width="230" alt="Sidonie, receipts"><br><sub>Sidonie, receipts</sub><br></td><td valign="top"><b>9.</b> Talk to Sidonie about the pan seller in Church-City.</td></tr>
 </table>
 
 | How to finish | What you get |
 |---|---|
 | Without the book, or with a properly filled receipt | 1500 XP in all, karma +15; she stops deducting her $15 a day |
+| He keeps the name, and pays its debts | 1200 XP, karma +10; Marcel gets an envelope |
+| He says who he is | 1200 XP, karma +5 |
 | <b>Romance</b>, as a man: the next day, then outdoors, in the evening after nine | 450 XP |
 
 **Reputation**
@@ -84,11 +93,16 @@ Iris, Sidonie, Blandine and Filing Unit 9 each have something to settle. It star
 <tr><td width="250" valign="top"><img src="../images/BOHUBER.jpg" width="230" alt="Hubert, repairman"><br><sub>Hubert, repairman</sub><br></td><td valign="top"><b>4.</b> <b>Hubert</b> connects it with a small energy cell, and needs a night. With Repair, do it yourself.</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BOVOLEU.jpg" width="230" alt="Aristide, watches and jewelry"><br><sub>Aristide, watches and jewelry</sub><br></td><td valign="top"><b>5.</b> <b>At Hubert's, the watch is stolen overnight.</b> Aristide and his men are at the end of the street: fight, pay $600, steal it back, or talk to him about the time that's left. During that fight Blandine's heart stops: protect her.</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BOSOLEN.jpg" width="230" alt="Nurse Solène"><br><sub>Nurse Solène</sub><br><img src="../images/BOINFIR.jpg" width="230" alt="Brother Lambert, medic"><br><sub>Brother Lambert, medic</sub><br></td><td valign="top"><b>6.</b> Have Solène or Lambert operate (three stimpaks, or a Doctor roll), or do it yourself (Doctor, hard). Her heart stops in the middle of the operation: keep a small energy cell or a super stimpak.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOBLAND.jpg" width="230" alt="Blandine, ready to go"><br><sub>Blandine, ready to go</sub><br></td><td valign="top"><b>7.</b> “How are things, in there?” Then, <b>the next day</b>: “You turn around every time somebody coughs.”</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOGUERI.jpg" width="230" alt="Evrard, doctor"><br><sub>Evrard, doctor</sub><br></td><td valign="top"><b>8.</b> <b>In the Rivets, the confrontation.</b> By the graveyard, a doctor takes his money in advance and promises to come back. Ask him if he went to get the part, then get the truth (Speech, or Doctor by taking his pulse), or open his satchel (Steal). You can also fight his porters, but then Blandine won't get her answer.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOBLAND.jpg" width="230" alt="Blandine, ready to go"><br><sub>Blandine, ready to go</sub><br></td><td valign="top"><b>9.</b> Talk to Blandine again.</td></tr>
 </table>
 
 | How to finish | What you get |
 |---|---|
 | Her heart no longer stops | from 1050 to 1200 XP; she gains 25 hit points |
+| The doctor gives the money back | 1650 XP, karma +15, reputation +10 in the Rivets |
+| The doctor goes back to see his patients | 1650 XP, karma +5, reputation +5 in the Rivets |
 | <b>Romance</b>, as a man who told her he isn't the Doctor: the next day, then outdoors, in the evening after nine | 450 XP |
 
 **Reputation**
@@ -118,11 +132,16 @@ Iris, Sidonie, Blandine and Filing Unit 9 each have something to settle. It star
 <tr><td width="250" valign="top"><img src="../images/BOCLASS.jpg" width="230" alt="Filing Unit 9"><br><sub>Filing Unit 9</sub><br></td><td valign="top"><b>3.</b> Three names: only one fits his memories. A mistake costs a day.</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BOUNITE.jpg" width="230" alt="Unit 8"><br><sub>Unit 8</sub><br></td><td valign="top"><b>4.</b> He needs proof: his badge stayed on the floor where you found him. <b>Unit 8</b> is wearing it, and thinks it's Raymond. Tell it its real name (Speech), unplug it (Repair), or fight.</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BOGINET.jpg" width="230" alt="Ginette, owner of the Bicentennial"><br><sub>Ginette, owner of the Bicentennial</sub><br><img src="../images/BOCLASS.jpg" width="230" alt="Filing Unit 9"><br><sub>Filing Unit 9</sub><br></td><td valign="top"><b>5.</b> Take him to <b>Nine Hundred</b>, to the Bicentennial, then talk to him again.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOCLASS.jpg" width="230" alt="Filing Unit 9"><br><sub>Filing Unit 9</sub><br></td><td valign="top"><b>6.</b> “That empty drawer doesn't close right, Raymond.” A registered letter is stuck behind it, and he means to deliver it.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOCYPRI.jpg" width="230" alt="Cyprien, of number 12"><br><sub>Cyprien, of number 12</sub><br></td><td valign="top"><b>7.</b> <b>In Loggerheads, the confrontation.</b> Four men, two from each side of the road, claim it. Read it through the envelope (Science), unstick it (Steal) or persuade Raymond to open it (Speech): then you decide whether to read it out loud or sell it. You can also sell it unopened, or fight.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOCLASS.jpg" width="230" alt="Filing Unit 9"><br><sub>Filing Unit 9</sub><br></td><td valign="top"><b>8.</b> Talk to Filing Unit 9 again.</td></tr>
 </table>
 
 | How to finish | What you get |
 |---|---|
 | He gets his name back, and better | 1800 XP in all, karma +15 |
+| The letter read out loud | 1430 XP, karma +10 |
+| The letter sold | $400, 830 to 1280 XP |
 
 **Reputation**
 

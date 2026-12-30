@@ -471,31 +471,43 @@ q('87','The stairs','Iris, while she follows you',[
  '**Moses**, in Harmony, remembers the last woman to arrive.',
  'Go down into the station under Harmony: the microphone in the tree kept everything.',
  '**On the way out, four Vault agents** want the tape back. Fight, hand over a blank tape (Steal), prove the tape no longer exists (Speech, hard), or let Iris talk to Rolande.',
- 'Outdoors, give Iris the tape, and choose what you tell her about her grandfather.'],
- [('Tell her the truth','750 XP, karma +5; she writes to Auguste'),('Protect Auguste','750 XP'),('**Romance**, as a man or a woman: the next day, then outdoors, in the evening after nine','450 XP')])
+ 'Outdoors, give Iris the tape, and choose what you tell her about her grandfather.',
+ '**The next day**, “You listened to the tape again last night.” Four minutes are missing at the end, and she knows the voice of the man who cut them out.',
+ '**In Providence, the confrontation.** Go south with her, behind the last house: a gardener is singing off key. His three old colleagues don\'t want him to talk. First ask him if that\'s his voice, then lift the tape from his pocket (Steal), shame them (Speech), pay $600, tell them the Vault will never pay another pension if that\'s true, or fight.',
+ 'Talk to Iris about the four minutes.'],
+ [('Tell her the truth','750 XP, karma +5; she writes to Auguste'),('Protect Auguste','750 XP'),('The four minutes found','830 to 1200 XP'),('**Romance**, as a man or a woman: the next day, then outdoors, in the evening after nine','450 XP')])
 q('341','The first receipt','Sidonie, while she follows you',[
  '“That pan that clangs when you run, where did it come from?” There\'s a mark engraved on the bottom.',
  '**Marcel**, at the Last Glass, knows his own work. If he\'s dead, ask Gaston.',
  'At the Tollhouse, with her, you have to dig under the parking lot: at night and quietly (Sneak), with a lie (Speech), for $200, or once nobody is left.',
  '**At the slightest noise, or if you paid**, four inspectors show up. Fight, pay $300, or let Sidonie quote them the regulations (Barter).',
  '**Anselme**, in the Rivets, gives the seller a grave ($50), or dig it yourselves.',
- 'Take Sidonie to talk to Marcel. If you keep quiet, he raises the bottle: calm him down (Speech), step between them, or let her answer for it.'],
- [('Without the book, or with a properly filled receipt','1500 XP in all, karma +15; she stops deducting her $15 a day'),('**Romance**, as a man: the next day, then outdoors, in the evening after nine','450 XP')])
+ 'Take Sidonie to talk to Marcel. If you keep quiet, he raises the bottle: calm him down (Speech), step between them, or let her answer for it.',
+ '“You haven\'t written anything since the Rivets.” Then, **the next day**: “You\'ve opened the book again.” Years ago, a pilgrim saw Lucien alive.',
+ '**In Church-City, the confrontation.** South of the church, a man sells pans under that name. With 7 Perception, turn one of his pans over: the rest settles without an argument. Otherwise tell him about the partner, then ask for half on Marcel\'s behalf (Barter), or talk him into owning up (Speech), or fight.',
+ 'Talk to Sidonie about the pan seller in Church-City.'],
+ [('Without the book, or with a properly filled receipt','1500 XP in all, karma +15; she stops deducting her $15 a day'),('He keeps the name, and pays its debts','1200 XP, karma +10; Marcel gets an envelope'),('He says who he is','1200 XP, karma +5'),('**Romance**, as a man: the next day, then outdoors, in the evening after nine','450 XP')])
 q('178','Tick, tick, tick','Blandine, while she follows you',[
  '“You stopped again, on the way up.” First, she has to be talked into it.',
  '**Solène**, in the Vault, or **Lambert**, in the bunker, will say what it takes. With 75 in Doctor, you can listen to it yourself.',
  'You need a watch that\'s never wrong. In Nine Hundred, somebody is very punctual; otherwise Hubert has one for $500.',
  '**Hubert** connects it with a small energy cell, and needs a night. With Repair, do it yourself.',
  '**At Hubert\'s, the watch is stolen overnight.** Aristide and his men are at the end of the street: fight, pay $600, steal it back, or talk to him about the time that\'s left. During that fight Blandine\'s heart stops: protect her.',
- 'Have Solène or Lambert operate (three stimpaks, or a Doctor roll), or do it yourself (Doctor, hard). Her heart stops in the middle of the operation: keep a small energy cell or a super stimpak.'],
- [('Her heart no longer stops','from 1050 to 1200 XP; she gains 25 hit points'),('**Romance**, as a man who told her he isn\'t the Doctor: the next day, then outdoors, in the evening after nine','450 XP')])
+ 'Have Solène or Lambert operate (three stimpaks, or a Doctor roll), or do it yourself (Doctor, hard). Her heart stops in the middle of the operation: keep a small energy cell or a super stimpak.',
+ '“How are things, in there?” Then, **the next day**: “You turn around every time somebody coughs.”',
+ '**In the Rivets, the confrontation.** By the graveyard, a doctor takes his money in advance and promises to come back. Ask him if he went to get the part, then get the truth (Speech, or Doctor by taking his pulse), or open his satchel (Steal). You can also fight his porters, but then Blandine won\'t get her answer.',
+ 'Talk to Blandine again.'],
+ [('Her heart no longer stops','from 1050 to 1200 XP; she gains 25 hit points'),('The doctor gives the money back','1650 XP, karma +15, reputation +10 in the Rivets'),('The doctor goes back to see his patients','1650 XP, karma +5, reputation +5 in the Rivets'),('**Romance**, as a man who told her he isn\'t the Doctor: the next day, then outdoors, in the evening after nine','450 XP')])
 q('287','Late','Filing Unit 9, while he follows you',[
  '“Do you really have no name? Apart from Nine?” Remember what he remembers.',
  'The screen sealed into the wall, on the dormitory floor where he was found, keeps the mail room\'s list.',
  'Three names: only one fits his memories. A mistake costs a day.',
  'He needs proof: his badge stayed on the floor where you found him. **Unit 8** is wearing it, and thinks it\'s Raymond. Tell it its real name (Speech), unplug it (Repair), or fight.',
- 'Take him to **Nine Hundred**, to the Bicentennial, then talk to him again.'],
- [('He gets his name back, and better','1800 XP in all, karma +15')],
+ 'Take him to **Nine Hundred**, to the Bicentennial, then talk to him again.',
+ '“That empty drawer doesn\'t close right, Raymond.” A registered letter is stuck behind it, and he means to deliver it.',
+ '**In Loggerheads, the confrontation.** Four men, two from each side of the road, claim it. Read it through the envelope (Science), unstick it (Steal) or persuade Raymond to open it (Speech): then you decide whether to read it out loud or sell it. You can also sell it unopened, or fight.',
+ 'Talk to Filing Unit 9 again.'],
+ [('He gets his name back, and better','1800 XP in all, karma +15'),('The letter read out loud','1430 XP, karma +10'),('The letter sold','$400, 830 to 1280 XP')],
  'If he lost his memories during the repair, the quest works all the same.')
 
 # ---- part two: Junktown

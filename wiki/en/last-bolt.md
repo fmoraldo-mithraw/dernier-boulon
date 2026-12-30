@@ -28,9 +28,9 @@ Last Bolt is south of the Den, and shows on the world map from the start. The Ri
 **Who gives it:** Basile, the mayor.
 
 <table>
-<tr><td width="250" valign="top"><img src="../images/BOBASIL.jpg" width="230" alt="Basile, the mayor"><br><sub>Basile, the mayor</sub><br></td><td valign="top"><b>1.</b> Talk to Basile: “Need a hand?”, then “All right, I'll take care of it.”</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOBASIL.jpg" width="230" alt="Basile, the mayor"><br><sub>Basile, the mayor</sub><br></td><td valign="top"><b>1.</b> Talk to Basile: “Can I help you with anything?”, then “All right, I'll take care of it.”</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BORAT.jpg" width="230" alt="The cellar rats"><br><sub>The cellar rats</sub><br><img src="../images/BORATG.jpg" width="230" alt="Big Mama"><br><sub>Big Mama</sub><br></td><td valign="top"><b>2.</b> Take the ladder down, in the middle of the factory. Kill <b>every</b> rat in the cellar, then those in the tunnels right below. A very big rat waits at the far end: bring stimpaks.</td></tr>
-<tr><td width="250" valign="top"><img src="../images/BOBASIL.jpg" width="230" alt="Basile, the mayor"><br><sub>Basile, the mayor</sub><br></td><td valign="top"><b>3.</b> Go back to Basile: “I cleaned out the cellar. There isn't a rat left alive.”</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOBASIL.jpg" width="230" alt="Basile, the mayor"><br><sub>Basile, the mayor</sub><br></td><td valign="top"><b>3.</b> Go back to Basile: “I cleaned out the cellar and the tunnels. There isn't a rat left alive.”</td></tr>
 </table>
 
 | How to finish | What you get |
@@ -50,7 +50,7 @@ Last Bolt is south of the Den, and shows on the world map from the start. The Ri
 <table>
 <tr><td width="250" valign="top"><img src="../images/BOFIRMI.jpg" width="230" alt="Firmin, the merchant"><br><sub>Firmin, the merchant</sub><br></td><td valign="top"><b>1.</b> Talk to Firmin: “You keep looking over at the door. Is something wrong?”, then “I'll go find him.”</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BOLEO.jpg" width="230" alt="Léo, in the tunnels"><br><sub>Léo, in the tunnels</sub><br></td><td valign="top"><b>2.</b> Léo is in the tunnels, under the factory cellar. If the rats are gone, tell him: “The rats are all gone. You can go home.” With 7 Charisma or 50% Sneak, you can walk him out past the rats.</td></tr>
-<tr><td width="250" valign="top"><img src="../images/BOFIRMI.jpg" width="230" alt="Firmin, the merchant"><br><sub>Firmin, the merchant</sub><br></td><td valign="top"><b>3.</b> Go back to the store: “Is Léo back?”</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOFIRMI.jpg" width="230" alt="Firmin, the merchant"><br><sub>Firmin, the merchant</sub><br></td><td valign="top"><b>3.</b> Go back to the store: “So, did Léo get home all right?”</td></tr>
 </table>
 
 | How to finish | What you get |
@@ -86,7 +86,7 @@ Last Bolt is south of the Den, and shows on the world map from the start. The Ri
 **Who gives it:** Odile, at the factory.
 
 <table>
-<tr><td width="250" valign="top"><img src="../images/BOODILE.jpg" width="230" alt="Odile, at the factory"><br><sub>Odile, at the factory</sub><br></td><td valign="top"><b>1.</b> After the generator, ask Odile: “Is something else wrong?”</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOODILE.jpg" width="230" alt="Odile, at the factory"><br><sub>Odile, at the factory</sub><br></td><td valign="top"><b>1.</b> After the generator, ask Odile: “Is there something else wrong at the factory?”</td></tr>
 <tr><td width="250" valign="top"><img src="../images/caisse_nino.jpg" width="230" alt="The crate at Nino&#x27;s place"><br><sub>The crate at Nino&#x27;s place</sub><br><img src="../images/BOJOSET.jpg" width="230" alt="Josette"><br><sub>Josette</sub><br></td><td valign="top"><b>2.</b> Search the crate at Nino's place. It is padlocked: his grandmother has the key, or else Lockpick or a crowbar.</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BONINO.jpg" width="230" alt="Nino"><br><sub>Nino</sub><br></td><td valign="top"><b>3.</b> Talk to Nino: “I found the crate at your place. With the factory's stamp on it.” He steals to treat his grandmother. Give him a stimpak or two healing powders, and he puts everything back.</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BOODILE.jpg" width="230" alt="Odile, at the factory"><br><sub>Odile, at the factory</sub><br></td><td valign="top"><b>4.</b> See Odile: “I know who's been helping himself to your stock.”</td></tr>

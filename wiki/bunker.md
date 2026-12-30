@@ -242,12 +242,8 @@ Le Tribut est le village en surface. Le bunker est en dessous. La patrouille en 
 |---|---|
 | L'Ancien Hautmont : J&#x27;ai ramené un de vos frères. | La Confrérie +25 |
 | L'Ancien Hautmont : Votre patrouille est morte. Tous les trois. | La Confrérie +10 |
-| Frère Anselin : Hautmont m&#x27;envoie. Il a gardé votre assiette. | La Confrérie +5 |
-| Frère Anselin : Venez, frère Anselin. Je vous ramène à votre bunker. | La Confrérie +5 |
-| Frère Anselin : Venez. On rentre. | La Confrérie +5 |
 | Frère Anselin : [Lui prendre son arme et la poser loin de lui.] Restez là. Ecoutez la fin. | La Confrérie -5 |
 | Frère Anselin : [Lui prendre son arme.] Restez là. Ecoutez la fin. | La Confrérie -5 |
-| Frère Anselin : Venez. Je vous ramène à votre bunker. | La Confrérie +5 |
 
 💡 Le ramener sans le soigner a des suites, quelques jours plus tard.
 

@@ -1,6 +1,6 @@
 #!/bin/bash
 # L'installateur Linux, en un seul fichier : un petit script sh qui cherche Python 3, puis un zip que Python lance (installateur_linux.py, les textes, le mod).
-#   ./installateur/paquet_linux.sh Dernier-Boulon-alpha-2-linux.run      (apres ./installateur/paquet.sh, qui prepare work/installateur/mod.zip)
+#   ./installateur/paquet_linux.sh Dernier-Boulon-alpha-3-linux.run      (apres ./installateur/paquet.sh, qui prepare work/installateur/mod.zip)
 set -e; cd "$(dirname "$0")/.."; O=work/installateur; S="${1:?fichier a ecrire}"; [ -f $O/mod.zip ] || { echo "Lancer d'abord ./installateur/paquet.sh"; exit 1; }
 python3 - "$O" "$S" <<'P'
 import sys,os,zipfile

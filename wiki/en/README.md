@@ -220,6 +220,7 @@ To the south, between Vault 13 and Vault 15, in the NCR. For a character of leve
 | [The sheriff's cases](junktown.md#the-sheriffs-cases) | Sheriff Amos Lars, at the Junktown courthouse |
 | [Erdem's hide](junktown.md#erdems-hide) | Erdem, at the Khan camp (becomes a companion) |
 | [Gizmo's ledger](junktown.md#gizmos-ledger) | Gil Moretti, on the square in Junktown (becomes a companion) |
+| [The color of their eyes](junktown.md#the-color-of-their-eyes) | Danvers, at the barracks in Junktown, once it's all over |
 | [Any ammunition you like](junktown.md#any-ammunition-you-like) | Ezra Pell, in Rose Darkwater's store |
 
 #### [Another source](clear-water.md)
