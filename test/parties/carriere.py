@@ -27,11 +27,11 @@ def open_w(p,t): pass
 
 
 new(); cmd('sets bomiskha 1','sets bocampba 1','sets boalertd 1','sets bosoif__ 2')
-print('=== carriere'); C=num('carrie2'); go(C,58,110,0); time.sleep(1); shot('cr0')
-for i,(x,y) in enumerate(((74,109),(86,101),(95,94),(102,112),(108,122),(92,121))): cmd('tele %d 0'%h(x,y),wait=1.5); shot('cr%d'%(i+1))
+print('=== carriere'); C=num('carrie3'); go(C,58,110,0); time.sleep(1); shot('cr0')
+for i,(x,y) in enumerate(((74,109),(86,104),(96,96),(98,109),(106,124),(88,122))): cmd('tele %d 0'%h(x,y),wait=1.5); shot('cr%d'%(i+1))
 print([(p[0],p[1],p[2]) for p in folk(0)]); k=len(log())
-for x,y,s in ((91,95,1),(81,92,1),(100,88,1)): cmd('at %d 0'%h(x,y),wait=.5)
-cmd('look %d 0 %d'%(h(91,95),S+1019),'look %d 0 %d'%(h(81,92),S+1019),wait=1); check('elleteuse' in log()[k:],'la pelleteuse dit son nom'); check('au carr' in log()[k:],'le bloc aussi')
+for x,y,s in ((90,95,1),(78,92,1),(104,90,1)): cmd('at %d 0'%h(x,y),wait=.5)
+cmd('look %d 0 %d'%(h(90,95),S+1019),'look %d 0 %d'%(h(78,92),S+1019),wait=1); check('elleteuse' in log()[k:],'la pelleteuse dit son nom'); check('au carr' in log()[k:],'le bloc aussi')
 print("=== l'entree"); new(); go(num('depot1'),92,136,0); time.sleep(1); shot('cr_porte'); f=[p for p in folk(0) if ('Soldat' in p[0] or 'Garde de' in p[0] or 'Briggs' in p[0]) and p[2]==135]; print(f); check(len(f)==6,'six en ligne devant la porte')
 print('=== chez Rose'); go(num('depot3'),116,144,0); time.sleep(1); shot('cr_rose'); check(not [p for p in folk(0) if (p[1],p[2]) in ((104,132),(106,133))],'la reserve est vide'); meet('Stubbs',0); shot('cr_garde'); dit('Pourquoi un magasin'); dit('elle vous a choisi'); shot('cr_garde2'); dit('vous ne volez plus'); dit('votre façon'); bye()
 cmd('tele %d 0'%h(107,136),wait=1.5); shot('cr_reserve'); print('ECHECS',FAIL)

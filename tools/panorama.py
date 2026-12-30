@@ -9,6 +9,7 @@ from volume import *
 from veilleur import box,wire
 from dinosaure import palette,cone,egg,noise
 import reperes as R
+import carriere as C
 from reperes import mn,cyl,poutre,roue,loin,mat,BETON,ACIER,BOIS,PLANCHE,ROUGE,JAUNE,BLEU,EAU,VERT,GALET,NOIR,BRIQUE
 FIN=int(os.environ.get('FIN','1')); TW,TH=192,220; H0=140.
 def falaise(p,avance=16.,creuse=None):
@@ -121,7 +122,10 @@ def freres2(p):
 def bords_lit(P): x,y=P[:,0],P[:,1]; m=44*np.sin(y*.0052+.6)+18*np.sin(y*.013); L=104+26*noise(x*0,y,x*0,90,11)+12*noise(x,y,x*0,7,17)-4; return np.abs(x-m)<L
 def recul(P,haut=H0,lim=118): return None
 # L'echelle (Fabien : « tes decors ont l'air trop petits par rapport au reste ») : un personnage fait 67 unites de haut. On passe debout sous l'autoroute et dans la mine, le wagon porte des caisses, la falaise vaut trois hommes.
-ECH={'source':(1.7,1.7,1.7),'mines':(1.7,1.7,1.7),'autoroute':(1.8,2.3,1.75),'voie':(1.8,1.8,1.7),'lit':(1.6,1.6,1.0),'sel':(1.,1.,1.)}
+ECH={'carriere':(30/24.,17/14.,1.7),'source':(1.7,1.7,1.7),'mines':(1.7,1.7,1.7),'autoroute':(1.8,2.3,1.75),'voie':(1.8,1.8,1.7),'lit':(1.6,1.6,1.0),'sel':(1.,1.,1.)}
+def pierre(p,g,b,e=1.): c,s=C.stone(p/e,g,b); return c*(.86+.28*noise(*p.T,1.7,141))[:,None],s
+def eclats(p,g,b,e=1.): c,s=C.chips(p/e,g,b); return c*(.86+.28*noise(*p.T,1.7,141))[:,None],s
+def sauvage(p,g,b,e=1.): c,s=C.roche(p/e,g,b); return c*(.84+.32*noise(*p.T,1.9,142))[:,None],s
 SCENES={ # scene, matieres, largeur, hauteur, place du point (0,0)
  'source':(source,{0:mouillee,1:EAU,2:GALET,3:JONC,4:CASCADE,5:ECUME},2496,1210,1180,640,'falaise'),
  'freres':(freres,{0:roche,1:BOIS,2:ACIER,3:PLANCHE,4:NOIR},2496,1000,1180,500,'falaise'),
@@ -130,14 +134,17 @@ SCENES={ # scene, matieres, largeur, hauteur, place du point (0,0)
  'sel':(sel,{0:R.SEL},1700,900,850,450,'sel'),
  'lit':(riviere_seule,{0:GALET,1:HERBE},2496,1700,1200,820,'lit_seul'),
  'mines':(freres2,{0:creusee,1:BOIS,2:ACIER,3:PLANCHE,4:lambda p,g,b:(np.full((len(p),3),13.)*(1.15,1.,.85),0.),5:R.ROCHE},2496,1210,1180,640,'falaise'),
+ 'carriere':(C.scene,{0:pierre,1:eclats,2:sauvage},2496,960,1180,520,'carriere'),      # la carriere de Crane, agrandie (Fabien) ; la petite reste dans tools/carriere.py et art/depot, etiquette git carriere-petite
  'riviere':(riviere,{0:GALET,1:VERT,2:ACIER,3:PLANCHE,4:BETON},2496,1700,1200,820,'lit')}
 def tuile(a):
-    name,i,j=a; f0,m,W,H,ax,ay,mode=SCENES[name]; E_=np.array(ECH.get(name,(1.,1.,1.))); e_=E_.min(); f=lambda p:[(k,d*e_) for k,d in f0(p/E_)]; m={k:((lambda p,n,b,F=F:F(p,n,b,E_[0])) if F in (mouillee,creusee) else F) for k,F in m.items()}; right,far,up,look=axes(); X0=i*TW-ax; Y0=(j+1)*TH-ay; B=X0*right-(Y0/np.sin(EL))*far; g=lambda F: (lambda p,n,b: F(p+B,n,b))
-    rgb,on,_,_=render(lambda p:f(p+B) if len(p) else [(k,np.zeros(0)) for k in m],{k:g(F) for k,F in m.items()},TW,TH,0,TH,seed=3,n=FIN,dust=.05,bump=.14,shadow=0,amb=.30,depth=(900,1800))
+    name,i,j=a; f0,m,W,H,ax,ay,mode=SCENES[name]; E_=np.array(ECH.get(name,(1.,1.,1.))); e_=E_.min(); f=lambda p:[(k,d*e_) for k,d in f0(p/E_)]; m={k:((lambda p,n,b,F=F:F(p,n,b,E_ if F in (pierre,eclats,sauvage) else E_[0])) if F in (mouillee,creusee,pierre,eclats,sauvage) else F) for k,F in m.items()}; right,far,up,look=axes(); X0=i*TW-ax; Y0=(j+1)*TH-ay; B=X0*right-(Y0/np.sin(EL))*far; g=lambda F: (lambda p,n,b: F(p+B,n,b))
+    rgb,on,_,_=render(lambda p:f(p+B) if len(p) else [(k,np.zeros(0)) for k in m],{k:g(F) for k,F in m.items()},TW,TH,0,TH,seed=3,n=FIN,dust=0 if mode=='carriere' else .05,bump=.14,shadow=0,amb=.30,depth=(900,1800))
     if not on.any(): return i,j,None
     gx,gy=np.meshgrid(np.arange(TW)+.5,np.arange(TH)+.5-TH)
     if mode=='falaise':
         P=gx.ravel()[:,None]*right-((gy.ravel()+H0*E_[2]*np.cos(EL))/np.sin(EL))[:,None]*far+B; dd=(-P[:,1]).reshape(TH,TW); r=(118*E_[1]+34*noise(P[:,0],P[:,1],P[:,0]*0,34,8)+20*noise(P[:,0],P[:,1],P[:,0]*0,9,9)).reshape(TH,TW); on&=~((dd>r)|((dd>r-16)&(np.add.outer(np.arange(TH),np.arange(TW))%2==0)))
+    if mode=='carriere':
+        P=gx.ravel()[:,None]*right-((gy.ravel()+C.H2*E_[2]*np.cos(EL))/np.sin(EL))[:,None]*far+B; Q=P/E_; dd=C.creux(Q[:,0],Q[:,1]).reshape(TH,TW)*E_[1]; r=(130+34*noise(P[:,0],P[:,1],P[:,0]*0,34,8)+20*noise(P[:,0],P[:,1],P[:,0]*0,9,9)).reshape(TH,TW); on&=~((dd>r)|((dd>r-16)&(np.add.outer(np.arange(TH),np.arange(TW))%2==0)))
     if mode=='lit_seul': G=gx.ravel()[:,None]*right-(gy.ravel()/np.sin(EL))[:,None]*far+B; on&=bords_lit(G/E_).reshape(TH,TW)
     if mode=='lit':
         G=gx.ravel()[:,None]*right-(gy.ravel()/np.sin(EL))[:,None]*far+B; k=bords_lit(G).reshape(TH,TW); pont=((np.abs(G[:,1]+20)<84)&(np.abs(G[:,0]-44*np.sin(.6))<262)).reshape(TH,TW); on&=k|(pont&((rgb[...,0]-rgb[...,1]>30)|(rgb.max(-1)-rgb.min(-1)<26)))

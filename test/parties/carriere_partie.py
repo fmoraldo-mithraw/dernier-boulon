@@ -34,6 +34,6 @@ def sur(x,y,e,pid):
 def la(nom,e=0): return [p for p in folk(e) if nom in p[0] and not p[3] and not p[4]]
 def va(m,x,y): go(num(m),x,y,0); time.sleep(3); cmd('endcombat'); time.sleep(.5)
 # La carriere dans une partie enregistree dans l'ancienne : telle qu'elle se charge, puis la nouvelle quand on y revient.
-shot('ca_ancienne'); print('--- ancienne',[(p[0],p[1],p[2]) for p in folk(0)][:6]); va('depot2',82,115); va('carrie2',60,110); shot('ca_arrivee')
-for i,(x,y) in enumerate(((86,101),(102,112),(110,108))): cmd('tele %d 0'%h(x,y),wait=2); shot('ca_%d'%i)
-print('--- nouvelle',[(p[0],p[1],p[2]) for p in folk(0) if not p[4]]); k=len(log()); cmd('look %d 0 %d'%(h(91,95),33554432+1019),wait=1); check('elleteuse' in log()[k:],'la pelleteuse est la'); print('ECHECS',FAIL)
+shot('ca_ancienne'); print('--- ancienne',[(p[0],p[1],p[2]) for p in folk(0)][:6]); va('depot2',82,115); va('carrie3',60,110); shot('ca_arrivee')
+for i,(x,y) in enumerate(((86,104),(98,109),(96,96))): cmd('tele %d 0'%h(x,y),wait=2); shot('ca_%d'%i)
+print('--- nouvelle',[(p[0],p[1],p[2]) for p in folk(0) if not p[4]]); k=len(log()); cmd('look %d 0 %d'%(h(90,95),33554432+1019),wait=1); check('elleteuse' in log()[k:],'la pelleteuse est la'); print('ECHECS',FAIL)

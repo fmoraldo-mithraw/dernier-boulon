@@ -8,7 +8,7 @@ def check(ok,what):
     if not ok: FAIL.append(what)
 maps=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','bench','data','data','maps.txt'),encoding='latin1').read()
 def number(name): return int(re.search(r'(?is)\[Map (\d+)\](?:(?!\[Map).)*?map_name\s*=\s*'+name+r'2?\b',maps).group(1))
-D1,D2,CA,SO,GR,GU,DH=[number(n) for n in ('depot1','depot2','carrie2','source','grotte','gue','dehors')]; N=f'q{MODE}_'
+D1,D2,CA,SO,GR,GU,DH=[number(n) for n in ('depot1','depot2','carrie3','source','grotte','gue','dehors')]; N=f'q{MODE}_'
 def P(t): check(pick(t),'reponse : '+t[:50])
 def seen(name,e=0): return any(name in q[0] and not q[3] and not q[4] for q in folk(e))
 def sfall(name,n):
@@ -32,10 +32,10 @@ go(D2,81,90,0); meet('lène Darkwater',0); shot(N+'maire'); P("pas d'autre eau")
 go(CA,60,110,0); time.sleep(1); at(70,108,0,'carriere'); at(103,106,0,'front')
 if MODE==1:
     meet('Nell',0); shot(N+'nell'); P('Et si vous arr'); P('dynamite'); shot(N+'signal'); leave(); time.sleep(6); shot(N+'revolte'); purge(r'Crane|Garde',0); sfall('bocarrba',3); shot(N+'apres')
-    meet('Nell',0); P('Dépôtville a soif'); shot(N+'nell2'); leave(); sfall('boevades',1); usex(108,112,0,S+3); P('Le lire'); leave(); passe(123,111,0,(CA,1,0)); purge(BETES,1)
+    meet('Nell',0); P('Dépôtville a soif'); shot(N+'nell2'); leave(); sfall('boevades',1); usex(104,115,0,S+3); P('Le lire'); leave(); passe(119,114,0,(CA,1,0)); purge(BETES,1)
 if MODE==2:
-    k_=len(log()); cmd(f'tele {h(102,119)} 0',wait=3.5); shot(N+'crane'); OPEN.__setitem__(0,1) if '[REPLY]' in log()[k_:] else meet('Silas',0); P('Je cherche de l'); P('Voilà mille'); leave(); sfall('bocarrba',1); usex(108,112,0,S+3); P('Le lire'); shot(N+'registre'); leave(); passe(123,111,0,(CA,1,0)); purge(BETES,1)
-if MODE==3: passe(70,125,0,(CA,1,0)); print('  betes',[(q[0],q[1],q[2]) for q in folk(1)]); shot(N+'galerie'); purge(BETES,1)
+    k_=len(log()); cmd(f'tele {h(99,122)} 0',wait=3.5); shot(N+'crane'); OPEN.__setitem__(0,1) if '[REPLY]' in log()[k_:] else meet('Silas',0); P('Je cherche de l'); P('Voilà mille'); leave(); sfall('bocarrba',1); usex(104,115,0,S+3); P('Le lire'); shot(N+'registre'); leave(); passe(119,114,0,(CA,1,0)); purge(BETES,1)
+if MODE==3: passe(70,127,0,(CA,1,0)); print('  betes',[(q[0],q[1],q[2]) for q in folk(1)]); shot(N+'galerie'); purge(BETES,1)
 usex(104,85,1,S+1019); shot(N+'mur'); P('Comparer'); shot(N+'mur2'); leave(); sfall('boptcarr',1); passe(139,96,1,(CA,0,1))
 # la Source et sa grotte
 go(SO,64,112,0); time.sleep(1); at(98,108,0,'source')

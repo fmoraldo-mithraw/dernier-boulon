@@ -3,9 +3,9 @@ python3 wiki/outils/images.py [nom...]   (apres ./build.sh ; il faut SHELTER_DIR
 import os,subprocess,sys,tempfile,concurrent.futures as cf
 from PIL import Image,ImageDraw
 R=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..')); W=os.environ.get('TOWN',R+'/bin/Debug/net8.0/town'); OUT=R+'/wiki/images'; os.makedirs(OUT,exist_ok=True)
-CARTES='BOULON2 ABRI47 BONENT VISAVIS PROVID PEAGE RIVETS ZERO PASENC BUNKER NEUFCENT RELAIS AVANT EGLISE STATION FOND1 FOND2 LABO47 KERMES2 METEO9 DEUXPUI FOSSEPA CARRIE2'.split()
+CARTES='BOULON2 ABRI47 BONENT VISAVIS PROVID PEAGE RIVETS ZERO PASENC BUNKER NEUFCENT RELAIS AVANT EGLISE STATION FOND1 FOND2 LABO47 KERMES2 METEO9 DEUXPUI FOSSEPA CARRIE3'.split()
 # objets : nom, carte, niveau, x, y, hauteur a entourer (en pixels du jeu)
-OBJETS={'BOREGCA':('CARRIE2',0,108,112,14),'BOTERRI':('DEPOT1',0,73,114,14),'BOANTEN':('METEO9',0,116,82,24),'trappe_interphone':('BOULON2',2,127,67,40),'generatrice':('BOULON2',0,128,80,40),'caisse_piece':('BOULON2',1,119,96,36),'caisse_nino':('BOULON2',0,114,119,14),'presse':('BOULON2',0,116,92,34),'puits_boulon':('BOULON2',0,80,94,20),
+OBJETS={'BONELLH':('CARRIE3',0,88,133,26),'BOREGCA':('CARRIE3',0,104,115,14),'BOTERRI':('DEPOT1',0,73,114,14),'BOANTEN':('METEO9',0,116,82,24),'trappe_interphone':('BOULON2',2,127,67,40),'generatrice':('BOULON2',0,128,80,40),'caisse_piece':('BOULON2',1,119,96,36),'caisse_nino':('BOULON2',0,114,119,14),'presse':('BOULON2',0,116,92,34),'puits_boulon':('BOULON2',0,80,94,20),
  'console':('ABRI47',2,142,110,46),'ascenseur':('ABRI47',0,95,69,40),'terminal_porte':('ABRI47',0,99,101,30),'armoire_vasseur':('ABRI47',2,102,104,34),
  'coffre_disque':('BONENT',0,127,87,12),'puits_bonne_entente':('BONENT',0,110,117,20),'souche':('STATION',1,103,118,10),'futs':('STATION',0,96,84,16),'sous_station':('STATION',0,117,77,24),'echelle_station':('STATION',0,118,105,30),
  'manne':('PROVID',0,103,88,34),'poteau':('PEAGE',0,79,109,34),'brouette':('RIVETS',0,92,52,14),'pompe_rivets':('RIVETS',0,111,128,24),'pompe_tribut':('BUNKER',0,102,120,20),'porte_bunker':('BUNKER',0,99,95,36),'relique':('BUNKER',2,87,84,24),
@@ -21,7 +21,7 @@ def shot(nom,carte,niv,x,y,haut):
     ty=cy-ry-8; d.polygon([(cx-9,ty-20),(cx+9,ty-20),(cx,ty-3)],fill=(255,214,40),outline=(20,20,20)); im.save(OUT+'/'+nom+'.jpg',quality=82,optimize=True); return None
 # Ceux qu'un script pose quand l'histoire le demande ne sont pas sur les cartes : ils viennent des captures des parties d'essai (nom : capture, x, y, hauteur).
 # Ceux qu'un script fait venir : la vue de l'endroit, et leur dessin debout colle dessus (carte, niveau, x, y, dessin, sens).
-POSES={'BOCRANE':('CARRIE2',0,105,121,'nmbsnp',4),'BOACHET':('BOULON2',0,98,102,'nmfatt',2),'BORELEV':('BONENT',0,107,113,'nmprmb',2),'BOINSPE':('PEAGE',0,68,112,'hmlthr',2),'BOVOLEU':('NEUFCENT',0,81,104,'hmmetl',2),'BOUNITE':('FOND1',1,109,84,'marobo',2)}
+POSES={'BOCRANE':('CARRIE3',0,102,124,'nmbsnp',4),'BOACHET':('BOULON2',0,98,102,'nmfatt',2),'BORELEV':('BONENT',0,107,113,'nmprmb',2),'BOINSPE':('PEAGE',0,68,112,'hmlthr',2),'BOVOLEU':('NEUFCENT',0,81,104,'hmmetl',2),'BOUNITE':('FOND1',1,109,84,'marobo',2)}
 def pose(nom,carte,niv,x,y,art,sens):
     import struct
     d=tempfile.mkdtemp(); src=R+'/work/game/mods/dernier_boulon/art/critters/'+art+'aa.frm'

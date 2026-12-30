@@ -40,7 +40,7 @@ va('depot2',82,115); check(len(la('Gil Moretti'))==1,'Gil est devant le palais '
 if m: cmd('tele %d 0'%h(m[0][1]+4,m[0][2]-1),wait=1.5); shot('dj_maddox')
 cmd('tele %d 0'%h(138,140),wait=1.5); shot('dj_sortie2')
 va('campkh',101,99); check(len(la('Erdem'))==1,'Erdem est au camp '+str(la('Erdem'))); shot('dj_erdem')
-va('depot1',148,86); shot('dj_sortie1'); cmd('tele %d 0'%h(92,136),wait=2); shot('dj_porte'); L=[(p[0],p[1],p[2]) for p in folk(0) if 130<p[2]<145]; print(L); check(not [p for p in L if p[2] in (139,141)],'les soldats sont en ligne'); va('carrie2',62,110); cmd('tele %d 0'%h(98,102),wait=2); shot('dj_carriere')
+va('depot1',148,86); shot('dj_sortie1'); cmd('tele %d 0'%h(92,136),wait=2); shot('dj_porte'); L=[(p[0],p[1],p[2]) for p in folk(0) if 130<p[2]<145]; print(L); check(not [p for p in L if p[2] in (139,141)],'les soldats sont en ligne'); va('carrie3',62,110); cmd('tele %d 0'%h(98,102),wait=2); shot('dj_carriere')
 cmd('sets boamierd 3'); va('depot3',100,125); va('depot1',94,84); check(len(la('Holm'))==1,'Holm attend '+str(la('Holm'))); shot('dj_holm')
 va('pompe',104,97); shot('dj_trappe'); k=len(log()); cmd('at %d 0'%h(100,87),wait=.6); print(log()[k:][-160:])
 va('depot3',149,119); cmd('tele %d 0'%h(155,120),wait=3); shot('dj_carte')

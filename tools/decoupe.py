@@ -16,7 +16,7 @@ def roc(P):
     """Une falaise : le pied debout, et le plateau, a plus de 225 pixels au-dessus, couche comme du sol : personne ne passe dessous, et il reste la quand on fait defiler l'ecran."""
     bas,haut=[],[]
     for q in P:
-        x0,x1,y0,y1,h=q; c=int(round(-(x0+x1)/8.))-225
+        x0,x1,y0,y1,h=q; c=(12*h[1]-6*h[0] if h and h[1]>3 else int(round(-(x0+x1)/8.)))-225
         bas.append((x0,x1,c,y1,h) if y0 is None else q)
         if y0 is None: haut.append((x0,x1,None,c,None,1))
     return bas+haut
@@ -38,7 +38,9 @@ S={ # scene : (fichier, couchee, pieces x0 x1 y0 y1 (dx,dy)), a l'echelle d'ECH 
  'bassin':('station_brune',0,[(27,245,None,None,(4,4))]),
  'citernes':('trois_citernes',0,[(-392,-130,None,None,(-9,1)),(-130,84,None,None,(-1,1)),(84,480,None,None,(8,2))]),
  'cheminee':('cheminee',0,[(-512,512,None,None,(-3,0))]), 'poutres':('poutres',0,[(-432,432,None,None,(-4,3))]), 'eolienne':('eolienne',0,[(-512,512,None,None,(9,2))]),
- 'peau':('peau',0,[(-75,75,None,None,(0,0))])}      # une piece de plus va a la fin : une sauvegarde garde le numero des autres
+ 'peau':('peau',0,[(-75,75,None,None,(0,0))]),
+ 'carriere':('grand_carriere',0,roc([(x,min(x+192,0),None,None,(int(round((x+min(x+192,0))/48.)),0)) for x in range(-1152,0,192)]+[(-1180,-1152,None,None,(-48,0)),(0,136,None,None,(0,4)),(136,272,None,None,(0,13))]+[(x,min(x+192,1316),None,None,(int(round(((x+min(x+192,1316))/2-272)/24.)),17)) for x in range(272,1316,192)])),
+ 'pelleteuse':('g_pelle',0,[(-270,270,None,None,(0,0))]), 'cube1':('g_bloc1',0,[(-142,142,None,None,(0,0))]), 'cube2':('g_bloc2',0,[(-142,142,None,None,(0,0))]), 'cube3':('g_bloc3',0,[(-142,142,None,None,(0,0))]), 'cube4':('g_bloc4',0,[(-142,142,None,None,(0,0))])}      # une piece de plus va a la fin : une sauvegarde garde le numero des autres
 if __name__=='__main__':
     pal=palette(sys.argv[1]); D=sys.argv[2]; os.makedirs(OUT,exist_ok=True); [os.remove(os.path.join(OUT,f)) for f in os.listdir(OUT) if f.startswith('sc')]
     cle={}

@@ -133,6 +133,15 @@ def faire(a):
     elif name=='pelle': R=render(pelle,{0:boue,1:fer,2:jaune,3:noir,4:jaune,5:vitre,6:godet},400,350,200,240,seed=21,n=FIN,dust=.28,bump=.16,shadow=230,depth=(230,460))
     else: R=render(bloc(name),{0:cubes,1:cubes,2:fer,3:bois},190,190,95,130,seed=len(name)+ord(name[4]),n=4,dust=.2,bump=.18,shadow=110)
     return name,R
+GRAND={'pelle':1.35,'bloc1':1.5,'bloc2':1.5,'bloc3':1.5,'bloc4':1.5}      # l'echelle d'un personnage (Fabien : « agrandis la carriere, garde de quoi rollback »)
+def grand(a):
+    """La pelleteuse et les blocs agrandis, pour tools/decoupe.py : carriere.py color.pal --grand DOSSIER"""
+    name,pal,out=a; s=GRAND[name]; f0=pelle if name=='pelle' else bloc(name); m0={0:boue,1:fer,2:jaune,3:noir,4:jaune,5:vitre,6:godet} if name=='pelle' else {0:cubes,1:cubes,2:fer,3:bois}; W_,H_,x_,y_,d_,o_=(400,350,200,240,(230,460),230) if name=='pelle' else (190,190,95,130,(150,300),110)
+    m={k:(lambda p,g,b,F=F:F(p/s,g,b)) for k,F in m0.items()}; rgb,on,ax,ay=render(lambda p:[(k,d*s) for k,d in f0(p/s)],m,int(W_*s),int(H_*s),int(x_*s),int(y_*s),seed=21 if name=='pelle' else len(name)+ord(name[4]),n=FIN,dust=.24,bump=.17,shadow=o_*s,depth=(d_[0]*s,d_[1]*s))
+    from PIL import Image; px=quant(rgb,on,pal); Image.fromarray(np.dstack([pal[px],np.where(px>0,255,0)]).astype(np.uint8),'RGBA').save(os.path.join(out,'g_'+name+'.png')); open(os.path.join(out,'g_'+name+'.txt'),'w').write('%d %d'%(ax,ay)); return name
+if __name__=='__main__' and '--grand' in sys.argv:
+    from multiprocessing import Pool
+    with Pool(5) as q: print(*q.imap(grand,[(n,palette(sys.argv[1]),sys.argv[3]) for n in GRAND])); sys.exit()
 if __name__=='__main__':
     from multiprocessing import Pool
     pal=palette(sys.argv[1]); names=sys.argv[3:] or ['front%d'%i for i in range(13)]+['pelle','bloc1','bloc2','bloc3','bloc4']; made={}
