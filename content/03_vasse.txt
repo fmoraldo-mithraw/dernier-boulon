@@ -59,7 +59,8 @@ Ensuite ? Il me reste quelques minutes, si vous avez autre chose. | And then? I 
 - iris {$IRIS=1; $PROG<10} Je voudrais qu'une de vos techniciennes parte avec moi : Iris Delmas. | I'd like one of your technicians to leave with me: Iris Delmas.
 - ferdi {$FERDI=2} Ferdinand revend les remèdes que vous lui donnez. | Ferdinand is selling the remedies you give him.
 - bos {$BOS=1; &CHERCH=1; $PLAN!=3} La Confrérie de l'Acier vous cherche. | The Brotherhood of Steel is looking for you.
-- guerre_dit {&GUERRE=1; $PLAN<2; $BOS=1; $PROG<11} La Confrérie prépare l'assaut. Je connais son plan. | The Brotherhood is preparing an assault. I know their plan.
+- guerre_dit {&GUERRE=1; &GUEVAS=0; $PLAN<2; $BOS=1; $PROG<11} La Confrérie prépare l'assaut. Je connais son plan. | The Brotherhood is preparing an assault. I know their plan.
+- piege {&GUERRE=1; &GUEVAS=1; $PLAN<2; $BOS=1; $PROG<11} Pour l'assaut, j'ai réfléchi : et si je vous amenais les paladins, plutôt ? | About the assault, I've been thinking: what if I brought the paladins to you instead?
 - piege_ok {$BOS=1; $PLAN=3} Rappelez-moi comment je dois m'y prendre avec la Confrérie. | Remind me how I'm supposed to handle the Brotherhood.
 - impayes {$PRUD=2; $PRUD:=3; caps 900} Les Imprévus réclament leurs trois mois de salaire. | The Contingencies want their three months' back pay.
 - chambre {&CHAMOI=1; fresh 9} A Bonne-Entente, Moïse attend toujours la chambre promise. | In Harmony, Moses is still waiting for the room he was promised.
@@ -212,7 +213,7 @@ Ce sont des chevaliers. Ils prétendent protéger le monde de la technologie, et
 - piege {$PLAN<2; $PROG<14} Et si je vous les amenais, plutôt ? | And what if I brought them to you instead?
 - pareil {} Eux aussi, ils disent agir pour le bien des gens. | They also say they're doing it for people's own good.
 - divers2 {} J'irai voir Bruno. | I'll go see him.
-= guerre_dit {xp 150; rep AB 10}
+= guerre_dit {&GUEVAS:=1; xp 150; rep AB 10}
 Tu lui racontes tout : les arrières, les rondes, la porte. Elle écoute sans rien noter, et chez elle, c'est mauvais signe. "Ils vous ont donné une liste. Et vous, vous l'avez apportée ici, avec les cases déjà cochées, je suppose." Elle regarde l'heure. "Qu'est-ce que vous proposez ?" | You tell her everything: the rear, the rounds, the door. She listens without taking notes, and with her that's a bad sign. "They gave you a list. And you've brought it here, with some of the boxes already checked, I imagine." She looks at the time. "What do you suggest?"
 - piege {$PLAN<2} Laissez-les venir. Et refermez derrière eux. | Let them come. And close up behind them.
 - divers2 {iq 0} Je voulais seulement que vous le sachiez. | I only wanted you to know.

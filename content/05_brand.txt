@@ -9,7 +9,9 @@ Halte ! Plus un pas ! ... Bon, je vois que vous êtes déjà à l'intérieur, al
 ? {&ACCUEI=1} Halte ! Plus un pas ! ... Ah non, c'est vous, la personne au Pip-Boy. Régis m'a prévenu. Moi, c'est Brandt, chef de la sécurité. J'ai sous mes ordres six hommes qui se partagent quatre pistolets, et on m'a demandé de vous impressionner. Dites-moi que ça marche, s'il vous plaît, il y a un micro au plafond et on m'écoute. | Halt! Not another step! ... Oh, no, it's you, the one with the Pip-Boy. Regis told me. I'm Brandt, head of security. I've got six men sharing four pistols, and I've been told to impress you. Tell me it's working, please, there's a microphone in the ceiling and they're listening.
 = retour {&CHEFSE=0?1}
 Ah, c'est encore vous. Ne vous occupez pas de moi, je suis en train de surveiller. C'est un travail épuisant, mais comme ça ne se voit pas, personne ne me plaint. | Ah, you again. Don't mind me, I'm busy keeping watch. It's exhausting work, but since it doesn't show, nobody ever feels sorry for me.
-? {&ALERTE=1} Vous tombez bien. Quelqu'un a essayé de forcer le lecteur de badges de mon ascenseur, et le lecteur a noté la tentative : trois sur dix. Moi, je ne vous accuse de rien. Mais le lecteur, lui, vous accuse, et il est très observateur. | Good timing. Somebody tried to force the badge reader on my elevator, and the reader graded the attempt: three out of ten. Me, I'm not accusing you of anything. The reader is, though, and it's very observant.
+? {&ALERTE=1; &BOITAL=1} Vous tombez bien. Quelqu'un a crocheté ma boîte à badges, et j'ai tout noté dans mon rapport : l'heure, le nombre de badges, et la couleur de vos chaussures. Moi, je ne vous accuse de rien. Mais le rapport, lui, vous accuse, et il est très bien écrit. | Good timing. Somebody picked the lock on my badge box, and I put it all in my report: the time, the number of badges, and the color of your shoes. Me, I'm not accusing you of anything. The report is, though, and it's very well written.
+? {&ALERTE=1; &LECALA=1} Vous tombez bien. Quelqu'un a essayé de forcer le lecteur de badges de mon ascenseur, et le lecteur a noté la tentative : trois sur dix. Moi, je ne vous accuse de rien. Mais le lecteur, lui, vous accuse, et il est très observateur. | Good timing. Somebody tried to force the badge reader on my elevator, and the reader graded the attempt: three out of ten. Me, I'm not accusing you of anything. The reader is, though, and it's very observant.
+? {&ALERTE=1} Vous tombez bien. On m'a signalé un incident dans l'abri, et j'ai ajouté une ligne à ma liste. Moi, je ne vous accuse de rien. Mais la liste, elle, vous accuse, et elle est très observatrice. | Good timing. An incident in the Vault was reported to me, and I added a line to my list. Me, I'm not accusing you of anything. The list is, though, and it's very observant.
 ? {$BOS=6} On me dit que les paladins de là-haut ne bougent plus du tout. J'ai fait inscrire ça dans le bilan de la sécurité, au chapitre des succès. Si on vous pose la question, j'y étais, et j'ai été très calme. | I'm told the paladins up top aren't moving anymore. Not at all. I've had it entered in the security report, under successes. If anybody asks, I was there, and I was very calm.
 % Il y a autre chose ? Faites vite, je suis de service. | Was there something else? Make it quick, I'm on duty.
 + accueil,retour
@@ -114,15 +116,20 @@ Dites plutôt "Dirigeant Brandt", s'il vous plaît, j'ai attendu assez longtemps
 - iris {$IRIS=1} Je voudrais que vous rayiez Iris Delmas du registre. | I'd like you to strike Iris Delmas off the register.
 - pass_chef {&ACCES<2} L'ascenseur me refuse encore, et je suis pourtant votre associé<^e>. | The elevator still turns me away, and I'm supposed to be your partner.
 - relais {&RELAIS=6} Une vache malade a fait tomber le bunker de la Confrérie. C'est moi qui l'ai fait livrer. | A sick cow brought down the Brotherhood bunker. I'm the one who had it delivered.
-- guerre_chef {$BOS=1; $PLAN<2; &GUERRE=1} La Confrérie prépare l'assaut de l'abri. Je connais son plan. | The Brotherhood is preparing to storm the Vault. I know their plan.
+- guerre_chef {$BOS=1; $PLAN<2; &GUERRE=1; &GUEBRA=0} La Confrérie prépare l'assaut de l'abri. Je connais son plan. | The Brotherhood is preparing to storm the Vault. I know their plan.
+- guerre_calcul {$BOS=1; $PLAN<2; &GUERRE=1; &GUEBRA=1} Alors, ces quatre armures, vous avez fini le calcul ? | So, those four suits of armor, have you finished the math?
 - piege_chef {$BOS=1; $PLAN=3; &CHEFTR=1} Rappelez-moi ce qu'il faut pour recevoir la Confrérie. | Remind me what we need to welcome the Brotherhood.
 - paye_chef {$BOS=9; $PLAN=3} Vos paladins sont dans le sas. | Your paladins are in the airlock.
 - impayes {$PRUD=2} Les Imprévus réclament leurs trois mois de salaire. | The Contingencies want their three months' back pay.
 - . {} Je vous laisse à vos affaires. | I'll leave you to your business.
-= guerre_chef {xp 150; rep AB 10}
-"Un assaut ? Ici ?" Il se lève, il se rassoit, et il se relève, parce que le fauteuil est neuf. "Mais on vient à peine de repeindre ! ... Attendez. Quatre super-armures, ça vaut combien, à New Reno ?" | "An assault? Here?" He gets up, sits back down, and gets up again, because the armchair is new. "But we've only just repainted! ... Wait. Four suits of power armor, what do those go for in New Reno?"
+= guerre_chef {&GUEBRA:=1; xp 150; rep AB 10}
+"Un assaut ? Ici ?" Il fait deux fois le tour de son fauteuil, sans oser le toucher, parce qu'il est neuf. "Mais on vient à peine de repeindre ! ... Attendez. Quatre super-armures, ça vaut combien, à New Reno ?" | "An assault? Here?" He walks around his armchair twice, without daring to touch it, because it's new. "But we've only just repainted! ... Wait. Four suits of power armor, what do those go for in New Reno?"
 - piege_chef {$PLAN:=3; &CHEFTR:=1; xp 150} Beaucoup, si elles sont encore pleines. Laissez-les entrer, et fermez derrière. | A lot, if they're still full. Let them in, and close up behind them.
 - . {iq 0} Je vous laisse calculer. | I'll let you do the math.
+= guerre_calcul
+Deux mille dollars au moins, et davantage si elles sont pleines. J'ai refait l'addition trois fois, tellement elle me plaît. Seulement, je ne sais toujours pas comment on les fait tenir tranquilles pendant la livraison. | Two thousand dollars at least, and more if they're full. I redid the sum three times, I like it so much. Only, I still don't know how we keep them quiet until delivery.
+- piege_chef {$PLAN:=3; &CHEFTR:=1; xp 150} Laissez-les entrer dans le sas, et fermez derrière. | Let them into the airlock, and close up behind them.
+- . {} Je vous laisse y réfléchir. | I'll let you think about it.
 = piege_chef
 Alors c'est décidé, et c'est mon idée. Il me faut un verrou à l'extérieur du sas : voyez ça avec Bruno. Et de quoi les occuper une fois dedans : Auguste écrit très bien les ordres que personne ne comprend. Quand ce sera prêt, donnez-leur l'adresse. | Then it's settled, and it was my idea. I need a bolt on the outside of the airlock: see to that with Bruno. And something to keep them busy once they're in: Auguste is very good at writing orders nobody understands. When it's ready, give them the address.
 - . {iq 0} Le verrou, l'ordre, l'adresse. | The bolt, the order, the address.
@@ -162,7 +169,7 @@ Un badge, oui, c'est possible, mais il me faut trois choses. D'abord un certific
 - badge {&SANTE>=1; $DOSSIER=1} Il me faut l'ascenseur pour aller chercher votre dossier. La voilà, ma raison. | I need the elevator to go and get your file. There's your reason.
 - badge {&SANTE>=1; $DOSSIER=3} Après le dossier que je vous ai rapporté, vous pouvez bien répondre de moi. | After the file I brought you, you can surely vouch for me.
 - badge {&SANTE>=1; &ALERTE=0; c>=200; caps -200} Est-ce que deux cents dollars suffiraient pour que vous répondiez de moi ? | Would two hundred dollars be enough for you to vouch for me?
-- badge {&SANTE>=1; &ALERTE=1; c>=400; caps -400} Voilà quatre cents dollars : pour répondre de moi, et pour oublier l'histoire du lecteur. | Here's four hundred dollars: to vouch for me, and to forget that business with the reader.
+- badge {&SANTE>=1; &ALERTE=1; c>=400; caps -400} Voilà quatre cents dollars : pour répondre de moi, et pour oublier ce petit incident. | Here's four hundred dollars: to vouch for me, and to forget that little incident.
 ~ badge/badge_refus 14 -10 {&SANTE>=1; x(&CUIVRE >= 1 or global_var($FERDI) >= 1 or (global_var($ONCE) bwand 536870912) != 0)} C'est moi qui livre le cuivre, maintenant. Si je ne passe pas, il ne passe pas non plus. [Mentir.] | I'm the one delivering the copper now. If I don't get through, neither does it. [Lie.]
 ~ badge_vol/badge_volnon 9 -20 {&ALERTE=0} [Crocheter la boîte à badges pendant qu'il vérifie le micro.] | [Pick the lock on the badge box while he checks the microphone.]
 - . {} Je repasserai plus tard. | I'll come back later.
@@ -180,11 +187,11 @@ Voilà votre badge de visiteur, valable aux niveaux 1 et 2. Pour descendre au 3,
 - retour {iq 0} Merci, chef. | Thanks, chief.
 - badge_onze {} Onze ans ? Et vous vouliez lui demander quoi ? | Eleven years? What did you want to ask her?
 - . {} Je descends tout de suite, alors. | I'll head right down, then.
-= badge_vol {&ACCES=0?1; &ALERTE:=1; xp 150; msg Tu as un badge visiteur : niveaux 1 et 2.^You have a visitor badge: levels 1 and 2.}
+= badge_vol {&ACCES=0?1; &ALERTE:=1; &BOITAL:=1; xp 150; msg Tu as un badge visiteur : niveaux 1 et 2.^You have a visitor badge: levels 1 and 2.}
 La boîte contient quarante badges, et pas un seul n'a servi. Tu en prends un. Brandt redescend de sa chaise. "Le micro marche", dit-il, déçu. Il voit la boîte, il voit ta poche, et il baisse la voix. "Il y en a quarante. Je les compte tous les soirs. Vous venez de me donner quelque chose à écrire dans mon rapport." | There are forty badges in the box, and not one has ever been used. You take one. Brandt climbs down from his chair. "The microphone works," he says, disappointed. He sees the box, he sees your pocket, and he lowers his voice. "There are forty of them. I count them every night. You've just given me something to write in my report."
 - retour {iq 0} Ecrivez "trente-neuf". C'est un bon chiffre. | Write "thirty-nine." It's a good number.
 - . {} [Descendre avant qu'il ne recompte.] | [Go down before he counts them again.]
-= badge_volnon {&ALERTE:=1}
+= badge_volnon {&ALERTE:=1; &BOITAL:=1}
 La serrure claque, et la boîte se met à sonner. Brandt est ravi : c'est la première fois que l'alarme sert. Il te serre la main, puis il se souvient de son métier. "Il va falloir que je vous fasse payer plus cher", dit-il. "Je suis désolé. C'est le barème." | The lock snaps, and the box starts to ring. Brandt is delighted: it's the first time the alarm has been any use. He shakes your hand, then remembers his job. "I'm going to have to charge you more," he says. "I'm sorry. That's the scale."
 - . {} Je comprends. C'est une belle alarme. | I understand. It's a fine alarm.
 = badge_onze

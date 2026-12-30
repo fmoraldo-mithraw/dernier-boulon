@@ -32,7 +32,7 @@ print('=== sa peau'); mate(E); dit('Vous avez toujours suivi'); dit('Et ils'); d
 cmd('sets botemuba 1'); go(num('grotte'),110,90,0); time.sleep(3); mate(E); shot('er4'); dit('Chercher la peau'); shot('er5'); dit('Brûlez-la'); dit('une liste'); bye(); sv('boamierd',2)
 print('=== les noms'); cmd('sets boalertd 2','sets bosoif__ 3','sets bostatkh 3'); go(num('depot1'),94,80,0); time.sleep(2); meet('Abbott',0); dit('les noms de ceux'); shot('er6'); dit('Et voilà pour vos'); shot('er7'); dit('Je lui dirai'); bye(); sv('boamierd',3)
 time.sleep(2); shot('er7b'); mate(E); dit('où en est-on'); dit('On y arrivera'); bye(); meet('Holm',0); shot('er8'); dit('Ne pas bouger'); dit('Lui rendre'); bye(); sv('boamierd',4)
-cmd('days 2',wait=2); mate(E); dit('sèche'); shot('er9'); dit('dans le coin'); dit('Merci, Erdem'); bye(); sv('boamierd',5)
+cmd('days 2','sets boerdacc 1','sets boerdkeb 1',wait=2); mate(E); dit('Et cette peau'); shot('er9'); dit('dans le coin'); dit('Merci, Erdem'); bye(); sv('boamierd',5)
 cmd('days 2',wait=2); go(num('depot3'),100,125,0); time.sleep(2); mate(E); dit('Vous me regardez'); dit('de plus près'); dit('Demain soir'); bye(); sv('boromerd',1)
 nuit(); mate(E); dit('trop noir'); dit('bonne mémoire'); time.sleep(2); dit('Bonjour, Erdem'); bye(); sv('boromerd',2); shot('er10')
 print('=== combat'); n=len(log()); cmd('days 1',wait=3); print([l for l in log()[n:].split('\n') if 'Erdem' in l][:3]); print('ECHECS',FAIL)

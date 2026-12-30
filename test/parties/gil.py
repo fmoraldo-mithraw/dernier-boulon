@@ -32,7 +32,7 @@ go(num('depot2'),96,90,0); time.sleep(1); meet('Moretti',0); dit('Plus rien ne v
 print('=== le registre'); mate(G); dit('Vous regardiez ce palais'); dit('on descendra voir'); bye(); sv('boamigil',1)
 go(num('collec'),100,95,0); time.sleep(3); cmd('endcombat'); mate(G); dit('Chercher le mur'); shot('gi5'); dit('Suivre le fil'); shot('gi6'); dit('change quelque chose'); shot('gi7'); dit('à qui le montrer'); bye(); sv('boamigil',2)
 cmd('endcombat'); go(num('depot3'),120,136,0); time.sleep(3); meet('Rose',0); dit('le registre de Gizmo'); shot('gi8'); dit("C'est à vous de voir"); shot('gi9'); dit('Merci, madame'); bye(); sv('boamigil',3); sv('bogilreg',1)
-cmd('days 2',wait=2); mate(G); dit('Vous ne dites plus'); shot('gi10'); dit('signer, maintenant'); dit('Signer'); bye(); sv('boamigil',4)
+cmd('days 2','sets bogilken 1','sets bogilkeb 1',wait=2); mate(G); dit("C'est réglé"); shot('gi10'); dit('signer, maintenant'); dit('Signer'); bye(); sv('boamigil',4)
 cmd('days 2',wait=2); mate(G); print(opts()); 
 if pick('votre col droit'): dit("trouvé d'autre"); dit('Gardez-le'); bye(); sv('boromgil',1); nuit(); mate(G); dit('Vous ne dormez pas'); dit('trouvé une'); time.sleep(2); dit('Bonjour, Gil'); bye(); sv('boromgil',2)
 else: check(False,'romance avec une joueuse')

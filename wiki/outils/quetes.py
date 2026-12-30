@@ -434,14 +434,14 @@ q('372','Le Docteur de Blandine','Blandine (devient une compagne)',[
  ('Elle attend le Docteur, les chaussures aux pieds.',['BOBLAND']),
  ('Il faut **plus de 120 % en Docteur ou en Science**. Examine-la, ou réponds à ses questions.',['BOBLAND'])],[('Elle te reconnaît','600 XP, karma +5'),('Elle part avec toi','380 XP')],'Elle est forte en science et en armes à énergie, et elle a un pistolet à plasma.')
 q('docteur','Six questions','Un homme en noeud papillon',[
- ('Regarde la cabine bleue de près, puis reviens un autre jour avec un karma d\'au moins 400. Il n\'est pas toujours là : plus tu as de Chance, plus tu le croises. Il a faim, et il a ses goûts : « J\'ai aussi du gecko pané, en bâtonnets. », puis « Posez la première question. »',['BODOCTE']),
+ ('Passe tout près de la cabine bleue de Church-City, puis voyage, avec un karma d\'au moins 750. C\'est une **rencontre spéciale de la carte du monde** : un tirage par jour de route, et plus tu as de Chance, plus tu le croises. Si tu le quittes sans répondre, il se retrouve un autre jour. Il a faim, et il a ses goûts : « J\'ai aussi du gecko pané, en bâtonnets. », puis « Posez la première question. »',['BODOCTE']),
  ('**Les Colonnes, la nuit.** Prends la clé sur l\'autel et ramène-la. Les anges avancent dès que tu leur tournes le dos : fais-leur face, recule, ou place-toi pour que deux d\'entre eux se regardent. Le jour, il ne se passe rien.',['BODOCTE']),
  ('**La Balançoire.** Cinq questions. Réponds la vérité, même quand elle est laide. S\'il referme son carnet, reviens le lendemain.',['BODOCTE']),
  ('**La Station météo.** Quelqu\'un est là, et tu l\'oublies dès que tu te retournes. Lis tes propres notes, prends le magnétophone dans le casier, et fais-le parler : « Que vous partiez. » Puis passe la bande au pupitre, et « [Se retourner.] »',['BOSILEN','BOANTEN']),
  ('**Deux-Puits.** Personne ne doit mourir, et tu as dix heures. L\'eau est la même des deux côtés : regarde les deux puits, soigne les deux enfants, puis parle à Hank et à Ida. Si tu te sers d\'une arme une seule fois, c\'est perdu, et il ne revient que dans un mois.',['BOMARSH','BOIDAPE']),
  ('**L\'arrêt de bus.** Garde sa boîte deux semaines. Un monsieur très poli voudra te l\'acheter, de plus en plus cher. Ne la vends pas, ne l\'ouvre pas.',['BOACHET']),
  ('**La Fosse aux Paris.** Il te donne un ordre. Va d\'abord lui parler, à elle : paye Rudge, ou entre autrement, et lis ses journaux. Puis désobéis : « Elle a désobéi, en 2077. Elle a refusé de tirer. »',['BORUDGE','BOMACHI']),
- ('Retrouve-le devant la cabine : « Alors, cette clé ? »',['BODOCTE'])],
+ ('Retrouve-le à Church-City, devant la cabine : « Alors, cette clé ? »',['BODOCTE'])],
  [('Les six questions sans faute','la clé de la cabine et le tournevis sonique, 4000 XP, karma +50'),('Avec une faute (un mort, la boîte vendue ou ouverte, l\'ordre obéi)','la clé seulement, 2000 XP')],
  'La cabine remplace alors la voiture : touche-la, la carte du monde s\'ouvre, et chaque clic t\'y emmène aussitôt, sans rencontre ni jour perdu. Le tournevis ajoute 40 % en Crochetage, en Réparation et en Sciences quand tu l\'as en main. Prends-en soin : il a dit qu\'il reviendrait. Cette quête n\'a pas de ligne au Pip-Boy.')
 
@@ -538,17 +538,25 @@ q('erdem','La peau d\'Erdem','Erdem, au camp khan (devient un compagnon)',[
  ('Quand il te suit, parle-lui de ses doigts ou des peaux qu\'il peignait, puis demande : « On ne peint que ce qu\'on a vu. Vous avez toujours suivi la règle ? »',['BOERDEM']),
  ('La peau est avec Temur, dans la grotte sous la Source. Une fois Temur réglé : « [Chercher la peau avec lui.] »',['BOTEMUR']),
  ('Demande à la docteure Abbott : « Il me faudrait les noms de ceux qui ont bu. » Discours, trois stimpaks, ou un mensonge.',['BOHOLMP']),
- ('Anton Holm attend devant l\'hôpital : parle-lui quand Erdem te suit. Ce que tu fais à ce moment-là se voit sur la peinture. Laisse-lui un jour, puis demande : « Elle est sèche ? »',['BOERDEM'])],
- [('Il te suit','500 XP, karma +10 ; un tireur d\'élite, qui chasse une fois par jour'),('La peau est peinte','900 XP, karma +10, une armure khan')],
+ ('Anton Holm attend devant l\'hôpital : parle-lui quand Erdem te suit. Ce que tu fais à ce moment-là se voit sur la peinture. Laisse-lui un jour, puis demande : « Elle est sèche ? », et « Et maintenant, où est-ce qu\'on l\'accroche ? »',['BOERDEM']),
+ ('**Au camp khan, l\'affrontement.** « [Accrocher la peau avec lui.] » Son vieux maître arrive avec trois Khans, et il veut qu\'on la retourne. Erdem sait lui répondre tout seul, sauf si tu l\'as protégé devant Holm. Sinon : du Discours, rendre la peau, ou se battre.',['BOERDEM'])],
+ [('Il te suit','500 XP, karma +10 ; un tireur d\'élite, qui chasse une fois par jour'),('Le maître resserre la corde','900 XP, karma +10'),('La peau est accrochée','900 XP, karma +10, une armure khan')],
  'Une romance est possible ensuite, si tu joues un homme. Pas de ligne au Pip-Boy.')
 q('gil','Le registre de Gizmo','Gil Moretti, sur la place de Dépôtville (devient un compagnon)',[
  ('Il signe tous les matins chez le shérif : « Vous signez quoi, le matin ? », puis « Pourquoi ne partez-vous pas ? »',['BOGILMO']),
  ('Va voir le shérif : « Gil Moretti signe votre registre tous les matins. » Une de ses affaires réglée suffit. Sinon, 400 $ de caution, du Discours, ou la page arrachée (Vol).',['BOSHERI']),
  ('Quand il te suit : « Vous regardiez ce palais comme si vous y aviez perdu quelque chose. » Puis, au collecteur, sous la Station : « [Chercher le mur avec lui.] » Le coffret est piégé : Pièges, Crochetage, ou 8 en Perception.',['BOGILMO']),
  ('Choisis quoi faire du registre : « On le brûle. », ou montre-le, avec Gil, à Rose Darkwater, au shérif ou à la maire.',['BOSHERI','BOHELEN']),
- ('Un jour plus tard : « Vous ne dites plus rien, depuis le registre. »',['BOGILMO'])],
- [('Il te suit','un Magnum .44, et quelques dollars gagnés aux dés chaque jour'),('Rose paie','500 $, 500 XP, karma +5'),('Le shérif le recopie','600 XP, karma +10'),('La maire l\'achète','1000 $, 300 XP, karma -5'),('La fin','900 XP, karma +10')],
+ ('Un jour plus tard : « Vous ne dites plus rien, depuis le registre. », puis « Vous n\'avez pas tout lu à voix haute, ce jour-là. » Il restait un contrat.',['BOGILMO']),
+ ('**Au Gué, l\'affrontement.** Vas-y avec lui. Kenji et fils attendent leur argent depuis quatre-vingts ans, et ils comptent faire le travail. Si Rose a payé, ou si le shérif a recopié le registre, dis-le-leur. Sinon : 4000 $, du Troc, du Discours, ou les armes. Demande d\'abord combien, et ce qui se passe après.',['BOGILMO'])],
+ [('Il te suit','un Magnum .44, et quelques dollars gagnés aux dés chaque jour'),('Rose paie','500 $, 500 XP, karma +5'),('Le shérif le recopie','600 XP, karma +10'),('La maire l\'achète','1000 $, 300 XP, karma -5'),('La maison Kenji s\'en va','900 à 1200 XP'),('La fin','900 XP, karma +10')],
  'Une romance est possible ensuite, si tu joues une femme. Pas de ligne au Pip-Boy.')
+q('danvers','La couleur des yeux','Danvers, à la caserne de Dépôtville, une fois que tout est fini',[
+ ('Il rend son armure samedi, et il lui reste une visite à faire : « Je vous y conduis. » Demande-lui d\'abord : « Qu\'est-ce que vous leur direz ? »',['BODANVE']),
+ ('**La grotte, sous la Source.** Il manque des noms. La photo est encore dans le coffre de Temur : « [Prendre la photo, pour Danvers.] »',['BOCOFTE']),
+ ('**A la Source, l\'affrontement.** Dis à Sarnaï : « J\'amène quelqu\'un. Il était là, le matin des sept. » Une mère s\'avance, avec son fusil.',['BOSARNA'])],
+ [('« [Donner la photo à Danvers.] »','1500 XP, karma +20, et il reste à la Source'),('Un seau, comme Temur, si Temur porte de l\'eau','1000 XP, karma +10'),('Discours','900 XP, karma +5'),('T\'écarter','600 XP')],
+ 'Seulement si Sarnaï et les siens sont toujours à la Source. Pas de ligne au Pip-Boy.')
 q('ezra','Toutes les munitions','Ezra Pell, dans le magasin de Rose Darkwater',[
  ('A son établi, il fabrique vingt-cinq sortes de munitions, de la bille de carabine à la cellule à microfusion. « Je prends par cinq boîtes. » pour aller plus vite.',['BOEZRAP'])],
  [('Une boîte','la moitié plus cher que son prix normal')])

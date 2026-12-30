@@ -32,7 +32,7 @@ go(num('depot2'),76,138,0); time.sleep(1); meet('Lars',0); dit('Gil Moretti sign
 go(num('depot2'),96,90,0); time.sleep(1); meet('Moretti',0); dit('Plus rien ne vous'); bye(); time.sleep(2); sv('bogilmor',4)
 print('=== le mur saute'); cmd('sets boamigil 1','sk 11 0','sk 9 0','heal'); go(num('collec'),100,95,0); time.sleep(3); cmd('endcombat'); mate(G); dit('Chercher le mur'); dit('Débrancher le fil'); shot('vg1'); sv('bogilbru',1); bye(); sv('boamigil',2); cmd('endcombat')
 def fin(k):
-    cmd('days 2',wait=2); mate(G); dit('Vous ne dites plus'); shot('vg%d_fin'%k); dit('signer, maintenant'); dit('beaucoup plus belle'); bye(); sv('boamigil',4)
+    cmd('days 2','sets bogilken 1','sets bogilkeb 1',wait=2); mate(G); dit("C'est réglé"); shot('vg%d_fin'%k); dit('signer, maintenant'); dit('beaucoup plus belle'); bye(); sv('boamigil',4)
 print('=== la maire'); go(num('depot2'),96,90,0); time.sleep(1); m=[p for p in folk(0) if 'maire' in p[0].lower() or 'Darkwater' in p[0]]; print(m); meet(m[0][0] if m else 'Darkwater',0); dit('Le registre de Gizmo'); shot('vg3'); dit('Mille dollars'); shot('vg3b'); bye(); sv('bogilreg',3); fin(3)
 print('=== le sherif'); cmd('sets boamigil 2','sets bogilreg 0'); go(num('depot2'),76,138,0); time.sleep(1); meet('Lars',0); dit('pour votre collection'); shot('vg2'); dit('Barrez'); shot('vg2b'); bye(); sv('bogilreg',2); fin(2)
 print('=== le feu'); cmd('sets boamigil 2','sets bogilreg 0'); mate(G); dit('fait du registre'); dit('On le br'); shot('vg4'); bye(); sv('bogilreg',4); fin(4)

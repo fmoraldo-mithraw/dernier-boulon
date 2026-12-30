@@ -1,5 +1,10 @@
 @ BODANVE | Danvers, Ranger de la RNC | Danvers, NCR Ranger | A droite ! | On the right! | depot | Danvers | Danvers
 ! Un Ranger de la RNC, en armure de combat rayée, la visière baissée. Il porte un Marteau-piqueur en travers de la poitrine et, dans le dos, quelque chose de long, roulé dans une couverture. | An NCR Ranger in scratched combat armor, with the visor down. He carries a Jackhammer across his chest and, on his back, something long, rolled up in a blanket.
+* reste {&DANVER=4}
+* honte {&DANVER=3; &DANKEB=3}
+* source {&DANVER=3; x(cur_map_index == $M_SO)}
+* route {&DANVER=3}
+* rend {&DANVER=2; &SOIF>=5}
 * ravin {&DANVER=2}
 * adieu {&DANVER=1; &SOIF>=1}
 * station {&DANVER=1; &ALERTD=1; x(cur_map_index == $M_PO)}
@@ -10,6 +15,34 @@
 = attend
 C'est au commandant qu'il faut parler. Moi, j'attends qu'on me dise où. | It's the commander you want to talk to. Me, I'm waiting to be told where.
 - . {} D'accord. | All right.
+= rend
+Je rends l'armure samedi. J'ai demandé à la garder jusque-là, parce qu'il me reste une visite à faire. Il remonte la couverture sur son épaule. "Il y a onze tombes, à la Source. Sept sont à moi." | I'm handing in the armor on Saturday. I asked to keep it until then, because I've got one visit left to make. He hitches the blanket up on his shoulder. "There are eleven graves at the Spring. Seven are mine."
+? {x(&KHALLI == 0 or &PRISES == 2 or &PRISES == 3)} Je rends l'armure samedi. Il me restait une visite à faire, à la Source, et j'ai trop attendu. Il remonte la couverture sur son épaule. "Il n'y a plus personne là-bas pour me recevoir." | I'm handing in the armor on Saturday. I had one visit left to make, at the Spring, and I waited too long. He hitches the blanket up on his shoulder. "There's nobody left out there to receive me."
+- rend_quoi {x(not (&KHALLI == 0 or &PRISES == 2 or &PRISES == 3))} Qu'est-ce que vous leur direz ? | What will you tell them?
+- rend_va {x(not (&KHALLI == 0 or &PRISES == 2 or &PRISES == 3))} Je vous y conduis. | I'll take you there.
+- . {} Prenez soin de vous, Danvers. | Take care of yourself, Danvers.
+= rend_quoi
+Que je connais la couleur de leurs yeux, et pas leurs noms. On ne s'excuse pas auprès d'une couleur. Il réfléchit. "Le jour où on leur a pris leur abri, il y avait la marque d'un cadre sur un mur. Tous les gens de l'abri, devant leur porte, à ce qu'on m'a dit. Ils l'ont emportée. Les noms doivent être derrière." | That I know the color of their eyes, and not their names. You can't apologize to a color. He thinks. "The day we took their Vault, there was the mark of a frame on one wall. Everybody in the Vault, in front of the door, from what I was told. They took it with them. The names must be on the back."
+- rend_va {} Je vous y conduis. | I'll take you there.
+- . {} Je vais voir ce que je peux trouver. | I'll see what I can find.
+= rend_va {&DANVER:=3; xp 150}
+Je marcherai derrière vous. Seul, je n'arriverais pas jusqu'aux tombes : ils ont de bons yeux. Il vérifie son chargeur, par habitude, puis il l'enlève et il le met dans sa poche. | I'll walk behind you. On my own I'd never get as far as the graves: they've got good eyes. He checks his magazine, out of habit, then takes it out and puts it in his pocket.
+- . {} En route. | Let's go.
+= route
+Je suis derrière vous. | I'm right behind you.
+? {&DANNOM=1} Il a regardé la photo une fois, et il te l'a rendue. "Gardez-la. Je la lirai là-bas, pas avant." | He looked at the photograph once, and gave it back to you. "Hold on to it. I'll read it there, not before."
+- . {} On y va. | Let's go.
+= source
+Il s'est arrêté là où l'herbe commence. "J'étais plus haut. Derrière les rochers." Il regarde les enfants dans la mare. "Parlez à celle qui commande. Si c'est moi qui m'avance, ça finira avant la première phrase." | He's stopped where the grass begins. "I was higher up. Behind the rocks." He looks at the children in the pool. "Talk to the one who's in charge. If I walk up myself, it'll be over before the first sentence."
+? {&DANKEB>=1} Il ne quitte pas le fusil des yeux. "Laissez-la décider", dit-il. | He isn't taking his eyes off the rifle. "Let her decide," he says.
+- . {} J'y vais. | I'm going.
+= honte {&DANVER:=5; &DANFIN:=4}
+Il a ramassé la couverture, et il l'a étendue sur Enkhtuya. "Huit, neuf, dix", dit-il. "J'étais venu pour que ça s'arrête à sept." Il laisse son casque à côté d'elle, et il part sans se retourner. | He's picked up the blanket and spread it over Enkhtuya. "Eight, nine, ten," he says. "I came so that it would stop at seven." He leaves his helmet next to her, and walks away without looking back.
+- . {fade} [Le laisser partir.] | [Let him go.]
+= reste
+J'ai fini le côté nord. L'herbe revient, alors je recommence. Il s'essuie les mains. "La petite m'a demandé si je savais nager. J'ai dit non. Elle va m'apprendre." | I've finished the north side. The grass comes back, so I start over. He wipes his hands. "The little girl asked me if I could swim. I said no. She's going to teach me."
+? {&FINSOI=2} J'ai fini le côté nord. L'eau baisse, et l'herbe pousse moins vite. Il s'essuie les mains. "Quand elle sera partie, ils partiront aussi. Je resterai avec les onze." | I've finished the north side. The water's going down, and the grass isn't growing as fast. He wipes his hands. "When it's gone, they'll go too. I'll stay with the eleven."
+- . {} Bonne journée, Danvers. | Good day, Danvers.
 = accueil {met}
 Danvers. Elle vous a dit que j'étais bavard ? Non. Il vérifie son chargeur, il le remet, et il le vérifie encore. "Je reste à côté de vous, et je tire quand vous tirez. Pour le reste, c'est vous qui décidez. Moi, j'ai assez décidé." | Danvers. Did she tell you I was a talker? No. He checks his magazine, puts it back, and checks it again. "I stay beside you, and I shoot when you shoot. The rest is up to you. I've done enough deciding."
 - arme {} C'est quoi, cette arme ? | What's that gun?

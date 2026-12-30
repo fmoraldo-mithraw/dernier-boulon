@@ -136,7 +136,7 @@ Du plasma ? Et il tient encore debout ? ... Non, ne me dites pas dans quel camp 
 = battement {&AMIBLA:=2; xp 150; area $A_NC}
 Un coeur qui oublie ? Elle pose sa compresse. "Il lui faudrait quelqu'un, à côté, qui batte la mesure. Quelque chose de petit, et qui ne se trompe jamais. Une montre. Pas une d'ici, elles sont toutes à l'heure de la dirigeante. Une d'avant. Et puis un bon mécanicien, pour lui apprendre à parler à un coeur." | A heart that forgets? She puts down her compress. "It would need somebody beside it, beating time. Something small, that's never wrong. A watch. Not one of ours, they're all set to the Overseer's time. One from before. And then a good mechanic, to teach it how to talk to a heart."
 - . {iq 0} Quelque chose qui ne se trompe jamais. Bien. | Something that's never wrong. Right.
-= opere
+= opere {&OPEARR:=0}
 Elle regarde Blandine, puis ses propres mains. "Je n'ai jamais soigné quelqu'un qui n'était pas sur ma liste", dit-elle. Elle ferme la porte à clé, et elle sort les instruments qu'elle garde pour elle. "Aidez-moi. J'ai dormi deux heures." | She looks at Blandine, then at her own hands. "I've never treated anybody who wasn't on my list," she says. She locks the door, and takes out the instruments she keeps for herself. "Help me. I've had two hours' sleep."
 ~ opere_arret/opere_non 7 -10 {} [Tenir la lampe, et compter les battements à voix haute.] | [Hold the lamp, and count the beats out loud.]
 - opere_arret {i40>=3; take 40 3} [Poser trois stimpaks sur la table, au cas où.] | [Put three stimpaks on the table, just in case.]
@@ -146,8 +146,9 @@ Il y a un silence, puis un autre, trop long. Et puis un tout petit bruit, régul
 - . {iq 0} [Lui rendre ses chaussures.] | [Give her back her shoes.]
 = opere_non
 La lampe bouge, le compte se perd, et Solène repose ses instruments. "Non. Pas comme ça. On la referait, elle, mais pas deux fois." Elle tire le drap jusqu'au menton de Blandine. "Revenez demain. Tous les trois, on aura dormi." | The lamp moves, the count is lost, and Solène puts down her instruments. "No. Not like this. We'd get one try at her, not two." She pulls the sheet up to Blandine's chin. "Come back tomorrow. All three of us will have slept."
+? {&OPEARR=1} Rien. Six. Sept. Alors Solène te pousse, elle appuie une seule fois, de tout son poids, et le vieux battement revient, avec ses trous. "C'est l'ancien, pas le nouveau", dit-elle. Elle recoud, et elle tire le drap jusqu'au menton de Blandine. "On ne recommence pas ce soir. Revenez demain. Tous les trois, on aura dormi." | Nothing. Six. Seven. Then Solène pushes you aside, leans in just once, with all her weight, and the old beat comes back, gaps and all. "That's the old one, not the new one," she says. She stitches her up, and pulls the sheet up to Blandine's chin. "We're not trying again tonight. Come back tomorrow. All three of us will have slept."
 - . {iq 0} Demain. | Tomorrow.
-= opere_arret
+= opere_arret {&OPEARR:=1}
 Tout se passe bien, et c'est justement là que ça s'arrête. Une seconde. Deux. Trois. "Il repart, d'habitude", dit Solène. Quatre. Cinq. Le régulateur est prêt, il bat tout seul dans la cuvette, et personne n'est à l'autre bout. | Everything's going well, and that's exactly when it stops. One second. Two. Three. "It usually starts again," says Solène. Four. Five. The regulator is ready, beating by itself in the dish, and there's nobody at the other end.
 ~ opere_ok/opere_non 7 -25 {} [Masser son coeur avec deux doigts, au rythme de la montre.] | [Massage her heart with two fingers, in time with the watch.]
 - opere_ok {i38>=1; take 38 1} [Lui donner une décharge, avec une petite cellule à énergie.] | [Give it a shock, with a small energy cell.]

@@ -16,9 +16,10 @@ Te revoilà, mon chou. Assieds-toi, mais pas sur le tabouret de gauche. J'y ai l
 - . {} Je vais y réfléchir, mademoiselle. | I'll think about it, miss.
 = regles
 Il y a trois règles. On ne tire pas sur les oreilles. On ne tire pas sur les cheveux, parce que ce sont les derniers, et qu'ils ont chacun un prénom. Et s'il y a quelque chose qui reste dans ta main, tu ne cries pas, tu me le rends. J'ai une petite boîte. | There are three rules. No pulling the ears. No pulling the hair, because those are the last ones, and each of them has a name. And if something comes off in your hand, you don't scream, you give it back. I have a little box.
-- nuit {c>=20; caps -20} Voilà vingt dollars. Je ferai attention à Bernard, Lucie et Gérard. | Here's twenty dollars. I'll be careful with Bernard, Lucy and Gerald.
+- nuit {c>=20; &VIOLET=0; caps -20; rep NC 3} Voilà vingt dollars. Je ferai attention à Bernard, Lucie et Gérard. | Here's twenty dollars. I'll be careful with Bernard, Lucy and Gerald.
+- nuit {c>=20; &VIOLET>=1; caps -20} Voilà vingt dollars. Je ferai attention à Bernard, Lucie et Gérard. | Here's twenty dollars. I'll be careful with Bernard, Lucy and Gerald.
 - retour {} Je crois que je vais rester au bar. | I think I'll stay at the bar.
-= nuit {fade; &VIOLET=0?1; rep NC 3}
+= nuit {fade; &VIOLET=0?1}
 Quand la lumière revient, elle fredonne une chanson de 2075, et elle recompte. Il manque un orteil. Vous le cherchez ensemble, à quatre pattes, pendant un quart d'heure. C'est de loin le moment le plus tendre de la soirée. | When the lights come back up, she's humming a song from 2075, and counting. One toe is missing. You look for it together, on your hands and knees, for fifteen minutes. It's by far the most tender part of the evening.
 ? {x(party_member_obj(%IRISPID) != 0)} Quand la lumière revient, elle fredonne une chanson de 2075, et elle recompte : il ne manque rien. Au bar, Iris t'attend avec son carnet. Elle a noté l'heure d'entrée, l'heure de sortie, et le mot "courage", souligné. | When the lights come back up, she's humming a song from 2075, and counting: nothing's missing. At the bar, Iris is waiting for you with her notebook. She's written down the time you went in, the time you came out, and the word "courage," underlined.
 ? {t2<5} Quand la lumière revient, tu es par terre, avec une serviette humide sur le front. "C'est la chaleur", dit-elle gentiment. "Je suis un peu radioactive, quand je suis contente." Elle ne te rend pas les vingt dollars. | When the lights come back up, you're on the floor with a damp towel on your forehead. "It's the heat," she says kindly. "I get a little radioactive when I'm happy." She doesn't give the twenty dollars back.
@@ -39,10 +40,10 @@ Un point faible ? Bien sûr. Mais c'est un secret professionnel, mon chou, et c'
 ~ orteil/orteil_non 7 -15 {} [Lui recoudre l'orteil qui ne tient plus.] | [Sew back the toe that won't stay on.]
 - retour {} Gardez-le, votre secret. | Keep your secret.
 = truc_ok {&VIOTRU:=1; xp 110}
-Elle se penche à ton oreille. "Au troisième verre, dis-lui que je l'attends, et que ce n'est pas samedi." Elle se redresse et tire sur sa cigarette éteinte. "Il se lèvera. Il n'a jamais su rester assis quand on dit mon nom." | She leans in to your ear. "On the third glass, tell him I'm waiting for him, and that it isn't Saturday." She straightens up and takes a drag on her unlit cigarette. "He'll stand up. He never could stay seated when somebody says my name."
+Elle se penche à ton oreille. "Au troisième verre, dis-lui que je l'attends, et que ce n'est pas samedi." Elle se redresse et tire sur sa cigarette éteinte. "Il posera son verre. Il n'a jamais su continuer à boire quand on dit mon nom." | She leans in to your ear. "On the third glass, tell him I'm waiting for him, and that it isn't Saturday." She straightens up and takes a drag on her unlit cigarette. "He'll put down his glass. He never could go on drinking when somebody says my name."
 - retour {iq 0} C'est cruel. Merci. | That's cruel. Thank you.
 = orteil {&VIOTRU:=1; xp 110; rep NC 3}
-Elle remue le pied, et tout suit. Elle compte jusqu'à dix, et elle s'arrête, étonnée d'être arrivée au bout. "Ca, mon chou, ce n'était pas dans le tarif." Elle se penche à ton oreille. "Au troisième verre, dis à Pradel que je l'attends, et que ce n'est pas samedi. Il se lèvera." | She wiggles her foot, and everything follows. She counts to ten, and stops, surprised to have made it to the end. "That, honey, wasn't on the price list." She leans over to your ear. "At the third glass, tell Pradel I'm waiting for him, and that it isn't Saturday. He'll get up."
+Elle remue le pied, et tout suit. Elle compte jusqu'à dix, et elle s'arrête, étonnée d'être arrivée au bout. "Ca, mon chou, ce n'était pas dans le tarif." Elle se penche à ton oreille. "Au troisième verre, dis à Pradel que je l'attends, et que ce n'est pas samedi. Il posera son verre." | She wiggles her foot, and everything follows. She counts to ten, and stops, surprised to have made it to the end. "That, honey, wasn't on the price list." She leans over to your ear. "At the third glass, tell Pradel I'm waiting for him, and that it isn't Saturday. He'll put down his glass."
 - retour {iq 0} C'est cruel. Ne dansez pas avant demain. | That's cruel. No dancing before tomorrow.
 = orteil_non
 L'aiguille passe, et l'orteil reste dans ta main. Elle le reprend, elle le met dans sa boîte à bijoux, et elle te caresse la joue. "Tu trembles, mon chou. Reviens quand tu auras dormi." | The needle goes through, and the toe stays in your hand. She takes it back, puts it in her jewelry box, and strokes your cheek. "You're shaking, honey. Come back when you've had some sleep."
@@ -61,15 +62,16 @@ Salut. Moi, c'est Lola. C'est quarante dollars la nuit, et quarante dollars pour
 Ah, te revoilà. Alors, c'est pour la nuit ou c'est pour causer ? Dis-moi vite, si c'est pour causer, il faut que je mange avant. | Oh, you're back. So, is it for the night or for talking? Tell me quick, if it's talking I need to eat first.
 % Bon, et avec ça ? | All right, what else?
 + accueil,retour
-- nuit {c>=40; caps -40} Pour la nuit. Voilà quarante dollars. | For the night. Here's forty dollars.
+- nuit {c>=40; &LOLNUI=0; caps -40; rep RI 2} Pour la nuit. Voilà quarante dollars. | For the night. Here's forty dollars.
+- nuit {c>=40; &LOLNUI=1; caps -40} Pour la nuit. Voilà quarante dollars. | For the night. Here's forty dollars.
 - causer {c>=40; &LOLASE=0; caps -40} Pour causer. Voilà quarante dollars. | For talking. Here's forty dollars.
 - causer2 {&LOLASE>=1} Reparlons de ton client qui pleure. | Let's talk about your client who cries again.
 - metier {} Pourquoi ici, et pas à New Reno ? | Why here, and not in New Reno?
 - . {} Une autre fois, Lola. | Some other time, Lola.
-= nuit {fade; rep RI 2}
+= nuit {fade; &LOLNUI:=1}
 Quand la lumière revient, elle est déjà rhabillée, et elle recoud ta manche. "Elle s'était déchirée. C'est compris dans le prix." Elle coupe le fil avec les dents. "T'as parlé en dormant. T'en fais pas, j'écoute pas. Enfin si, mais c'est quarante dollars de plus pour savoir quoi." | When the lights come back up, she's already dressed, and she's mending your sleeve. "It got torn. It's included in the price." She bites off the thread. "You talked in your sleep. Don't worry, I don't listen. Well, I do, but it's forty dollars more to find out what you said."
 ? {x(party_member_obj(%IRISPID) != 0)} Quand la lumière revient, on frappe à la porte. C'est Iris. "Pardon. C'est juste pour savoir si c'est une procédure longue." Lola te regarde, elle la regarde, et elle te rend dix secondes plus tard ta chemise, pliée. "Va. Elle a l'air de compter." | When the lights come back up, there's a knock at the door. It's Iris. "Sorry. I just wanted to know if this is a lengthy procedure." Lola looks at you, looks at her, and ten seconds later hands you your shirt, folded. "Go on. She looks like she's counting."
-? {t2<4} Quand la lumière revient, elle est assise au bord du lit et elle te tend un verre d'eau. "Tu t'es endormi<^e> en enlevant ta deuxième botte. C'est pas grave. T'es pas <le premier^la première> de la semaine." | When the lights come back up, she's sitting on the edge of the bed, holding out a glass of water. "You fell asleep taking off your second boot. It's all right. You're not the first one this week."
+? {t2<4} Quand la lumière revient, elle est debout à côté du lit et elle te tend un verre d'eau. "Tu t'es endormi<^e> en enlevant ta deuxième botte. C'est pas grave. T'es pas <le premier^la première> de la semaine." | When the lights come back up, she's standing beside the bed, holding out a glass of water. "You fell asleep taking off your second boot. It's all right. You're not the first one this week."
 - retour {iq 0; x(party_member_obj(%IRISPID) == 0); t2>=4} Tu couds très bien. | You sew very well.
 - retour {iq 0; x(party_member_obj(%IRISPID) != 0)} C'était une procédure courte. | It was a short procedure.
 - retour {iq 0; x(party_member_obj(%IRISPID) == 0); t2<4} Merci pour le verre d'eau. | Thanks for the glass of water.

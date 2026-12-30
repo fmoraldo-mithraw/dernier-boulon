@@ -91,14 +91,25 @@ Ses hommes à lui ne pardonneront pas. Quinze, avec toute la poudre. Ils disent 
 = allie
 Vous avez trouvé ? Mes gens ont graissé leurs fusils. Ils n'aiment pas ça. Moi non plus. | Have you found it? My people have oiled their rifles. They don't like it. Neither do I.
 ? {&SOIF>=5; &FINSOI!=2} On ne met plus de garde, la nuit. Personne ne l'a décidé, on a seulement arrêté. Les enfants demandent si on peut aller voir la fontaine. | We don't post a watch at night anymore. Nobody decided it, we just stopped. The children are asking if we can go and see the fountain.
+? {&DANFIN=4} Trois de plus. J'ai recompté les tombes, et je n'ai pas réussi à trouver un chiffre qui me plaise. Ne m'amenez plus personne. | Three more. I counted the graves again, and I couldn't find a number I liked. Don't bring me anybody else.
+? {&DANFIN=2} Il y en a douze, maintenant. Enkhtuya parle à la dernière plus qu'aux autres. Je ne lui ai pas demandé ce qu'elle dit. | There are twelve now. Enkhtuya talks to the last one more than to the others. I haven't asked her what she says.
+? {&DANFIN=1; &FINSOI!=2} Votre Ranger arrache l'herbe avec beaucoup de sérieux. Hier, Enkhtuya lui a apporté à manger, et elle a dit que c'étaient des restes. Il n'y a jamais de restes, ici. | Your Ranger pulls up grass very seriously. Yesterday Enkhtuya brought him something to eat, and said it was leftovers. There are never any leftovers here.
 ? {&FINSOI=2} L'eau a baissé d'une main, dans la mare. Je n'ai rien dit aux autres, mais ils l'ont vu aussi bien que moi. | The water's gone down by a hand's breadth in the pool. I haven't said anything to the others, but they've seen it as well as I have.
 ? {&SARPRE=1} Mes gens connaissent le chemin. Nous serons dans les arbres. | My people know the way. We'll be in the trees.
 ? {&TEMSOR=3} Il est arrivé hier avec deux seaux vides, et il est reparti avec deux seaux pleins. Il dit que votre docteure lui a montré les lits. Vous avez trouvé ? | He got in yesterday with two empty buckets, and left again with two full ones. He says your doctor showed him the beds. Have you found it?
 ? {&CAMPTU=1; &TEMFIN=1} Je n'ai rien à vous dire. Trouvez-la. | I have nothing to say to you. Find it.
+- danvers {&DANVER=3; &DANKEB=0; &SOIF>=5; x(get_sfall_global_int("bopodank") == 0)} J'amène quelqu'un. Il était là, le matin des sept. | I've brought somebody. He was here, the morning of the seven.
 - previent {&GRILLV=1; &SARPRE=0; &SOIF<5} Oui. C'est un abri, dans un ravin, au nord. Il y a des gens dedans. | Yes. It's a Vault, in a ravine, to the north. There are people in it.
 - . {&SARPRE=0; &SOIF<5} Pas encore. | Not yet.
 - . {&SARPRE=1; &SOIF<5} Bientôt. | Soon.
 - . {&SOIF>=5} Au revoir, Sarnaï. | Goodbye, Sarnai.
+= danvers
+Elle le trouve tout de suite, au bord de l'herbe, et son visage ne change pas. "Il est venu avec son fusil", dit-elle. "Il l'a dans le dos. C'est bien, qu'il l'ait apporté." Elle ne parle pas fort, mais autour de la mare, on s'est tu. "Il y a sept familles. Je peux en faire asseoir six." | She finds him at once, at the edge of the grass, and her face doesn't change. "He came with his rifle," she says. "It's on his back. It's good that he brought it." She isn't speaking loudly, but around the pool everybody has gone quiet. "There are seven families. I can get six of them to sit down."
+- danvers2 {} Et la septième ? | And the seventh?
+- . {iq 0} Alors on s'en va. | Then we're leaving.
+= danvers2 {bande DANKEB}
+"La septième est déjà debout." | "The seventh is already on her feet."
+- . {iq 0} [Se retourner.] | [Turn around.]
 = previent {&SARPRE:=1; xp 400}
 Un abri. Elle ne s'y attendait pas, et elle met un moment à répondre. "J'y suis née, moi, dans un abri. On n'entend rien venir, là-dedans." Elle fait signe à deux hommes. "Nous serons dans les arbres. Quand vous serez devant celui qui tient la mèche, dites-lui de se retourner." | A Vault. She wasn't expecting that, and takes a moment to answer. "I was born in one. You can't hear anything coming, in there." She signals to two men. "We'll be in the trees. When you're standing in front of whoever's holding the fuse, tell him to turn around."
 ? {&CAMPTU=1} Un abri. Elle ne te regarde pas. "J'y suis née, moi, dans un abri. J'irai pour ceux qui sont dedans. Pas pour vous." | A Vault. She doesn't look at you. "I was born in one. I'll go for the people inside. Not for you."
@@ -163,11 +174,16 @@ La serrure est propre et huilée. | The lock is clean and oiled.
 = ouvre {&BOUCAR:=1; &SABORD:=1; give 17 1; give 144 2; give 95 2; xp 700}
 Une armure de combat pliée, qu'il n'a jamais mise. Des munitions, deux gros stimpaks. Et une vieille carte de Vault-Tec, déchirée en deux. Sur le morceau qui reste, une ligne bleue descend des collines et passe sous la Source, la carrière et la Station. En haut, le papier s'arrête sur un chiffre : "4". | A folded suit of combat armor he never wore. Ammunition, two big stimpaks. And an old Vault-Tec map, torn in half. On the piece that's left, a blue line comes down out of the hills and passes under the Spring, the quarry and the Station. At the top, the paper stops at a digit: "4."
 - . {} [Garder le morceau de carte.] | [Keep the piece of map.]
+= photo {&DANNOM:=1; xp 300}
+Des gens en bleu devant une porte ronde, un jour où quelqu'un a dû dire quelque chose de drôle. Tu reconnais Sarnaï, plus jeune, et Temur, qui la porte sur ses épaules pour qu'on la voie. | People in blue in front of a round door, on a day when somebody must have said something funny. You recognize Sarnai, younger, and Temur, carrying her on his shoulders so she'll show.
+- . {} [La ranger à l'abri de l'eau.] | [Put it away where it won't get wet.]
 = ouvre_non
 Le crochet grince. Dans la bassine, les mains se sont arrêtées. | The pick squeaks. In the basin the hands have stopped moving.
 - . {} [Ne plus respirer.] | [Hold your breath.]
 = vide
-Il reste la photo. Au dos, il y a trente noms, et une date. | The photograph's still there. On the back are thirty names, and a date.
+Il reste la photo. Au dos, il y a une longue liste de noms, et une date. | The photograph's still there. On the back are a long list of names, and a date.
+? {&DANNOM=1} Il est vide. | It's empty.
+- photo {&DANVER=3; &DANNOM=0} [Prendre la photo, pour Danvers.] | [Take the photograph, for Danvers.]
 - . {} [Refermer.] | [Close it.]
 
 @ BOEAUGR | La rivière, sous la Source | The river under the Spring | ... | ... | none | Rivière | River

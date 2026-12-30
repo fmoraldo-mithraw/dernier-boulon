@@ -13,15 +13,21 @@
 * col_fin {x(cur_map_index == $M_XA); &DOCANG=2}
 * col {x(cur_map_index == $M_XA)}
 * fin {&DOCQUE=8}
-* attend {x(get_sfall_global_int("bodocsal") == 1)}
+* attend {&DOCMAN=1}
+* encore {&DOCREN=1}
 * accueil
-= accueil {docteur salue}
-"Ah ! Quelqu'un ! Parfait. Vous avez de quoi manger ? Je meurs de faim. J'ai fait un long voyage, et je crois que j'ai atterri dans une religion." Il regarde les fidèles, qui ne le regardent pas. | "Ah! Somebody! Perfect. Have you got anything to eat? I'm starving. I've come a long way, and I think I've landed in a religion." He looks at the faithful, who aren't looking at him.
+= accueil {docteur salue; &DOCREN:=1}
+"Ah ! Quelqu'un ! Parfait. Je demandais mon chemin à cette dame, mais ses deux têtes ne sont pas d'accord." La brahmine mâche. "Vous avez de quoi manger ? Je meurs de faim. J'ai garé une cabine bleue dans une église, je suis sorti faire un tour, et quand je me suis retourné, ils en avaient fait une religion." | "Ah! Somebody! Perfect. I was asking this lady the way, but her two heads don't agree." The brahmin chews. "Have you got anything to eat? I'm starving. I parked a blue box in a church, went out for a stroll, and by the time I looked back they'd made a religion out of it."
 - faim {} J'ai deux ou trois choses dans mon sac. | I've got a few things in my bag.
-- qui {} Vous sortez de la Cabine. | You came out of the Box.
+- qui {} Je l'ai vue, cette cabine. Elle est à vous ? | I've seen that box. Is it yours?
+- . {} Débrouillez-vous. | You're on your own.
+= encore {docteur salue}
+"Encore vous ! Ou alors c'est moi qui suis encore moi, je confonds." Il a changé de désert, et pas de brahmine. "J'ai toujours aussi faim. Je le dis sans intention particulière." | "You again! Or else I'm me again, I get them mixed up." He's in a different stretch of desert, with the same brahmin. "I'm still just as hungry. I mention it for no particular reason."
+- faim {} J'ai deux ou trois choses dans mon sac. | I've got a few things in my bag.
+- qui {} Cette cabine bleue, dans l'église. Elle est à vous ? | That blue box in the church. Is it yours?
 - . {} Débrouillez-vous. | You're on your own.
 = qui
-"Ce n'est pas une cabine. Enfin si. Mais non." Il tapote la porte bleue, comme on tapote un cheval. "Ils attendent quelqu'un, n'est-ce pas ? Un vieux monsieur, avec une barbe. On est toujours en retard sur ses propres portraits." | "It isn't a box. Well, it is. But it isn't." He pats the blue door the way you'd pat a horse. "They're waiting for somebody, aren't they? An old gentleman with a beard. One is always late for one's own portraits."
+"Ce n'est pas une cabine. Enfin si. Mais non. Et c'est plutôt moi qui suis à elle." Il montre l'horizon, du mauvais côté. "Ils attendent quelqu'un, là-bas, n'est-ce pas ? Un vieux monsieur, avec une barbe. On est toujours en retard sur ses propres portraits." | "It isn't a box. Well, it is. But it isn't. And it's more that I belong to her." He points at the horizon, in the wrong direction. "They're waiting for somebody over there, aren't they? An old gentleman with a beard. One is always late for one's own portraits."
 - nom {} Alors le Docteur, c'est vous ? | So you're the Doctor?
 - faim {} Vous aviez faim, je crois. | You were hungry, I think.
 = nom
@@ -29,13 +35,13 @@
 - faim {} Vous aviez faim, docteur. | You were hungry, Doctor.
 - faim {} Docteur qui ? | Doctor who?
 = faim
-Tu lui tends de la viande de brahmine séchée. Il mâche, réfléchit, et la recrache dans un bénitier. "Non. Trop de vache." Un fruit mutant : il le recrache aussi. "Il m'a regardé." | You hand him some dried brahmin meat. He chews, thinks it over, and spits it into the font. "No. Too much cow." A mutated fruit: he spits that out as well. "It looked at me."
+Tu lui tends de la viande de brahmine séchée. Il mâche, réfléchit, et la recrache par-dessus son épaule. "Non. Trop de vache. Pardon, madame." Un fruit mutant : il le recrache aussi. "Il m'a regardé." | You hand him some dried brahmin meat. He chews, thinks it over, and spits it over his shoulder. "No. Too much cow. Sorry, madam." A mutated fruit: he spits that out as well. "It looked at me."
 - faim2 {} J'ai aussi du gecko pané, en bâtonnets. | I've also got breaded gecko. In fingers.
-= faim2
-Il trempe le bâtonnet de gecko dans un bol de lait de brahmine sucré, mord dedans, et ferme les yeux. "Des bâtonnets dans de la crème. Voilà. Ca, c'est de la civilisation." Il lèche le bol. "Vous avez nourri un inconnu qui crachait par terre. C'est noté." | He dips the gecko finger into a bowl of sweetened brahmin milk, bites it, and closes his eyes. "Fish fingers and custard. There. That's civilization." He licks the bowl. "You've fed a stranger who was spitting on the floor. Noted."
+= faim2 {&DOCMAN:=1}
+Il sort un bol de sa veste. La brahmine fournit le lait, il fournit le sucre, et il y trempe le bâtonnet de gecko. Il mord dedans, et il ferme les yeux. "Des bâtonnets dans de la crème. Voilà. Ca, c'est de la civilisation." Il lèche le bol. "Vous avez nourri un inconnu qui crachait par terre. C'est noté." | He takes a bowl out of his jacket. The brahmin supplies the milk, he supplies the sugar, and in goes the gecko finger. He bites it, and closes his eyes. "Fish fingers and custard. There. That's civilization." He licks the bowl. "You've fed a stranger who was spitting on the ground. Noted."
 - offre {} Noté où ? | Noted where?
 = offre
-"Je cherche quelqu'un à qui laisser mes clés. Pas pour toujours. J'ai quelque chose à faire, et là où je vais, elle ne peut pas venir." Il montre la cabine. "Elle peut aller n'importe où. On ne laisse pas ça au premier venu. Alors je pose des questions. Six. Aucune ne se règle avec un fusil." | "I'm looking for somebody to leave my keys with. Not forever. I've something to do, and she can't come where I'm going." He points at the box. "She can go anywhere. You don't leave that to just anybody. So I ask questions. Six of them. None can be settled with a gun."
+"Je cherche quelqu'un à qui laisser la clé de ma cabine. Pas pour toujours. J'ai quelque chose à faire, et là où je vais, elle ne peut pas venir. Elle peut aller n'importe où. On ne laisse pas ça au premier venu. Alors je pose des questions. Six. Aucune ne se règle avec un fusil." | "I'm looking for somebody to leave the key to my box with. Not forever. I've something to do, and she can't come where I'm going. She can go anywhere. You don't leave that to just anybody. So I ask questions. Six of them. None can be settled with a gun."
 - part {} Posez la première. | Ask the first one.
 - plus_tard {} Et si je dis non ? | And if I say no?
 = plus_tard
@@ -47,8 +53,8 @@ Il trempe le bâtonnet de gecko dans un bol de lait de brahmine sucré, mord ded
 - offre {} Redites-moi ce que vous cherchez. | Tell me again what you're looking for.
 - part {} Posez la première question. | Ask the first question.
 - . {} Pas encore. | Not yet.
-= part {&DOCQUE:=2; area $A_XA; xp 300; docteur file}
-"Alors venez aux Colonnes. C'est un vieux temple, à l'est. Personne ne sait qui l'a construit, et ceux qui l'ont construit ne le savaient pas non plus. Venez la nuit, ce sera mieux." Il réfléchit. "Non. Ce sera bien pire. Venez la nuit !" Et il part en courant. | "Then come to the Columns. It's an old temple, off to the east. Nobody knows who built it, and neither did the people who built it. Come at night, it'll be better." He thinks. "No. It'll be much worse. Come at night!" And he takes off at a run.
+= part {&DOCQUE:=2; area $A_XA; xp 300; docteur parti}
+"Alors venez aux Colonnes. C'est un vieux temple, je vous fais une croix sur la carte. Personne ne sait qui l'a construit, et ceux qui l'ont construit ne le savaient pas non plus. Venez la nuit, ce sera mieux." Il réfléchit. "Non. Ce sera bien pire. Venez la nuit !" Et il part en courant. | "Then come to the Columns. It's an old temple, I'll put a cross on your map. Nobody knows who built it, and neither did the people who built it. Come at night, it'll be better." He thinks. "No. It'll be much worse. Come at night!" And he takes off at a run.
 - . {} [Le regarder courir.] | [Watch him run.]
 = col
 Il t'attend à l'entrée du chemin, une main sur les yeux, et il regarde entre ses doigts. "La première question : est-ce que vous savez regarder ? Il y a quatre anges de pierre, là-bas, entre les colonnes. Tant qu'on les voit, ce sont des pierres. Dès qu'on leur tourne le dos, ils avancent. Vite." | He's waiting for you at the head of the path with one hand over his eyes, looking through his fingers. "The first question: do you know how to look? There are four stone angels over there, among the columns. While you see them, they're stone. The moment you turn your back, they move. Fast."
@@ -71,7 +77,7 @@ Il t'attend à l'entrée du chemin, une main sur les yeux, et il regarde entre s
 "Ne clignez pas des yeux !" Il est déjà en train de courir. | "Don't blink!" He's already running.
 ? {x(game_time_hour >= 600 and game_time_hour < 2000)} "La nuit ! Pas avant ! Et ne clignez pas des yeux !" Il est déjà en train de courir. | "At night! Not before! And don't blink!" He's already running.
 - . {} [Prendre le chemin du temple.] | [Take the path to the temple.]
-= col_fin {&DOCQUE:=3; area $A_XB; xp 500; docteur file}
+= col_fin {&DOCQUE:=3; area $A_XB; xp 500; docteur parti}
 Il ne regarde pas la clé. Il regarde derrière toi, une bonne minute, sans ciller. "Bien. Très bien. Ils sont restés là-bas." Il te laisse la clé dans la main, puis il la reprend. "C'est une copie. Elle n'ouvre rien. La deuxième question est à la Balançoire. Elle est plus difficile que celle-ci, et il n'y a aucun monstre." | He isn't looking at the key. He looks behind you for a good minute, without blinking. "Good. Very good. They stayed over there." He leaves the key in your hand, then takes it back. "It's a copy. It doesn't open anything. The second question is at the Swing. It's harder than this one, and there isn't a single monster."
 - . {} J'aimais mieux les monstres. | I liked the monsters better.
 - . {} La Balançoire. | The Swing.
@@ -108,7 +114,8 @@ Le crayon s'arrête. La balançoire aussi. Il met très longtemps à reprendre, 
 - menti {x(global_var($PROG) != 0)} Rien. Je ne sais pas de quoi vous parlez. | Nothing. I don't know what you mean.
 - v4 {x(global_var($PROG) == 12 or global_var($PROG) == 17 or global_var($PROG) == 16)} Je les ai arrêtés. | I stopped them.
 - menti {x(global_var($PROG) != 12 and global_var($PROG) != 17 and global_var($PROG) != 16)} Je les ai arrêtés. | I stopped them.
-- v4 {x(global_var($PROG) > 0 and global_var($PROG) != 12 and global_var($PROG) != 17 and global_var($PROG) != 16)} J'ai fait affaire avec eux, ou avec ceux qui les ont pris. Ca m'arrangeait. | I made a deal with them, or with whoever took them. It suited me.
+- v4 {x(global_var($PROG) == 19)} Je les ai tués. | I killed them.
+- v4 {x(global_var($PROG) > 0 and global_var($PROG) != 12 and global_var($PROG) != 17 and global_var($PROG) != 16 and global_var($PROG) != 19)} J'ai fait affaire avec eux, ou avec ceux qui les ont pris. Ca m'arrangeait. | I made a deal with them, or with whoever took them. It suited me.
 = v4
 "Est-ce que quelqu'un vous attend ?" Il a l'air de vraiment vouloir savoir. | "Is there anybody waiting for you?" He looks as if he really wants to know.
 - v5 {x(&AMOUR >= 1)} Oui. Et j'espère ne pas être trop en retard. | Yes. And I hope I won't be too late.
@@ -122,7 +129,7 @@ Le crayon s'arrête. La balançoire aussi. Il met très longtemps à reprendre, 
 = menti {docteur menti}
 Il referme son carnet, sans colère. C'est pire. "Dommage. Celle-là, je l'aurais pardonnée. Revenez demain, on recommencera du début." | He closes his notebook. He isn't angry, which is worse. "Pity. I'd have forgiven that one. Come back tomorrow, and we'll start again from the beginning."
 - . {} [Partir.] | [Leave.]
-= deux_ok {&DOCQUE:=4; area $A_XC; xp 1500; karma 10; docteur file}
+= deux_ok {&DOCQUE:=4; area $A_XC; xp 1500; karma 10; docteur parti}
 "Non", répète-t-il, et il raye quelque chose. "Vous savez, la plupart des gens ratent celle-là. Ils ont tellement peur d'avoir menti qu'ils s'excusent." Il range le crayon derrière son oreille et le perd aussitôt. "La troisième vous attend à la Station météo 9. Je ne vous dirai pas ce qu'il y a dedans, parce que je ne m'en souviens pas. Ce n'est pas une façon de parler." | "No," he repeats, and crosses something out. "You know, most people fail that one. They're so afraid of having lied that they apologize." He puts the pencil behind his ear and loses it at once. "The third one is waiting for you at Weather Station 9. I won't tell you what's in there, because I can't remember. That isn't a figure of speech."
 - . {} Station météo 9. J'y vais. | Weather Station 9. I'm on my way.
 - deux_mem {} Vous ne vous en souvenez pas ? | You can't remember?
@@ -137,10 +144,10 @@ Il t'attend devant le chemin, le dos tourné à la station, et il ne se retourne
 "En se laissant des mots. Vous allez trouver des notes, dans votre sac, de votre écriture. Croyez-les, surtout si elles sont idiotes. Et s'il parle, écoutez bien : c'est le seul moment où il dit la vérité." Il serre son noeud papillon. "Je ne reste pas. Si je reste, je vais regarder. Bonne chance !" Il part en courant. | "By leaving yourself messages. You'll find notes in your bag, in your handwriting. Believe them, especially if they're silly. And if he speaks, listen: it's the only time he tells the truth." He tightens his bow tie. "I'm not staying. If I stay I'll look. Good luck!" He takes off at a run.
 - . {} [Entrer dans la station.] | [Go into the station.]
 = trois {&DOCQUE:=5; area $A_XD; xp 2000}
-Il est là, tout à coup, dans l'encadrement de la porte, un casque de radio de travers sur la tête. "Vous l'avez diffusée. Je l'entends encore : \"Vous n'êtes pas chez vous\", de sa propre voix, sur toutes les fréquences." Il compte les traits sur son bras. "Il s'en est allé. Je ne saurai jamais à quoi il ressemblait. Vous non plus. C'est une curieuse victoire." | He's suddenly there in the doorway, with a radio headset on crooked. "You broadcast it. I can still hear it: 'You are not at home here,' in its own voice, on every frequency." He counts the strokes on his arm. "It's gone. I'll never know what it looked like. Neither will you. It's an odd sort of victory."
+Il est revenu à l'entrée du chemin, un casque de radio de travers sur la tête. "Vous l'avez diffusée. Je l'entends encore : \"Vous n'êtes pas chez vous\", de sa propre voix, sur toutes les fréquences." Il compte les traits sur son bras. "Il s'en est allé. Je ne saurai jamais à quoi il ressemblait. Vous non plus. C'est une curieuse victoire." | He's back at the head of the path, with a radio headset on crooked. "You broadcast it. I can still hear it: 'You are not at home here,' in its own voice, on every frequency." He counts the strokes on his arm. "It's gone. I'll never know what it looked like. Neither will you. It's an odd sort of victory."
 - trois_b {} J'ai suivi des consignes que je m'étais laissées. | I followed instructions I'd left myself.
 - trois_b {} De quoi parlez-vous ? | What are you talking about?
-= trois_b {docteur file}
+= trois_b {docteur parti}
 "Exactement. Vous avez fait confiance à quelqu'un que vous ne connaissiez pas, et c'était vous. Peu de gens y arrivent." Son sourire s'éteint. "La quatrième est pressée. Deux familles, à Deux-Puits. Ce soir, elles vont se tirer dessus. Je veux que tout le monde vive. Pas la plupart : tout le monde. Une seule fois, au moins, je veux voir ça." | "Exactly. You trusted somebody you didn't know, and it was you. Not many people manage that." His smile fades. "The fourth one won't wait. Two families, at Twin Wells. They're going to shoot each other tonight. I want everybody to live. Not most of them: everybody. Just once, I'd like to see that."
 - . {} J'y cours. | I'm running.
 = quatre {docteur file}
@@ -160,14 +167,14 @@ Il te rejoint au bord du chemin, à bout de souffle. "Gardez vos armes, je ne vo
 Il tourne sur lui-même, les bras ouverts, et il compte à voix haute. Deux Marsh, deux Pell, deux gosses, deux fusils par terre. "Tout le monde ! Vous voyez ça ? Pour une fois ! Tout le monde vit !" Il s'essuie les yeux avec son noeud papillon, ce qui n'est pas pratique. | He spins around with his arms wide open, counting out loud. Two Marshes, two Pells, two kids, two rifles on the ground. "Everybody! Do you see that? Just this once! Everybody lives!" He wipes his eyes with his bow tie, which isn't practical.
 - quatre_apres {} Ils se détestent toujours. | They still hate each other.
 - quatre_apres {} Et maintenant ? | And now?
-= quatre_apres {docteur file}
+= quatre_apres {docteur parti}
 "Bien sûr. Mais ils se détesteront encore dans quarante ans, avec des petits-enfants. C'est tout ce que je demande." Il regarde une montre qui n'a pas d'aiguilles. "La cinquième est toute petite. Retrouvez-moi à l'arrêt de bus, sur la vieille route. Il y a un banc." | "Of course. But they'll still hate each other in forty years, with grandchildren. That's all I ask." He looks at a watch that has no hands. "The fifth one is tiny. Meet me at the bus stop on the old road. There's a bench."
 - . {} Il passe encore un bus ? | Is there still a bus?
 - . {} J'y serai. | I'll be there.
 = quatre_mort {docteur puni; &DOCRAT:=1; docteur file}
-On dirait un homme à genoux, et pourtant il est debout. Il vient de fermer les yeux d'un mort, avec deux doigts. "Je ne vous en veux pas. J'ai besoin d'un mois. Après, on continuera. Mais je m'en souviendrai, et vous aussi." | He looks like a man on his knees, though he's standing. He has just closed a dead man's eyes with two fingers. "I don't blame you. I need a month. After that we'll go on. But I'll remember this, and so will you."
+On dirait un homme à genoux, et pourtant il est debout. Il regarde les deux maisons, les deux puits, et il ne regarde pas tes mains. "Je ne vous en veux pas. J'ai besoin d'un mois. Après, on continuera. Mais je m'en souviendrai, et vous aussi." | He looks like a man on his knees, though he's standing. He's looking at the two houses and the two wells, and he isn't looking at your hands. "I don't blame you. I need a month. After that we'll go on. But I'll remember this, and so will you."
 - . {} [Partir.] | [Leave.]
-= quatre_mal {&DOCQUE:=6; area $A_XE; docteur file}
+= quatre_mal {&DOCQUE:=6; area $A_XE; docteur parti}
 Il t'attend à l'entrée du chemin, et il a compté les jours. "Un mois. Voilà. Il reste des questions, et il faut bien que quelqu'un les pose. La cinquième est à l'arrêt de bus, sur la vieille route." Il ne sourit pas. | He's waiting for you at the head of the path, and he has been counting the days. "A month. There. There are questions left, and somebody has to ask them. The fifth one is at the bus stop on the old road." He isn't smiling.
 - . {} J'y serai. | I'll be there.
 = cinq
@@ -194,7 +201,7 @@ Il t'attend à l'entrée du chemin, et il a compté les jours. "Un mois. Voilà.
 = cinq_ok
 Il soupèse la boîte, et il a l'air plus vieux, une seconde. "Vous l'avez gardée. Deux semaines, pour un inconnu qui avait dit cinq minutes." Il défait la ficelle, et il te montre. Elle est vide. "Il n'y a jamais rien eu dedans. Il n'y a que vous, qui avez attendu. J'ai connu une petite fille qui avait fait ça." | He weighs the box in his hand, and for a second he looks older. "You kept it. Two weeks, for a stranger who'd said five minutes." He undoes the string and shows you. It's empty. "There was never anything in it. There's only you, who waited. I once knew a little girl who did that."
 - cinq_six {} Et la sixième ? | And the sixth one?
-= cinq_six {docteur file}
+= cinq_six {docteur parti}
 Il tourne le fez entre ses mains. "La sixième est à la Fosse aux Paris. Je n'ai pas envie d'y aller." C'est la première fois que tu l'entends dire ça. | He turns the fez around in his hands. "The sixth is at the Betting Pit. I don't want to go there." It's the first time you've heard him say that.
 - . {} J'y serai. | I'll be there.
 = cinq_vendu {&DOCRAT:=1}
@@ -239,12 +246,12 @@ Au fond de la fosse, une voix commence une phrase, et ne la finit pas. Les parie
 = six_ciel
 Il reste immobile, et il a l'air d'avoir neuf cents ans. Puis il reprend le boîtier dans ta main, et il le casse en deux. "Alors qu'est-ce que vous attendez ? Allez-y." | He stands very still, and he looks nine hundred years old. Then he takes the box back out of your hand and snaps it in two. "Then what are you waiting for? Go on."
 - . {&MACINT:=2} J'y vais. | I'm going.
-= six_apres {&DOCQUE:=8; xp 3000; karma 80; docteur file}
-"Oui." Il s'assied presque, il se retient à un tonneau. "C'était la sixième question. Ce n'était pas : est-ce que vous savez obéir. C'était : est-ce que quelqu'un saurait m'arrêter." Il s'essuie le visage avec sa manche. "Je ne savais pas la réponse, pour une fois. Retrouvez-moi à l'église." | "Yes." His legs almost give, and he catches hold of a barrel. "That was the sixth question. It wasn't: can you obey. It was: would anybody know how to stop me." He wipes his face with his sleeve. "I didn't know the answer, for once. Meet me at the church."
+= six_apres {&DOCQUE:=8; xp 3000; karma 80; docteur parti}
+"Oui." Il s'assied presque, il se retient à un tonneau. "C'était la sixième question. Ce n'était pas : est-ce que vous savez obéir. C'était : est-ce que quelqu'un saurait m'arrêter." Il s'essuie le visage avec sa manche. "Je ne savais pas la réponse, pour une fois. Retrouvez-moi à Church-City, devant elle." | "Yes." His legs almost give, and he catches hold of a barrel. "That was the sixth question. It wasn't: can you obey. It was: would anybody know how to stop me." He wipes his face with his sleeve. "I didn't know the answer, for once. Meet me at Church-City, in front of her."
 - . {} Vous irez bien ? | Will you be all right?
-- . {} A l'église. | At the church.
-= six_apres1 {&DOCQUE:=8; xp 800; &DOCRAT:=1; docteur file}
-"La sixième question, c'était : est-ce que quelqu'un saurait m'arrêter." Il parle tout bas. "La réponse est non. On la connaît, maintenant, tous les deux. Venez à l'église. J'ai promis, et je n'ai personne d'autre." | "The sixth question was: would anybody know how to stop me." He's speaking very low. "The answer is no. Now we both know it. Come to the church. I made a promise, and I haven't got anybody else."
+- . {} A Church-City. | At Church-City.
+= six_apres1 {&DOCQUE:=8; xp 800; &DOCRAT:=1; docteur parti}
+"La sixième question, c'était : est-ce que quelqu'un saurait m'arrêter." Il parle tout bas. "La réponse est non. On la connaît, maintenant, tous les deux. Venez à Church-City, devant la cabine. J'ai promis, et je n'ai personne d'autre." | "The sixth question was: would anybody know how to stop me." He's speaking very low. "The answer is no. Now we both know it. Come to Church-City, in front of the box. I made a promise, and I haven't got anybody else."
 - . {} J'y serai. | I'll be there.
 = fin
 Il a mis un noeud papillon propre. Les fidèles passent devant lui sans le voir. "Six questions. Vous avez regardé, vous avez dit la vérité, vous vous êtes fait confiance, tout le monde a vécu, vous avez attendu, et vous m'avez dit non." Il compte sur ses doigts, et il lui en manque. "J'ai connu des rois qui n'en ont réussi aucune." | He's wearing a clean bow tie. The faithful walk right past without seeing him. "Six questions. You looked, you told the truth, you trusted yourself, everybody lived, you waited, and you told me no." He's counting on his fingers, and he's running out of them. "I've known kings who didn't pass a single one."
@@ -258,7 +265,7 @@ Il sort une clé de sous sa chemise, une clé de porte tout à fait ordinaire, e
 = soin
 Il ne lâche pas la clé tout de suite. "Je viendrai la rechercher. Je ne vous dirai pas quand. Demain, peut-être. Dans trente ans. Il se peut même que je sois déjà passé. Un matin, vous entendrez le bruit, et vous n'aurez rien touché. Ce sera moi." | He doesn't let go of the key right away. "I'll come back for her. I won't tell you when. Tomorrow, perhaps. In thirty years. I may even have been already. One morning you'll hear the noise, and you won't have touched a thing. That will be me."
 - soin2 {} Et d'ici là ? | And until then?
-= soin2 {docteur file}
+= soin2 {docteur parti}
 "D'ici là, prenez-en bien soin. D'elle, pas de la clé. La clé, c'est du métal." Il pose la main à plat sur la porte bleue, et il lui dit quelque chose tout bas. "Elle vous emmènera où vous voudrez. Et de temps en temps, où il faut." Il s'en va par l'allée, en sifflotant, et pas un seul fidèle ne tourne la tête. | "Until then, take good care of her. Of her, not the key. The key is just metal." He lays his palm flat on the blue door and says something to it under his breath. "She'll take you where you want to go. And now and then, where you need to." He walks off down the aisle, whistling, and not one of the faithful turns his head.
 - . {} Au revoir, docteur. | Goodbye, Doctor.
 - . {} Docteur qui ? | Doctor who?
@@ -325,7 +332,7 @@ Il ne répond plus. | He doesn't answer anymore.
 "Le soleil baisse. Vous avez quelque chose à me dire, ou vous venez regarder ?" | "Sun's getting low. You got something to tell me, or did you come to watch?"
 % "Parlez vite." | "Talk fast."
 + accueil,retour
-- vrai {&PUIVER=1; &PAIXMA=0} Votre puits et le leur, c'est la même eau. Venez voir. | Your well and theirs are the same water. Come and see.
+- vrai {&PUIVER>=1; &PAIXMA=0} Votre puits et le leur, c'est la même eau. Venez voir. | Your well and theirs are the same water. Come and see.
 - guerit {&LOUGUE=1; &PUIVER=0} Lou va mieux. | Lou is doing better.
 - . {} Attendez encore un peu. | Wait a little longer.
 = preuve
@@ -339,7 +346,7 @@ Il ne répond plus. | He doesn't answer anymore.
 "Il a bu ?" Il s'appuie au mur. "Alors je vous dois la vie. Mais je ne leur dois rien, à eux. Ils recommenceront." | "He drank something?" He leans against the wall. "Then I owe you a life. But I don't owe them a thing. They'll do it again."
 - retour {} Ils n'ont rien commencé. | They never started anything.
 = vrai
-Il te suit jusqu'au puits, et il regarde la mousse brune qui flotte dans l'eau, alors que personne n'a rien versé de ce côté. Il compte sur ses doigts : le puits, l'autre puits, et, entre les deux, les cabinets que son père et le vieux Pell avaient creusés ensemble. "Quarante ans qu'on se tient à distance", dit-il. "Et on boit dans le même seau." | He follows you to the well and looks at the brown foam floating on the water, though nobody poured anything in on this side. He counts on his fingers: the well, the other well, and between them the outhouse his father and old Pell dug together. "Forty years we've been keeping our distance," he says. "And we're drinking out of the same bucket."
+Il te suit jusqu'à son puits, puis jusqu'à l'autre. Ce que tu as mis dans l'un flotte dans les deux. Il compte sur ses doigts : le puits, l'autre puits, et, entre les deux, les cabinets que son père et le vieux Pell avaient creusés ensemble. "Quarante ans qu'on se tient à distance", dit-il. "Et on boit dans le même seau." | He follows you to his well, then to the other one. What you put in one of them is floating in both. He counts on his fingers: the well, the other well, and between them the outhouse his father and old Pell dug together. "Forty years we've been keeping our distance," he says. "And we're drinking out of the same bucket."
 - vrai2 {&LOUGUE=1; &PAIXMA:=1; xp 500} Posez ce fusil, Hank. | Put down that rifle, Hank.
 - vrai_non {&LOUGUE=0} Posez ce fusil, Hank. | Put down that rifle, Hank.
 = vrai2
@@ -371,8 +378,8 @@ Elle ne répond plus. | She doesn't answer anymore.
 "Je n'ai pas bougé. Eux non plus. C'est comme ça depuis quarante ans, sauf que d'habitude, personne ne compte les cartouches." | "I haven't moved. Neither have they. It's been like this for forty years, except nobody usually counts the cartridges."
 % "Oui ?" | "Yes?"
 + accueil,retour
-- vrai {&PUIVER=1; &PAIXPE=0} Regardez votre puits. Il est relié à celui des Marsh. | Look in your well. It's connected to the Marshes'.
-- premier {&PAIXMA=1; &PUIVER=1; &TEDGUE=1; &PAIXPE=0} Marsh a posé son fusil. Il a dit : en premier. | Marsh has put his rifle down. He said: first.
+- vrai {&PUIVER>=1; &PAIXPE=0} Regardez votre puits. Il est relié à celui des Marsh. | Look in your well. It's connected to the Marshes'.
+- premier {&PAIXMA=1; &PUIVER>=1; &TEDGUE=1; &PAIXPE=0} Marsh a posé son fusil. Il a dit : en premier. | Marsh has put his rifle down. He said: first.
 - . {} Attendez encore un peu. | Wait a little longer.
 = preuve
 "Leur gosse est malade aussi, il paraît. Moi, je dis qu'ils se sont trompés de puits, la première fois." Elle s'arrête. Elle vient d'entendre ce qu'elle a dit, et ça ne tient pas debout, et elle le sait. | "Their kid's sick too, they say. I say they got the wrong well the first time." She stops. She has just heard what she said, and it doesn't make sense, and she knows it.
@@ -383,6 +390,7 @@ Elle ne répond plus. | She doesn't answer anymore.
 - retour {} Des camions. D'accord. | Trucks. All right.
 = vrai
 Elle plonge le seau, le remonte, sent la mousse. "Du Nuka-Cola", dit-elle. "Je n'en ai pas bu depuis mon mariage." Elle regarde le puits des Marsh, puis les vieux cabinets, au milieu. On voit la phrase arriver. "Oh, bon sang. C'est nous. C'est tout le monde." | She lowers the bucket, pulls it up, sniffs the foam. "Nuka-Cola," she says. "I haven't had any since my wedding." She looks at the Marshes' well, then at the old outhouse in the middle. You can see the sentence coming. "Oh, for heaven's sake. It's us. It's everybody."
+? {&PUIVER=2} Elle plonge le seau, le remonte, frotte la rouille entre deux doigts. "Ca vient de chez lui, ça", dit-elle. Elle regarde le puits des Marsh, puis les vieux cabinets, au milieu. On voit la phrase arriver. "Oh, bon sang. C'est nous. C'est tout le monde." | She lowers the bucket, pulls it up, rubs the rust between two fingers. "That's from his side," she says. She looks at the Marshes' well, then at the old outhouse in the middle. You can see the sentence coming. "Oh, for heaven's sake. It's us. It's everybody."
 - vrai2 {&TEDGUE=1; &PAIXPE:=1; xp 500} Posez le fusil, Ida. | Put the rifle down, Ida.
 - vrai_non {&TEDGUE=0} Posez le fusil, Ida. | Put the rifle down, Ida.
 = vrai2
@@ -446,7 +454,8 @@ Il avale tout d'un coup, et il demande si les camions prennent des médicaments.
 * accueil
 = accueil
 L'eau est noire, et elle sent un peu. Quarante pas plus loin, il y a l'autre puits. | The water is black, and it smells a little. Forty steps away there's the other well.
-? {&PUIVER=1} Une mousse brune tourne doucement au fond. Elle vient de l'autre puits. | Brown foam is slowly turning at the bottom. It came from the other well.
+? {&PUIVER=1} Une mousse brune tourne doucement au fond. C'est la même que dans l'autre puits. | Brown foam is slowly turning at the bottom. It's the same as in the other well.
+? {&PUIVER=2} Un peu de rouille tourne au fond. C'est la même que dans l'autre puits. | A little rust is turning at the bottom. It's the same as in the other well.
 ? {&PUIIND=1} Au fond, l'eau est noire, et elle sent un peu. En tendant l'oreille, on entend quelqu'un tousser dans l'autre maison. | The water at the bottom is black, and it smells a little. If you listen hard, you can hear somebody coughing in the other house.
 - coca {&PUIVER=0; i106>=1; take 106 1; &PUIVER:=1; xp 600} [Vider une bouteille de Nuka-Cola dedans, et aller voir l'autre puits.] | [Pour a bottle of Nuka-Cola in, then go and look at the other well.]
 ~ science/science_non 12 -10 {&PUIVER=0} [Etudier la pente, le niveau de l'eau, et la vieille cabane au milieu.] | [Study the slope, the water level, and the old shed in between.]
@@ -454,7 +463,7 @@ L'eau est noire, et elle sent un peu. Quarante pas plus loin, il y a l'autre pui
 = coca
 Ca mousse, ça siffle, et ça descend. Tu traverses les quarante pas, tu te penches sur l'autre puits, et tu attends. Une bulle brune crève à la surface. Puis dix. C'est la même eau. | It foams, it hisses, it sinks. You walk the forty steps, lean over the other well, and wait. A brown bubble bursts on the surface. Then ten. It's the same water.
 - . {} [Aller chercher les Marsh et les Pell.] | [Go and get the Marshes and the Pells.]
-= science {&PUIVER:=1; xp 600}
+= science {&PUIVER:=2; xp 600}
 Le même niveau, au doigt près. La même odeur. Et, exactement au milieu, un peu plus haut, des cabinets de quarante ans. Tu fais couler un peu de rouille d'un côté : elle ressort de l'autre. | The same level, to within a finger. The same smell. And right in the middle, a little uphill, an outhouse forty years old. You let some rust run down one side: it comes out the other.
 - . {} [Aller chercher les Marsh et les Pell.] | [Go and get the Marshes and the Pells.]
 = science_non
@@ -467,6 +476,7 @@ De l'eau, un trou, et un mal de tête. Il faudrait mettre quelque chose dedans, 
 = accueil
 L'eau est noire, et elle sent un peu. Elle est exactement au même niveau que dans l'autre puits. | The water is black, and it smells a little. It's at exactly the same level as in the other well.
 ? {&PUIVER=1} Une mousse brune tourne doucement au fond. C'est la même eau que chez les Marsh. | Brown foam is slowly turning at the bottom. It's the same water as the Marshes'.
+? {&PUIVER=2} Un peu de rouille tourne au fond. C'est la même eau que chez les Marsh. | A little rust is turning at the bottom. It's the same water as the Marshes'.
 - coca {&PUIVER=0; i106>=1; take 106 1; &PUIVER:=1; xp 600} [Vider une bouteille de Nuka-Cola dedans, et aller voir l'autre puits.] | [Pour a bottle of Nuka-Cola in, then go and look at the other well.]
 - . {} [S'éloigner.] | [Walk away.]
 = coca
@@ -477,7 +487,9 @@ Ca mousse, ça siffle, et ça descend. Quarante pas plus loin, tu te penches sur
 ! Un monsieur en costume, trop propre pour la route. Il regarde ton sac, pas toi. | A gentleman in a suit, too clean for the road. He's looking at your bag, not at you.
 * rien {&DOCBOI!=1}
 * un {&ACHETK=1}
+* deux_neuf {&ACHETK=2; x(get_sfall_global_int("boachdit") == 0)}
 * deux {&ACHETK=2}
+* trois_neuf {x(get_sfall_global_int("boachdit") == 0)}
 * trois
 = rien
 "Je n'ai plus rien à acheter. Bonne journée." | "I have nothing left to buy. Good day."
@@ -502,6 +514,15 @@ Il prend la boîte à deux mains, comme on prend un nouveau-né, et il s'en va t
 - vend {&DOCBOI:=2; take %BOITEB 1; caps 5000} Cinq mille. D'accord. | Five thousand. All right.
 - . {vanish1} Il a dit cinq minutes. | He said five minutes.
 - . {vanish1} Et elle regrette ? | And is she sorry?
+= deux_neuf {docteur achat2}
+"Pardon de vous déranger, je vous cherche depuis une semaine. Vous avez une boîte bleue. Cinq mille dollars. Il ne reviendra pas, vous savez. Il a dit ça à d'autres. Il y a une femme, à Klamath, qui l'a attendu douze ans, avec sa valise." | "Forgive me for bothering you, I've been looking for you all week. You have a blue box. Five thousand dollars. He isn't coming back, you know. He's said it to others. There's a woman in Klamath who waited for him twelve years, with her suitcase packed."
+- vend {&DOCBOI:=2; take %BOITEB 1; caps 5000} Cinq mille. D'accord. | Five thousand. All right.
+- quoi {} Qu'est-ce qu'il y a dedans ? | What's in it?
+- . {vanish1} Il a dit cinq minutes. | He said five minutes.
+= trois_neuf {docteur achat3}
+Il est en costume, il lui manque un bouton, et il a un pistolet. "Je suis désolé. Vraiment. Je vous cherche depuis onze jours, et ceux qui m'ont payé n'aiment pas attendre. Donnez-moi la boîte bleue." | He's in a suit with a button missing, and he has a gun. "I'm sorry. I truly am. I've been looking for you for eleven days, and the people who paid me don't like waiting. Give me the blue box."
+- trois {} Quelle boîte ? | What box?
+- vend {&DOCBOI:=2; take %BOITEB 1} [Lui donner la boîte.] | [Give him the box.]
 = trois {docteur achat3}
 Il n'est plus très propre. Il a perdu un bouton, et il a un pistolet. "Je suis désolé. Vraiment. Ceux qui m'ont payé n'aiment pas attendre, eux non plus. Donnez-moi la boîte." | He isn't so clean anymore. He's lost a button, and he has a gun. "I'm sorry. I truly am. The people who paid me don't like waiting either. Give me the box."
 - vend {&DOCBOI:=2; take %BOITEB 1} [Lui donner la boîte.] | [Give him the box.]
@@ -631,7 +652,7 @@ Le scellé tient. "Merci d'avoir essayé", dit-elle. "Vous avez les mains chaude
 Les rivets sont de travers, et rouillés. | The rivets are crooked, and rusted through.
 ~ ciel/ciel_non 13 -10 {} [Les faire sauter, un par un.] | [Pop them out, one by one.]
 - ciel {x(get_critter_stat(dude_obj, 0) >= 7)} [Les arracher à la main.] | [Tear them out by hand.]
-- ciel {x(obj_is_carrying_obj_pid(dude_obj, 84) > 0 or obj_is_carrying_obj_pid(dude_obj, 75) > 0)} [Se servir du pied-de-biche ou des outils.] | [Use the crowbar or the tools.]
+- ciel {x(obj_is_carrying_obj_pid(dude_obj, 20) > 0 or obj_is_carrying_obj_pid(dude_obj, 75) > 0)} [Se servir du pied-de-biche ou des outils.] | [Use the crowbar or the tools.]
 - retour {} Pas tout de suite. | Not just yet.
 = ciel_non
 Un rivet cède, l'autre te mord les doigts. "Prenez votre temps", dit-elle. "J'ai l'habitude." | One rivet gives; the other one bites your fingers. "Take your time," she says. "I am used to it."

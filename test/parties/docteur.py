@@ -29,7 +29,7 @@ def nuit():
         if m and (int(m[-1])>=2030 or int(m[-1])<400): return True
         cmd('hours 1',wait=.4)
 new(); cmd('give 41 9000','stat 5 9','setg 0 900','stat 6 10'); [cmd(f'sk {k} 200') for k in (7,8,10,12,13,14)]; cmd('give 106 2','give 49 2')
-cmd('sets bocabvue 1','days 2'); go(EG,110,92,0); time.sleep(1); cmd('sets bodocque 1'); go(EG,110,92,0); time.sleep(2); shot(N+'eglise')
+cmd('sets bocabvue 1','days 2'); go(EG,110,92,0); time.sleep(1); check(who('noeud papillon') is None,'il n\'est pas a l\'eglise'); XH=number('rencdoc'); go(XH,94,107,0); time.sleep(4); OPEN[0]='[REPLY]' in log(); shot(N+'rencontre')
 if not OPEN[0]: parle('noeud papillon')
 P('dans mon sac'); P('gecko pan'); P('Noté'); P('Posez la premi'); shot(N+'part'); leave(); sfall('bodocque',2); time.sleep(4); shot(N+'court')
 # 1. les colonnes

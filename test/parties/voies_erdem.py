@@ -31,7 +31,7 @@ cmd('sets boerdmen 1')
 for k,rep,holm in ((1,'mettre entre',None),(3,'pour qu',None)):
     print('=== issue',k); cmd('sets boamierd 3','sets boerdhol 0'); go(num('depot3'),100,125,0); go(num('depot1'),94,80,0); time.sleep(2); meet('Holm',0); shot('ve%d_a'%k); dit(rep); time.sleep(1); shot('ve%d_b'%k); bye(); sv('boerdhol',k)
     meet('Holm',0); shot('ve%d_c'%k); print('   Holm apres :',opts()); bye()
-    cmd('days 2',wait=2); mate(E); dit('sèche'); shot('ve%d_d'%k); dit('dans le coin'); dit("à la hauteur"); bye(); sv('boamierd',5)
+    cmd('days 2','sets boerdacc 1','sets boerdkeb 1',wait=2); mate(E); dit('Et cette peau'); shot('ve%d_d'%k); dit('dans le coin'); dit("à la hauteur"); bye(); sv('boamierd',5)
 print('=== le refus'); cmd('days 2',wait=2); mate(E); dit('Vous me regardez'); dit('Gardez le dessin'); shot('ve_non'); bye(); sv('boromerd',9); sv('boamour_',0); mate(E); check('Vous me regardez' not in opts(),'il ne redemande pas'); bye()
 print('=== une joueuse'); cmd('sets boromerd 0','stat 34 1','days 2',wait=2); mate(E); check('Vous me regardez' not in opts(),'pas de romance avec une joueuse'); bye()
 print('ECHECS',FAIL)

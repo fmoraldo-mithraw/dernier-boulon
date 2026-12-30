@@ -48,7 +48,7 @@ Un torchon ? Et la botte, elle était cirée ? Il n'attend pas la réponse. "Dan
 - trouve {} Vos morts sont chez Bertille, en brochettes. | Your dead are at Bertille's. On a stick.
 - . {} N'allez pas manger là-bas aujourd'hui. | Don't go eating there today.
 = trouve {$IGUA:=3; caps 150; xp 380; karma 10; rep RI 15}
-Il s'assied au bord d'un trou. "Mais j'y mange tous les midis... Quand Raymond était encore en vie, il me disait toujours : Anselme, un jour, tu finiras par me digérer." Il compte tes cent cinquante dollars, puis il les recompte, pour gagner du temps. "C'est vrai que je l'avais trouvé un peu sec." | He sits down on the edge of a hole. "But I eat there every noon... When Raymond was still alive, he always told me: Anselme, some day you'll end up digesting me." He counts out your hundred and fifty dollars, then counts them again, to buy time. "It's true I'd found him a little dry."
+Il s'appuie sur sa pelle, au bord d'un trou. "Mais j'y mange tous les midis... Quand Raymond était encore en vie, il me disait toujours : Anselme, un jour, tu finiras par me digérer." Il compte tes cent cinquante dollars, puis il les recompte, pour gagner du temps. "C'est vrai que je l'avais trouvé un peu sec." | He leans on his shovel, at the edge of a hole. "But I eat there every noon... When Raymond was still alive, he always told me: Anselme, some day you'll end up digesting me." He counts out your hundred and fifty dollars, then counts them again, to buy time. "It's true I'd found him a little dry."
 - retour {iq 0} Toutes mes condoléances. | My condolences.
 - trouve2 {} Vous comptez faire quoi, maintenant ? | What are you going to do now?
 - . {} Prenez une tisane. Et rien de solide. | Have some herb tea. Nothing solid.
@@ -299,7 +299,7 @@ Il veut rajuster sa cravate, et elle lui reste dans la main. "Et ils sont combie
 - . {} J'irai voir si elle y est encore, cette plante. | I'll go see if it's still there, that plant.
 - retour {} Vous pouvez être fier de votre produit. | You can be proud of your product.
 = ouvert {once 6 230; &OUVDIT:=1}
-A n'importe qui ? Même sans RECU ? Il s'assoit, sa serviette sur les genoux. "Mais alors, qu'est-ce que j'ai vendu, moi, pendant deux ans ?" | To anybody? Even without a RECEIPT? He sits down, his briefcase on his knees. "But then, what was it I was selling, for two whole years?"
+A n'importe qui ? Même sans RECU ? Il serre sa serviette contre lui. "Mais alors, qu'est-ce que j'ai vendu, moi, pendant deux ans ?" | To anybody? Even without a RECEIPT? He hugs his briefcase to his chest. "But then, what was it I was selling, for two whole years?"
 - retour {iq 0} Une très belle porte. | A very beautiful door.
 - retour {iq 0} Allez voir l'intérieur. Vous l'avez bien mérité. | Go and see the inside. You've earned it.
 = treize
@@ -326,7 +326,11 @@ Sa main se met à trembler, et il doit la remettre en place. "Vivants ? Tous ? E
 = contrat {&CLAUSE:=1}
 Il sort une brochure et il souffle dessus. Au dos, en très petit, il y a un article 9 : "Si la porte ne s'ouvre pas, le représentant tiendra compagnie au client, chez lui, jusqu'au règlement du dossier." Blaise devient presque blanc, et la rue avec lui. "Je l'avais écrit pour rire. Personne ne lit le dos." | He takes out a brochure and blows on it. On the back, in very small print, there's an article 9: "Should the door fail to open, the representative shall keep the customer company, at home, until the case is settled." Blaise turns almost white, and so does the street. "I wrote it as a joke. Nobody reads the back."
 - . {} Moi, je viens de le lire. | I just did.
-- retour {iq 0} C'est votre signature, en bas ? | Is that your signature at the bottom?
+- contrat2 {} C'est votre signature, en bas ? | Is that your signature at the bottom?
+= contrat2
+"C'est la mienne, oui. Elle était plus belle, à l'époque : j'avais encore tous mes doigts." Il replie la brochure avec soin. "Neuf cents contrats, et j'ai signé neuf cents fois. Je n'ai jamais relu une seule fois ce que je promettais." | "It's mine, yes. It was prettier back then: I still had all my fingers." He folds the brochure up carefully. "Nine hundred contracts, and I signed nine hundred times. I never once reread what I was promising."
+- retour {iq 0} Maintenant, vous l'avez relu. | Well, now you have.
+- . {iq 0} Gardez cette brochure sous la main. | Keep that brochure handy.
 = pret {$GOUL:=5; xp 530; karma 10; rep NC 10; vanish1}
 "Ils ont dit oui ?" Il se recoiffe, il prend sa serviette, et il éteint la lampe de sa petite pièce. Dans le noir, on voit très bien qu'il sourit. "Un bon vendeur assure toujours le suivi." | "They said yes?" He fixes his hair, picks up his briefcase, and turns off the lamp in his little room. In the dark, you can see very clearly that he's smiling. "A good salesman always follows up."
 ? {&SINIST=4} "J'y vais pour écouter ? Seulement écouter ?" Il range ses brochures dans un tiroir, toutes, et il garde un crayon. "En deux ans, je n'ai jamais laissé un client finir sa phrase. Je crois que je suis en retard." | "I'm going there to listen? Only to listen?" He puts his brochures away in a drawer, all of them, and keeps a pencil. "In two years I never let a customer finish a sentence. I think I'm running late."
@@ -361,7 +365,7 @@ Lui ? Oui, il l'avait payée de sa poche, plein tarif, alors que nous avions dro
 Le 25, oui, le jour même où je l'ai reçu. J'ai mis : "Madame, nous n'avons pas trouvé ce client, mais soyez sûre qu'il est satisfait." C'est la seule fois de ma carrière où j'ai menti par écrit. | On the 25th, yes, the very day I got it. I put: "Madam, we have not located this customer, but rest assured that he is satisfied." It's the only time in my career that I lied in writing.
 - retour {iq 0} Moi, je sais où il habite. | Me, I know where he lives.
 = k_lampe
-"Des forains !" Il se redresse, et un peu de lui reste sur la chaise. "Il y a donc un public ? J'ai vendu neuf cents places dans ma vie, et jamais une seule devant un public. Qu'est-ce qu'ils cherchent, exactement ? Un vendeur ?" | "Fairground people!" He sits up straight, and a little of him stays on the chair. "So there's an audience? I've sold nine hundred places in my life, and never a single one in front of an audience. What are they looking for, exactly? A salesman?"
+"Des forains !" Il se redresse, et un peu de lui reste contre le mur. "Il y a donc un public ? J'ai vendu neuf cents places dans ma vie, et jamais une seule devant un public. Qu'est-ce qu'ils cherchent, exactement ? Un vendeur ?" | "Fairground people!" He stands up straight, and a little of him stays on the wall. "So there's an audience? I've sold nine hundred places in my life, and never a single one in front of an audience. What are they looking for, exactly? A salesman?"
 ~ k_vedette/k_vedette_non 14 -10 {} Une vedette. Vous serez au-dessus de tout le monde, tous les soirs. | A star. You'll be above everybody else, every night.
 - k_vedette {c>=100; caps -100} Une vedette. Voilà cent dollars d'avance. | A star. Here's a hundred dollars in advance.
 ~ k_sac/k_sac_non 8 -20 {} [Lui passer un sac sur la tête, par derrière.] | [Slip a sack over his head, from behind.]
@@ -371,7 +375,7 @@ Le 25, oui, le jour même où je l'ai reçu. J'ai mis : "Madame, nous n'avons pa
 "Au-dessus de tout le monde", répète-t-il. Il met sa cravate, il prend ses brochures, et il demande à quelle heure on commence. Sur le seuil, il se retourne vers sa petite pièce. "Je laisse la lumière allumée ?" Puis il comprend, et il rit tout seul de sa plaisanterie. | "Above everybody else," he repeats. He puts on his tie, picks up his brochures, and asks what time it starts. On the doorstep he turns back toward his little room. "Should I leave the light on?" Then he gets it, and laughs at his own joke, all by himself.
 - . {iq 0; vanish1} C'est au sud-ouest de Providence. On vous attend. | It's southwest of Providence. They're expecting you.
 = k_vedette_non
-"Au-dessus ?" Il sort un petit carnet. "Au-dessus comment ? Il y a une assurance ? Un escalier ?" Il a vendu des abris pendant vingt ans, et il sait reconnaître une phrase qui cache quelque chose. "Revenez demain avec un contrat, je le lirai." | "Above?" He takes out a little notebook. "Above how? Is there a guarantee? A staircase?" He sold shelters for twenty years, and he knows a sentence that's hiding something when he hears one. "Come back tomorrow with a contract, and I'll read it."
+"Au-dessus ?" Il sort un petit carnet. "Au-dessus comment ? Il y a une assurance ? Un escalier ?" Il a vendu des abris pendant deux ans, et il sait reconnaître une phrase qui cache quelque chose. "Revenez demain avec un contrat, je le lirai." | "Above?" He takes out a little notebook. "Above how? Is there a guarantee? A staircase?" He sold shelters for two years, and he knows a sentence that's hiding something when he hears one. "Come back tomorrow with a contract, and I'll read it."
 - k_lampe {iq 0} Je vais voir ce que je peux faire. | I'll see what I can do.
 = k_sac {&KBLAIS:=2; $GOUL:=3; xp 380; karma -80; rep NC -15}
 Le sac s'allume de l'intérieur, comme un abat-jour. "Est-ce que c'est la visite surprise ?" demande la voix, très intéressée. Il ne se débat pas. Pendant tout le chemin, il te décrit la ventilation. | The sack lights up from the inside, like a lampshade. "Is this the surprise tour?" asks the voice, very interested. He doesn't struggle. All the way there, he describes the ventilation to you.

@@ -7,14 +7,14 @@ def q(num,titre,qui,etapes,issues,note=''): EN[-1]['q'].append(dict(num=num,titr
 
 page('dernier-boulon','Last Bolt and the Rivets','Last Bolt is south of the Den, and shows on the world map from the start. The Rivets are its lower district: you walk there, through the bottom of the map.')
 q('680','The rats in the cellar','Basile, the mayor',[
- 'Talk to Basile: “Need a hand?”, then “All right, I\'ll take care of it.”',
+ 'Talk to Basile: “Can I help you with anything?”, then “All right, I\'ll take care of it.”',
  'Take the ladder down, in the middle of the factory. Kill **every** rat in the cellar, then those in the tunnels right below. A very big rat waits at the far end: bring stimpaks.',
- 'Go back to Basile: “I cleaned out the cellar. There isn\'t a rat left alive.”'],
+ 'Go back to Basile: “I cleaned out the cellar and the tunnels. There isn\'t a rat left alive.”'],
  [('Rats dead','$100, 150 XP, karma +10')],'You can also kill the rats first and ask for the money afterward.')
 q('681','Firmin\'s son','Firmin, the merchant',[
  'Talk to Firmin: “You keep looking over at the door. Is something wrong?”, then “I\'ll go find him.”',
  'Léo is in the tunnels, under the factory cellar. If the rats are gone, tell him: “The rats are all gone. You can go home.” With 7 Charisma or 50% Sneak, you can walk him out past the rats.',
- 'Go back to the store: “Is Léo back?”'],
+ 'Go back to the store: “So, did Léo get home all right?”'],
  [('Léo gets home','a jacket, two stimpaks, 150 XP, and better prices at Firmin\'s'),('Léo dies','quest failed: Firmin throws you out')])
 q('682','The generator','Odile, at the factory',[
  'Ask Odile for work: “What kind of work?”',
@@ -23,7 +23,7 @@ q('682','The generator','Odile, at the factory',[
  'Go back to Odile: “The generator\'s running again.”'],
  [('Generator fixed','$150, a knife, 190 XP')])
 q('683','The stolen parts','Odile, at the factory',[
- 'After the generator, ask Odile: “Is something else wrong?”',
+ 'After the generator, ask Odile: “Is there something else wrong at the factory?”',
  'Search the crate at Nino\'s place. It is padlocked: his grandmother has the key, or else Lockpick or a crowbar.',
  'Talk to Nino: “I found the crate at your place. With the factory\'s stamp on it.” He steals to treat his grandmother. Give him a stimpak or two healing powders, and he puts everything back.',
  'See Odile: “I know who\'s been helping himself to your stock.”'],
@@ -433,7 +433,7 @@ q('372','Blandine\'s Doctor','Blandine (becomes a companion)',[
  'She is waiting for the Doctor, with her shoes on.',
  'You need **more than 120% in Doctor or Science**. Examine her, or answer her questions.'],[('She recognizes you','600 XP, karma +5'),('She leaves with you','380 XP')],'She is good at science and energy weapons, and carries a plasma pistol.')
 q('docteur','Six questions','A man in a bow tie',[
- 'Take a close look at the blue box, then come back another day with at least 400 karma. He isn\'t always there: the more Luck you have, the more likely you are to meet him. He\'s hungry, and he\'s picky: “I\'ve also got breaded gecko. In fingers.”, then “Ask the first question.”',
+ 'Walk right past the blue box in Church-City, then travel, with at least 750 karma. This is a **special encounter on the world map**: one roll for each day on the road, and the more Luck you have, the more likely you are to meet him. If you leave without answering, you\'ll run into him some other day. He\'s hungry, and he\'s picky: “I\'ve also got breaded gecko. In fingers.”, then “Ask the first question.”',
  '**The Columns, at night.** Take the key from the altar and bring it back. The angels move as soon as you turn your back: face them, walk backward, or stand so that two of them look at each other. In daytime nothing happens.',
  '**The Swing.** Five questions. Tell the truth, even when it\'s ugly. If he closes his notebook, come back the next day.',
  '**The Weather Station.** Somebody is there, and you forget it the moment you turn around. Read your own notes, take the tape recorder from the locker and make it talk: “I want you to leave.” Then play the tape at the console, and “[Turn around.]”',
@@ -540,17 +540,25 @@ q('erdem','Erdem\'s hide','Erdem, at the Khan camp (becomes a companion)',[
  'Once he follows you, ask about his fingers or the hides he used to paint, then: “You only paint what you\'ve seen. Have you always followed the rule?”',
  'The hide is with Temur, in the cave under the Spring. Once Temur is dealt with: “[Look for the hide with him.]”',
  'Ask Doctor Abbott: “I need the names of the people who drank.” Speech, three stimpaks, or a lie.',
- 'Anton Holm is waiting outside the hospital: talk to him while Erdem is following you. What you do then shows in the painting. Give him a day, then ask: “Is it dry?”'],
- [('He follows you','500 XP, karma +10; a marksman who hunts once a day'),('The hide is painted','900 XP, karma +10, a suit of Khan armor')],
+ 'Anton Holm is waiting outside the hospital: talk to him while Erdem is following you. What you do then shows in the painting. Give him a day, then ask: “Is it dry?”, and “And now, where do we hang it?”',
+ '**At the Khan camp, the confrontation.** “[Hang the hide with him.]” His old master turns up with three Khans, and wants it turned over. Erdem can answer him by himself, unless you shielded him in front of Holm. Otherwise: Speech, hand over the hide, or fight.'],
+ [('He follows you','500 XP, karma +10; a marksman who hunts once a day'),('The master tightens the cord','900 XP, karma +10'),('The hide is hung','900 XP, karma +10, a suit of Khan armor')],
  'A romance is possible afterwards if you play a man. No line in the Pip-Boy.')
 q('gil','Gizmo\'s ledger','Gil Moretti, on the square in Junktown (becomes a companion)',[
  'He signs in at the sheriff\'s every morning: “What is it you sign in the morning?”, then “Why don\'t you leave?”',
  'Go and see the sheriff: “Gil Moretti signs your ledger every morning.” One of his cases solved is enough. Otherwise, $400 bail, Speech, or the page torn out (Steal).',
  'Once he follows you: “You were looking at that palace as if you\'d lost something there.” Then, in the collector under the Station: “[Look for the wall with him.]” The strongbox is trapped: Traps, Lockpick, or Perception 8.',
  'Choose what to do with the ledger: “We burn it.”, or show it, with Gil, to Rose Darkwater, the sheriff or the mayor.',
- 'A day later: “You haven\'t said a word since the ledger.”'],
- [('He follows you','a .44 Magnum, and a few dollars won at dice every day'),('Rose pays','$500, 500 XP, karma +5'),('The sheriff copies it','600 XP, karma +10'),('The mayor buys it','$1000, 300 XP, karma -5'),('The end','900 XP, karma +10')],
+ 'A day later: “You haven\'t said a word since the ledger.”, then “You didn\'t read all of it out loud that day.” There was a contract left.',
+ '**At the Ford, the confrontation.** Go there with him. Kenji and Sons have been waiting for their money for eighty years, and they intend to do the job. If Rose has paid, or if the sheriff has copied the ledger, tell them so. Otherwise: $4000, Barter, Speech, or guns. First ask how much, and what happens afterward.'],
+ [('He follows you','a .44 Magnum, and a few dollars won at dice every day'),('Rose pays','$500, 500 XP, karma +5'),('The sheriff copies it','600 XP, karma +10'),('The mayor buys it','$1000, 300 XP, karma -5'),('The house of Kenji leaves','900 to 1200 XP'),('The end','900 XP, karma +10')],
  'A romance is possible afterwards if you play a woman. No line in the Pip-Boy.')
+q('danvers','The color of their eyes','Danvers, at the barracks in Junktown, once it\'s all over',[
+ 'He\'s handing in his armor on Saturday, and has one visit left to make: “I\'ll take you there.” Ask him first: “What will you tell them?”',
+ '**The cave under the Spring.** The names are missing. The photograph is still in Temur\'s chest: “[Take the photograph, for Danvers.]”',
+ '**At the Spring, the confrontation.** Tell Sarnai: “I\'ve brought somebody. He was here, the morning of the seven.” A mother steps forward with her rifle.'],
+ [('“[Give Danvers the photograph.]”','1500 XP, karma +20, and he stays at the Spring'),('A bucket, like Temur, if Temur is carrying water','1000 XP, karma +10'),('Speech','900 XP, karma +5'),('Step aside','600 XP')],
+ 'Only if Sarnai and her people are still at the Spring. No line in the Pip-Boy.')
 q('ezra','Any ammunition you like','Ezra Pell, in Rose Darkwater\'s store',[
  'At his bench he makes twenty-five kinds of ammunition, from BBs to microfusion cells. “I\'ll take five boxes at a time.” to go faster.'],
  [('One box','half as much again as its normal price')])

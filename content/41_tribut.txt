@@ -13,8 +13,8 @@
 = accueil {met}
 "QUELLE CHANCE NOUS AVONS D'ETRE PROTEGES !" Puis il ajoute, sans bouger les lèvres : "Bienvenue au Tribut. La Confrérie habite en dessous, et elle nous défend. En trente ans, ses tourelles ont tiré une fois, sur notre âne. En échange, on lui doit une brahmine par mois, dix geckos, et le sourire. Le sourire, c'est le plus dur. Ca donne des crampes." | "HOW LUCKY WE ARE TO BE PROTECTED!" Then he adds, without moving his lips: "Welcome to Tribute. The Brotherhood lives underneath, and it defends us. In thirty years its turrets have fired once, at our donkey. In return we owe them a brahmin a month, ten geckos, and the smile. The smile's the hardest part. It gives you cramps."
 = attaque {embuscade}
-Il est accroupi derrière une caisse, et il ne crie pas le moindre compliment. "Il y en a encore ! Ceux qui vous ont suivi<^e> sont toujours dans le village. Débarrassez-nous d'eux, je vous en prie, et revenez me voir après. Je ne bougerai pas d'ici." | He's crouching behind a crate, and he isn't shouting any compliments. "There are more of them! The ones who followed you are still in the village. Get rid of them, please, and come see me after. I won't move from here."
-? {&EMBUS>=4} Il est accroupi derrière une caisse, les mains sur la tête. "Je n'entends plus rien. C'est fini ? Vous êtes sûr<^e> que c'est fini ?" | He's crouching behind a crate, his hands on his head. "I can't hear anything. Is it over? Are you sure it's over?"
+Il s'est caché derrière une caisse, et il ne crie pas le moindre compliment. "Il y en a encore ! Ceux qui vous ont suivi<^e> sont toujours dans le village. Débarrassez-nous d'eux, je vous en prie, et revenez me voir après. Je ne bougerai pas d'ici." | He's hiding behind a crate, and he isn't shouting any compliments. "There are more of them! The ones who followed you are still in the village. Get rid of them, please, and come see me after. I won't move from here."
+? {&EMBUS>=4} Il s'est caché derrière une caisse, les mains sur la tête. "Je n'entends plus rien. C'est fini ? Vous êtes sûr<^e> que c'est fini ?" | He's hiding behind a crate, his hands on his head. "I can't hear anything. Is it over? Are you sure it's over?"
 - fait_ok {&RELAIS=2; &EMBUS>=4} C'est fini. Ceux qui m'avaient suivi<^e> ne se relèveront pas. | It's over. The ones who followed me won't be getting up.
 - . {} Restez à l'abri. J'y vais. | Stay down. I'm going.
 = retour {embuscade}
@@ -122,7 +122,7 @@ Il tapote le flanc de la bête, et la bête tousse. "Pas tant que le frère Lamb
 "D'abord on a entendu des chaises. Puis plus rien. Depuis, une voix compte, en bas, toute seule : une, deux, une, deux." Il ne sourit plus du tout. "Il en reste, vous comprenez ? Et ceux qui restent, ce sont ceux qui ne nous ont jamais rien demandé, parce qu'ils mangeaient dans des boîtes." | "First we heard chairs. Then nothing. Ever since, there's been a voice counting, down there, all alone: one, two, one, two." He's not smiling at all anymore. "There are some left, you understand? And the ones left are the ones who never asked us for anything, because they ate out of cans."
 - . {iq 0} Gardez les enfants loin de la porte. | Keep the children away from the door.
 @ BOLEONA | Léonard, à la pompe | Léonard, at the pump | Pas la pompe ! Elle est déjà cassée ! | Not the pump! It's already broken! | town | Léonard | Léonard
-! Un homme à genoux devant une pompe. Il lui parle doucement, et elle ne lui répond pas. | A man on his knees in front of a pump. He talks to it gently. It doesn't answer.
+! Un homme debout devant une pompe. Il lui parle doucement, et elle ne lui répond pas. | A man standing in front of a pump. He talks to it gently. It doesn't answer.
 * mort {x(global_var(694) == 5)}
 * fini {&PUITS>=2}
 * retour {met}
@@ -154,7 +154,7 @@ Une scribe qui donne quelque chose ? Je n'ai jamais vu ça. Mais je veux bien y 
 Le joint est tout neuf, et il a gardé son étiquette : "Pièce 0077. Ne pas utiliser." Léonard lit l'étiquette, puis il pose le joint. L'eau monte, tout de suite claire. "Dites-lui merci", dit-il. "Dites-lui aussi que j'ai fait le contraire de ce qui était écrit. Je pense que ça ne la fâchera pas." | The gasket is brand new, and it still has its label: "Item 0077. Do not use." Léonard reads the label, then fits the gasket. The water comes up, clear right away. "Tell her thank you," he says. "Tell her I did the opposite of what it said, too. I don't think she'll mind."
 - retour {iq 0} Je crois même que ça lui fera plaisir. | I think she'll be glad, actually.
 = fini
-Elle marche. Je n'ai plus de raison de venir, mais je viens quand même tous les matins. J'ai pris l'habitude de m'asseoir ici. On voit bien la porte du bunker. | It works. I don't have a reason to come anymore, but I still come every morning. I've gotten used to sitting here. You get a good view of the bunker door.
+Elle marche. Je n'ai plus de raison de venir, mais je viens quand même tous les matins. J'ai pris l'habitude d'être ici. On voit bien la porte du bunker. | It works. I don't have a reason to come anymore, but I still come every morning. I've gotten used to being here. You get a good view of the bunker door.
 ? {&PUITS=3; &JOINT=2} Elle marche. J'ai gardé l'étiquette que Colas avait mise sur le joint. Il a écrit : "Bien serrer." C'est ce que je lui disais, quand il était petit et qu'il m'aidait. | It works. I kept the label Colas had put on the gasket. He'd written: "Tighten well." That's what I used to tell him, when he was little and he helped me.
 ? {&PUITS=3} Elle marche. J'ai gardé l'étiquette du joint, parce qu'elle est écrite à la main. Mon garçon travaille en bas. Je me dis que c'est peut-être son écriture. Je ne sais pas à quoi elle ressemble, maintenant. | It works. I kept the label off the gasket, because it's handwritten. My boy works down there. I tell myself it might be his writing. I don't know what it looks like, these days.
 - recrue {&DESVU=1; &DESERT=1; $RECR=2} Il y a un jeune homme du bunker, chez vous. | There's a young man from the bunker in your house.
@@ -176,7 +176,7 @@ On dit qu'ils ont tous mangé de la même bête, en bas. Mon fils y était. Il s
 - . {} [Ne rien répondre.] | [Say nothing.]
 - . {} Je suis désolé<^e>, Léonard. | I'm sorry, Léonard.
 = joint_colas
-Il le tourne longtemps entre ses doigts. Il y a une étiquette, écrite à la main, qu'il lit tout seul. Puis il pose le joint, et l'eau monte du premier coup. Les petits arrivent en courant, avec tout ce qui a un fond. Lui, il reste assis par terre, l'étiquette serrée dans la main. | He turns it over in his fingers for a long time. There's a label, written by hand, that he reads to himself. Then he fits the gasket, and the water comes up on the first stroke. The little ones come running, with everything that has a bottom to it. He stays sitting on the ground, the label tight in his hand.
+Il le tourne longtemps entre ses doigts. Il y a une étiquette, écrite à la main, qu'il lit tout seul. Puis il pose le joint, et l'eau monte du premier coup. Les petits arrivent en courant, avec tout ce qui a un fond. Lui, il ne bouge pas, l'étiquette serrée dans la main. | He turns it over in his fingers for a long time. There's a label, written by hand, that he reads to himself. Then he fits the gasket, and the water comes up on the first stroke. The little ones come running, with everything that has a bottom to it. He doesn't move, the label tight in his hand.
 - . {} [Le laisser tranquille.] | [Leave him be.]
 = fils_vu
 Il me dépassait déjà d'une tête, quand ils l'ont emmené. Il se tait un moment. "Vous lui avez parlé ? Alors vous connaissez sa voix. Moi, je n'arrive plus à me la rappeler. Dites-lui que je suis là, le matin. Ca suffira." | He was already a head taller than me when they took him. He goes quiet for a while. "You talked to him? Then you know his voice. I can't remember it anymore. Tell him I'm here, in the mornings. That'll do."
@@ -217,10 +217,10 @@ Je vous ai noté<^e> au crayon, dans mon carnet. Ca veut dire que je peux encore
 - otage {&RANCON=1; &COLONN!=3} Vous gardez un jeune homme, Rémi. | You're holding a young man, Rémi.
 - orphelin {&RANCON=1; &COLONN=3} Le père de Rémi est mort. Qui paie, maintenant ? | Rémi's father is dead. Who pays now?
 - ecritures {} Où est-ce que vous avez appris à tenir des comptes ? | Where did you learn to keep books?
-- dette {x(global_var($PROG) < 12 or global_var($PROG) == 13 or global_var($PROG) == 17 or global_var($PROG) == 18); $PRUD=2; &RELAIS=1} Les Imprévus ont 900 $ d'impayés. Vous rachetez les dettes ? | The Contingencies are owed nine hundred dollars. Do you buy debts?
+- dette {x(global_var($PROG) < 12 or global_var($PROG) == 13 or global_var($PROG) == 17 or global_var($PROG) == 18); $PRUD=2; &RELAIS=1; &RASPEA<1} Les Imprévus ont 900 $ d'impayés. Vous rachetez les dettes ? | The Contingencies are owed nine hundred dollars. Do you buy debts?
 - combat {&DEMREL=1} C'est le Tribut qui m'envoie. C'était votre dernière caravane. | It's Tribute that sent me. That was your last caravan.
 - combat {&DEMREL=0} Vous avez pillé votre dernière caravane. | You've robbed your last caravan.
-~ peage/peage_non 15 0 {$PRUD>=1; &RELAIS=1} Au nord, des pillards tiennent un péage, et donnent des reçus. | Up north some raiders run a tollhouse, and they hand out receipts.
+~ peage/peage_non 15 0 {$PRUD>=1; &RELAIS=1; &RASPEA<1} Au nord, des pillards tiennent un péage, et donnent des reçus. | Up north some raiders run a tollhouse, and they hand out receipts.
 - bunker {&RELAIS=1; &PREUVE=0} Et le bunker où vont ces caisses, vous y avez pensé ? | And the bunker those crates are going to, have you thought about it?
 - bunker2 {&RELAIS=1; &PREUVE=1} Reparlons de votre idée, pour le bunker. | About that idea of yours, for the bunker.
 - pour {&RELAIS=1; &PREUVE=2; &CHUTE!=9} Reparlons du bunker. Vous vouliez savoir pour qui vous travaillez. | About the bunker. You wanted to know who you'd be working for.

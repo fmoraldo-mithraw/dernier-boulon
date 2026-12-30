@@ -324,7 +324,7 @@ def world(st):
     if st.get('$DOSE',0)==1 and random.random()<.1 and st.get('i%FIOLE',0): st['$DOSE']=2; st['$EAU']=1; st['i%FIOLE']-=1
     if st.get('$DOSE',0)==1 and random.random()<.05: st['$SFCAPTEU']=1              # le capteur bricole au puits
     if st.get('$SFPRISES',0)==2: st['$SFPRISES']=3; states['SFPRISES'].add(3)
-    for k in('CAMPBA','STATKH','SABOTE','CARRBA','TEMUBA','CONVOI'):
+    for k in('CAMPBA','STATKH','SABOTE','CARRBA','TEMUBA','CONVOI','ERDKEB','GILKEB','DANKEB'):
         if st.get('$SF'+k,0)==2: st['$SF'+k]=3; states['SF'+k].add(3)      # la bande est battue
     if st.get('$SFTEMUBA',0)==3 and not st.get('$SFTEMFIN',0): st['$SFTEMFIN']=1; states['SFTEMFIN'].add(1)      # il est mort
     if st.get('$SFSTATKH',0) in(1,3) and st.get('$SFSOIF',0)==0: st.update({'$SFSOIF':1,'$SFEAUDEP':2})      # le dernier fut est verse : la carte de la Station le dit

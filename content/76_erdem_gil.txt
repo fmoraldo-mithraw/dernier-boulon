@@ -91,7 +91,7 @@ Il plisse les yeux, et il mesure quelque chose avec son pouce. "Beaucoup de brun
 ? {x(cur_map_index == $M_CK)} Il ramasse un bout de chaîne, il le pèse, et il le jette derrière une tente. "Je pensais qu'elle était plus lourde." | He picks up a length of chain, weighs it in his hand, and throws it behind a tent. "I thought it was heavier."
 ? {x(cur_map_index == $M_GR or cur_map_index == $M_SO)} "On nous a dit que Temur vivait comme nous. Il avait de l'eau à deux pas de son lit. Il aurait pu le mentionner." | "They told us Temur lived the way we did. He had water two steps from his bed. He might have mentioned it."
 ? {x(cur_map_index == $M_VT or cur_map_index == $M_N4)} "Toutes les lampes marchent. Je n'avais jamais vu mes couleurs la nuit. Le rouge est trop fort. Il faudra que je refasse tout." | "All the lamps work. I'd never seen my colors at night. The red's too strong. I'll have to do everything over."
-? {x(cur_map_index == $M_K1 or cur_map_index == $M_K2 or cur_map_index == $M_K3 or cur_map_index == $M_K4)} "J'en connais trois, là-dedans. L'un d'eux m'a appris à tendre les peaux. Si vous le voyez, il boite. Laissez-le moi, ou laissez-le partir." | "I know three of them in there. One of them taught me how to stretch a hide. You'll know him if you see him, he limps. Leave him to me, or let him go."
+? {x(cur_map_index == $M_K1 or cur_map_index == $M_K2 or cur_map_index == $M_K3 or cur_map_index == $M_K4)} "J'en connais trois, là-dedans. Celui qui m'a appris à tendre les peaux n'y est pas : il boite, et il n'a jamais aimé Togoril. Les autres, ne me dites pas leurs noms." | "I know three of them in there. The one who taught me how to stretch a hide isn't with them: he limps, and he never liked Togoril. As for the others, don't tell me their names."
 - suit {iq 0} Je vois. | I see.
 = parle
 "Volontiers. Tant qu'on parle, je n'ai pas à finir le ciel." | "Gladly. As long as we're talking, I don't have to finish the sky."
@@ -124,9 +124,11 @@ Il plisse les yeux, et il mesure quelque chose avec son pouce. "Beaucoup de brun
 - parle2 {iq 0} Tant mieux. | Good.
 + suit
 - ami {&AMIERD=0; &ERDPEI=1; &ERDEMK=4} On ne peint que ce qu'on a vu. Vous avez toujours suivi la règle ? | You only paint what you've seen. Have you always followed the rule?
-- ami_point {&AMIERD>=1; &AMIERD<4} Votre peau, où en est-on ? | Your hide. Where do we stand?
+- ami_point {x((&AMIERD >= 1 and &AMIERD < 4) or (&AMIERD == 4 and &ERDACC == 1 and &ERDKEB == 0))} Votre peau, où en est-on ? | Your hide. Where do we stand?
 - ami_grotte {&AMIERD=1; x(cur_map_index == $M_GR); x(&TEMUBA == 1 or &TEMUBA == 3)} [Chercher la peau avec lui.] | [Look for the hide with him.]
-- ami_fin {&AMIERD=4; x((game_time / 864000) > &ERDJOU)} Elle est sèche ? | Is it dry?
+- ami_fin {&AMIERD=4; &ERDACC=0; x((game_time / 864000) > &ERDJOU)} Elle est sèche ? | Is it dry?
+- ami_pend {&AMIERD=4; &ERDACC=1; &ERDKEB=0; x(cur_map_index == $M_CK); x(get_sfall_global_int("bopoerdk") == 0)} [Accrocher la peau avec lui.] | [Hang the hide with him.]
+- ami_fin {&AMIERD=4; x(&ERDKEB == 1 or &ERDKEB == 3)} Et cette peau ? | And the hide?
 - rom {&AMIERD=5; &ROMERD=0; &AMOUR=0; x(get_critter_stat(dude_obj, 34) == 0); x((game_time / 864000) > &ERDJOU)} Vous me regardez, depuis tout à l'heure. | You've been looking at me for a while now.
 - rom2 {&ROMERD=1; x((game_time / 864000) > &ERDJOU); x((game_time_hour >= 2100) or (game_time_hour < 500)); x(elevation(dude_obj) == 0 and cur_map_index != $M_AB and cur_map_index != $M_ST and cur_map_index != $M_F1 and cur_map_index != $M_F2 and cur_map_index != $M_F3 and cur_map_index != $M_CC and cur_map_index != $M_GR and cur_map_index != $M_VT and cur_map_index != $M_N4)} Il fait trop noir pour peindre. | It's too dark to paint.
 - rom3 {&ROMERD=2; x((game_time / 864000) > &ERDJOU); x((game_time_hour >= 2100) or (game_time_hour < 500)); x(elevation(dude_obj) == 0 and cur_map_index != $M_AB and cur_map_index != $M_ST and cur_map_index != $M_F1 and cur_map_index != $M_F2 and cur_map_index != $M_F3 and cur_map_index != $M_CC and cur_map_index != $M_GR and cur_map_index != $M_VT and cur_map_index != $M_N4)} Laissez les couleurs, pour ce soir. | Leave the colors for tonight.
@@ -141,6 +143,8 @@ Il plisse les yeux, et il mesure quelque chose avec son pouce. "Beaucoup de brun
 "Temur la garde près de lui, où qu'il soit. Il dort mieux à côté de ce qu'il peut montrer." | "Temur keeps it close, wherever he is. He sleeps better next to something he can show people."
 ? {&AMIERD=2} "Il me faut les noms de ceux qui ont bu, à Dépôtville. L'hôpital doit les avoir. Je n'irai pas les demander moi-même, avec ce cuir sur le dos." | "I need the names of the people in Junktown who drank. The hospital must have them. I'm not going to ask for them myself, not in this leather."
 ? {&AMIERD=3} "Un monsieur Holm veut me voir en face. Il attend devant l'hôpital, à Dépôtville. Restez avec moi quand je lui parlerai. J'aimerais mieux que ce soit bientôt, avant que je trouve une raison." | "A Mr. Holm wants to see me face to face. He's waiting outside the hospital in Junktown. Stay with me when I talk to him. I'd rather it was soon, before I come up with a reason not to."
+? {&AMIERD=4; x(get_sfall_global_int("bopoerdk") == 1)} "Elle est accrochée, et il attend qu'on la retourne. Il a toujours su attendre." | "It's hung, and he's waiting for us to turn it over. He always did know how to wait."
+? {&AMIERD=4} "Elle est sèche, et elle n'est nulle part. Les piquets sont au camp, sous l'autoroute." | "It's dry, and it isn't anywhere. The stakes are at the camp, under the highway."
 - suit {iq 0} On y arrivera. | We'll get there.
 = ami_grotte {&AMIERD:=2; xp 400}
 Elle est pliée en quatre, sous une couverture, du côté de la tête. Erdem la déplie par terre. Le soldat est là, et le puits aussi, et c'est vrai que c'est bien peint. Il le regarde comme on regarde une lettre qu'on n'aurait pas dû envoyer. | It's folded in four under a blanket, at the end where the head goes. Erdem unfolds it on the ground. The soldier's there, and so is the well, and it's true that it's well painted. He looks at it the way you look at a letter you shouldn't have sent.
@@ -151,10 +155,21 @@ Elle est pliée en quatre, sous une couverture, du côté de la tête. Erdem la 
 - . {iq 0} L'hôpital doit avoir une liste. | The hospital must have a list.
 = ami_fin
 Il déroule la peau, à l'envers. Il y a les mules, les fûts, et une fontaine. Au milieu, un garçon rit, avec les dents de devant écartées, et un chien le regarde comme si c'était lui le chef. | He unrolls the hide, back side up. There are the mules, the drums, and a fountain. In the middle a boy is laughing, with a gap between his front teeth, and a dog is looking at him as if he were in charge.
+? {&ERDPEA=1} "Ils l'ont raccrochée à l'envers, et je les ai regardés faire." Il te tend une feuille. Il a tout redessiné, en plus petit : les mules, les fûts, la fontaine. "Celle-ci, je la garde sur moi. Elle ne fera pas la leçon à grand monde." | "They hung it up again wrong side out, and I watched them do it." He holds out a sheet of paper. He's drawn it all over again, smaller: the mules, the drums, the fountain. "I'm keeping this one on me. It won't teach very many people."
+? {&ERDKEB=3} Il a remis la peau sur ses piquets, tout seul, du bon côté. Il y a ajouté quelqu'un, dans le bas : un vieux, le pied gauche en l'air. "Il m'a appris à ne peindre que ce que j'ai vu", dit-il. "Alors voilà." | He's put the hide back up on its stakes by himself, right side out. He's added somebody near the bottom: an old man with his left foot raised. "He taught me to paint only what I've seen," he says. "So there it is."
+? {&ERDKEB=1} "Elle est à sa place", dit Erdem. Il y a les mules, les fûts et la fontaine, et le vent la fait bouger un peu. "Il m'a dit que mon chien était raté. Il ne m'avait jamais dit que quelque chose était raté sans me montrer ensuite." | "It's where it belongs," says Erdem. There are the mules, the drums and the fountain, and the wind moves it a little. "He told me my dog was no good. He never told me something was no good without showing me afterwards."
 ? {&ERDHOL=1} Il déroule la peau, à l'envers. Il y a les mules, les fûts, et une fontaine. Au milieu, un homme large s'en va, de dos. A côté de lui, Erdem a laissé un vide, de la taille d'un garçon. | He unrolls the hide, back side up. There are the mules, the drums, and a fountain. In the middle a broad man is walking away, seen from behind. Next to him Erdem has left an empty space the size of a boy.
-- ami_fin2 {} Et là, dans le coin, qui est-ce ? | And there in the corner, who's that?
+- ami_ou {&ERDKEB=0; &ERDACC=0} Et maintenant, où est-ce qu'on l'accroche ? | And now, where do we hang it?
+- ami_fin2 {x(&ERDKEB == 1 or &ERDKEB == 3)} Et là, dans le coin, qui est-ce ? | And there in the corner, who's that?
+- suit {iq 0} Elle est réussie. | You did it well.
+= ami_ou {&ERDACC:=1; xp 150}
+"Là où les enfants ont lu l'autre côté. Une peau qu'on garde roulée, ce n'est qu'une couverture. Les piquets sont restés au camp, sous l'autoroute." Il la roule, le garçon vers l'intérieur. "J'aimerais bien que vous teniez l'autre bout. Il y a toujours quelqu'un pour tenir l'autre bout." | "Where the children read the other side. A hide you keep rolled up is only a blanket. The stakes are still at the camp, under the highway." He rolls it up, with the boy on the inside. "I'd like you to hold the other end. There's always somebody to hold the other end."
+- . {iq 0} Allons-y. | Let's go.
+= ami_pend {bande ERDKEB}
+Vous la tendez entre deux piquets, au milieu du camp vide. Erdem fait le dernier noeud, il recule pour regarder, et quelqu'un tousse derrière vous. Quatre Khans sont sortis de sous l'autoroute. Le premier boite. "C'est lui qui m'a appris", dit Erdem. | You stretch it between two stakes in the middle of the empty camp. Erdem ties the last knot and steps back to look, and somebody coughs behind you. Four Khans have come out from under the highway. The first one limps. "He's the one who taught me," says Erdem.
+- . {iq 0} [Se retourner.] | [Turn around.]
 = ami_fin2 {&AMIERD:=5; x&ERDJOU:=today; xp 900; karma 10; give %KHANAR 1}
-"C'est vous, avec la chaîne. Ce n'est pas très ressemblant, je ne vous connaissais pas encore." Il roule la peau, et il te tend une armure de cuir rouge. "C'est celle de mon père. Il ne l'a mise que pour les mariages. J'aimerais bien qu'on la voie sur quelqu'un de bien." | "That's you, with the chain. It's not a very good likeness, I didn't know you yet." He rolls up the hide, and holds out a suit of red leather armor. "It was my father's. He only wore it to weddings. I'd like to see it on somebody decent."
+"C'est vous, avec la chaîne. Ce n'est pas très ressemblant, je ne vous connaissais pas encore." Il fouille dans son sac, et il te tend une armure de cuir rouge. "C'est celle de mon père. Il ne l'a mise que pour les mariages. J'aimerais bien qu'on la voie sur quelqu'un de bien." | "That's you, with the chain. It's not a very good likeness, I didn't know you yet." He digs in his bag, and holds out a suit of red leather armor. "It was my father's. He only wore it to weddings. I'd like to see it on somebody decent."
 - . {iq 0} Merci, Erdem. | Thank you, Erdem.
 - . {iq 0} Je vais essayer d'être à la hauteur. | I'll try to live up to it.
 = rom
@@ -293,9 +308,11 @@ En passant devant le bureau du shérif, il tend la main vers une plume qui n'est
 + suit
 - ami {&AMIGIL=0; &GILMOR=4} Vous regardiez ce palais comme si vous y aviez perdu quelque chose. | You were looking at that palace as if you'd lost something there.
 - ami_point {&AMIGIL=1} Ce mur neuf, au collecteur... | That new wall, down in the collector...
+- ami_point2 {&AMIGIL=3; &GILKEN=1; &GILKEB=0} Ce contrat, avec Kenji et fils... | That contract, with Kenji and Sons...
 - ami_mur {&AMIGIL=1; x(cur_map_index == $M_CC)} [Chercher le mur avec lui.] | [Look for the wall with him.]
 - ami_quoi {&AMIGIL=2} Qu'est-ce qu'on fait du registre ? | What do we do with the ledger?
-- ami_fin {&AMIGIL=3; x((game_time / 864000) > &GILJOU)} Vous ne dites plus rien, depuis le registre. | You haven't said a word since the ledger.
+- ami_fin {&AMIGIL=3; &GILKEN=0; x((game_time / 864000) > &GILJOU)} Vous ne dites plus rien, depuis le registre. | You haven't said a word since the ledger.
+- ami_fin {&AMIGIL=3; x(&GILKEB == 1 or &GILKEB == 3)} C'est réglé, avec Kenji et fils. | That's settled, with Kenji and Sons.
 - rom {&AMIGIL=4; &ROMGIL=0; &AMOUR=0; x(get_critter_stat(dude_obj, 34) == 1); x((game_time / 864000) > &GILJOU)} Vous avez encore remis votre col droit en me voyant. | You straightened your collar again when you saw me.
 - rom2 {&ROMGIL=1; x((game_time / 864000) > &GILJOU); x((game_time_hour >= 2100) or (game_time_hour < 500)); x(elevation(dude_obj) == 0 and cur_map_index != $M_AB and cur_map_index != $M_ST and cur_map_index != $M_F1 and cur_map_index != $M_F2 and cur_map_index != $M_F3 and cur_map_index != $M_CC and cur_map_index != $M_GR and cur_map_index != $M_VT and cur_map_index != $M_N4)} Vous ne dormez pas ? | Aren't you asleep?
 - rom3 {&ROMGIL=2; x((game_time / 864000) > &GILJOU); x((game_time_hour >= 2100) or (game_time_hour < 500)); x(elevation(dude_obj) == 0 and cur_map_index != $M_AB and cur_map_index != $M_ST and cur_map_index != $M_F1 and cur_map_index != $M_F2 and cur_map_index != $M_F3 and cur_map_index != $M_CC and cur_map_index != $M_GR and cur_map_index != $M_VT and cur_map_index != $M_N4)} Venez près du feu, Gil. | Come over by the fire, Gil.
@@ -305,6 +322,9 @@ En passant devant le bureau du shérif, il tend la main vers une plume qui n'est
 - suit {iq 0} Vous n'y trouverez peut-être rien de bon. | You may not find anything good in it.
 = ami_point
 "Neuf il y a quatre-vingts ans, bien sûr. Il faut descendre sous la Station, et regarder les briques. Un Moretti n'a jamais payé pour de la bonne brique." | "New eighty years ago, of course. We need to go down under the Station and look at the bricks. No Moretti ever paid for good brick."
+- suit {iq 0} On ira. | We'll go.
+= ami_point2
+"Sous le pont du Gué. L'argent se laissait là. S'ils sont restés aussi sérieux que nous, ils y sont encore." | "Under the bridge at the Ford. That's where the money was left. If they've stayed as serious as we have, they're still there."
 - suit {iq 0} On ira. | We'll go.
 = ami_mur
 Toutes les briques viennent de la même usine, sauf un carré, haut comme une caisse. Derrière, il y a un coffret, et un fil qui part du couvercle et qui rentre dans le mur. "Il n'aimait pas qu'on touche à ses affaires", dit Gil. | All the bricks come from the same factory, except for one square about as tall as a crate. Behind it there's a strongbox, and a wire that runs from the lid into the wall. "He didn't like people touching his things," says Gil.
@@ -327,10 +347,20 @@ Il faut du temps, pour brûler un livre. Gil tourne les pages une par une dans l
 - . {iq 0} Personne ne dira rien. | Nobody's going to say anything.
 = ami_fin
 "J'attendais que ça me fasse quelque chose. J'ai passé ma vie à imaginer ce livre, et finalement, c'est une liste de courses." Il regarde ses mains. "Je croyais qu'il y aurait une raison à tout ça. Il y avait une addition." | "I've been waiting for it to do something to me. I spent my whole life picturing that book, and in the end it's a shopping list." He looks at his hands. "I thought there'd be a reason for it all. There was a total."
+? {&GILKEB=3} "Je n'ai pas arrêté de m'excuser, et ils n'entendaient plus. Quatre-vingts ans qu'ils attendaient qu'on les paie." Il a gardé la facture. "Rose Darkwater ne saura jamais que quelqu'un est venu. Je crois que je préfère." | "I kept saying I was sorry, and they couldn't hear me anymore. They'd been waiting eighty years for somebody to pay them." He's kept the bill. "Rose Darkwater will never know anybody came. I think I'd rather she didn't."
+? {&GILKEB=1} "Ils sont partis en me saluant. Vous avez vu ? Des tueurs. Ils sont bien plus polis que les gens de chez nous." Il respire un grand coup. "Rose Darkwater ne saura jamais que quelqu'un est venu. C'est la première fois que ma famille lui rend service." | "They bowed to me when they left. Did you see? Killers. They're a great deal more polite than people back home." He takes a deep breath. "Rose Darkwater will never know anybody came. It's the first time my family's done her a favor."
 ? {&GILREG=1} "Elle a payé. Quatre-vingts ans après, et sans que je le demande. Vous savez ce qu'elle m'a dit, à la porte ? 'Bonne journée, Gil.' Pas 'le petit de Gizmo'. Il a fallu que je m'arrête un peu plus loin." | "She paid. Eighty years later, and I didn't even ask. Do you know what she said to me at the door? 'Good day, Gil.' Not 'Gizmo's boy.' I had to stop for a minute, a little way down the street."
 ? {&GILREG=2} "Lars l'a recopié dans son registre, à la bonne date, avec les deux noms sur la même ligne. Killian et Gizmo. Il paraît que des gens viennent le lire. Ils ressortent moins sûrs d'eux. C'est peut-être ça, la justice." | "Lars copied it into his ledger under the right date, with both names on the same line. Killian and Gizmo. They say people come in to read it. They go out less sure of themselves. Maybe that's what justice is."
 ? {&GILREG=3} "Mille dollars. Mon arrière-grand-père aurait été fier, et c'est bien ce qui me tracasse. Elle l'a mis dans un tiroir, et elle m'a regardé comme on regarde quelqu'un qui en a peut-être un double." | "A thousand dollars. My great-grandfather would have been proud, and that's just what bothers me. She put it in a drawer, and she looked at me the way you look at somebody who may have kept a copy."
-- ami_fin2 {} Et vous, qu'est-ce que vous allez signer, maintenant ? | And what are you going to sign now?
+- ami_kenji {&GILKEN=0} Vous n'avez pas tout lu à voix haute, ce jour-là. | You didn't read all of it out loud that day.
+- ami_fin2 {x(&GILKEB == 1 or &GILKEB == 3)} Et vous, qu'est-ce que vous allez signer, maintenant ? | And what are you going to sign now?
+- suit {iq 0} On en reparlera. | We'll talk about it again.
+= ami_kenji
+"Non." Il a l'air content que quelqu'un l'ait vu. "Il y avait une ligne toute seule, sur la dernière page. 'Kenji et fils, cinq cents par an, sous le pont du Gué, tant qu'il y aura un Darkwater.' Kenji, c'est l'homme qui a tiré sur Killian. Il en est mort. 'Et fils', par contre, personne ne leur a dit que c'était fini." | "No." He seems glad somebody noticed. "There was one line all by itself on the last page. 'Kenji and Sons, five hundred a year, under the bridge at the Ford, for as long as there's a Darkwater.' Kenji's the man who shot at Killian. He died of it. 'And Sons,' though, nobody ever told them it was over."
+- ami_kenji2 {} Et personne ne les paie depuis. | And nobody's paid them since.
+= ami_kenji2 {&GILKEN:=1; area $A_GU; xp 150}
+"Quatre-vingts ans. J'ai essayé de me dire que c'était une vieille histoire, et puis on a tous su, en ville, que le livre était retrouvé." Il remet son col droit. "Rose Darkwater travaille le dos tourné à la porte. Il faudrait aller voir sous ce pont. Avec moi : c'est moi, le client." | "Eighty years. I tried telling myself it was an old story, and then the whole town heard the book had been found." He straightens his collar. "Rose Darkwater works with her back to the door. Somebody ought to go and look under that bridge. With me along: I'm the customer."
+- . {iq 0} On ira au Gué. | We'll go to the Ford.
 = ami_fin2 {&AMIGIL:=4; x&GILJOU:=today; xp 900; karma 10}
 Il cherche dans sa poche, et il en sort une page blanche, la dernière du registre, qu'il avait gardée. Il écrit "Gil Moretti" tout en haut, il réfléchit, puis il te tend la plume. "Il y a de la place à côté", dit-il. | He feels in his pocket and takes out a blank page, the last one in the ledger, which he'd kept. He writes "Gil Moretti" at the very top, thinks about it, then holds the pen out to you. "There's room next to it," he says.
 - . {iq 0} [Signer.] | [Sign.]

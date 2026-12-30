@@ -19,7 +19,7 @@ C'est encore moi. La bourse ou la vie ! ... Non, plutôt la bourse. Pour la vie,
 - quoi {$APPR<2} C'est ta première attaque ? | Is this your first holdup?
 - donne {$APPR<2; &ATTAQ=0; c>=10; caps -10; &ATTAQ:=1; xp 190; karma 5; rep PE 5} [Lever les mains et lui donner 10 $.] | [Put your hands up and give him $10.]
 ~ vole/vole_non 10 10 {$APPR<2; &ATTAQ=0} [Lui voler son pistolet pendant qu'il parle.] | [Steal his pistol while he's talking.]
-- acier {$RECR=1; x(&RELAIS != 6 and &RELAIS != 7 and &RELAIS < 10)} Tu sais que la Confrérie recrute ? Elle fournit l'armure. | You know the Brotherhood's recruiting? They supply the armor.
+- acier {$RECR=1; x(&RELAIS != 6 and &RELAIS != 7 and &RELAIS < 10 and (&CHUTE < 3 or &CHUTE == 9))} Tu sais que la Confrérie recrute ? Elle fournit l'armure. | You know the Brotherhood's recruiting? They supply the armor.
 - . {$TROI=0} Travaille ta voix, on ne te croit pas. | Work on your voice, you're not convincing anybody.
 - . {$TROI>=1} Prends soin de toi. | Take care of yourself.
 = quoi
@@ -53,7 +53,7 @@ J'ai attaqué quelqu'un d'autre, et j'étais tout seul ! C'était une dame de Ne
 ? {$TROI=5} Mon examen a été annulé, parce que quelqu'un a tué le monsieur du poteau avant moi. La capitaine est très fâchée : elle dit que les gens ne respectent plus l'ordre de la file. | My exam was canceled, because somebody killed the gentleman at the post before I could. The captain's very cross: she says people have no respect for the order of the line.
 - butin {$APPR<2; &ATTAQ=1; &BUTIN=0} Alors, tu es un vrai pillard, maintenant ? | So, you're a real raider now?
 - butin_rap {$APPR<2; &BUTIN=1} Il te fallait quoi, déjà, pour la capitaine ? | What was it you needed for the captain?
-- acier {$RECR=1; x(&RELAIS != 6 and &RELAIS != 7 and &RELAIS < 10)} Tu sais que la Confrérie recrute ? Elle fournit l'armure. | You know the Brotherhood's recruiting? They supply the armor.
+- acier {$RECR=1; x(&RELAIS != 6 and &RELAIS != 7 and &RELAIS < 10 and (&CHUTE < 3 or &CHUTE == 9))} Tu sais que la Confrérie recrute ? Elle fournit l'armure. | You know the Brotherhood's recruiting? They supply the armor.
 - . {$TROI=0} Continue comme ça, tu es terrifiant. | Keep it up, you're terrifying.
 - . {} Prends soin de toi, Colin. | Take care of yourself, Colin.
 + retour!

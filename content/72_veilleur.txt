@@ -200,7 +200,7 @@ Tu laisses tomber un caillou. Il met longtemps, et il fait un bruit de caillou s
 Au fond, il y a quelqu'un, depuis longtemps. Un manteau de la guilde des esclavagistes, un trou bien rond au milieu du front, et une bourse. Il cherchait la même chose que toi. Il a dû se pencher. | There's somebody at the bottom, and has been for a long time. A slavers' guild coat, a neat round hole in the middle of the forehead, and a purse. He was looking for the same thing you are. He must have leaned over.
 - . {} [Remonter.] | [Climb back up.]
 = glisse {hurt 12}
-Une pierre vient avec ta main. Tu remontes plus vite que tu n'étais descendu<^e>, et moins loin que tu n'aurais voulu. | A stone comes away in your hand. You end up lower than you'd planned, and climb out sorer than you went in.
+Une pierre vient avec ta main. Tu arrives en bas plus vite que prévu, sur le dos, et tu remontes sans avoir rien regardé. | A stone comes away in your hand. You reach the bottom sooner than you'd planned, on your back, and climb out without having looked at anything.
 - . {} [Souffler.] | [Catch your breath.]
 
 @ BOPUITC | Un puits couvert | A covered well | ... | ... | none | Puits couvert | Covered well
@@ -368,13 +368,16 @@ Ne vous fatiguez pas à chercher d'où on sort. Wade nous a dit où vous alliez,
 Ah, voilà quelqu'un de bien élevé. Trois mille dollars. Il les a sur lui, en liasses, avec un élastique. "Et vous n'avez rien vu, et vous aurez raison : vous n'aurez rien vu." | Ah, somebody with manners. Three thousand dollars. He has it on him, in bundles, with a rubber band. "And you didn't see a thing, and you'll be right: you won't have."
 - vend {} [Lui donner le vrai chemin.] | [Give him the real route.]
 - bat {} C'est trop peu. [Se battre.] | It's not enough. [Fight.]
-~ faux/menteur 14 -20 {&FAUXTR=0} [Prendre l'argent, et mentir.] [Discours] | [Take the money, and lie.] [Speech]
+~ faux_paye/menteur 14 -20 {&FAUXTR=0} [Prendre l'argent, et mentir.] [Discours] | [Take the money, and lie.] [Speech]
 = vend {&GUILDE:=1; &HOLLIS:=6; caps 3000; karma -40}
 Il recopie le dessin, il te rend l'original, et il te dit merci. C'est le merci qui reste. "On passera quand vous serez dedans. Une porte ouverte, c'est moins de bruit." | He copies the sketch, gives you back the original, and says thank you. It's the thank you that stays with you. "We'll come by once you're inside. An open door makes less noise."
 - . {} [Les regarder partir.] | [Watch them go.]
 = faux {&GUILDE:=1; &HOLLIS:=5; xp 2000; karma 10}
 Un défilé, à l'est, deux jours sans eau, une croix sur un rocher. Tu ajoutes la croix au dernier moment, et c'est elle qui le convainc. Il la note. Ils partent d'un bon pas, avec leurs trois tailles de menottes, vers un endroit où il n'y a rien à boire. | A pass, to the east, two days without water, a cross on a rock. You add the cross at the last moment, and that's what convinces him. He writes it down. They set off at a good pace, with their three sizes of handcuffs, toward a place where there's nothing to drink.
 - . {} [Attendre qu'ils disparaissent.] | [Wait until they're out of sight.]
+= faux_paye {&GUILDE:=1; &HOLLIS:=5; caps 3000; xp 1500}
+Un défilé, à l'est, deux jours sans eau, une croix sur un rocher. Il te paie, puisque tu as l'air de quelqu'un qui aime l'argent, et c'est cela qui le convainc. Ils partent d'un bon pas, avec leurs trois tailles de menottes, vers un endroit où il n'y a rien à boire. | A pass, to the east, two days without water, a cross on a rock. He pays you, since you look like somebody who likes money, and that's what convinces him. They set off at a good pace, with their three sizes of handcuffs, toward a place where there's nothing to drink.
+- . {} [Recompter les billets.] | [Count the bills again.]
 = croquis {&GUILDE:=1; &HOLLIS:=5; xp 1800; karma 10}
 Tu retournes la feuille contre la pierre, tu décalques, et le nord devient l'est. Il compare avec sa carte, il hoche la tête : ça tombe juste. Le désert, par là, tombe toujours juste. | You turn the sheet over against the rock and trace it, and north becomes east. He checks it against his map and nods: it fits. The desert out that way always fits.
 - . {} [Attendre qu'ils disparaissent.] | [Wait until they're out of sight.]
@@ -461,6 +464,8 @@ C'est nous qui les avons attirées. Huit lundis de viande séchée, et personne 
 - retour {iq 0} L'un n'empêche pas l'autre. | One doesn't rule out the other.
 = sait
 Elle a vu l'étoile, ou le manteau, ou tes yeux. Autour de vous, les clés se sont tues, une par une. "Il souffrait ?" | She's seen the star, or the coat, or your eyes. Around you, one by one, the keys have gone quiet. "Did he suffer?"
+? {&CALFIN=1} Le petit tire trop tôt, ou trop tard, et une fois il a oublié. On allume quand même. Les enfants lui portent des cailloux blancs, et il ne sait pas encore ce que cela veut dire. | The boy shoots too early, or too late, and once he forgot. We light the lamps all the same. The children take him white pebbles, and he doesn't know yet what they mean.
+? {&CALFIN=2} Des soldats sont venus, avec un drapeau et une mesure. Ils ont compté les lits, et ils nous ont demandé qui commandait. Elle fait tinter ses clés. "On n'avait jamais eu à répondre à ça." | Some soldiers came, with a flag and a tape measure. They counted the beds, and asked us who was in charge. She jingles her keys. "We'd never had to answer that before."
 ? {&NORSAI=1} On creusera, là-haut, à côté de l'arbre. Les enfants choisissent les cailloux. Des blancs. | We'll dig, up there, by the tree. The children are choosing the pebbles. White ones.
 - doux {&NORSAI=0} Non. Il était à son poste. | No. He was at his post.
 - vrai {&NORSAI=0} De la fièvre. Il est mort seul, en regardant dehors. | Fever. He died alone, looking out.
@@ -481,6 +486,8 @@ Elle ne crie pas. Elle frappe deux fois sur une marmite, et en une minute, il n'
 - . {} J'y vais. | I'm on my way.
 = sauve
 Quarante. J'ai compté deux fois. Elle a les clés dans la main, et pour la première fois, elle ne les retient pas. | Forty. I counted twice. She has the keys in her hand, and for the first time she isn't holding them still.
+? {&CALFIN=1; &NORSAI=1} Le petit tire trop tôt, ou trop tard, et une fois il a oublié. On allume quand même. Les enfants lui portent des cailloux blancs, et il ne sait pas encore ce que cela veut dire. | The boy shoots too early, or too late, and once he forgot. We light the lamps all the same. The children take him white pebbles, and he doesn't know yet what they mean.
+? {&CALFIN=2; &NORSAI=1} Des soldats sont venus, avec un drapeau et une mesure. Ils ont compté les lits, et ils nous ont demandé qui commandait. Elle fait tinter ses clés. "On n'avait jamais eu à répondre à ça." | Some soldiers came, with a flag and a tape measure. They counted the beds, and asked us who was in charge. She jingles her keys. "We'd never had to answer that before."
 ? {&NORSAI=0} Quarante. J'ai compté deux fois. Et lui ? Elle lit la réponse sur ta figure, et elle retient ses clés. | Forty. I counted twice. And him? She reads the answer on your face, and holds her keys still.
 - doux {&NORSAI=0} Il était à son poste. | He was at his post.
 - . {} Veillez bien. | Keep good watch.

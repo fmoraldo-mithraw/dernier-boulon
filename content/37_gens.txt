@@ -7,7 +7,7 @@
 On est trois frères, et on a trois bottes, alors ça fait une chacun. C'est un nombre impair, et c'est bien la seule chose qu'on ait réussie dans la famille. Le problème, c'est qu'on boite. La quatrième botte est en face, chez les Pairs, sur la table d'une veuve. | There are three of us brothers, and we've got three boots, so that makes one each. It's an odd number, and it's the only thing we ever got right in this family. Trouble is, we limp. The fourth boot's across the road, with the Evens, on a widow's table.
 = retour {&FRERES=0?1}
 Tu as vu la veuve d'en face ? C'est elle qui a la quatrième botte, elle la garde sur sa table. Tu te rends compte ? Une botte toute seule, chez les Pairs ! Elle doit en être malade. | Have you seen the widow across the road? She's the one with the fourth boot, she keeps it on her table. Can you imagine? One boot, all alone, among the Evens! It must be making her sick.
-% Tu voulais autre chose ? Vas-y, je t'écoute debout. On n'a que trois chaises, et mes frères sont dessus. | What else? Go on, I'll listen standing up. We've only got three chairs, and my brothers are on them.
+% Tu voulais autre chose ? Vas-y, je t'écoute debout. On a trois chaises, mais mes frères ne me les prêtent pas. | What else? Go on, I'll listen standing up. We've got three chairs, but my brothers won't lend them to me.
 + accueil,retour
 - pourquoi {$BOTTE<3} Pourquoi est-ce que vous n'achetez pas d'autres bottes ? | Why don't you just buy more boots?
 - cinq {$BOTTE=2; &BOTIN=1; $BOTTE:=6; xp 530; karma 15; rep IM 10; rep PA 10} J'ai la botte de la veuve, et une autre que m'a donnée le fossoyeur. Ca vous en fait cinq. | I've got the widow's boot, and another the gravedigger gave me. With yours that makes five.
@@ -19,7 +19,7 @@ Parce que quatre bottes, ça ferait deux paires. Tu veux qu'on nous pende ? Il n
 - retour {} Cinq bottes, ou rien. J'ai compris. | Five boots or nothing. I get it.
 - . {} Je comprends. Bonne marche. | I understand. Walk well.
 = donne {rep PA 15; rep IM -10}
-Il la regarde, et ses deux frères reculent. "Avec celle-là, ça fait quatre. Ca fait deux paires. On est devenus des Pairs." Il s'assoit. "Ca fait vingt ans qu'on leur jette des pierres, et ils ont toujours mieux visé que nous. Au fond, on va enfin se retrouver du bon côté des pierres." | He looks at it, and his two brothers step back. "With that one, that makes four. That makes two pairs. We've turned into Evens." He sits down. "Twenty years we've been throwing stones at them, and they always aimed better than us. When you think about it, we'll finally be on the right side of the stones."
+Il la regarde, et ses deux frères reculent. "Avec celle-là, ça fait quatre. Ca fait deux paires. On est devenus des Pairs." Il se gratte la tête. "Ca fait vingt ans qu'on leur jette des pierres, et ils ont toujours mieux visé que nous. Au fond, on va enfin se retrouver du bon côté des pierres." | He looks at it, and his two brothers step back. "With that one, that makes four. That makes two pairs. We've turned into Evens." He scratches his head. "Twenty years we've been throwing stones at them, and they always aimed better than us. When you think about it, we'll finally be on the right side of the stones."
 - retour {iq 0} Alors bienvenue de l'autre côté de la route. | Then welcome to the other side of the road.
 - . {} Vous pourriez aussi marcher tous au milieu. | You could also all walk down the middle.
 = garde {rep IM 5; rep PA -10}
@@ -84,7 +84,7 @@ Elle lit le reçu debout, jusqu'au tampon. "Reçu : un homme. Motif : mine, pos�
 - retour {iq 0; $BOTTE<2} Je vais leur demander. | I'll ask them.
 - fini {iq 0; $BOTTE>=2} Je vais leur demander. | I'll ask them.
 = jambe {take %JAMBE 1; &SIDLEO:=1; xp 380; karma 5; rep PA 10}
-Elle la soulève, et elle comprend, au poids. Elle ne la repose pas. Elle va chercher le cirage, elle s'assoit, et elle frotte les deux bottes, l'une après l'autre. "Voilà", dit-elle. "Une paire." Puis elle signe, sans relire, à l'endroit où tu avais mis le doigt. | She lifts it, and from the weight, she understands. She doesn't put it down again. She goes to get the polish, sits down, and rubs both boots, one after the other. "There," she says. "A pair." Then she signs, without reading it over, where you had put your finger.
+Elle la soulève, et elle comprend, au poids. Elle ne la repose pas. Elle va chercher le cirage, et elle frotte les deux bottes, l'une après l'autre. "Voilà", dit-elle. "Une paire." Puis elle signe, sans relire, à l'endroit où tu avais mis le doigt. | She lifts it, and from the weight, she understands. She doesn't put it down again. She goes to get the polish, and rubs both boots, one after the other. "There," she says. "A pair." Then she signs, without reading it over, where you had put your finger.
 ? {$BOTTE>=2} Elle la soulève, et elle comprend, au poids. Elle regarde la place où était l'autre, puis elle pose celle-ci exactement au même endroit. "Encore une seule. C'est bien de lui, ça : il n'a jamais su arriver en même temps que ses affaires." Elle signe, et elle va chercher le cirage. | She lifts it, and from the weight, she understands. She looks at the spot where the other one used to be, then puts this one down in exactly the same place. "Only one, again. That's just like him: he never could arrive at the same time as his things." She signs, and goes to get the polish.
 - . {iq 0} [Reprendre le reçu, et sortir sans bruit.] | [Take back the receipt, and leave quietly.]
 = signe {&SIDLEO:=1; xp 300}
@@ -95,7 +95,7 @@ Elle la soulève, et elle comprend, au poids. Elle ne la repose pas. Elle va che
 - . {iq 0} Je comprends. | I understand.
 
 @ BOCLOVI | Clovis, sous la tente | Clovis, in the tent | Je l'avais dit que ça arriverait ! | I said this would happen! | town | Clovis | Clovis
-! Un homme assis devant une tente, une liste à la main. Il regarde les baraques des ouvriers comme d'autres regardent mûrir des fruits. | A man sitting outside a tent. He holds a list, and watches the shacks the way other men watch fruit ripen.
+! Un homme debout devant une tente, une liste à la main. Il regarde les baraques des ouvriers comme d'autres regardent mûrir des fruits. | A man standing outside a tent. He holds a list, and watches the shacks the way other men watch fruit ripen.
 * fini {$LISTE>=2}
 * retour {met}
 * accueil
@@ -105,7 +105,7 @@ Moi, j'attends un lit. A l'usine, y en a un par ouvrier, et il s'en libère un q
 Dis, est-ce que quelqu'un a... Non, laisse. J'allais te demander si t'avais entendu crier, du côté de l'usine. C'est moche, comme question. Hier soir, je m'étais juré de plus jamais la poser. | Say, did anybody... No, forget it. I was going to ask you if you'd heard any screaming, over by the factory. It's an ugly question. Last night I swore to myself I'd never ask it again.
 % Oui ? Vas-y, je t'écoute. J'écoute aussi l'usine en même temps, fais pas attention. | Yeah? Go on. I'm listening to the factory at the same time, don't mind me.
 + accueil,retour
-- recrue {x(&RELAIS != 6 and &RELAIS != 7 and &RELAIS < 10); $RECR=1; $LISTE=1} Je connais des lits vides, et là-bas, personne ne crie. | I know some empty beds, and nobody screams there.
+- recrue {x(&RELAIS != 6 and &RELAIS != 7 and &RELAIS < 10 and (&CHUTE < 3 or &CHUTE == 9)); $RECR=1; $LISTE=1} Je connais des lits vides, et là-bas, personne ne crie. | I know some empty beds, and nobody screams there.
 + accueil
 - liste {$LISTE=1} C'est quoi, cette liste ? | What is that list?
 + retour

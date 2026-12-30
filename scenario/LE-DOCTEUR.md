@@ -5,7 +5,7 @@ Demande de Fabien (29 décembre 2026) : pouvoir se servir de la cabine bleue de 
 **En une phrase :** un homme en noeud papillon cherche à qui confier sa cabine, et ce qu'il éprouve, ce n'est ni la force ni l'adresse, c'est ce qu'on fait quand personne ne regarde.
 
 ## Le rencontrer
-- Avoir vu la cabine de près, karma d'au moins 400. A chaque entrée à Church-City, un jet par jour : Chance x 6 %. Il est là, contre la cabine, et les fidèles ne le reconnaissent pas : ils attendent quelqu'un de plus vieux.
+- Avoir vu la cabine de près (moins de quatorze cases), karma d'au moins 750. **Rencontre spéciale de la carte du monde** (demande de Fabien, 30 décembre) : un tirage par jour de route, Chance x 4 %. Deux pistes se croisent, un poteau porte cinq flèches qui disent toutes « ICI », et il demande son chemin à une brahmine. S'il n'a pas eu sa réponse, on le recroise un autre jour. A l'église, il ne vient qu'à la fin, donner la clé.
 - Il a faim. Il recrache tout ce qu'on lui tend. Ce qu'il lui faut, ce sont des bâtonnets de poisson et de la crème anglaise ; du gecko séché trempé dans du lait de brahmine fera l'affaire.
 - Il ne dit jamais son nom. Personne ne le lui demande deux fois.
 

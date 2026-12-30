@@ -42,6 +42,7 @@ public static class Gates {
   {"ARRETBU",P(56,107,1,62,111,World('L',42,107))},
   {"FOSSEPA",P(56,107,1,62,111,World('L',42,107))},
   {"NULPART",P(92,108,1,62,111,World('L',42,107))},
+  {"RENCDOC",P(92,108,1,62,111,World('L',42,107))},
   {"MOTEL",P(50,118,1,56,117,World('L',37,114))},
   {"KERMES2",P(50,118,1,55,123,World('L',37,114))}};
  public static int Car(string map){ var p=Of[map]; return Town.H(p.CX,p.CY); }
