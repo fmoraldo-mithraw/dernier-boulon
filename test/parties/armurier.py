@@ -25,7 +25,7 @@ def nuit():
 E,G=16777216+126,16777216+132
 def open_w(p,t): pass
 
-new(); cmd('give 41 9000'); go(num('depot3'),116,131,0); time.sleep(1); shot('az0'); cmd('look %d 0'%h(114,124)); shot('az1'); meet('Pell',0); shot('az2')
+new(); cmd('give 41 9000'); go(num('depot3'),116,131,0); time.sleep(1); shot('az0'); cmd('look %d 0 %d'%(h(116,124),33554432+494)); shot('az1'); meet('Pell',0); shot('az2')
 def sac(p):
     n=len(log()); cmd('sac %d'%p,wait=.6); m=re.findall(r'\[T\] sac (.*)',log()[n:]); return m[-1] if m else '?'
 print('avant',sac(29),sac(38)); dit('arme de poing'); shot('az3'); dit('10 mm à charge creuse'); shot('az4'); dit('Rien de tout'); dit('par cinq'); dit("C'est noté"); dit('Des cellules'); shot('az5'); dit('Petite cellule'); dit('Rien de tout'); dit('Comment avez-vous'); dit("plus sûr"); bye(); print('apres',sac(29),sac(38))

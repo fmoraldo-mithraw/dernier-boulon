@@ -69,6 +69,8 @@ public static class Dsl {
    else throw new Exception("what is \""+w+"\"?"); }
   return p; }
  /// A failed roll costs the day: the failure node writes tomorrow's date in a slot of its own, and the rolls that lead to it wait for it. Not for dice, nor where failing only leads on.
+ /// A failure that settles the matter for good (the state it writes never offers the roll again): no "you can try again tomorrow".
+ static readonly HashSet<string> Final=new HashSet<string>{"BOSIDON.fosse_bruit","BOSIDON.faux_vu","BOGILMO.ami_saute","BOHOLMP.holm_laisse","BORESKH.brule_non","BOCORSO.menteur","BOHOLLB.pasrenonce","BOGUETK.main_non","BOVASSE.compte_su"};
  static readonly HashSet<string> Freely=new HashSet<string>{"BOGASPA.des_perd","BOGASPA.part_non","BOCLEME.verite"};
  static string Lock(string who,string node){ uint h=2166136261; foreach(char c in who+"."+node) h=(h^c)*16777619; return "br"+(h&0xffffff).ToString("x6"); }
  /// Some stories live in sfall's globals, which neither the Pip-Boy nor the endings can read: each has a global variable of the game, free in the Restoration Project, that follows it. Set in the talk, and again on entering any map (older saves).
@@ -132,7 +134,7 @@ public static class Dsl {
     else if(s[0]=='-'){ if(head=="."&&body.Contains("barter")) throw new Exception("echange sans retour au menu ('- .') : la fenetre reste ouverte et le jeu plante (Rose Darkwater). "+s); var p=Read(body,false); plain.Add((d,head)); d.R(attach,Both(text),To(head),p.All,p.Iq!=int.MinValue?p.Iq:head=="."?0:4); }
     else if(s[0]=='~'){ var h=head.Split(' '); var t=h[0].Split('/'); var p=Read(body,false); if(!Freely.Contains(d.G.ScriptName+"."+t[1])){ p.If.Add(new DialogueCondition{Kind=CondKind.Script,Text="("+"get_sfall_global_int(\""+Lock(d.G.ScriptName,t[1])+"\") != ((game_time / 864000) + 1))"}); failed.Add((d,t[1])); } d.Roll(attach,Both(text),int.Parse(h[1]),int.Parse(h[2]),To(t[0]),To(t[1]),p.All); }
     else throw new Exception("line?"); } catch(Exception e){ throw new Exception(file+":"+line+": "+e.Message+"\n"+s+"\n"+e.StackTrace); } }
-   foreach(var x in failed){ var n=x.d.ids[x.id]; bool chosen=plain.Contains(x); n.OnEnter.Add(Run("set_sfall_global(\""+Lock(x.d.G.ScriptName,x.id)+"\", (game_time / 864000) + 1);")); if(!chosen) n.OnEnter.Add(A.Msg(Rolls.Tomorrow)); }
+   foreach(var x in failed){ var n=x.d.ids[x.id]; bool chosen=plain.Contains(x); n.OnEnter.Add(Run("set_sfall_global(\""+Lock(x.d.G.ScriptName,x.id)+"\", (game_time / 864000) + 1);")); if(!chosen&&!Final.Contains(x.d.G.ScriptName+"."+x.id)) n.OnEnter.Add(A.Msg(Rolls.Tomorrow)); }
    // Answers added to a node that has its goodbye go above it.
    foreach(var n in added){ var bye=n.Replies.FirstOrDefault(r=>r.Conditions.Count==0&&r.Actions.Count==0&&r.Check==CheckKind.None&&n.Replies.IndexOf(r)<n.Replies.Count-1); var home=all.Select(z=>z.D).First(z=>z.ids.ContainsValue(n)); if(bye!=null) home.Later(()=>{ if(bye.Target==-1){ n.Replies.Remove(bye); n.Replies.Add(bye); } }); }
    // In a talk that already was there the goodbye stays last.

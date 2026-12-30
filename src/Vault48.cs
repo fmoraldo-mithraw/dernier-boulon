@@ -103,7 +103,7 @@ public static class Vault48{
   FourLift=t.S(139,81,88); FourPost=t.S(604,85,91); N((57,85,93),(13,86,86),(596,89,87)); t.Put(0,132,77,87); t.Put(0,134,77,89); t.S(561,86,98); N((17,91,90)); 
   FourDesk=t.S(1643,102,81); N((39,102,79),(2021,97,76),(2023,109,82),(17,109,87)); Hang(Drawn.Frames,105,75); B((2320,95,89)); foreach(var o in t.M.Objects[0].Where(o=>o.Pid==(2<<24|2320)).ToList()) t.M.RemoveObject(o); t.Put(0,134,107,78); t.S(605,98,85); N((248,107,89));
   foreach(var (x,y) in new[]{(115,78),(118,77),(121,79),(123,82),(115,84),(122,87)}) Pic(Drawn.Cases,x,y,true); foreach(var (x,y) in new[]{(117,81),(120,82),(120,85)}) Pic(Drawn.Case,x,y,true); B((2320,122,76));
-  foreach(var (x,y) in new[]{(120,97),(120,105)}) Turrets.Add(t.Put(1,470,x,y,4)); N((30,95,94),(30,107,94),(33,123,101),(169,111,108),(169,119,108),(30,121,94));
+  foreach(var (x,y) in new[]{(120,97),(120,102)}) Turrets.Add(t.Put(1,470,x,y,4)); N((30,95,94),(30,107,94),(33,123,101),(169,111,108),(169,119,108),(30,121,94));
   // the hundred and sixty-four, as many as one can bear to see: the oldest against the door
   int q=0; foreach(int y in new[]{124,122,119,116,113}) foreach(int x in new[]{101,103,105}) if(!(y==113&&x!=105)) t.S(new[]{890,82,84,85,83,890}[q++%6],x+(y%2),y,0,false); foreach(var (x,y,g) in new[]{(104,123,Drawn.Cases),(105,121,Drawn.Case),(103,118,Drawn.Case),(105,117,Drawn.Cases),(103,115,Drawn.Case),(104,114,Drawn.Green)}){ var o=Pic(g,x,y); if(g==Drawn.Green) FourGreen=o; }
   Lamp((83,95),(100,84),(116,84),(97,101),(108,101),(118,101),(103,113),(103,121)); t.M.EnteringTile=H(Foot.x,Foot.y); t.M.EnteringElevation=0; return t; }

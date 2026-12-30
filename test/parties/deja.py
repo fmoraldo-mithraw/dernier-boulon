@@ -33,7 +33,7 @@ def sur(x,y,e,pid):
     n=len(log()); cmd('at %d %d'%(h(x,y),e),wait=.6); return log()[n:]
 def la(nom,e=0): return [p for p in folk(e) if nom in p[0] and not p[3] and not p[4]]
 def va(m,x,y): go(num(m),x,y,0); time.sleep(3); cmd('endcombat'); time.sleep(.5)
-n=len(log()); va('depot3',117,132); check(len(la('Ezra'))==1,'Ezra est chez Rose '+str(la('Ezra'))); k=len(log()); cmd('look %d 0'%h(116,124),wait=1); print([l for l in log()[k:].split('\n') if 'MSG' in l]); check('tabli' in log()[k:],"l'etabli dit son nom"); shot('dj_ezra')
+n=len(log()); va('depot3',117,132); check(len(la('Ezra'))==1,'Ezra est chez Rose '+str(la('Ezra'))); k=len(log()); cmd('look %d 0 %d'%(h(116,124),33554432+494),wait=1); print([l for l in log()[k:].split('\n') if 'MSG' in l]); check('tabli' in log()[k:],"l'etabli dit son nom"); shot('dj_ezra')
 cmd('tele %d 0'%h(149,119),wait=1); shot('dj_sortie3');
 va('depot2',82,115); check(len(la('Gil Moretti'))==1,'Gil est devant le palais '+str(la('Gil Moretti'))); shot('dj_gil'); m=la('Maddox'); print('Maddox',m)
 if m: cmd('tele %d 0'%h(m[0][1]+4,m[0][2]-1),wait=1.5); shot('dj_maddox')
