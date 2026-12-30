@@ -25,7 +25,7 @@ T=B+'/data/SAVEGAME/SLOT01/PEAGE.SAV'
 if os.path.exists(T): subprocess.run(['python3',R+'/tools/toit_peage.py',T,T])
 new(); n=len(log()); cmd('load 1',wait=4); key('Return'); time.sleep(12); cmd('where','hp',wait=1); print(log()[n:][-600:]); shot('v0'); check('load rc 1' in log()[n:] and 'lvl 1\n' not in log()[n:],'la sauvegarde se charge')
 if FAIL: print('\n'.join(l[:260] for l in log().split('\n') if l.startswith('#') or 'SIG' in l or 'script' in l.lower() or 'rror' in l)[-6000:]); print('ECHECS',FAIL); sys.exit()
-maps=open(B+'/data/data/maps.txt',encoding='latin1').read(); num=lambda n: int(re.search(r'(?is)\[Map (\d+)\](?:(?!\[Map).)*?map_name\s*=\s*'+n.lower()+r'\b',maps).group(1))
+maps=open(B+'/data/data/maps.txt',encoding='latin1').read(); num=lambda n: int(re.search(r'(?is)\[Map (\d+)\](?:(?!\[Map).)*?map_name\s*=\s*'+n.lower()+r'2?\b',maps).group(1))
 def where():
     t=cmd('where'); m=re.findall(r'\((\d+),(\d+)\)',t); return tuple(map(int,m[-1])) if m else None
 def him(e): return [p for p in folk(e) if 'Danvers' in p[0] and not p[3] and not p[4]]

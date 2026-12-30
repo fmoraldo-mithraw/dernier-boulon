@@ -6,7 +6,7 @@ using System; using System.IO; using System.Linq; using System.Collections.Gener
 public static class Retouch {
  static string Dir=>Paths.Full(Environment.GetEnvironmentVariable("RETOUCHES_DIR")??"retouches");
  static IEnumerable<(int Pid,int Tile,int Map,int Hex,int Level,int Turn)> Exits(FalloutMap m,int e)=>m.Objects[e].Where(o=>o.Tile>=0&&PidUtil.IsExitGrid(o.Pid)).Select(o=>(o.Pid,o.Tile,o.Data[1],o.Data[2],o.Data[3],o.Data[4]));
- static string FileOf(string map)=>Path.Combine(Dir,Path.GetFileNameWithoutExtension(map).ToUpperInvariant()+".txt");
+ static string FileOf(string map)=>Path.Combine(Dir,Scenes.Disk(Path.GetFileNameWithoutExtension(map)).ToUpperInvariant()+".txt");
  /// One "== releve" line opens each reading. Inside a reading every object is found first and changed after, so that two that swap places are not mixed up.
  public static int Apply(FalloutMap m,string map){ string f=FileOf(map); if(!File.Exists(f)) return 0; int n=0,lost=0; var acts=new List<Action>(); var used=new HashSet<MapObject>(); var gone=new List<MapObject>(); var fresh=new List<MapObject>();
   void Flush(){ foreach(var z in acts) z(); acts.Clear(); used.Clear();

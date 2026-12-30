@@ -5,7 +5,7 @@ def check(ok,what):
     print(('   OK ' if ok else '!!! ')+what)
     if not ok: FAIL.append(what)
 maps=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','bench','data','data','maps.txt'),encoding='latin1').read()
-def number(name): return int(re.search(r'(?is)\[Map (\d+)\](?:(?!\[Map).)*?map_name\s*=\s*'+name+r'\b',maps).group(1))
+def number(name): return int(re.search(r'(?is)\[Map (\d+)\](?:(?!\[Map).)*?map_name\s*=\s*'+name+r'2?\b',maps).group(1))
 N,D1,D2,D3=number('ncr2'),number('depot1'),number('depot2'),number('depot3'); print('cartes',N,D1,D2,D3)
 new(); go(N,140,88,0); time.sleep(2); p=folk(0); check(any('Tibbets' in str(q[0]) for q in p),'Tibbets est dans le bureau de Tandi'); shot('dep_tandi')
 meet('Tibbets',0); shot('dep_tibbets'); pick('Du travail'); shot('dep_accord'); leave()

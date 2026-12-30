@@ -3,7 +3,7 @@ import sys,os,re,time
 src=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'bagarres.py'),encoding='utf-8').read(); exec(src[:src.index("names=[x for x")])
 name=re.search(r'regle_([a-z]+)',os.path.basename(sys.argv[0]))[1]; T=open('src/Trials.cs',encoding='utf-8').read(); b=re.search(r'new Band\{(?:(?!new Band).)*?Key="'+name.upper()+r'".*?\}\}',T,re.S)[0]
 maps=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','bench','data','data','maps.txt'),encoding='latin1').read()
-def number(n): return int(re.search(r'(?is)\[Map (\d+)\](?:(?!\[Map).)*?map_name\s*=\s*'+n.lower()+r'\b',maps).group(1))
+def number(n): return int(re.search(r'(?is)\[Map (\d+)\](?:(?!\[Map).)*?map_name\s*=\s*'+n.lower()+r'2?\b',maps).group(1))
 E=int((re.search(r',E=(\d)',b) or [0,0])[1]); mp=re.search(r'Map="(\w+)"',b)[1]; who=[(int(a),int(c),int(r),art.strip('"') if art[0]=='"' else 'haenro' if 'Woman' in art else 'hmboxb',int(l),int(m),int(hi),int(g),int(am)) for a,c,r,art,l,m,hi,g,am in re.findall(r'\((-?\d+),(-?\d+),(\d+),([\w."]+),(\d+),(\d+),(\d+),(\d+),(\d+)\)',b)]
 log0=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','work','make.log'),encoding='utf-8',errors='replace').read(); tx,ty=map(int,re.search(r'togoril=(\d+),(\d+)',log0).groups())
 SOUS=mp=='REPAIRE'; TEAM=int(re.search(r'Team=(\d+)',b)[1]) if SOUS else 249; at={'ossekh':(94,106),'hamekh':(104,108),'motekh':(86,110),'bataar':(86,86),'narans':(94,70),'kuchlu':(100,112),'togori':(tx+12,ty+4),'guetkh':(110,96),'guilde':(84,108),'hollba':(90,126)}[name]     # sous le motel, la carte pose la bande elle-meme : refabriquer d'abord

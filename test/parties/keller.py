@@ -7,7 +7,7 @@ def check(ok,what):
     print(('   OK ' if ok else '!!! ')+what)
     if not ok: FAIL.append(what)
 maps=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','bench','data','data','maps.txt'),encoding='latin1').read()
-def number(name): return int(re.search(r'(?is)\[Map (\d+)\](?:(?!\[Map).)*?map_name\s*=\s*'+name+r'\b',maps).group(1))
+def number(name): return int(re.search(r'(?is)\[Map (\d+)\](?:(?!\[Map).)*?map_name\s*=\s*'+name+r'2?\b',maps).group(1))
 D1,D2,CA,SO,GR,GU,DH=[number(n) for n in ('depot1','depot2','carrie2','source','grotte','gue','dehors')]; VT,N4,J1=number('abri48'),number('nivo48'),D1; N='kel_'; PO,CK=number('pompe'),number('campkh')
 def P(t): check(pick(t),'reponse : '+t[:50])
 def seen(name,e=0): return any(name in q[0] and not q[3] and not q[4] for q in folk(e))

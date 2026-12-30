@@ -7,7 +7,7 @@ def check(ok,what):
     print(('   OK ' if ok else '!!! ')+what)
     if not ok: FAIL.append(what)
 maps=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','bench','data','data','maps.txt'),encoding='latin1').read()
-def number(name): return int(re.search(r'(?is)\[Map (\d+)\](?:(?!\[Map).)*?map_name\s*=\s*'+name+r'\b',maps).group(1))
+def number(name): return int(re.search(r'(?is)\[Map (\d+)\](?:(?!\[Map).)*?map_name\s*=\s*'+name+r'2?\b',maps).group(1))
 D1,D2,CA,SO,GR,GU,DH=[number(n) for n in ('depot1','depot2','carrie2','source','grotte','gue','dehors')]; VT,N4,J1=number('abri48'),number('nivo48'),D1; N='vei_'; PO,CK=number('pompe'),number('campkh')
 def P(t): check(pick(t),'reponse : '+t[:50])
 def seen(name,e=0): return any(name in q[0] and not q[3] and not q[4] for q in folk(e))
@@ -24,7 +24,7 @@ def purge(rx,e):
     cmd('endcombat','heal'); cmd('hours 1'); time.sleep(2)
 def passe(x,y,e,vers): usex(x,y,e,S+(139 if vers[2] else 584),wait=4); check(ou()==vers[:2],f'passage {x},{y} -> {vers[:2]} : {ou()}'); OPEN[0]=0
 BETES=r'Rat |ecko|corpion|cochon|taupe|ecko|riffemort|Fourmi'
-D3,V1,V2,V3=[number(n) for n in ('depot3','saltfrk','freres','gorge')]; N='ve%d_'%MODE
+D3,V1,V2,V3=[number(n) for n in ('depot3','saltfr','freres','gorge')]; N='ve%d_'%MODE
 LIEU={k:tuple(int(z) for z in v.split(',')) for k,v in re.findall(r'(\w+)=(\d+,\d+)',re.search(r'veilleur lieux (.*)',open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','work','make.log'),encoding='utf-8',errors='replace').read())[1])}
 def tuer(rx,e):
     for _ in range(4):
@@ -49,7 +49,7 @@ go(V1,62,110,0); time.sleep(2); shot(N+'saltfork'); purge(BETES,0)
 clic('puitsA',0,450); P('Suivre la corde') if MODE!=2 else P('Remonter le seau'); leave(); clic('puitsB',0,383); P('Descendre'); leave(); clic('puitsC',0,993); shot(N+'puits'); P('Arracher'); P('Lire la lettre'); P('Tourner la page'); P('Plier'); sfall('boveille',3)
 go(D3,80,127,0); meet('Caleb Stroud',0); P('une lettre pour vous'); P('Quels frères'); P('Ils ont existé'); P('Je cherche encore'); leave()
 if MODE==1: cmd(f'tele {h(103,97)} 0'); time.sleep(1); meet('Wade Hollis',0); shot(N+'glisse'); P('Je ne vous ai pas parlé'); P('Sûrement'); leave(); sfall('bohollis',2)
-go(V2,62,110,0); time.sleep(2); shot(N+'colline'); at(100,98,0,'tombes'); clic('trou',0,584,4); check(ou()==(V2,1),'dans la mine : '+str(ou())); time.sleep(1); shot(N+'mine'); purge(BETES,1)
+go(V2,62,110,0); time.sleep(2); shot(N+'colline'); at(100,98,0,'tombes'); clic('trou',0,1019,4); check(ou()==(V2,1),'dans la mine : '+str(ou())); time.sleep(1); shot(N+'mine'); purge(BETES,1)
 x,y=LIEU['telA']; at(x+2,y+3,1,'telephone'); clic('telA',1,1019); P('Dénuder'); P('Appeler'); shot(N+'sonne'); P('Raccrocher'); sfall('bosonner',1)
 x,y=LIEU['ebA']; at(x+4,y,1,'eboulis'); cmd(f'use {h(x,y)} 1 {S+280}'); time.sleep(4); sfall('boeboula',1); shot(N+'passage'); cmd(f'tele {h(x+4,y)} 1'); time.sleep(1); bx,by=LIEU['telB']; cmd(f'tele {h(bx+3,by+3)} 1'); time.sleep(2); shot(N+'enoch'); clic('telB',1,1019); P("Reposer l'écouteur"); clic('bas',1,584,4); check(ou()==(V2,2),'au fond : '+str(ou())); purge(BETES,2)
 x,y=LIEU['lampe']; at(x-1,y+4,2,'lampes')

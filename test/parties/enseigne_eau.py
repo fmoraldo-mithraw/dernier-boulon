@@ -24,7 +24,7 @@ print('sauvegarde',S); shutil.copytree(os.path.dirname(S),B+'/data/SAVEGAME/SLOT
 T=B+'/data/SAVEGAME/SLOT01/PEAGE.SAV'
 if os.path.exists(T): subprocess.run(['python3',R+'/tools/toit_peage.py',T,T])
 new(); n=len(log()); cmd('load 1',wait=4); key('Return'); time.sleep(12); cmd('where','hp',wait=1); print(log()[n:][-600:]); shot('v0'); check('load rc 1' in log()[n:] and 'lvl 1\n' not in log()[n:],'la sauvegarde se charge')
-maps=open(B+'/data/data/maps.txt',encoding='latin1').read(); num=lambda n: int(re.search(r'(?is)\[Map (\d+)\](?:(?!\[Map).)*?map_name\s*=\s*'+n.lower()+r'\b',maps).group(1)); D2,CO=num('depot2'),num('collec')
+maps=open(B+'/data/data/maps.txt',encoding='latin1').read(); num=lambda n: int(re.search(r'(?is)\[Map (\d+)\](?:(?!\[Map).)*?map_name\s*=\s*'+n.lower()+r'2?\b',maps).group(1)); D2,CO=num('depot2'),num('collec')
 go(D2,124,120,0); time.sleep(2); shot('eb_0')
 go(num('depot1'),75,117,0); time.sleep(1.5); shot('eb_trou'); go(CO,70,121,0); time.sleep(2); shot('eb_g0'); print('betes',len([p for p in folk(0) if not p[3] and not p[4]]))
 for k,(x,y) in enumerate(((84,110),(116,110),(128,98),(128,88),(100,78),(70,78),(70,95),(90,121))): cmd('tele %d 0'%h(x,y)); time.sleep(1.2); shot('eb_g%d'%(k+1)); cmd('endcombat')

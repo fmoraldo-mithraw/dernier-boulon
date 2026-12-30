@@ -7,7 +7,7 @@ def check(ok,what):
     print(('   OK ' if ok else '!!! ')+what)
     if not ok: FAIL.append(what)
 maps=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','bench','data','data','maps.txt'),encoding='latin1').read()
-def number(name): return int(re.search(r'(?is)\[Map (\d+)\](?:(?!\[Map).)*?map_name\s*=\s*'+name+r'\b',maps).group(1))
+def number(name): return int(re.search(r'(?is)\[Map (\d+)\](?:(?!\[Map).)*?map_name\s*=\s*'+name+r'2?\b',maps).group(1))
 D1,D2,PO,CC=[number(n) for n in ('depot1','depot2','pompe','collec')]; N=f'b{MODE}_'
 def P(t): check(pick(t),'reponse : '+t[:50])
 def seen(name,e=0): return any(name in q[0] and not q[3] and not q[4] for q in folk(e))
@@ -45,7 +45,7 @@ if MODE==1:
                 if not q[3] and not q[4]: cmd(f'kill {h(q[1],q[2])} 2',wait=.2)
     cmd('endcombat','heal'); cmd('hours 1'); time.sleep(3); sfall('bosabote',3)
 else: P('Vous saviez'); P('Le laisser finir'); P('Celui qui tousse'); shot(N+'orhan2'); leave(); sfall('bosabote',1)
-at(112,97,2,'reservoir2'); usex(106,90,2,S+835); shot(N+'futs'); P('Essuyer'); shot(N+'etiquette'); leave()
+at(112,97,2,'reservoir2'); usex(110,88,2,S+835); shot(N+'futs'); P('Essuyer'); shot(N+'etiquette'); leave()
 usex(88,79,2,128); shot(N+'caisse'); P("L'ouvrir"); shot(N+'lettre'); leave()
 at(124,114,2,'claire'); usex(126,112,2,S+1019); P('Goûter'); shot(N+'goute'); leave(); sfall('bofilcla',1)
 usex(70,102,2,S+139,wait=4); where(); usex(130,75,1,S+139,wait=4); where(); usex(68,118,0,S+139,wait=5); w=where(); check(w is not None and str(PO) in str(w),'on remonte a la Station')

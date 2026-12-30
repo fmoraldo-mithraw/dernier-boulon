@@ -25,7 +25,7 @@ if os.path.exists(T): subprocess.run(['python3',R+'/tools/toit_peage.py',T,T])
 new(); n=len(log()); cmd('load 1',wait=4); key('Return'); time.sleep(12); cmd('where','hp',wait=1); print(log()[n:][-600:]); shot('v0'); check('load rc 1' in log()[n:] and 'lvl 1\n' not in log()[n:],'la sauvegarde se charge')
 import re
 maps=open(B+'/data/data/maps.txt',encoding='latin1').read()
-def number(name): return int(re.search(r'(?is)\[Map (\d+)\](?:(?!\[Map).)*?map_name\s*=\s*'+name+r'\b',maps).group(1))
+def number(name): return int(re.search(r'(?is)\[Map (\d+)\](?:(?!\[Map).)*?map_name\s*=\s*'+name+r'2?\b',maps).group(1))
 def there(m,x,y,name,s,e=0):
     go(m,x,y,e); time.sleep(2); shot(s); f=[p for p in folk(e) if name in p[0]]; check(any(not p[3] and not p[4] for p in f),name+' est la')
 def parle(name,e=0): check(meet(name,e),'parler a '+name); leave()

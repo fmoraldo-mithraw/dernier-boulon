@@ -30,17 +30,27 @@ def mat(base,rouille=0.,strie=None,tache=(60,46,34),clair=1.):
         if rouille: k=(n2*.55+run*.45)>(1-rouille); c[k]=RUST*(.60+.75*n1[k])[:,None]
         t=g[:,2]>.6; c[t]=c[t]*.72+np.array([128,104,84])*.24; e=np.clip(1-z/9,0,1); c*=(1-.28*e)[:,None]; return c,.05+.25*bool(rouille)
     return f
-BETON=mat((150,142,126)); ACIER=mat((112,104,94),.52); BLANC=mat((186,180,164),.38,(0,0,.055)); BOIS=mat((132,102,72),0); PLANCHE=mat((116,90,64),0,(.12,.12,0)); OS=mat((204,190,158)); NOIR=mat((52,46,42)); BRIQUE=mat((132,72,54),0,(0,0,.16))
+BETON=mat((150,142,126)); ACIER=mat((112,104,94),.52); BLANC=mat((186,180,164),.38,(0,0,.055)); BOIS=mat((132,102,72),0); PLANCHE=mat((116,90,64),0,(.12,.12,0)); NOIR=mat((52,46,42)); BRIQUE=mat((132,72,54),0,(0,0,.16))
 ROUGE=lambda p,g,b:(np.array([142,34,26])*(.55+.55*noise(*p.T,3,65)+.25*np.sin(p[:,0]*.35))[:,None],.05)
 BLEU=mat((84,110,126),.44,(0,0,.09)); JAUNE=lambda p,g,b:(np.array([172,138,58])*(.6+.4*noise(*p.T,2,66))[:,None],.05)
+def OS(p,g,b):
+    """De vieux os : jaunis, fendus en long, de la terre dans les creux et au pied."""
+    x,y,z=p.T; n1=noise(x,y,z,2,61); n2=noise(x,y,z,9,62); f=np.abs(noise(x*1.,y,z*.5,5,63)-.5)<.014; c=np.array([190,172,134])*(.48+.34*n1+.26*n2)[:,None]; c[f]*=.5; s=np.clip(1.05-z/26,0,1)*.65+np.clip((n2-.55)*2.6,0,1)*.45; s=np.clip(s,0,.85); return c*(1-s[:,None])+np.array([112,90,68])*(.5+.5*n1)[:,None]*s[:,None],.03
 def EAU(p,g,b):
     x,y,z=p.T; w=noise(x+6*noise(x,y,z*0,18,67),y*1.7,z*0,9,68); c=np.array([52,98,104])*(.62+.62*w)[:,None]; k=w>.74; c[k]=c[k]*.6+np.array([120,150,148])*.38; return c,.18
+def BRUNE(p,g,b): c,s=EAU(p,g,b); return c@np.array([[.55,.40,.22],[.62,.44,.24],[.20,.14,.08]]).astype(float),.05
 def TERRE(p,g,b): x,y,z=p.T; n1=noise(x,y,z,2,69); n2=noise(x,y,z,8,70); return np.array([140,110,88])*(.50+.40*n1+.24*n2)[:,None],.02
 def ROCHE(p,g,b):
     from carriere import roche
     x,y,z=p.T; n1=noise(x,y,z,2.0,51); n2=noise(x,y,z*.35,7,52); big=noise(x,y,z,55,53); f=noise(x,y,z*.08,5.5,54); side=g[:,2]<.62; c=np.array([180,147,119.])*(.50+.28*n1+.26*n2+.24*(big-.5))[:,None]; k=side&(f<.33); c[k]*=.55; b3=((z+16*noise(x,y,z*0,60,59))/43.)%1; k=side&(b3<.09); c[k]*=.66; t=~side; c[t]=np.array([140,107,89])*(.58+.42*n1+.22*n2)[t][:,None]; return c,.02
 def GALET(p,g,b): x,y,z=p.T; n1=noise(x,y,z,1.6,71); n2=noise(x,y,z,13,72); c=np.array([150,126,102])*(.42+.42*n1+.30*n2)[:,None]; fis=np.abs(noise(x,y,z*0,11,73)-.5)<.035; c[fis]*=.45; return c,.02
-def SEL(p,g,b): x,y,z=p.T; n1=noise(x,y,z,1.6,74); n2=noise(x,y,z,12,75); big=noise(x,y,z*0,46,78); c=np.array([158,140,120])*(.56+.30*n1+.22*n2)[:,None]; s=np.clip((big-.40)*2.4,0,1)*(.4+.6*n2); c=c*(1-.55*s[:,None])+np.array([186,174,156])*(.62+.3*n1)[:,None]*.55*s[:,None]; fis=np.abs(noise(x,y,z*0,17,76)-.5)<.03; c[fis]=np.array([104,86,70]); return c,.01      # terne et sale (Fabien : « le sel est trop clair »)
+def SUIE(p,g,b):
+    """Des briques qui ont brule (Fabien : « la cheminee doit etre plus sale ») : noires en haut et autour du foyer, des coulures, des joints manges, des briques parties, du sel au pied."""
+    x,y,z=p.T; n1=noise(x,y,z,2.0,91); n2=noise(x,y,z,8,92); run=noise(x,y,z*.07,4.5,93); u=np.where(np.abs(g[:,1])>np.abs(g[:,0]),x,y); rang=np.floor(z/6.2); br=np.floor((u+(rang%2)*6.5)/13.); h=((br*73856093+rang*19349663).astype(np.int64)*1103515245+12345>>7)%1000/999.
+    c=np.array([116,66,50.])*(.46+.30*n1+.20*n2+.30*(h-.5))[:,None]; j=(np.abs((z/6.2)%1-.5)>.40)|(np.abs(((u+(rang%2)*6.5)/13.)%1-.5)>.45); c[j]=np.array([74,64,54])*(.5+.5*n1[j])[:,None]; k=(h>.90)&~j; c[k]*=.42
+    s=np.clip((z-84)/46,0,1)*(.45+.8*n2)+np.clip(1-np.hypot((x+60)*.8,z-20)/40,0,1)*1.1+np.clip((run-.50)*3.4,0,1)*np.clip((z-20)/60,0,1)*.9; s=np.clip(s,0,.92); c=c*(1-s[:,None])+np.array([26,23,21])*(.7+.6*n1)[:,None]*s[:,None]
+    e=np.clip(1-z/13,0,1)*(n2>.34); c=c*(1-.7*e[:,None])+np.array([150,138,120])*(.5+.4*n1)[:,None]*.7*e[:,None]; d=g[:,2]>.6; c[d]=c[d]*.6+np.array([60,52,46])*.4; return c,.01
+def SEL(p,g,b): x,y,z=p.T; n1=noise(x,y,z,1.6,74); n2=noise(x,y,z,12,75); big=noise(x,y,z*0,46,78); c=np.array([138,122,104])*(.50+.32*n1+.24*n2)[:,None]; s=np.clip((big-.40)*2.4,0,1)*(.4+.6*n2); c=c*(1-.55*s[:,None])+np.array([172,160,142])*(.56+.34*n1)[:,None]*.55*s[:,None]; fis=np.abs(noise(x,y,z*0,17,76)-.5)<.03; c[fis]=np.array([104,86,70]); return c,.01      # terne et sale (Fabien : « le sel est trop clair »)
 VERT=lambda p,g,b:(np.array([74,104,56])*(.45+.8*noise(*p.T,2,77))[:,None],.02)
 def rocher(b,p,haut,ampl=1.):
     """Roche naturelle autour d'une distance b au bord, haute de haut : piliers, bancs, eboulis."""
@@ -153,6 +163,15 @@ def tresteau(p):
     tr=np.max([np.abs(((x)/11.)%1-.5)*11-3.,np.abs(y)-24,np.abs(z-176)-2.4,-x-282,x+44],0); o.append((1,tr)); rl=[wire(p,[(-282,s*9,180),(-48,s*9,180),(-22,s*9+2,168),(-10,s*9+3,146)],1.5) for s in (-1,1)]; o.append((2,np.min(rl,0)))
     a=np.radians(63); c_,s_=np.cos(a),np.sin(a); Q=p-np.array([4,2,96.]); q=np.stack([Q[:,0]*c_-Q[:,2]*s_,Q[:,1],Q[:,0]*s_+Q[:,2]*c_],1); w=np.maximum(box(q,(0,0,6),(62,23,25),1.2),-box(q,(8,22,4),(15,8,19),.5)); o.append((3,w)); o.append((2,np.min([box(q,(0,0,-22),(66,20,3),.6)]+[roue(q,(k,s*17,-29),7,2.2) for k in (-48,-34,34,48) for s in (-1,1)],0)))
     o.append((0,np.min([poutre(p,(a0,b0,2),(a1,b1,4),6,6) for a0,b0,a1,b1 in ((30,40,96,62),(60,-30,130,-12),(110,30,170,18),(150,58,210,44),(84,8,120,54))],0))); return o
+def seul(f,garde,coupe=None):
+    """La meme scene, dont on ne garde que certaines matieres, et une moitie."""
+    def h(p):
+        o=[(m,d) for m,d in f(p) if m in garde]; return o if coupe is None else [(m,np.maximum(d,coupe(p))) for m,d in o]
+    return h
+def pont(p): return seul(gue,(2,3,4))(p+np.array([26*np.sin(.6),0,0.]))
+def poutres(p): return [(m,np.maximum(d,-(np.hypot(p[:,0]+60,p[:,1]+30)-46)) if m==2 else d) for m,d in saltfork(p) if m==2]
+def cheminee(p): x,y,z=p.T; k=np.maximum(np.abs(x+60)-46,np.abs(y+26)-40); return [(1,np.maximum(d,k)) for m,d in saltfork(p) if m==1]
+def eolienne(p): return [(3,d) for m,d in saltfork(p) if m==3]
 LIEUX={ # nom : (scene, matieres, largeur, hauteur, x du pied, y du pied, profondeur)
  'camp_khan':(pont_autoroute,{0:BETON,1:ACIER,2:ROUGE,3:JAUNE},660,370,350,250,(420,900)),
  'station':(chateau_eau,{0:BLANC,1:ACIER,2:BETON,3:EAU,4:ROUGE},560,400,190,300,(360,800)),
@@ -160,12 +179,17 @@ LIEUX={ # nom : (scene, matieres, largeur, hauteur, x du pied, y du pied, profon
  'gue':(gue,{0:GALET,1:VERT,2:ACIER,3:PLANCHE,4:BETON},640,430,320,215,(420,900)),
  'camp_os':(os_geants,{0:OS,1:ROUGE,2:TERRE},640,360,330,235,(420,900)),
  'trois_citernes':(citernes,{0:BOIS,1:BOIS,2:ACIER,3:GALET},640,360,290,260,(380,850)),
- 'saltfork':(saltfork,{0:SEL,1:BRIQUE,2:NOIR,3:ACIER},640,400,320,280,(400,900)),
+ 'saltfork':(saltfork,{0:SEL,1:SUIE,2:NOIR,3:ACIER},640,400,320,280,(400,900)),
  'freres':(deux_freres,{0:ROCHE,1:BOIS,2:ACIER,3:PLANCHE},640,400,310,240,(400,900)),
+ 'station_brune':(chateau_eau,{0:BLANC,1:ACIER,2:BETON,3:BRUNE,4:ROUGE},560,400,190,300,(360,800)),
+ 'pont':(pont,{2:ACIER,3:PLANCHE,4:BETON},640,430,320,215,(420,900)),
+ 'os_loin':(seul(os_geants,(0,1),lambda p:p[:,1]-1.),{0:OS,1:ROUGE},640,360,330,235,(420,900)), 'os_pres':(seul(os_geants,(0,),lambda p:-(p[:,1]-1.)),{0:OS},640,360,330,235,(420,900)), 'os_fosse':(seul(os_geants,(2,)),{2:TERRE},640,360,330,235,(420,900)),
+ 'poutres':(poutres,{2:NOIR},640,400,320,280,(400,900)), 'cheminee':(cheminee,{1:SUIE},640,400,320,280,(400,900)), 'eolienne':(eolienne,{3:ACIER},640,400,320,280,(400,900)),
  'gorge':(tresteau,{0:BOIS,1:PLANCHE,2:ACIER,3:BLEU},640,400,300,285,(400,850))}
+ECH={'station':1.25,'station_brune':1.25,'trois_citernes':1.35,'pont':1.75,'os_loin':1.4,'os_pres':1.4,'os_fosse':1.4,'cheminee':1.6,'poutres':1.35,'eolienne':1.6}      # la taille d'un personnage : 67 unites (Fabien : « trop petits par rapport au reste »)
 def faire(a):
-    name,pal,out=a; from PIL import Image; import time; t0=time.time(); f,m,W,H,ax,ay,depth=LIEUX[name]; mask=None
-    rgb,on,ax,ay=render(f,m,W,H,ax,ay,seed=3,n=FIN,dust=.10,bump=.14,shadow=0 if name in ('source','gue') else 420,amb=.30,depth=depth)
+    name,pal,out=a; from PIL import Image; import time; t0=time.time(); f0,m,W,H,ax,ay,depth=LIEUX[name]; e=ECH.get(name,1.); W,H,ax,ay=(int(round(v*e)) for v in (W,H,ax,ay)); depth=tuple(v*e for v in depth); f=lambda p:[(k,d*e) for k,d in f0(p/e)]; m={k:((lambda p,n,b,F=F:F(p/e,n,b)) if F is SUIE else F) for k,F in m.items()}
+    rgb,on,ax,ay=render(f,m,W,H,ax,ay,seed=3,n=FIN,dust=.10,bump=.14,shadow=0 if name in ('source','gue','pont','os_loin','os_pres','os_fosse') else 420*e,amb=.30,depth=depth)
     if name=='gue':        # le sol de la carte reste ce qu'il est : on ne garde que le lit et le pont
         right,far,up,look=axes(); gx,gy=np.meshgrid(np.arange(W)+.5-ax,np.arange(H)+.5-ay); G=gx.ravel()[:,None]*right-(gy.ravel()/np.sin(EL))[:,None]*far; x,y,_=G.T; m_=26*np.sin(y*.011+.6); L=118+16*noise(x*0,y,x*0,60,11)+9*noise(x,y,x*0,7,17); lit_=(np.abs(x-m_)<L).reshape(H,W); pont=((np.abs(y+20)<78)&(np.abs(x)<275)).reshape(H,W); d=np.abs(rgb-np.array([140,118,96])*.62).sum(-1)
         on&=lit_|(pont&(np.minimum(rgb[...,0]-rgb[...,1],99)>34))|(pont&(rgb.max(-1)-rgb.min(-1)<26))

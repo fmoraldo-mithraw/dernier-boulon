@@ -7,7 +7,7 @@ def check(ok,what):
     print(('   OK ' if ok else '!!! ')+what)
     if not ok: FAIL.append(what)
 maps=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','bench','data','data','maps.txt'),encoding='latin1').read()
-def number(name): return int(re.search(r'(?is)\[Map (\d+)\](?:(?!\[Map).)*?map_name\s*=\s*'+name+r'\b',maps).group(1))
+def number(name): return int(re.search(r'(?is)\[Map (\d+)\](?:(?!\[Map).)*?map_name\s*=\s*'+name+r'2?\b',maps).group(1))
 D1,D2,CA,SO,GR,GU,DH=[number(n) for n in ('depot1','depot2','carrie2','source','grotte','gue','dehors')]; N=f'q{MODE}_'
 def P(t): check(pick(t),'reponse : '+t[:50])
 def seen(name,e=0): return any(name in q[0] and not q[3] and not q[4] for q in folk(e))
@@ -22,6 +22,7 @@ def purge(rx,e):
         if not l: break
         for q in l: cmd(f'kill {h(q[1],q[2])} {e}',wait=.15)
     cmd('endcombat','heal'); cmd('hours 1'); time.sleep(2)
+def fente(): usex(92,89,0,S+1019,wait=4); check(ou()==(GR,0),f'la fente, derriere l\'eau : {ou()}'); OPEN[0]=0
 def passe(x,y,e,vers): usex(x,y,e,S+(139 if vers[2] else 584),wait=4); check(ou()==vers[:2],f'passage {x},{y} -> {vers[:2]} : {ou()}'); OPEN[0]=0
 BETES=r'Rat |ecko|corpion|cochon|taupe|ecko|riffemort|Fourmi'
 new(); cmd('give 41 3000','give 40 6','give 51 2','stat 4 8','stat 1 8','stat 0 8','xp 45000'); [cmd(f'sk {k} 230') for k in (3,7,8,9,10,11,12,13,14,15)]
@@ -39,9 +40,9 @@ usex(104,85,1,S+1019); shot(N+'mur'); P('Comparer'); shot(N+'mur2'); leave(); sf
 # la Source et sa grotte
 go(SO,64,112,0); time.sleep(1); at(98,108,0,'source')
 if MODE<3:
-    meet('Sarna',0); shot(N+'sarnai'); P('Un des vôtres'); P('la lettre' if MODE==1 else 'mains d\'Orhan'); shot(N+'preuve'); P('deux cents ans'); leave(); sfall('bosarnai',2); at(110,92,0,'fente'); passe(112,90,0,(GR,0,0))
+    meet('Sarna',0); shot(N+'sarnai'); P('Un des vôtres'); P('la lettre' if MODE==1 else 'mains d\'Orhan'); shot(N+'preuve'); P('deux cents ans'); leave(); sfall('bosarnai',2); at(110,92,0,'fente'); fente()
 else:
-    m=re.findall(r'hour (\d+)',cmd('hour',wait=.3)); cmd('hours %d'%((23-(int(m[-1])//100 if m else 12))%24),wait=.5); at(110,92,0,'fente'); passe(112,90,0,(GR,0,0))
+    m=re.findall(r'hour (\d+)',cmd('hour',wait=.3)); cmd('hours %d'%((23-(int(m[-1])//100 if m else 12))%24),wait=.5); at(110,92,0,'fente'); fente()
 shot(N+'grotte'); print('  betes',[(q[0],q[1],q[2]) for q in folk(0)]); purge(BETES,0)
 if MODE==3: cmd('sneak'); XC,YC=map(int,re.search(r'coffre=(\d+),(\d+)',open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','work','make.log'),encoding='utf-8',errors='replace').read()).groups()); usex(XC,YC,0,128); shot(N+'coffre'); P('Crocheter'); shot(N+'carte'); leave(); sfall('boboucar',1)
 else:

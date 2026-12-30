@@ -2,7 +2,7 @@
 import sys,os,re; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 from drv import *
 maps=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','bench','data','data','maps.txt'),encoding='latin1').read()
-def number(name): return int(re.search(r'(?is)\[Map (\d+)\](?:(?!\[Map).)*?map_name\s*=\s*'+name+r'\b',maps).group(1))
+def number(name): return int(re.search(r'(?is)\[Map (\d+)\](?:(?!\[Map).)*?map_name\s*=\s*'+name+r'2?\b',maps).group(1))
 D1,D2,D3,VI,VT,GU,SO,FE,CO,PO,NC=[number(n) for n in ('depot1','depot2','depot3','vitrine','abri48','gue','source','ferme','compto','pompe','ncr2')]
 V={1:[(D1,[('entree',97,139,0),('hopital',98,71,0),('hopital_dehors',101,82,0),('maison_a',106,104,0),('maison_b',120,84,0),('maison_c',137,91,0)]),
  (D2,[('fontaine',109,81,0),('palais_dehors',80,113,0),('palais',79,92,0),('palais_bureau',93,91,0),('palais_livres',69,92,0),('tribunal_dehors',91,142,0),('tribunal',92,130,0),('cellule',70,128,0),('police',69,141,0),('eaux_dehors',126,121,0),('eaux',135,119,0),('skumpitt_dehors',113,111,0),('skumpitt',113,99,0),('cobb',80,67,0),('maison_d',143,97,0),('maddox',113,141,0),('maison_e',119,131,0)]),

@@ -2,7 +2,7 @@
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from sorties import *
 by={p[0].upper().replace('.MAP',''):p for p in P}; maps=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','bench','data','data','maps.txt'),encoding='latin1').read()
-def number(n): return int(re.search(r'(?is)\[Map (\d+)\](?:(?!\[Map).)*?map_name\s*=\s*'+n.lower()+r'\b',maps).group(1))
+def number(n): return int(re.search(r'(?is)\[Map (\d+)\](?:(?!\[Map).)*?map_name\s*=\s*'+n.lower()+r'2?\b',maps).group(1))
 SORTIR=[z[0] for z in by['BOULON2'][4] if z[1]<0][0]; SORTIE={'DEPOT1':(199-73)+149*200,'DEHORS':(199-134)+90*200}   # ces deux cartes ne viennent pas de Gates.cs
 def va(c,wait=3):                          # et on ferme la conversation de qui nous interpelle a l'arrivee
     n=len(log()); cmd(c,wait=wait); time.sleep(.5)

@@ -6,7 +6,7 @@ def check(ok,what):
     print(('   OK ' if ok else '!!! ')+what)
     if not ok: FAIL.append(what)
 maps=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','bench','data','data','maps.txt'),encoding='latin1').read()
-def number(name): return int(re.search(r'(?is)\[Map (\d+)\](?:(?!\[Map).)*?map_name\s*=\s*'+name+r'\b',maps).group(1))
+def number(name): return int(re.search(r'(?is)\[Map (\d+)\](?:(?!\[Map).)*?map_name\s*=\s*'+name+r'2?\b',maps).group(1))
 EG,XA,XB,XC,XD,XE,XF=[number(n) for n in ('eglise','colonne','balanco','meteo9','deuxpui','arretbu','fossepa')]
 def P(t): check(pick(t),'reponse : '+t[:50])
 def sfall(name,n):

@@ -3,7 +3,7 @@ import sys,os,re,time,subprocess; sys.path.insert(0,os.path.join(os.path.dirname
 from drv import *
 OUT=os.path.expanduser('~/boulon-banc/hd/brut'); os.makedirs(OUT,exist_ok=True)
 maps=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','bench','data','data','maps.txt'),encoding='latin1').read()
-def number(name): return int(re.search(r'(?is)\[Map (\d+)\](?:(?!\[Map).)*?map_name\s*=\s*'+name+r'\b',maps).group(1))
+def number(name): return int(re.search(r'(?is)\[Map (\d+)\](?:(?!\[Map).)*?map_name\s*=\s*'+name.replace('saltfrk','saltfr')+r'2?\b',maps).group(1))
 def until(c,rx,sec=30):   # envoie la commande et attend la ligne, le moteur etant lent a cette taille
     n=len(log()); cmd(c,wait=0.1); end=time.time()+sec
     while time.time()<end:

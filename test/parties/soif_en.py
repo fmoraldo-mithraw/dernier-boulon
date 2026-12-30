@@ -6,7 +6,7 @@ def check(ok,what):
     print(('   OK ' if ok else '!!! ')+what)
     if not ok: FAIL.append(what)
 maps=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','bench','data','data','maps.txt'),encoding='latin1').read()
-def number(name): return int(re.search(r'(?is)\[Map (\d+)\](?:(?!\[Map).)*?map_name\s*=\s*'+name+r'\b',maps).group(1))
+def number(name): return int(re.search(r'(?is)\[Map (\d+)\](?:(?!\[Map).)*?map_name\s*=\s*'+name+r'2?\b',maps).group(1))
 D1,D2,D3,PO,CK,CC,NC=[number(n) for n in ('depot1','depot2','depot3','pompe','campkh','collec','ncr2')]
 new(); cmd('give 41 5000','stat 4 9','stat 1 9'); [cmd(f'sk {k} 200') for k in (7,8,9,12,13,14)]
 def tour(m,x,y,e,names):
