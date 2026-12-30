@@ -1,5 +1,5 @@
 @ BOBAYAN | Bayan, au camp des os | Bayan, at the camp of bones | Pour Togoril ! | For Togoril! | none | Bayan | Bayan
-! Un Khan en cuir rouge et en bronze. Il porte trois plaques d'identité de la RNC à la ceinture, et elles tintent quand il bouge. | A Khan in red leather and bronze. He has three NCR dog tags on his belt, and they clink when he moves.
+! Un Khan en armure noire et rouge, avec des cornes au casque. Il porte trois plaques d'identité de la RNC à la ceinture, et elles tintent quand il bouge. | A Khan in black and red armor, with horns on the helmet. He has three NCR dog tags on his belt, and they clink when he moves.
 * fini {&OSSEKH>=1}
 * accueil
 = fini
@@ -54,7 +54,7 @@ C'est une route. Elle part d'ici, elle évite la ville, et elle s'arrête sur un
 - . {} [Noter l'endroit.] | [Mark the place.]
 
 @ BOCHECH | Checheg, à Trois-Citernes | Checheg, at Three Cisterns | Ouvrez la grange ! | Open the barn! | none | Checheg | Checheg
-! Une femme en cuir rouge et en bronze, les cheveux coupés au couteau. Elle a une clé de chambre pendue au cou, comme un bijou. | A woman in red leather and bronze, her hair cut with a knife. She's wearing a room key around her neck like a jewel.
+! Une femme en armure noire et rouge, avec des cornes au casque. Elle a une clé de chambre pendue au cou, comme un bijou. | A woman in black and red armor, with horns on the helmet. She's wearing a room key around her neck like a jewel.
 * fini {&HAMEKH>=1}
 * accueil
 = fini
@@ -62,8 +62,10 @@ C'est réglé. Passe ton chemin. | It's settled. Move along.
 - . {} [Partir.] | [Leave.]
 = accueil
 Pas un pas de plus. Elle ne lève pas son arme, elle montre la grange du menton. "Sept personnes, et un homme à moi avec un bidon d'essence. Si tu tires, il l'allume. Ce n'est pas de la méchanceté, c'est de l'organisation." | Not one more step. She doesn't raise her gun, she points at the barn with her chin. "Seven people, and a man of mine with a can of gasoline. If you shoot, he lights it. It isn't cruelty, it's organization."
+? {&OTAGES=1; &OTAPAY=1} Tu as payé, ils sont partis, et j'ai tenu parole. Il n'y a plus que le puits, ici, et il est à nous jusqu'aux pluies. Qu'est-ce que tu veux encore ? | You paid, they've gone, and I kept my word. There's nothing left here but the well, and it's ours until the rains. What more do you want?
 ? {&OTAGES=1} Pas un pas de plus. Elle montre la grange du menton. "Sept personnes, et un homme à moi avec un bidon d'essence." Elle attend que quelque chose bouge dans la grange. Rien ne bouge. | Not one more step. She points at the barn with her chin. "Seven people, and a man of mine with a can of gasoline." She waits for something to move in the barn. Nothing moves.
-- vide {&OTAGES=1} La grange est vide. Va voir. | The barn's empty. Go and look.
+- vide2 {&OTAGES=1; &OTAPAY=1} Parler de toi. | To talk about you.
+- vide {&OTAGES=1; &OTAPAY=0} La grange est vide. Va voir. | The barn's empty. Go and look.
 - veut {&OTAGES=0} Qu'est-ce que tu veux ? | What do you want?
 - feu {&OTAGES=0} [Se battre.] | [Fight.]
 - . {&OTAGES>=1; &HAMEKH:=2} [Se battre.] | [Fight.]
@@ -78,12 +80,12 @@ Tu arrives à la porte avant la flamme. La barre saute, l'homme au bidon aussi, 
 - . {} [Te retourner.] | [Turn around.]
 = veut
 Qu'on nous laisse le puits jusqu'aux pluies. Après, on s'en va, et ils sortent. Ou alors tu les rachètes tout de suite : cinq mille dollars, parce qu'ils sont sept et que je n'ai jamais su diviser. | To be left alone with the well until the rains. Then we go, and they come out. Or else you buy them back right now: five thousand dollars, because there are seven of them and I never could divide.
-- rachat {&OTAGES=0; c>=5000; caps -5000; &OTAGES:=1; xp 800; karma 15} Voilà cinq mille dollars. Ouvre. | Here's five thousand dollars. Open up.
+- rachat {&OTAGES=0; c>=5000; caps -5000; &OTAGES:=1; &OTAPAY:=1; xp 800; karma 15} Voilà cinq mille dollars. Ouvre. | Here's five thousand dollars. Open up.
 ~ rachat2/rachat_non 15 -30 {&OTAGES=0; c>=2000} Deux mille, et tu n'as plus à les nourrir. | Two thousand, and you won't have to feed them anymore.
 - feu {&OTAGES=0} [Se battre.] | [Fight.]
 - . {&OTAGES>=1; &HAMEKH:=2} [Se battre.] | [Fight.]
 - . {} [Reculer.] | [Back away.]
-= rachat2 {caps -2000; &OTAGES:=1; xp 1000; karma 15}
+= rachat2 {caps -2000; &OTAGES:=1; &OTAPAY:=1; xp 1000; karma 15}
 Elle calcule ce que mangent sept personnes, sur ses doigts, et cela se voit qu'elle l'a déjà fait. "Ouvrez", dit-elle. Ils sortent en se tenant par la main, comme des enfants, et ils ne s'arrêtent pas de marcher. | She works out on her fingers what seven people eat, and you can tell she's done it before. "Open up," she says. They come out holding hands, like children, and they don't stop walking.
 - vide2 {} Maintenant, parlons de toi. | Now let's talk about you.
 - . {} [Reculer.] | [Back away.]
@@ -135,7 +137,7 @@ Sous l'assiette, il y a une clé, avec une étiquette en plastique vert et un di
 - . {} [Prendre la clé.] | [Take the key.]
 
 @ BODORJG | Dorj, qui nourrit les bêtes | Dorj, who feeds the beasts | Lâchez-la ! | Let her loose! | none | Dorj | Dorj
-! Un petit homme en cuir rouge. Il lui manque trois doigts, et il porte un sifflet en os autour du cou. | A small man in red leather. He's missing three fingers, and he wears a bone whistle around his neck.
+! Un petit homme dans une grande armure à cornes, noire et rouge. Il lui manque trois doigts, et il porte un sifflet en os autour du cou. | A small man in a big suit of horned armor, black and red. He's missing three fingers, and he wears a bone whistle around his neck.
 * fini {&MOTEKH>=1}
 * gagne {&ARENEB=2}
 * pari {&ARENEB=1}
@@ -162,6 +164,7 @@ Des griffemorts. Togoril en a trouvé six oeufs, dans une vieille ménagerie, av
 - . {} [Reculer.] | [Back away.]
 = doigts {&SIFDIT:=1}
 Un par bête, le jour où elles ont compris le sifflet. Il touche l'os, à son cou. "Deux coups longs, elles se couchent. Un coup court, elles se lèvent. Entre les deux, il vaut mieux ne pas avoir le hoquet." | One for each beast, on the day it understood the whistle. He touches the bone at his neck. "Two long notes, they lie down. One short one, they get up. In between, you'd better not have the hiccups."
+? {&SIFLET=1} Un par bête, le jour où elles ont compris le sifflet. Il cherche l'os à son cou, il ne le trouve pas, et il laisse retomber sa main. "Deux coups longs, elles se couchent. Un coup court, elles se lèvent. Entre les deux, il vaut mieux ne pas avoir le hoquet." | One for each beast, on the day it understood the whistle. He feels for the bone at his neck, doesn't find it, and lets his hand drop. "Two long notes, they lie down. One short one, they get up. In between, you'd better not have the hiccups."
 - siffle {&SIFLET=0; c>=1500} Je vous achète ce sifflet. | I'll buy that whistle from you.
 ~ vole/vole_non 10 -25 {&SIFLET=0} [Couper la ficelle du sifflet pendant qu'il montre sa main.] | [Cut the whistle's string while he shows you his hand.]
 - piscine {} Et la piscine ? | And the pool?
@@ -214,7 +217,7 @@ Il descend l'échelle, et il pose sa main sur les rayures. Il reste comme ça un
 - . {} [Reposer le registre.] | [Put the register down.]
 
 @ BOBATAR | Bataar, premier capitaine | Bataar, first captain | A boire ! | Drinks! | none | Bataar | Bataar
-! Un homme énorme, avec une mitrailleuse posée contre sa jambe comme un chien. Il a une bouteille dans chaque main, et il te les montre toutes les deux. | An enormous man with a minigun leaning against his leg like a dog. He has a bottle in each hand, and he shows you both.
+! Un homme énorme, dans une armure à cornes, avec une mitrailleuse posée contre sa jambe comme un chien. Il a une bouteille dans chaque main, et il te les montre toutes les deux. | An enormous man in horned armor, with a minigun leaning against his leg like a dog. He has a bottle in each hand, and he shows you both.
 * fini {&BATAAR>=1}
 * accueil
 = fini
@@ -242,7 +245,7 @@ Tu tiens jusqu'à la sixième. Il te rattrape avant que tu tombes, avec beaucoup
 - . {} [Reculer.] | [Back away.]
 
 @ BONARAN | Narantsetseg, deuxième capitaine | Narantsetseg, second captain | Bouge encore. | Move again. | none | Narantsetseg | Narantsetseg
-! Une femme en cuir rouge, très droite. Son fusil est en morceaux sur un linge blanc. Puis tu clignes des yeux, et il ne l'est plus. | A woman in red leather, standing very straight. Her rifle is in pieces on a white cloth. Then you blink, and it isn't.
+! Une femme en armure noire et rouge, très droite. Son fusil est en morceaux sur un linge blanc. Puis tu clignes des yeux, et il ne l'est plus. | A woman in black and red armor, standing very straight. Her rifle is in pieces on a white cloth. Then you blink, and it isn't.
 * fini {&NARANS>=1}
 * accueil
 = fini
@@ -282,7 +285,7 @@ Les gens qui parlent bien tirent mal, dit-elle. C'est une moyenne. | People who 
 - . {} [Reculer.] | [Back away.]
 
 @ BOKUCHL | Kuchlug, troisième capitaine | Kuchlug, third captain | Je double ! | I double! | none | Kuchlug | Kuchlug
-! Un homme maigre, avec une masse sur l'épaule et des dés dans la main. Il sourit avant que tu parles, comme quelqu'un qui connaît la fin. | A thin man with a sledgehammer on his shoulder and dice in his hand. He's smiling before you speak, like somebody who knows how it ends.
+! Un homme maigre, dans une armure à cornes, avec une masse sur l'épaule et des dés dans la main. Il sourit avant que tu parles, comme quelqu'un qui connaît la fin. | A thin man in horned armor, with a sledgehammer on his shoulder and dice in his hand. He's smiling before you speak, like somebody who knows how it ends.
 * fini {&KUCHLU>=1}
 * accueil
 = fini

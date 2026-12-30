@@ -196,7 +196,7 @@ N'approchez pas de l'eau. Il l'a dit avant de lever son fusil, et cela le surpre
 ~ sort/sort_non 14 -25 {} La voie est ouverte. Posez les armes, et montez. | The way out's open. Put down your guns, and climb.
 - sortsain {&CAMPTU>=2} Au camp, je les ai laissés partir. Je peux recommencer. | At the camp, I let them go. I can do it again.
 - soigne {x(&ABBDIT == 1 or has_skill(dude_obj, 7) >= 80)} Il lui faut du charbon et de l'eau propre. Il lui reste une heure. | He needs charcoal and clean water. He has an hour left.
-- bat {&SABOTE:=2} Il y a des enfants dans ces lits. [Se battre.] | There are children in those beds. [Fight.]
+- bat {&SABOTE:=2} Il y a une ville, au bout de ce tuyau. [Se battre.] | There's a town at the end of this pipe. [Fight.]
 = pourquoi {&TEMNOM:=1}
 Temur a dit : ils vomiront trois jours, et ils partiront. C'est tout. Trois jours. Il lève ses mains. "Il ne nous a pas dit de mettre des gants. Il n'en avait pas, lui non plus. Je crois qu'il ne savait pas." | Temur said: they'll throw up for three days, and they'll leave. That's all. Three days. He holds up his hands. "He didn't tell us to wear gloves. He wasn't wearing any either. I don't think he knew."
 - accueil2 {} [Le laisser finir.] | [Let him finish.]
@@ -207,7 +207,7 @@ Et vous, vous venez pour quoi ? Pour nous, ou pour l'eau ? | So what did you com
 - soigne {x(&ABBDIT == 1 or has_skill(dude_obj, 7) >= 80)} Celui qui tousse a une heure devant lui. Il lui faut du charbon et de l'eau propre. | The one who's coughing has an hour left. He needs charcoal and clean water.
 - bat {&SABOTE:=2} Pour vous. [Se battre.] | You. [Fight.]
 = sort {&SABOTE:=1; &ORHSAI:=1; xp 900; karma 5; fade}
-Il pose son fusil dans l'eau, sans y penser, et il regarde le canon devenir brun. Ils passent un par un, en te laissant le mur. Le dernier porte celui qui tousse. "La caisse est à côté", dit Orhan. "Prenez-la. On ne veut rien garder de cette journée." | He lays his rifle down in the water without thinking, and watches the barrel turn brown. They go by one at a time, leaving you the wall. The last one is carrying the one who coughs. "The chest is next door," says Orhan. "Take it. We don't want to keep anything from today."
+Il pose son fusil dans l'eau, sans y penser, et il regarde le canon devenir brun. Ils passent un par un, en te laissant le mur. Le dernier porte celui qui tousse. "Le coffre est à côté", dit Orhan. "Prenez-le. On ne veut rien garder de cette journée." | He lays his rifle down in the water without thinking, and watches the barrel turn brown. They go by one at a time, leaving you the wall. The last one is carrying the one who coughs. "The chest is next door," says Orhan. "Take it. We don't want to keep anything from today."
 - . {} [Les regarder monter.] | [Watch them climb.]
 = sortsain {&SABOTE:=1; &ORHSAI:=1; xp 800; karma 10; fade}
 "Ma femme était au camp", dit-il. Il attend, et tu hoches la tête. Il pose son fusil contre le mur, au sec, avec soin, comme on range un outil qu'on ne reprendra pas. "Alors on monte." | "My wife was at the camp," he says. He waits, and you nod. He leans his rifle against the wall, where it's dry, carefully, the way you put away a tool you won't be using again. "Then we'll climb."
@@ -257,8 +257,8 @@ Elle est froide, et elle n'a pas du tout le même goût que la fontaine. Celle-c
 Elle coule toujours. Tu as l'impression idiote qu'elle t'attendait. | It's still running. You have the silly feeling that it was waiting for you.
 - . {} [T'éloigner.] | [Step away.]
 
-@ BOCOFSA | Caisse des Khans | The Khans' chest | ... | ... | none | Caisse | Chest
-! Une caisse en bois, au sec, sur un lit de camp. C'est la seule chose qu'ils aient pensé à mettre en hauteur. | A wooden chest, dry, up on a cot. It's the only thing they thought to keep off the floor.
+@ BOCOFSA | Coffre des Khans | The Khans' chest | ... | ... | none | Coffre | Chest
+! Un coffre de métal, poussé contre le mur, loin de l'eau. C'est la seule chose qu'ils aient pensé à mettre au sec. | A metal chest pushed up against the wall, well away from the water. It's the only thing they thought to keep dry.
 * vide {&SABORD=1}
 * accueil
 = accueil
@@ -274,5 +274,5 @@ Deux bâtons de dynamite, trois stimpaks, quatre cents dollars, et une feuille d
 Le couvercle grince. A côté, les voix s'arrêtent, mais la toux continue. | The lid creaks. Next door the voices stop, but the coughing goes on.
 - . {} [Ne plus bouger.] | [Keep still.]
 = vide
-Une caisse vide, encore sèche. | An empty chest, still dry.
+Un coffre vide, encore sec. | An empty chest, still dry.
 - . {} [Refermer.] | [Close it.]

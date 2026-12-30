@@ -1,7 +1,9 @@
 @ BOMARTI | Martin Bell, de l'Abri 48 | Martin Bell, of Vault 48 | Au secours ! | Help! | depot | Martin Bell | Martin Bell
-! Un homme en combinaison bleue, repassée. Il tient une enveloppe des deux mains, comme un plateau. | A man in a pressed blue suit. He's holding an envelope in both hands, like a tray.
+! Un homme en combinaison bleue, repassée. Il a un seau à la main, et une enveloppe qui dépasse de sa poche, bien droite. | A man in a pressed blue suit. He has a bucket in his hand, and an envelope sticking out of his pocket, perfectly straight.
 * sait {&SECRET>=3}
-* mens {&SASVU=1; &MARVER=0}
+* mens {&SASVU=1; &MARVER=0; met}
+* perdu {&MARVER=1}
+* muet {&MARVER=2}
 * retour {met}
 * accueil
 = accueil {met; &VUMART:=1; &VTENTR:=1}
@@ -30,7 +32,7 @@ Vous avez fait le tour ? C'est propre, hein ? On savait que quelqu'un viendrait,
 - conduit {} Je suis entré<^e> par le conduit d'eau. | I came in through the water duct.
 - . {} A plus tard, Martin. | See you later, Martin.
 = lettre {&MARLET:=1}
-Toutes les semaines. Il te tend l'enveloppe. "Je les donne au Dirigeant, il les envoie. Mais vous, vous allez ressortir. Si vous la croisez... Il n'y a rien d'important dedans. Je lui dis que le robinet de la cuisine est réparé." | Every week. He holds the envelope out to you. "I give them to the Overseer, and he sends them. But you'll be going back out. If you run into her... There's nothing important in it. I'm telling her the kitchen tap's been fixed."
+Toutes les semaines. Il sort l'enveloppe de sa poche, et il te la tend. "Je les donne au Dirigeant, il les envoie. Mais vous, vous allez ressortir. Si vous la croisez... Il n'y a rien d'important dedans. Je lui dis que le robinet de la cuisine est réparé." | Every week. He takes the envelope out of his pocket and holds it out to you. "I give them to the Overseer, and he sends them. But you'll be going back out. If you run into her... There's nothing important in it. I'm telling her the kitchen tap's been fixed."
 - retour {iq 0} [Prendre la lettre.] | [Take the letter.]
 = conduit
 Par le conduit ? Il réfléchit, et tu vois la pensée arriver, s'arrêter, et repartir. "C'est drôle", dit-il. "On nous a toujours dit qu'on ne pouvait pas passer par là." | Through the duct? He thinks about it, and you see the thought arrive, stop, and go away again. "That's funny," he says. "They always told us you couldn't get through that way."
@@ -46,6 +48,13 @@ Il ne crie pas. Il demande si la valise était là. Verte. Tu dis oui. Il demand
 = mens2
 "Oui", dit-il. "C'est grand." Il reprend son seau. Il ne te demandera plus rien. | "Yes," he says. "It's big." He picks up his bucket. He won't ask you anything again.
 - . {} [Partir.] | [Leave.]
+= perdu
+Je n'ai rien dit aux autres. Il a vidé son seau, et il le tient toujours. "Il y en a qui ont des enfants sur ce mur. Je ne sais pas comment on dit une chose pareille à midi, avec tout le monde à table. Vous, vous le savez ?" | I haven't told the others. He's emptied his bucket, and he's still holding it. "Some of them have children up on that wall. I don't know how you say a thing like that at noon, with everybody at the table. Do you?"
+- . {} Pas encore. | Not yet.
+= muet
+Il te sourit, comme on sourit à quelqu'un dans un couloir, et il recommence à frotter une grille qui brille déjà. | He smiles at you, the way people smile at somebody in a corridor, and goes back to scrubbing a grating that's already shining.
+- verite {} Martin. J'ai menti. La porte du dehors ne s'est jamais ouverte. | Martin. I lied. The outer door has never opened.
+- . {} [Le laisser frotter.] | [Leave him to his scrubbing.]
 = sait
 J'ai écrit une autre lettre. Celle-là, je suis allé la poser moi-même. Le robinet de la cuisine refuit. Je le lui ai dit. | I wrote another letter. This one I went and delivered myself. The kitchen tap's leaking again. I told her so.
 - . {} [Lui serrer la main.] | [Shake his hand.]
@@ -97,15 +106,19 @@ Je n'ai rien dit. J'ai refermé la valise, et je souris quand on me regarde. Je 
 - . {} Encore un peu de patience. | Just a little longer.
 = libre
 Je suis sortie. Par le conduit, à quatre pattes. J'ai regardé pendant une heure. Il n'y a pas de prairie, et pas de rivière. Elle réfléchit. "Il ne fallait pas de manteau." | I went out. Through the duct, on my hands and knees. I looked for an hour. There's no meadow, and no river. She thinks about it. "I didn't need a coat."
+? {&FINSOI=4} J'ai fait la fontaine onze fois, et l'eau n'est jamais pareille. Elle te montre son carnet sans te le donner. "La dame du palais m'a dit que c'était interdit d'y mettre les pieds. Ensuite, elle a ri, et elle est rentrée. Alors j'ai mis les pieds. Il ne fallait pas de manteau." | I've done the fountain eleven times, and the water's never the same twice. She shows you her notebook without handing it over. "The lady from the palace told me it was forbidden to put your feet in. Then she laughed, and went back inside. So I put my feet in. I didn't need a coat."
 - . {} Non. | No.
 
 @ BOADAVT | Ada Novak, aux pompes | Ada Novak, on the pumps | A moi, les outils ! | Grab your tools! | depot | Ada Novak | Ada Novak
 ! Une femme à la combinaison tachée, la seule de tout l'abri. Elle regarde tes bottes, puis le conduit, puis tes bottes. | A woman in a stained suit, the only one in the whole Vault. She looks at your boots, then the duct, then your boots.
+* vanne {&SECRET>=3; &SOIF<4; &ADAEAU=1}
+* vannedem {&SECRET>=3; &SOIF<4}
 * libre {&SECRET>=3}
 * retour {met}
 * accueil
 = accueil {met}
 Vous êtes passé<^e> par mon conduit. Vous avez dévissé ma grille. Elle n'a pas l'air fâchée, elle a l'air de faire une addition. "Ada Novak. Les pompes. On a une rivière, sous les pieds. On en prend une goutte, et le reste s'en va. Je me suis toujours demandé où." | You came in through my duct. You unscrewed my grating. She doesn't look angry, she looks as if she were doing a sum. "Ada Novak. Pumps. We've got a river under our feet. We take a drop, and the rest runs off. I always wondered where to."
+? {&GRIAPP=1} C'est vous qui avez appelé, dans mon conduit. C'est moi qui ai dévissé, j'avais les mains qui tremblaient. Elle n'a pas l'air émue, elle a l'air de faire une addition. "Ada Novak. Les pompes. On a une rivière, sous les pieds. On en prend une goutte, et le reste s'en va. Je me suis toujours demandé où." | You're the one who called, down my duct. I'm the one who undid the screws, and my hands were shaking. She doesn't look moved, she looks as if she were doing a sum. "Ada Novak. Pumps. We've got a river under our feet. We take a drop, and the rest runs off. I always wondered where to."
 - ville {} Dans une ville qui meurt de soif. On lui a empoisonné son eau. | To a town that's dying of thirst. Somebody poisoned its water.
 - addition {} Vous comptez quoi ? | What are you adding up?
 - . {} A plus tard. | Later.
@@ -117,10 +130,10 @@ Combien de gens ? Trois cents ? Elle compte sur ses doigts, et elle n'en a pas b
 Vous êtes entré<^e> par le conduit. Un adulte, avec un sac. Donc on peut sortir par là. Alors pourquoi, depuis toujours, on nous dit que le seul chemin, c'est le sas ? Elle baisse la voix. "Et pourquoi un seul par an ? L'air est bon. Je l'ai mesuré il y a six ans. Je n'ai pas osé le dire." | You came in by the duct. A grown person, with a bag. So people can get out that way. Then why have they always told us the only way is the airlock? She lowers her voice. "And why only one a year? The air's good. I measured it six years ago. I didn't dare tell anybody."
 - clek {&KELOUT=1; &CLEQUA=0} Simon Keller est vivant. Il n'a jamais écrit de lettre. | Simon Keller is alive. He never wrote a letter.
 - cle {&LETVUE=1; &CLEQUA=0} Toutes les lettres ont la même écriture. | All the letters are in the same handwriting.
-- cle0 {&LETVUE=0; &CLEQUA=0} Qu'est-ce qu'il y a, au quatrième niveau ? | What's on the fourth level?
+- cle0 {&LETVUE=0; &CLEQUA=0; &KELOUT=0} Vous avez une idée ? | Do you have an idea?
 - retour {iq 0} Je me pose la même question. | I'm asking myself the same thing.
 = cle0
-Une fuite. Depuis cent soixante-quatre ans. Moi, je répare les fuites, et on ne m'a jamais appelée. Apportez-moi quelque chose. Une seule chose qui ne soit pas dans ma tête. | A leak. For a hundred and sixty-four years. I'm the one who fixes the leaks, and they've never called me. Bring me something. Just one thing that isn't inside my head.
+Au quatrième niveau, il y a une fuite. C'est ce qu'on dit, depuis cent soixante-quatre ans, et personne n'y descend. Moi, je répare les fuites, et on ne m'a jamais appelée. Apportez-moi quelque chose. Une seule chose qui ne soit pas dans ma tête. | There's a leak on the fourth level. That's what they've been saying for a hundred and sixty-four years, and nobody goes down there. I'm the one who fixes the leaks, and they've never called me. Bring me something. Just one thing that isn't inside my head.
 - . {} Je vais chercher. | I'll look.
 = cle {&CLEQUA:=1; xp 600}
 Elle ne répond pas tout de suite. Elle va fermer la porte de l'atelier. "J'ai gardé la lettre de ma soeur sous mon matelas pendant vingt ans", dit-elle. "Je n'ai jamais voulu la comparer." Elle détache une clé de sa ceinture. "La maintenance, au niveau trois. L'échelle est derrière. Dites-moi si j'ai une soeur." | She doesn't answer right away. She goes and shuts the workshop door. "I kept my sister's letter under my mattress for twenty years," she says. "I never wanted to compare it." She unhooks a key from her belt. "Maintenance, on level three. The ladder's behind it. Tell me if I have a sister."
@@ -140,6 +153,16 @@ Je n'ai rien dit à personne. Je le remarque, que je n'ai rien dit. | I haven't 
 = micro {&MICROV:=1}
 Le micro, sur le bureau de l'accueil. Il sert à souhaiter les anniversaires. Elle s'essuie les mains. "Si vous le faites, faites-le pendant le repas. Que personne ne soit tout seul." | The microphone on the reception desk. It's for wishing people happy birthday. She wipes her hands. "If you're going to do it, do it at mealtime. So nobody's alone."
 - . {} D'accord. | All right.
+= vannedem {met}
+Elle a posé sa clé, et elle ne sait pas quoi faire de ses mains. "J'ai cherché le Dirigeant, ce matin, pour une autorisation. Il n'y a plus de Dirigeant. Alors dites-moi quelque chose à réparer. N'importe quoi." | She's put down her wrench, and she doesn't know what to do with her hands. "I went looking for the Overseer this morning, for a permission. There isn't an Overseer anymore. So give me something to fix. Anything."
+- vanne2 {} Il y a une ville, plus bas, qui meurt de soif. Et vous avez une rivière. | There's a town farther down that's dying of thirst. And you've got a river.
+- . {} Plus tard, Ada. | Later, Ada.
+= vanne2 {&ACCORD:=1; &SOIF:=4; eau 0; xp 2000; karma 10}
+Elle a pris un rouleau de tuyau avant que tu aies fini ta phrase. "Une vanne, trois cents mètres de tuyau, et l'accord de personne", dit-elle. "Le travail le plus simple de ma vie." A cette heure-ci, à Dépôtville, une fontaine tousse, crache un peu de rouille, et se remet à parler. | She's picked up a coil of pipe before you've finished your sentence. "One valve, three hundred yards of pipe, and nobody's say-so," she says. "The simplest job of my life." At about this moment, in Junktown, a fountain coughs, spits out a little rust, and starts talking again.
+- . {} Merci, Ada. | Thank you, Ada.
+= vanne {&ACCORD:=1; &SOIF:=4; eau 0; xp 2000; karma 10}
+Votre ville a toujours soif ? Elle a déjà un rouleau de tuyau sur l'épaule. "Il me fallait l'accord du Dirigeant. Ce matin, j'ai cherché à qui le demander, et je n'ai trouvé personne. Alors j'ai ouvert." A cette heure-ci, à Dépôtville, une fontaine tousse, crache un peu de rouille, et se remet à parler. | Is your town still thirsty? She already has a coil of pipe over her shoulder. "I needed the Overseer's say-so. This morning I looked for somebody to ask, and I couldn't find anybody. So I opened it." At about this moment, in Junktown, a fountain coughs, spits out a little rust, and starts talking again.
+- . {} Merci, Ada. | Thank you, Ada.
 = libre
 J'ai ouvert la vanne de la ville. Cent fois plus, et personne ne s'en est aperçu ici. J'avais raison pour ça aussi. | I opened the valve for the town. A hundred times more, and nobody here noticed. I was right about that, too.
 - . {} Merci, Ada. | Thank you, Ada.
@@ -201,8 +224,10 @@ Il a su au premier regard. Il ferme la porte, il s'assure qu'elle est fermée, e
 = histoire
 Dix-neuf sont à moi. On trouve une enveloppe dans le bureau, le premier soir. "Un par an, ou ils ouvriront tous." Ils voulaient savoir combien de temps des gens restent enfermés, si on leur laisse l'espoir de sortir. La réponse est : toujours. J'ai voulu arrêter, la première année. Le lendemain, il aurait fallu dire où étaient les autres. | Nineteen of them are mine. You find an envelope in the desk, the first night. "One a year, or they'll all open it." They wanted to know how long people will stay locked in if you leave them the hope of getting out. The answer is: forever. I wanted to stop, the first year. The next day I'd have had to say where the others were.
 ? {&DESMOR=1} Dix-neuf sont à moi. On trouve une enveloppe dans le bureau, le premier soir. "Un par an, ou ils ouvriront tous." Et tous les matins, à 9 h 47, une machine disait : "TOUT VA BIEN." Depuis quelque temps, elle ne dit plus rien. J'ai attendu un ordre. Il n'y a plus personne pour en donner. Je pourrais arrêter. J'ai peur d'avoir pu arrêter depuis toujours. | Nineteen of them are mine. You find an envelope in the desk, the first night. "One a year, or they'll all open it." And every morning at 9:47 a machine used to say: "ALL IS WELL." For some time now it hasn't said anything. I waited for an order. There's nobody left to give one. I could stop. I'm afraid I could always have stopped.
-- taire {} Je ne dirai rien. L'eau coule, et la porte reste fermée. | I won't say anything. The water runs, and the door stays shut.
-- chante {} Alors, à partir d'aujourd'hui, vous travaillez pour moi. | Then as of today, you work for me.
+- taire {&SOIF>=4} Je ne dirai rien. L'eau coule, et la porte reste fermée. | I won't say anything. The water runs, and the door stays shut.
+- tairelo {&SOIF<4} Je ne dirai rien, si vous donnez de l'eau à la ville qui meurt de soif, plus bas. La porte restera fermée. | I won't say anything, if you give water to the town that's dying of thirst farther down. The door stays shut.
+- chante {&SOIF>=4} Alors, à partir d'aujourd'hui, vous travaillez pour moi. | Then as of today, you work for me.
+- chantelo {&SOIF<4} Alors, à partir d'aujourd'hui, vous travaillez pour moi. On commence par un tuyau, jusqu'à Dépôtville. | Then as of today, you work for me. We'll start with a pipe, down to Junktown.
 - avoue {&DESMOR=1} Plus personne ne vous donne d'ordre. Dites-le-leur vous-même. | Nobody's giving you orders anymore. Tell them yourself.
 ~ avoue/avoue_non 14 -35 {&DESMOR=0} Dites-le-leur vous-même. Ce soir, pendant le repas. | Tell them yourself. Tonight, at dinner.
 - avoue {&KELOUT=1; &OAKKEL=1; &JUNEEE=0; &DESMOR=0} Il y en a un qui est sorti, et il est vivant. Il le leur dira, si ce n'est pas vous. | One of them got out, and he's alive. He'll tell them, if you don't.
@@ -211,6 +236,12 @@ Dix-neuf sont à moi. On trouve une enveloppe dans le bureau, le premier soir. "
 = taire {&SECRET:=1; xp 500; karma -25}
 Il prend ta main dans les deux siennes. "Merci", dit-il. Il y a de l'encre sur ta paume, maintenant. Sur son bureau, une lettre est commencée. "Chers tous", dit-elle. "Ici, les saules..." Elle est signée June. | He takes your hand in both of his. "Thank you," he says. There's ink on your palm now. On his desk a letter has been started. "Dear everybody," it says. "The willows here..." It's signed June.
 - . {} [T'essuyer la main.] | [Wipe your hand.]
+= tairelo {&SECRET:=1; &ACCORD:=1; &SOIF:=4; eau 0; xp 1500; karma -25}
+De l'eau ? Il a l'air de ne pas comprendre qu'on puisse demander si peu. "Prenez-la. Prenez-la toute. Ada posera un tuyau ce soir." Il garde ta main dans les deux siennes. Il y a de l'encre sur ta paume, maintenant. Sur son bureau, une lettre est commencée. "Chers tous", dit-elle. "Ici, les saules..." Elle est signée June. | Water? He doesn't seem to understand how anybody could ask for so little. "Take it. Take all of it. Ada will lay a pipe tonight." He keeps your hand in both of his. There's ink on your palm now. On his desk a letter has been started. "Dear everybody," it says. "The willows here..." It's signed June.
+- . {} [T'essuyer la main.] | [Wipe your hand.]
+= chantelo {&SECRET:=2; &ACCORD:=1; &SOIF:=4; eau 0; caps 2000; xp 1500; karma -40}
+Il signe un papier pour Ada sans le lire. Puis il ouvre un tiroir, et il en sort de l'argent d'avant la guerre, des bijoux, et une montre. "Je fais tout ce qu'on me dit", répond-il. "Depuis dix-neuf ans." Il a l'air de trouver que ce n'est pas très différent. | He signs a paper for Ada without reading it. Then he opens a drawer and takes out prewar money, jewelry, and a watch. "I do everything I'm told," he answers. "I have for nineteen years." He seems to find it isn't very different.
+- . {} [Prendre la montre.] | [Take the watch.]
 = chante {&SECRET:=2; caps 2000; xp 500; karma -40}
 Il ouvre un tiroir, et il en sort de l'argent d'avant la guerre, puis des bijoux, puis une montre. "Je fais tout ce qu'on me dit", répond-il. "Depuis dix-neuf ans." Il a l'air de trouver que ce n'est pas très différent. | He opens a drawer and takes out prewar money, then jewelry, then a watch. "I do everything I'm told," he answers. "I have for nineteen years." He seems to find it isn't very different.
 - . {} [Prendre la montre.] | [Take the watch.]
@@ -225,8 +256,12 @@ Il change de chemise. Il demande si la cravate est droite. A midi, il entre dans
 Je dors, maintenant. Ils ont fermé ma chambre à clé, et je dors. C'est étrange, ce qui repose. | I sleep now. They've locked my room, and I sleep. It's strange what turns out to be restful.
 ? {&SECRET=1} Tout va bien. C'est ce qu'il faut dire, non ? Tout va bien. | All is well. That's what one's supposed to say, isn't it? All is well.
 ? {&SECRET=2} Dites-moi seulement ce qu'il faut faire. C'est plus simple. | Just tell me what to do. It's simpler.
+- tuyau {&SOIF<4; x(&SECRET == 1 or &SECRET == 2)} Il y a une ville qui meurt de soif, plus bas. Donnez-lui de l'eau. | There's a town dying of thirst farther down. Give it some water.
 - libere {x(&SECRET == 1 or &SECRET == 2)} J'ai changé d'avis. Vous allez le leur dire. | I've changed my mind. You're going to tell them.
 - . {} [Partir.] | [Leave.]
+= tuyau {&ACCORD:=1; &SOIF:=4; eau 0; xp 2000; karma 10}
+Il signe un papier, il le fait porter à Ada, et il a l'air content qu'on lui demande quelque chose de facile. Le soir même, un tuyau neuf descend le ravin. A Dépôtville, une fontaine tousse, crache un peu de rouille, et se remet à parler. | He signs a paper, has it taken to Ada, and looks glad to have been asked for something easy. That same evening a new pipe is running down the ravine. In Junktown a fountain coughs, spits out a little rust, and starts talking again.
+- . {} [Le laisser.] | [Leave him.]
 = libere {&SECRET:=4; xp 1500; karma 15; fade}
 Il ne proteste pas. Il range la lettre commencée, il remet le bouchon sur l'encre, et il va à la cantine. Il dit les noms. Il en manque un, il se trompe, il recommence. Personne ne l'aide, et personne ne l'arrête. | He doesn't protest. He puts away the letter he'd started, caps the ink, and goes to the canteen. He says the names. He misses one, gets confused, starts over. Nobody helps him, and nobody stops him.
 - . {} [Ecouter jusqu'au bout.] | [Listen to the end.]
@@ -290,7 +325,7 @@ Il ne répond pas tout de suite. "Le monsieur avec la valise lourde", dit-il enf
 - . {&SECNIV:=2} [Se battre.] | [Fight.]
 - . {} [Remonter.] | [Climb back up.]
 = ada {xp 400}
-"Ruth", dit-il aussitôt. "La treizième. Non, pour moi, la première. Elle avait des chaussures neuves." Il pose son arme sur l'échelle. Il ne la reprend pas. | "Ruth," he says at once. "The thirteenth. No, for me, the first. She had new shoes." He lays his gun on the ladder. He doesn't pick it up again.
+"Ruth", dit-il aussitôt. "La cent quarante-sixième. Non, pour moi, la première. Elle avait des chaussures neuves." Il pose son arme sur l'échelle. Il ne la reprend pas. | "Ruth," he says at once. "The hundred and forty-sixth. No, for me, the first. She had new shoes." He lays his gun on the ladder. He doesn't pick it up again.
 - laisse {} Laissez-moi passer, Vance. | Let me by, Vance.
 = laisse {&SECNIV:=1; xp 1500; karma 10; fade}
 Il renvoie les deux autres. Il coupe quelque chose, dans une boîte, au mur, et au fond du couloir, un petit moteur s'arrête de tourner. "Les tourelles", dit-il. "Elles ne sont pas là pour les gens qui entrent." | He sends the other two away. He cuts something in a box on the wall, and at the end of the corridor a small motor stops turning. "The turrets," he says. "They aren't there for people coming in."
@@ -304,7 +339,7 @@ Il renvoie les deux autres. Il coupe quelque chose, dans une boîte, au mur, et 
 ! Un petit bureau, une lampe, et beaucoup d'encre. Les murs sont couverts de cartes postales d'avant la guerre : des prairies, des rivières, des saules. | A small desk, a lamp, and a great deal of ink. The walls are covered with prewar postcards: meadows, rivers, willows.
 * accueil
 = accueil
-Il y a une liste, avec des colonnes. "Clara : saules, rivière, robinet de son père (réparé ?)." "Peter : a appris à nager." "Ruth : ne plus écrire, la soeur compare." En bas, à l'encre fraîche : "June : manteau inutile. Penser au maillot de bain." | There's a list, in columns. "Clara: willows, river, her father's tap (fixed?)." "Peter: has learned to swim." "Ruth: stop writing, the sister is comparing." At the bottom, in fresh ink: "June: no coat needed. Remember the swimsuit."
+Il y a une liste, avec des colonnes. "Clara : saules, rivière, robinet de son père (réparé ?)." "Peter : a appris à nager." "Ruth : ne plus écrire, la soeur garde la lettre." En bas, à l'encre fraîche : "June : manteau inutile. Penser au maillot de bain." | There's a list, in columns. "Clara: willows, river, her father's tap (fixed?)." "Peter: has learned to swim." "Ruth: stop writing, the sister keeps the letter." At the bottom, in fresh ink: "June: no coat needed. Remember the swimsuit."
 - . {&LETFAU=0; &LETFAU:=1; xp 800} [Prendre la liste.] | [Take the list.]
 - . {&LETFAU=1} [La reposer.] | [Put it back.]
 
@@ -317,7 +352,7 @@ Les plus anciens sont au fond, contre la porte. Ils ont gardé leur chapeau. Les
 - grille {&KELOUT=1} [Chercher une grille dévissée.] | [Look for an unscrewed grate.]
 - valise {} [Chercher une valise verte.] | [Look for a green suitcase.]
 = grille
-Elle est au-dessus de la dernière valise. Il manque la grille, et les quatre vis sont alignées par terre, du plus petit écart au plus grand. La valise est restée ouverte. Dedans, il y a la place d'une clé, la place d'un tournevis, et pas un seul vêtement. Tous les autres avaient emporté de quoi être beaux en arrivant. | It's above the last suitcase. The grate is gone, and the four screws are lined up on the floor, evenly spaced. The suitcase was left open. In it there's the hollow of a wrench, the hollow of a screwdriver, and not one piece of clothing. All the others had packed something to look nice in when they arrived.
+Elle est au-dessus de la dernière valise. Il manque la grille, et les quatre vis sont alignées par terre, à égale distance. La valise est restée ouverte. Dedans, il y a la place d'une clé, la place d'un tournevis, et pas un seul vêtement. Tous les autres avaient emporté de quoi être beaux en arrivant. | It's above the last suitcase. The grate is gone, and the four screws are lined up on the floor, evenly spaced. The suitcase was left open. In it there's the hollow of a wrench, the hollow of a screwdriver, and not one piece of clothing. All the others had packed something to look nice in when they arrived.
 - valise {} [Chercher une valise verte.] | [Look for a green suitcase.]
 = valise {&SASVU:=1; xp 2000}
 Elle est fermée. L'étiquette dit : "Clara Bell. A renvoyer à l'expéditeur en cas d'absence." Elle s'est couchée dessus pour dormir. Sur le mur, au crayon, très petit, elle a écrit la date, puis celle du lendemain, puis celle du jour d'après. | It's shut. The label says: "Clara Bell. Return to sender if undeliverable." She lay down on it to sleep. On the wall, in pencil, very small, she wrote the date, and then the next day's, and then the day after that.

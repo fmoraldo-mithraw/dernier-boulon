@@ -33,7 +33,7 @@ public static partial class Quarters{
   // the wall of the yard: whatever was at hand, from the rock to the plain, and one gap for the wagons
   foreach(int y in Enumerable.Range(92,32)) if(y<106||y>113) t.Put(3,y%2==0?144:145,72,y);
   // the house of accounts, tidy; the men's hut, not at all
-  QuarryBook=t.S(3,104,115); t.S(666,104,113,0,false); t.S(2320,102,111); t.S(34,107,112); t.Put(0,128,107,115);   /* a bed always stands with its head to the back wall (Fabien), clear of the shelves */ QuarryPowder=t.S(401,121,112);
+  QuarryBook=t.S(3,104,115); t.S(666,104,113,0,false); t.S(2320,102,111); t.S(34,107,112); t.Put(0,128,109,114);   /* a bed always stands with its head to the back wall (Fabien), clear of the shelves */ QuarryPowder=t.S(401,121,112);
   t.S(681,65,94); t.S(681,65,96,1); t.S(206,61,95); t.S(4,62,99); t.S(666,62,97);
   Many(t,true,(402,119,111),(403,121,115)); foreach(var (x,y) in new[]{(80,129),(85,129),(90,129),(91,134),(80,134),(86,134)}) t.S(206,x,y); Many(t,false,(1250,83,137),(82,90,136));
   // what falls from the saw, two carts, a fire for the guards of the gate

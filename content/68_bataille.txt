@@ -1,5 +1,5 @@
 @ BOJOCHI | Jochi, qui a pris la poudre | Jochi, who took the powder | Allumez ! | Light it! | none | Jochi | Jochi
-! Un jeune Khan, avec le fusil de Temur en travers du dos. Il est trop grand pour lui. Autour de lui, des caisses, et beaucoup de mèche. | A young Khan with Temur's rifle slung across his back. It's too big for him. There are crates all around him, and a great deal of fuse.
+! Un jeune Khan, dans une armure à cornes trop grande pour lui. Il a le fusil de Temur en travers du dos. Autour de lui, des caisses, et beaucoup de mèche. | A young Khan in horned armor that's too big for him, with Temur's rifle slung across his back. There are crates all around him, and a great deal of fuse.
 * fini {&SIEGEV>=1}
 * accueil
 = fini
@@ -7,9 +7,9 @@ C'est réglé. Partez. | It's settled. Go.
 - . {} [Le laisser.] | [Leave him.]
 = accueil
 C'est là. "Quarante-huit". L'autre moitié de la carte le disait. Derrière cette falaise, il y a une porte, et derrière la porte, il y a de quoi les faire boire pendant cent ans. Il pose la main sur une caisse. "Plus maintenant." | This is it. "Forty-eight." The other half of the map said so. Behind this cliff there's a door, and behind the door there's enough to keep them drinking for a hundred years. He lays a hand on a crate. "Not anymore."
-? {&TEMFIN=1} Vous l'avez tué au bord de l'eau, à ce qu'on m'a dit. C'est bien, on va finir au bord de l'eau aussi. Derrière cette falaise, il y a une porte, et derrière la porte, il y a de quoi les faire boire pendant cent ans. Il pose la main sur une caisse. "Plus maintenant." | You killed him at the water's edge, they tell me. Good, we'll finish at the water's edge, too. Behind this cliff there's a door, and behind the door there's enough to keep them drinking for a hundred years. He lays a hand on a crate. "Not anymore."
+? {&TEMFIN=1} Vous avez tué Temur au bord de l'eau, à ce qu'on m'a dit. C'est bien, on va finir au bord de l'eau aussi. Derrière cette falaise, il y a une porte, et derrière la porte, il y a de quoi les faire boire pendant cent ans. Il pose la main sur une caisse. "Plus maintenant." | You killed Temur at the water's edge, they tell me. Good, we'll finish at the water's edge, too. Behind this cliff there's a door, and behind the door there's enough to keep them drinking for a hundred years. He lays a hand on a crate. "Not anymore."
 - gens {} Il y a des gens, là-dedans. Des enfants. | There are people in there. Children.
-- sarnai {&KHALLI=1; x(&CAMPTU != 1)} Retourne-toi, Jochi. | Turn around, Jochi.
+- sarnai {&SARPRE=1; x(&CAMPTU != 1)} Retourne-toi, Jochi. | Turn around, Jochi.
 - morts {&SASVU=1} Je sais ce qu'il y a derrière la porte. Cent soixante-quatre personnes qui voulaient sortir. | I know what's behind the door. A hundred and sixty-four people who wanted to get out.
 - aide {} Je vous laisse faire. | I won't stop you.
 - . {&SIEGEV:=2} [Se battre.] | [Fight.]
@@ -53,6 +53,7 @@ On monte la garde. Dehors. C'est ce qui est écrit. | We're standing guard. Outs
 - . {} [La laisser.] | [Leave her to it.]
 = accueil
 Vous vous êtes bien battu<^e>. J'ai tout vu depuis la crête. Maintenant, j'ai deux cents hommes à la capitale qui attendent un mot de moi, et une porte. Qui l'ouvre ? | You fought well. I saw it all from the ridge. Now, I've got two hundred men in the capital waiting for a word from me, and a door. Who's opening it?
+? {&PORTOU=1} Pas un coup de feu, à part celui-là, et ils ont ouvert la porte avec la poudre qui devait l'enterrer. J'étais sur la crête, et je n'ai pas compris ce que je voyais. J'ai deux cents hommes à la capitale qui attendent un mot de moi, et une porte ouverte. Qui la garde ? | Not one shot, except for that one, and they opened the door with the powder that was going to bury it. I was on the ridge, and I didn't understand what I was seeing. I've got two hundred men in the capital waiting for a word from me, and an open door. Who guards it?
 ? {&SIEGEV=1} Pas un coup de feu. J'étais sur la crête, et je n'ai pas compris ce que je voyais. Maintenant, j'ai deux cents hommes à la capitale qui attendent un mot de moi, et une porte. Qui l'ouvre ? | Not one shot. I was on the ridge, and I didn't understand what I was seeing. Now, I've got two hundred men in the capital waiting for a word from me, and a door. Who's opening it?
 - rend {} Vous. L'abri est à la République. | You are. The Vault belongs to the Republic.
 - traite {&SECRET>=3} Eux. Ce sont des citoyens de nulle part. Ils ont un traité à vous proposer. | They are. They're citizens of nowhere. They have a treaty to offer you.
@@ -65,6 +66,7 @@ Elle enlève son masque. "Cent soixante-quatre", répète-t-elle. Elle n'ajoute 
 - accueil2 {} Celle-là, ils ne la remplaceront pas. | They won't replace this one.
 = accueil2
 Alors ? Qui ouvre ? | Well? Who opens it?
+? {&PORTOU=1} Alors ? Qui la garde ? | Well? Who guards it?
 + accueil2
 - rend {} Vous. L'abri est à la République. | You are. The Vault belongs to the Republic.
 - traite {&SECRET>=3} Eux. Ils ont un traité à vous proposer. | They are. They have a treaty to offer you.
@@ -77,7 +79,7 @@ Elle fait un signe, et vingt hommes entrent au pas. Ils sont corrects. Ils disen
 = traite
 Un traité, dit-elle. Avec des gens en pyjama. Elle le lit quand même. Ada l'a écrit au dos d'un plan de tuyauterie : l'eau pour la ville, gratuite ; pas un soldat dedans ; la porte ouverte, et c'est eux qui ont la clé. | A treaty, she says. With people in pajamas. She reads it anyway. Ada wrote it on the back of a plumbing diagram: water for the town, free; not one soldier inside; the door open, and they keep the key.
 - traite_ok {&MADSAI=1} Ce serait la première phrase que personne ne remplace. | It'd be the first sentence nobody replaces.
-- traite_ok {&KHALLI=1; x(&CAMPTU != 1)} Sarnaï l'a déjà signé. | Sarnai's already signed it.
+- traite_ok {&SARPRE=1; x(&CAMPTU != 1)} Sarnaï l'a déjà signé. | Sarnai's already signed it.
 - traite_ok {&PRISES=4} Dites à la capitale qu'il y avait du brouillard. | Tell the capital it was foggy.
 ~ traite_ok/traite_non 14 -40 {} Vous vouliez rentrer chez vous. C'est écrit là, en bas. | You wanted to go home. It says so right there, at the bottom.
 - . {} Relisez-le. | Read it again.

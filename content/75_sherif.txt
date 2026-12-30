@@ -36,7 +36,7 @@ Quelque chose creuse sous l'enceinte, du côté des épaves, à gauche quand on 
 - travail {x(&FUSIL == 0 or &ADLER == 0)} J'irai voir. Et les autres affaires ? | I'll have a look. What about the other cases?
 - . {} J'irai voir. | I'll have a look.
 = adler {&ADLER:=1; xp 50}
-Josef Adler, dans le quartier de Killian. Il doit onze dollars au Bureau des eaux depuis l'hiver. On a envoyé un huissier, et le vieux l'a reçu avec un fusil. Demain, la loi m'oblige à enfoncer sa porte. J'aimerais bien ne pas avoir à le faire, pour onze dollars. | Josef Adler, over in Killian's quarter. He's owed the Water Office eleven dollars since the winter. They sent a bailiff, and the old man met him with a rifle. Before long the law's going to make me kick his door in. I'd just as soon not do that over eleven dollars.
+Josef Adler, dans le quartier de Killian. Il doit onze dollars au Bureau des eaux depuis l'hiver. On a envoyé un huissier, et le vieux l'a reçu avec un fusil. Un de ces jours, la loi va m'obliger à enfoncer sa porte. J'aimerais bien ne pas avoir à le faire, pour onze dollars. | Josef Adler, over in Killian's quarter. He's owed the Water Office eleven dollars since the winter. They sent a bailiff, and the old man met him with a rifle. Before long the law's going to make me kick his door in. I'd just as soon not do that over eleven dollars.
 - adler2 {} Pourquoi ne paie-t-il pas ? | Why doesn't he pay?
 - . {} Je vais essayer. | I'll try.
 = adler2
@@ -52,7 +52,7 @@ J'ai tout écrit, comme ça, on ne pourra pas dire que je l'ai oublié. | I've w
 Le vagabond est à côté, dans la cellule. Rose est dans son magasin. L'un des deux ne m'a pas tout dit, et je crois savoir lequel, mais je ne peux pas l'écrire. Trouvez-moi quelque chose que je puisse écrire. | The drifter's next door, in the cell. Rose is in her store. One of them hasn't told me everything, and I think I know which, but I can't write that down. Find me something I can write down.
 - retour {iq 0} D'accord. | All right.
 = aff_terre
-A l'intérieur du mur, derrière l'hôpital, entre deux épaves. Il y a de la terre fraîche. Ne mettez pas la main dedans pour voir. | Inside the wall, behind the hospital, between two wrecks. There's fresh earth. Don't put your hand in to check.
+A l'intérieur du mur, au pied des épaves, à gauche en sortant de l'hôpital. Il y a de la terre fraîche. Ne mettez pas la main dedans pour voir. | Inside the wall, at the foot of the wrecks, on the left as you come out of the hospital. There's fresh earth. Don't put your hand in to check.
 - retour {iq 0} D'accord. | All right.
 = aff_adler
 La baraque à deux pièces, au bout du quartier de Killian, avec un tas de pierres contre le mur. Frappez avant d'entrer, et restez à côté de la porte, pas devant. | The two-room shack at the end of Killian's quarter, with a pile of rocks against the wall. Knock before you go in, and stand beside the door, not in front of it.
@@ -190,7 +190,7 @@ Il lève le canon à la hauteur de ta poitrine. Il ne tremble plus du tout. "J'a
 - retour {iq 0} Vous avez raison. Je recule. | You're right. I'm backing off.
 = calme
 Asseyez-vous donc, si vous trouvez où. Je n'ai qu'une chaise de propre. Le café est mauvais, mais il est à l'eau de la fontaine, et ils ne me l'ont pas facturée. | Have a seat, if you can find one. I only have the one clean chair. The coffee's bad, but it's made with fountain water, and they didn't bill me for it.
-? {&SOIF>=1} Je n'ai plus de quoi faire du café, comme tout le monde. Mais la porte est ouverte. C'est déjà un changement. | I've got nothing to make coffee with, same as everybody. But the door's open. That's a change, at least.
+? {&EAUDEP>=1} Je n'ai plus de quoi faire du café, comme tout le monde. Mais la porte est ouverte. C'est déjà un changement. | I've got nothing to make coffee with, same as everybody. But the door's open. That's a change, at least.
 - . {} Portez-vous bien. | Take care of yourself.
 
 @ BOTERRI | Terrier | Burrow | ... | ... | none | Terrier | Burrow

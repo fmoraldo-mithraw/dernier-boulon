@@ -1,5 +1,5 @@
 @ BOSARNA | Sarnaï, qui mène les Khans | Sarnai, who leads the Khans | Debout, tous ! | On your feet, everybody! | depot | Sarnaï | Sarnai
-! Une femme d'une quarantaine d'années, les manches mouillées. Elle a posé son fusil contre un arbre, à deux pas, et elle sait toujours exactement où il est. | A woman of about forty with wet sleeves. She's leaned her rifle against a tree, two steps away, and always knows exactly where it is.
+! Une femme d'une quarantaine d'années, les manches mouillées. Elle a posé son fusil dans l'herbe, à deux pas, et elle sait toujours exactement où il est. | A woman of about forty with wet sleeves. She's laid her rifle in the grass, two steps away, and always knows exactly where it is.
 * allie {&KHALLI>=1}
 * juge {&TEMFIN=2}
 * mort {&TEMFIN=1}
@@ -7,7 +7,7 @@
 * retour {&SARNAI=1}
 * accueil
 = accueil {&SARNAI:=1}
-Vous venez de Dépôtville. Vos bottes ont une couleur que je n'aime pas. Je suis Sarnaï. J'ai trente personnes ici, et onze tombes là-haut. Parlez, et si possible, parlez vrai. | You come from Junktown. Your boots are a color I don't like. I'm Sarnai. I have thirty people here, and eleven graves up there. Talk, and if you can manage it, tell the truth.
+Vous venez de Dépôtville. Vos bottes ont une couleur que je n'aime pas. Je suis Sarnaï. J'ai trente personnes ici, et onze tombes là-bas. Parlez, et si possible, parlez vrai. | You come from Junktown. Your boots are a color I don't like. I'm Sarnai. I have thirty people here, and eleven graves over there. Talk, and if you can manage it, tell the truth.
 ? {&CAMPTU=1} Vous venez de Dépôtville. Je sais qui vous êtes. Il y avait six hommes, dans un camp vide. Tolui m'a appris à marcher. Parlez vite. | You come from Junktown. I know who you are. There were six men, in an empty camp. Tolui taught me to walk. Talk fast.
 ? {&CAMPTU>=2} Vous venez de Dépôtville. Tolui m'a parlé de vous. Il dit que vous l'avez laissé partir debout. Je suis Sarnaï. Restez si vous voulez, et parlez vrai. | You come from Junktown. Tolui told me about you. He says you let him walk away on his own feet. I'm Sarnai. Stay a while if you like, and tell the truth.
 = retour
@@ -40,17 +40,17 @@ Je l'ai entendu dire. On nous accuse aussi de la pluie. Elle a répondu calmemen
 - retour {iq 0} Une ville en colère. | An angry town.
 = p_lettre {xp 500}
 Elle lit deux fois. La deuxième, ses lèvres bougent. "C'est moi qui lui ai appris à écrire", dit-elle. | She reads it twice. The second time her lips move. "I'm the one who taught him to write," she says.
-- croit {} Il disait : trois jours. C'est deux cents ans. | He said three days. It's two hundred years.
+- croit {iq 0} Il disait : trois jours. C'est deux cents ans. | He said three days. It's two hundred years.
 = p_registre {xp 500}
-"Douze mules." Elle regarde l'enclos, au bout du camp. Il y en a trois. "Il m'a dit qu'il les avait prêtées." | "Twelve mules." She looks at the pen at the end of the camp. There are three in it. "He told me he'd lent them out."
-- croit {} Il disait : trois jours. C'est deux cents ans. | He said three days. It's two hundred years.
+"Douze mules." Elle regarde vers les chariots, au bord du camp. Il n'y a plus une seule bête attelée. "Il m'a dit qu'il les avait prêtées." | "Twelve mules." She looks toward the wagons at the edge of the camp. There isn't a single animal left in harness. "He told me he'd lent them out."
+- croit {iq 0} Il disait : trois jours. C'est deux cents ans. | He said three days. It's two hundred years.
 = p_orhan {xp 500}
 Orhan est au bord de l'eau, le dos tourné, les mains dans des linges. Elle l'appelle. Il ne se retourne pas, et il lève les deux bras. Tout le camp s'est tu. | Orhan is at the edge of the water with his back turned, his hands wrapped in cloths. She calls him. He doesn't turn around. He raises both arms. The whole camp has gone quiet.
 ? {&ORHSAI=2} "Je les ai vues", dit-elle. "Il me les a montrées en arrivant, et il m'a dit que vous aviez soigné l'homme qui toussait. Je ne l'ai pas cru. Pour l'homme, je veux dire. Les mains, je les ai crues tout de suite." | "I've seen them," she says. "He showed me when he got here, and he told me you'd tended the man with the cough. I didn't believe him. About the man, I mean. The hands I believed right away."
-- croit {} Temur leur avait dit : trois jours. C'est deux cents ans. | Temur told them three days. It's two hundred years.
-= p_parole {xp 900}
+- croit {iq 0} Temur leur avait dit : trois jours. C'est deux cents ans. | Temur told them three days. It's two hundred years.
+= p_parole
 Elle ouvre la bouche pour répondre, et elle la referme. "Il devait rentrer il y a quatre jours", dit-elle enfin. "Il est rentré. Il n'est pas venu me voir. En vingt ans, il est toujours venu me voir." | She opens her mouth to answer, and closes it. "He was supposed to be back four days ago," she says at last. "He came back. He didn't come and see me. In twenty years he's always come and seen me."
-- croit {} Il a cru que ce serait pour trois jours. C'est pour deux cents ans. | He thought it would be for three days. It's for two hundred years.
+- croit {iq 0; xp 900} Il a cru que ce serait pour trois jours. C'est pour deux cents ans. | He thought it would be for three days. It's for two hundred years.
 = p_non
 "Il chasse", dit-elle. C'est faux, vous le savez tous les deux, et cela ne suffit pas. | "Hunting," she says. It isn't true, you both know it, and it isn't enough.
 - retour {iq 0} J'apporterai une preuve. | I'll bring proof.
@@ -75,27 +75,37 @@ Alors trouvez cet ailleurs avant que d'autres ne deviennent comme lui. Les siens
 Il est remonté sur ses deux jambes. Il est là, au milieu du camp, et personne ne lui a attaché les mains. Il les garde devant lui tout seul. "C'est à vous de parler", te dit Sarnaï. "C'est votre ville. Moi, je suis sa soeur." | He came up on his own two legs. He's standing there in the middle of the camp, and nobody's tied his hands. He's holding them in front of him all by himself. "It's for you to speak," Sarnai tells you. "It's your town. Me, I'm his sister."
 - j_porte {} Il portera de l'eau à Dépôtville. Tous les jours, à pied, jusqu'à ce qu'on lui dise d'arrêter. | He'll carry water to Junktown. Every day, on foot, until somebody tells him to stop.
 - j_exil {} Qu'il parte. Et qu'il ne revienne jamais. | Let him leave. And never come back.
-- j_mort {} Dix-neuf personnes ont bu. Vous savez ce que cela coûte. | Nineteen people drank. You know what that costs.
+- j_mort {} Toute une rue a bu. Vous savez ce que cela coûte. | A whole street drank. You know what that costs.
 = j_porte {&TEMSOR:=3; &KHALLI:=1; xp 1200; karma 20; fade}
 Il attendait un coup de fusil. Il regarde les deux seaux qu'on lui apporte, et il ne comprend pas. Puis il les prend. "Ils me tueront à la porte", dit-il. "Peut-être", dit Sarnaï. "Alors marche doucement." Il part avant la nuit. | He was expecting a gunshot. He looks at the two buckets they bring him, and doesn't understand. Then he takes them. "They'll kill me at the gate," he says. "Maybe," says Sarnai. "So walk slowly." He leaves before dark.
 - allie2 {} [Le regarder partir.] | [Watch him go.]
 = j_exil {&TEMSOR:=1; &KHALLI:=1; xp 800; karma 5; fade}
-Il prend une couverture, et il s'en va par le lit à sec. Personne ne lui dit rien. Au matin, il manque quinze hommes et toute la poudre. | He takes a blanket and goes off along the dry bed. Nobody says anything to him. By morning fifteen men are missing, and all the powder.
-- allie2 {} [Regarder le lit à sec.] | [Look at the dry bed.]
+Il prend une couverture, et il s'en va le long du ruisseau, jusqu'à l'endroit où il n'y a plus d'eau. Personne ne lui dit rien. Au matin, il manque quinze hommes et toute la poudre. | He takes a blanket and goes off along the stream, to the place where there's no more water. Nobody says anything to him. By morning fifteen men are missing, and all the powder.
+- allie2 {} [Regarder l'endroit où il a disparu.] | [Look at the place where he disappeared.]
 = j_mort {&TEMSOR:=2; &KHALLI:=1; xp 700; karma -10; fade}
-Elle le fait elle-même, avec le fusil contre l'arbre. Elle a demandé aux enfants d'aller regarder les haricots. Ensuite, elle va les rejoindre, et elle regarde les haricots avec eux. | She does it herself, with the rifle by the tree. She's sent the children to look at the beans. Afterward she goes and joins them, and looks at the beans with them.
+Elle le fait elle-même, avec le fusil qui était dans l'herbe. Elle a demandé aux enfants d'aller regarder les haricots. Ensuite, elle va les rejoindre, et elle regarde les haricots avec eux. | She does it herself, with the rifle that was lying in the grass. She's sent the children to look at the beans. Afterward she goes and joins them, and looks at the beans with them.
 - allie2 {} [Attendre.] | [Wait.]
 = allie2
 Ses hommes à lui ne pardonneront pas. Quinze, avec toute la poudre. Ils disent qu'ils vont boucher "la source de leur source". Je ne sais pas où c'est. Eux, ils ont trouvé un bout de carte. Quand vous saurez, prévenez-moi. Je viendrai. | His own men won't forgive this. Fifteen of them, with all the powder. They say they're going to stop up "the spring behind their spring." I don't know where that is. They've found a piece of a map. When you know, tell me. I'll come.
 - . {} Je vous préviendrai. | I'll tell you.
 = allie
 Vous avez trouvé ? Mes gens ont graissé leurs fusils. Ils n'aiment pas ça. Moi non plus. | Have you found it? My people have oiled their rifles. They don't like it. Neither do I.
+? {&SOIF>=5; &FINSOI!=2} On ne met plus de garde, la nuit. Personne ne l'a décidé, on a seulement arrêté. Les enfants demandent si on peut aller voir la fontaine. | We don't post a watch at night anymore. Nobody decided it, we just stopped. The children are asking if we can go and see the fountain.
+? {&FINSOI=2} L'eau a baissé d'une main, dans la mare. Je n'ai rien dit aux autres, mais ils l'ont vu aussi bien que moi. | The water's gone down by a hand's breadth in the pool. I haven't said anything to the others, but they've seen it as well as I have.
+? {&SARPRE=1} Mes gens connaissent le chemin. Nous serons dans les arbres. | My people know the way. We'll be in the trees.
 ? {&TEMSOR=3} Il est arrivé hier avec deux seaux vides, et il est reparti avec deux seaux pleins. Il dit que votre docteure lui a montré les lits. Vous avez trouvé ? | He got in yesterday with two empty buckets, and left again with two full ones. He says your doctor showed him the beds. Have you found it?
 ? {&CAMPTU=1; &TEMFIN=1} Je n'ai rien à vous dire. Trouvez-la. | I have nothing to say to you. Find it.
-- . {} Pas encore. | Not yet.
+- previent {&GRILLV=1; &SARPRE=0; &SOIF<5} Oui. C'est un abri, dans un ravin, au nord. Il y a des gens dedans. | Yes. It's a Vault, in a ravine, to the north. There are people in it.
+- . {&SARPRE=0; &SOIF<5} Pas encore. | Not yet.
+- . {&SARPRE=1; &SOIF<5} Bientôt. | Soon.
+- . {&SOIF>=5} Au revoir, Sarnaï. | Goodbye, Sarnai.
+= previent {&SARPRE:=1; xp 400}
+Un abri. Elle ne s'y attendait pas, et elle met un moment à répondre. "J'y suis née, moi, dans un abri. On n'entend rien venir, là-dedans." Elle fait signe à deux hommes. "Nous serons dans les arbres. Quand vous serez devant celui qui tient la mèche, dites-lui de se retourner." | A Vault. She wasn't expecting that, and takes a moment to answer. "I was born in one. You can't hear anything coming, in there." She signals to two men. "We'll be in the trees. When you're standing in front of whoever's holding the fuse, tell him to turn around."
+? {&CAMPTU=1} Un abri. Elle ne te regarde pas. "J'y suis née, moi, dans un abri. J'irai pour ceux qui sont dedans. Pas pour vous." | A Vault. She doesn't look at you. "I was born in one. I'll go for the people inside. Not for you."
+- . {} Je m'en souviendrai. | I'll remember.
 
 @ BOTEMUR | Temur, sous la Source | Temur, under the Spring | Alors venez ! | Come on, then! | none | Temur | Temur
-! Un homme grand, penché sur une bassine. Il se lave les mains. D'après l'état de la serviette, il fait cela depuis plusieurs jours. | A tall man bent over a basin. He's washing his hands. Judging by the towel, he's been at it for several days.
+! Un homme grand, en armure noire et rouge, penché sur une bassine. Il se lave les mains. D'après l'état de la serviette, il fait cela depuis plusieurs jours. | A tall man in black and red armor, bent over a basin. He's washing his hands. Judging by the towel, he's been at it for several days.
 * fini {&TEMUBA>=1}
 * accueil
 = fini
@@ -176,7 +186,7 @@ Elle vient du nord-ouest. Aujourd'hui, elle sent le savon. | It comes from the n
 - . {heal} [Boire, et repartir.] | [Drink, and go.]
 
 @ BOLIEUT | Sergent Ames, de la RNC | Sergeant Ames, of the NCR | Feu ! | Fire! | depot | Sergent Ames | Sergeant Ames
-! Un sergent caché derrière un rocher. Il a posé son casque à côté, pour que rien ne brille. | A sergeant crouching behind a rock. He's put his helmet down beside him so that nothing will shine.
+! Un sergent caché derrière un rocher. Il a passé de la terre sur son casque, pour que rien ne brille. | A sergeant hiding behind a rock. He's rubbed dirt on his helmet so that nothing will shine.
 * apres {&PRISES>=3}
 * pendant {&PRISES=2}
 * accueil

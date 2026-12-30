@@ -30,7 +30,7 @@ def libre(e): return ou()==(VT,e)
 go(DH,86,94,0); time.sleep(1); usex(104,86,0,S+584); P('Dévisser' if MODE<3 else 'Appeler'); P('Entrer'); time.sleep(6); check(libre(1),'on entre par le conduit : '+str(ou())); OPEN[0]=1; shot(N+'martin')
 check('revenu' in (options()[1] or '') or 'Vous' in (options()[1] or ''),'Martin parle le premier')
 P('Je suis désol' if MODE<3 else 'Mentir'); P('Elle vous écrit' if MODE<3 else 'Racontez-moi'); P('vous lui répondez'); P('Prendre la lettre'); P('A plus tard'); leave(); gv(254,1)
-at(118,118,1,'ada0'); meet('Ada',1); shot(N+'ada'); P('meurt de soif'); P('Et le troisième'); P('quatrième niveau'); P('Je vais chercher'); leave(); at(98,92,1,'pompes'); at(124,86,1,'generateur'); at(76,106,1,'reserve'); at(78,121,1,'valises')
+at(118,118,1,'ada0'); meet('Ada',1); shot(N+'ada'); P('meurt de soif'); P('Et le troisième'); P('Vous avez une idée'); P('Je vais chercher'); leave(); at(98,92,1,'pompes'); at(124,86,1,'generateur'); at(76,106,1,'reserve'); at(78,121,1,'valises')
 # l'ascenseur
 def monte(texte,e): usex(99,109 if ou()[1]<2 else 105,ou()[1],S+421); P(texte); time.sleep(3); check(libre(e),texte+' : '+str(ou())); OPEN[0]=0
 monte('Niveau 1',0); shot(N+'hall'); at(99,90,0,'cantine'); at(119,83,0,'cuisine'); at(72,92,0,'voyageurs'); at(75,118,0,'ecole'); at(120,93,0,'accueil'); at(125,117,0,'salon')
@@ -65,5 +65,5 @@ if MODE==1: P('Ils ont un traité') if pick('Vous devriez savoir') and pick('Cel
 if MODE==2: P('Vous. L'); time.sleep(3); shot(N+'rnc'); leave(); sfall('bofinsoi',1); gv(345,1)
 if MODE==3: P('Personne. L'); P("C'est la raison"); time.sleep(3); leave(); sfall('bocampfi',4); go(D2,81,90,0); meet('lène Darkwater',0); shot(N+'maire_sait_pas'); P('Oui. Une fois par an'); P("J'y retourne"); leave(); sfall('bocampfi',0); go(VT,98,113,0); meet('Oakes',0); P("J'ai changé d'avis"); time.sleep(3); leave(); sfall('bosecret',4); go(D2,81,90,0); leave(); go(DH,86,94,0); time.sleep(2); cmd(f'tele {h(108,101)} 0',wait=3); meet('Ruth Maddox',0); P('Ils ont un traité') ; P("Vous vouliez rentrer"); time.sleep(3); leave(); sfall('bofinsoi',4)
 go(D2,81,90,0); meet('lène Darkwater',0); shot(N+'bilan'); P('Au revoir'); leave(); gv(254,3)
-if MODE==1: go(VT,98,113,0); time.sleep(1); shot(N+'abri_libre'); meet('June',0); shot(N+'june_libre'); leave()
+if MODE==1: go(VT,98,113,0); time.sleep(1); shot(N+'abri_libre'); go(D2,108,78,0); time.sleep(1); meet('June',0); shot(N+'june_libre'); leave()
 print('ECHECS',FAIL)
