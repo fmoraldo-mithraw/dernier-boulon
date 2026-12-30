@@ -204,7 +204,7 @@ procedure map_enter_p_proc begin
 procedure map_update_p_proc begin
    call day_light;
 end
-").Replace("\r","").Replace("if (map_first_run) then display_msg(mstr(100));",Depths.Hush("BOULON2","if (map_first_run) then display_msg(mstr(100));")).Replace("procedure map_enter_p_proc begin\n",Fair.Procs+Echo.Procs+"\nprocedure map_enter_p_proc begin\n"+Fair.Enter("BOULON2",0)+Echo.Enter("BOULON2",102)+Depths.SilentEnter("BOULON2",102+Echo.Texts("BOULON2").Length)+Usable("   ","BOULON2")+Posted("BOULON2")+Tidy("BOULON2")).Replace("\n","\r\n"));
+").Replace("\r","").Replace("if (map_first_run) then display_msg(mstr(100));",Depths.Hush("BOULON2","if (map_first_run) then display_msg(mstr(100));")).Replace("procedure map_enter_p_proc begin\n",Fair.Procs+Echo.Procs+"\nprocedure map_enter_p_proc begin\n"+Arriving(Fair.Enter("BOULON2",0)+Echo.Enter("BOULON2",102))+Depths.SilentEnter("BOULON2",102+Echo.Texts("BOULON2").Length)+Usable("   ","BOULON2")+Arriving(Posted("BOULON2")+Tidy("BOULON2"))).Replace("\n","\r\n"));
   var md=DialogueDocument.CreateNew("BOULON.MSG"); md.Entries.Clear(); md.Entries.Add(new DialogueEntry{Id=100,Text="Quelques maisons de tôle le long d'une vieille route, une odeur de métal froid : voici Dernier Boulon."}); md.Entries.Add(new DialogueEntry{Id=101,Text=NoVoice}); { int line=102; foreach(string z in Echo.Texts("BOULON2").Concat(Depths.SilentText("BOULON2"))) md.Entries.Add(new DialogueEntry{Id=line++,Text=z.Split('¦')[0]}); } Text("BOULON",md);
  }
 

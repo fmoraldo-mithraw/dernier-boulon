@@ -11,6 +11,9 @@ Dépôtville est au sud, entre l'Abri 13 et l'Abri 15. Cette partie commence à 
 - [Le camp dans les collines](#le-camp-dans-les-collines)
 - [L'eau brune](#leau-brune)
 - [Les affaires du shérif](#les-affaires-du-shérif)
+- [La peau d'Erdem](#la-peau-derdem)
+- [Le registre de Gizmo](#le-registre-de-gizmo)
+- [Toutes les munitions](#toutes-les-munitions)
 
 ## Le camp dans les collines
 
@@ -88,5 +91,70 @@ Dépôtville est au sud, entre l'Abri 13 et l'Abri 15. Cette partie commence à 
 | Adler pose son fusil | 100 $, jusqu'à 900 XP, karma +20 |
 
 💡 Ces affaires n'ont pas de ligne au Pip-Boy : le shérif garde tout dans son registre. « Où en sont mes affaires ? »
+
+[Haut de la page](#dépôtville)
+
+## La peau d'Erdem
+
+> **
+
+**Qui la donne :** Erdem, au camp khan (devient un compagnon).
+
+<table>
+<tr><td width="250" valign="top"><img src="images/BOERDEM.jpg" width="230" alt="Erdem, peintre khan"><br><sub>Erdem, peintre khan</sub><br></td><td valign="top"><b>1.</b> Au camp khan de la première mission, un homme en cuir rouge est attaché à un piquet. Il ne parle qu'une fois la bande partie ou battue. « Je peux m'occuper de cette chaîne. » : Crochetage, Réparation, 8 en Force, ou 90 % en Armes légères. Puis « Venez avec moi. »</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOERDEM.jpg" width="230" alt="Erdem, peintre khan"><br><sub>Erdem, peintre khan</sub><br></td><td valign="top"><b>2.</b> Quand il te suit, parle-lui de ses doigts ou des peaux qu'il peignait, puis demande : « On ne peint que ce qu'on a vu. Vous avez toujours suivi la règle ? »</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOTEMUR.jpg" width="230" alt="Temur, sous la Source"><br><sub>Temur, sous la Source</sub><br></td><td valign="top"><b>3.</b> La peau est avec Temur, dans la grotte sous la Source. Une fois Temur réglé : « [Chercher la peau avec lui.] »</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOHOLMP.jpg" width="230" alt="Anton Holm, charpentier"><br><sub>Anton Holm, charpentier</sub><br></td><td valign="top"><b>4.</b> Demande à la docteure Abbott : « Il me faudrait les noms de ceux qui ont bu. » Discours, trois stimpaks, ou un mensonge.</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOERDEM.jpg" width="230" alt="Erdem, peintre khan"><br><sub>Erdem, peintre khan</sub><br></td><td valign="top"><b>5.</b> Anton Holm attend devant l'hôpital : parle-lui quand Erdem te suit. Ce que tu fais à ce moment-là se voit sur la peinture. Laisse-lui un jour, puis demande : « Elle est sèche ? »</td></tr>
+</table>
+
+| Comment finir | Ce que tu gagnes |
+|---|---|
+| Il te suit | 500 XP, karma +10 ; un tireur d'élite, qui chasse une fois par jour |
+| La peau est peinte | 900 XP, karma +10, une armure khan |
+
+💡 Une romance est possible ensuite, si tu joues un homme. Pas de ligne au Pip-Boy.
+
+[Haut de la page](#dépôtville)
+
+## Le registre de Gizmo
+
+> **
+
+**Qui la donne :** Gil Moretti, sur la place de Dépôtville (devient un compagnon).
+
+<table>
+<tr><td width="250" valign="top"><img src="images/BOGILMO.jpg" width="230" alt="Gil Moretti, qui signe"><br><sub>Gil Moretti, qui signe</sub><br></td><td valign="top"><b>1.</b> Il signe tous les matins chez le shérif : « Vous signez quoi, le matin ? », puis « Pourquoi ne partez-vous pas ? »</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOSHERI.jpg" width="230" alt="Shérif Amos Lars"><br><sub>Shérif Amos Lars</sub><br></td><td valign="top"><b>2.</b> Va voir le shérif : « Gil Moretti signe votre registre tous les matins. » Une de ses affaires réglée suffit. Sinon, 400 $ de caution, du Discours, ou la page arrachée (Vol).</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOGILMO.jpg" width="230" alt="Gil Moretti, qui signe"><br><sub>Gil Moretti, qui signe</sub><br></td><td valign="top"><b>3.</b> Quand il te suit : « Vous regardiez ce palais comme si vous y aviez perdu quelque chose. » Puis, au collecteur, sous la Station : « [Chercher le mur avec lui.] » Le coffret est piégé : Pièges, Crochetage, ou 8 en Perception.</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOSHERI.jpg" width="230" alt="Shérif Amos Lars"><br><sub>Shérif Amos Lars</sub><br><img src="images/BOHELEN.jpg" width="230" alt="Hélène Darkwater, maire de Dépôtville"><br><sub>Hélène Darkwater, maire de Dépôtville</sub><br></td><td valign="top"><b>4.</b> Choisis quoi faire du registre : « On le brûle. », ou montre-le, avec Gil, à Rose Darkwater, au shérif ou à la maire.</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOGILMO.jpg" width="230" alt="Gil Moretti, qui signe"><br><sub>Gil Moretti, qui signe</sub><br></td><td valign="top"><b>5.</b> Un jour plus tard : « Vous ne dites plus rien, depuis le registre. »</td></tr>
+</table>
+
+| Comment finir | Ce que tu gagnes |
+|---|---|
+| Il te suit | un Magnum .44, et quelques dollars gagnés aux dés chaque jour |
+| Rose paie | 500 $, 500 XP, karma +5 |
+| Le shérif le recopie | 600 XP, karma +10 |
+| La maire l'achète | 1000 $, 300 XP, karma -5 |
+| La fin | 900 XP, karma +10 |
+
+💡 Une romance est possible ensuite, si tu joues une femme. Pas de ligne au Pip-Boy.
+
+[Haut de la page](#dépôtville)
+
+## Toutes les munitions
+
+> **
+
+**Qui la donne :** Ezra Pell, dans le magasin de Rose Darkwater.
+
+<table>
+<tr><td width="250" valign="top"><img src="images/BOEZRAP.jpg" width="230" alt="Ezra Pell, armurier"><br><sub>Ezra Pell, armurier</sub><br></td><td valign="top"><b>1.</b> A son établi, il fabrique vingt-cinq sortes de munitions, de la bille de carabine à la cellule à microfusion. « Je prends par cinq boîtes. » pour aller plus vite.</td></tr>
+</table>
+
+| Comment finir | Ce que tu gagnes |
+|---|---|
+| Une boîte | la moitié plus cher que son prix normal |
 
 [Haut de la page](#dépôtville)

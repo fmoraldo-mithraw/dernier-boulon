@@ -28,7 +28,7 @@ def suites(raw):   # comme Dsl.Suites : "% phrase" donne le noeud "suite", ou me
         a=b
     return o
 G={k:int(v) for k,v in re.findall(r'\["([A-Z]+)"\]=(\d+)',open('src/Dsl.cs',encoding='utf-8').read())}; INV={v:k for k,v in G.items()}
-ITEMS=set(re.findall(r'^\s*Item\("([A-Z]+)"',open('src/Arc.cs',encoding='utf-8').read(),re.M))|{'IRISPID','SIDOPID','CLASPID','BLANPID'}
+ITEMS=set(re.findall(r'^\s*Item\("([A-Z]+)"',open('src/Arc.cs',encoding='utf-8').read(),re.M))|{'IRISPID','SIDOPID','CLASPID','BLANPID','ERDEPID','GILMPID'}
 AREAS={'A_DB':61,'A_AB':62,'A_BE':63,'A_VV':64,'A_PR':65,'A_PE':66,'A_BK':67,'A_NC':68,'A_RL':69,'A_AV':70,'A_EG':71,'A_KE':72,'A_PA':73,'A_PB':74,'A_PC':75,'A_DP':99,'A_CK':97,'A_CA':101,'A_SO':102,'A_GU':103,'A_DH':104,'A_KA':105,'A_KB':106,'A_KC':107,'A_VA':108,'A_VB':109,'A_VC':110,'A_XA':111,'A_XB':112,'A_XC':113,'A_XD':114,'A_XE':115,'A_XF':116,'A_PO':98,'A_GU':97,'A_SO':96,'A_FE':95,'A_CO':94,'A_VI':93}
 errors=[]; warns=[]
 def err(f,n,t): errors.append(f'{f}:{n}: {t}')
@@ -245,13 +245,13 @@ for m in re.finditer(r'd\.(?:N|Line|R|Roll)\("[^"]*","((?:[^"\\]|\\.)*)"',open('
     if m.group(1).replace('\\"','"') not in TR: err('Content.cs',0,'pas d\'anglais : '+m.group(1)[:70])
 # ---- parties au hasard
 OPS={'>=':lambda a,b:a>=b,'<=':lambda a,b:a<=b,'=':lambda a,b:a==b,'!=':lambda a,b:a!=b,'<':lambda a,b:a<b,'>':lambda a,b:a>b}
-MAPS={'M_VI':214,'M_PO':212,'M_CK':213,'M_DB':170,'M_AB':171,'M_BE':172,'M_VV':173,'M_PR':174,'M_PE':175,'M_RI':176,'M_ZE':177,'M_PA':178,'M_BK':179,'M_NC':180,'M_RL':181,'M_AV':182,'M_EG':183,'M_ST':184,'M_F1':185,'M_F2':186,'M_FA':185,'M_FB':186,'M_F3':191,'M_FC':191,'M_KE':187,**{'M_X'+c:229+i for i,c in enumerate('ABCDEFG')}}; HERE={61:170,62:171,63:172,64:173,65:174,66:175,67:179,68:180,69:181,70:182,71:183,**{111+i:229+i for i in range(6)}}
+MAPS={'M_VI':214,'M_PO':212,'M_CK':213,'M_CC':214,'M_CA':215,'M_SO':216,'M_GR':217,'M_GU':218,'M_DH':219,'M_VT':220,'M_N4':221,**{'M_K%d'%k:221+k for k in range(1,5)},**{'M_J%d'%k:208+k for k in range(1,4)},'M_DB':170,'M_AB':171,'M_BE':172,'M_VV':173,'M_PR':174,'M_PE':175,'M_RI':176,'M_ZE':177,'M_PA':178,'M_BK':179,'M_NC':180,'M_RL':181,'M_AV':182,'M_EG':183,'M_ST':184,'M_F1':185,'M_F2':186,'M_FA':185,'M_FB':186,'M_F3':191,'M_FC':191,'M_KE':187,**{'M_X'+c:229+i for i,c in enumerate('ABCDEFG')}}; HERE={61:170,62:171,63:172,64:173,65:174,66:175,67:179,68:180,69:181,70:182,71:183,**{111+i:229+i for i in range(6)}}
 def evalx(st,w):
     w=re.sub(r'\$(M_[A-Z0-9]+)',lambda m:str(MAPS[m.group(1)]),w).replace('cur_map_index',str(HERE.get(st['area'],0))).replace('elevation(dude_obj)','0').replace('elevation(self_obj)','0')
     e=re.sub(r'\$(SF[A-Z]+)',lambda m:str(st.get('$'+m.group(1),0)),w[1:]); e=re.sub(r'\$([A-Z]+)',lambda m:str(G[m.group(1)]),e)
     e=re.sub(r'global_var\((\d+)\)',lambda m:str(st.get('$'+INV.get(int(m.group(1)),m.group(1)),0)),e)
     e=re.sub(r'obj_is_carrying_obj_pid\(dude_obj, %([A-Z]+)\)',lambda m:str(st.get('i%'+m.group(1),0)),e)
-    e=e.replace('(game_time / 864000)',str(st['day'])).replace('party_member_obj(%IRISPID) == self_obj','0').replace('party_member_obj(%SIDOPID)',str(st.get('pBOSIDON',0))).replace('party_member_obj(%CLASPID)',str(st.get('pBOCLASS',0))).replace('party_member_obj(%BLANPID)',str(st.get('pBOBLAND',0))).replace('item_caps_total(dude_obj)',str(st.get('c',0))).replace('party_member_obj(%IRISPID)',str(st.get('party',0)))
+    e=e.replace('(game_time / 864000)',str(st['day'])).replace('party_member_obj(%IRISPID) == self_obj','0').replace('party_member_obj(%SIDOPID)',str(st.get('pBOSIDON',0))).replace('party_member_obj(%ERDEPID)',str(st.get('pBOERDEM',0))).replace('party_member_obj(%GILMPID)',str(st.get('pBOGILMO',0))).replace('party_member_obj(%CLASPID)',str(st.get('pBOCLASS',0))).replace('party_member_obj(%BLANPID)',str(st.get('pBOBLAND',0))).replace('item_caps_total(dude_obj)',str(st.get('c',0))).replace('party_member_obj(%IRISPID)',str(st.get('party',0)))
     e=re.sub(r'party_member_obj\(\d+\)','0',e).replace('critter_inven_obj(dude_obj, 0)',str(st['armor'])).replace('elevation(self_obj)','0').replace('bwand','&')
     e=re.sub(r'&([A-Z]+)',lambda m:str(st.get('$SF'+m.group(1),0)),e)
     e=re.sub(r'has_skill\(dude_obj, \d+\)',str(st.get('skill',60)),e); e=re.sub(r'get_pc_stat\(1\)',str(st.get('niveau',10)),e)

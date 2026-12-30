@@ -86,6 +86,35 @@ Je l'ai vu passer dans la rue, à midi, avec son chapeau. Il est allé jusqu'à 
 ? {&ADLER=6} Il a pris la route avec une couverture. Personne n'est mort, la loi est contente, et le Bureau des eaux a une baraque de plus. Voilà cent dollars. Je n'ai pas dit que c'était une bonne journée. | He took to the road with a blanket. Nobody's dead, the law is satisfied, and the Water Office has one more shack. Here's a hundred dollars. I didn't say it was a good day.
 - travail {x(&FUSIL == 0 or &TERRI == 0)} Il y a d'autres affaires ? | Are there any other cases?
 - . {} Au revoir, shérif. | Goodbye, sheriff.
++ accueil,retour
+- gil {&GILDEM=1; &GILSIG=0} Gil Moretti signe votre registre tous les matins. | Gil Moretti signs your ledger every morning.
+- gizreg {&AMIGIL=2; x(party_member_obj(%GILMPID) != 0)} Voici un registre pour votre collection. C'est celui de Gizmo. | Here's a ledger for your collection. It was Gizmo's.
+= gil
+Six mille neuf cents signatures, et la plus belle écriture du registre. Je n'ai rien contre lui. Mais c'est une page ouverte, et si je la ferme sans raison, au prochain vol, on dira que je protège un Moretti. Donnez-moi une raison. | Six thousand nine hundred signatures, and the finest handwriting in the book. I've got nothing against him. But it's an open page, and if I close it for no reason, then the next time something's stolen they'll say I'm protecting a Moretti. Give me a reason.
+- giloui {x(&FUSIL >= 3 or &TERRI >= 3 or &ADLER == 3 or &ADLER == 6)} Je me porte garant<^e>. Vous savez comment je travaille. | I'll vouch for him. You know how I work.
+- giloui {c>=400; caps -400} [Déposer 400 $ de caution.] | [Put up $400 bail.]
+~ giloui/gilnon 14 -30 {} Il avait seize ans, et c'étaient des clous. | He was sixteen, and they were nails.
+~ gilpage/gilpris 10 -20 {} [Arracher la page pendant qu'il cherche ses lunettes.] | [Tear out the page while he looks for his glasses.]
+- retour {iq 0} Je vais y réfléchir. | I'll think about it.
+= giloui {&GILSIG:=1; xp 500; karma 5}
+Il trempe sa plume, et il tire un trait en bas de la page, à la règle. "Affaire close", écrit-il. Puis il souffle dessus un long moment. "Dites-lui qu'il peut quand même passer, le matin. Je ne parle à personne avant dix heures." | He dips his pen and draws a line at the bottom of the page, with a ruler. "Case closed," he writes. Then he blows on it for quite a while. "Tell him he can still drop by in the morning. I don't talk to anybody before ten."
+- . {} Je le lui dirai. | I'll tell him.
+= gilnon
+C'étaient des clous, oui. Et c'était mon premier dossier. Il ne sourit pas. "Revenez demain avec autre chose que son âge." | They were nails, yes. And it was my first case. He doesn't smile. "Come back tomorrow with something besides his age."
+- . {} Demain, alors. | Tomorrow, then.
+= gilpage {&GILSIG:=2; xp 400; karma -5}
+Le papier fait moins de bruit que tu ne le craignais. Lars remet ses lunettes, et il ouvre le registre à la page qui n'y est plus. Il regarde la déchirure, puis il te regarde. "J'ai dû la ranger ailleurs", dit-il enfin. "Ca m'arrive de plus en plus." | The paper makes less noise than you feared. Lars puts his glasses back on and opens the ledger at the page that isn't there anymore. He looks at the tear, then he looks at you. "I must have filed it somewhere else," he says at last. "I do that more and more."
+- . {} Bonne journée, shérif. | Good day, Sheriff.
+= gilpris
+Sa main tombe sur la tienne, sans brutalité. "Celui-là, on ne le touche qu'avec les yeux", dit-il. "Je vais faire comme si vous vouliez signer." | His hand comes down on yours, not roughly. "That one you only touch with your eyes," he says. "I'm going to assume you wanted to sign in."
+- . {} [Retirer ta main.] | [Take your hand away.]
+= gizreg
+Il ouvre le registre au milieu, il le renifle, et il tourne les pages avec deux doigts. A la première ligne, il s'arrête. "Mon arrière-grand-père a passé dix ans à chercher le mobile", dit-il. "Il a écrit : jalousie. Si je recopie ceci, il faudra que je barre." | He opens the ledger in the middle, sniffs it, and turns the pages with two fingers. At the first line he stops. "My great-grandfather spent ten years looking for the motive," he says. "He wrote: jealousy. If I copy this in, I'll have to cross that out."
+- gizcopie {} Barrez. | Cross it out.
+- retour {iq 0} Rendez-le-moi. On n'a encore rien décidé. | Give it back. We haven't decided anything yet.
+= gizcopie {&AMIGIL:=3; &GILREG:=2; x&GILJOU:=today; xp 600; karma 10}
+Il barre, proprement, et il écrit au-dessus, en tirant la langue. Gil lit par-dessus son épaule, et il corrige une faute. "Moretti prend deux t", dit-il. Lars la corrige. Il n'y avait jamais eu besoin de l'écrire du bon côté de la page. | He crosses it out neatly and writes above it, with the tip of his tongue showing. Gil reads over his shoulder and corrects a mistake. "Moretti has two t's," he says. Lars fixes it. It had never needed writing on the right side of the page before.
+- . {} Merci, shérif. | Thank you, Sheriff.
 
 @ BOPRISO | Eli Novak, vagabond | Eli Novak, drifter | Je n'ai rien fait ! | I didn't do anything! | depot | Eli Novak | Eli Novak
 ! Un homme maigre, assez jeune, qui a plié sa couverture en quatre, comme s'il devait la rendre. | A thin man, fairly young, who has folded his blanket in four as if he'd have to give it back.

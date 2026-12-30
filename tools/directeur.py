@@ -9,7 +9,7 @@ from dinosaure import palette,noise,cone,egg,melt,quant
 from veilleur import box,tube,ring,wire
 from volume import render,sheet,bande,RUST,bande
 CUIR,ACIER,LAITON,VESTE,CHEMISE,CRAVATE,VERRE,CHENILLE,PLAQUE,NOIR,FEU,CUVE,FUMEE=range(13)
-def corps(p,a,run=0.,bob=0.,tir=0,bras=0.,chute=0.,spin=0.,recul=0.,douilles=(),fumee=0.):
+def corps(p,a,run=0.,bob=0.,tir=0,bras=0.,chute=0.,spin=0.,recul=0.,douilles=(),fumee=0.,leve=0.):      # leve : pour tirer, le bras monte a l'epaule et sort du costume, sinon le canon s'y perd de face (Fabien)
     s,c=np.sin(a),np.cos(a); q=np.stack([p[:,0]*c+p[:,1]*s,-p[:,0]*s+p[:,1]*c,p[:,2]],1)
     base=q.copy(); w=q.copy()
     if chute: k=chute; w=np.stack([q[:,0],(q[:,1]-4)*np.cos(k)+(q[:,2]-14)*np.sin(k)+4,-(q[:,1]-4)*np.sin(k)+(q[:,2]-14)*np.cos(k)+14],1)
@@ -31,18 +31,18 @@ def corps(p,a,run=0.,bob=0.,tir=0,bras=0.,chute=0.,spin=0.,recul=0.,douilles=(),
     o.append((CUVE,np.min(K,0))); o.append((LAITON,np.min([tube(w,(g*8,21,zz),2,5.8,1.1,.4) for g in (-1,1) for zz in (19.6,33,46.6)],0))); o.append((NOIR,np.min([wire(w,[(g*8,21,47),(g*8.5,19,60),(g*7,12,70),(g*6,4,67.5)],1.15) for g in (-1,1)],0)))
     # le costume
     b=bob; torso=melt(egg(w,(0,1.2,37),(9.6,6.6,12.5)),box(w,(0,1.6,48.5+b*.3),(10.6,3.6,3.6),3.2),3.); lap=np.min([cone(w,(g*4.6,1,27),(g*5.8,-13,27.4),4.2,3.7) for g in (-1,1)]+[cone(w,(g*5.8,-13,27.4),(g*6.2,-15,16.5),3.4,2.7) for g in (-1,1)],0)
-    el=(-15.4,-1,37); ha=(-15.8,-12,35.2); sl=np.min([cone(w,(-9.6,1.4,49),el,3.5,2.9),cone(w,el,ha,2.9,2.4)],0); er=np.array([15.4,-1.,37.+4*bras]); hr=np.array([14.,-13.+4.2*recul,36.+9*bras+1.2*recul]); sr=np.min([cone(w,(9.6,1.4,49),er,3.5,2.9),cone(w,er,hr,2.9,2.5)],0); o.append((VESTE,np.min([torso,lap,sl,sr],0)))
+    el=(-15.4,-1,37); ha=(-15.8,-12,35.2); sl=np.min([cone(w,(-9.6,1.4,49),el,3.5,2.9),cone(w,el,ha,2.9,2.4)],0); er=np.array([15.4+4.*leve,-1.,37.+4*bras+7.*leve]); hr=np.array([14.+7.*leve,-13.+4.2*recul,36.+9*bras+1.2*recul+9.5*leve]); G=1+.5*leve; sr=np.min([cone(w,(9.6,1.4,49),er,3.5,2.9),cone(w,er,hr,2.9,2.5)],0); o.append((VESTE,np.min([torso,lap,sl,sr],0)))
     v=np.maximum(np.abs(X)-(1.0+.36*np.maximum(0,Z-35)),np.maximum(33-Z,Z-51)); front=torso-.35; o.append((CHEMISE,np.maximum(front,np.maximum(v,Y+.0)))); cr=np.maximum(np.abs(X)-np.where(Z>46.6,1.7,1.0+.085*(47-Z)),np.maximum(30.5-Z,Z-49.4)); o.append((CRAVATE,np.maximum(torso-1.0,np.maximum(cr,Y))))
     o.append((CHEMISE,np.minimum(np.maximum(np.linalg.norm(np.cross(w-np.array(ha),np.array([.04,1,.16])),axis=1)-2.75,np.abs((w-np.array(ha))@np.array([.04,.98,.16]))-.8),tube(w,(0,.6,53+b*.3),2,5.6,1.4,.6))))
     hand=np.min([egg(w,(-15.8,-14.6,34.8),(1.9,2.6,1.4))]+[cone(w,(-15.8+dx,-16,34.8),(-15.8+dx*1.5,-20,33.6),.6,.35) for dx in (-1.3,-.4,.5,1.4)],0); o.append((ACIER,hand)); o.append((LAITON,egg(w,(-18.3,-11.4,35.6),(.8,.8,.8))))
-    d=np.array([-.05,-1.,.10+.02*bras]); d/=np.linalg.norm(d); g0=hr; B=[np.maximum(np.linalg.norm(np.cross(w-g0,d),axis=1)-3.1,np.abs((w-g0)@d-3.4)-3.4)]
-    for t in (.5+spin,2.6+spin,4.7+spin): off=np.array([1.5*np.cos(t),0,1.5*np.sin(t)]); B.append(np.maximum(np.linalg.norm(np.cross(w-g0-off,d),axis=1)-.85,np.abs((w-g0)@d-11.)-6.5))
-    B.append(np.maximum(np.linalg.norm(np.cross(w-g0,d),axis=1)-2.9,np.abs((w-g0)@d-14.6)-.7)); o.append((ACIER,np.min(B,0)))
+    d=np.array([-.05,-1.,.10+.02*bras]); d/=np.linalg.norm(d); g0=hr; B=[np.maximum(np.linalg.norm(np.cross(w-g0,d),axis=1)-3.1*G,np.abs((w-g0)@d-3.4*G)-3.4*G)]
+    for t in (.5+spin,2.6+spin,4.7+spin): off=np.array([1.5*np.cos(t),0,1.5*np.sin(t)])*G; B.append(np.maximum(np.linalg.norm(np.cross(w-g0-off,d),axis=1)-.85*G,np.abs((w-g0)@d-11.*G)-6.5*G))
+    B.append(np.maximum(np.linalg.norm(np.cross(w-g0,d),axis=1)-2.9*G,np.abs((w-g0)@d-14.6*G)-.7*G)); o.append((ACIER,np.min(B,0)))
     if tir:                                  # la flamme : une etoile qui change a chaque coup
-        f=g0+d*20.5; R=[egg(w,f+d*1.5,(2.4*tir,5.2*tir,2.4*tir))]
-        for k_ in range(5): z_=spin*2+k_*1.2566; R.append(cone(w,f,f+d*(3.+2*np.cos(z_*3))+np.array([np.cos(z_),0,np.sin(z_)])*(4.6*tir),1.0,.15))
+        f=g0+d*20.5*G; R=[egg(w,f+d*1.5,(2.4*tir*G,5.2*tir*G,2.4*tir*G))]
+        for k_ in range(5): z_=spin*2+k_*1.2566; R.append(cone(w,f,f+d*(3.+2*np.cos(z_*3))+np.array([np.cos(z_),0,np.sin(z_)])*(4.6*tir*G),1.0,.15))
         o.append((FEU,np.min(R,0)))
-    if fumee: f=g0+d*19; o.append((FUMEE,np.min([egg(w,f+np.array([dx,-2-dz*.3,dz])*fumee,(r_,r_,r_)) for dx,dz,r_ in ((0,1.5,1.9),(1.6,4.,2.3),(-1.4,6.8,1.8),(.8,9.4,1.3))],0)))
+    if fumee: f=g0+d*19*G; o.append((FUMEE,np.min([egg(w,f+np.array([dx,-2-dz*.3,dz])*fumee,(r_,r_,r_)) for dx,dz,r_ in ((0,1.5,1.9),(1.6,4.,2.3),(-1.4,6.8,1.8),(.8,9.4,1.3))],0)))
     for k_ in douilles:                      # les douilles, qui sautent a droite et retombent
         c_=hr+np.array([3.+k_*3.4,1.5+k_*.8,3.+k_*4.2-k_*k_*1.9]); u_=np.array([np.cos(k_*2.3),.4,np.sin(k_*2.3)]); u_/=np.linalg.norm(u_); o.append((LAITON,cone(w,c_-u_*1.5,c_+u_*1.5,.62,.62)))
     # le col de laiton, le bocal, son couvercle, et la pastille de l'entreprise au revers
@@ -73,25 +73,31 @@ def mats(a,bob=0.,mort=False,t=0.,chute=0.):
     def cuve(p,g,b): q=loc(p); lev=33+7*np.sin(t+q[:,0]*.4); c_=np.where((q[:,2]<lev)[:,None],np.array([84,156,122]) if not mort else np.array([50,64,56]),np.array([120,124,120]))*(.55+.5*b.n1)[:,None]; return c_,.9
     def fumee(p,g,b): return np.array([132,126,116])*(.7+.5*b.n2)[:,None],0.
     return {FUMEE:fumee,CUIR:cuir,ACIER:acier,LAITON:laiton,VESTE:veste,CHEMISE:chemise,CRAVATE:cravate,VERRE:verre,CHENILLE:chenille,PLAQUE:plaque,NOIR:noir,FEU:feu,CUVE:cuve}
+# r : la direction du jeu, 0 en haut a droite puis dans le sens des aiguilles. Elle tournait a l'envers : il visait a gauche un joueur place a droite, et rien ne le disait, les coups partaient quand meme.
 def image(pal,r,seed=57,**k):
-    a=-np.radians(60*(r-5)); mort=k.pop('mort',False); t=k.pop('t',0.); m=mats(a,k.get('bob',0.),mort,t,k.get('chute',0.)); rgb,on,fx,fy=render(lambda p: corps(p,a,**k),m,130,150,64,122,seed=seed,n=2,bump=.16,dust=.30,shadow=50)
+    a=-np.radians(60*((4-r)%6-5)); mort=k.pop('mort',False); t=k.pop('t',0.); m=mats(a,k.get('bob',0.),mort,t,k.get('chute',0.)); rgb,on,fx,fy=render(lambda p: corps(p,a,**k),m,130,150,64,122,seed=seed,n=2,bump=.16,dust=.30,shadow=50)
     px=quant(rgb,on,pal); ys,xs=np.where(px>0); y0,y1=ys.min(),ys.max()+1; h=max(fx-xs.min(),xs.max()+1-fx); return px[y0:y1,fx-h:fx+h],y1-fy-1
 # les animations : images par seconde, image de l'action, et ce que fait chaque image
 S=np.sin; PI=np.pi
 A={'aa':(4,0,[dict(t=i*PI/3,bob=.5*S(i*PI/3)) for i in range(6)]),'ab':(10,0,[dict(run=i*1.16,t=i*.8,bob=.35*(i%2)) for i in range(4)]),'at':(14,0,[dict(run=i*1.16,t=i*.8,bob=.5*(i%2)) for i in range(4)]),
  'an':(8,0,[dict(t=0,bob=-1.2),dict(t=.6,bob=.6)]),'ao':(8,0,[dict(t=0,bob=-1.6),dict(t=.7,bob=.9),dict(t=1.4)]),'ap':(8,0,[dict(t=0,bob=-1.6),dict(t=.7,bob=.9),dict(t=1.4)]),'al':(8,1,[dict(bras=.3),dict(bras=.7),dict(bras=.2)]),'ak':(8,1,[dict(bras=.2),dict(bras=.4),dict(bras=.1)]),'as':(8,1,[dict(bras=.5),dict(bras=1.),dict(bras=.3)]),
- 'tir':(12,2,[dict(bras=.5),dict(bras=.5,spin=.7),dict(bras=.54,spin=1.4,tir=1.,recul=1.,bob=-.9,douilles=(.4,)),dict(bras=.60,spin=2.,recul=.6,bob=.5,douilles=(1.3,),fumee=.8),dict(bras=.52,spin=2.2,recul=.1,douilles=(2.3,),fumee=1.2)]),
- 'rafale':(16,2,[dict(bras=.5,spin=.4),dict(bras=.5,spin=1.3)]+[dict(bras=.52+.05*(i%2),spin=1.9+i*.86,tir=(1.,.72,1.1,.8,1.,.75)[i],recul=.6+.4*(i%2),bob=-.9+.7*(i%2),douilles=tuple(k for k in (.3+.0*i,1.2,2.2,3.) if k<=.3+i)) for i in range(6)]+[dict(bras=.56,spin=7.4,recul=.3,bob=.4,douilles=(1.3,2.3),fumee=.8),dict(bras=.48,spin=7.6,douilles=(3.,),fumee=1.25)]),'vise':(10,0,[dict(bras=.15),dict(bras=.5)]),'baisse':(10,0,[dict(bras=.5),dict(bras=.15)]),'tenu':(4,0,[dict(t=i*PI/3,bob=.5*S(i*PI/3),bras=.12) for i in range(6)]),
+ 'tir':(12,2,[dict(leve=1.,bras=.5),dict(leve=1.,bras=.5,spin=.7),dict(leve=1.,bras=.54,spin=1.4,tir=1.,recul=1.,bob=-.9,douilles=(.4,)),dict(leve=1.,bras=.60,spin=2.,recul=.6,bob=.5,douilles=(1.3,),fumee=.8),dict(leve=1.,bras=.52,spin=2.2,recul=.1,douilles=(2.3,),fumee=1.2)]),
+ 'rafale':(16,2,[dict(leve=1.,bras=.5,spin=.4),dict(leve=1.,bras=.5,spin=1.3)]+[dict(leve=1.,bras=.52+.05*(i%2),spin=1.9+i*.86,tir=(1.,.72,1.1,.8,1.,.75)[i],recul=.6+.4*(i%2),bob=-.9+.7*(i%2),douilles=tuple(k for k in (.3+.0*i,1.2,2.2,3.) if k<=.3+i)) for i in range(6)]+[dict(leve=1.,bras=.56,spin=7.4,recul=.3,bob=.4,douilles=(1.3,2.3),fumee=.8),dict(leve=1.,bras=.48,spin=7.6,douilles=(3.,),fumee=1.25)]),'vise':(10,0,[dict(leve=.35,bras=.2),dict(leve=.8,bras=.4),dict(leve=1.,bras=.5)]),'baisse':(10,0,[dict(leve=.8,bras=.4),dict(leve=.35,bras=.2),dict(bras=.12)]),'tenu':(4,0,[dict(t=i*PI/3,bob=.5*S(i*PI/3),bras=.12) for i in range(6)]),
  'mort':(8,0,[dict(bob=-1.),dict(chute=.10,mort=True),dict(chute=.24,mort=True),dict(chute=.42,mort=True),dict(chute=.36,mort=True),dict(chute=.40,mort=True)]),'corps':(8,0,[dict(chute=.40,mort=True)])}
 # quel fichier du jeu recoit laquelle : src/Depths.cs (Addressee)
 PAS={'ab':.25,'at':.375}          # il roule : un hexagone en quatre images, et une fois et demie plus vite en course
-def fait(args):
-    pal,out,n=args; fps,act,F=A[n]; R=[[image(pal,r,**dict(k)) for k in F] for r in range(6)]; show=[(r,px) for r in range(6) for px,_ in R[r]]; d=bande(R,fps,act,PAS.get(n,0))
-    open(os.path.join(out,'directeur_'+n+'.frm'),'wb').write(d)
-    print(n,flush=True); return show
+def une(z): pal,n,r,k=z; return n,r,k,image(pal,r,**dict(A[n][2][k]))
+def range_(out,n,V):
+    fps,act,F=A[n]; open(os.path.join(out,'directeur_'+n+'.frm'),'wb').write(bande([[V[n,r,k] for k in range(len(F))] for r in range(6)],fps,act,PAS.get(n,0))); print(n,flush=True)
+def vue(z): return image(z[0],z[1],**z[2])[0]
 if __name__=='__main__':
     pal=palette(sys.argv[1]); out=sys.argv[2]; os.makedirs(out,exist_ok=True); L=sys.argv[3:]
-    if L and L[0]=='--essai': sheet([image(pal,r,bob=0.)[0] for r in (2,3,1,5)]+[image(pal,2,bras=.5,tir=1)[0],image(pal,3,chute=.4,mort=True)[0]],pal,L[1],z=5,bg=(96,84,70)); sys.exit()
+    if L and L[0]=='--essai':
+        from multiprocessing import Pool
+        with Pool(5) as P: V=P.map(vue,[(pal,2,dict(bras=.5,leve=1.)),(pal,2,dict(bras=.5,leve=1.,tir=1)),(pal,1,dict(bras=.5,leve=1.,tir=1)),(pal,3,dict(bras=.5,leve=1.,tir=1)),(pal,4,dict(bras=.5,leve=1.,tir=1)),(pal,5,dict(bras=.5,leve=1.,tir=1)),(pal,2,dict(leve=.35,bras=.2))])
+        sheet(V,pal,L[1],z=4,bg=(96,84,70)); sys.exit()
     from multiprocessing import Pool
-    with Pool(min(7,max(2,(os.cpu_count() or 4)//2))) as P: P.map(fait,[(pal,out,n) for n in (L or sorted(A,key=lambda n:-len(A[n][2])))],1)
+    names=L or list(A); todo=[(pal,n,r,k) for n in names for r in range(6) for k in range(len(A[n][2]))]          # image par image : une rafale entiere sur un seul coeur prenait un quart d'heure
+    with Pool(max(2,(os.cpu_count() or 4)*2//3)) as P: V={(n,r,k):v for n,r,k,v in P.imap_unordered(une,todo)}
+    for n in names: range_(out,n,V)
     print('le Directeur :',len(os.listdir(out)),'fichiers')

@@ -6,7 +6,9 @@ static partial class Drawn{ public const int Dino=1928,Board=1929,Bath=1930,Tug=
  static void Motel(){ foreach(var (slot,name,file) in new[]{(Dino,"barrel01","dinosaure"),(Board,"barrel02","enseigne"),(Bath,"barrel03","piscine"),(Tug,"brahsgn1","etendard"),(Wire,"brahsgn2","fil")}) Slot(slot,name,File.ReadAllBytes(Paths.Full("art/depot/"+file+".frm"))); } }
 public static partial class Quarters{
  public static Town HBones,HHamlet,HMotel,HLair; public static MapObject BonesMap,BonesChest,HamletBarn,HamletKey,HamletChest,MotelHole,MotelBoard,MotelDino,MotelBook,LairUp,LairDown,LairBack,LairGate,LairOut,LairChest,LairThrone; public static int LairMouth,LairHall,LairEnd; public static readonly List<MapObject> LairTraps=new();
- public static void HuntMaps(){ HBones=BoneCamp(); HHamlet=Hamlet(); HMotel=DinoMotel(); Junktown.Rough(HMotel); HLair=Lair(); Trials.Place(); }
+ /// Whom to talk to is seen from the way in (Fabien): a red rug, two burning braziers. In the open the rest is in postes.txt, for the games already begun too.
+ static void Seats(Town t){ foreach(string spot in new[]{"bat","nar","kuc"}){ var (x,y)=Beside(spot,1,spot=="bat"?-1:0,spot=="bat"?-7:0); t.E=1; Lie(t.S(2075,x,y-3,0,false)); t.E=0; } }
+ public static void HuntMaps(){ HBones=BoneCamp(); HHamlet=Hamlet(); HMotel=DinoMotel(); Junktown.Rough(HMotel); HLair=Lair(); Trials.Place(); Seats(HLair); }
  static void Lie(MapObject o)=>o.Flags=(o.Flags|0x8|0x8000|unchecked((int)0xA0000000))&~0xF4000;
  /// A picture of ours that stands up. It borrows the prototype of the water, which is marked "flat" (8): the engine draws those first, under everything else, so stones bit the horns off the standards (Fabien).
  static void Stand(MapObject o)=>o.Flags&=~(0xF4000|0x8|0x10);

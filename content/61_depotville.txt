@@ -145,9 +145,18 @@ Vingt-six bouches de plus. Elle a compté tout de suite, et elle a honte d'avoir
 = grille {&SOIF:=3; xp 1500; karma 5}
 Un abri. Elle va fermer la porte, puis la fenêtre. "Avec des gens dedans ?" Tu lui parles de la chanson. Elle ne dit rien pendant un moment. "Alors ce n'est pas une eau qu'on prend", dit-elle. "C'est une eau qu'on demande. N'en parlez pas à Maddox. Pas avant d'avoir frappé." | A Vault. She goes and shuts the door, then the window. "With people in it?" You tell her about the song. For a while she doesn't say anything. "Then it isn't water you take," she says. "It's water you ask for. Don't tell Maddox. Not before you've knocked."
 - . {} Je vais frapper. | I'll go and knock.
++ accueil,retour,brune,tonneaux,abri,coule,silence,fin
+- gizreg {&AMIGIL=2; x(party_member_obj(%GILMPID) != 0)} Le registre de Gizmo existe. Killian Darkwater est dedans. | Gizmo's ledger exists. Killian Darkwater is in it.
+= gizreg
+Elle ne demande pas ce qui est écrit, et c'est comme si elle l'avait lu. "J'ai une ville qui tient parce qu'elle croit que quelqu'un, un jour, y a été honnête", dit-elle. "Combien ?" | She doesn't ask what it says, and it's as if she had read it. "I have a town that holds together because it believes somebody here was honest once," she says. "How much?"
+- gizvend {} Mille dollars. | A thousand dollars.
+- . {} Je voulais seulement que vous le sachiez. | I only wanted you to know.
+= gizvend {&AMIGIL:=3; &GILREG:=3; x&GILJOU:=today; caps 1000; xp 300; karma -5}
+Elle compte les billets elle-même, et ce ne sont pas ceux de la ville. Le registre va dans un tiroir, et la clé dans sa poche. "Monsieur Moretti", dit-elle. Il répond : "Madame la maire." C'est sans doute leur première conversation. | She counts out the bills herself, and they aren't the town's. The ledger goes into a drawer, and the key into her pocket. "Mr. Moretti," she says. "Madam Mayor," he answers. It's probably the first conversation they've ever had.
+- . {} Bonne journée. | Good day.
 
 @ BOMADDO | Commandant Ruth Maddox, de la RNC | Commander Ruth Maddox, of the NCR | A moi, la garnison ! | Garrison, to me! | depot | Ruth Maddox | Ruth Maddox
-! Une femme sèche, la soixantaine, en armure de combat. Elle se tient comme si quelqu'un allait la photographier, ou lui tirer dessus. | A lean woman of about sixty in combat armor. She stands as if somebody were about to take her picture, or shoot at her.
+! Une femme sèche, la soixantaine, dans le long manteau et l'armure noire des Rangers. Elle se tient comme si quelqu'un allait la photographier, ou lui tirer dessus. | A lean woman of about sixty in the long coat and black armor of the Rangers. She stands as if somebody were about to take her picture, or shoot at her.
 * fin {&SOIF>=5}
 * parti {&MADVT=1}
 * tuyau {&SOIF=4}
@@ -260,7 +269,7 @@ J'ai rangé la carte. | I've put the map away.
 ? {&FINSOI=1} Je garde une porte. C'est plus facile à garder que des gens. | I'm guarding a door. It's easier to guard than people.
 ? {&FINSOI=2} J'ai donné l'ordre de partir. C'était le seul que la maire attendait. | I gave the order to leave. It was the only one the mayor was waiting for.
 ? {&FINSOI=4} Trois caravanes, entières, trois fois de suite. J'ai commencé à plier bagage. Mes hommes traînent, je crois qu'ils ont des amies. | Three caravans, in one piece, three times running. I've started packing. My men are dragging their feet, I think they've got sweethearts.
-- rangers {&RANGDO=0; x(&FINSOI == 1 or &FINSOI == 4)} Il y a un manteau sur votre chaise. | There's a coat on your chair.
+- rangers {&RANGDO=0; x(&FINSOI == 1 or &FINSOI == 4)} Vous portez le manteau des Rangers. | You wear the Rangers' coat.
 - chasse {&CASQUE=1; &CHASSE=0} On a cloué trois casques sur votre panneau. | Somebody nailed three helmets to your sign.
 - finie {&CHASSE=5} Togoril est mort. | Togoril's dead.
 - . {} Au revoir, commandant. | Goodbye, Commander.
@@ -279,7 +288,7 @@ Elle compte mille dollars, et elle ajoute trois morceaux de papier, avec un nom 
 Elle ne demande pas comment. Elle ouvre son registre, elle raye trois noms, et elle reste le crayon en l'air, parce qu'il n'y a plus de ligne en dessous. "Je ne sais pas ce qu'on fait, après", dit-elle. Puis elle te paie, et pour la première fois elle s'assure que la porte est ouverte. | She doesn't ask how. She opens her register, crosses out three names, and stops with the pencil in the air, because there are no more lines below. "I don't know what comes next," she says. Then she pays you, and for the first time she checks that the door is open.
 - . {} Au revoir, commandant. | Goodbye, Commander.
 = rangers {&RANGDO:=1; give %PERFO 2; caps 1500; xp 500}
-Celui des Rangers. Douze ans avec, avant qu'on me donne une garnison. Au ravin, je l'ai remis parce que j'avais peur, et ça n'a pas marché. Elle ne te le donne pas. Elle te donne ce qu'il y avait dans les poches. "On n'en porte pas un parce qu'on vous l'offre. Il y en a un qui l'a mérité, dans cette ville : Josiah Stroud. J'ai signé sa radiation. Son fils ne me salue plus." | It's a Ranger's. Twelve years in it, before they gave me a garrison. At the ravine I put it back on because I was scared, and it didn't help. She doesn't give it to you. She gives you what was in the pockets. "You don't wear one because somebody hands it to you. There's one man from this town who earned his: Josiah Stroud. I signed the order striking him off. His son doesn't say hello to me anymore."
+Douze ans avec eux, avant qu'on me donne une garnison. J'ai rendu l'insigne et gardé le manteau, parce que les gens obéissent mieux au manteau. Elle ne te le donne pas. Elle te donne ce qu'il y a dans les poches. "On n'en porte pas un parce qu'on vous l'offre. Il y en a un qui l'a mérité, dans cette ville : Josiah Stroud. J'ai signé sa radiation. Son fils ne me salue plus." | Twelve years with them, before they gave me a garrison. I handed back the badge and kept the coat, because people obey the coat better. She doesn't give it to you. She gives you what's in the pockets. "You don't wear one because somebody hands it to you. There's one man from this town who earned his: Josiah Stroud. I signed the order striking him off. His son doesn't say hello to me anymore."
 - . {} Merci, commandant. | Thank you, Commander.
 = tard
 On m'a dit : deux cents ans. J'ai fait un calcul, et puis je l'ai jeté. Trouvez-nous de l'eau. Cette fois, je saurai la garder. | They tell me: two hundred years. I worked it out on paper, and threw the paper away. Find us some water. This time I'll know how to guard it.
@@ -602,7 +611,21 @@ Un produit pour les feuilles. Elle ouvre un livre, elle trouve la page, et elle 
 - . {&ABBPRI=1} Je sais. | I know.
 + accueil,retour,sec,brune
 - adlh {&ADLER=1; &ADLHOP=0; &ADLFAC=1} Vous vous souvenez de Madame Adler ? | Do you remember Mrs. Adler?
-
++ accueil,retour,sec,brune
+- erdnoms {&AMIERD=2} Il me faudrait les noms de ceux qui ont bu. | I need the names of the people who drank.
+= erdnoms
+Pour quoi faire ? Elle a déjà la main posée sur le registre, bien à plat, et ce n'est pas pour l'ouvrir. | What for? She already has her hand on the register, flat, and it isn't to open it.
+~ erdoui/erdnon 14 -20 {} Un peintre khan veut les montrer aux siens. Il veut que quelqu'un ait honte. | A Khan painter wants to show them to his own people. He wants somebody to be ashamed.
+- erdoui {i40>=3; take 40 3} Pour un Khan qui les peindra. Et voilà pour vos malades. [3 stimpaks] | For a Khan who'll paint them. And this is for your patients. [3 stimpaks]
+- erdoui {&ERDMEN:=1; karma -5} Pour une plaque, sur la fontaine. | For a plaque on the fountain.
+- . {} Je reviendrai vous en parler. | I'll come back and talk to you about it.
+= erdnon
+Un Khan. Elle répète le mot, comme si elle cherchait où il fait mal. "Revenez demain. Aujourd'hui, je suis trop fatiguée pour être juste." | A Khan. She repeats the word as if she were feeling for where it hurts. "Come back tomorrow. Today I'm too tired to be fair."
+- . {} Demain, alors. | Tomorrow, then.
+= erdoui {&AMIERD:=3; xp 400}
+Elle te lit la liste à voix basse, et elle ne se trompe dans aucun prénom. Tous se sont relevés, sauf le dernier. "Peter Holm, neuf ans. Trois verres, parce qu'il avait couru. Son père demande tous les jours à qui il doit en parler. Dites à votre peintre de venir le voir en face. Il est devant la porte." | She reads you the list in a low voice, and doesn't get a single first name wrong. All of them got back on their feet, except for the last. "Peter Holm, nine years old. Three glasses, because he'd been running. His father asks every day who he's supposed to talk to about it. Tell your painter to come and see him face to face. He's outside the door."
+? {&ERDMEN=1} Une plaque. Elle hoche la tête, et elle te lit la liste. Tous se sont relevés, sauf le dernier. "Peter Holm, neuf ans. Trois verres, parce qu'il avait couru. Je vais prévenir son père, pour la plaque. Il est devant la porte, et il voudra voir celui qui écrit les noms." | A plaque. She nods, and reads you the list. All of them got back on their feet, except for the last. "Peter Holm, nine years old. Three glasses, because he'd been running. I'll tell his father about the plaque. He's outside the door, and he'll want to see the man who's writing the names."
+- . {} Je lui dirai. | I'll tell him.
 
 @ BOCORRI | Elias Corrigan, marchand d'eau | Elias Corrigan, water merchant | On me vole ! | I'm being robbed! | depot | Elias Corrigan | Elias Corrigan
 ! Un homme bien nourri, à côté d'un tonneau. Il a une louche accrochée à la ceinture, comme d'autres ont un pistolet. | A well-fed man standing next to a barrel. He has a ladle hanging from his belt, the way other men have a pistol.
@@ -725,3 +748,13 @@ Elle le prend à deux mains, elle vérifie la culasse, et elle le glisse sous le
 = fusilfin
 Il est resté debout là où vous êtes. Il n'a pas crié. Il m'a fait relire ma déposition à voix haute, et il est reparti. Le garçon est passé après lui, et il m'a acheté une couverture. Je n'ai pas réussi à la lui offrir : il a payé. | He stood right where you're standing. He didn't shout. He had me read my statement out loud, and he left. The boy came in after him and bought a blanket. I couldn't get him to take it for free: he paid.
 - retour {iq 0} [Hocher la tête.] | [Nod.]
++ accueil,retour
+- gizreg {&AMIGIL=2; x(party_member_obj(%GILMPID) != 0)} Gil Moretti a retrouvé le registre de Gizmo. Votre aïeul est à la première ligne. | Gil Moretti has found Gizmo's ledger. Your great-grandfather's on the first line.
+= gizreg
+Elle lit la ligne, puis elle lit le mur, à l'endroit du fusil. "Deux mille", dit-elle. "Dans la famille, on raconte qu'il a ouvert ce magasin avec ses économies. Je l'ai raconté hier encore." Elle regarde Gil pour la première fois, et il baisse les yeux avant elle. | She reads the line, then she reads the wall, at the spot where the rifle goes. "Two thousand," she says. "In the family we say he opened this store with his savings. I was telling somebody just yesterday." She looks at Gil for the first time, and he lowers his eyes before she does.
+- gizpaye {} C'est à vous de voir. | It's up to you.
+- retour {iq 0} Gardez-le pour vous. On n'a encore rien décidé. | Keep it to yourself. We haven't decided anything yet.
+= gizpaye {&AMIGIL:=3; &GILREG:=1; x&GILJOU:=today; caps 500; xp 500; karma 5}
+Elle ouvre sa caisse, et elle compte cinq cents dollars sur le comptoir, devant Gil. "Le reste quand la ville me paiera", dit-elle. "Je ne sais pas ce que vaut une capsule, aujourd'hui. Je sais ce que vaut une dette." Gil te donne l'argent à porter. Il dit que ses mains tremblent. | She opens her till and counts out five hundred dollars on the counter, in front of Gil. "The rest when the town pays me," she says. "I don't know what a cap's worth these days. I know what a debt's worth." Gil gives you the money to carry. He says his hands are shaking.
+- . {} Merci, madame Darkwater. | Thank you, Mrs. Darkwater.
+

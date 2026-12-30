@@ -11,6 +11,9 @@ Junktown lies to the south, between Vault 13 and Vault 15. This part starts in t
 - [The camp in the hills](#the-camp-in-the-hills)
 - [Brown water](#brown-water)
 - [The sheriff's cases](#the-sheriffs-cases)
+- [Erdem's hide](#erdems-hide)
+- [Gizmo's ledger](#gizmos-ledger)
+- [Any ammunition you like](#any-ammunition-you-like)
 
 ## The camp in the hills
 
@@ -88,5 +91,70 @@ Junktown lies to the south, between Vault 13 and Vault 15. This part starts in t
 | Adler puts down his rifle | $100, up to 900 XP, karma +20 |
 
 💡 These cases have no line in the Pip-Boy: the sheriff keeps it all in his ledger. “Where do my cases stand?”
+
+[Back to top](#junktown)
+
+## Erdem's hide
+
+> **
+
+**Who gives it:** Erdem, at the Khan camp (becomes a companion).
+
+<table>
+<tr><td width="250" valign="top"><img src="../images/BOERDEM.jpg" width="230" alt="Erdem, a Khan painter"><br><sub>Erdem, a Khan painter</sub><br></td><td valign="top"><b>1.</b> At the Khan camp of the first mission, a man in red leather is chained to a stake. He only talks once the band has left or been beaten. “I can do something about that chain.”: Lockpick, Repair, Strength 8, or Small Guns at 90%. Then “Come with me.”</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOERDEM.jpg" width="230" alt="Erdem, a Khan painter"><br><sub>Erdem, a Khan painter</sub><br></td><td valign="top"><b>2.</b> Once he follows you, ask about his fingers or the hides he used to paint, then: “You only paint what you've seen. Have you always followed the rule?”</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOTEMUR.jpg" width="230" alt="Temur, under the Spring"><br><sub>Temur, under the Spring</sub><br></td><td valign="top"><b>3.</b> The hide is with Temur, in the cave under the Spring. Once Temur is dealt with: “[Look for the hide with him.]”</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOHOLMP.jpg" width="230" alt="Anton Holm, carpenter"><br><sub>Anton Holm, carpenter</sub><br></td><td valign="top"><b>4.</b> Ask Doctor Abbott: “I need the names of the people who drank.” Speech, three stimpaks, or a lie.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOERDEM.jpg" width="230" alt="Erdem, a Khan painter"><br><sub>Erdem, a Khan painter</sub><br></td><td valign="top"><b>5.</b> Anton Holm is waiting outside the hospital: talk to him while Erdem is following you. What you do then shows in the painting. Give him a day, then ask: “Is it dry?”</td></tr>
+</table>
+
+| How to finish | What you get |
+|---|---|
+| He follows you | 500 XP, karma +10; a marksman who hunts once a day |
+| The hide is painted | 900 XP, karma +10, a suit of Khan armor |
+
+💡 A romance is possible afterwards if you play a man. No line in the Pip-Boy.
+
+[Back to top](#junktown)
+
+## Gizmo's ledger
+
+> **
+
+**Who gives it:** Gil Moretti, on the square in Junktown (becomes a companion).
+
+<table>
+<tr><td width="250" valign="top"><img src="../images/BOGILMO.jpg" width="230" alt="Gil Moretti, who signs"><br><sub>Gil Moretti, who signs</sub><br></td><td valign="top"><b>1.</b> He signs in at the sheriff's every morning: “What is it you sign in the morning?”, then “Why don't you leave?”</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOSHERI.jpg" width="230" alt="Sheriff Amos Lars"><br><sub>Sheriff Amos Lars</sub><br></td><td valign="top"><b>2.</b> Go and see the sheriff: “Gil Moretti signs your ledger every morning.” One of his cases solved is enough. Otherwise, $400 bail, Speech, or the page torn out (Steal).</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOGILMO.jpg" width="230" alt="Gil Moretti, who signs"><br><sub>Gil Moretti, who signs</sub><br></td><td valign="top"><b>3.</b> Once he follows you: “You were looking at that palace as if you'd lost something there.” Then, in the collector under the Station: “[Look for the wall with him.]” The strongbox is trapped: Traps, Lockpick, or Perception 8.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOSHERI.jpg" width="230" alt="Sheriff Amos Lars"><br><sub>Sheriff Amos Lars</sub><br><img src="../images/BOHELEN.jpg" width="230" alt="Helen Darkwater, mayor of Junktown"><br><sub>Helen Darkwater, mayor of Junktown</sub><br></td><td valign="top"><b>4.</b> Choose what to do with the ledger: “We burn it.”, or show it, with Gil, to Rose Darkwater, the sheriff or the mayor.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOGILMO.jpg" width="230" alt="Gil Moretti, who signs"><br><sub>Gil Moretti, who signs</sub><br></td><td valign="top"><b>5.</b> A day later: “You haven't said a word since the ledger.”</td></tr>
+</table>
+
+| How to finish | What you get |
+|---|---|
+| He follows you | a .44 Magnum, and a few dollars won at dice every day |
+| Rose pays | $500, 500 XP, karma +5 |
+| The sheriff copies it | 600 XP, karma +10 |
+| The mayor buys it | $1000, 300 XP, karma -5 |
+| The end | 900 XP, karma +10 |
+
+💡 A romance is possible afterwards if you play a woman. No line in the Pip-Boy.
+
+[Back to top](#junktown)
+
+## Any ammunition you like
+
+> **
+
+**Who gives it:** Ezra Pell, in Rose Darkwater's store.
+
+<table>
+<tr><td width="250" valign="top"><img src="../images/BOEZRAP.jpg" width="230" alt="Ezra Pell, ammunition maker"><br><sub>Ezra Pell, ammunition maker</sub><br></td><td valign="top"><b>1.</b> At his bench he makes twenty-five kinds of ammunition, from BBs to microfusion cells. “I'll take five boxes at a time.” to go faster.</td></tr>
+</table>
+
+| How to finish | What you get |
+|---|---|
+| One box | half as much again as its normal price |
 
 [Back to top](#junktown)

@@ -30,6 +30,7 @@ public static partial class Make{
    case "BOCAPTI": return Acts(6,"("+On("CA")+" and ("+Js("EVADES")+" >= 1)) or ("+On("J1")+" and ("+Js("EVADES")+" != 1))",null,more:here+Charge("("+Js("CARRBA")+" == 2) and ("+Js("REVOLT")+" == 1) and "+On("CA"),277),fights:false);
    case "BOSARNA": case "BOKHANG": case "BOKHANF": return Acts(6,Js("PRISES")+" == 3"+(n=="BOKHANF"?" or ("+Js("PRISES")+" == 2)":""),null,more:here);
    case "BOLIEUT": case "BOSOLSO": return Acts(6,"("+Js("PRISES")+" == 0) or ("+Js("PRISES")+" == 4)",null,more:here+Charge("("+Js("PRISES")+" == 2) and "+On("SO"),KHANS),fights:false);
+   case "BOHOLMP": return Acts(6,"("+Js("AMIERD")+" < 3)",null,more:here);
    case "BOPRISO": return Acts(6,"("+Js("FUSIL")+" >= 3)",null,onlyEnter:true);
    case "BOADLER": return Acts(6,"("+Js("ADLER")+" == 6)",null,"   "+Jset("ADLER","4")+"\n","   if (("+Js("ADLER")+" == 7) and (combat_is_initialized == 0)) then begin\n      if (obj_can_see_obj(self_obj, dude_obj)) then attack_complex(dude_obj, 0, 1, 0, 0, 30000, 0, 0);\n   end\n",onlyEnter:true);
    case "BOTEMPO": return Acts(6,"("+Js("TEMSOR")+" != 3) or ("+Js("FINSOI")+" == 2)",null,more:here);
@@ -149,7 +150,7 @@ public static partial class Make{
  }
  /// The people of Junktown, at home, in the street and at their work.
  static void JunkFolk(Town[] j){
-  void P(int k,int x,int y,int rot,string art,string script="BODEPOT"){ var t=j[k]; var o=Person(t,0,t.M.EnteringTile,art[1]=='f'?66:65,x,y,rot,CITY,script); Look(o,art); if(script=="BOSOLMA"||script=="BOMADDO") Dress(t,o); if(script=="BODEPOG"||script=="BOBRIGG"||script=="BOSOLMA"){ Hold(t,o,8); t.Item(o,29,2); } }
+  void P(int k,int x,int y,int rot,string art,string script="BODEPOT"){ var t=j[k]; var o=Person(t,0,t.M.EnteringTile,art[1]=='f'?66:65,x,y,rot,CITY,script); Look(o,art); if(script=="BOSOLMA") Dress(t,o); if(script=="BODEPOG"||script=="BOBRIGG"||script=="BOSOLMA"){ Hold(t,o,8); t.Item(o,29,2); } }
   void G(int k,params (int x,int y,int rot)[] posts){ foreach(var (x,y,rot) in posts) P(k,x,y,rot,"nmcopp","BODEPOG"); }   // two policemen at the gate of the town, and at the door of every building of the Republic (Fabien)
   // One on each side, as far from the door as the other, and never in front of it. A place three rows before the wall is seen two columns to the right of the door: the pair is moved back by as much.
   void Door(int k,int x,int y,bool inside=false){ if(inside) G(k,(x-4,y,5),(x+4,y,5)); else G(k,(x-7,y+3,2),(x+1,y+3,2)); }
@@ -161,7 +162,7 @@ public static partial class Make{
   // the street of the Republic
   Door(1,79,109); Door(1,90,137); Door(1,70,145); G(1,(127,116,4),(127,122,4)); P(1,75,100,5,"nfpeas"); P(1,84,101,5,"nmbrlp"); P(1,77,104,5,"nmoldd"); P(1,103,72,1,"nfpeas"); P(1,120,69,4,"nmpeas"); P(1,115,68,4,"nmoldd");
   P(1,96,116,2,"nmbsnp"); P(1,98,115,5,"nfbrlp"); P(1,108,116,3,"nmbrlp"); P(1,118,100,3,"nmpeas"); P(1,122,98,4,"nmbrlp"); P(1,79,88,2,"nfpeas","BOHELEN"); P(1,134,116,4,"nmbrlp","BOOTTSA"); P(1,133,122,4,"nfbrlp","BOTESSA"); P(1,124,119,1,"nmbrlp","BOMENEU"); foreach(var (x,y,a) in new[]{(122,116,"nmpeas"),(121,120,"nfpeas"),(123,122,"nmoldd"),(119,118,"nfbrlp"),(120,123,"nmpeas")}) P(1,x,y,1,a,"BOFOULE");
-  P(1,114,143,2,"hfcmbt","BOMADDO"); P(1,107,153,2,"hmcmbt","BOSOLMA"); P(1,114,153,2,"hmcmbt","BOSOLMA"); P(1,116,99,2,"nmfatt","BOCORRI"); foreach(var (x,y,r,a) in new[]{(98,79,1,"nmbrlp"),(107,81,0,"nfpeas"),(102,86,0,"nmpeas"),(110,72,4,"nfbrlp")}) P(1,x,y,r,a,"BOMALAD");
+  P(1,114,143,2,Ranger.Woman,"BOMADDO"); P(1,107,153,2,"hmcmbt","BOSOLMA"); P(1,114,153,2,"hmcmbt","BOSOLMA"); P(1,116,99,2,"nmfatt","BOCORRI"); foreach(var (x,y,r,a) in new[]{(98,79,1,"nmbrlp"),(107,81,0,"nfpeas"),(102,86,0,"nmpeas"),(110,72,4,"nfbrlp")}) P(1,x,y,r,a,"BOMALAD");
   j[1].M.AttachObjectScript(Junktown.Bucket,Index["BOFONTA"]); Kid(1,101,68,1,52); { var t=j[1]; var o=Person(t,0,t.M.EnteringTile,65,Sheriff.DeskX,Sheriff.DeskY,3,CITY,"BOSHERI"); Look(o,"nmbpea"); t.Item(o,8,1); t.Item(o,29,2); var e=Person(t,0,t.M.EnteringTile,65,Sheriff.CellX,Sheriff.CellY,3,CITY,"BOPRISO"); Look(e,"nmlosr"); } { var t=j[2]; var o=Person(t,0,t.M.EnteringTile,65,Sheriff.OldX,Sheriff.OldY,3,292,"BOADLER"); Look(o,"nmoldd"); } { var t=j[0]; var o=t.S(Sheriff.Earth,Sheriff.HoleX,Sheriff.HoleY,0,false); o.Fid=2<<24|Drawn.Burrow; t.M.AttachObjectScript(o,Index["BOTERRI"]); }
   P(1,97,143,4,"nmoldd"); P(1,136,116,3,"nfpeas"); P(1,122,116,1,"nmpeas");
   Keller(j[0],101,74,1); Keller(j[1],118,146,4); Danvers(j[0],100,140,2,false); Danvers(j[1],109,148,2,false);
@@ -169,14 +170,17 @@ public static partial class Make{
   { var t=j[2]; var c=Person(t,0,t.M.EnteringTile,65,Quests.CalX,Quests.CalY,3,CITY,"BOCALEB"); Look(c,"nmbrlp"); var h=Person(t,0,t.M.EnteringTile,65,Quests.HolX,Quests.HolY,3,CITY,"BOHOLLI"); Look(h,"hmlthr"); }
   P(2,98,109,3,"nmbsnp"); P(2,101,110,4,"nfpeas"); P(2,95,97,2,"nfbrlp","BOMARJO"); P(2,104,132,3,"nfbrlp"); P(2,120,114,4,"nmbrlp"); P(2,84,112,2,"nmoldd"); P(2,140,104,3,"nfpeas"); Kid(2,88,115,1,52);
   P(0,126,96,4,"nfbrlp","BONELLH"); foreach(var (x,y,r,a) in new[]{(124,93,3,"nmpeas"),(128,99,4,"nmbrlp"),(121,98,1,"nfpeas"),(126,102,5,"nmoldd")}) P(0,x,y,r,a,"BOCAPTI"); P(0,104,112,2,"hmmaxx","BOTEMPO");
+  // the two companions of the second part, and the ammunition maker (content/76 and 77)
+  { var o=Person(j[2],0,j[2].M.EnteringTile,65,116,127,2,CITY,"BOEZRAP"); Look(o,"nmpeas"); o=Person(j[0],0,j[0].M.EnteringTile,65,98,81,4,CITY,"BOHOLMP"); Look(o,"nmmexi"); o=Person(j[1],0,j[1].M.EnteringTile,132,86,113,4,296,"BOGILMO"); Look(o,"hmlthr"); }
   { var t=j[2]; var rose=Person(t,0,t.M.EnteringTile,66,122,132,2,CITY,"BOROSED"); Look(rose,"nfpeas"); foreach(var (pid,n) in new[]{(40,4),(41,250),(51,2),(125,3),(126,2),(127,1),(45,3),(75,1),(30,3),(95,2),(8,1),(29,4),(47,2)}) t.Item(rose,pid,n); }
   for(int k=0;k<3;k++){ j[k].M.GlobalVars.Clear(); j[k].M.GlobalVars.AddRange(new int[8]); j[k].M.ScriptIndex=Index[JunkScripts[k]]+1; } }
  /// Danvers, with all he has: the armor of the Rangers on his back, his Jackhammer in hand, and the rifle he has not unrolled since the spring.
  static void Keller(Town t,int x,int y,int rot,int from=0){ var o=Person(t,0,from>0?from:t.M.EnteringTile,65,x,y,rot,CITY,"BOKELLE"); Suits.Of48(Look(o,"nmvalt")); }
- static void Danvers(Town t,int x,int y,int rot,bool rifle=true){ var o=Person(t,0,t.M.EnteringTile,49,x,y,rot,CITY,"BODANVE"); Look(o,Ranger.Man); Hold(t,o,354); t.Item(o,95,4); t.Item(o,40,3); t.Item(o,17,1); if(rifle){ t.Item(o,Dsl.Items["PERFO"],2); } }
+ static void Danvers(Town t,int x,int y,int rot,bool rifle=true){ var o=Person(t,0,t.M.EnteringTile,49,x,y,rot,CITY,"BODANVE"); Look(o,"hmcmbt"); Hold(t,o,354); t.Item(o,95,4); t.Item(o,40,3); t.Item(o,17,1); if(rifle){ t.Item(o,Dsl.Items["PERFO"],2); } }
  /// The Station, the camp and the collector. Beasts, machines and bands are put there by script, for the level of the player.
  static void WorksFolk(Town pump,Town camp,Town works){
   { var t=pump; t.M.AttachObjectScript(Quarters.PumpBox,Index["BOPUCEE"]); foreach(var (x,y) in new[]{(101,88),(100,93),(107,88),(112,94),(105,94)}){ var o=t.S(835,x,y); t.M.AttachObjectScript(o,Index["BOFUTST"]); } { var o=t.S(641,99,106,0,false); t.M.AttachObjectScript(o,Index["BOGARDI"]); } Danvers(t,104,102,0); Keller(t,105,90,2); t.M.ScriptIndex=Index["POMPE"]+1; }
+  { var e=Person(camp,0,camp.M.EnteringTile,126,106,96,3,295,"BOERDEM"); Look(e,KhanMan); }
   { var t=camp; foreach(var (x,y,r,a) in new[]{(64,105,1,"hmmetl"),(64,116,1,"hmcmbt"),(68,109,1,"hmmetl")}){ var o=Person(t,0,t.M.EnteringTile,72,x,y,r,CITY,"BOSOLCK"); Dress(t,Look(o,a)); Hold(t,o,8); t.Item(o,30,3); } { var o=Person(t,0,t.M.EnteringTile,66-1,112,102,4,0,"BOBLESK"); Look(o,"nmlthr"); }
    Danvers(t,66,112,1); t.M.AttachObjectScript(Quarters.CampMask,Index["BOTRACE"]); t.M.AttachObjectScript(Quarters.CampStore,Index["BORESKH"]); t.M.ScriptIndex=Index["CAMPKH"]+1; }
   { var t=works; void At(MapObject o,string s)=>t.M.AttachObjectScript(o,Index[s]); foreach(var o in Quarters.WorksWays) At(o,"BOECHEC"); At(Quarters.WorksIvo,"BOCORIV"); At(Quarters.WorksBram,"BOCORBR"); At(Quarters.WorksSign,"BOCONSI"); At(Quarters.ValveP,"BOVANNP"); At(Quarters.ValveF,"BOVANNF"); At(Quarters.ValveR,"BOVANNR"); At(Quarters.WorksDesk,"BOPUPIC"); At(Quarters.WorksLocker,"BOCASIC"); foreach(var o in Quarters.WorksDrums) At(o,"BOFUTSV"); At(Quarters.WorksSpring,"BOFILCL"); At(Quarters.WorksChest,"BOCOFSA");

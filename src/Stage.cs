@@ -53,5 +53,6 @@ public static class Stage {
  public const int Line=198;
  public static string Call(string name,string extra){ if(!Calls.TryGetValue(name,out var c)) return extra; extra=extra.Replace("\r","");
   string proc="variable bo_hailed := 0;\nprocedure bo_appel begin\n   if (bo_hailed or combat_is_initialized) then return;\n   if ((elevation(self_obj) != elevation(dude_obj)) or (tile_distance_objs(self_obj, dude_obj) > 8)) then return;\n   if (has_trait(1, self_obj, 666) == 0) then return;\n   if (not obj_can_see_obj(self_obj, dude_obj)) then return;\n   bo_hailed := 1;\n   if ("+Dsl.When(c.when)+") then float_msg(self_obj, message_str(NAME, "+Line+"), 0);\nend\n";
-  const string at="procedure critter_p_proc begin\n"; int i=extra.IndexOf(at); if(i<0) return proc+extra+"\n"+at+"   call bo_appel;\nend\n"; int j=i+at.Length; while(extra.Substring(j).TrimStart(' ').StartsWith("variable ")) j=extra.IndexOf('\n',j)+1; return proc+extra.Substring(0,j)+"   call bo_appel;\n"+extra.Substring(j); }
+  const string at="procedure critter_p_proc begin\n"; if(extra.Contains("procedure bo_mate begin")) return proc+extra;   // a companion has his own beat: Mates.Change calls it
+  int i=extra.IndexOf(at); if(i<0) return proc+extra+"\n"+at+"   call bo_appel;\nend\n"; int j=i+at.Length; while(extra.Substring(j).TrimStart(' ').StartsWith("variable ")) j=extra.IndexOf('\n',j)+1; return proc+extra.Substring(0,j)+"   call bo_appel;\n"+extra.Substring(j); }
 }

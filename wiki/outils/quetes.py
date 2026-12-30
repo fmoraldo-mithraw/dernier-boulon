@@ -533,6 +533,26 @@ q('sherif','Les affaires du shérif','Le shérif Amos Lars, au tribunal de Dép�
  [('Le fusil est rendu, ou la vérité est dite','100 $, 700 à 900 XP, karma +10 ou +15'),('Accuser le vagabond','50 $, karma -25'),('Le mur est sauvé','150 $ ; les bêtes laissées en vie valent un karma de +10'),('Adler pose son fusil','100 $, jusqu\'à 900 XP, karma +20')],
  'Ces affaires n\'ont pas de ligne au Pip-Boy : le shérif garde tout dans son registre. « Où en sont mes affaires ? »')
 
+q('erdem','La peau d\'Erdem','Erdem, au camp khan (devient un compagnon)',[
+ ('Au camp khan de la première mission, un homme en cuir rouge est attaché à un piquet. Il ne parle qu\'une fois la bande partie ou battue. « Je peux m\'occuper de cette chaîne. » : Crochetage, Réparation, 8 en Force, ou 90 % en Armes légères. Puis « Venez avec moi. »',['BOERDEM']),
+ ('Quand il te suit, parle-lui de ses doigts ou des peaux qu\'il peignait, puis demande : « On ne peint que ce qu\'on a vu. Vous avez toujours suivi la règle ? »',['BOERDEM']),
+ ('La peau est avec Temur, dans la grotte sous la Source. Une fois Temur réglé : « [Chercher la peau avec lui.] »',['BOTEMUR']),
+ ('Demande à la docteure Abbott : « Il me faudrait les noms de ceux qui ont bu. » Discours, trois stimpaks, ou un mensonge.',['BOHOLMP']),
+ ('Anton Holm attend devant l\'hôpital : parle-lui quand Erdem te suit. Ce que tu fais à ce moment-là se voit sur la peinture. Laisse-lui un jour, puis demande : « Elle est sèche ? »',['BOERDEM'])],
+ [('Il te suit','500 XP, karma +10 ; un tireur d\'élite, qui chasse une fois par jour'),('La peau est peinte','900 XP, karma +10, une armure khan')],
+ 'Une romance est possible ensuite, si tu joues un homme. Pas de ligne au Pip-Boy.')
+q('gil','Le registre de Gizmo','Gil Moretti, sur la place de Dépôtville (devient un compagnon)',[
+ ('Il signe tous les matins chez le shérif : « Vous signez quoi, le matin ? », puis « Pourquoi ne partez-vous pas ? »',['BOGILMO']),
+ ('Va voir le shérif : « Gil Moretti signe votre registre tous les matins. » Une de ses affaires réglée suffit. Sinon, 400 $ de caution, du Discours, ou la page arrachée (Vol).',['BOSHERI']),
+ ('Quand il te suit : « Vous regardiez ce palais comme si vous y aviez perdu quelque chose. » Puis, au collecteur, sous la Station : « [Chercher le mur avec lui.] » Le coffret est piégé : Pièges, Crochetage, ou 8 en Perception.',['BOGILMO']),
+ ('Choisis quoi faire du registre : « On le brûle. », ou montre-le, avec Gil, à Rose Darkwater, au shérif ou à la maire.',['BOSHERI','BOHELEN']),
+ ('Un jour plus tard : « Vous ne dites plus rien, depuis le registre. »',['BOGILMO'])],
+ [('Il te suit','un Magnum .44, et quelques dollars gagnés aux dés chaque jour'),('Rose paie','500 $, 500 XP, karma +5'),('Le shérif le recopie','600 XP, karma +10'),('La maire l\'achète','1000 $, 300 XP, karma -5'),('La fin','900 XP, karma +10')],
+ 'Une romance est possible ensuite, si tu joues une femme. Pas de ligne au Pip-Boy.')
+q('ezra','Toutes les munitions','Ezra Pell, dans le magasin de Rose Darkwater',[
+ ('A son établi, il fabrique vingt-cinq sortes de munitions, de la bille de carabine à la cellule à microfusion. « Je prends par cinq boîtes. » pour aller plus vite.',['BOEZRAP'])],
+ [('Une boîte','la moitié plus cher que son prix normal')])
+
 page('eau-claire','Une autre eau','Le réservoir est perdu pour deux cents ans, et la ville tient sur les tonneaux des convois. Le filet d\'eau claire vient de quelque part.',2)
 q('253','La ligne du géomètre','Samuel Ott, au Bureau des eaux',[
  ('Dis à Ott : « De l\'eau claire. Elle sort de la roche, sous votre réservoir. » Il cherche où la même eau ressort ailleurs. Il lui faut **deux points**, dans l\'ordre que tu veux ; les étapes suivantes sont au choix.',['BOOTTSA']),

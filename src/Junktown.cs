@@ -107,7 +107,9 @@ static class Junktown{
   foreach(var (x,y) in new[]{(80,105),(112,105)}) t.Door(x,y,false); foreach(int y in new[]{83,100}) t.Door(75,y,false);
   // four rooms at the back: a real bed, a chest of drawers, a rug, a lamp
   // carpet from wall to wall, in the rooms as in the lobby; the dining room keeps its boards
-  foreach(var (a,b) in new[]{(75,85),(85,95),(95,107),(107,117)}) Moquette(t,a,77,b,89); Moquette(t,75,89,117,95); Moquette(t,89,95,107,105); Moquette(t,75,95,89,105); foreach(int sy in new[]{47}) for(int sx=45;sx<=52;sx++) for(int dy=0;dy<2;dy++) t.M.Tiles[0][(sy+dy)*100+(99-sx)]=t.M.Tiles[0][(sy+dy)*100+(99-sx)]&0xFFFF0000|1892u;
+  foreach(var (a,b) in new[]{(75,85),(85,95),(95,107),(107,117)}) Moquette(t,a,77,b,89); Moquette(t,75,89,117,95); Moquette(t,89,95,107,105); Moquette(t,75,95,89,105); 
+  // the lobby opens on the corridor: one carpet, no edge across the middle and no bare board left at the end of it (Fabien)
+  for(int sy=46;sy<=48;sy++) for(int sx=45;sx<=53;sx++){ int q=sy*100+(99-sx); t.M.Tiles[0][q]=t.M.Tiles[0][q]&0xFFFF0000|(sy==48&&sx==45?1896u:sy==48&&sx==53?1895u:1892u); }
   foreach(int x in new[]{76,86,96,108}){ t.S(34,x+5,80); Many(t,false,(248,x+3,78)); t.S(662,x+2,86); }
   // the lobby: the desk faces the door, armchairs round a low table, the red carpet runs out to the street
   t.S(1643,95,99); t.S(39,95,96); Many(t,false,(248,91,97),(248,105,97),(2076,93,90),(382,105,96),(382,91,103)); t.S(659,103,99); t.S(229,102,96);
@@ -117,7 +119,7 @@ static class Junktown{
   // the pavement of the capital runs along the front, with its kerb and its street lamps
   { var src=T.Map("NCR1.MAP"); for(int y=106;y<=112;y+=2) for(int x=74;x<=118;x+=2){ uint f=src.Tiles[0][BuildingGeometry.SquareOf(100+x%4,y-16)]&0xFFFF; if(y==106) f=132; int q=BuildingGeometry.SquareOf(x,y); if(f!=1&&f<3500&&!(f>=232&&f<=250)&&!(f>=191&&f<=198)) t.M.Tiles[0][q]=t.M.Tiles[0][q]&0xFFFF0000|f; } t.Log.Add("trottoir "+string.Join(" / ",Enumerable.Range(44,6).Select(k=>k*2+": "+string.Join(",",new[]{84,86,100,120,122}.Select(x=>src.Tiles[0][BuildingGeometry.SquareOf(x,k*2)]&0xFFFF))))); }
   Many(t,true,(292,92,109),(292,112,109),(246,94,107),(246,105,108)); foreach(int x in new[]{78,82,86,108,114}) foreach(int d in new[]{0,1}) t.S(943+d,x+d,107,0,false);
-  LoweChest=t.Put(0,128,113,83); Trunk=t.Put(0,128,102,83); Many(t,false,(875,104,105)); foreach(var o in t.M.Objects[0].Where(o=>o.Pid==(2<<24|582))) o.Fid=2<<24|Drawn.Darkwaters;
+  LoweChest=t.Put(0,128,113,83); Trunk=t.Put(0,128,102,83); Many(t,false,(875,104,106)); foreach(var o in t.M.Objects[0].Where(o=>o.Pid==(2<<24|582))) o.Fid=2<<24|Drawn.Darkwaters;
   // behind it, the dormitory of the clerks who follow the delegates
   House(t,"shack",87,57,111,69,100,69); foreach(int x in new[]{91,96,101,106}) t.S(629,x,60); t.Put(0,188,109,58); t.S(4,95,65); t.S(663,94,66); t.S(248,108,62,0,false);
   return t; }
@@ -127,7 +129,7 @@ static class Junktown{
  static void Exits(Town t,int k,int[] number){ var old=FalloutMapIO.ReadBytes(File.ReadAllBytes(Path.Combine(Folder,From[k]+".map")),T.Db.SubtypeOf); int n=0; foreach(var o in old.Objects[0].Where(o=>o.Tile>=0&&PidUtil.IsExitGrid(o.Pid))){ var c=o.Clone(); c.Elevation=0; c.Id=t.M.AllocateObjectId(); c.Sid=-1; c.ScriptIndex=-1; int to=o.Data[1]; if(to<0){ c.Data[1]=-2; c.Data[2]=-1; c.Data[3]=0; c.Data[4]=-1; } else c.Data[1]=number[to==10?0:to==11?1:2]; t.M.Objects[0].Add(c); n++; } t.Log.Add("sorties "+n); }
  /// Fallout 1 let one walk off the painted ground, into the black. The edge is closed as in the other maps: an unseen block on every black hex that touches the ground.
  static void Edge(Town t){ var m=t.M; bool Black(int h)=>(m.Tiles[0][BuildingGeometry.SquareOf(Hx(h),Hy(h))]&0xFFFF)<=1; var b=CaveCheck.Blocked(m,0,T.Db); int n=0; for(int y=1;y<199;y++) for(int x=1;x<199;x++){ int h=H(x,y); if(!Black(h)||b.Contains(h)||!HexLattice.Ring1(h).Any(z=>!Black(z))) continue; t.S(344,x,y,0,false); n++; } t.Log.Add("bord ferme "+n); }
- public static Town[] All(int[] number){ var all=new[]{Gate(),Palace(),Quarter()}; for(int k=0;k<3;k++) { Exits(all[k],k,number); Edge(all[k]); Rough(all[k]); } return all; }
+ public static Town[] All(int[] number){ var all=new[]{Gate(),Palace(),Quarter()}; for(int k=0;k<3;k++) { Exits(all[k],k,number); Gates.Junk(all[k].M,k); Edge(all[k]); Rough(all[k]); } return all; }
  public static void Shoot(Town[] all){ for(int k=0;k<3;k++) Shots(all[k],"dep"+(k+1),98,102); T.Shot(all[1].M,0,"shots/dz1.png",1900,1200,H(82,112),1f,false); T.Shot(all[1].M,0,"shots/dz3.png",1900,1200,H(110,78),1f,false); T.Shot(all[2].M,0,"shots/dz2.png",1900,1200,H(100,104),1f,false); T.Shot(all[0].M,0,"shots/dz0.png",1900,1200,H(108,100),1f,false); T.Shot(all[0].M,0,"shots/dz4.png",1900,1200,H(104,126),1f,true); }
  public static void Look(){ if(!T.Vfs.UseMod(Make.Mod)) throw new Exception("mod"); Drawn.Draw(); T.Open(); if(!T.Vfs.UseMod(Make.Mod)) throw new Exception("mod"); foreach(int f in new[]{Drawn.Clear,Drawn.Darkwaters}) Console.WriteLine(T.Art.ResolveObjectArt(2<<24|f)+" "+(T.Vfs.ReadFile(T.Art.ResolveObjectArt(2<<24|f)??"")?.Length??-1)); Prog.Learn(); var all=All(new[]{0,1,2}); for(int k=0;k<3;k++){ foreach(var l in all[k].Log) Console.WriteLine(l); Console.WriteLine(Files[k]+" "+all[k].M.Objects[0].Count+" objets, arrivee "+Hx(all[k].M.EnteringTile)+","+Hy(all[k].M.EnteringTile)); } Shoot(all); }
 }

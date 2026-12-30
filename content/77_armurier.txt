@@ -1,0 +1,171 @@
+@ BOEZRAP | Ezra Pell, armurier | Ezra Pell, ammunition maker | Baissez-vous, il y a de la poudre ! | Get down, there's powder in here! | depot | Ezra Pell | Ezra Pell
+! Un homme maigre, une loupe relevée sur le front, à qui il manque deux doigts. Ceux qui restent sont très propres. | A thin man with a magnifying lens pushed up on his forehead and two fingers missing. The ones he has left are very clean.
+* retour {met}
+* accueil
+= accueil {met; &EZRFAI:=0; &EZRQTE:=1}
+Ne fumez pas. Il tasse une balle dans sa douille, sans lever les yeux, et il pose la presse. "Ezra Pell. Rose me loue ce bout de mur. Vous me donnez le calibre et l'argent, je vous donne la boîte. A gauche, c'est la poudre et le plomb. A droite, c'est l'électricité. Je ne mélange jamais." | Don't smoke. He seats a bullet in its casing without looking up, and lets go of the press. "Ezra Pell. Rose rents me this piece of wall. You give me the caliber and the money, I give you the box. On the left it's powder and lead. On the right it's electricity. I never mix the two."
+= retour {&EZRFAI:=0; &EZRQTE=0?1}
+Quel calibre ? Il a déjà la main sur la presse. | What caliber? He already has his hand on the press.
+? {&EAUDEP>=1} Quel calibre ? Pour refroidir le plomb, je prends de l'huile, maintenant. L'eau coûte plus cher que la balle. | What caliber? I cool the lead in oil these days. Water costs more than the bullet does.
+% Autre chose ? | Anything else?
++ accueil,retour
+- poing {&EZRQTE<5} Des munitions d'arme de poing. | Ammunition for handguns.
+- poingc {&EZRQTE=5} Des munitions d'arme de poing. | Ammunition for handguns.
+- fusil {&EZRQTE<5} Des munitions de fusil et de mitrailleuse. | Ammunition for rifles and machine guns.
+- fusilc {&EZRQTE=5} Des munitions de fusil et de mitrailleuse. | Ammunition for rifles and machine guns.
+- rare {&EZRQTE<5} Des cartouches, des aiguilles, des roquettes. | Shells, needles, rockets.
+- rarec {&EZRQTE=5} Des cartouches, des aiguilles, des roquettes. | Shells, needles, rockets.
+- pile {&EZRQTE<5} Des cellules et du combustible. | Cells and fuel.
+- pilec {&EZRQTE=5} Des cellules et du combustible. | Cells and fuel.
+- cinq {&EZRQTE<5} Je prends par cinq boîtes. | I'll take five boxes at a time.
+- une {&EZRQTE=5} Je prends une boîte à la fois. | I'll take one box at a time.
+- doigts {} Comment avez-vous appris ? | How did you learn?
+- . {} Je n'ai besoin de rien. | I don't need anything.
+= cinq {&EZRQTE:=5}
+Par cinq. Il pousse vers toi une caisse vide. "Le prix de la boîte ne change pas. On me le demande toujours, alors je le dis avant." | By fives. He pushes an empty crate toward you. "The price per box is the same. People always ask, so I say it first."
+- retour {iq 0} C'est noté. | Understood.
+= une {&EZRQTE:=1}
+Une par une. C'est comme ça que je les fais. | One at a time. That's how I make them.
+- retour {iq 0} Très bien. | Very good.
+= doigts
+A l'arsenal de la capitale. On nous demandait mille cartouches par jour, et j'en faisais mille deux cents. Il montre la place des deux doigts. "Les deux cents de trop, elles sont là. Maintenant je les compte à voix haute, et je m'arrête quand je me trompe." | At the arsenal in the capital. They wanted a thousand rounds a day out of us, and I made twelve hundred. He shows you where the two fingers used to be. "That's where the extra two hundred went. Now I count them out loud, and I stop when I lose count."
+- rose {} Et Rose, elle ne craint pas pour son magasin ? | Isn't Rose worried about her store?
+- retour {iq 0} C'est plus sûr. | It's safer.
+= rose
+Elle m'a demandé si ça pouvait sauter. J'ai dit oui. Le précédent avait dit non, alors c'est moi qu'elle a pris. | She asked me if it could blow up. I said yes. The one before me had said no, so I'm the one she took.
+- retour {iq 0} C'est logique. | That makes sense.
+= sous {&EZRFAI:=0}
+Il compte tes billets avec toi, à voix haute, et il s'arrête avant la fin. "Il en manque. Je ne fais pas crédit : la poudre non plus." | He counts your money along with you, out loud, and stops before the end. "You're short. I don't give credit, and neither does the powder."
+- retour {iq 0} Une autre fois. | Some other time.
+= poing
+Pour la ceinture. Lesquelles ? | For your belt. Which ones?
+? {&EZRFAI=1} Voilà. Je les ai comptées deux fois. Et avec ça ? | There. I counted them twice. Anything else?
+- poing {c>=110; caps -110; give 29 1; &EZRFAI:=1} 10 mm à charge creuse : 110 $ | 10mm hollow point: $110
+- sous {x(item_caps_total(dude_obj) < 110)} 10 mm à charge creuse : 110 $ | 10mm hollow point: $110
+- poing {c>=150; caps -150; give 30 1; &EZRFAI:=1} 10 mm perforant : 150 $ | 10mm armor-piercing: $150
+- sous {x(item_caps_total(dude_obj) < 150)} 10 mm perforant : 150 $ | 10mm armor-piercing: $150
+- poing {c>=150; caps -150; give 360 1; &EZRFAI:=1} 9 mm : 150 $ | 9mm: $150
+- sous {x(item_caps_total(dude_obj) < 150)} 9 mm : 150 $ | 9mm: $150
+- poing {c>=75; caps -75; give 31 1; &EZRFAI:=1} .44 Magnum à charge creuse : 75 $ | .44 Magnum hollow point: $75
+- sous {x(item_caps_total(dude_obj) < 75)} .44 Magnum à charge creuse : 75 $ | .44 Magnum hollow point: $75
+- poing {c>=75; caps -75; give 111 1; &EZRFAI:=1} .44 Magnum blindé : 75 $ | .44 Magnum jacketed: $75
+- sous {x(item_caps_total(dude_obj) < 75)} .44 Magnum blindé : 75 $ | .44 Magnum jacketed: $75
+- poing {c>=110; caps -110; give 357 1; &EZRFAI:=1} Calibre .45 : 110 $ | .45 caliber: $110
+- sous {x(item_caps_total(dude_obj) < 110)} Calibre .45 : 110 $ | .45 caliber: $110
+- poing {c>=30; caps -30; give 163 1; &EZRFAI:=1} Billes de carabine : 30 $ | BBs: $30
+- sous {x(item_caps_total(dude_obj) < 30)} Billes de carabine : 30 $ | BBs: $30
+- retour {iq 0} Rien de tout ça. | None of those.
+= fusil
+Pour l'épaule. Lesquelles ? | For your shoulder. Which ones?
+? {&EZRFAI=1} Voilà. Elles sont encore tièdes. Et avec ça ? | There. They're still warm. Anything else?
+- fusil {c>=300; caps -300; give 34 1; &EZRFAI:=1} .223 blindé : 300 $ | .223 jacketed: $300
+- sous {x(item_caps_total(dude_obj) < 300)} .223 blindé : 300 $ | .223 jacketed: $300
+- fusil {c>=900; caps -900; give %PERFO 1; &EZRFAI:=1} .223 perforant à pointe noire : 900 $ | .223 black-tip armor-piercing: $900
+- sous {x(item_caps_total(dude_obj) < 900)} .223 perforant à pointe noire : 900 $ | .223 black-tip armor-piercing: $900
+- fusil {c>=150; caps -150; give 35 1; &EZRFAI:=1} 5 mm à charge creuse : 150 $ | 5mm hollow point: $150
+- sous {x(item_caps_total(dude_obj) < 150)} 5 mm à charge creuse : 150 $ | 5mm hollow point: $150
+- fusil {c>=180; caps -180; give 36 1; &EZRFAI:=1} 5 mm perforant : 180 $ | 5mm armor-piercing: $180
+- sous {x(item_caps_total(dude_obj) < 180)} 5 mm perforant : 180 $ | 5mm armor-piercing: $180
+- fusil {c>=230; caps -230; give 363 1; &EZRFAI:=1} 7,62 mm : 230 $ | 7.62mm: $230
+- sous {x(item_caps_total(dude_obj) < 230)} 7,62 mm : 230 $ | 7.62mm: $230
+- fusil {c>=900; caps -900; give 359 1; &EZRFAI:=1} 4,7 mm sans douille : 900 $ | 4.7mm caseless: $900
+- sous {x(item_caps_total(dude_obj) < 900)} 4,7 mm sans douille : 900 $ | 4.7mm caseless: $900
+- fusil {c>=230; caps -230; give 33 1; &EZRFAI:=1} 14 mm perforant : 230 $ | 14mm armor-piercing: $230
+- sous {x(item_caps_total(dude_obj) < 230)} 14 mm perforant : 230 $ | 14mm armor-piercing: $230
+- retour {iq 0} Rien de tout ça. | None of those.
+= rare
+Celles-là, je les fais à la main, une par une. Lesquelles ? | Those I make by hand, one by one. Which ones?
+? {&EZRFAI=1} Voilà. Ne la faites pas tomber dans le magasin. Et avec ça ? | There. Don't drop it inside the store. Anything else?
+- rare {c>=330; caps -330; give 95 1; &EZRFAI:=1} Cartouches de calibre 12 : 330 $ | 12-gauge shells: $330
+- sous {x(item_caps_total(dude_obj) < 330)} Cartouches de calibre 12 : 330 $ | 12-gauge shells: $330
+- rare {c>=150; caps -150; give 121 1; &EZRFAI:=1} 9 mm ancien, pour Mauser : 150 $ | Old 9mm, for a Mauser: $150
+- sous {x(item_caps_total(dude_obj) < 150)} 9 mm ancien, pour Mauser : 150 $ | Old 9mm, for a Mauser: $150
+- rare {c>=600; caps -600; give 358 1; &EZRFAI:=1} 2 mm EC, pour fusil Gauss : 600 $ | 2mm EC, for a Gauss rifle: $600
+- sous {x(item_caps_total(dude_obj) < 600)} 2 mm EC, pour fusil Gauss : 600 $ | 2mm EC, for a Gauss rifle: $600
+- rare {c>=380; caps -380; give 361 1; &EZRFAI:=1} Aiguilles HN : 380 $ | HN needler cartridges: $380
+- sous {x(item_caps_total(dude_obj) < 380)} Aiguilles HN : 380 $ | HN needler cartridges: $380
+- rare {c>=450; caps -450; give 362 1; &EZRFAI:=1} Aiguilles HN perforantes : 450 $ | HN armor-piercing needler cartridges: $450
+- sous {x(item_caps_total(dude_obj) < 450)} Aiguilles HN perforantes : 450 $ | HN armor-piercing needler cartridges: $450
+- rare {c>=300; caps -300; give 14 1; &EZRFAI:=1} Roquette explosive : 300 $ | Explosive rocket: $300
+- sous {x(item_caps_total(dude_obj) < 300)} Roquette explosive : 300 $ | Explosive rocket: $300
+- rare {c>=600; caps -600; give 37 1; &EZRFAI:=1} Roquette perforante : 600 $ | Armor-piercing rocket: $600
+- sous {x(item_caps_total(dude_obj) < 600)} Roquette perforante : 600 $ | Armor-piercing rocket: $600
+- retour {iq 0} Rien de tout ça. | None of those.
+= pile
+Il change de côté, il s'essuie les mains, et il allume l'écran. "Dites." | He changes sides, wipes his hands, and switches on the screen. "Go ahead."
+? {&EZRFAI=1} Voilà. Si ça siffle, posez-la et partez. Et avec ça ? | There. If it whistles, put it down and leave. Anything else?
+- pile {c>=600; caps -600; give 38 1; &EZRFAI:=1} Petite cellule énergétique : 600 $ | Small energy cell: $600
+- sous {x(item_caps_total(dude_obj) < 600)} Petite cellule énergétique : 600 $ | Small energy cell: $600
+- pile {c>=1500; caps -1500; give 39 1; &EZRFAI:=1} Cellule à microfusion : 1500 $ | Microfusion cell: $1500
+- sous {x(item_caps_total(dude_obj) < 1500)} Cellule à microfusion : 1500 $ | Microfusion cell: $1500
+- pile {c>=380; caps -380; give 32 1; &EZRFAI:=1} Combustible pour lance-flammes : 380 $ | Flamethrower fuel: $380
+- sous {x(item_caps_total(dude_obj) < 380)} Combustible pour lance-flammes : 380 $ | Flamethrower fuel: $380
+- pile {c>=380; caps -380; give 382 1; &EZRFAI:=1} Combustible Mk II : 380 $ | Mk II fuel: $380
+- sous {x(item_caps_total(dude_obj) < 380)} Combustible Mk II : 380 $ | Mk II fuel: $380
+- retour {iq 0} Rien de tout ça. | None of those.
+= poingc
+Pour la ceinture. Lesquelles ? | For your belt. Which ones?
+? {&EZRFAI=1} Voilà. Je les ai comptées deux fois. Et avec ça ? | There. I counted them twice. Anything else?
+- poingc {c>=550; caps -550; give 29 5; &EZRFAI:=1} 10 mm à charge creuse, cinq boîtes : 550 $ | 10mm hollow point, five boxes: $550
+- sous {x(item_caps_total(dude_obj) < 550)} 10 mm à charge creuse, cinq boîtes : 550 $ | 10mm hollow point, five boxes: $550
+- poingc {c>=750; caps -750; give 30 5; &EZRFAI:=1} 10 mm perforant, cinq boîtes : 750 $ | 10mm armor-piercing, five boxes: $750
+- sous {x(item_caps_total(dude_obj) < 750)} 10 mm perforant, cinq boîtes : 750 $ | 10mm armor-piercing, five boxes: $750
+- poingc {c>=750; caps -750; give 360 5; &EZRFAI:=1} 9 mm, cinq boîtes : 750 $ | 9mm, five boxes: $750
+- sous {x(item_caps_total(dude_obj) < 750)} 9 mm, cinq boîtes : 750 $ | 9mm, five boxes: $750
+- poingc {c>=375; caps -375; give 31 5; &EZRFAI:=1} .44 Magnum à charge creuse, cinq boîtes : 375 $ | .44 Magnum hollow point, five boxes: $375
+- sous {x(item_caps_total(dude_obj) < 375)} .44 Magnum à charge creuse, cinq boîtes : 375 $ | .44 Magnum hollow point, five boxes: $375
+- poingc {c>=375; caps -375; give 111 5; &EZRFAI:=1} .44 Magnum blindé, cinq boîtes : 375 $ | .44 Magnum jacketed, five boxes: $375
+- sous {x(item_caps_total(dude_obj) < 375)} .44 Magnum blindé, cinq boîtes : 375 $ | .44 Magnum jacketed, five boxes: $375
+- poingc {c>=550; caps -550; give 357 5; &EZRFAI:=1} Calibre .45, cinq boîtes : 550 $ | .45 caliber, five boxes: $550
+- sous {x(item_caps_total(dude_obj) < 550)} Calibre .45, cinq boîtes : 550 $ | .45 caliber, five boxes: $550
+- poingc {c>=150; caps -150; give 163 5; &EZRFAI:=1} Billes de carabine, cinq boîtes : 150 $ | BBs, five boxes: $150
+- sous {x(item_caps_total(dude_obj) < 150)} Billes de carabine, cinq boîtes : 150 $ | BBs, five boxes: $150
+- retour {iq 0} Rien de tout ça. | None of those.
+= fusilc
+Pour l'épaule. Lesquelles ? | For your shoulder. Which ones?
+? {&EZRFAI=1} Voilà. Elles sont encore tièdes. Et avec ça ? | There. They're still warm. Anything else?
+- fusilc {c>=1500; caps -1500; give 34 5; &EZRFAI:=1} .223 blindé, cinq boîtes : 1500 $ | .223 jacketed, five boxes: $1500
+- sous {x(item_caps_total(dude_obj) < 1500)} .223 blindé, cinq boîtes : 1500 $ | .223 jacketed, five boxes: $1500
+- fusilc {c>=4500; caps -4500; give %PERFO 5; &EZRFAI:=1} .223 perforant à pointe noire, cinq boîtes : 4500 $ | .223 black-tip armor-piercing, five boxes: $4500
+- sous {x(item_caps_total(dude_obj) < 4500)} .223 perforant à pointe noire, cinq boîtes : 4500 $ | .223 black-tip armor-piercing, five boxes: $4500
+- fusilc {c>=750; caps -750; give 35 5; &EZRFAI:=1} 5 mm à charge creuse, cinq boîtes : 750 $ | 5mm hollow point, five boxes: $750
+- sous {x(item_caps_total(dude_obj) < 750)} 5 mm à charge creuse, cinq boîtes : 750 $ | 5mm hollow point, five boxes: $750
+- fusilc {c>=900; caps -900; give 36 5; &EZRFAI:=1} 5 mm perforant, cinq boîtes : 900 $ | 5mm armor-piercing, five boxes: $900
+- sous {x(item_caps_total(dude_obj) < 900)} 5 mm perforant, cinq boîtes : 900 $ | 5mm armor-piercing, five boxes: $900
+- fusilc {c>=1150; caps -1150; give 363 5; &EZRFAI:=1} 7,62 mm, cinq boîtes : 1150 $ | 7.62mm, five boxes: $1150
+- sous {x(item_caps_total(dude_obj) < 1150)} 7,62 mm, cinq boîtes : 1150 $ | 7.62mm, five boxes: $1150
+- fusilc {c>=4500; caps -4500; give 359 5; &EZRFAI:=1} 4,7 mm sans douille, cinq boîtes : 4500 $ | 4.7mm caseless, five boxes: $4500
+- sous {x(item_caps_total(dude_obj) < 4500)} 4,7 mm sans douille, cinq boîtes : 4500 $ | 4.7mm caseless, five boxes: $4500
+- fusilc {c>=1150; caps -1150; give 33 5; &EZRFAI:=1} 14 mm perforant, cinq boîtes : 1150 $ | 14mm armor-piercing, five boxes: $1150
+- sous {x(item_caps_total(dude_obj) < 1150)} 14 mm perforant, cinq boîtes : 1150 $ | 14mm armor-piercing, five boxes: $1150
+- retour {iq 0} Rien de tout ça. | None of those.
+= rarec
+Celles-là, je les fais à la main, une par une. Lesquelles ? | Those I make by hand, one by one. Which ones?
+? {&EZRFAI=1} Voilà. Ne la faites pas tomber dans le magasin. Et avec ça ? | There. Don't drop it inside the store. Anything else?
+- rarec {c>=1650; caps -1650; give 95 5; &EZRFAI:=1} Cartouches de calibre 12, cinq boîtes : 1650 $ | 12-gauge shells, five boxes: $1650
+- sous {x(item_caps_total(dude_obj) < 1650)} Cartouches de calibre 12, cinq boîtes : 1650 $ | 12-gauge shells, five boxes: $1650
+- rarec {c>=750; caps -750; give 121 5; &EZRFAI:=1} 9 mm ancien, pour Mauser, cinq boîtes : 750 $ | Old 9mm, for a Mauser, five boxes: $750
+- sous {x(item_caps_total(dude_obj) < 750)} 9 mm ancien, pour Mauser, cinq boîtes : 750 $ | Old 9mm, for a Mauser, five boxes: $750
+- rarec {c>=3000; caps -3000; give 358 5; &EZRFAI:=1} 2 mm EC, pour fusil Gauss, cinq boîtes : 3000 $ | 2mm EC, for a Gauss rifle, five boxes: $3000
+- sous {x(item_caps_total(dude_obj) < 3000)} 2 mm EC, pour fusil Gauss, cinq boîtes : 3000 $ | 2mm EC, for a Gauss rifle, five boxes: $3000
+- rarec {c>=1900; caps -1900; give 361 5; &EZRFAI:=1} Aiguilles HN, cinq boîtes : 1900 $ | HN needler cartridges, five boxes: $1900
+- sous {x(item_caps_total(dude_obj) < 1900)} Aiguilles HN, cinq boîtes : 1900 $ | HN needler cartridges, five boxes: $1900
+- rarec {c>=2250; caps -2250; give 362 5; &EZRFAI:=1} Aiguilles HN perforantes, cinq boîtes : 2250 $ | HN armor-piercing needler cartridges, five boxes: $2250
+- sous {x(item_caps_total(dude_obj) < 2250)} Aiguilles HN perforantes, cinq boîtes : 2250 $ | HN armor-piercing needler cartridges, five boxes: $2250
+- rarec {c>=1500; caps -1500; give 14 5; &EZRFAI:=1} Roquette explosive, cinq boîtes : 1500 $ | Explosive rocket, five boxes: $1500
+- sous {x(item_caps_total(dude_obj) < 1500)} Roquette explosive, cinq boîtes : 1500 $ | Explosive rocket, five boxes: $1500
+- rarec {c>=3000; caps -3000; give 37 5; &EZRFAI:=1} Roquette perforante, cinq boîtes : 3000 $ | Armor-piercing rocket, five boxes: $3000
+- sous {x(item_caps_total(dude_obj) < 3000)} Roquette perforante, cinq boîtes : 3000 $ | Armor-piercing rocket, five boxes: $3000
+- retour {iq 0} Rien de tout ça. | None of those.
+= pilec
+Il change de côté, il s'essuie les mains, et il allume l'écran. "Dites." | He changes sides, wipes his hands, and switches on the screen. "Go ahead."
+? {&EZRFAI=1} Voilà. Si ça siffle, posez-la et partez. Et avec ça ? | There. If it whistles, put it down and leave. Anything else?
+- pilec {c>=3000; caps -3000; give 38 5; &EZRFAI:=1} Petite cellule énergétique, cinq boîtes : 3000 $ | Small energy cell, five boxes: $3000
+- sous {x(item_caps_total(dude_obj) < 3000)} Petite cellule énergétique, cinq boîtes : 3000 $ | Small energy cell, five boxes: $3000
+- pilec {c>=7500; caps -7500; give 39 5; &EZRFAI:=1} Cellule à microfusion, cinq boîtes : 7500 $ | Microfusion cell, five boxes: $7500
+- sous {x(item_caps_total(dude_obj) < 7500)} Cellule à microfusion, cinq boîtes : 7500 $ | Microfusion cell, five boxes: $7500
+- pilec {c>=1900; caps -1900; give 32 5; &EZRFAI:=1} Combustible pour lance-flammes, cinq boîtes : 1900 $ | Flamethrower fuel, five boxes: $1900
+- sous {x(item_caps_total(dude_obj) < 1900)} Combustible pour lance-flammes, cinq boîtes : 1900 $ | Flamethrower fuel, five boxes: $1900
+- pilec {c>=1900; caps -1900; give 382 5; &EZRFAI:=1} Combustible Mk II, cinq boîtes : 1900 $ | Mk II fuel, five boxes: $1900
+- sous {x(item_caps_total(dude_obj) < 1900)} Combustible Mk II, cinq boîtes : 1900 $ | Mk II fuel, five boxes: $1900
+- retour {iq 0} Rien de tout ça. | None of those.

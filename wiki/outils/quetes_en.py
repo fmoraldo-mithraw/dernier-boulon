@@ -535,6 +535,26 @@ q('sherif','The sheriff\'s cases','Sheriff Amos Lars, at the Junktown courthouse
  [('The rifle is returned, or the truth is told','$100, 700 to 900 XP, karma +10 or +15'),('Accusing the drifter','$50, karma -25'),('The wall is saved','$150; leaving the animals alive is worth +10 karma'),('Adler puts down his rifle','$100, up to 900 XP, karma +20')],
  'These cases have no line in the Pip-Boy: the sheriff keeps it all in his ledger. “Where do my cases stand?”')
 
+q('erdem','Erdem\'s hide','Erdem, at the Khan camp (becomes a companion)',[
+ 'At the Khan camp of the first mission, a man in red leather is chained to a stake. He only talks once the band has left or been beaten. “I can do something about that chain.”: Lockpick, Repair, Strength 8, or Small Guns at 90%. Then “Come with me.”',
+ 'Once he follows you, ask about his fingers or the hides he used to paint, then: “You only paint what you\'ve seen. Have you always followed the rule?”',
+ 'The hide is with Temur, in the cave under the Spring. Once Temur is dealt with: “[Look for the hide with him.]”',
+ 'Ask Doctor Abbott: “I need the names of the people who drank.” Speech, three stimpaks, or a lie.',
+ 'Anton Holm is waiting outside the hospital: talk to him while Erdem is following you. What you do then shows in the painting. Give him a day, then ask: “Is it dry?”'],
+ [('He follows you','500 XP, karma +10; a marksman who hunts once a day'),('The hide is painted','900 XP, karma +10, a suit of Khan armor')],
+ 'A romance is possible afterwards if you play a man. No line in the Pip-Boy.')
+q('gil','Gizmo\'s ledger','Gil Moretti, on the square in Junktown (becomes a companion)',[
+ 'He signs in at the sheriff\'s every morning: “What is it you sign in the morning?”, then “Why don\'t you leave?”',
+ 'Go and see the sheriff: “Gil Moretti signs your ledger every morning.” One of his cases solved is enough. Otherwise, $400 bail, Speech, or the page torn out (Steal).',
+ 'Once he follows you: “You were looking at that palace as if you\'d lost something there.” Then, in the collector under the Station: “[Look for the wall with him.]” The strongbox is trapped: Traps, Lockpick, or Perception 8.',
+ 'Choose what to do with the ledger: “We burn it.”, or show it, with Gil, to Rose Darkwater, the sheriff or the mayor.',
+ 'A day later: “You haven\'t said a word since the ledger.”'],
+ [('He follows you','a .44 Magnum, and a few dollars won at dice every day'),('Rose pays','$500, 500 XP, karma +5'),('The sheriff copies it','600 XP, karma +10'),('The mayor buys it','$1000, 300 XP, karma -5'),('The end','900 XP, karma +10')],
+ 'A romance is possible afterwards if you play a woman. No line in the Pip-Boy.')
+q('ezra','Any ammunition you like','Ezra Pell, in Rose Darkwater\'s store',[
+ 'At his bench he makes twenty-five kinds of ammunition, from BBs to microfusion cells. “I\'ll take five boxes at a time.” to go faster.'],
+ [('One box','half as much again as its normal price')])
+
 page('eau-claire','Another source','The reservoir is lost for two hundred years, and the town is living off the convoys\' barrels. That trickle of clear water comes from somewhere.',2)
 q('253','The surveyor\'s line','Samuel Ott, at the Water Office',[
  'Tell Ott: “Clear water. It comes out of the rock, under your tank.” He wants to know where the same water comes out elsewhere. He needs **two points**, in any order; pick from the steps below.',
