@@ -7,6 +7,9 @@ Lumières, ombres, halos et flou par-dessus le jeu d'origine. Le jeu dessine sa 
 - Poser : `python3 hd2d/installe.py DOSSIER_DU_JEU` (`install.sh` le fait). Enlever : `--enleve` remet le `ddraw.dll` et les réglages d'avant, gardés dans `_anciens_mods`.
 - L'affichage passe du patch haute résolution (`GRAPHICS_MODE=2`) à sfall (`Mode=6`, plein écran sans bordure). La vue garde sa taille : 2560 x 1440 avec `SCALE_2X` devient 1280 x 720 agrandi deux fois.
 
+- Les deux installateurs publics le proposent aussi, décoché : une case sous Windows (`/hd2d`, `/sans-hd2d` sans fenêtre), une ligne du menu sous Linux (`--hd2d`, `--no-hd2d`). Une mise à jour le garde s'il est posé, enlever le mod l'enlève. La logique est dans `installe.py`, que l'installateur Linux embarque, et recopiée en C# dans la classe `Hd` d'`Installateur.cs` : changer les deux.
+- Une fenêtre reste une fenêtre (`Mode=5`) ; sinon plein écran. Une vue qui n'a pas la forme de l'écran est remplacée par une qui l'a (960 x 540 sur un écran 1920 x 1080), sinon l'image serait étirée.
+
 ## Les fichiers
 - `ddraw.dll` : la version compilée. sfall est sous licence GPL v3, donc la source de nos changements l'accompagne : `source/`.
 - `source/` : `HD2D.cpp` (accroches, touches, essais), `HD2DLight.inl` (lampes, obstacles, passes), `hd2d.hlsl` (shaders), `sfall.patch` (les quelques lignes changées dans sfall).
@@ -24,6 +27,7 @@ Compiler sans SSE2 (`essai.targets`) : sinon sfall plante dès qu'il prépare le
 `essai.sh nom partie controle photos "ms:geste"` lance une copie du jeu (`essai_jeu`) qui charge une vraie sauvegarde, se photographie et se ferme. Aucune fenêtre, ni souris ni clavier pris : on peut jouer à côté. Variables : `CARTE`, `CASE`, `HEURE`, `ACTIF`, `FIN`, `FLOU`, `COMBAT` (arme du joueur), `SUITE` (une arme par tour), `MAX` (secondes). Gestes : code DirectInput, 0 allumer ou éteindre, 900 parler au plus proche, 901 couper le flou. `controle` 1 colorie la nature de chaque pixel. `gl_hd2d.sh` fabrique le script qui emmène le joueur sur la carte.
 
 ## Pièges
+- **Wine** répond « présent » quand sfall cherche `wrapper\ddraw.dll`, qui n'existe pas, et sfall renonce alors à DirectX 9 : notre `main.cpp` vérifie que le fichier est là. Essai : `essais/wine.sh`.
 - Pendant un chargement, le jeu rafraîchit l'écran : ne lire **aucun** dessin à ce moment-là (`reading`, `loading`), sinon il plante dans `obj_insert`, une fois sur trois. Un essai doit dessiner comme une vraie partie, pas attendre la carte.
 - La liste des objets repart à zéro à chaque image complète. Quand elle s'accumulait, elle débordait au bazar de la RNC et tout scintillait.
 - Le défilement montre une image à moitié faite : `Hold` et le quart de carte non reconnu gardent la précédente.

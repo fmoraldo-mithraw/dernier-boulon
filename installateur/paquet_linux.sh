@@ -13,7 +13,7 @@ exit 1
 with open(s,'wb') as f:
     f.write(tete)
     with zipfile.ZipFile(f,'w',zipfile.ZIP_DEFLATED) as z:
-        z.write('installateur/installateur_linux.py','__main__.py'); z.write('installateur/langues.txt','langues.txt')
+        z.write('installateur/installateur_linux.py','__main__.py'); z.write('installateur/langues.txt','langues.txt'); z.write('hd2d/installe.py','hd2d.py')
         for n in ('elevators.ini','cityreps.txt'): z.write(o+'/'+n,n)
         z.write(o+'/mod.zip','mod.zip',zipfile.ZIP_STORED)
 os.chmod(s,0o755); print(s,os.path.getsize(s))

@@ -163,7 +163,7 @@ index f8bcdba..88ffc07 100644
      <ClCompile Include="InputFuncs.cpp" />
      <ClCompile Include="Modules\Elevators.cpp" />
 diff --git a/sfall/main.cpp b/sfall/main.cpp
-index 3bd9830..fc5cf6f 100644
+index 3bd9830..ac017f6 100644
 --- a/sfall/main.cpp
 +++ b/sfall/main.cpp
 @@ -43,6 +43,7 @@
@@ -182,3 +182,12 @@ index 3bd9830..fc5cf6f 100644
  	manager.add<MainLoopHook>();
  	manager.add<ExtraArt>();
  
+@@ -322,7 +324,7 @@ static void LoadOriginalDll(DWORD fdwReason) {
+ 	case DLL_PROCESS_ATTACH:
+ 		char path[MAX_PATH];
+ 		GetFullPathNameA("wrapper\\ddraw.dll", MAX_PATH, path, NULL);
+-		ddraw.dll = LoadLibraryA(path); // external DirectDraw wrapper
++		ddraw.dll = (GetFileAttributesA(path) != INVALID_FILE_ATTRIBUTES) ? LoadLibraryA(path) : nullptr; // external DirectDraw wrapper (Wine would answer with its own ddraw when the file is missing)
+ 		if (ddraw.dll) {
+ 			sfall::extWrapper = true;
+ 		} else {

@@ -16,6 +16,9 @@ ICI=zipfile.ZipFile(sys.argv[0]) if zipfile.is_zipfile(sys.argv[0]) else None
 def ressource(n):
     if ICI: return ICI.read(n)
     return open(os.path.join(os.path.dirname(os.path.abspath(__file__)),n),'rb').read()
+if not ICI: sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','hd2d'))
+try: import hd2d                                  # hd2d/installe.py, sous ce nom dans le paquet
+except ImportError: import installe as hd2d
 # ---- les textes : langues.txt, comme sous Windows ; l'anglais y sert de cle, et de repli
 TEXTES={}; un=None
 for l in ressource('langues.txt').decode('utf-8').splitlines():
@@ -151,7 +154,7 @@ def sha(f,part=None):
             h.update(b); n+=len(b)
             if part: avance(100*n//t)
     return h.hexdigest()
-def installer(j,force=False):
+def installer(j,force=False,hd=None):
     verifier(j)
     if not rpu_present(j): raise Refus(S('The Restoration Project (RPU) is missing: the mod cannot work without it.'))
     mods=ci(j,'mods')
@@ -198,11 +201,28 @@ def installer(j,force=False):
     reglages(j,True)
     for n in sommes:
         if not n.startswith('maps/') and os.path.isfile(ci(j,'data',*n.split('/'))): dire(S("Warning, this file takes precedence over the mod's: {0}",'data/'+n))
+    hd_regler(j,hd_pose(j) if hd is None else hd)      # None : le laisser comme il est, a jour s'il est pose
     AVANCE[0](100,None); dire(S('Last Bolt {0} is installed.',VERSION))
+# ---- l'eclairage HD-2D : un sfall modifie, livre dans le dossier hd2d du mod (hd2d/installe.py fait le travail)
+def hd_pose(j): return hd2d.pose(j,ci)
+def hd_regler(j,veut):
+    """pose (ou met a jour) ou enleve. Rend '' ou la raison pour laquelle il n'est pas pose."""
+    d=ci(j,'mods',MOD,'hd2d')
+    try:
+        if not veut:
+            if hd2d.enlever(j,ci): dire(S('HD-2D lighting removed: sfall and your display settings are back as they were.'))
+        elif os.path.isdir(d):
+            p=prefixe(j); w=[ci(p,'drive_c','windows',x) for x in ('syswow64','system32')] if p else []
+            hd2d.poser(j,open(os.path.join(d,'ddraw.dll'),'rb').read(),open(os.path.join(d,'hd2d.ini'),'rb').read(),hd2d.taille_ecran(),ci,w); dire(S('HD-2D lighting is in place. Your previous display settings are kept, and come back if you remove it.'))
+        return ''
+    except hd2d.Impossible as e:
+        if str(e)=='occupe': raise Refus(S('Fallout 2 is running. Close it, then try again.'))
+        m=S('The mod is installed, but not the HD-2D lighting: it needs sfall 4.4.8, the version that comes with the Restoration Project 2.4.34.') if str(e)=='sfall' else S("The mod is installed, but not the HD-2D lighting: d3dx9_43.dll is missing. Install Microsoft's DirectX End-User Runtimes (June 2010), then run this setup again.")
+        dire(m); return m
 def enlever(j):
     verifier(j); but=ci(j,'mods',MOD)
     if not os.path.isdir(but): raise Refus(S('The mod is not installed here.'))
-    d=ci(j,ANCIENS); os.makedirs(d,exist_ok=True); la=libre(d,MOD); os.rename(but,la); reglages(j,False); AVANCE[0](100,None); dire(S('Mod removed. It is kept in {0}',la))
+    d=ci(j,ANCIENS); os.makedirs(d,exist_ok=True); la=libre(d,MOD); os.rename(but,la); reglages(j,False); hd_regler(j,False); AVANCE[0](100,None); dire(S('Mod removed. It is kept in {0}',la))
 # ---- Wine et Proton : sfall est un ddraw.dll a cote du jeu, que Wine ignore tant qu'on ne le lui demande pas
 def prefixe(j):
     """le dossier Wine de ce jeu, ou None"""
@@ -355,6 +375,7 @@ def boucle(j):
         ok,r,m,t=etat(j); l=[]
         if r: l.append(('poser',S('Update the mod') if m else S('Install the mod')))
         if ok and not r: l.append(('rpu',S('Get the Restoration Project...')))
+        if m and os.path.isdir(ci(j,'mods',MOD,'hd2d')): l.append(('hd',S('Remove the HD-2D lighting') if hd_pose(j) else S('Add the HD-2D lighting (experimental)')))
         if m: l.append(('oter',S('Remove the mod')))
         if r: l.append(('wine','Wine / Proton : ddraw, sfall...'))
         l+=[('ou',S('Browse...')),('langue','Language : '+dict(LANGUES)[LANGUE]),('fin',S('Close'))]
@@ -370,6 +391,10 @@ def boucle(j):
                     noter('RPU scripts.lst : '+pq); force=f.question(S('Your Restoration Project is not the expected version (2.4.34), and its script lists differ. The game may misbehave badly.\\n\\nInstall anyway?'))
                     if not force: continue
                 f.travail(TITRE(),lambda:installer(j,force)); f.message(S("It's installed.\\n\\nStart Fallout 2 as usual. Last Bolt is on the world map, south of the Den. Games already begun work too.\\n\\nTurn on subtitles in the game preferences: the mod's endings have no voice.")); regler_wine(f,j)
+            elif c=='hd':
+                verifier(j); veut=not hd_pose(j)
+                if veut and not f.question(S('HD-2D lighting (experimental): lamps, shadows and glow over the original graphics. In the game, F11 turns it on or off, and F9 the blur.')): continue
+                x=hd_regler(j,veut); f.message(x or (S('HD-2D lighting is in place. Your previous display settings are kept, and come back if you remove it.') if veut else S('HD-2D lighting removed: sfall and your display settings are back as they were.')),bool(x))
             elif c=='wine': regler_wine(f,j,True)
             elif c=='oter':
                 if f.question(S('Remove the mod? It will be kept in _anciens_mods.\\n\\nAfterwards, load a game saved before you entered a town of the mod.')): f.travail(TITRE(),lambda:enlever(j)); f.message(S('Mod removed. It is kept in {0}',ci(j,ANCIENS)))
@@ -388,18 +413,18 @@ def regler_wine(f,j,demande=False):
     f.message(conseil())
 def main():
     global LANGUE; j=None; a=sys.argv[1:]
-    if '--help' in a or '-h' in a: print('Last Bolt / Dernier Boulon, %s\n  --folder=DIR   Fallout 2 folder\n  --lang=fr      %s\n  --terminal     no windows\n  --silent       no questions: installs the mod, with [--rpu] [--force] [--wine], or [--remove]\n  --log=FILE     default: %s\nExit code: 0 done, 1 refused, 2 error.'%(VERSION,' '.join(k for k,_ in LANGUES),JOURNAL)); return 0
+    if '--help' in a or '-h' in a: print('Last Bolt / Dernier Boulon, %s\n  --folder=DIR   Fallout 2 folder\n  --lang=fr      %s\n  --terminal     no windows\n  --silent       no questions: installs the mod, with [--rpu] [--force] [--wine] [--hd2d | --no-hd2d], or [--remove]\n  --log=FILE     default: %s\nExit code: 0 done, 1 refused, 2 error.'%(VERSION,' '.join(k for k,_ in LANGUES),JOURNAL)); return 0
     for z in a:
         if z.startswith('--folder='): j=os.path.realpath(os.path.expanduser(z[9:]))
         elif z.startswith('--lang='): LANGUE=connue(z[7:])
         elif z.startswith('--log='): globals()['JOURNAL']=os.path.abspath(z[6:])
-        elif z not in ('--terminal','--silent','--remove','--force','--wine','--rpu'): print('? '+z+' (--help)'); return 2
+        elif z not in ('--terminal','--silent','--remove','--force','--wine','--rpu','--hd2d','--no-hd2d'): print('? '+z+' (--help)'); return 2
     if j is None: j=chercher()
     if '--silent' in a:
         AVANCE[0]=lambda p,m:m and print(m)
         try:
             if '--rpu' in a and '--remove' not in a and not rpu_present(j): poser_rpu(j)
-            enlever(j) if '--remove' in a else installer(j,'--force' in a)
+            enlever(j) if '--remove' in a else installer(j,'--force' in a,True if '--hd2d' in a else False if '--no-hd2d' in a else None)
             if '--wine' in a and '--remove' not in a and not surcharger(j): print(conseil())
             return 0
         except Refus as e: noter(str(e)); print(e,file=sys.stderr); return 1
