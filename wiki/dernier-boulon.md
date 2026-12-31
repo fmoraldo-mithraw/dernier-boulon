@@ -12,6 +12,13 @@ Dernier Boulon est au sud de la Fosse, visible dès le début sur la carte du mo
 
 *L'écran où l'on choisit sa destination, en arrivant. Certains quartiers n'y apparaissent qu'après une première visite.*
 
+<table>
+<tr><td align="center"><img src="images/lieu_boulon2_0.jpg" width="430" alt="Dernier Boulon"><br><sub>Dernier Boulon</sub></td><td align="center"><img src="images/lieu_rivets_0.jpg" width="430" alt="Les Rivets"><br><sub>Les Rivets</sub></td></tr>
+<tr><td align="center"><img src="images/lieu_bonent_0.jpg" width="430" alt="Bonne-Entente"><br><sub>Bonne-Entente</sub></td></tr>
+</table>
+
+*Les lieux, tels qu'on les découvre en arrivant.*
+
 - [Les rats de la cave](#les-rats-de-la-cave)
 - [Le fils de Firmin](#le-fils-de-firmin)
 - [La génératrice](#la-génératrice)

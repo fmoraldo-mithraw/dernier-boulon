@@ -12,6 +12,12 @@ Un village riche qui reçoit tout, et, sur la colline, ceux qui attendent d'y en
 
 *L'écran où l'on choisit sa destination, en arrivant. Certains quartiers n'y apparaissent qu'après une première visite.*
 
+<table>
+<tr><td align="center"><img src="images/lieu_provid_0.jpg" width="430" alt="Providence"><br><sub>Providence</sub></td><td align="center"><img src="images/lieu_pasenc_0.jpg" width="430" alt="Les Pas-Encore"><br><sub>Les Pas-Encore</sub></td></tr>
+</table>
+
+*Les lieux, tels qu'on les découvre en arrivant.*
+
 - [La Manne](#la-manne)
 - [Les malades](#les-malades)
 - [Le bouton du maire](#le-bouton-du-maire)

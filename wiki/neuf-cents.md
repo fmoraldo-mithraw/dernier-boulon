@@ -8,6 +8,12 @@
 
 La ville des goules. La pétition de Basile l'indique, entre autres.
 
+<table>
+<tr><td align="center"><img src="images/lieu_neufcent_0.jpg" width="430" alt="Neuf-Cents"><br><sub>Neuf-Cents</sub></td></tr>
+</table>
+
+*Les lieux, tels qu'on les découvre en arrivant.*
+
 - [La pétition](#la-pétition)
 - [Qui répare la pompe ?](#qui-répare-la-pompe-)
 - [La dame au chapeau vert](#la-dame-au-chapeau-vert)

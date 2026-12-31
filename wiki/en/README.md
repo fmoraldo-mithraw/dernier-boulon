@@ -240,7 +240,7 @@ To the south, between Vault 13 and Vault 15, in the NCR. For a character of leve
 
 | Quest | Who gives it |
 |---|---|
-| [One for the well](watchman.md#one-for-the-well) | Caleb Stroud, a carpenter in Junktown |
+| [One for the well](watchman.md#one-for-the-well) | Caleb Stroud, a carpenter in Junktown: the NCR Ranger armor and the sniper rifle |
 
 ---
 

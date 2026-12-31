@@ -3,7 +3,7 @@ python3 wiki/outils/images.py [nom...]   (apres ./build.sh ; il faut SHELTER_DIR
 import os,subprocess,sys,tempfile,concurrent.futures as cf
 from PIL import Image,ImageDraw
 R=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..')); W=os.environ.get('TOWN',R+'/bin/Debug/net8.0/town'); OUT=R+'/wiki/images'; os.makedirs(OUT,exist_ok=True)
-CARTES='BOULON2 ABRI47 BONENT VISAVIS PROVID PEAGE RIVETS ZERO PASENC BUNKER NEUFCENT RELAIS AVANT EGLISE STATION FOND1 FOND2 LABO47 KERMES2 METEO9 DEUXPUI FOSSEPA CARRIE3'.split()
+CARTES='BOULON2 ABRI47 BONENT VISAVIS PROVID PEAGE RIVETS ZERO PASENC BUNKER NEUFCENT RELAIS AVANT EGLISE STATION FOND1 FOND2 LABO47 KERMES2 METEO9 DEUXPUI FOSSEPA CARRIE3 DEPOT1 DEPOT2 DEPOT3'.split()
 # objets : nom, carte, niveau, x, y, hauteur a entourer (en pixels du jeu)
 OBJETS={'BONELLH':('CARRIE3',0,88,133,26),'BOREGCA':('CARRIE3',0,104,115,14),'BOTERRI':('DEPOT1',0,73,114,14),'BOANTEN':('METEO9',0,116,82,24),'trappe_interphone':('BOULON2',2,127,67,40),'generatrice':('BOULON2',0,128,80,40),'caisse_piece':('BOULON2',1,119,96,36),'caisse_nino':('BOULON2',0,114,119,14),'presse':('BOULON2',0,116,92,34),'puits_boulon':('BOULON2',0,80,94,20),
  'console':('ABRI47',2,142,110,46),'ascenseur':('ABRI47',0,95,69,40),'terminal_porte':('ABRI47',0,99,101,30),'armoire_vasseur':('ABRI47',2,102,104,34),
@@ -31,11 +31,11 @@ def pose(nom,carte,niv,x,y,art,sens):
     e=shot(nom,carte,niv,x,y,26)
     if e: return e
     f=OUT+'/'+nom+'.jpg'; im=Image.open(f).convert('RGB'); i=i.convert('RGB').resize((int(w*z),int(h*z)),0); im.paste(i,(230-i.width//2,165+6-i.height),m.resize(i.size,0)); im.save(f,quality=85,optimize=True); return None
-CAPTURES={'terminal_tourelles':('tourelles/to_entree',562,276,38),'BOIMPAT':('obst_a/a0',848,250,26),'BOCOMIT':('obst_b/cx',1040,252,26),'sacoche':('obst_b/d1',600,329,8),'coffre_seraphin':('obst_b/e0',662,338,14),'BOSUZON':('kermesse/k2',529,310,26),'BOPIPOO':('kermesse/k6',688,238,26),'BOTABLO':('kermesse/k10',752,382,26),'BOTROMP':('kermesse/k14',911,214,26),'trappe_bonne_entente':('station/trappe',560,292,6)}
-def capture(nom,f,x,y,haut):
+CAPTURES={'BOLIEUM':('porte48/p48_moreno',642,275,26,1.3),'terminal_tourelles':('tourelles/to_entree',562,276,38),'BOIMPAT':('obst_a/a0',848,250,26),'BOCOMIT':('obst_b/cx',1040,252,26),'sacoche':('obst_b/d1',600,329,8),'coffre_seraphin':('obst_b/e0',662,338,14),'BOSUZON':('kermesse/k2',529,310,26),'BOPIPOO':('kermesse/k6',688,238,26),'BOTABLO':('kermesse/k10',752,382,26),'BOTROMP':('kermesse/k14',911,214,26),'trappe_bonne_entente':('station/trappe',560,292,6)}
+def capture(nom,f,x,y,haut,gros=1):   # gros : de plus pres, quand la fenetre de dialogue est autour
     f=R+'/test/vues/'+f+'.jpg'
     if not os.path.exists(f): return nom+' : pas de capture (jouer la partie '+f.split('/')[-2]+')'
-    im=Image.open(f).convert('RGB').crop((x-153,y-110,x+153,y+110)).resize((460,330)); z=1.5; d=ImageDraw.Draw(im); cy=165-haut*z*.72; rx,ry=(20+haut*.35)*z,(haut*.8+14)*z
+    im=Image.open(f).convert('RGB').crop((x-int(153/gros),y-int(110/gros),x+int(153/gros),y+int(110/gros))).resize((460,330)); z=1.5*gros; d=ImageDraw.Draw(im); cy=165-haut*z*.72; rx,ry=(20+haut*.35)*z,(haut*.8+14)*z
     for k,c in ((3,(20,20,20)),(0,(255,214,40))):
         for t in range(3): d.ellipse((230-rx-t-k*.6,cy-ry-t-k*.6,230+rx+t+k*.6,cy+ry+t+k*.6),outline=c)
     ty=cy-ry-8; d.polygon([(221,ty-20),(239,ty-20),(230,ty-3)],fill=(255,214,40),outline=(20,20,20)); im.save(OUT+'/'+nom+'.jpg',quality=85,optimize=True)
@@ -45,7 +45,7 @@ for c in CARTES:
         p=l.split('|')
         if len(p)>8 and p[2]=='1' and p[8].startswith('BO') and p[8] not in gens: gens[p[8]]=(c,int(p[1]),int(p[4]),int(p[5]),GRANDS.get(p[8],26))
 if __name__=='__main__':
-    vus=set(sys.argv[1:]); todo=[(n,)+v for n,v in list(OBJETS.items())+list(gens.items()) if v[2] and (not vus or n in vus)]
+    vus=set(sys.argv[1:]); todo=[(n,)+v for n,v in list(OBJETS.items())+list(gens.items()) if v[2] and n not in CAPTURES and (not vus or n in vus)]
     with cf.ThreadPoolExecutor(8) as ex: pb=[r for r in ex.map(lambda t:shot(*t),todo) if r]
     pb+=[r for r in (capture(n,*v) for n,v in CAPTURES.items() if not vus or n in vus) if r]
     pb+=[r for r in (pose(n,*v) for n,v in POSES.items() if not vus or n in vus) if r]

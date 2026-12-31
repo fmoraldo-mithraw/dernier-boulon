@@ -8,6 +8,13 @@
 
 On y entre par la trappe, au fond des galeries de Dernier Boulon. Le badge et l'ascenseur sont expliqués dans la première quête.
 
+<table>
+<tr><td align="center"><img src="images/lieu_abri47_0.jpg" width="430" alt="L&#x27;abri, niveau 1"><br><sub>L&#x27;abri, niveau 1</sub></td><td align="center"><img src="images/lieu_abri47_1.jpg" width="430" alt="L&#x27;abri, niveau 2"><br><sub>L&#x27;abri, niveau 2</sub></td></tr>
+<tr><td align="center"><img src="images/lieu_abri47_2.jpg" width="430" alt="L&#x27;abri, niveau 3"><br><sub>L&#x27;abri, niveau 3</sub></td></tr>
+</table>
+
+*Les lieux, tels qu'on les découvre en arrivant.*
+
 - [Le programme Bon Voisin](#le-programme-bon-voisin)
 - [La fiole du docteur Corbin](#la-fiole-du-docteur-corbin)
 - [Le dossier de Vasseur](#le-dossier-de-vasseur)

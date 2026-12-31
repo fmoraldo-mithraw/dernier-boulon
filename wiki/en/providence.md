@@ -12,6 +12,12 @@ A rich village that is given everything, and, on the hill, those who are waiting
 
 *The screen where you choose your destination on arrival. Some districts only show there after a first visit.*
 
+<table>
+<tr><td align="center"><img src="../images/lieu_provid_0.jpg" width="430" alt="Providence"><br><sub>Providence</sub></td><td align="center"><img src="../images/lieu_pasenc_0.jpg" width="430" alt="The Not-Yets"><br><sub>The Not-Yets</sub></td></tr>
+</table>
+
+*The places, as you find them on arrival.*
+
 - [The Manna](#the-manna)
 - [The sick](#the-sick)
 - [The mayor's button](#the-mayors-button)

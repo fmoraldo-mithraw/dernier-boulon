@@ -8,6 +8,12 @@
 
 Une fête foraine qui tue pour rire. On ne la trouve qu'en réunissant les quatre morceaux de son affiche.
 
+<table>
+<tr><td align="center"><img src="images/lieu_kermes2_0.jpg" width="430" alt="La Kermesse"><br><sub>La Kermesse</sub></td></tr>
+</table>
+
+*Les lieux, tels qu'on les découvre en arrivant.*
+
 - [Les quatre quarts de l'affiche](#les-quatre-quarts-de-laffiche)
 - [La liste de Monsieur Loyal](#la-liste-de-monsieur-loyal)
 

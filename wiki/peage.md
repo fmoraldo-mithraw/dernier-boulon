@@ -8,6 +8,12 @@
 
 Les Imprévus, des pillards sous contrat, tiennent la route et donnent des reçus. La console de l'abri, ou une rencontre, révèle l'endroit.
 
+<table>
+<tr><td align="center"><img src="images/lieu_peage_0.jpg" width="430" alt="Le Péage"><br><sub>Le Péage</sub></td></tr>
+</table>
+
+*Les lieux, tels qu'on les découvre en arrivant.*
+
 - [Trois mois de salaire](#trois-mois-de-salaire)
 - [La première attaque de Colin](#la-première-attaque-de-colin)
 - [L'homme au poteau](#lhomme-au-poteau)

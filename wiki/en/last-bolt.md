@@ -12,6 +12,13 @@ Last Bolt is south of the Den, and shows on the world map from the start. The Ri
 
 *The screen where you choose your destination on arrival. Some districts only show there after a first visit.*
 
+<table>
+<tr><td align="center"><img src="../images/lieu_boulon2_0.jpg" width="430" alt="Last Bolt"><br><sub>Last Bolt</sub></td><td align="center"><img src="../images/lieu_rivets_0.jpg" width="430" alt="The Rivets"><br><sub>The Rivets</sub></td></tr>
+<tr><td align="center"><img src="../images/lieu_bonent_0.jpg" width="430" alt="Harmony"><br><sub>Harmony</sub></td></tr>
+</table>
+
+*The places, as you find them on arrival.*
+
 - [The rats in the cellar](#the-rats-in-the-cellar)
 - [Firmin's son](#firmins-son)
 - [The generator](#the-generator)

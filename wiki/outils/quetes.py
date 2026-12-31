@@ -208,7 +208,7 @@ q('666','Les lettres anonymes','Hortense ou Célestin',[
 q('652','La séparation de Zoé et Zéphyrin','Zoé (le Zéro)',[
  ('« Je peux passer chez Hortense et chez Achille, si vous voulez. »',['BOZOE']),
  ('Hortense paie 150 $ : « Zoé quitte son Impair, et elle a besoin d\'argent. »',['BOHORTE']),
- ('Achille aussi : « Zéphyrin quitte sa Paire, et il a besoin d\'argent. »',['BOACHIL']),
+ ('Achille aussi : « Zéphyrin quitte sa Paire, et il a besoin d\'argent. »',['BOACHIL','BOZEPH']),
  ('Retourne voir Zoé.',['BOZOE'])],
  [('« Voilà la récolte : deux cents pour vous, cent pour moi. »','380 XP, karma +10, et 100 $ pour toi'),('Tout garder','300 $, 150 XP, karma -15')])
 q('651','Les deux prisonniers de Malor','Malor, esclavagiste (le Zéro)',[
@@ -434,14 +434,14 @@ q('372','Le Docteur de Blandine','Blandine (devient une compagne)',[
  ('Elle attend le Docteur, les chaussures aux pieds.',['BOBLAND']),
  ('Il faut **plus de 120 % en Docteur ou en Science**. Examine-la, ou réponds à ses questions.',['BOBLAND'])],[('Elle te reconnaît','600 XP, karma +5'),('Elle part avec toi','380 XP')],'Elle est forte en science et en armes à énergie, et elle a un pistolet à plasma.')
 q('docteur','Six questions','Un homme en noeud papillon',[
- ('Passe tout près de la cabine bleue de Church-City, puis voyage, avec un karma d\'au moins 750. C\'est une **rencontre spéciale de la carte du monde** : un tirage par jour de route, et plus tu as de Chance, plus tu le croises. Si tu le quittes sans répondre, il se retrouve un autre jour. Il a faim, et il a ses goûts : « J\'ai aussi du gecko pané, en bâtonnets. », puis « Posez la première question. »',['BODOCTE']),
- ('**Les Colonnes, la nuit.** Prends la clé sur l\'autel et ramène-la. Les anges avancent dès que tu leur tournes le dos : fais-leur face, recule, ou place-toi pour que deux d\'entre eux se regardent. Le jour, il ne se passe rien.',['BODOCTE']),
- ('**La Balançoire.** Cinq questions. Réponds la vérité, même quand elle est laide. S\'il referme son carnet, reviens le lendemain.',['BODOCTE']),
- ('**La Station météo.** Quelqu\'un est là, et tu l\'oublies dès que tu te retournes. Lis tes propres notes, prends le magnétophone dans le casier, et fais-le parler : « Que vous partiez. » Puis passe la bande au pupitre, et « [Se retourner.] »',['BOSILEN','BOANTEN']),
- ('**Deux-Puits.** Personne ne doit mourir, et tu as dix heures. L\'eau est la même des deux côtés : regarde les deux puits, soigne les deux enfants, puis parle à Hank et à Ida. Si tu te sers d\'une arme une seule fois, c\'est perdu, et il ne revient que dans un mois.',['BOMARSH','BOIDAPE']),
- ('**L\'arrêt de bus.** Garde sa boîte deux semaines. Un monsieur très poli voudra te l\'acheter, de plus en plus cher. Ne la vends pas, ne l\'ouvre pas.',['BOACHET']),
- ('**La Fosse aux Paris.** Il te donne un ordre. Va d\'abord lui parler, à elle : paye Rudge, ou entre autrement, et lis ses journaux. Puis désobéis : « Elle a désobéi, en 2077. Elle a refusé de tirer. »',['BORUDGE','BOMACHI']),
- ('Retrouve-le à Church-City, devant la cabine : « Alors, cette clé ? »',['BODOCTE'])],
+ ('Va à Church-City, attends une semaine, puis voyage : c\'est une **rencontre spéciale de la carte du monde**, et elle vient toute seule. Elle n\'arrive qu\'une fois, mais l\'endroit reste marqué sur ta carte, sous le nom de Croisement, tant que tu n\'as pas accepté. Il a faim, et il a ses goûts : « J\'ai aussi du gecko pané, en bâtonnets. », puis « Posez la première question. »',['BODOCTE','lieu_rencdoc_0']),
+ ('**Les Colonnes, la nuit.** Prends la clé sur l\'autel et ramène-la. Les anges avancent dès que tu leur tournes le dos : fais-leur face, recule, ou place-toi pour que deux d\'entre eux se regardent. Le jour, il ne se passe rien.',['BODOCTE','lieu_colonne_0']),
+ ('**La Balançoire.** Cinq questions. Réponds la vérité, même quand elle est laide. S\'il referme son carnet, reviens le lendemain.',['BODOCTE','lieu_balanco_0']),
+ ('**La Station météo.** Quelqu\'un est là, et tu l\'oublies dès que tu te retournes. Lis tes propres notes, prends le magnétophone dans le casier, et fais-le parler : « Que vous partiez. » Puis passe la bande au pupitre, et « [Se retourner.] »',['BOSILEN','BOANTEN','lieu_meteo9_0']),
+ ('**Deux-Puits.** Personne ne doit mourir, et tu as dix heures. L\'eau est la même des deux côtés : regarde les deux puits, soigne les deux enfants, puis parle à Hank et à Ida. Si tu te sers d\'une arme une seule fois, c\'est perdu, et il ne revient que dans un mois.',['BOMARSH','BOIDAPE','lieu_deuxpui_0']),
+ ('**L\'arrêt de bus.** Garde sa boîte deux semaines. Un monsieur très poli voudra te l\'acheter, de plus en plus cher. Ne la vends pas, ne l\'ouvre pas.',['BOACHET','lieu_arretbu_0']),
+ ('**La Fosse aux Paris.** Il te donne un ordre. Va d\'abord lui parler, à elle : paye Rudge, ou entre autrement, et lis ses journaux. Puis désobéis : « Elle a désobéi, en 2077. Elle a refusé de tirer. »',['BORUDGE','BOMACHI','lieu_fossepa_0']),
+ ('Retrouve-le à Church-City, devant la cabine : « Alors, cette clé ? »',['BODOCTE','lieu_eglise_0'])],
  [('Les six questions sans faute','la clé de la cabine et le tournevis sonique, 4000 XP, karma +50'),('Avec une faute (un mort, la boîte vendue ou ouverte, l\'ordre obéi)','la clé seulement, 2000 XP')],
  'La cabine remplace alors la voiture : touche-la, la carte du monde s\'ouvre, et chaque clic t\'y emmène aussitôt, sans rencontre ni jour perdu. Le tournevis ajoute 40 % en Crochetage, en Réparation et en Sciences quand tu l\'as en main. Prends-en soin : il a dit qu\'il reviendrait. Cette quête n\'a pas de ligne au Pip-Boy.')
 
@@ -513,7 +513,7 @@ page('depotville','Dépôtville','Dépôtville est au sud, entre l\'Abri 13 et l
 q('200','Le camp dans les collines','Ruth Maddox, qui commande la garnison',[
  ('À la capitale de la RNC, dans le bureau de la présidente Tandi, parle au sénateur Howard Tibbets : « Je cherche du travail. » Il marque Dépôtville sur ta carte.',['BOTIBBE']),
  ('À Dépôtville, dans le quartier du palais, parle au commandant Maddox : « Quel genre de travail ? », puis « D\'accord. J\'y vais. » Trois soldats et le Ranger Danvers t\'attendront au camp.',['BOMADDO']),
- ('Au camp, un homme garde six tentes vides de trop. Regarde bien les tentes et la poussière : il manque quelque chose.',['BOTOLUI']),
+ ('Au camp, un homme garde six tentes vides de trop. Regarde bien les tentes et la poussière : il manque quelque chose.',['BOTOLUI','lieu_campkh2_0']),
  ('Reviens faire ton rapport. En chemin, ou devant la porte de la ville, on a déjà besoin de toi ailleurs.',['BOMADDO'])],
  [('Se battre, avec les soldats','700 XP'),
   ('« Vous avez de quoi coucher cinquante personnes, et je compte six hommes. » (6 en Perception), puis le convaincre de partir (Discours, ou Survie : les traces des mules)','1000 XP, karma +10 ; les Khans rencontrés plus tard s\'en souviennent'),
@@ -524,7 +524,7 @@ q('252','L\'eau brune','Walt Briggs, à la porte de la ville',[
  ('Au retour du camp, Briggs vient à ta rencontre : la Station de pompage ne répond plus. Dis oui, et le chariot t\'y emmène aussitôt.',['BOBRIGG']),
  ('À la Station, des Khans masqués versent un fût. Bats-toi, ou fais-les fuir : « Il y a vingt soldats derrière moi. Courez. » (Discours). Dans les deux cas, c\'est trop tard.',['BOVERSK']),
  ('Un homme pâle en combinaison bleue lève les mains. Laisse-le raconter d\'où il vient : « Un abri. Il y a de l\'eau, dans votre abri. » Puis décide de son sort : « Il y a une docteure à Dépôtville, et elle ne sait pas quoi donner aux malades. Allez-y. »',['BOKELLE']),
- ('En ville, une foule en colère assiège Samuel Ott, au Bureau des eaux. Demande-lui : « Vous avez de quoi le prouver ? », puis montre le registre à Harlan Pike. Les Sciences marchent aussi, et Sidonie sait calmer une foule avec son carnet.',['BOOTTSA']),
+ ('En ville, une foule en colère assiège Samuel Ott, au Bureau des eaux. Demande-lui : « Vous avez de quoi le prouver ? », puis montre le registre à Harlan Pike. Les Sciences marchent aussi, et Sidonie sait calmer une foule avec son carnet.',['BOOTTSA','BOMENEU']),
  ('Descends par la trappe, au fond de la Station. Sur le corps d\'Ivo, prends la carte de service, et glisse-la dans le pupitre de maintenance : les robots s\'arrêtent.',['BOCORIV','BOPUPIC']),
  ('Tourne les vannes dans l\'ordre de la consigne au mur : **bleue, jaune, rouge**. Une erreur brûle, et il faut recommencer. L\'étage du dessous se vide.',['BOVANNP','BOVANNF','BOVANNR']),
  ('Tessa est cachée dans un coin sec : « La voie est libre. Remontez. »',['BOTESSA']),
@@ -539,17 +539,17 @@ q('252','L\'eau brune','Walt Briggs, à la porte de la ville',[
  'Dans la Station, tu peux aussi couper la pompe (Réparation, ou 7 en Force) : la fontaine s\'arrête, et moins de gens boivent. 400 XP, karma +10.')
 q('sherif','Les affaires du shérif','Le shérif Amos Lars, au tribunal de Dépôtville',[
  ('Son bureau est dans l\'aile de brique du tribunal, sur la place. « Vous auriez du travail pour quelqu\'un comme moi ? » Il a trois affaires, dans l\'ordre que tu veux.',['BOSHERI']),
- ('**Le fusil de Killian.** Parle au vagabond, dans la cellule d\'à côté, puis à Rose Darkwater. « [Regarder le mur.] » t\'aide à comprendre qui ment. Ensuite, dis la vérité au shérif, ou rachète le fusil à Elias Corrigan (six cents dollars, moins en Troc, rien en Vol) et rends-le à Rose. On peut encore rapporter le fusil à Rose après avoir dit la vérité.',['BOPRISO']),
+ ('**Le fusil de Killian.** Parle au vagabond, dans la cellule d\'à côté, puis à Rose Darkwater. « [Regarder le mur.] » t\'aide à comprendre qui ment. Ensuite, dis la vérité au shérif, ou rachète le fusil à Elias Corrigan (six cents dollars, moins en Troc, rien en Vol) et rends-le à Rose. On peut encore rapporter le fusil à Rose après avoir dit la vérité.',['BOPRISO','BOROSED','BOCORRI']),
  ('**Ce qui creuse sous l\'enceinte.** Le terrier est à l\'intérieur du mur, derrière l\'hôpital, entre deux épaves. Bouche-le (Réparation), fais sortir les bêtes et bats-toi, ou « [S\'allonger et écouter.] » (Perception 6) pour trouver une autre idée.',['BOTERRI']),
- ('**Onze dollars.** Josef Adler est barricadé chez lui, au bout du quartier de Killian. Demande-lui d\'abord ce que sont ces onze dollars, puis parle à la docteure Abbott et à Samuel Ott. Payer à sa place ne l\'arrange pas du tout.',['BOADLER'])],
+ ('**Onze dollars.** Josef Adler est barricadé chez lui, au bout du quartier de Killian. Demande-lui d\'abord ce que sont ces onze dollars, puis parle à la docteure Abbott et à Samuel Ott. Payer à sa place ne l\'arrange pas du tout.',['BOADLER','BOABBOT','BOOTTSA'])],
  [('Le fusil est rendu, ou la vérité est dite','100 $, 700 à 900 XP, karma +10 ou +15'),('Accuser le vagabond','50 $, karma -25'),('Le mur est sauvé','150 $ ; les bêtes laissées en vie valent un karma de +10'),('Adler pose son fusil','100 $, jusqu\'à 900 XP, karma +20')],
  'Ces affaires n\'ont pas de ligne au Pip-Boy : le shérif garde tout dans son registre. « Où en sont mes affaires ? »')
 
 q('341','La peau d\'Erdem','Erdem, au camp khan (devient un compagnon)',[
- ('Au camp khan de la première mission, un homme en cuir rouge est attaché à un piquet. Il ne parle qu\'une fois la bande partie ou battue. « Je peux m\'occuper de cette chaîne. » : Crochetage, Réparation, 8 en Force, ou 90 % en Armes légères. Puis « Venez avec moi. »',['BOERDEM']),
+ ('Au camp khan de la première mission, un homme en cuir rouge est attaché à un piquet. Il ne parle qu\'une fois la bande partie ou battue. « Je peux m\'occuper de cette chaîne. » : Crochetage, Réparation, 8 en Force, ou 90 % en Armes légères. Puis « Venez avec moi. »',['BOERDEM','lieu_campkh2_0']),
  ('Quand il te suit, parle-lui de ses doigts ou des peaux qu\'il peignait, puis demande : « On ne peint que ce qu\'on a vu. Vous avez toujours suivi la règle ? »',['BOERDEM']),
  ('La peau est avec Temur, dans la grotte sous la Source. Une fois Temur réglé : « [Chercher la peau avec lui.] »',['BOTEMUR']),
- ('Demande à la docteure Abbott : « Il me faudrait les noms de ceux qui ont bu. » Discours, trois stimpaks, ou un mensonge.',['BOHOLMP']),
+ ('Demande à la docteure Abbott : « Il me faudrait les noms de ceux qui ont bu. » Discours, trois stimpaks, ou un mensonge.',['BOHOLMP','BOABBOT']),
  ('Anton Holm attend devant l\'hôpital : parle-lui quand Erdem te suit. Ce que tu fais à ce moment-là se voit sur la peinture. Laisse-lui un jour, puis demande : « Elle est sèche ? », et « Et maintenant, où est-ce qu\'on l\'accroche ? »',['BOERDEM']),
  ('**Au camp khan, l\'affrontement.** « [Accrocher la peau avec lui.] » Son vieux maître arrive avec trois Khans, et il veut qu\'on la retourne. Erdem sait lui répondre tout seul, sauf si tu l\'as protégé devant Holm. Sinon : du Discours, rendre la peau, ou se battre.',['BOERDEM'])],
  [('Il te suit','500 XP, karma +10 ; un tireur d\'élite, qui chasse une fois par jour'),('Le maître resserre la corde','900 XP, karma +10'),('La peau est accrochée','900 XP, karma +10, une armure khan')],
@@ -557,32 +557,32 @@ q('341','La peau d\'Erdem','Erdem, au camp khan (devient un compagnon)',[
 q('178','Le registre de Gizmo','Gil Moretti, sur la place de Dépôtville (devient un compagnon)',[
  ('Il signe tous les matins chez le shérif : « Vous signez quoi, le matin ? », puis « Pourquoi ne partez-vous pas ? »',['BOGILMO']),
  ('Va voir le shérif : « Gil Moretti signe votre registre tous les matins. » Une de ses affaires réglée suffit. Sinon, 400 $ de caution, du Discours, ou la page arrachée (Vol).',['BOSHERI']),
- ('Quand il te suit : « Vous regardiez ce palais comme si vous y aviez perdu quelque chose. » Puis, au collecteur, sous la Station : « [Chercher le mur avec lui.] » Le coffret est piégé : Pièges, Crochetage, ou 8 en Perception.',['BOGILMO']),
- ('Choisis quoi faire du registre : « On le brûle. », ou montre-le, avec Gil, à Rose Darkwater, au shérif ou à la maire.',['BOSHERI','BOHELEN']),
+ ('Quand il te suit : « Vous regardiez ce palais comme si vous y aviez perdu quelque chose. » Puis, au collecteur, sous la Station : « [Chercher le mur avec lui.] » Le coffret est piégé : Pièges, Crochetage, ou 8 en Perception.',['BOGILMO','lieu_pompe2_0']),
+ ('Choisis quoi faire du registre : « On le brûle. », ou montre-le, avec Gil, à Rose Darkwater, au shérif ou à la maire.',['BOSHERI','BOHELEN','BOROSED']),
  ('Un jour plus tard : « Vous ne dites plus rien, depuis le registre. », puis « Vous n\'avez pas tout lu à voix haute, ce jour-là. » Il restait un contrat.',['BOGILMO']),
- ('**Au Gué, l\'affrontement.** Vas-y avec lui. Kenji et fils attendent leur argent depuis quatre-vingts ans, et ils comptent faire le travail. Si Rose a payé, ou si le shérif a recopié le registre, dis-le-leur. Sinon : 4000 $, du Troc, du Discours, ou les armes. Demande d\'abord combien, et ce qui se passe après.',['BOGILMO'])],
+ ('**Au Gué, l\'affrontement.** Vas-y avec lui. Kenji et fils attendent leur argent depuis quatre-vingts ans, et ils comptent faire le travail. Si Rose a payé, ou si le shérif a recopié le registre, dis-le-leur. Sinon : 4000 $, du Troc, du Discours, ou les armes. Demande d\'abord combien, et ce qui se passe après.',['BOGILMO','lieu_gue2_0'])],
  [('Il te suit','un Magnum .44, et quelques dollars gagnés aux dés chaque jour'),('Rose paie','500 $, 500 XP, karma +5'),('Le shérif le recopie','600 XP, karma +10'),('La maire l\'achète','1000 $, 300 XP, karma -5'),('La maison Kenji s\'en va','900 à 1200 XP'),('La fin','900 XP, karma +10')],
  'Une romance est possible ensuite, si tu joues une femme.')
 q('345b','La couleur des yeux','Danvers, à la caserne de Dépôtville, une fois que tout est fini',[
  ('Il rend son armure samedi, et il lui reste une visite à faire : « Je vous y conduis. » Demande-lui d\'abord : « Qu\'est-ce que vous leur direz ? »',['BODANVE']),
  ('**La grotte, sous la Source.** Il manque des noms. La photo est encore dans le coffre de Temur : « [Prendre la photo, pour Danvers.] »',['BOCOFTE']),
- ('**A la Source, l\'affrontement.** Dis à Sarnaï : « J\'amène quelqu\'un. Il était là, le matin des sept. » Une mère s\'avance, avec son fusil.',['BOSARNA'])],
+ ('**A la Source, l\'affrontement.** Dis à Sarnaï : « J\'amène quelqu\'un. Il était là, le matin des sept. » Une mère s\'avance, avec son fusil.',['BOSARNA','lieu_source2_0'])],
  [('« [Donner la photo à Danvers.] »','1500 XP, karma +20, et il reste à la Source'),('Un seau, comme Temur, si Temur porte de l\'eau','1000 XP, karma +10'),('Discours','900 XP, karma +5'),('T\'écarter','600 XP')],
  'Seulement si Sarnaï et les siens sont toujours à la Source.')
 q('ezra','Toutes les munitions','Ezra Pell, dans le magasin de Rose Darkwater',[
- ('A son établi, il fabrique vingt-cinq sortes de munitions, de la bille de carabine à la cellule à microfusion. « Je prends par cinq boîtes. » pour aller plus vite.',['BOEZRAP'])],
+ ('A son établi, il fabrique vingt-cinq sortes de munitions, de la bille de carabine à la cellule à microfusion. « Je prends par cinq boîtes. » pour aller plus vite.',['BOEZRAP','BOROSED'])],
  [('Une boîte','la moitié plus cher que son prix normal')])
 
 page('eau-claire','Une autre eau','Le réservoir est perdu pour deux cents ans, et la ville tient sur les tonneaux des convois. Le filet d\'eau claire vient de quelque part.',2)
 q('253','La ligne du géomètre','Samuel Ott, au Bureau des eaux',[
  ('Dis à Ott : « De l\'eau claire. Elle sort de la roche, sous votre réservoir. » Il cherche où la même eau ressort ailleurs. Il lui faut **deux points**, dans l\'ordre que tu veux ; les étapes suivantes sont au choix.',['BOOTTSA']),
- ('**La carrière de Crane.** Le mur qui pleure est sous terre : « [Comparer avec le verre du collecteur.] » Crane te laisse passer pour 1000 $, ou 400 $ avec du Troc. Sinon, soulève les prisonniers avec Nell : un bâton de dynamite, la clé de la remise (elle est avec le registre de Crane), ou un discours.',['BOCRANE','BONELLH','BOREGCA','BOMURHU']),
+ ('**La carrière de Crane.** Le mur qui pleure est sous terre : « [Comparer avec le verre du collecteur.] » Crane te laisse passer pour 1000 $, ou 400 $ avec du Troc. Sinon, soulève les prisonniers avec Nell : un bâton de dynamite, la clé de la remise (elle est avec le registre de Crane), ou un discours.',['BOCRANE','BONELLH','BOREGCA','BOMURHU','lieu_carrie3_0']),
  ('**La Source.** Sarnaï ne te laisse descendre dans sa grotte qu\'avec une preuve contre Temur : la lettre trouvée sous la Station, la page du registre de Crane, ou « Regardez les mains d\'Orhan. » si tu l\'as épargné.',['BOSARNA']),
- ('L\'entrée est une bouche noire dans la falaise, à gauche de la mare. Au fond de la grotte, règle le compte de Temur (duel, combat, ou le convaincre de remonter devant les siens), puis compare l\'eau de la rivière. Son coffre contient un morceau de carte : à lui seul, il suffit.',['BOTEMUR','BOCOFTE','BOEAUGR']),
- ('**Le Gué.** Jonas Hask a le carnet d\'un géomètre mort. Reste défendre le convoi une nuit, répare sa roue : « [Refaire le moyeu.] », paie 700 $, ou vole-le.',['BOHASKJ']),
+ ('L\'entrée est une bouche noire dans la falaise, à gauche de la mare. Au fond de la grotte, règle le compte de Temur (duel, combat, ou le convaincre de remonter devant les siens), puis compare l\'eau de la rivière. Son coffre contient un morceau de carte : à lui seul, il suffit.',['BOTEMUR','BOCOFTE','BOEAUGR','lieu_source2_0']),
+ ('**Le Gué.** Jonas Hask a le carnet d\'un géomètre mort. Reste défendre le convoi une nuit, répare sa roue : « [Refaire le moyeu.] », paie 700 $, ou vole-le.',['BOHASKJ','lieu_gue2_0']),
  ('**L\'homme en bleu**, s\'il t\'a parlé de son voyage, compte aussi pour un point : « L\'homme en bleu vient d\'un endroit plein d\'eau. Il a marché deux jours, le soleil du matin sur l\'épaule gauche. »',['BOKELLE']),
  ('Reviens voir Ott : « [Lui montrer ce que tu as trouvé.] » Il trace la ligne, et un ravin apparaît sur ta carte.',['BOOTTSA']),
- ('Dans le ravin, gratte la mousse de la grille : « [Gratter la mousse.] », puis va le dire à la maire : « Ce n\'est pas une source. C\'est un abri. »',['BOGRILL','BOHELEN'])],
+ ('Dans le ravin, gratte la mousse de la grille : « [Gratter la mousse.] », puis va le dire à la maire : « Ce n\'est pas une source. C\'est un abri. »',['BOGRILL','BOHELEN','lieu_dehors_0'])],
  [('Deux points','1800 XP'),('La carte de Temur : « [Lui donner le morceau de carte de Temur.] »','1500 XP'),('La grille, puis la maire','3000 XP, karma +5'),
   ('Envoyer les soldats prendre la Source aux Khans','karma -90 ; trente personnes meurent, et cela ne suffit pas')],
  'Au Gué comme à la carrière, ceux que tu aides reviennent à la fin de l\'histoire.')
@@ -603,25 +603,25 @@ q('254','Ce qu\'il y a derrière la grille','Hélène Darkwater, la maire',[
 page('khans','La chasse aux Khans','Une fois l\'eau revenue, les derniers Khans se montrent. Trois camps, puis leur repaire. Chacun peut se régler sans combat, et Togoril en tient compte.',2)
 q('352','Trois casques','Walt Briggs, puis Ruth Maddox ou la maire',[
  ('Briggs te montre trois casques cloués au panneau. Va voir Maddox (ou la maire) : « On a cloué trois casques sur votre panneau. », puis « J\'irai jusqu\'au dernier. »',['BOBRIGG','BOMADDO']),
- ('**Le camp des os.** Bayan et six Khans. Si Sarnaï a posé les armes, dis-le-lui : « Les Khans de la Source ont posé leurs armes. » (puis Discours), ou décroche les plaques de sa ceinture (Vol). Ensuite, lis la **peau peinte** : c\'est la route du camp suivant.',['BOBAYAN','BOPISTE']),
- ('**Trois-Citernes.** Sept otages sont dans la grange. Ouvre d\'abord sa barre sans bruit (Crochetage), puis va voir Checheg : « La grange est vide. Va voir. » Si tu tires d\'abord, les otages meurent, sauf si tu cours très vite (8 en Agilité). La **clé du motel** est sous l\'assiette, sur sa table.',['BOGRANG','BOCHECH','BOCLESE']),
- ('**Le Dino Motel.** Dorj nourrit les bêtes. Achète-lui son sifflet (1500 $), ou vole-le : il changera le dernier combat. Descends dans la piscine affronter le griffemort rayé, seul : si tu gagnes, les autres te laissent passer. L\'entrée est le **trou au fond du grand bain**.',['BODORJG','trou_motel']),
+ ('**Le camp des os.** Bayan et six Khans. Si Sarnaï a posé les armes, dis-le-lui : « Les Khans de la Source ont posé leurs armes. » (puis Discours), ou décroche les plaques de sa ceinture (Vol). Ensuite, lis la **peau peinte** : c\'est la route du camp suivant.',['BOBAYAN','BOPISTE','lieu_campos2_0']),
+ ('**Trois-Citernes.** Sept otages sont dans la grange. Ouvre d\'abord sa barre sans bruit (Crochetage), puis va voir Checheg : « La grange est vide. Va voir. » Si tu tires d\'abord, les otages meurent, sauf si tu cours très vite (8 en Agilité). La **clé du motel** est sous l\'assiette, sur sa table.',['BOGRANG','BOCHECH','BOCLESE','lieu_hameau2_0']),
+ ('**Le Dino Motel.** Dorj nourrit les bêtes. Achète-lui son sifflet (1500 $), ou vole-le : il changera le dernier combat. Descends dans la piscine affronter le griffemort rayé, seul : si tu gagnes, les autres te laissent passer. L\'entrée est le **trou au fond du grand bain**.',['BODORJG','trou_motel','lieu_motel_0']),
  ('**Le repaire, niveau 1.** Odval garde le grillage. Montre le sifflet, soigne la main du garçon (Docteur), parle, ou passe en Discrétion. Attention aux fils tendus (Pièges).',['BOGUETK','fil_repaire']),
  ('**Le repaire, niveau 2.** La grille du fond demande l\'accord des trois capitaines, ou leur mort. **Bataar** : boire avec lui (8 en Endurance). **Narantsetseg** : « [Tirer dans la pièce.] » (130 % en Armes légères), ou Discours. **Kuchlug** : ses dés sont plombés (8 en Perception), ou gagne au Jeu.',['BOBATAR','BONARAN','BOKUCHL']),
  ('**Togoril** t\'attend en bas avec quatre griffemorts. « [Souffler deux coups longs dans le sifflet.] » les fait coucher, et il ne reste que lui et trois gardes.',['BOTOGOR']),
- ('Annonce-le à Maddox ou à la maire : « Togoril est mort. »',['BOMADDO'])],
+ ('Annonce-le à Maddox ou à la maire : « Togoril est mort. »',['BOMADDO','BOLIEUM'])],
  [('Chaque camp réglé sans combat','de 1500 à 2000 XP'),('Togoril','6000 XP, et son coffre : 6000 $'),('La récompense','6000 $, 4000 XP, karma +25')],
  'Les autres Khans du repaire regardent, sans s\'en mêler, tant que tu ne les attaques pas.')
 page('veilleur','Le Veilleur','Une quête à part, à Dépôtville, possible dès ton arrivée. C\'est là, et nulle part ailleurs, qu\'on trouve l\'armure des Rangers et leur fusil de sniper.',2)
-q('53','Un, le puits','Caleb Stroud, menuisier à Dépôtville',[
+q('53','Un, le puits','Caleb Stroud, menuisier à Dépôtville : l\'armure des Rangers de la RNC et le fusil de sniper',[
  ('Caleb a son atelier en face du Crash House : « Vous n\'auriez pas du travail pour moi ? » Fais-toi montrer les douilles, puis écoute la comptine jusqu\'au bout : elle sert quatre fois. « Je vais le chercher. Vivant ou mort. »',['BOCALEB']),
- ('Mets les huit douilles dans l\'ordre de leurs encoches : les lettres donnent **Saltfork**. Demande l\'endroit à **Ott** : « Je cherche un endroit sur vos cartes. Un nom de huit lettres. » Ne le demande pas à Wade Hollis : il te suivrait.',['BOOTTSA']),
- ('À Saltfork, il y a trois puits. Celui qui « ne boit plus » est **celui qui a un couvercle** ; un autre est piégé. Ouvre-le : 7 en Force, un pied-de-biche, ou Réparation. Lis la lettre en entier.',['BOPUITC']),
- ('Aux deux mines, répare le téléphone (Réparation ou Sciences) et sonne. Dans l\'autre galerie, écoute **derrière quel éboulis** ça sonne, et creuse là.',['BOTELEA']),
+ ('Mets les huit douilles dans l\'ordre de leurs encoches : les lettres donnent **Saltfork**. Demande l\'endroit à **Ott** : « Je cherche un endroit sur vos cartes. Un nom de huit lettres. » Ne le demande pas à Wade Hollis : il te suivrait.',['BOOTTSA','BOHOLLI']),
+ ('À Saltfork, il y a trois puits. Celui qui « ne boit plus » est **celui qui a un couvercle** ; un autre est piégé. Ouvre-le : 7 en Force, un pied-de-biche, ou Réparation. Lis la lettre en entier.',['BOPUITC','lieu_saltfr2_0']),
+ ('Aux deux mines, répare le téléphone (Réparation ou Sciences) et sonne. Dans l\'autre galerie, écoute **derrière quel éboulis** ça sonne, et creuse là.',['BOTELEA','lieu_freres2_0']),
  ('Trois lampes tiennent une corde. Décroche-les de la plus vieille à la plus neuve : **laiton, cuivre, grise**. La plus vieille est la plus brillante, parce qu\'on l\'a frottée longtemps. Ou défais le noeud (Pièges, très difficile).',['BOLAMPS']),
  ('Sur la table de Josiah : « [Prendre la page.] » Elle prouve qui a vendu les maisons. Le cahier donne le dernier endroit.',['BOCACHE']),
  ('Si Hollis t\'a suivi, la guilde attend dehors. Bats-toi, ou envoie-la ailleurs : un faux chemin (Discours), ou « [Refaire le dessin, avec la crête du mauvais côté.] [Sciences 90 %] ».',['BOCORSO']),
- ('À l\'entrée de la gorge, Eli demande « Combien ? » Finis la comptine : « Quatre, et je veille encore. »',['BOELIMA']),
+ ('À l\'entrée de la gorge, Eli demande « Combien ? » Finis la comptine : « Quatre, et je veille encore. »',['BOELIMA','lieu_gorge2_0']),
  ('Des griffemorts dorment au pied de la corde. Les caisses de vivres peuvent les éloigner (Discrétion ou Survie). Monte sur la crête.',['BONOURR','BONORAB']),
  ('Josiah est à son poste. Prends l\'armure et le fusil, lis son carnet jusqu\'à la dernière page, et rapporte la neuvième douille. Si la guilde arrive, une mèche est prête en bas.',['BOCARNE','BOMECHE']),
  ('Retourne voir Caleb, et choisis ce qu\'on fait de la vérité.',['BOCALEB'])],

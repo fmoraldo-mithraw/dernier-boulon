@@ -12,6 +12,12 @@ Two halves of a village on either side of a road: the Evens and the Odds. The Ze
 
 *The screen where you choose your destination on arrival. Some districts only show there after a first visit.*
 
+<table>
+<tr><td align="center"><img src="../images/lieu_visavis_0.jpg" width="430" alt="Loggerheads"><br><sub>Loggerheads</sub></td><td align="center"><img src="../images/lieu_zero_0.jpg" width="430" alt="The Zero"><br><sub>The Zero</sub></td></tr>
+</table>
+
+*The places, as you find them on arrival.*
+
 - [The anonymous letters](#the-anonymous-letters)
 - [Zoé and Zéphyrin's breakup](#zoé-and-zéphyrins-breakup)
 - [Malor's two prisoners](#malors-two-prisoners)
@@ -60,7 +66,7 @@ Two halves of a village on either side of a road: the Evens and the Odds. The Ze
 <table>
 <tr><td width="250" valign="top"><img src="../images/BOZOE.jpg" width="230" alt="Zoé, an Even"><br><sub>Zoé, an Even</sub><br></td><td valign="top"><b>1.</b> “I can stop by Hortense's and Achille's, if you like.”</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BOHORTE.jpg" width="230" alt="Hortense, the Even side"><br><sub>Hortense, the Even side</sub><br></td><td valign="top"><b>2.</b> Hortense pays $150: “Zoé is leaving her Odd, and she needs money.”</td></tr>
-<tr><td width="250" valign="top"><img src="../images/BOACHIL.jpg" width="230" alt="Achille, the Odd side"><br><sub>Achille, the Odd side</sub><br></td><td valign="top"><b>3.</b> So does Achille: “Zéphyrin is leaving his Even, and he needs money.”</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOACHIL.jpg" width="230" alt="Achille, the Odd side"><br><sub>Achille, the Odd side</sub><br><img src="../images/BOZEPH.jpg" width="230" alt="Zéphyrin, an Odd"><br><sub>Zéphyrin, an Odd</sub><br></td><td valign="top"><b>3.</b> So does Achille: “Zéphyrin is leaving his Even, and he needs money.”</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BOZOE.jpg" width="230" alt="Zoé, an Even"><br><sub>Zoé, an Even</sub><br></td><td valign="top"><b>4.</b> Go back to Zoé.</td></tr>
 </table>
 

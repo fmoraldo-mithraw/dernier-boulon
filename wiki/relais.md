@@ -8,6 +8,12 @@
 
 Loin au sud-est. Onésime, au Tribut, l'indique.
 
+<table>
+<tr><td align="center"><img src="images/lieu_relais_0.jpg" width="430" alt="Le Relais"><br><sub>Le Relais</sub></td></tr>
+</table>
+
+*Les lieux, tels qu'on les découvre en arrivant.*
+
 - [Les caravanes bloquées](#les-caravanes-bloquées)
 - [La chute du bunker](#la-chute-du-bunker)
 - [La troisième colonne](#la-troisième-colonne)

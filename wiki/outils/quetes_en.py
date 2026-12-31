@@ -433,7 +433,7 @@ q('372','Blandine\'s Doctor','Blandine (becomes a companion)',[
  'She is waiting for the Doctor, with her shoes on.',
  'You need **more than 120% in Doctor or Science**. Examine her, or answer her questions.'],[('She recognizes you','600 XP, karma +5'),('She leaves with you','380 XP')],'She is good at science and energy weapons, and carries a plasma pistol.')
 q('docteur','Six questions','A man in a bow tie',[
- 'Walk right past the blue box in Church-City, then travel, with at least 750 karma. This is a **special encounter on the world map**: one roll for each day on the road, and the more Luck you have, the more likely you are to meet him. If you leave without answering, you\'ll run into him some other day. He\'s hungry, and he\'s picky: “I\'ve also got breaded gecko. In fingers.”, then “Ask the first question.”',
+ 'Go to Church-City, wait a week, then travel: this is a **special encounter on the world map**, and it comes to you by itself. It only happens once, but the spot stays marked on your map, as the Crossroads, until you accept. He\'s hungry, and he\'s picky: “I\'ve also got breaded gecko. In fingers.”, then “Ask the first question.”',
  '**The Columns, at night.** Take the key from the altar and bring it back. The angels move as soon as you turn your back: face them, walk backward, or stand so that two of them look at each other. In daytime nothing happens.',
  '**The Swing.** Five questions. Tell the truth, even when it\'s ugly. If he closes his notebook, come back the next day.',
  '**The Weather Station.** Somebody is there, and you forget it the moment you turn around. Read your own notes, take the tape recorder from the locker and make it talk: “I want you to leave.” Then play the tape at the console, and “[Turn around.]”',
@@ -615,7 +615,7 @@ q('352','Three helmets','Walt Briggs, then Ruth Maddox or the mayor',[
  [('Each camp settled without a fight','1500 to 2000 XP'),('Togoril','6000 XP, and his chest: $6000'),('The reward','$6000, 4000 XP, karma +25')],
  'The other Khans in the lair watch and stay out of it, as long as you don\'t attack them.')
 page('veilleur','The Watchman','A quest of its own, in Junktown, open as soon as you arrive. This is the only place to find the Ranger armor and their sniper rifle.',2)
-q('53','One for the well','Caleb Stroud, a carpenter in Junktown',[
+q('53','One for the well','Caleb Stroud, a carpenter in Junktown: the NCR Ranger armor and the sniper rifle',[
  'Caleb has his workshop across from the Crash House: “You wouldn\'t have any work for me?” Have him show you the shell cases, then listen to the rhyme to the end: you\'ll need it four times. “I\'ll look for him. Alive or dead.”',
  'Put the eight cases in the order of their notches: the letters spell **Saltfork**. Ask **Ott** for the place: “I\'m looking for a place on your maps. A name with eight letters.” Don\'t ask Wade Hollis: he would follow you.',
  'In Saltfork there are three wells. The one that “drinks no more” is **the one with a lid on it**; another is booby-trapped. Open it with 7 Strength, a crowbar, or Repair. Read the whole letter.',

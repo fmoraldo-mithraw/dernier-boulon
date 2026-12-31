@@ -8,6 +8,12 @@
 
 The Contingencies, raiders under contract, hold the road and hand out receipts. The Vault console, or a meeting along the way, reveals the place.
 
+<table>
+<tr><td align="center"><img src="../images/lieu_peage_0.jpg" width="430" alt="The Tollhouse"><br><sub>The Tollhouse</sub></td></tr>
+</table>
+
+*The places, as you find them on arrival.*
+
 - [Three months' pay](#three-months-pay)
 - [Colin's first holdup](#colins-first-holdup)
 - [The man on the post](#the-man-on-the-post)

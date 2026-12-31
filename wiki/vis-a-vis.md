@@ -12,6 +12,12 @@ Deux moitiés de village de chaque côté d'une route : les Pairs et les Impairs
 
 *L'écran où l'on choisit sa destination, en arrivant. Certains quartiers n'y apparaissent qu'après une première visite.*
 
+<table>
+<tr><td align="center"><img src="images/lieu_visavis_0.jpg" width="430" alt="Vis-à-Vis"><br><sub>Vis-à-Vis</sub></td><td align="center"><img src="images/lieu_zero_0.jpg" width="430" alt="Le Zéro"><br><sub>Le Zéro</sub></td></tr>
+</table>
+
+*Les lieux, tels qu'on les découvre en arrivant.*
+
 - [Les lettres anonymes](#les-lettres-anonymes)
 - [La séparation de Zoé et Zéphyrin](#la-séparation-de-zoé-et-zéphyrin)
 - [Les deux prisonniers de Malor](#les-deux-prisonniers-de-malor)
@@ -60,7 +66,7 @@ Deux moitiés de village de chaque côté d'une route : les Pairs et les Impairs
 <table>
 <tr><td width="250" valign="top"><img src="images/BOZOE.jpg" width="230" alt="Zoé, une Paire"><br><sub>Zoé, une Paire</sub><br></td><td valign="top"><b>1.</b> « Je peux passer chez Hortense et chez Achille, si vous voulez. »</td></tr>
 <tr><td width="250" valign="top"><img src="images/BOHORTE.jpg" width="230" alt="Hortense, côté pair"><br><sub>Hortense, côté pair</sub><br></td><td valign="top"><b>2.</b> Hortense paie 150 $ : « Zoé quitte son Impair, et elle a besoin d'argent. »</td></tr>
-<tr><td width="250" valign="top"><img src="images/BOACHIL.jpg" width="230" alt="Achille, côté impair"><br><sub>Achille, côté impair</sub><br></td><td valign="top"><b>3.</b> Achille aussi : « Zéphyrin quitte sa Paire, et il a besoin d'argent. »</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOACHIL.jpg" width="230" alt="Achille, côté impair"><br><sub>Achille, côté impair</sub><br><img src="images/BOZEPH.jpg" width="230" alt="Zéphyrin, un Impair"><br><sub>Zéphyrin, un Impair</sub><br></td><td valign="top"><b>3.</b> Achille aussi : « Zéphyrin quitte sa Paire, et il a besoin d'argent. »</td></tr>
 <tr><td width="250" valign="top"><img src="images/BOZOE.jpg" width="230" alt="Zoé, une Paire"><br><sub>Zoé, une Paire</sub><br></td><td valign="top"><b>4.</b> Retourne voir Zoé.</td></tr>
 </table>
 

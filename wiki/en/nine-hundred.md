@@ -8,6 +8,12 @@
 
 The town of the ghouls. Basile's petition points to it, among other things.
 
+<table>
+<tr><td align="center"><img src="../images/lieu_neufcent_0.jpg" width="430" alt="Nine Hundred"><br><sub>Nine Hundred</sub></td></tr>
+</table>
+
+*The places, as you find them on arrival.*
+
 - [The petition](#the-petition)
 - [Who fixes the pump?](#who-fixes-the-pump)
 - [The lady in the green hat](#the-lady-in-the-green-hat)

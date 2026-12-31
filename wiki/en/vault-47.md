@@ -8,6 +8,13 @@
 
 You get in through the hatch, at the far end of the Last Bolt tunnels. The first quest explains the badge and the elevator.
 
+<table>
+<tr><td align="center"><img src="../images/lieu_abri47_0.jpg" width="430" alt="The Vault, level 1"><br><sub>The Vault, level 1</sub></td><td align="center"><img src="../images/lieu_abri47_1.jpg" width="430" alt="The Vault, level 2"><br><sub>The Vault, level 2</sub></td></tr>
+<tr><td align="center"><img src="../images/lieu_abri47_2.jpg" width="430" alt="The Vault, level 3"><br><sub>The Vault, level 3</sub></td></tr>
+</table>
+
+*The places, as you find them on arrival.*
+
 - [The Good Neighbor Program](#the-good-neighbor-program)
 - [Doctor Corbin's vial](#doctor-corbins-vial)
 - [Vasseur's file](#vasseurs-file)

@@ -8,6 +8,12 @@
 
 A traveling fair that kills for laughs. You only find it by putting together the four pieces of its poster.
 
+<table>
+<tr><td align="center"><img src="../images/lieu_kermes2_0.jpg" width="430" alt="The Funfair"><br><sub>The Funfair</sub></td></tr>
+</table>
+
+*The places, as you find them on arrival.*
+
 - [The four quarters of the poster](#the-four-quarters-of-the-poster)
 - [The Ringmaster's list](#the-ringmasters-list)
 

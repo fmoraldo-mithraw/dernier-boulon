@@ -8,6 +8,12 @@
 
 Far to the southeast. Onésime, in Tribute, tells you where.
 
+<table>
+<tr><td align="center"><img src="../images/lieu_relais_0.jpg" width="430" alt="The Relay"><br><sub>The Relay</sub></td></tr>
+</table>
+
+*The places, as you find them on arrival.*
+
 - [The caravans held up](#the-caravans-held-up)
 - [The fall of the bunker](#the-fall-of-the-bunker)
 - [The third column](#the-third-column)

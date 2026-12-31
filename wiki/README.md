@@ -240,7 +240,7 @@ Au sud, entre l'Abri 13 et l'Abri 15, dans la RNC. Pour un personnage de niveau 
 
 | Quête | Qui la donne |
 |---|---|
-| [Un, le puits](veilleur.md#un-le-puits) | Caleb Stroud, menuisier à Dépôtville |
+| [Un, le puits](veilleur.md#un-le-puits) | Caleb Stroud, menuisier à Dépôtville : l'armure des Rangers de la RNC et le fusil de sniper |
 
 ---
 

@@ -12,6 +12,13 @@ Tribute is the village on the surface. The bunker is underneath. The armored pat
 
 *The screen where you choose your destination on arrival. Some districts only show there after a first visit.*
 
+<table>
+<tr><td align="center"><img src="../images/lieu_bunker_0.jpg" width="430" alt="Tribute, and the way into the bunker"><br><sub>Tribute, and the way into the bunker</sub></td><td align="center"><img src="../images/lieu_bunker_1.jpg" width="430" alt="The bunker, first level down"><br><sub>The bunker, first level down</sub></td></tr>
+<tr><td align="center"><img src="../images/lieu_bunker_2.jpg" width="430" alt="The bunker, second level down"><br><sub>The bunker, second level down</sub></td></tr>
+</table>
+
+*The places, as you find them on arrival.*
+
 - [Getting into the bunker](#getting-into-the-bunker)
 - [The Brotherhood is looking for a Vault](#the-brotherhood-is-looking-for-a-vault)
 - [The Doors and the Windows](#the-doors-and-the-windows)

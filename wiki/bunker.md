@@ -12,6 +12,13 @@ Le Tribut est le village en surface. Le bunker est en dessous. La patrouille en 
 
 *L'écran où l'on choisit sa destination, en arrivant. Certains quartiers n'y apparaissent qu'après une première visite.*
 
+<table>
+<tr><td align="center"><img src="images/lieu_bunker_0.jpg" width="430" alt="Le Tribut, et l&#x27;entrée du bunker"><br><sub>Le Tribut, et l&#x27;entrée du bunker</sub></td><td align="center"><img src="images/lieu_bunker_1.jpg" width="430" alt="Le bunker, premier sous-sol"><br><sub>Le bunker, premier sous-sol</sub></td></tr>
+<tr><td align="center"><img src="images/lieu_bunker_2.jpg" width="430" alt="Le bunker, deuxième sous-sol"><br><sub>Le bunker, deuxième sous-sol</sub></td></tr>
+</table>
+
+*Les lieux, tels qu'on les découvre en arrivant.*
+
 - [Entrer dans le bunker](#entrer-dans-le-bunker)
 - [La Confrérie cherche un abri](#la-confrérie-cherche-un-abri)
 - [Les Portes et les Fenêtres](#les-portes-et-les-fenêtres)

@@ -4,7 +4,7 @@ Controle : images presentes, reponses citees mot pour mot dans chaque langue, le
 python3 wiki/outils/wiki.py [--seul fichier.html]"""
 import os,re,glob,html,sys
 I=os.path.dirname(os.path.abspath(__file__)); W=os.path.dirname(I); R=os.path.dirname(W); sys.path.insert(0,I)
-import site_abri as site, carte, reputation, plans_ville
+import site_abri as site, carte, reputation, plans_ville, lieux
 lire=lambda p:open(p,encoding='utf-8').read()
 exec(lire(I+'/quetes.py')); exec(lire(I+'/quetes_en.py'))
 pb=[]
@@ -38,6 +38,7 @@ s=lire(R+'/src/Make.cs'); i=s.index('var qs=new[]{'); tr={norme(l[0]):l[1] for l
 pip={{'Q.Rats':'680','Q.Leo':'681','Q.Gen':'682','Q.Vol':'683'}.get(g,g)+('b' if n=='20' else ''):(t.replace('\\"','"').split('¦') if '¦' in t else [t,tr.get(norme(t),'')]) for g,n,t in re.findall(r'\((?:area|depot)(?:\+\d+)?,([\w.]+),(\d+),"((?:[^"\\]|\\.)*)"\)',s[i:s.index('};',i)])}
 for L in (FR,EN):
     r=L['rang']; L['pip']={k:v[r] for k,v in pip.items()}; L['noms']={**{l[0][2:].strip():l[1+r].strip() for l in lignes if l[0].startswith('@ ') and len(l)>2},**L['noms']}; L['tout']=norme('\n'.join(l[r] for l in lignes if len(l)>r)+code)
+for L in (FR,EN): L['noms'].update({lieux.image(z):z[5+L['rang']] for l in lieux.LIEUX.values() for z in l})
 nom=lambda L,i:L['noms'].get(i,i)
 def nom_sur(L,i,ou):
     if i not in L['noms']: pb.append(ou+' : pas de nom '+L['l']+' pour '+i)
@@ -60,6 +61,8 @@ for L in (FR,EN):
         o=['![%s](%s%sbandeau_%s.png)'%(p['titre'],L['img'],L['prefixe'],p['cle']),'','# '+p['titre'],'','['+L['accueil']+'](README.md) · '+L['autre']%(vers%autre['fichier'][p['cle']]),'','<!-- Page fabriquee par wiki/outils/wiki.py : modifier wiki/outils/quetes.py ou quetes_en.py -->','',p['intro'],'']
         if p['cle'] in plans_ville.PLANS:
             Z=plans_ville.PLANS[p['cle']]; o+=['<table><tr>'+''.join('<td align="center"><img src="%s%s.jpg" width="340" alt="%s"><br><sub>%s</sub></td>'%(L['img'],plans_ville.image(c,L['rang']),html.escape(t[L['rang']]),html.escape(t[L['rang']])) for c,_,t in Z)+'</tr></table>','','*'+plans_ville.NOTE[L['rang']]+'*','']; pb+=['plan absent '+c for c,_,_ in Z if not os.path.exists(W+'/images/'+plans_ville.image(c,L['rang'])+'.jpg')]
+        if p['cle'] in lieux.LIEUX:
+            Z=lieux.LIEUX[p['cle']]; K=2; o+=['<table>']+['<tr>'+''.join('<td align="center"><img src="%s%s.jpg" width="430" alt="%s"><br><sub>%s</sub></td>'%(L['img'],lieux.image(z),html.escape(z[5+L['rang']]),html.escape(z[5+L['rang']])) for z in Z[i:i+K])+'</tr>' for i in range(0,len(Z),K)]+['</table>','','*'+lieux.NOTE[L['rang']]+'*','']; pb+=['vue absente '+lieux.image(z) for z in Z if not os.path.exists(W+'/images/'+lieux.image(z)+'.jpg')]
         for x in p['q']: o.append('- [%s](#%s)'%(x['titre'],ancre(x['titre'])))
         for x in p['q']:
             ou=L['l']+'/'+p['cle']+'/'+x['titre']
