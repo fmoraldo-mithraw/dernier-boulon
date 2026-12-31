@@ -1,8 +1,8 @@
 #!/bin/bash
 # La rencontre du Docteur dans le VRAI moteur (fallout2.exe et sfall, sous Wine, copie du jeu dans ~/boulon-banc/linux_vrai), que le banc ne sait pas jouer. Deux minutes ; captures dans $1/a0.png a a8.png.
-#   bash test/vrai_moteur.sh DOSSIER [karma]      karma 2000 : on le rencontre ; 300 : jamais
-# Un petit script global (gl_essai) charge la partie, regle le karma, ouvre la carte du monde et retente le tirage a chaque instant.
-O=$(realpath -m "$1"); K=${2:-2000}; B=$HOME/boulon-banc; J="$B/linux_vrai/home/.local/share/Steam/steamapps/common/Fallout 2"; mkdir -p "$O"; W=$(mktemp -d); cd $W; cp $B/sfsrc/sfall/artifacts/scripting/headers/*.h .
+#   bash test/vrai_moteur.sh DOSSIER [jours]      jours depuis la premiere visite de Church-City : 7, on le rencontre ; 6, jamais (le karma ne compte plus)
+# Un petit script global (gl_essai) charge la partie, regle le jour de la visite, ouvre la carte du monde et retente le tirage a chaque instant.
+O=$(realpath -m "$1"); K=${2:-7}; B=$HOME/boulon-banc; J="$B/linux_vrai/home/.local/share/Steam/steamapps/common/Fallout 2"; mkdir -p "$O"; W=$(mktemp -d); cd $W; cp $B/sfsrc/sfall/artifacts/scripting/headers/*.h .
 cat > gl_essai.ssl <<S
 #include "sfall.h"
 procedure start;
@@ -19,8 +19,8 @@ procedure start begin
       return;
    end
    if (t == 6) then begin
-      set_global_var(0, $K);
-      set_sfall_global("bocabvue", 1);
+      set_global_var(0, -100);
+      set_sfall_global("boegljou", (game_time / 864000) + 1 - $K);
       set_sfall_global("bodocque", 0);
       world_map;
    end

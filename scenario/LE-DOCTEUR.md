@@ -1,11 +1,11 @@
 # Le Docteur : six épreuves et une clé (quête annexe)
 
-Demande de Fabien (29 décembre 2026) : pouvoir se servir de la cabine bleue de Church-City pour aller où l'on veut sur la carte du monde, sans trajet. Après l'avoir vue, avec un karma très positif et selon la chance, on tombe sur le Docteur (dessin d'après celui de Matt Smith), qui fait passer des épreuves dans son esprit. Six épreuves, dans l'ordre ; chaque réussite montre un nouveau point sur la carte. A la fin, il donne la clé et un tournevis sonique.
+Demande de Fabien (29 décembre 2026) : pouvoir se servir de la cabine bleue de Church-City pour aller où l'on veut sur la carte du monde, sans trajet. Sept jours après la première visite de Church-City (31 décembre ; avant : cabine vue, karma très positif et chance), on tombe sur le Docteur (dessin d'après celui de Matt Smith), qui fait passer des épreuves dans son esprit. Six épreuves, dans l'ordre ; chaque réussite montre un nouveau point sur la carte. A la fin, il donne la clé et un tournevis sonique.
 
 **En une phrase :** un homme en noeud papillon cherche à qui confier sa cabine, et ce qu'il éprouve, ce n'est ni la force ni l'adresse, c'est ce qu'on fait quand personne ne regarde.
 
 ## Le rencontrer
-- Avoir vu la cabine de près (moins de quatorze cases), karma d'au moins 750. **Rencontre spéciale de la carte du monde** (demande de Fabien, 30 décembre) : un tirage par jour de route, Chance x 4 %. Deux pistes se croisent, un poteau porte cinq flèches qui disent toutes « ICI », et il demande son chemin à une brahmine. S'il n'a pas eu sa réponse, on le recroise un autre jour. A l'église, il ne vient qu'à la fin, donner la clé.
+- Sept jours depuis la première visite de Church-City, et rien d'autre. **Rencontre spéciale de la carte du monde** (demande de Fabien, 30 décembre) : certaine, dès le premier trajet après ce délai. Deux pistes se croisent, un poteau porte cinq flèches qui disent toutes « ICI », et il demande son chemin à une brahmine. S'il n'a pas eu sa réponse, on le recroise un autre jour. A l'église, il ne vient qu'à la fin, donner la clé.
 - Il a faim. Il recrache tout ce qu'on lui tend. Ce qu'il lui faut, ce sont des bâtonnets de poisson et de la crème anglaise ; du gecko séché trempé dans du lait de brahmine fera l'affaire.
 - Il ne dit jamais son nom. Personne ne le lui demande deux fois.
 
