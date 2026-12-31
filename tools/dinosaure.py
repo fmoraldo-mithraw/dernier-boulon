@@ -52,7 +52,7 @@ def parts(p):
     for s in (1,-1):
         for k in (-1,0,1): t=np.minimum(t,cone(p,(1.98+(k==0)*.16,s*1.5+k*.42,.20),(2.24+(k==0)*.16,s*1.5+k*.44,.05),.13,.02)); t=np.minimum(t,cone(p,(2.55,s*.92+k*.10,5.12),(2.78,s*.88+k*.12,4.95),.08,.02))
     out.append(t); out.append(np.minimum(egg(p,(1.98,.62,9.12),(.30,.20,.27)),egg(p,(1.98,-.62,9.12),(.30,.20,.27)))); out.append(np.minimum(egg(p,(2.17,.72,9.10),(.14,.13,.16)),egg(p,(2.17,-.72,9.10),(.14,.13,.16))))
-    out.append(cone(p,(2.75,.92,3.7),(2.75,.92,7.1),.27,.27)); out.append(np.minimum(cone(p,(2.98,.98,4.1),(2.98,.98,6.2),.10,.10),egg(p,(2.80,.92,3.72),(.36,.36,.36)))); return np.stack(out)
+    out.append(cone(p,(2.75,.92,3.7),(2.75,.92,7.1),.33,.33)); out.append(egg(p,(2.78,.92,3.66),(.46,.46,.46))); return np.stack(out)
 def dinosaur(pal,scale=35.,yaw=-38.,sup=2):
     """Camera du jeu : on regarde de trente degres au-dessus. La lumiere vient d'en haut a gauche."""
     el=np.radians(30); ya=np.radians(yaw); W,H=470,440; ax,ay=225,388; n=sup; X,Y=np.meshgrid((np.arange(W*n)+.5)/n-ax,(np.arange(H*n)+.5)/n-ay)
@@ -73,6 +73,9 @@ def dinosaur(pal,scale=35.,yaw=-38.,sup=2):
     x,y,z=p.T; body=np.array([[92,128,62],[92,26,24],[222,212,176],[228,222,200],[20,18,16],[214,206,182],[188,44,34]],float)[kind]; sk=kind==0
     belly=sk&(((x-(z-3)*.28>.62)&(np.abs(y)<.98+.1*np.sin(z*3))&(z>1.9)&(z<8.1))|((z<8.12)&(x>1.5)&(z>7.3)&(np.abs(y)<.6))); body[belly]=[196,176,96]; line=belly&(np.sin(z*9.5)>.86); body[line]*=.80
     stripe=sk&~belly&(np.sin(x*2.1+z*1.25+noise(x,y,z,1.4)*1.6)>.70)&((x<.9)|(z>8.9)); body[stripe]=[62,92,46]
+    # le thermometre se lit de face, d'ou qu'on regarde (Fabien : « c'est quoi le truc blanc que tient le dino ? ») : la colonne rouge, jusqu'a un ete tres chaud, et des graduations, dont quelques-unes sont parties
+    th=kind==5; u=((p-np.array([2.75,.92,0]))@(right@M.T))/.33; col_=th&(np.abs(u+.22)<.24)&(z<6.05); fond=th&(np.abs(u+.22)<.36)&~col_; body[fond]=[150,144,126]; body[col_]=[204,34,26]
+    g5=(z-3.9)/.215; n5=np.round(g5); trait=th&(np.abs(g5-n5)<.17)&(n5>=1)&(n5<=14)&(u>np.where(n5%5==0,.18,.42))&(u<.92)&(((n5*37)%11)!=4); body[trait]=[34,28,24]
     n1=noise(x,y,z,.55,1); n2=noise(x,y,z,.16,2); n3=noise(x,y,z,1.6,3); chip=sk&(n1*.62+n2*.38>.655)&(n3>.34); edge=sk&~chip&(n1*.62+n2*.38>.625)&(n3>.34); body[chip]=[148,142,130]; body[edge]*=.66
     run=sk&(noise(x,y,z*.12,.17,5)>.80)&(z<8.4); body[run]=body[run]*.66+np.array([74,48,28])*.34; grime=np.clip(1-(z/2.6),0,1)*.5*n3; body=body*(1-grime[:,None])+np.array([112,88,60])*grime[:,None]
     dif=np.clip(g@light,0,1)*sh; sky=.5+.5*g[:,2]; l=(.24+.17*sky)*(.42+.58*ao)+.72*dif; col=body*l[:,None]*.96+(n2[:,None]-.5)*16

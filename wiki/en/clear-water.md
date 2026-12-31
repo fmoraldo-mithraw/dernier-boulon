@@ -58,9 +58,9 @@ The reservoir is lost for two hundred years, and the town is living off the conv
 
 | How to finish | What you get |
 |---|---|
-| <b>The Republic</b>: “You are. The Vault belongs to the Republic.” | 2500 XP, $2000; the water runs, and it has to be paid for |
-| <b>A free Vault</b>: “They are. They're citizens of nowhere. They have a treaty to offer you.” The residents have to know, and you need a good reason (Sarnai, the airlock shown to Maddox, the Spring spared, the same water found at the quarry and in the cave, or Speech, very hard) | 5000 XP, $1000, karma +40 |
-| <b>Silence</b>: “Nobody. The water's already running. Leave that door shut.”, then “No. Drink.” to the mayor | 2500 XP, karma -50 |
+| <b>The Republic</b>: “The Republic's. It's yours.” | 2500 XP, $2000; the water runs, and it has to be paid for |
+| <b>A free Vault</b>: “It belongs to the people who live in it. They've written down their terms, and asked me to bring them to you.” (Ada's sheet, at the pumps: “And if somebody wants to come in?”), or, without the sheet, “It belongs to the people who live in it. I'm proposing a treaty: they give the town their water, and the Republic stays outside.” The residents have to know, and you need a good reason (Sarnai, the airlock shown to Maddox, the Spring spared, the same water found at the quarry and in the cave, or Speech, very hard) | 5000 XP, $1000, karma +40 |
+| <b>Silence</b>: “Nobody's. The water's already running. Leave that rock where it is.”, then “No. Drink.” to the mayor | 2500 XP, karma -50 |
 | <b>The door blows</b>: “I won't stop you.”, then “I don't live anywhere. Light it.” | 1500 XP, karma -100; the town has no more water |
 
 **Reputation**
@@ -77,7 +77,7 @@ The reservoir is lost for two hundred years, and the town is living off the conv
 | Nathan Oakes, Overseer of Vault 48 : Then as of today, you work for me. We&#x27;ll start with a pipe, down to Junktown. | Junktown +10 |
 | Nathan Oakes, Overseer of Vault 48 : There&#x27;s a town dying of thirst farther down. Give it some water. | Junktown +10 |
 | Jochi, who took the powder : I don&#x27;t live anywhere. Light it. | Vault 48 -100, Junktown -60 |
-| Ruth Maddox, outside the Vault : You are. The Vault belongs to the Republic. | Vault 48 -60, Junktown -10, The Spring -10 |
+| Ruth Maddox, outside the Vault : The Republic&#x27;s. It&#x27;s yours. | Vault 48 -60, Junktown -10, The Spring -10 |
 | Ruth Maddox, outside the Vault : It&#x27;d be the first sentence nobody replaces. | Vault 48 +30, Junktown +20, The Spring +10 |
 | Ruth Maddox, outside the Vault : Sarnai&#x27;s already signed it. | Vault 48 +30, Junktown +20, The Spring +10 |
 | Ruth Maddox, outside the Vault : Tell the capital it was foggy. | Vault 48 +30, Junktown +20, The Spring +10 |

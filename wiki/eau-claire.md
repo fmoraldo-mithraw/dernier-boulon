@@ -58,10 +58,10 @@ Le réservoir est perdu pour deux cents ans, et la ville tient sur les tonneaux 
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
-| <b>La République</b> : « Vous. L'abri est à la République. » | 2500 XP, 2000 $ ; l'eau coule, et elle se paie |
-| <b>Un abri libre</b> : « Eux. Ce sont des citoyens de nulle part. Ils ont un traité à vous proposer. » Il faut que les habitants sachent, et une bonne raison (Sarnaï, le sas montré à Maddox, la Source épargnée, la même eau relevée à la carrière et dans la grotte, ou Discours, très difficile) | 5000 XP, 1000 $, karma +40 |
-| <b>Le silence</b> : « Personne. L'eau coule déjà. Laissez cette porte fermée. », puis « Non. Buvez. » à la maire | 2500 XP, karma -50 |
-| <b>La porte saute</b> : « Je vous laisse faire. », puis « Je n'habite nulle part. Allumez. » | 1500 XP, karma -100 ; la ville n'a plus d'eau |
+| <b>La République</b> : « A la République. Il est à vous. » | 2500 XP, 2000 $ ; l'eau coule, et elle se paie |
+| <b>Un abri libre</b> : « A ceux qui l'habitent. Ils ont écrit leurs conditions, et ils m'ont demandé de vous les apporter. » (la feuille d'Ada, aux pompes : « Et si quelqu'un veut entrer chez vous ? »), ou, sans la feuille, « A ceux qui l'habitent. Je vous propose un traité : ils donnent leur eau à la ville, et la République reste dehors. » Il faut que les habitants sachent, et une bonne raison (Sarnaï, le sas montré à Maddox, la Source épargnée, la même eau relevée à la carrière et dans la grotte, ou Discours, très difficile) | 5000 XP, 1000 $, karma +40 |
+| <b>Le silence</b> : « A personne. L'eau coule déjà. Laissez cette roche où elle est. », puis « Non. Buvez. » à la maire | 2500 XP, karma -50 |
+| <b>La porte saute</b> : « Faites-la sauter. Je ne vous en empêcherai pas. », puis « Je n'habite nulle part. Allumez. » | 1500 XP, karma -100 ; la ville n'a plus d'eau |
 
 **Réputation**
 
@@ -77,7 +77,7 @@ Le réservoir est perdu pour deux cents ans, et la ville tient sur les tonneaux 
 | Nathan Oakes, Dirigeant de l'Abri 48 : Alors, à partir d&#x27;aujourd&#x27;hui, vous travaillez pour moi. On commence par un tuyau, jusqu&#x27;à Dépôtville. | Dépôtville +10 |
 | Nathan Oakes, Dirigeant de l'Abri 48 : Il y a une ville qui meurt de soif, plus bas. Donnez-lui de l&#x27;eau. | Dépôtville +10 |
 | Jochi, qui a pris la poudre : Je n&#x27;habite nulle part. Allumez. | L'Abri 48 -100, Dépôtville -60 |
-| Ruth Maddox, devant l'abri : Vous. L&#x27;abri est à la République. | L'Abri 48 -60, Dépôtville -10, La Source -10 |
+| Ruth Maddox, devant l'abri : A la République. Il est à vous. | L'Abri 48 -60, Dépôtville -10, La Source -10 |
 | Ruth Maddox, devant l'abri : Ce serait la première phrase que personne ne remplace. | L'Abri 48 +30, Dépôtville +20, La Source +10 |
 | Ruth Maddox, devant l'abri : Sarnaï l&#x27;a déjà signé. | L'Abri 48 +30, Dépôtville +20, La Source +10 |
 | Ruth Maddox, devant l'abri : Dites à la capitale qu&#x27;il y avait du brouillard. | L'Abri 48 +30, Dépôtville +20, La Source +10 |

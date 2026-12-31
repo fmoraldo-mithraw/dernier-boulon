@@ -23,7 +23,12 @@ static partial class Drawn{
    for(int y=0;y<h;y++) for(int x=0;x<w;x++){ int c=src[at+y*w+x]; if(c==0||!face[y*w+x]) continue; // sunk into the steel: the far lip catches the light, the near one is in its own shadow
     double lit=Math.Max(0,Z(x,y)-Z(x+1,y+1)),dark=Math.Max(0,Z(x,y)-Z(x-1,y-1)),k=lit*82-dark*46-Z(x,y)*7; if(Math.Abs(k)<4) continue; d[at+y*w+x]=Near(r[c]+k,g[c]+k,b[c]+k*.92); }
    p=at+w*h; }
-  if(of48) Slot(Door48,"vats8",d); else Slot(Door,"vats6",d); }
+  if(of48){ Slot(Door48,"vats8",d); Unearthed=Dug(d); } else Slot(Door,"vats6",d); }
+
+ /// The great door of Vault 48 seen from the ravine, once the powder has brought the rock down in front of it: a yard open, in a ragged hole in the cliff. Made from the painted door, so never in git.
+ public static byte[] Unearthed; static byte[] Dug(byte[] d){ int p=62; for(int f=0;f<9;f++) p+=12+I32(d,p+4); int w=150,h=U16(d,p+2),full=U16(d,p),at=p+12; var px=new byte[w*h]; const double cx=74,cy=88;
+  for(int y=0;y<h;y++) for(int x=0;x<w;x++){ double u=(x-cx)/70,v=(y-cy+.25*(x-cx))/62,q=Math.Sqrt(u*u+v*v)+.20*(Noise(x+300,y+90,17)-.5)+.12*(Noise(x,y+500,6)-.5); if(q>1) continue; int c=d[at+y*full+x]; double near=Math.Min(1,(1-q)/.13); if(c==0) c=Near(9+Noise(x,y,3)*7,10+Noise(x,y,3)*7,8); double k=.30+.70*near; double dust=near<1?0:Math.Max(0,Noise(x+77,y,9)-.62)*1.1*(v>0?1:.4); px[y*w+x]=Near(Math.Max(6,r[c]*k*(1-dust)+118*dust),Math.Max(6,g[c]*k*(1-dust)+94*dust),Math.Max(5,b[c]*k*(1-dust)+74*dust)); }
+  var o=new byte[74+w*h]; void P16(int q,int v){ o[q]=(byte)(v>>8); o[q+1]=(byte)v; } void P32(int q,int v){ P16(q,v>>16); P16(q+2,v); } P32(0,4); P16(4,10); P16(8,1); for(int i=0;i<6;i++){ P16(10+i*2,76-(int)cx+w/2); P16(22+i*2,-96-(int)cy+h); } P32(58,12+w*h); P16(62,w); P16(64,h); P32(66,w*h); Array.Copy(px,0,o,74,w*h); return o; }
 
  // ---- signs of our own that no "unused" prototype is left for: art/signs/f + the place in the list
  static void Signs(){ var l=ProtoDatabase.SplitLines(T.Vfs.ReadFile("art/scenery/scenery.lst")); foreach(string f in System.IO.Directory.GetFiles(Paths.Full("art/signs"),"f*.frm")){ int n=int.Parse(System.IO.Path.GetFileNameWithoutExtension(f).Substring(1)); if(n>=Scenes.First) continue; /* a place of ours, written by Scenes.Draw */ Slot(n,l[n].Split(',',' ',';','\t','.')[0].Trim(),System.IO.File.ReadAllBytes(f)); } }

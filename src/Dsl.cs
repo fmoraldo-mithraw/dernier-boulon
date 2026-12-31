@@ -40,6 +40,7 @@ public static class Dsl {
    else if(a[0]=="meche") p.Do.Add(Run("add_timer_event(self_obj, "+a[1]+", 90);")); else if(a[0]=="blesse") p.Do.Add(Run("critter_dmg(self_obj, "+a[1]+", 0);"));
    else if(a[0]=="etage") p.Do.Add(Run("add_timer_event(self_obj, 1, "+(70+int.Parse(a[1]))+");")); else if(w=="fond") p.Do.Add(Run("add_timer_event(self_obj, 1, 55);")); else if(w=="vannes") p.Do.Add(Run(Depths.Valves()));
    else if(a[0]=="hurt") p.Do.Add(Run("if (get_critter_stat(dude_obj, 35) > ("+a[1]+" + (get_critter_stat(dude_obj, 7) / 10))) then critter_dmg(dude_obj, "+a[1]+" + (get_critter_stat(dude_obj, 7) / 10), 0); else if (get_critter_stat(dude_obj, 35) > 1) then critter_dmg(dude_obj, get_critter_stat(dude_obj, 35) - 1, 0);"));   // it costs something, at any level
+   else if(w=="acier") p.Do.Add(Run(Make.Uncovered())); else if(w=="aveu") p.Do.Add(Run(Make.Avowal()));   // Vault 48 hears the truth: what one sees of it (Soif.cs)
    else if(w=="coeurneuf") p.Do.Add(Run("variable bo_her;\n   bo_her := party_member_obj("+Items["BLANPID"]+");\n   if (bo_her != 0) then begin\n      if (set_critter_stat(bo_her, 7, 25) == 0) then critter_heal(bo_her, 200);\n   end"));   // the watch: twenty-five more hit points
    else if(a[0]=="bande") p.Do.Add(Run(Trials.Come(a[1])));   // they come while one is still talking (Trials.cs)
    else if(a[0]=="treve") p.Do.Add(Run(Fame.Truce(a[1])));   // whoever has reasons to hate the player does not know them yet

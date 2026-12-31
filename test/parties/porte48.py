@@ -1,0 +1,25 @@
+# L'Abri 48, de l'annonce au traite : ce que l'on voit apres le micro, la poudre et la meche du ravin, la grande porte degagee, la feuille d'Ada, et une seule Ruth Maddox a la fois.
+import sys,os; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
+SRC=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'ami_sidonie.py'),encoding='utf-8').read(); exec(SRC[:SRC.index('# L\'amitie de Sidonie')])
+maps=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','bench','data','data','maps.txt'),encoding='latin1').read(); num=lambda n: int(re.search(r'(?is)\[Map (\d+)\](?:(?!\[Map).)*?map_name\s*=\s*'+n.lower()+r'2?\b',maps).group(1))
+P2=33554432
+def ou(nom,e=0): return [q[1:3] for q in folk(e) if nom in q[0] and not q[4]]
+def la(pid,x,y,e=0): n=len(log()); cmd('look %d %d %d'%(h(x,y),e,P2+pid),wait=.6); return 'look nothing' not in log()[n:]
+new(); cmd('stat 0 9','sk 9 200','sets bosasvu_ 1','sets bovtentr 1','sets bosoif__ 4','sets boadaeau 1')
+print('=== le micro'); go(num('abri48'),119,91,0); time.sleep(1); print(folk(0)[:3]); shot('p48_avant'); check(la(1019,69,82),'les lettres sont au mur')
+cmd('use %d 0 %d'%(h(119,88),P2+11),wait=2); print(opts()); dit('tout dire'); shot('p48_dit'); print(opts()); dit('Aller voir'); time.sleep(1.5); shot('p48_apres'); print([(q[0],q[1:3]) for q in folk(0)])
+check((131,92) in [q[1:3] for q in folk(0)],'ils sont dans le bureau d Oakes'); check(not la(1019,69,82) and not la(1019,99,76),'lettres et guirlande decrochees')
+meet('Oakes',0); print(opts()); dit('Et maintenant'); shot('p48_oakes'); bye(); meet('June',0); shot('p48_june'); bye()
+print('=== la feuille'); go(num('abri48'),119,123,1); time.sleep(1); meet('Ada',1); print(opts()); dit('entrer chez vous'); shot('p48_ada'); dit('Prendre la feuille'); bye()
+go(num('depot1'),101,150,0); go(num('abri48'),100,94,0); time.sleep(1); check((131,92) not in [q[1:3] for q in folk(0)],'chacun est rentre chez soi'); shot('p48_retour')
+print('=== une seule Maddox'); go(num('depot2'),112,146,0); time.sleep(1); print('bureau',ou('Maddox')); a=len(ou('Maddox'))
+print('=== le ravin'); go(num('dehors'),111,95,0); time.sleep(2); shot('p48_ravin'); print(opts())
+if not opts(): meet('Jochi',0)
+print(opts()); shot('p48_jochi'); dit('sous cette roche'); print(opts()); dit('Les vivants'); shot('p48_ouvre'); dit('Enlever'); time.sleep(1.5); shot('p48_porte'); check(la(139,112,85),'la grande porte est degagee')
+go(num('depot2'),112,146,0); time.sleep(1); b=ou('Maddox'); print('bureau pendant',b); check(not b,'elle n est pas a son bureau'); print('Moreno',ou('Moreno')); check(len(ou('Moreno'))==1,'Moreno la remplace'); cmd('sets bocasque 1'); meet('Moreno',0); print(opts()); shot('p48_moreno'); dit('trois casques'); print(opts()); shot('p48_moreno2'); bye(); cmd('sets bocasque 0')
+go(num('dehors'),110,99,0); time.sleep(2); print('ravin',ou('Maddox')); shot('p48_maddox')
+if not opts(): meet('Maddox',0)
+print(opts()); dit('Ils ont'); shot('p48_traite'); print(opts()); (pick('carte') if False else None); cmd('sets bomadsai 1'); print(opts()); shot('p48_traite2'); bye()
+cmd('sets bopormad 1','sets bofinsoi 4','sets bosoif__ 5'); go(num('depot2'),112,146,0); time.sleep(1); b=ou('Maddox'); print('bureau apres',b); check(len(b)==1 and not ou('Moreno'),'elle est rentree, et Moreno est parti'); go(num('depot2'),123,102,0); time.sleep(1); print('bar',[q[:3] for q in folk(0) if 118<=q[1]<=128 and 93<=q[2]<=99]); meet('Ike',0); print(opts()); shot('p48_ike'); dit('au comptoir'); shot('p48_ike2'); bye()
+go(num('dehors'),110,99,0); time.sleep(1.5); b=ou('Maddox'); print('ravin apres',b); check(not b,'elle n est plus au ravin'); shot('p48_fin')
+print('ECHECS',FAIL)

@@ -96,7 +96,7 @@ J'ai rajouté un pull. Au cas où. | I've put in a sweater. Just in case.
 - . {} A plus tard. | See you later.
 = pars
 *Elle attend la suite, avec un sourire prêt.* "Pourquoi ?" | *She waits for the rest, with a smile at the ready.* "Why?"
-- pars2 {} Parce que la porte du dehors ne s'ouvre pas. Je l'ai vue. Je les ai vus. | Because the outer door doesn't open. I've seen it. I've seen them.
+- pars2 {} Parce que la grande porte ne s'ouvre pas. Il y a une falaise dessus. Je les ai vus. | Because the big door doesn't open. There's a cliff on top of it. I've seen them.
 - retour {iq 0} Pour rien. Prenez le pull. | No reason. Take the sweater.
 = pars2 {&JUNEEE:=1; xp 700; karma 10; rep VH 10}
 *Le sourire reste un moment, tout seul. Elle s'accroupit, elle ouvre la valise, et elle en sort les choses une par une : le pull, le maillot de bain, une photo.* "Combien ?" *demande-t-elle. Tu lui dis.* "Moi, j'aurais fait cent soixante-cinq", *dit-elle.* | *The smile stays for a while, all by itself. She crouches down, opens the suitcase, and takes the things out one by one: the sweater, the swimsuit, a photograph.* "How many?" *she asks. You tell her.* "I'd have made a hundred and sixty-five," *she says.*
@@ -106,6 +106,7 @@ Je n'ai rien dit. J'ai refermé la valise, et je souris quand on me regarde. Je 
 - . {} Encore un peu de patience. | Just a little longer.
 = libre
 Je suis sortie. Par le conduit, à quatre pattes. J'ai regardé pendant une heure. Il n'y a pas de prairie, et pas de rivière. *Elle réfléchit.* "Il ne fallait pas de manteau." | I went out. Through the duct, on my hands and knees. I looked for an hour. There's no meadow, and no river. *She thinks about it.* "I didn't need a coat."
+? {&AVEUSC=1} *Elle a ouvert sa valise par terre, et elle en sort les affaires une par une.* "C'était dans un mois", *dit-elle.* "J'aurais fait signe par la petite vitre, et tout le monde aurait chanté." | *She's opened her suitcase on the floor, and she's taking the things out one by one.* "It was going to be in a month," *she says.* "I'd have waved through the little window, and everybody would have sung."
 ? {&FINSOI=4} J'ai fait la fontaine onze fois, et l'eau n'est jamais pareille. *Elle te montre son carnet sans te le donner.* "La dame du palais m'a dit que c'était interdit d'y mettre les pieds. Ensuite, elle a ri, et elle est rentrée. Alors j'ai mis les pieds. Il ne fallait pas de manteau." | I've done the fountain eleven times, and the water's never the same twice. *She shows you her notebook without handing it over.* "The lady from the palace told me it was forbidden to put your feet in. Then she laughed, and went back inside. So I put my feet in. I didn't need a coat."
 - . {} Non. | No.
 
@@ -162,13 +163,19 @@ Le micro, sur le bureau de l'accueil. Il sert à souhaiter les anniversaires. *E
 - . {} Merci, Ada. | Thank you, Ada.
 = vanne {&ACCORD:=1; &SOIF:=4; eau 0; xp 2000; karma 10; rep JT 10}
 Votre ville a toujours soif ? *Elle a déjà un rouleau de tuyau sur l'épaule.* "Il me fallait l'accord du Dirigeant. Ce matin, j'ai cherché à qui le demander, et je n'ai trouvé personne. Alors j'ai ouvert." *A cette heure-ci, à Dépôtville, une fontaine tousse, crache un peu de rouille, et se remet à parler.* | Is your town still thirsty? *She already has a coil of pipe over her shoulder.* "I needed the Overseer's say-so. This morning I looked for somebody to ask, and I couldn't find anybody. So I opened it." *At about this moment, in Junktown, a fountain coughs, spits out a little rust, and starts talking again.*
+- traite48 {&SECRET>=3; &TRAITE=0; &FINSOI=0} Et si quelqu'un veut entrer chez vous ? | And if somebody wants to come in?
 - . {} Merci, Ada. | Thank you, Ada.
 = libre
 J'ai ouvert la vanne de la ville. Cent fois plus, et personne ne s'en est aperçu ici. J'avais raison pour ça aussi. | I opened the valve for the town. A hundred times more, and nobody here noticed. I was right about that, too.
+- traite48 {&SECRET>=3; &TRAITE=0; &FINSOI=0} Et si quelqu'un veut entrer chez vous ? | And if somebody wants to come in?
 - . {} Merci, Ada. | Thank you, Ada.
+= traite48 {&TRAITE:=1; xp 300}
+*Elle retourne un plan de tuyauterie. Le dos est couvert d'écritures, et aucune n'est la même.* "On y a tous mis un mot. L'eau, on la donne à la ville, et elle reste gratuite. Pas un soldat chez nous. On entre et on sort quand on veut, et c'est nous qui gardons la clé." *Elle le plie en quatre, et elle te le tend.* "Vous, dehors, on vous écoute. Nous, personne ne nous a jamais entendus. Vous leur donnerez ?" | *She turns over a plumbing diagram. The back is covered in handwriting, no two hands alike.* "Everybody put something in. The water goes to the town, and it stays free. Not one soldier in our home. People come and go as they please, and we keep the key." *She folds it in four and holds it out to you.* "Out there, people listen to you. Nobody's ever heard us. Will you give it to them?"
+- . {} [Prendre la feuille.] | [Take the sheet.]
 
 @ BOOAKES | Nathan Oakes, Dirigeant de l'Abri 48 | Nathan Oakes, Overseer of Vault 48 | La sécurité ! | Security! | depot | Nathan Oakes | Nathan Oakes
 ! Un homme aux cheveux gris, très soigné. Il a des taches d'encre sur deux doigts, et il les cache quand il voit qu'on les regarde. | A gray-haired man, very neat. There are ink stains on two of his fingers, and he hides them when he sees you looking.
+* pris {&SECRET=3; &AVEUSC=1; &OAKDIT=0}
 * apres {&SECRET>=1}
 * secret {&SASVU=1}
 * accord {&ACCORD=1}
@@ -248,11 +255,19 @@ De l'eau ? *Il a l'air de ne pas comprendre qu'on puisse demander si peu.* "Pren
 - . {} [Prendre la montre.] | [Take the watch.]
 = avoue {&SECRET:=4; xp 2500; karma 30; fade; rep VH 25}
 *Il change de chemise. A midi, il entre dans la cantine, et il ne prend pas le micro. Il parle debout, sans papier, et il dit les noms, dans l'ordre, les cent soixante-quatre. Cela prend onze minutes. Personne ne l'interrompt. Au dernier nom, une petite voix demande :* "Et la porte ?" *Il pose la clé sur la table, à côté du pain.* | *He changes his shirt. At noon he walks into the canteen, and he doesn't use the microphone. He speaks on his feet, without a paper, and he says the names, in order, all one hundred and sixty-four. It takes eleven minutes. Nobody interrupts. After the last name a small voice asks:* "What about the door?" *He lays the key on the table, next to the bread.*
-- . {} [Regarder la clé, comme tout le monde.] | [Look at the key, like everybody else.]
+- . {aveu} [Regarder la clé, comme tout le monde.] | [Look at the key, like everybody else.]
 = avoue_non
 "Je ne pourrai pas", *dit-il.* "J'ai essayé, devant la glace. Je n'arrive pas à finir la phrase." | "I couldn't," *he says.* "I've tried it, in front of the mirror. I can't get to the end of the sentence."
 - histoire {iq 0} Essayez encore. | Try again.
 - . {} Alors je le ferai. | Then I'll do it.
+= pris {met; &OAKDIT:=1}
+*Ils sont tous venus, et personne ne crie. Oakes a posé ses deux mains à plat sur le bureau, pour qu'on voie l'encre.* "Vous avez fait en une minute ce que je n'ai pas su faire en vingt ans", *te dit-il.* "Ils m'ont demandé si c'était vrai. J'ai dit oui." | *They've all come, and nobody's shouting. Oakes has laid both his hands flat on the desk, so that people can see the ink.* "You've done in a minute what I couldn't manage in twenty years," *he tells you.* "They asked me if it was true. I said yes."
+- pris2 {} Et maintenant ? | And now?
+- . {} [Les laisser entre eux.] | [Leave them to it.]
+= pris2
+"Maintenant, je ne décide plus de rien, et c'est très bien. Le jour où quelqu'un voudra entrer ici, ce sont eux qu'il faudra écouter. Ada Novak met leurs conditions par écrit, aux pompes." | "Now I don't get to decide anything anymore, and that's as it should be. The day somebody wants to come in here, they're the ones to listen to. Ada Novak is putting their terms in writing, down at the pumps."
+? {&SOIF<4} "Maintenant, je ne décide plus de rien, et c'est très bien. Pour votre eau, allez voir Ada Novak, aux pompes, au niveau deux : elle n'a plus besoin de ma signature. Et le jour où quelqu'un voudra entrer ici, ce sont eux qu'il faudra écouter." | "Now I don't get to decide anything anymore, and that's as it should be. For your water, go and see Ada Novak, on the pumps, on level two: she doesn't need my signature now. And the day somebody wants to come in here, they're the ones to listen to."
+- . {} [Les laisser entre eux.] | [Leave them to it.]
 = apres
 Je dors, maintenant. Ils ont fermé ma chambre à clé, et je dors. C'est étrange, ce qui repose. | I sleep now. They've locked my room, and I sleep. It's strange what turns out to be restful.
 ? {&SECRET=1} Tout va bien. C'est ce qu'il faut dire, non ? Tout va bien. | All is well. That's what one's supposed to say, isn't it? All is well.
@@ -265,10 +280,10 @@ Je dors, maintenant. Ils ont fermé ma chambre à clé, et je dors. C'est étran
 - . {} [Le laisser.] | [Leave him.]
 = libere {&SECRET:=4; xp 1500; karma 15; fade; rep VH 15}
 *Il ne proteste pas. Il range la lettre commencée, il remet le bouchon sur l'encre, et il va à la cantine. Il dit les noms. Il en manque un, il se trompe, il recommence. Personne ne l'aide, et personne ne l'arrête.* | *He doesn't protest. He puts away the letter he'd started, caps the ink, and goes to the canteen. He says the names. He misses one, gets confused, starts over. Nobody helps him, and nobody stops him.*
-- . {} [Ecouter jusqu'au bout.] | [Listen to the end.]
+- . {aveu} [Ecouter jusqu'au bout.] | [Listen to the end.]
 = lettre_ok {&SECRET:=4; xp 2300; karma 20; fade; rep VH 20}
 *Elle est datée de la semaine prochaine, et elle est signée June. Tu la poses sur la table de la cantine, à la place où June mange, entre la fourchette et le verre. On la lit une fois, puis une fois à voix haute. Quand Oakes arrive, il est midi, tout le monde est debout, et personne ne lui demande rien. Alors il dit les noms.* | *It's dated next week, and it's signed June. You put it on the table in the mess hall, at the place where June eats, between the fork and the glass. It's read once, and then once out loud. When Oakes comes in it's noon, everybody's on their feet, and nobody asks him anything. So he says the names.*
-- . {} [Ecouter jusqu'au bout.] | [Listen to the end.]
+- . {aveu} [Ecouter jusqu'au bout.] | [Listen to the end.]
 = lettre_non
 *Il pose sa main sur la feuille, et il laisse une tache d'encre dessus.* "Elle n'est pas finie", *dit-il. Il a honte, et il ne sait plus très bien de quoi.* | *He puts his hand on the sheet, and leaves an ink stain on it.* "It isn't finished," *he says. He's ashamed, and no longer quite sure of what.*
 - histoire {iq 0} Finissez-la, alors. | Finish it, then.
@@ -284,14 +299,14 @@ Je dors, maintenant. Ils ont fermé ma chambre à clé, et je dors. C'est étran
 - parle_iris {&SASVU=1; x(party_member_obj(%IRISPID) != 0)} [Laisser le micro à Iris.] | [Let Iris have the microphone.]
 - . {} [Ne pas y toucher.] | [Leave it alone.]
 = parle {&SECRET:=3; xp 2000; karma 15; fade; rep VH 20}
-*Tu commences par ton nom, parce qu'il faut bien commencer. Ensuite, tu racontes la porte, et les valises. Quelque part dans l'abri, une assiette tombe, puis plus rien. Quand tu lâches le bouton, on entend courir. Ce n'est pas vers toi. C'est vers le bureau du Dirigeant, et il n'a pas fermé sa porte.* | *You start with your name, because you have to start somewhere. Then you tell them about the door, and the suitcases. Somewhere in the Vault a plate falls, and then nothing. When you let go of the button you can hear running. It isn't toward you. It's toward the Overseer's office, and he hasn't shut his door.*
-- . {} [Aller voir.] | [Go and see.]
+*Tu donnes ton nom, et tu dis tout. La falaise est tombée sur la grande porte le jour des bombes, et elle ne s'est jamais ouverte. Les cent soixante-quatre voyageurs sont morts dans le sas, juste devant, et c'est le Dirigeant qui écrit leurs lettres. Quelque part dans l'abri, une assiette tombe. Puis on court dans le couloir, et ce n'est pas vers toi : c'est vers le bureau de Nathan Oakes. Il n'a pas fermé sa porte.* | *You give your name, and you tell them everything. The cliff came down on the great door the day of the bombs, and it has never opened. The hundred and sixty-four travelers died in the airlock, right in front of it, and it's the Overseer who writes their letters. Somewhere in the Vault a plate falls. Then there's running in the corridor, and it isn't toward you: it's toward Nathan Oakes's office. He hasn't shut his door.*
+- . {aveu} [Aller voir, dans le bureau d'Oakes.] | [Go and see, in Oakes's office.]
 = fait
 *Quelqu'un a enlevé le noeud en papier.* | *Somebody's taken off the paper bow.*
 - . {} [Partir.] | [Leave.]
 = parle_iris {&SECRET:=3; xp 2000; karma 15; fade; rep VH 20}
-*Elle enlève son casque avant d'allumer.* "Bonsoir. Je m'appelle Iris, et j'ai grandi dans un endroit comme le vôtre. J'étais de l'autre côté du micro." *Elle raconte la porte, et les valises, avec la voix qu'on prend pour lire une histoire. A la fin, elle ne dit pas bonne nuit. Elle dit :* "Vous pouvez répondre, maintenant." *Dans le couloir, quelqu'un répond.* | *She takes off her headset before she switches it on.* "Good evening. My name is Iris, and I grew up in a place like yours. I was on the other end of the microphone." *She tells them about the door, and the suitcases, in the voice you'd use to read somebody a story. At the end she doesn't say good night. She says,* "You can answer, now." *In the corridor, somebody answers.*
-- . {} [Lui rendre son casque.] | [Give her back her headset.]
+*Elle enlève son casque avant d'allumer.* "Bonsoir. Je m'appelle Iris, et j'ai grandi dans un endroit comme le vôtre. J'étais de l'autre côté du micro." *Elle raconte la porte, et les valises, avec la voix qu'on prend pour lire une histoire. A la fin, elle ne dit pas bonne nuit. Elle dit :* "Vous pouvez répondre, maintenant." *Dans le couloir, quelqu'un répond. Puis on court, vers le bureau de Nathan Oakes.* | *She takes off her headset before she switches it on.* "Good evening. My name is Iris, and I grew up in a place like yours. I was on the other end of the microphone." *She tells them about the door, and the suitcases, in the voice you'd use to read somebody a story. At the end she doesn't say good night. She says,* "You can answer, now." *In the corridor, somebody answers.*
+- . {aveu} [Lui rendre son casque.] | [Give her back her headset.]
 
 @ BOLETTR | Le mur des lettres | The wall of letters | ... | ... | none | Lettres | Letters
 ! Un mur de lettres encadrées. Au-dessus, une phrase peinte à la main : "ILS PENSENT A NOUS." | A wall of framed letters. Above them, a sentence painted by hand: "THEY'RE THINKING OF US."
@@ -372,7 +387,7 @@ Allez-y. Moi, je ne regarde pas. | Go ahead. I'm not looking.
 * vu {&SASVU=1}
 * accueil
 = accueil
-*Les plus anciens sont au fond, contre la porte. Ils ont gardé leur chapeau. Les autres se sont mis à côté d'eux, chaque année, bien rangés, parce qu'on ne savait pas où se mettre. Sur le métal, à hauteur de main, il y a des traces, et personne n'a jamais répondu.* | *The oldest are at the back, against the door. They've kept their hats on. The others took their places beside them, year after year, very orderly, because nobody knew where else to go. On the metal, at the height of a hand, there are marks, and nobody ever answered.*
+*Les plus anciens sont au fond, contre la porte. Ils ont gardé leur chapeau. Les autres se sont mis à côté d'eux, chaque année, bien rangés, parce qu'on ne savait pas où se mettre. Sur le métal, à hauteur de main, il y a des traces. La roue a bougé d'un doigt, et derrière, il y a de la roche : la falaise s'est posée là le jour des bombes.* | *The oldest are at the back, against the door. They've kept their hats on. The others took their places beside them, year after year, very orderly, because nobody knew where else to go. On the metal, at the height of a hand, there are marks. The wheel has moved a finger's width, and behind it there's rock: the cliff settled there the day of the bombs.*
 - grille {&KELOUT=1} [Chercher une grille dévissée.] | [Look for an unscrewed grate.]
 - valise {} [Chercher une valise verte.] | [Look for a green suitcase.]
 = grille

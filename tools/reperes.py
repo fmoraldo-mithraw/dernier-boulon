@@ -201,12 +201,36 @@ def PEAU(p,g,b):
     x,y,z=p.T; n1=noise(x,y,z,1.6,133); n2=noise(x,y,z*.4,13,134); c=np.array([176,136,96])*(.46+.42*n1)[:,None]; k=n2>.60+.13*(z>33); c[k]=np.array([92,56,38])*(.5+.5*n1[k])[:,None]; k=n2<.30-.10*(z>33); c[k]=np.array([196,176,146])*(.5+.42*n1[k])[:,None]
     ch=np.abs(y-9*np.sin(x*.085+.6)-1)-1.15; m=np.min([ch+99*((x<-27)|(x>21))]+[np.maximum(np.abs(x-a)-2.6,np.abs(y-b_)-2.2) for a,b_ in ((23,8),(27,2),(21,1),(27,10))]+[np.abs(np.hypot(x-15,y-13)-3.)-.8],0); k=(m<0)&(z>30); c[k]=np.array([24,20,18]); t=np.hypot(x+9,(y+11)*1.2)<6.5+3*n1; k=t&(z>30); c[k]*=.42; e=np.clip(1-z/16,0,1)*.45; return c*(1-e[:,None])+np.array([100,80,62])*.6*e[:,None],.03
 LIEUX['peau']=(peau,{0:BOIS,1:PEAU,2:ACIER},150,110,75,70,(260,560))
+def emiette(rgb,on):
+    """La terre remuee le long des cotes. Les deux talus avaient des bords coupes net, comme des tapis (Fabien : « le sable sur les bords est etrange ») : dense au milieu, elle se defait en mottes, puis en grains, dans la couleur du sol."""
+    R=np.random.default_rng(12); H,W=on.shape; m=np.zeros_like(on); 
+    for y,x in zip(*np.where(on)): m[y,x]=True
+    for _ in range(2): m=m&np.roll(m,1,0)&np.roll(m,-1,0)&np.roll(m,1,1)&np.roll(m,-1,1)      # le lisere noir s'en va
+    d=np.zeros((H,W)); k=m.copy(); i=0
+    while k.any() and i<40: d[k]+=1; k=k&np.roll(k,1,0)&np.roll(k,-1,0)&np.roll(k,1,1)&np.roll(k,-1,1); i+=1
+    f=np.clip(d/15,0,1)
+    def doux(z):   # un bruit lisse, de la taille demandee
+        g=R.random((H//z+3,W//z+3)); yy,xx=np.mgrid[0:H,0:W]/z; j,l=yy.astype(int),xx.astype(int); u,v=yy-j,xx-l; return (g[j,l]*(1-v)+g[j,l+1]*v)*(1-u)+(g[j+1,l]*(1-v)+g[j+1,l+1]*v)*u
+    n=.5*doux(17)+.3*doux(6)+.2*R.random((H,W)); garde=m&(f*1.15>n)
+    lum=.80+.22*doux(4)+.16*(R.random((H,W))-.5); c=np.array([126,100,82])[None,None]*lum[...,None]; c=c*.55+np.where(m[...,None],rgb,c)*.45*.93
+    o=np.zeros_like(garde); 
+    ys,xs=np.where(m&(d<9)); q=R.choice(len(ys),420,replace=False)
+    for y,x in zip(ys[q],xs[q]):   # des mottes : claires en haut a gauche, sombres dessous
+        x+=int(R.integers(-12,13)); y+=int(R.integers(-8,9)); a_,b_=R.uniform(1.,3.4),R.uniform(.8,2.2); s=R.uniform(.8,1.12)
+        for j in range(-3,5):
+            for i in range(-4,5):
+                if not(0<=y+j<H and 0<=x+i<W): continue
+                r=(i/a_)**2+(j/b_)**2
+                if r<=1: o[y+j,x+i]=True; c[y+j,x+i]=np.array([134,106,86])*s*(1.10-.20*(i/a_+j/b_)+.08*(R.random()-.5))
+                elif ((i-1)/a_)**2+((j-1)/b_)**2<=1 and not o[y+j,x+i]: o[y+j,x+i]=True; c[y+j,x+i]=np.array([74,58,48])
+    return c,garde|o
 def faire(a):
     name,pal,out=a; from PIL import Image; import time; t0=time.time(); f0,m,W,H,ax,ay,depth=LIEUX[name]; e=ECH.get(name,1.); W,H,ax,ay=(int(round(v*e)) for v in (W,H,ax,ay)); depth=tuple(v*e for v in depth); f=lambda p:[(k,d*e) for k,d in f0(p/e)]; m={k:((lambda p,n,b,F=F:F(p/e,n,b)) if F is SUIE else F) for k,F in m.items()}
     rgb,on,ax,ay=render(f,m,W,H,ax,ay,seed=3,n=FIN,dust=.10,bump=.14,shadow=0 if name in ('source','gue','pont','os_loin','os_pres','os_fosse') else 420*e,amb=.30,depth=depth)
     if name=='gue':        # le sol de la carte reste ce qu'il est : on ne garde que le lit et le pont
         right,far,up,look=axes(); gx,gy=np.meshgrid(np.arange(W)+.5-ax,np.arange(H)+.5-ay); G=gx.ravel()[:,None]*right-(gy.ravel()/np.sin(EL))[:,None]*far; x,y,_=G.T; m_=26*np.sin(y*.011+.6); L=118+16*noise(x*0,y,x*0,60,11)+9*noise(x,y,x*0,7,17); lit_=(np.abs(x-m_)<L).reshape(H,W); pont=((np.abs(y+20)<78)&(np.abs(x)<275)).reshape(H,W); d=np.abs(rgb-np.array([140,118,96])*.62).sum(-1)
         on&=lit_|(pont&(np.minimum(rgb[...,0]-rgb[...,1],99)>34))|(pont&(rgb.max(-1)-rgb.min(-1)<26))
+    if name=='os_fosse': rgb,on=emiette(rgb,on)
     px=quant(rgb,on,pal); im=np.dstack([pal[px],np.where(px>0,255,0)]).astype(np.uint8); Image.fromarray(im,'RGBA').save(os.path.join(out,name+'.png')); open(os.path.join(out,name+'.txt'),'w').write('%d %d'%(ax,ay)); return name,round(time.time()-t0)
 if __name__=='__main__':
     from multiprocessing import Pool

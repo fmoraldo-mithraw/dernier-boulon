@@ -595,10 +595,10 @@ q('254','Ce qu\'il y a derrière la grille','Hélène Darkwater, la maire',[
  ('Décide de ce que les habitants doivent savoir : le micro de l\'accueil dit tout, Oakes peut l\'avouer lui-même (Discours, ou vole-lui la lettre commencée), ou tu gardes le silence. Iris sait parler dans un micro. Si l\'eau ne coule pas encore, demande-la à Oakes, ou à Ada quand tout le monde sait.',['BOMICRO','BOOAKES']),
  ('Dehors, Jochi veut faire sauter la porte. Bats-toi avec tes alliés, parle-lui, ou coupe sa mèche (Pièges) ; Sarnaï peut l\'arrêter, si tu l\'as aidée et si tu es allé lui dire où est l\'abri.',['BOJOCHI']),
  ('Maddox attend ensuite devant la falaise : à qui revient l\'abri ? La réponse décide de la fin. Va voir la maire pour finir.',['BOMADDO','BOHELEN'])],
- [('**La République** : « Vous. L\'abri est à la République. »','2500 XP, 2000 $ ; l\'eau coule, et elle se paie'),
-  ('**Un abri libre** : « Eux. Ce sont des citoyens de nulle part. Ils ont un traité à vous proposer. » Il faut que les habitants sachent, et une bonne raison (Sarnaï, le sas montré à Maddox, la Source épargnée, la même eau relevée à la carrière et dans la grotte, ou Discours, très difficile)','5000 XP, 1000 $, karma +40'),
-  ('**Le silence** : « Personne. L\'eau coule déjà. Laissez cette porte fermée. », puis « Non. Buvez. » à la maire','2500 XP, karma -50'),
-  ('**La porte saute** : « Je vous laisse faire. », puis « Je n\'habite nulle part. Allumez. »','1500 XP, karma -100 ; la ville n\'a plus d\'eau')],
+ [('**La République** : « A la République. Il est à vous. »','2500 XP, 2000 $ ; l\'eau coule, et elle se paie'),
+  ('**Un abri libre** : « A ceux qui l\'habitent. Ils ont écrit leurs conditions, et ils m\'ont demandé de vous les apporter. » (la feuille d\'Ada, aux pompes : « Et si quelqu\'un veut entrer chez vous ? »), ou, sans la feuille, « A ceux qui l\'habitent. Je vous propose un traité : ils donnent leur eau à la ville, et la République reste dehors. » Il faut que les habitants sachent, et une bonne raison (Sarnaï, le sas montré à Maddox, la Source épargnée, la même eau relevée à la carrière et dans la grotte, ou Discours, très difficile)','5000 XP, 1000 $, karma +40'),
+  ('**Le silence** : « A personne. L\'eau coule déjà. Laissez cette roche où elle est. », puis « Non. Buvez. » à la maire','2500 XP, karma -50'),
+  ('**La porte saute** : « Faites-la sauter. Je ne vous en empêcherai pas. », puis « Je n\'habite nulle part. Allumez. »','1500 XP, karma -100 ; la ville n\'a plus d\'eau')],
  'Parle à June avant la fin : elle est la prochaine à partir. Si tu lui dis la vérité, Oakes cède plus facilement.')
 page('khans','La chasse aux Khans','Une fois l\'eau revenue, les derniers Khans se montrent. Trois camps, puis leur repaire. Chacun peut se régler sans combat, et Togoril en tient compte.',2)
 q('352','Trois casques','Walt Briggs, puis Ruth Maddox ou la maire',[

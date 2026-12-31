@@ -3,6 +3,7 @@
 # SCRIPT x y > x y REGARD [dessin]    REGARD : @x,y (vers une case) ou 0 a 5 (0 haut droite, puis dans le sens des aiguilles)
 # x numero x y                        un decor enleve avec ses blocs invisibles ; > numero x y nx ny : deplace avec eux
 # SCRIPT x y = dessin                 seulement un autre dessin
+# t 0:numero x y autre                un casier ou un coffre qui prend le dessin d'un autre, pour ouvrir de l'autre cote (town casiers CARTES)
 # + numero x y                        un meuble en plus ; - : un decor enleve ; ~ : une enseigne ou une affiche sur un mur, sans bloc invisible ; _ : pose au sol, on marche dessus. 3:numero = un mur
 # Dernier Boulon
 [BOULON2 0]
@@ -1224,3 +1225,13 @@ x 331 97 75
 x 46 113 91
 > 12 114 89 113 89
 > 12 114 91 113 91
+
+# la grande porte du 48 : son poste de commande, dont le dessin de la porte garde la place en creux (Fabien : « il manque l'ordinateur ») ; et le casier du garde, qui ouvrait vers le mur
+[NIVO48 0]
++ 171 99 131
+t 0:134 81 86 132
+
+# le Skum Pitt a un patron derriere son comptoir (Fabien : « cet homme devrait etre le barman »), a la place d'un passant
+[DEPOT2 0]
+o 1:65 122 96
+BOBARSK 124 96 > 124 96 @124,101

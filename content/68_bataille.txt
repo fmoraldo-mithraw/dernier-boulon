@@ -6,27 +6,27 @@
 C'est réglé. Partez. | It's settled. Go.
 - . {} [Le laisser.] | [Leave him.]
 = accueil
-C'est là. "Quarante-huit". L'autre moitié de la carte le disait. Derrière cette falaise, il y a une porte, et derrière la porte, il y a de quoi les faire boire pendant cent ans. *Il pose la main sur une caisse.* "Plus maintenant." | This is it. "Forty-eight." The other half of the map said so. Behind this cliff there's a door, and behind the door there's enough to keep them drinking for a hundred years. *He lays a hand on a crate.* "Not anymore."
-? {&TEMFIN=1} Vous avez tué Temur au bord de l'eau, à ce qu'on m'a dit. C'est bien, on va finir au bord de l'eau aussi. Derrière cette falaise, il y a une porte, et derrière la porte, il y a de quoi les faire boire pendant cent ans. *Il pose la main sur une caisse.* "Plus maintenant." | You killed Temur at the water's edge, they tell me. Good, we'll finish at the water's edge, too. Behind this cliff there's a door, and behind the door there's enough to keep them drinking for a hundred years. *He lays a hand on a crate.* "Not anymore."
+*Des caisses de poudre sont empilées contre la falaise, et une mèche court de l'une à l'autre. Il en tient le bout.* "Nous, on est les hommes de Temur. On avait asséché Dépôtville, et l'abri qui est là-derrière lui a rendu son eau. Alors on va lui faire tomber la falaise dessus." | *Crates of powder are stacked against the cliff, with a fuse running from one to the next. He's holding the end of it.* "We're Temur's men. We'd dried Junktown out, and the Vault behind this rock gave it its water back. So we're going to bring the cliff down on it."
+? {&TEMFIN=1} *Des caisses de poudre sont empilées contre la falaise, et une mèche court de l'une à l'autre. Il en tient le bout.* "Vous avez tué Temur, à ce qu'on m'a dit. Il reste sa poudre, et nous. L'abri qui est là-derrière a rendu son eau à Dépôtville, alors on va lui faire tomber la falaise dessus." | *Crates of powder are stacked against the cliff, with a fuse running from one to the next. He's holding the end of it.* "You killed Temur, they tell me. That leaves his powder, and us. The Vault behind this rock gave Junktown its water back, so we're going to bring the cliff down on it."
 - gens {} Il y a des gens, là-dedans. Des enfants. | There are people in there. Children.
 - sarnai {&SARPRE=1; x(&CAMPTU != 1)} Retourne-toi, Jochi. | Turn around, Jochi.
-- morts {&SASVU=1} Je sais ce qu'il y a derrière la porte. Cent soixante-quatre personnes qui voulaient sortir. | I know what's behind the door. A hundred and sixty-four people who wanted to get out.
-- aide {} Je vous laisse faire. | I won't stop you.
+- morts {&SASVU=1} Je sais ce qu'il y a sous cette roche. Une grande porte, et cent soixante-quatre personnes qui voulaient sortir. | I know what's under this rock. A big door, and a hundred and sixty-four people who wanted to get out.
+- aide {} Faites-la sauter. Je ne vous en empêcherai pas. | Blow it up. I won't stop you.
 - . {&SIEGEV:=2} [Se battre.] | [Fight.]
-~ meche/meche_non 11 -30 {} [Couper la mèche avec les dents d'une pince, pendant qu'il parle.] | [Cut the fuse with a pair of pliers while he's talking.]
+~ meche/meche_non 11 -30 {} [Couper la mèche à la pince, dans son dos, pour que la poudre ne parte pas.] | [Cut the fuse with a pair of pliers, behind his back, so the powder can't go off.]
 = gens
 Chez nous aussi, au printemps. *Il a répondu trop vite, et sa main a bougé sur la caisse.* "On leur a dit de sortir. On a crié. Personne n'a répondu." *Il n'a pas l'air sûr d'avoir crié assez fort.* | There were at our place, too, in the spring. *He answered too fast, and his hand has moved on the crate.* "We told them to come out. We shouted. Nobody answered." *He doesn't look sure they shouted loud enough.*
-- morts {&SASVU=1} On ne répond pas, derrière cette porte. Je sais pourquoi. | Nobody answers behind that door. I know why.
+- morts {&SASVU=1} On ne répond pas, là-dessous. Je sais pourquoi. | Nobody answers, down there. I know why.
 ~ part/part_non 14 -35 {} Tu as le fusil de Temur. Tu veux aussi ses mains ? | You've got Temur's rifle. Do you want his hands, too?
 - . {&SIEGEV:=2} [Se battre.] | [Fight.]
 = morts {xp 800}
 *Il t'écoute, la mèche entre les doigts. Quand tu dis "valise", il regarde la falaise.* "Ils frappaient à la porte ?" *demande-t-il.* "Cent soixante-quatre ans ?" *Derrière lui, quelqu'un s'est appuyé sur une caisse, et s'est redressé aussitôt.* | *He listens, with the fuse between his fingers. When you say "suitcase" he looks at the cliff.* "They were knocking on the door?" *he asks.* "For a hundred and sixty-four years?" *Behind him somebody has leaned on a crate, and straightened up again at once.*
-~ part/part_non 14 -15 {} Si tu allumes ça, tu fermes cette porte pour toujours, sur des gens qui viennent de comprendre. | If you light that, you shut that door forever, on people who've only just understood.
-- ouvre {&SECRET>=3} Les vivants veulent l'ouvrir. Tu as de quoi le faire. | The living want it open. You've got what it takes.
+~ part/part_non 14 -15 {} La falaise est déjà tombée sur eux une fois, le jour des bombes. Ne le refais pas. | The cliff's already come down on them once, the day of the bombs. Don't do it again.
+- ouvre {&SECRET>=3} Les vivants veulent sortir. Leur grande porte est sous cette roche, et tu as de quoi la dégager. | The living want out. Their big door is under this rock, and you've got what it takes to clear it.
 - . {&SIEGEV:=2} [Se battre.] | [Fight.]
 = ouvre {&SIEGEV:=1; &PORTOU:=1; xp 3000; karma 25; fade; rep VH 15; rep SO 10}
-*Il compte ses caisses, il en enlève les trois quarts, et il place le reste comme on lui a appris : contre les gonds, et pas contre la roche. Cela fait un bruit de toux. La grande porte roule d'un mètre, s'arrête, puis roule encore, et l'air qui sort a cent soixante-quatre ans. Les Khans enlèvent leur chapeau.* | *He counts his crates, takes away three quarters of them, and places the rest the way he was taught: against the hinges, and not against the rock. It makes a sound like a cough. The big door rolls a yard, stops, then rolls again, and the air that comes out is a hundred and sixty-four years old. The Khans take off their hats.*
-- . {} [Enlever le tien.] | [Take off yours.]
+*Il compte ses caisses, il en enlève les trois quarts, et il place le reste comme on lui a appris : dans les fissures, pour que la roche tombe vers le ravin. Cela fait un bruit de toux. Un pan de falaise glisse, et derrière, il y a de l'acier. La grande porte roule d'un mètre, et l'air qui sort a cent soixante-quatre ans. Les Khans enlèvent leur chapeau.* | *He counts his crates, takes away three quarters of them, and places the rest the way he was taught: in the cracks, so the rock will fall toward the ravine. It makes a sound like a cough. A slab of cliff slides away, and behind it there's steel. The big door rolls a yard, and the air that comes out is a hundred and sixty-four years old. The Khans take off their hats.*
+- . {acier} [Enlever le tien.] | [Take off yours.]
 = sarnai {&SIEGEV:=1; xp 2500; karma 15; fade; rep SO 15}
 *Elle est derrière lui, à dix pas, avec tous les autres. Elle n'a pas pris son fusil.* "Tu me dois une mule", *lui dit-elle.* "Et toi, Batu, tu me dois une explication." *Il y a un silence, puis quelqu'un rit, et c'est fini. On met deux heures à redescendre la poudre.* | *She's behind him, ten steps away, with all the others. She hasn't brought her rifle.* "You owe me a mule," *she tells him.* "And you, Batu, you owe me an explanation." *There's a silence, then somebody laughs, and it's over. It takes two hours to carry the powder back down.*
 ? {&TEMSOR=3} *Elle est derrière lui, à dix pas. A côté d'elle, il y a un homme avec deux seaux.* "J'ai fini de compter", *dit Temur.* "Il y en a dix-neuf. Pose ça, petit." *Jochi regarde les seaux, puis la mèche. On met deux heures à redescendre la poudre.* | *She's behind him, ten steps away. Next to her there's a man with two buckets.* "I've finished counting," *says Temur.* "There are nineteen. Put that down, kid." *Jochi looks at the buckets, then at the fuse. It takes two hours to carry the powder back down.*
@@ -60,32 +60,36 @@ Chez nous aussi, au printemps. *Il a répondu trop vite, et sa main a bougé sur
 On monte la garde. Dehors. C'est ce qui est écrit. | We're standing guard. Outside. That's what it says.
 - . {} [La laisser.] | [Leave her to it.]
 = accueil
-Vous vous êtes bien battu<^e>. J'ai tout vu depuis la crête. Maintenant, j'ai deux cents hommes à la capitale qui attendent un mot de moi, et une porte. Qui l'ouvre ? | You fought well. I saw it all from the ridge. Now, I've got two hundred men in the capital waiting for a word from me, and a door. Who's opening it?
-? {&PORTOU=1} Pas un coup de feu, à part celui-là, et ils ont ouvert la porte avec la poudre qui devait l'enterrer. J'étais sur la crête, et je n'ai pas compris ce que je voyais. J'ai deux cents hommes à la capitale qui attendent un mot de moi, et une porte ouverte. Qui la garde ? | Not one shot, except for that one, and they opened the door with the powder that was going to bury it. I was on the ridge, and I didn't understand what I was seeing. I've got two hundred men in the capital waiting for a word from me, and an open door. Who guards it?
-? {&SIEGEV=1} Pas un coup de feu. J'étais sur la crête, et je n'ai pas compris ce que je voyais. Maintenant, j'ai deux cents hommes à la capitale qui attendent un mot de moi, et une porte. Qui l'ouvre ? | Not one shot. I was on the ridge, and I didn't understand what I was seeing. Now, I've got two hundred men in the capital waiting for a word from me, and a door. Who's opening it?
-- rend {} Vous. L'abri est à la République. | You are. The Vault belongs to the Republic.
-- traite {&SECRET>=3} Eux. Ce sont des citoyens de nulle part. Ils ont un traité à vous proposer. | They are. They're citizens of nowhere. They have a treaty to offer you.
-- silence {x(&SECRET == 1 or &SECRET == 2)} Personne. L'eau coule déjà. Laissez cette porte fermée. | Nobody. The water's already running. Leave that door shut.
-- morts {&SASVU=1; &MADSAI=0} Vous devriez savoir ce qu'il y a derrière. | You ought to know what's behind it.
+Vous vous êtes bien battu<^e>. J'ai tout vu depuis la crête. Maintenant, j'ai deux cents hommes à la capitale qui attendent un mot de moi, et un abri plein d'eau sous cette roche. A qui est-il ? | You fought well. I saw it all from the ridge. Now, I've got two hundred men in the capital waiting for a word from me, and a Vault full of water under this rock. Whose is it?
+? {&PORTOU=1} Pas un coup de feu, à part celui-là, et ils ont déterré la porte avec la poudre qui devait l'ensevelir. J'étais sur la crête, et je n'ai pas compris ce que je voyais. J'ai deux cents hommes à la capitale qui attendent un mot de moi, et un abri plein d'eau, ouvert. A qui est-il ? | Not one shot, except for that one, and they dug the door out with the powder that was going to bury it. I was on the ridge, and I didn't understand what I was seeing. I've got two hundred men in the capital waiting for a word from me, and a Vault full of water, wide open. Whose is it?
+? {&SIEGEV=1} Pas un coup de feu. J'étais sur la crête, et je n'ai pas compris ce que je voyais. Maintenant, j'ai deux cents hommes à la capitale qui attendent un mot de moi, et un abri plein d'eau sous cette roche. A qui est-il ? | Not one shot. I was on the ridge, and I didn't understand what I was seeing. Now, I've got two hundred men in the capital waiting for a word from me, and a Vault full of water under this rock. Whose is it?
+- rend {} A la République. Il est à vous. | The Republic's. It's yours.
+- traite {&SECRET>=3; &TRAITE=1} A ceux qui l'habitent. Ils ont écrit leurs conditions, et ils m'ont demandé de vous les apporter. [Lui donner la feuille d'Ada.] | It belongs to the people who live in it. They've written down their terms, and asked me to bring them to you. [Give her Ada's sheet.]
+- traite {&SECRET>=3; &TRAITE=0; &TRAITE:=2} A ceux qui l'habitent. Je vous propose un traité : ils donnent leur eau à la ville, et la République reste dehors. | It belongs to the people who live in it. I'm proposing a treaty: they give the town their water, and the Republic stays outside.
+- traite {&SECRET>=3; &TRAITE=2} A ceux qui l'habitent. Reparlons de ce traité. | It belongs to the people who live in it. Let's talk about that treaty again.
+- silence {x(&SECRET == 1 or &SECRET == 2)} A personne. L'eau coule déjà. Laissez cette roche où elle est. | Nobody's. The water's already running. Leave that rock where it is.
+- morts {&SASVU=1; &MADSAI=0} Vous devriez savoir ce qu'il y a, là-dessous. | You ought to know what's down there.
 - . {&PORMAD:=2} Vous ne passerez pas. [Se battre.] | You're not getting through. [Fight.]
 - . {} Laissez-moi un moment. | Give me a moment.
 = morts {&MADSAI:=1; xp 500}
 *Elle enlève son masque.* "Cent soixante-quatre", *répète-t-elle. Elle n'ajoute rien pendant longtemps. Puis :* "Mon rapport disait sept. Ils ont remplacé ma phrase." | *She takes off her mask.* "A hundred and sixty-four," *she repeats. For a long time she adds nothing. Then:* "My report said seven. They replaced my sentence."
 - accueil2 {} Celle-là, ils ne la remplaceront pas. | They won't replace this one.
 = accueil2
-Alors ? Qui ouvre ? | Well? Who opens it?
-? {&PORTOU=1} Alors ? Qui la garde ? | Well? Who guards it?
+Alors ? A qui est-il ? | Well? Whose is it?
 + accueil2
-- rend {} Vous. L'abri est à la République. | You are. The Vault belongs to the Republic.
-- traite {&SECRET>=3} Eux. Ils ont un traité à vous proposer. | They are. They have a treaty to offer you.
-- silence {x(&SECRET == 1 or &SECRET == 2)} Personne. L'eau coule déjà. | Nobody. The water's already running.
+- rend {} A la République. Il est à vous. | The Republic's. It's yours.
+- traite {&SECRET>=3; &TRAITE=1} A ceux qui l'habitent. Ils ont écrit leurs conditions, et ils m'ont demandé de vous les apporter. [Lui donner la feuille d'Ada.] | It belongs to the people who live in it. They've written down their terms, and asked me to bring them to you. [Give her Ada's sheet.]
+- traite {&SECRET>=3; &TRAITE=0; &TRAITE:=2} A ceux qui l'habitent. Je vous propose un traité : ils donnent leur eau à la ville, et la République reste dehors. | It belongs to the people who live in it. I'm proposing a treaty: they give the town their water, and the Republic stays outside.
+- traite {&SECRET>=3; &TRAITE=2} A ceux qui l'habitent. Reparlons de ce traité. | It belongs to the people who live in it. Let's talk about that treaty again.
+- silence {x(&SECRET == 1 or &SECRET == 2)} A personne. L'eau coule déjà. | Nobody's. The water's already running.
 - . {&PORMAD:=2} Vous ne passerez pas. [Se battre.] | You're not getting through. [Fight.]
 - . {} Laissez-moi un moment. | Give me a moment.
 = rend {&PORMAD:=1; &CAMPFI:=1; &FINSOI:=1; &SOIF:=5; xp 2500; caps 2000; fade; rep VH -60; rep JT -10; rep SO -10}
-*Elle fait un signe, et vingt hommes entrent au pas. Ils sont corrects. Ils disent "madame" et "monsieur". Une heure plus tard, il y a un drapeau dans la cantine, une liste sur la porte, et un prix sur l'eau.* "C'est provisoire", *dit-elle. Elle te paie, et elle ne te regarde pas.* | *She makes a sign, and twenty men march in. They're very correct. They say "ma'am" and* "sir." *An hour later there's a flag in the canteen, a list on the door, and a price on the water.* "It's temporary," *she says. She pays you, and doesn't look at you.*
+*Elle fait un signe, et vingt hommes descendent, en file. Ils sont corrects. Ils disent "madame" et "monsieur". Une heure plus tard, il y a un drapeau dans la cantine, une liste sur la porte, et un prix sur l'eau.* "C'est provisoire", *dit-elle. Elle te paie, et elle ne te regarde pas.* | *She makes a sign, and twenty men go down, in single file. They're very correct. They say "ma'am" and* "sir." *An hour later there's a flag in the canteen, a list on the door, and a price on the water.* "It's temporary," *she says. She pays you, and doesn't look at you.*
 - . {} [Prendre l'argent.] | [Take the money.]
 = traite
-Un traité, *dit-elle.* Avec des gens en pyjama. Elle le lit quand même. Ada l'a écrit au dos d'un plan de tuyauterie : l'eau pour la ville, gratuite ; pas un soldat dedans ; la porte ouverte, et c'est eux qui ont la clé. | A treaty, *she says.* With people in pajamas. She reads it anyway. Ada wrote it on the back of a plumbing diagram: water for the town, free; not one soldier inside; the door open, and they keep the key.
+*Elle déplie la feuille. C'est le dos d'un plan de tuyauterie, avec des écritures partout : l'eau pour la ville, gratuite ; pas un soldat dedans ; on entre et on sort quand on veut, et c'est eux qui gardent la clé.* "Un traité", *dit-elle.* "Avec des gens qui repassent leur combinaison." *Elle le relit depuis le début.* | *She unfolds the sheet. It's the back of a plumbing diagram, with handwriting all over it: water for the town, free; not one soldier inside; people come and go as they please, and they keep the key.* "A treaty," *she says.* "With people who iron their jumpsuits." *She reads it again from the top.*
+? {&TRAITE=2} "Et qui me dit qu'ils sont d'accord ?" *La grille du conduit grince. Ada Novak en sort à quatre pattes, avec un plan de tuyauterie plié en quatre. Au dos, tout l'abri a écrit : l'eau pour la ville, gratuite ; pas un soldat dedans ; on entre et on sort quand on veut, et c'est eux qui gardent la clé.* "On allait justement vous le demander", *te dit Ada. Maddox lit jusqu'en bas.* | "And who says they agree to that?" *The grating of the duct creaks. Ada Novak comes out on her hands and knees, with a plumbing diagram folded in four. On the back, the whole Vault has written: water for the town, free; not one soldier inside; people come and go as they please, and they keep the key.* "We were just about to ask you to," *Ada tells you. Maddox reads it to the end.*
 - traite_ok {&MADSAI=1} Ce serait la première phrase que personne ne remplace. | It'd be the first sentence nobody replaces.
 - traite_ok {&SARPRE=1; x(&CAMPTU != 1)} Sarnaï l'a déjà signé. | Sarnai's already signed it.
 - traite_ok {&PRISES=4} Dites à la capitale qu'il y avait du brouillard. | Tell the capital it was foggy.
@@ -94,7 +98,7 @@ Un traité, *dit-elle.* Avec des gens en pyjama. Elle le lit quand même. Ada l'
 - . {} Relisez-le. | Read it again.
 = traite_ok {&PORMAD:=1; &CAMPFI:=3; &FINSOI:=4; &SOIF:=5; xp 5000; caps 1000; karma 40; fade; rep VH 30; rep JT 20; rep SO 10}
 *Elle cherche un crayon. C'est June qui lui en donne un, et le commandant la regarde un moment, parce qu'elle a une valise à la main.* "Vous partez ?" *demande-t-elle.* "Je reviens", *dit June. Maddox signe, elle date, et elle souffle sur la mine comme si c'était de l'encre.* | *She looks for a pencil. It's June who gives her one, and the commander looks at her for a moment, because she's holding a suitcase.* "Are you leaving?" *she asks.* "I'm coming back," *says June. Maddox signs, dates it, and blows on the pencil marks as if they were ink.*
-- . {} [Tenir la porte.] | [Hold the door.]
+- . {} [Porter la feuille à Ada.] | [Take the sheet to Ada.]
 = traite_non
 "Je ne peux pas rentrer avec un bout de papier", *dit-elle.* "J'ai essayé, au printemps." | "I can't go home with a scrap of paper," *she says.* "I tried that in the spring."
 - accueil2 {iq 0} Alors parlons encore. | Then let's keep talking.

@@ -1,0 +1,76 @@
+@ BOBARSK | Ike Neal, patron du Skum Pitt | Ike Neal, owner of the Skum Pitt | Pas sur les bouteilles ! | Not the bottles! | depot | Ike Neal | Ike Neal
+! Un homme en vieille combinaison brune, derrière son comptoir. Il essuie toujours la même place, et le bois y est plus clair. | A man in old brown overalls, behind his counter. He keeps wiping the same spot, and the wood is paler there.
+* retour {met}
+* accueil
+= accueil {met; &BARVU:=1}
+Bienvenue au Skum Pitt. Ne cherchez pas, personne ne sait plus ce que ça voulait dire. *Il essuie le comptoir.* "Ike Neal. C'est mon arrière-grand-père qui l'a ouvert, et c'est lui qui a choisi le nom. On pense qu'il buvait." | Welcome to the Skum Pitt. Don't bother asking, nobody remembers what it was supposed to mean. *He wipes the counter.* "Ike Neal. My great-grandfather opened the place, and he's the one who picked the name. We think he drank."
+? {&SOIF>=1; x(&EAUDEP != 0)} Bienvenue au Skum Pitt. Je n'ai plus une goutte d'eau, alors j'ai rempli la salle. *Il essuie le comptoir, à sec.* "Ike Neal. En trois jours, j'ai vendu plus de bière qu'en un an, et je n'en suis pas fier. Les gens ne boivent pas, ils ont soif." | Welcome to the Skum Pitt. I haven't got a drop of water left, so the place is full. *He wipes the counter with a dry rag.* "Ike Neal. I've sold more beer in three days than in a year, and I'm not proud of it. These people aren't drinking, they're thirsty."
+= retour
+Le même tabouret ? On n'a pas de tabourets, mais c'est l'intention. | The usual stool? We don't have stools, but it's the thought that counts.
+? {&SOIF>=1; x(&EAUDEP != 0)} Encore debout ? Tant mieux. J'ai de la bière. De l'eau, non. | Still on your feet? Good. I've got beer. Water, no.
+? {&FINSOI=2} *Il ne reste personne devant le comptoir, et il l'essuie quand même.* "Je sers jusqu'à la dernière bouteille. Après, je prends la route, moi aussi." | *There's nobody left at the counter, and he's wiping it all the same.* "I'll serve until the last bottle. After that I'm taking the road, too."
+% Et avec ça ? | What else can I get you?
++ accueil,retour
+- biere {c>=5; caps -5; give 124 1} Une bière. [5 $] | A beer. [$5]
+- gnole {c>=12; caps -12; give 125 1} Quelque chose de plus fort. [12 $] | Something stronger. [$12]
+- urne {} Il est vieux, votre bar ? | Is this an old bar?
+- bruits {} Qu'est-ce qu'on raconte, au comptoir ? | What are people saying at the counter?
+- alambic {} C'est vous qui distillez tout ça ? | Do you distill all that yourself?
+- . {} Bonne soirée. | Have a good evening.
+= biere
+*Il la pose devant toi, et il tourne l'étiquette de ton côté.* "Elle n'est pas fraîche. Elle est à l'ombre." | *He sets it in front of you and turns the label your way.* "It isn't cold. It's been in the shade."
+- retour {iq 0} Ca ira. | That'll do.
+= gnole
+*Il verse, il recule d'un pas, et il attend que tu aies fini.* "Mon grand-père disait que si on peut encore lire l'étiquette après, c'est qu'elle est ratée. J'ai enlevé les étiquettes." | *He pours, takes a step back, and waits for you to finish.* "My grandfather used to say if you can still read the label afterward, the batch is no good. I took the labels off."
+- retour {iq 0} [Reposer le verre.] | [Put the glass down.]
+= urne
+Quatre-vingts ans, et il a brûlé deux fois. Il y avait une urne, sur ce comptoir, du temps du casino. Une bande de gamins a voulu la voler, et la ville a failli se battre pour ça. Personne n'a jamais su ce qu'elle avait de spécial. Mon arrière-grand-père disait qu'elle était surtout très laide. | Eighty years, and it's burned down twice. There was an urn on this counter, back in the days of the casino. A gang of kids tried to steal it, and the town nearly went to war over it. Nobody ever found out what was special about it. My great-grandfather said that mostly it was very ugly.
+- retour {iq 0} Dommage. J'aurais aimé la voir. | Pity. I'd have liked to see it.
+= bruits
+Que le Bureau des eaux compte les seaux, que Rose Darkwater compte ses balles, et que le shérif compte les jours. Ici, on ne compte rien. C'est pour ça qu'on y est bien. | That the Water Office counts buckets, Rose Darkwater counts her bullets, and the sheriff counts the days. In here nobody counts anything. That's why people like it.
+? {&SOIF>=1; x(&EAUDEP != 0)} Que l'eau ne reviendra pas. On le dit tout bas, et après, on commande autre chose. Il y a un homme, au fond, qui n'a pas quitté sa chaise des yeux depuis hier. Je ne lui demande rien. | That the water isn't coming back. They say it under their breath, and then they order something else. There's a man in the back who hasn't taken his eyes off his chair since yesterday. I'm not asking him anything.
+? {&FINSOI=2} Rien. *Il montre la salle vide.* "C'est la première fois qu'on n'y raconte rien." | Nothing. *He nods at the empty room.* "It's the first time nobody's been saying anything in here."
+? {&FINSOI=4} Qu'il y a des gens en bleu qui viennent voir la fontaine, et qui demandent s'ils ont le droit. J'en ai eu un, hier. Il a bu une bière, il a pleuré, et il m'a laissé un pourboire en boutons. | That there are people in blue coming to see the fountain, and asking if they're allowed to. I had one in yesterday. He drank a beer, he cried, and he left me a tip in buttons.
+- retour {iq 0} Je m'en souviendrai. | I'll remember that.
+= alambic
+*Il se retourne vers les cuves de cuivre, sur la table, comme on regarde ses enfants.* "Du maïs, du sucre quand il y en a, et de la patience. Il faut trois seaux d'eau pour faire une bouteille. Le Bureau des eaux le sait. Il vient goûter une fois par mois, pour vérifier." | *He turns to the copper stills on the table, the way you'd look at your children.* "Corn, sugar when there is any, and patience. It takes three buckets of water to make one bottle. The Water Office knows. They come and taste it once a month, to check."
+? {&SOIF>=1; x(&EAUDEP != 0)} *Il se retourne vers les cuves de cuivre, sur la table.* "Il faut trois seaux d'eau pour faire une bouteille. Alors elles sont froides, et celles que je vends sont les dernières." | *He turns to the copper stills on the table.* "It takes three buckets of water to make one bottle. So they're cold, and the ones I'm selling are the last."
+- retour {iq 0} Je vais en prendre soin, alors. | I'll take good care of it, then.
+
+@ BOLIEUM | Lieutenant Moreno, de la RNC | Lieutenant Moreno, of the NCR | Garde à vous ! | Fall in! | depot | Lieutenant Moreno | Lieutenant Moreno
+! Un officier de la RNC, debout à côté d'un bureau qui n'est pas le sien. Il a posé son casque par terre, pour ne pas le mettre sur les papiers. | An NCR officer, standing next to a desk that isn't his. He's put his helmet on the floor, so as not to set it on the papers.
+* mort {&PORMAD>=2}
+* retour {met}
+* accueil
+= accueil {met}
+Lieutenant Moreno. Le commandant est au ravin, devant l'Abri 48, avec la moitié de la garnison. J'ai ses clés, son courrier et son bureau. Si vous avez un message pour elle, c'est à moi qu'il faut le donner. | Lieutenant Moreno. The commander's at the ravine, outside Vault 48, with half the garrison. I've got her keys, her mail and her desk. If you have a message for her, I'm the one to give it to.
+= retour
+Elle n'est pas rentrée. *Il redresse une pile de papiers qui était déjà droite.* "Je ne touche à rien, comme ça, elle ne pourra pas dire que j'ai touché à quelque chose." | She isn't back. *He straightens a stack of papers that was straight already.* "I'm not touching anything, so she won't be able to say I touched something."
+% Autre chose ? | Anything else?
+= mort {met}
+Lieutenant Moreno. On m'a donné le commandement parce que j'étais le plus près de la porte. Dites ce que vous avez à dire, et ne me parlez pas du ravin. | Lieutenant Moreno. They gave me the command because I was standing closest to the door. Say what you have to say, and don't talk to me about the ravine.
+- . {} Je n'ai rien à dire. | I've got nothing to say.
++ accueil,retour
+- quand {} Quand est-ce qu'elle revient ? | When's she coming back?
++ accueil,retour,mort
+- chasse {&CASQUE=1; &CHASSE=0} On a cloué trois casques sur votre panneau, avec des queues de brahmine. | Somebody nailed three helmets to your sign, with brahmin tails.
+- finie {&CHASSE=5} Togoril est mort. | Togoril's dead.
++ accueil,retour
+- . {} Au revoir, lieutenant. | Goodbye, Lieutenant.
+= quand
+Quand quelqu'un lui aura dit à qui est cet abri. Elle a deux cents hommes à la capitale qui attendent un mot, et elle n'écrira pas ce mot sans vous avoir parlé. C'est ce qu'elle m'a dit. *Il baisse un peu la voix.* "Je crois qu'elle espère que vous aurez une idée." | When somebody's told her who that Vault belongs to. She's got two hundred men in the capital waiting for a word, and she won't write that word until she's talked to you. That's what she told me. *He lowers his voice a little.* "I think she's hoping you'll have an idea."
+- retour {iq 0} Je vais y aller. | I'll go.
+= chasse
+Je les ai vus. J'ai mangé avec deux de ces trois-là, dimanche. *Il ne regarde pas la carte, il la connaît.* "Il y a un vieil homme, dans l'est, que tous les Khans appellent Khan. Il s'appelle Togoril. Il a regardé la ville avoir soif, et maintenant il sait qu'elle peut avoir peur." | I saw them. I had dinner with two of those three on Sunday. *He doesn't look at the map, he knows it.* "There's an old man out east that all the Khans call Khan. His name's Togoril. He watched this town go thirsty, and now he knows it can be scared."
+- chasse2 {} Et la garnison ? | What about the garrison?
+- . {} Je vais y réfléchir. | I'll think about it.
+= chasse2
+La garnison ne sort plus de cette rue. C'est écrit, et c'est signé Maddox. *Il pose le doigt au nord-est.* "Mais elle a laissé une enveloppe, et un ordre avec : payer celui qui ira. On a suivi leurs traces jusqu'ici. Après, il faudra trouver le camp suivant, et le suivant, jusqu'à lui." | The garrison doesn't leave this street anymore. It's in writing, and it's signed Maddox. *He puts his finger on the map, to the northeast.* "But she left an envelope, and an order to go with it: pay whoever goes. We followed their tracks to here. After that you'll have to find the next camp, and the next, until you get to him."
+- chasse3 {&CHASSE:=1; area $A_KA; caps 1000} J'irai jusqu'au dernier. | I'll go all the way to the last one.
+- . {} Pas maintenant. | Not now.
+= chasse3
+*Il compte mille dollars, il te fait signer un reçu, puis il déchire le reçu.* "Allez-y", *dit-il.* "Quand ce sera fait, revenez ici. Elle ou moi, il y aura quelqu'un." | *He counts out a thousand dollars, has you sign a receipt, then tears up the receipt.* "Go on," *he says.* "When it's done, come back here. Her or me, there'll be somebody."
+- . {} [Prendre l'argent.] | [Take the money.]
+= finie {&CHASSE:=6; caps 6000; xp 4000; karma 25; rep JT 20}
+*Il se met au garde-à-vous, tout seul, devant un bureau vide. Cela dure trois secondes. Ensuite, il ouvre le registre du commandant, il raye trois noms, et il te paie.* "Je le lui dirai", *dit-il.* "Mais je crois que je vais d'abord le dire à la rue." | *He comes to attention, all alone, in front of an empty desk. It lasts three seconds. Then he opens the commander's register, crosses out three names, and pays you.* "I'll tell her," *he says.* "But I think I'm going to tell the street first."
+- . {} Au revoir, lieutenant. | Goodbye, Lieutenant.

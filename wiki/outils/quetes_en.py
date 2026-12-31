@@ -597,9 +597,9 @@ q('254','What\'s behind the grating','Helen Darkwater, the mayor',[
  'Decide what the residents should know: the reception microphone tells everything, Oakes can confess himself (Speech, or steal the unfinished letter), or you keep quiet. Iris knows how to talk into a microphone. If the water isn\'t running yet, ask Oakes for it, or Ada once everybody knows.',
  'Outside, Jochi wants to blow up the door. Fight alongside your allies, talk to him, or cut his fuse (Traps); Sarnai can stop him, if you helped her and went to tell her where the Vault is.',
  'Then Maddox is waiting in front of the cliff: who does the Vault belong to? Your answer decides the ending. Go and see the mayor to finish.'],
- [('**The Republic**: “You are. The Vault belongs to the Republic.”','2500 XP, $2000; the water runs, and it has to be paid for'),
-  ('**A free Vault**: “They are. They\'re citizens of nowhere. They have a treaty to offer you.” The residents have to know, and you need a good reason (Sarnai, the airlock shown to Maddox, the Spring spared, the same water found at the quarry and in the cave, or Speech, very hard)','5000 XP, $1000, karma +40'),
-  ('**Silence**: “Nobody. The water\'s already running. Leave that door shut.”, then “No. Drink.” to the mayor','2500 XP, karma -50'),
+ [('**The Republic**: “The Republic\'s. It\'s yours.”','2500 XP, $2000; the water runs, and it has to be paid for'),
+  ('**A free Vault**: “It belongs to the people who live in it. They\'ve written down their terms, and asked me to bring them to you.” (Ada\'s sheet, at the pumps: “And if somebody wants to come in?”), or, without the sheet, “It belongs to the people who live in it. I\'m proposing a treaty: they give the town their water, and the Republic stays outside.” The residents have to know, and you need a good reason (Sarnai, the airlock shown to Maddox, the Spring spared, the same water found at the quarry and in the cave, or Speech, very hard)','5000 XP, $1000, karma +40'),
+  ('**Silence**: “Nobody\'s. The water\'s already running. Leave that rock where it is.”, then “No. Drink.” to the mayor','2500 XP, karma -50'),
   ('**The door blows**: “I won\'t stop you.”, then “I don\'t live anywhere. Light it.”','1500 XP, karma -100; the town has no more water')],
  'Talk to June before the end: she is the next to leave. If you tell her the truth, Oakes gives in more easily.')
 page('khans','Hunting the Khans','Once the water is back, the last Khans show themselves. Three camps, then their lair. Each can be settled without a fight, and Togoril takes note.',2)
