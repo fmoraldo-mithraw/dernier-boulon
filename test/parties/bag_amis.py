@@ -5,6 +5,7 @@ KEY,_,LV=os.environ['NOM'].split('_',2)[2].partition('_'); fois=int(os.environ.g
 maps=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','bench','data','data','maps.txt'),encoding='latin1').read()
 g=re.search(r'Map="(\w+)"[^{}]*Key="'+KEY.upper()+'"',open('src/Trials.cs',encoding='utf-8').read())[1]
 b['map']=int(re.search(r'(?is)\[Map (\d+)\](?:(?!\[Map).)*?map_name\s*=\s*'+g.lower()+r'2?\b',maps)[1]); hard=g in ('CAMPKH','GUE','SOURCE')
+b['at']={'fauxlu':(86,134),'erdkeb':(98,104)}.get(KEY,b['at'])          # la case d'ou l'on voit tout le monde : ailleurs, une tente ou une pile gene le tir
 b['who']=[(w[0],w[1],w[2],w[4] if hard else w[3],w[4],w[5],*((16777216,)*0),w[6],w[7]) for w in b['who']]
 for n in ([int(LV)] if LV else [5,10,15] if not hard else [10,15]):
     new(); go(b['map'],b['at'][0],b['at'][1],b['e']); q('garde 5',wait=2); l=[]
