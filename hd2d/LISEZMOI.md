@@ -1,0 +1,32 @@
+# L'éclairage HD-2D
+
+Lumières, ombres, halos et flou par-dessus le jeu d'origine. Le jeu dessine sa carte comme d'habitude ; un sfall 4.4.8 modifié note à quoi appartient chaque pixel et où il se trouve, puis la carte graphique (DirectX 9) refait l'éclairage. L'interface, les textes, les clics et les sauvegardes ne changent pas.
+
+- **F11** : allumer ou éteindre. **F9** : couper ou remettre le flou (gardé d'une partie à l'autre).
+- Réglages : `hd2d.ini`, à côté du jeu (écrit par `installe.py`, avec ses explications).
+- Poser : `python3 hd2d/installe.py DOSSIER_DU_JEU` (`install.sh` le fait). Enlever : `--enleve` remet le `ddraw.dll` et les réglages d'avant, gardés dans `_anciens_mods`.
+- L'affichage passe du patch haute résolution (`GRAPHICS_MODE=2`) à sfall (`Mode=6`, plein écran sans bordure). La vue garde sa taille : 2560 x 1440 avec `SCALE_2X` devient 1280 x 720 agrandi deux fois.
+
+## Les fichiers
+- `ddraw.dll` : la version compilée. sfall est sous licence GPL v3, donc la source de nos changements l'accompagne : `source/`.
+- `source/` : `HD2D.cpp` (accroches, touches, essais), `HD2DLight.inl` (lampes, obstacles, passes), `hd2d.hlsl` (shaders), `sfall.patch` (les quelques lignes changées dans sfall).
+- `fabrication/` : pour refaire le `ddraw.dll`. `essais/` : pour le jouer sans fenêtre.
+
+## Refabriquer
+L'atelier est `E:\hd2d-essai` (les scripts ont ce chemin) :
+1. `git clone https://github.com/sfall-team/sfall.git sfall`, version `v4.4.8`, puis `git apply --ignore-whitespace sfall.patch`.
+2. `HD2D.cpp`, `HD2D.h`, `HD2DLight.inl` dans `sfall/sfall/Modules/`, `hd2d.hlsl` dans `sfall/sfall/HLSL/HD2D/`. `compile.sh`, `d3dx9.h`, `essai.targets` dans `compat/`.
+3. `bash shaders.sh` puis `bash fab.sh` : Visual Studio et le kit Windows suffisent, pas de SDK DirectX. Le résultat est dans `sortie/`. Le recopier ici, avec la source.
+
+Compiler sans SSE2 (`essai.targets`) : sinon sfall plante dès qu'il prépare les scripts globaux.
+
+## Essayer
+`essai.sh nom partie controle photos "ms:geste"` lance une copie du jeu (`essai_jeu`) qui charge une vraie sauvegarde, se photographie et se ferme. Aucune fenêtre, ni souris ni clavier pris : on peut jouer à côté. Variables : `CARTE`, `CASE`, `HEURE`, `ACTIF`, `FIN`, `FLOU`, `COMBAT` (arme du joueur), `SUITE` (une arme par tour), `MAX` (secondes). Gestes : code DirectInput, 0 allumer ou éteindre, 900 parler au plus proche, 901 couper le flou. `controle` 1 colorie la nature de chaque pixel. `gl_hd2d.sh` fabrique le script qui emmène le joueur sur la carte.
+
+## Pièges
+- Pendant un chargement, le jeu rafraîchit l'écran : ne lire **aucun** dessin à ce moment-là (`reading`, `loading`), sinon il plante dans `obj_insert`, une fois sur trois. Un essai doit dessiner comme une vraie partie, pas attendre la carte.
+- La liste des objets repart à zéro à chaque image complète. Quand elle s'accumulait, elle débordait au bazar de la RNC et tout scintillait.
+- Le défilement montre une image à moitié faite : `Hold` et le quart de carte non reconnu gardent la précédente.
+- Pas de halo autour d'une source invisible : on ne verrait qu'un globe qui flotte.
+- Une personne est un corps rond pour les ombres, jamais la largeur de son dessin (l'arme tendue faisait une plaque).
+- Un comptoir est fait de morceaux de mur : `LowWall` l'éclaire par le dessus.

@@ -21,4 +21,6 @@ P
 fi
 # Les reputations de nos lieux, sur la fiche du personnage (rubrique Karma). Copie de surete avant.
 [ -f "$GAME/ddraw.ini" ] && [ -f work/cityreps.txt ] && python3 tools/reputations.py "$GAME/ddraw.ini" work/cityreps.txt "$GAME/_anciens_mods"
+# L'eclairage HD-2D (un sfall modifie) : pose ou mis a jour, sauf si on l'a enleve avec hd2d/installe.py --enleve.
+python3 hd2d/installe.py "$GAME" --si-voulu || true
 echo "Installe."

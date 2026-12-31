@@ -1,0 +1,2 @@
+# compile.sh [configuration] : sfall de l'essai -> E:\hd2d-essai\sortie\ddraw.dll
+MSYS2_ARG_CONV_EXCL='*' "/c/Program Files/Microsoft Visual Studio/18/Community/MSBuild/Current/Bin/MSBuild.exe" 'E:\hd2d-essai\sfall\sfall\ddraw.vcxproj' /m /nologo /v:m /p:Configuration=${1:-Release} /p:Platform=Win32 /p:PlatformToolset=v145 /p:WindowsTargetPlatformVersion=10.0.26100.0 '/p:ForceImportBeforeCppTargets=E:\hd2d-essai\compat\essai.targets' /p:WholeProgramOptimization=false '/p:OutDir=E:\hd2d-essai\sortie\' '/p:IntDir=E:\hd2d-essai\objets\'

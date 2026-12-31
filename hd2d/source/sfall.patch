@@ -1,0 +1,184 @@
+diff --git a/sfall/InputFuncs.cpp b/sfall/InputFuncs.cpp
+index 9ae8c85..32c90c2 100644
+--- a/sfall/InputFuncs.cpp
++++ b/sfall/InputFuncs.cpp
+@@ -28,6 +28,7 @@
+ #include "Modules\Graphics.h"
+ #include "Modules\HookScripts\Common.h"
+ 
++#include "Modules\HD2D.h"
+ #include "InputFuncs.h"
+ 
+ namespace sfall
+@@ -208,6 +209,7 @@ public:
+ 	// Only called for the mouse
+ 	HRESULT __stdcall GetDeviceState(DWORD a, LPVOID b) {
+ 		Graphics::RefreshGraphics();
++		if (HD2D::Essai()) { std::memset(b, 0, a); return DI_OK; }      // en essai, ni la souris ni le clavier du joueur
+ 		if (DeviceType != kDeviceType_MOUSE) {
+ 			return RealDevice->GetDeviceState(a, b);
+ 		}
+@@ -296,6 +298,7 @@ public:
+ 		onInputLoop.invoke();
+ 
+ 		if (!buf || bufferedPresses.empty() || (d & DIGDD_PEEK)) {
++			if (HD2D::Essai()) { *count = 0; return DI_OK; }
+ 			HRESULT hr = RealDevice->GetDeviceData(a, buf, count, d);
+ 			if (FAILED(hr) || !buf || !(*count)) return hr;
+ 
+@@ -338,6 +341,7 @@ public:
+ 	}
+ 
+ 	HRESULT __stdcall SetCooperativeLevel(HWND a, DWORD b) {
++		if (HD2D::Essai()) b = DISCL_BACKGROUND | DISCL_NONEXCLUSIVE;
+ 		if (DeviceType == kDeviceType_KEYBOARD && backgroundKeyboard) b = DISCL_BACKGROUND | DISCL_NONEXCLUSIVE;
+ 		if (DeviceType == kDeviceType_MOUSE && backgroundMouse) b = DISCL_BACKGROUND | DISCL_NONEXCLUSIVE;
+ 		/*if (DeviceType == kDeviceType_MOUSE) {
+diff --git a/sfall/Modules/Graphics.cpp b/sfall/Modules/Graphics.cpp
+index bcf5167..59f00e0 100644
+--- a/sfall/Modules/Graphics.cpp
++++ b/sfall/Modules/Graphics.cpp
+@@ -34,6 +34,7 @@
+ #include "..\HLSL\L8PixelShader.h"
+ 
+ #include "Graphics.h"
++#include "HD2D.h"
+ 
+ namespace sfall
+ {
+@@ -260,6 +261,7 @@ static void ResetDevice(bool create) {
+ 		#endif
+ 	} else {
+ 		dlog("Resetting D3D9 Device...", DL_MAIN);
++		HD2D::Lost();
+ 		d3d9Device->Reset(&params);
+ 		if (gpuBltEffect) gpuBltEffect->OnResetDevice();
+ 		ScriptShaders::OnResetDevice();
+@@ -388,7 +390,7 @@ static void Present() {
+ }
+ 
+ static void Refresh() {
+-	if (DeviceLost) return;
++	if (DeviceLost || HD2D::Hold()) return;
+ 
+ 	d3d9Device->BeginScene();
+ 	d3d9Device->SetStreamSource(0, vertexOrigRes, 0, sizeof(VertexFormat));
+@@ -411,15 +413,27 @@ static void Refresh() {
+ 			d3d9Device->SetTexture(0, sTex1);
+ 		}
+ 	}
++	DWORD fine = Graphics::GPUBlt ? HD2D::Scale(ResWidth, ResHeight, gWidth, gHeight, ScriptShaders::Count() > 0) : 0;
++	if (Graphics::GPUBlt && !fine) {
++		d3d9Device->EndScene();
++		if (!HD2D::Apply(d3d9Device, sSurf1, mainTex, gpuPalette, ResWidth, ResHeight, 1)) return;      // image a moitie faite : garder la precedente
++		d3d9Device->BeginScene();
++	}
+ 	ScriptShaders::Refresh(sSurf1, sSurf2, sTex2);
+ 
+ 	d3d9Device->SetStreamSource(0, vertexSfallRes, 0, sizeof(VertexFormat));
+ 	d3d9Device->SetRenderTarget(0, backBuffer);
+ 
+ 	d3d9Device->DrawPrimitive(D3DPT_TRIANGLESTRIP, 0, 2); // render square with a texture image (mainTexD/sTex1/sTex2) to the backBuffer
++	if (fine) {            // la lumiere, a la taille de l'ecran
++		d3d9Device->EndScene();
++		if (!HD2D::Apply(d3d9Device, backBuffer, mainTex, gpuPalette, ResWidth, ResHeight, fine)) return;
++		d3d9Device->BeginScene();
++	}
+ 	DrawFPS();
+ 
+ 	d3d9Device->EndScene();
++	HD2D::Shown(d3d9Device, backBuffer, gWidth, gHeight);
+ 	Present();
+ }
+ 
+@@ -1167,6 +1181,10 @@ static __declspec(naked) void GNW95_SetPalette_replacement() {
+ 
+ static DWORD forcingGraphicsRefresh = 0;
+ 
++void Graphics::Redraw() {
++	if (mode >= 4 && d3d9Device && !PlayAviMovie) Refresh();
++}
++
+ void Graphics::RefreshGraphics() {
+ 	if (forcingGraphicsRefresh && !Graphics::PlayAviMovie) Refresh();
+ }
+diff --git a/sfall/Modules/Graphics.h b/sfall/Modules/Graphics.h
+index a59fc62..73e2152 100644
+--- a/sfall/Modules/Graphics.h
++++ b/sfall/Modules/Graphics.h
+@@ -81,6 +81,7 @@ public:
+ 	static bool AviMovieWidthFit;
+ 
+ 	static void RefreshGraphics();
++	static void Redraw();   // HD-2D : la meme image, avec ses lumieres qui bougent
+ 	static void __stdcall ForceGraphicsRefresh(DWORD d);
+ 
+ 	static void BackgroundClearColor(long indxColor);
+diff --git a/sfall/WinProc.cpp b/sfall/WinProc.cpp
+index 2f1e801..69ed7b8 100644
+--- a/sfall/WinProc.cpp
++++ b/sfall/WinProc.cpp
+@@ -23,6 +23,7 @@
+ #include "version.h"
+ 
+ #include "WinProc.h"
++#include "Modules\HD2D.h"
+ 
+ namespace sfall
+ {
+@@ -112,6 +113,7 @@ static long __stdcall WindowProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPar
+ 		if ((wParam & 0xFFF0) == SC_SCREENSAVE || (wParam & 0xFFF0) == SC_MONITORPOWER) return 0;
+ 		break;
+ 	case WM_ACTIVATEAPP:
++		if (HD2D::Essai()) wParam = 1;
+ 		fo::var::setInt(FO_VAR_GNW95_isActive) = wParam;
+ 		if (wParam) { // active
+ 			/*point.x = 0;
+@@ -209,6 +211,7 @@ void WinProc::SetSize(long w, long h, char scaleX2) {
+ 
+ // Sets the window style and its position/size
+ void WinProc::SetStyle(long windowStyle) {
++	if (HD2D::Essai()) return;
+ 	SetWindowLongA(window, GWL_STYLE, windowStyle);
+ 	RECT r;
+ 	r.left = 0;
+diff --git a/sfall/ddraw.vcxproj b/sfall/ddraw.vcxproj
+index f8bcdba..88ffc07 100644
+--- a/sfall/ddraw.vcxproj
++++ b/sfall/ddraw.vcxproj
+@@ -472,6 +472,7 @@
+     <ClInclude Include="Modules\Explosions.h" />
+     <ClInclude Include="Modules\FileSystem.h" />
+     <ClInclude Include="Modules\Graphics.h" />
++    <ClInclude Include="Modules\HD2D.h" />
+     <ClInclude Include="Modules\TalkingHeads.h" />
+     <ClInclude Include="Modules\HeroAppearance.h" />
+     <ClInclude Include="Modules\HookScripts.h" />
+@@ -590,6 +591,7 @@
+     <ClCompile Include="Modules\Criticals.cpp" />
+     <ClCompile Include="ddraw.cpp" />
+     <ClCompile Include="Modules\Graphics.cpp" />
++    <ClCompile Include="Modules\HD2D.cpp" />
+     <ClCompile Include="Modules\DebugEditor.cpp" />
+     <ClCompile Include="InputFuncs.cpp" />
+     <ClCompile Include="Modules\Elevators.cpp" />
+diff --git a/sfall/main.cpp b/sfall/main.cpp
+index 3bd9830..fc5cf6f 100644
+--- a/sfall/main.cpp
++++ b/sfall/main.cpp
+@@ -43,6 +43,7 @@
+ #include "Modules\ExtraSaveSlots.h"
+ #include "Modules\FileSystem.h"
+ #include "Modules\Graphics.h"
++#include "Modules\HD2D.h"
+ #include "Modules\HeroAppearance.h"
+ #include "Modules\HookScripts.h"
+ #include "Modules\Input.h"
+@@ -119,6 +120,7 @@ static void InitModules() {
+ 	manager.add<FileSystem>();
+ 	manager.add<LoadOrder>();
+ 	manager.add<LoadGameHook>();
++	manager.add<HD2D>();
+ 	manager.add<MainLoopHook>();
+ 	manager.add<ExtraArt>();
+ 
