@@ -1,0 +1,5 @@
+set -e; T=~/hd_essai_linux; rm -rf $T; mkdir -p $T/work/installateur; cd $T; R=/mnt/e/gitroot/dernier-boulon; cp -r $R/installateur $R/hd2d .; cp /mnt/e/hd2d-essai/inst/p/* work/installateur/; sed -i 's/\r$//' installateur/*.sh; bash installateur/paquet_linux.sh $T/essai.run
+G=$T/jeu; mkdir -p $G/mods; cd $G; : > master.dat; : > critter.dat; : > fallout2.exe; cp /mnt/e/hd2d-essai/essai_jeu/mods/rpu.dat mods/; printf 'rpu.dat\r\n' > mods/mods_order.txt; O=/mnt/e/hd2d-essai/origine; cp $O/ddraw.dll DDRAW.DLL; cp $O/ddraw.ini ddraw.ini; cp $O/f2_res.ini F2_res.ini
+e() { grep -hE "^(Mode|GraphicsW|GRAPHICS_M|SCALE_2X|SCR_[WH])" ddraw.ini F2_res.ini | tr -d '\r' | tr '\n' ' '; cmp -s DDRAW.DLL $O/ddraw.dll && echo "[sfall]" || echo "[hd2d]"; }
+x() { python3 $T/essai.run --silent --lang=fr --folder=$G "$@" 2>&1 | tail -3; e; }
+echo "== sans"; x; echo "== HD-2D sans DirectX"; x --hd2d; cp /mnt/e/hd2d-essai/essai_jeu/d3dx9_43.dll .; echo "== HD-2D"; x --hd2d; echo "== mise a jour"; x; echo "== mod enleve"; x --remove; cmp ddraw.ini $O/ddraw.ini && cmp F2_res.ini $O/f2_res.ini && echo "reglages remis"; ls
