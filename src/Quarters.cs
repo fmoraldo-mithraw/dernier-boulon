@@ -148,6 +148,7 @@ public static partial class Quarters {
   bool Stairs(MapObject o){ string a=Town.Art(o); return a.Contains("stway")||a.Contains("hole")||a.Contains("stair")||a.Contains("ladd")||a.Contains("ldr")||a.Contains("manh")||a.Contains("trap"); }
   t.CopyBox("ABBEY.MAP",0,X0,Y0,X1,Y1,X0+DX,Y0+DY,o=>((o.Pid>>24)==3||(o.Pid>>24)==2)&&!Stairs(o)&&o.Pid!=(2<<24|484));
   var abbey=T.Map("ABBEY.MAP"); for(int y=Y0&~1;y<=Y1;y+=2) for(int x=X0&~1;x<=114;x+=2) t.M.Tiles[0][Sq(x+DX,y+DY)]=abbey.Tiles[0][Sq(x,y)];   // floor and roof, up to the east wall: beyond it the Abbey's ground is in shadow
+  for(int y=92;y<=108;y+=2) foreach(int x in new[]{74,76}) t.M.Tiles[0][BuildingGeometry.SquareOf(x,y)]=t.M.Tiles[0][BuildingGeometry.SquareOf(x,y)]&0xFFFF|0x10000;   // two rows of the roof of the house next door, which was not copied: they hung in the air (Fabien)
   t.S(658,114,83); Many(t,true,(383,86,120));
   return t; }
  /// The pumping station of the vault, under Harmony: where Protocol 9 was carried out, twenty-four years ago. Level 0: the ladder, the watchers' dormitory, the gas, the machine that
