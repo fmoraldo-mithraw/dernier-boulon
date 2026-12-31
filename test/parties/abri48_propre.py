@@ -2,11 +2,11 @@
 import sys,os; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 SRC=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'ami_sidonie.py'),encoding='utf-8').read(); exec(SRC[:SRC.index('# L\'amitie de Sidonie')])
 maps=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','bench','data','data','maps.txt'),encoding='latin1').read(); num=lambda n: int(re.search(r'(?is)\[Map (\d+)\](?:(?!\[Map).)*?map_name\s*=\s*'+n.lower()+r'2?\b',maps).group(1))
-new()
+new(); cmd('sets bosecniv 1')
 import glob
 for c in ('abri48','nivo48'):   # une carte deja vue avec une version plus ancienne : on y passe, puis on oublie le drapeau de sa liste
     go(num(c),95,100,0); time.sleep(.5)
-    f=re.findall(r'"(bp%s...)"'%c[:3],open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','work','ssl',c+'.ssl'),encoding='latin1').read()); print(c,sorted(set(f))); go(num('depot1'),101,150,0); [cmd('sets %s 0'%q) for q in set(f)]
+    f=re.findall(r'"(bp%s...)"'%c[:3],''.join(open(q,encoding='latin1').read() for q in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','work','**',c+'.ssl'),recursive=True))); print(c,sorted(set(f))); go(num('depot1'),101,150,0); [cmd('sets %s 0'%q) for q in set(f)]
 def la(pid,x,y,e): n=len(log()); cmd('look %d %d %d'%(h(x,y),e,pid),wait=.6); return 'look nothing' not in log()[n:]
 P2=33554432
 for k,(x,y) in dict(ada=(125,121),pompes=(98,79),consoles=(110,91),banc=(78,120)).items(): go(num('abri48'),x,y,1); time.sleep(.8); shot('a48_'+k)

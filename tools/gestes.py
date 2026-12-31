@@ -16,6 +16,13 @@ def corpse(path):
                 at[of[r]]=len(body); body+=struct.pack('>HHIhh',w,h,s,0,0)+px
         new.append(at[of[r]])
     return struct.pack('>IHHH',ver,fps,0,1)+bytes(24)+struct.pack('>6I',*new)+struct.pack('>I',len(body))+body
+def ensemble(paths):
+    """Six fichiers d'une seule direction en un seul .frm."""
+    d0=open(paths[0],'rb').read(); body=b''; of=[]; dx=[]; dy=[]
+    for r,p in enumerate(paths):
+        d=open(p,'rb').read() if os.path.exists(p) else d0; o=struct.unpack('>6I',d[34:58]); q=62+(o[r] if 62+o[r]<len(d) else 0); n=struct.unpack('>H',d[8:10])[0]; of.append(len(body)); dx.append(struct.unpack('>6h',d[10:22])[r]); dy.append(struct.unpack('>6h',d[22:34])[r])
+        for k in range(n): w,h,s,ox,oy=struct.unpack('>HHIhh',d[q:q+12]); body+=d[q:q+12+s]; q+=12+s
+    return d0[:10]+struct.pack('>6h',*dx)+struct.pack('>6h',*dy)+struct.pack('>6I',*of)+struct.pack('>I',len(body))+body
 def complete(folder):
     n=0; near={'j':'p','h':'o','d':'q','m':'s'}
     for f in os.listdir(folder):
@@ -29,5 +36,8 @@ def complete(folder):
         if not m: continue
         to=os.path.join(folder,m[1]+'r'+m[2]+'.'+m[3])
         if not os.path.exists(to): open(to,'wb').write(corpse(os.path.join(folder,f))); dead+=1
+    for f in os.listdir(folder):       # un corps deja au sol se lit dans un .frm, jamais dans un .fr0 : sans lui il n'a pas de dessin, et si un autre corps est sur sa case, le moteur plante en revenant sur la carte (Dorj, au motel, 31 decembre 2026)
+        m=re.match(r'^(.{6}r[a-p])\.fr0$',f)
+        if m and not os.path.exists(os.path.join(folder,m[1]+'.frm')): open(os.path.join(folder,m[1]+'.frm'),'wb').write(ensemble([os.path.join(folder,'%s.fr%d'%(m[1],r)) for r in range(6)])); dead+=1
     print('gestes ajoutes :',n,', corps couches :',dead,'dans',folder); return n
 if __name__=='__main__': complete(sys.argv[1])

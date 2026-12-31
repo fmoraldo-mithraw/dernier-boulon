@@ -16,7 +16,7 @@ static class Slots{
 /// tools/directeur.py (Fabien, of the former one: "just a big blue robobrain"). One file for each thing he does; here, which files of the game each of them fills.
 static class Addressee{
  public const string Name="reserv"; public const int Slot=18; // the burning stick figure of the developers, never seen; at this number it is its own stand-in
- static readonly Dictionary<string,string> does=new(){ ["aa"]="aa",["ab"]="ab",["at"]="at",["an"]="an",["ao"]="ao",["ap"]="ap",["al"]="al",["ak"]="ak",["as"]="as aq ar",["tir"]="ij jj",["rafale"]="ik il jk",["vise"]="ic ih jc jh",["baisse"]="id ii jd ji",["tenu"]="ia ja",["mort"]="ba bb bd bf bg bi bl bo bp bm bh bk",["corps"]="ra rb rd rf rg ri rl ro rp" };
+ static readonly Dictionary<string,string> does=new(){ ["aa"]="aa",["ab"]="ab",["at"]="at",["an"]="an",["ao"]="ao",["ap"]="ap",["al"]="al",["ak"]="ak",["as"]="as aq ar",["tir"]="ij jj",["rafale"]="ik il jk",["vise"]="ic ih jc jh",["baisse"]="id ii jd ji",["tenu"]="ia ja",["mort"]="ba bb bd bf bg bi bl bo bp bm bh bk",["corps"]="ra rb rd rf rg ri rl ro rp rm rh rk" };
  /// The height of the feet belongs in the header of three gestures only: standing, walking, running. When one gesture follows another the engine keeps the offset of the standing one and adds the header of the new one, so with the same height in
  /// both he went down by eleven pixels each time he fired or was hit (Fabien). Every drawing of the game follows this: its aim, armed stance, blows, falls and bodies are all at zero.
  static byte[] Feet(byte[] d,string gesture){ if(gesture is "aa" or "ab" or "at") return d; var z=(byte[])d.Clone(); for(int i=10;i<34;i++) z[i]=0; return z; }
