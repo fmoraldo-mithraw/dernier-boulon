@@ -39,7 +39,7 @@ public static partial class Make{
    case "BOSARNA": case "BOKHANG": case "BOKHANF": return Acts(6,Js("PRISES")+" == 3"+(n=="BOKHANF"?" or ("+Js("PRISES")+" == 2)":""),null,more:here);
    case "BOLIEUT": case "BOSOLSO": return Acts(6,"("+Js("PRISES")+" == 0) or ("+Js("PRISES")+" == 4)",null,more:here+Charge("("+Js("PRISES")+" == 2) and "+On("SO"),KHANS),fights:false);
    case "BOHOLMP": return Acts(6,"("+Js("AMIERD")+" < 3)",null,more:here);
-   case "BOPRISO": return Acts(6,"("+Js("FUSIL")+" >= 3)",null,onlyEnter:true);
+   case "BOPRISO": return Acts(6,"("+Js("FUSIL")+" >= 3)",null,more:"   if ("+Js("FUSIL")+" >= 3) then call bo_state;\n");   // the sheriff opens the cell while one is still there: he goes at once (Fabien saw him inside after he had been set free)
    case "BOADLER": return Acts(6,"("+Js("ADLER")+" == 6)",null,"   "+Jset("ADLER","4")+"\n","   if (("+Js("ADLER")+" == 7) and (combat_is_initialized == 0)) then begin\n      if (obj_can_see_obj(self_obj, dude_obj)) then attack_complex(dude_obj, 0, 1, 0, 0, 30000, 0, 0);\n   end\n",onlyEnter:true);
    case "BOTEMPO": return Acts(6,"("+Js("TEMSOR")+" != 3) or ("+Js("FINSOI")+" == 2)",null,more:here);
    // the Ranger who goes with the player from the mission to the Station (Fabien). One of him on each map where he may be: he comes up beside the player, keeps close, and shoots when blows are struck

@@ -759,7 +759,7 @@ Vides ! Ils étaient vides ! *Il pose la louche.* "Pour transvaser. C'est ce qu'
 - . {} Vous auriez dû en parler. | You should have told somebody.
 - . {} [Le laisser compter.] | [Leave him to his counting.]
 + accueil,retour,repos,cher
-- gage {&FUSCOR=1; &FUSIL=2; &FUSPRI=0} Vous avez un fusil en gage. Celui de Killian. | You're holding a rifle in pawn. Killian's.
+- gage {&FUSCOR=1; x(&FUSIL == 2 or &FUSIL == 3); &FUSPRI=0} Vous avez un fusil en gage. Celui de Killian. | You're holding a rifle in pawn. Killian's.
 
 
 @ BOROSED | Rose Darkwater, marchande | Rose Darkwater, storekeeper | Pas dans mon magasin ! | Not in my store! | depot | Rose Darkwater | Rose Darkwater
@@ -775,8 +775,8 @@ Vous revoilà. Le comptoir est toujours là, moi aussi, et je n'ai rien baissé.
 - retour {barter 60} Montrez-moi ce que vous avez. | Show me what you've got.
 - creditz {&EAUDEP>=1} Vous vendez de l'eau ? | Do you sell water?
 - fusilr {x(&FUSIL == 1)} Le shérif dit qu'on vous a volé le fusil de Killian. | The sheriff says Killian's rifle was stolen from you.
-- fusilrend {&FUSIL=2; &FUSPRI=1} [Lui rendre le fusil.] | [Give her the rifle back.]
-- fusilou {&FUSIL=2; &FUSPRI=0} Qui a le fusil ? | Who has the rifle?
+- fusilrend {x(&FUSIL == 2 or &FUSIL == 3); &FUSPRI=1} [Lui rendre le fusil.] | [Give her the rifle back.]
+- fusilou {x(&FUSIL == 2 or &FUSIL == 3); &FUSPRI=0} Qui a le fusil ? | Who has the rifle?
 - fusilfin {&FUSIL=3} Le shérif est venu vous voir ? | Did the sheriff come to see you?
 - . {} Je regarde, c'est tout. | Just looking.
 = creditz
@@ -811,15 +811,17 @@ Croyez ce que vous voulez. J'ai signé ma déposition, et j'ai du monde à servi
 - fusildire {} Alors allez le dire au shérif. | Then go and tell the sheriff.
 = fusilou
 Elias Corrigan, le marchand d'eau, près de la place. Six cents dollars. Il garde tout ce qu'on lui laisse, et il n'en parle pas, c'est sa seule qualité. Si le fusil revenait, je dirais que je l'ai retrouvé, et ce garçon sortirait. | Elias Corrigan, the water merchant, by the square. Six hundred dollars. He keeps whatever people leave with him, and he doesn't talk about it. It's his only virtue. If the rifle came back, I'd say I'd found it, and that boy would get out.
-- fusildire {} Ce serait plus simple de dire la vérité. | It'd be simpler to tell the truth.
+? {&FUSIL=3} Toujours Elias Corrigan, le marchand d'eau. Six cents dollars. Le shérif sait tout, le garçon est dehors, et moi, je regarde quatre vis dans un mur. Si quelqu'un me le rapportait, cela n'effacerait rien. J'aimerais bien quand même. | Still Elias Corrigan, the water merchant. Six hundred dollars. The sheriff knows everything, the boy's out, and I'm looking at four screws in a wall. If somebody brought it back to me, it wouldn't undo anything. I'd like it all the same.
+- fusildire {&FUSIL=2} Ce serait plus simple de dire la vérité. | It'd be simpler to tell the truth.
 - . {} Je vais voir Corrigan. | I'll go and see Corrigan.
 = fusildire
 Vous êtes de passage. Moi, je dois encore vivre ici, derrière ce comptoir, avec ce nom-là au-dessus de la porte. Dites-le, si vous y tenez. Je n'aurai pas le courage, et je n'aurai pas non plus celui de vous en vouloir. | You're passing through. I still have to live here, behind this counter, with that name over the door. Tell him if you must. I won't have the courage to do it, and I won't have the courage to hold it against you either.
 - . {} J'y réfléchirai. | I'll think about it.
 = fusilrend {&FUSPRI:=2; xp 300; karma 5; give 144 1; rep JT 5}
 *Elle le prend à deux mains, elle vérifie la culasse, et elle le glisse sous le comptoir au lieu de le remettre au mur.* "Là, au moins, je le verrai tous les jours, et personne ne me demandera rien. Je retire ma plainte. Tenez, prenez ça. Ce n'est pas un paiement, c'est de la honte." | *She takes it in both hands, checks the breech, and slides it under the counter instead of hanging it back on the wall.* "There, at least, I'll see it every day, and nobody will ask me anything. I'm withdrawing my complaint. Here, take this. It isn't a payment, it's shame."
+? {&FUSIL=3} *Elle le prend à deux mains, elle vérifie la culasse, et elle le glisse sous le comptoir.* "Au mur, tout le monde le verrait, et tout le monde sait ce que j'ai fait. Un jour, peut-être." *Elle ne retire pas sa main tout de suite.* "Tenez, prenez ça. Ce n'est pas un paiement, c'est de la honte." | *She takes it in both hands, checks the breech, and slides it under the counter.* "On the wall everybody would see it, and everybody knows what I did. One day, maybe." *She doesn't take her hand away right away.* "Here, take this. It isn't a payment, it's shame."
 - . {} Prévenez vos clients que le crédit est fini. | Tell your customers there's no more credit.
-- retour {iq 0} Je le dirai au shérif. | I'll tell the sheriff.
+- retour {iq 0; &FUSIL=2} Je le dirai au shérif. | I'll tell the sheriff.
 = fusilfin
 Il est resté debout là où vous êtes. Il n'a pas crié. Il m'a fait relire ma déposition à voix haute, et il est reparti. Le garçon est passé après lui, et il m'a acheté une couverture. Je n'ai pas réussi à la lui offrir : il a payé. | He stood right where you're standing. He didn't shout. He had me read my statement out loud, and he left. The boy came in after him and bought a blanket. I couldn't get him to take it for free: he paid.
 - retour {iq 0} [Hocher la tête.] | [Nod.]
