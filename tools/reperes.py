@@ -38,7 +38,12 @@ def OS(p,g,b):
     x,y,z=p.T; n1=noise(x,y,z,2,61); n2=noise(x,y,z,9,62); f=np.abs(noise(x*1.,y,z*.5,5,63)-.5)<.014; c=np.array([190,172,134])*(.48+.34*n1+.26*n2)[:,None]; c[f]*=.5; s=np.clip(1.05-z/26,0,1)*.65+np.clip((n2-.55)*2.6,0,1)*.45; s=np.clip(s,0,.85); return c*(1-s[:,None])+np.array([112,90,68])*(.5+.5*n1)[:,None]*s[:,None],.03
 def EAU(p,g,b):
     x,y,z=p.T; w=noise(x+6*noise(x,y,z*0,18,67),y*1.7,z*0,9,68); c=np.array([52,98,104])*(.62+.62*w)[:,None]; k=w>.74; c[k]=c[k]*.6+np.array([120,150,148])*.38; return c,.18
-def BRUNE(p,g,b): c,s=EAU(p,g,b); return c@np.array([[.55,.40,.22],[.62,.44,.24],[.20,.14,.08]]).astype(float),.05
+def DORMANTE(p,g,b):
+    """L'eau d'un bassin de pompage : elle dort. Vert-gris, sombre au milieu, un depot et de l'ecume le long du beton. La premiere etait d'un bleu de piscine (Fabien)."""
+    x,y,z=p.T; w=noise(x+6*noise(x,y,z*0,18,67),y*1.7,z*0,9,68); n=noise(x,y,z*0,3,71); c=np.array([60,68,50])*(.66+.42*w+.16*n)[:,None]; k=w>.80; c[k]=c[k]*.75+np.array([96,104,88])*.25
+    e=1.25; bord=np.minimum(66-np.abs(x/e-110),48-np.abs(y/e-30));   # e : ECH de la station
+    s=np.clip(1-(bord-1)/11+(noise(x,y,z*0,7,72)-.5)*1.3,0,1)*.62; return c*(1-s[:,None])+np.array([108,98,66])*(.62+.42*n)[:,None]*s[:,None],.07
+def BRUNE(p,g,b): c,s=EAU(p,g,b); return c@np.array([[.42,.31,.18],[.42,.31,.18],[.16,.12,.07]]).astype(float),.05
 def TERRE(p,g,b): x,y,z=p.T; n1=noise(x,y,z,2,69); n2=noise(x,y,z,8,70); return np.array([140,110,88])*(.50+.40*n1+.24*n2)[:,None],.02
 def ROCHE(p,g,b):
     from carriere import roche
@@ -174,7 +179,7 @@ def cheminee(p): x,y,z=p.T; k=np.maximum(np.abs(x+60)-46,np.abs(y+26)-40); retur
 def eolienne(p): return [(3,d) for m,d in saltfork(p) if m==3]
 LIEUX={ # nom : (scene, matieres, largeur, hauteur, x du pied, y du pied, profondeur)
  'camp_khan':(pont_autoroute,{0:BETON,1:ACIER,2:ROUGE,3:JAUNE},660,370,350,250,(420,900)),
- 'station':(chateau_eau,{0:BLANC,1:ACIER,2:BETON,3:EAU,4:ROUGE},560,400,190,300,(360,800)),
+ 'station':(chateau_eau,{0:BLANC,1:ACIER,2:BETON,3:DORMANTE,4:ROUGE},560,400,190,300,(360,800)),
  'source':(source,{0:ROCHE,1:EAU,2:GALET,3:EAU,4:EAU,5:VERT},620,430,310,270,(420,900)),
  'gue':(gue,{0:GALET,1:VERT,2:ACIER,3:PLANCHE,4:BETON},640,430,320,215,(420,900)),
  'camp_os':(os_geants,{0:OS,1:ROUGE,2:TERRE},640,360,330,235,(420,900)),

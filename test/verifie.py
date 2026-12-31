@@ -47,7 +47,7 @@ def two(f,n,s):
 COND=re.compile(r'^(\$[A-Z0-9]+|[mlst]\d+|i%?\w+|c)(>=|<=|!=|=|<|>)(-?\d+)$')
 SETQ=re.compile(r'^\$([A-Z]+)(=|!=|<)(-?\d+)\?(\d+)$'); SET=re.compile(r'^(\$[A-Z0-9]+|[ml]\d+):=(-?\d+)$')
 WORDS={'hostile','fight','heal','healher','solde','fade','vanish','vanish1','meurt','relance','embuscade','charge','down','gate','join','waitf','leavef','near','far','barter'}
-WORDS=set(WORDS)|{'coeurneuf','fond','vannes','etage','cede','nuit','soir','matin','veillee'}
+WORDS=set(WORDS)|{'coeurneuf','desarme','fond','vannes','etage','cede','nuit','soir','matin','veillee'}
 def is_cond(w): return w.startswith('x(') or w.startswith('ou(') or re.match(r'^b\d+(>=|<=|!=|=|<|>)\d+$',w) or w in('met','room','room=0','sans_quart') or w.startswith('fresh ') or re.match(r'^area \d',w) or COND.match(w)
 def known(f,n,w):
     for v in re.findall(r'\$([A-Z_]+)',w):

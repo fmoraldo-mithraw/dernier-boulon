@@ -33,6 +33,7 @@ public static class Dsl {
    else if(w=="vanish1") p.Do.Add(Run("add_timer_event(self_obj, 1, 52);"));
    else if(a[0]=="xp") p.Do.Add(A.Xp(int.Parse(a[1]))); else if(a[0]=="caps") p.Do.Add(A.Caps(int.Parse(a[1]))); else if(a[0]=="karma") p.Do.Add(A.Karma(int.Parse(a[1])));
    // The Funfair: a poster handed over from one bag to the other; somebody of a crowd dies as they do it there; a fuse; a wound given to the one who speaks.
+   else if(w=="desarme") p.Do.Add(Run("if (critter_inven_obj(self_obj, 1) != 0) then metarule(43, self_obj);"));   // the weapon goes back into the bag, where it can be taken in the trade window (Fabien)
    else if(w=="cede") p.Do.Add(Run("variable it;\n   it := obj_carrying_pid_obj(self_obj, "+Items["AFFICHE"]+");\n   if (it != 0) then begin\n      rm_obj_from_inven(self_obj, it);\n      add_obj_to_inven(dude_obj, it);\n   end"));
    else if(w=="sans_quart") p.If.Add(new DialogueCondition{Kind=CondKind.Script,Text="(obj_is_carrying_obj_pid(self_obj, "+Items["AFFICHE"]+") == 0)"});
    else if(a[0]=="tue") p.Do.Add(Run("variable all; variable n; variable left;\n   all := list_as_array(0); n := 0; left := "+a[2]+";\n   while (n < len_array(all)) do begin\n      if ((left > 0) and (get_script(get_array(all, n)) == get_sfall_global_int(\""+Quests.Sid(a[1])+"\")) and ((critter_state(get_array(all, n)) bwand 1) == 0)) then begin\n         kill_critter(get_array(all, n), 48 + (left % 2));\n         left := left - 1;\n      end\n      n := n + 1;\n   end"));

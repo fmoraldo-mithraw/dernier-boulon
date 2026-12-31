@@ -26,7 +26,7 @@ static partial class Drawn{
   if(of48) Slot(Door48,"vats8",d); else Slot(Door,"vats6",d); }
 
  // ---- signs of our own that no "unused" prototype is left for: art/signs/f + the place in the list
- static void Signs(){ var l=ProtoDatabase.SplitLines(T.Vfs.ReadFile("art/scenery/scenery.lst")); foreach(string f in System.IO.Directory.GetFiles(Paths.Full("art/signs"),"f*.frm")){ int n=int.Parse(System.IO.Path.GetFileNameWithoutExtension(f).Substring(1)); Slot(n,l[n].Split(',',' ',';','\t','.')[0].Trim(),System.IO.File.ReadAllBytes(f)); } }
+ static void Signs(){ var l=ProtoDatabase.SplitLines(T.Vfs.ReadFile("art/scenery/scenery.lst")); foreach(string f in System.IO.Directory.GetFiles(Paths.Full("art/signs"),"f*.frm")){ int n=int.Parse(System.IO.Path.GetFileNameWithoutExtension(f).Substring(1)); if(n>=Scenes.First) continue; /* a place of ours, written by Scenes.Draw */ Slot(n,l[n].Split(',',' ',';','\t','.')[0].Trim(),System.IO.File.ReadAllBytes(f)); } }
 
  // ---- the people of Vault 47-B who drank nothing
  public const int First=451; public static readonly string[] Names={"vats2","vats3","vats4","vats5"}; public const int Bones=295, Bones2=296; // vosb001, vosb002

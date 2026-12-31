@@ -110,11 +110,16 @@
 - suit {iq 0} C'est offert par la maison. | It's on the house.
 = ordres
 "Une consigne écrite, ou seulement dite ? Dites toujours." | "A written instruction, or just a spoken one? Go ahead anyway."
+- desarme {x(critter_inven_obj(self_obj, 1) != 0)} Rangez votre arme. | Put your weapon away.
 - . {waitf} Attendez-moi ici. | Wait for me here.
 - . {near} Restez près de moi. | Stay close to me.
 - . {far} Gardez vos distances quand on se bat. | Keep your distance when we fight.
 - adieu {leavef; &SIDONI:=5} Nos chemins se séparent ici. | This is where we part ways.
 - suit {iq 0} Non, rien. | No, nothing.
+= desarme {desarme}
+"Restitution d'une arme de service." *Elle la range, et elle note l'heure.* "Vous pouvez la reprendre dans mon sac. En cas de combat, je prends ce que j'y trouve : c'est dans mon contrat." | "Return of a service weapon." *She puts it away and writes down the time.* "You can take it back out of my pack. If there's a fight, I use whatever I find in there: it's in my contract."
+- suit {barter} Montrez-moi ce que vous portez. | Show me what you're carrying.
+- suit {iq 0} C'est mieux comme ça. | That's better.
 = attente
 "Vous avez été long<^ue>. L'attente, c'est du temps de travail, je vous le rappelle. J'en ai profité pour faire le reçu d'un scorpion." | "You took your time. Waiting is working time, I'll remind you. I used it to write a receipt for a scorpion."
 - . {room; join} On repart. | Let's go.
@@ -398,11 +403,16 @@ Elle m'a demandé à quoi servait un reçu. J'ai répondu : "A se souvenir." Ell
 - suit {iq 0} [Remettre la vis où elle était.] | [Put the screw back where it was.]
 = ordres
 "Une consigne ! Il y a longtemps qu'on ne m'en avait pas donné une neuve. Je vous écoute." | "An instruction! It's been a long time since anybody gave me a new one. I'm listening."
+- desarme {x(critter_inven_obj(self_obj, 1) != 0)} Rangez votre arme. | Put your weapon away.
 - . {waitf} Attendez-moi ici. | Wait for me here.
 - . {near} Restez près de moi. | Stay close to me.
 - . {far} Gardez vos distances quand on se bat. | Keep your distance when we fight.
 - adieu {leavef; &CLASSE:=5} Votre service est terminé. | Your service is over.
 - suit {iq 0} Non, rien. | No, nothing.
+= desarme {desarme}
+*Un tiroir s'ouvre dans son ventre, l'arme y entre, le tiroir se referme.* "Classée sous 'Divers'. Vous pouvez la retirer au guichet. Au premier coup de feu, je la déclasse." | *A drawer opens in its belly, the weapon goes in, the drawer closes.* "Filed under 'Miscellaneous.' You may collect it at the counter. At the first shot, I unfile it."
+- suit {barter} Montrez-moi ce que vous portez. | Show me what you're carrying.
+- suit {iq 0} C'est mieux comme ça. | That's better.
 = attente
 "Vous voilà. J'ai attendu quatre minutes, ou quatre ans, je n'avais pas ma pendule. J'ai rangé les cailloux par taille." | "There you are. I waited four minutes, or four years, I didn't have my clock. I sorted the pebbles by size."
 - . {room; join} On repart. | Let's go.
@@ -614,6 +624,7 @@ Elle m'a demandé à quoi servait un reçu. J'ai répondu : "A se souvenir." Ell
 - suit {iq 0} Ne bougez plus. | Hold still.
 = ordres
 "Une consigne ? Dites vite, avant que je pose une question." | "An instruction? Say it quick, before I ask a question."
+- desarme {x(critter_inven_obj(self_obj, 1) != 0)} Rangez votre arme. | Put your weapon away.
 - armure {&BLAROB=2} Gardez votre armure visible, même quand il ne se passe rien. | Keep your armor showing, even when nothing's going on.
 - robe {&BLAROB!=2} Mettez votre robe par-dessus, quand on ne se bat pas. | Wear your dress over it when we're not fighting.
 - . {waitf} Attendez-moi ici. | Wait for me here.
@@ -621,6 +632,10 @@ Elle m'a demandé à quoi servait un reçu. J'ai répondu : "A se souvenir." Ell
 - . {far} Gardez vos distances quand on se bat. | Keep your distance when we fight.
 - adieu {leavef; &BLANDI:=5} Il faut que vous restiez ici. | You have to stay here.
 - suit {iq 0} Non, rien. | No, nothing.
+= desarme {desarme}
+"C'est mieux, pour poser des questions. Les gens répondent moins bien quand on tient ça." *Elle la range dans son sac.* "Vous la voulez ? Prenez-la. Sinon, s'il y a du danger, je la reprends. D'accord ?" | "It's better for asking questions. People don't answer so well when you're holding one of those." *She puts it away in her bag.* "Do you want it? Take it. If you don't, and there's danger, I'll get it out again. All right?"
+- suit {barter} Montrez-moi ce que vous portez. | Show me what you're carrying.
+- suit {iq 0} C'est mieux comme ça. | That's better.
 = attente
 "Vous êtes revenu<^e>." *Elle a l'air plus étonnée que d'habitude.* "Je veux dire, bien sûr que vous êtes revenu<^e>. C'est juste que c'est la première fois que ça marche." | "You came back." *She looks more surprised than usual.* "I mean, of course you came back. It's just that it's the first time it's ever worked."
 - . {room; join} On repart. | Let's go.

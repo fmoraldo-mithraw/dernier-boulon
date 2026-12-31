@@ -580,7 +580,7 @@ q('253','The surveyor\'s line','Samuel Ott, at the Water Office',[
  'Tell Ott: “Clear water. It comes out of the rock, under your tank.” He wants to know where the same water comes out elsewhere. He needs **two points**, in any order; pick from the steps below.',
  '**Crane\'s quarry.** The weeping wall is underground: “[Compare it with the glass from the works.]” Crane lets you by for $1000, or $400 with some Barter. Otherwise, raise the prisoners with Nell: a stick of dynamite, the key to the shed (it\'s with Crane\'s register), or a speech.',
  '**The Spring.** Sarnai only lets you into her cave with proof against Temur: the letter found under the Station, the page from Crane\'s register, or “Look at Orhan\'s hands.” if you spared him.',
- 'At the back of the cave, settle things with Temur (a duel, a fight, or talk him into facing his people), then compare the water in the river. His chest holds a piece of map: that alone is enough.',
+ 'The way in is a black mouth in the cliff, to the left of the pool. At the back of the cave, settle things with Temur (a duel, a fight, or talk him into facing his people), then compare the water in the river. His chest holds a piece of map: that alone is enough.',
  '**The Ford.** Jonas Hask has a dead surveyor\'s notebook. Stay and defend the convoy for a night, fix his wheel: “[Rebuild the hub.]”, pay $700, or steal it.',
  '**The man in blue**, if he told you about his journey, counts as a point too: “The man in blue comes from a place full of water. He walked for two days with the morning sun on his left shoulder.”',
  'Go back to Ott: “[Show him what you\'ve found.]” He draws the line, and a ravine appears on your map.',

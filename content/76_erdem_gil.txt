@@ -67,11 +67,16 @@
 - suit {iq 0} Ne bougez plus. | Hold still.
 = ordres
 "Une consigne ? Je les suis bien, tant qu'on m'explique à quoi elles servent." | "An instruction? I follow them well enough, as long as somebody explains what they're for."
+- desarme {x(critter_inven_obj(self_obj, 1) != 0)} Rangez votre arme. | Put your weapon away.
 - . {waitf} Attendez-moi ici. | Wait for me here.
 - . {near} Restez près de moi. | Stay close to me.
 - . {far} Gardez vos distances quand on se bat. | Keep your distance when we fight.
 - adieu {leavef; &ERDEMK:=5} Nos chemins se séparent. | This is where we part ways.
 - suit {iq 0} Non, rien. | No, nothing.
+= desarme {desarme}
+*Il la range sous sa boîte de couleurs.* "J'ai les mains libres. J'aime mieux ça. Elle est là, si vous la voulez. Mais si ça tire, je la reprends." | *He puts it away under his box of colors.* "My hands are free. I like that better. It's in here, if you want it. But if there's shooting, I'm picking it up again."
+- suit {barter} Montrez-moi ce que vous portez. | Show me what you're carrying.
+- suit {iq 0} C'est mieux comme ça. | That's better.
 = attente
 "Vous voilà. J'ai dessiné la même colline quatre fois. Elle commence à se méfier." | "There you are. I've drawn the same hill four times. It's starting to get suspicious."
 - . {room; join} On repart. | Let's go.
@@ -256,11 +261,16 @@
 - suit {iq 0} Ne bougez plus. | Hold still.
 = ordres
 "Dites. J'obéis très bien, on m'a entraîné." | "Go ahead. I'm very good at obeying, I've been trained."
+- desarme {x(critter_inven_obj(self_obj, 1) != 0)} Rangez votre arme. | Put your weapon away.
 - . {waitf} Attendez-moi ici. | Wait for me here.
 - . {near} Restez près de moi. | Stay close to me.
 - . {far} Gardez vos distances quand on se bat. | Keep your distance when we fight.
 - adieu {leavef; &GILMOR:=5} Vous devriez rentrer chez vous. | You should go home.
 - suit {iq 0} Non, rien. | No, nothing.
+= desarme {desarme}
+*Il la range avec deux doigts, très lentement, comme devant un agent.* "Voilà. Mains vides, bien en vue. Elle est dans mon sac, vous pouvez la saisir. Si ça chauffe, je la ressors, et vous témoignerez que c'était nécessaire." | *He puts it away with two fingers, very slowly, the way you would in front of a policeman.* "There. Empty hands, in plain sight. It's in my bag, you can confiscate it. If things heat up I'm taking it out again, and you'll testify that I had to."
+- suit {barter} Montrez-moi ce que vous portez. | Show me what you're carrying.
+- suit {iq 0} C'est mieux comme ça. | That's better.
 = attente
 "Personne n'est venu me demander ce que je faisais là. J'ai trouvé ça très impoli." | "Nobody came to ask me what I was doing here. I thought it was very rude."
 - . {room; join} On repart. | Let's go.

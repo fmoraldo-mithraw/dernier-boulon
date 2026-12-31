@@ -17,9 +17,12 @@ static class Slots{
 static class Addressee{
  public const string Name="reserv"; public const int Slot=18; // the burning stick figure of the developers, never seen; at this number it is its own stand-in
  static readonly Dictionary<string,string> does=new(){ ["aa"]="aa",["ab"]="ab",["at"]="at",["an"]="an",["ao"]="ao",["ap"]="ap",["al"]="al",["ak"]="ak",["as"]="as aq ar",["tir"]="ij jj",["rafale"]="ik il jk",["vise"]="ic ih jc jh",["baisse"]="id ii jd ji",["tenu"]="ia ja",["mort"]="ba bb bd bf bg bi bl bo bp bm bh bk",["corps"]="ra rb rd rf rg ri rl ro rp" };
- public static void Draw(){ Slots.Check(Name,Slot); int n=0; foreach(var (what,files) in does){ byte[] d=System.IO.File.ReadAllBytes(Paths.Full("art/critters/directeur_"+what+".frm")); foreach(string f in files.Split(' ')){ GameList.Write(T.Vfs,"art/critters/"+Name+f+".frm",d,false,true); n++; } } Console.WriteLine("directeur : "+n+" dessins");
+ /// The height of the feet belongs in the header of three gestures only: standing, walking, running. When one gesture follows another the engine keeps the offset of the standing one and adds the header of the new one, so with the same height in
+ /// both he went down by eleven pixels each time he fired or was hit (Fabien). Every drawing of the game follows this: its aim, armed stance, blows, falls and bodies are all at zero.
+ static byte[] Feet(byte[] d,string gesture){ if(gesture is "aa" or "ab" or "at") return d; var z=(byte[])d.Clone(); for(int i=10;i<34;i++) z[i]=0; return z; }
+ public static void Draw(){ Slots.Check(Name,Slot); int n=0; foreach(var (what,files) in does){ byte[] d=System.IO.File.ReadAllBytes(Paths.Full("art/critters/directeur_"+what+".frm")); foreach(string f in files.Split(' ')){ GameList.Write(T.Vfs,"art/critters/"+Name+f+".frm",Feet(d,f),false,true); n++; } } Console.WriteLine("directeur : "+n+" dessins");
   // the last machine of its series (Doctor.cs): it stands in its chains, or it is out
-  foreach(var (what,files) in new[]{("aa","aa ab at an ao ap al ak as"),("ra","ba bb bl bo ra rb rl ro")}){ byte[] d=System.IO.File.ReadAllBytes(Paths.Full("art/critters/machine_"+what+".frm")); foreach(string f in files.Split(' ')) GameList.Write(T.Vfs,"art/critters/dalekk"+f+".frm",d,false,true); } }
+  foreach(var (what,files) in new[]{("aa","aa ab at an ao ap al ak as"),("ra","ba bb bl bo ra rb rl ro")}){ byte[] d=System.IO.File.ReadAllBytes(Paths.Full("art/critters/machine_"+what+".frm")); foreach(string f in files.Split(' ')) GameList.Write(T.Vfs,"art/critters/dalekk"+f+".frm",Feet(d,f),false,true); } }
 }
 /// The five levels under the vault: the dormitories, the archives, the breeding pens (FOND1), the copy of Last Bolt and the seat (FOND2).
 static class Depths{

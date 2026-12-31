@@ -169,11 +169,16 @@ Merci, ça va déjà mieux. A l'infirmerie, Solène m'aurait d'abord demandé mo
 - . {} Alors, en route. | Then let's move.
 = ordres
 Je vous écoute. J'ai l'habitude des consignes. D'ordinaire, elles font douze pages et il faut signer chacune en bas. | I'm listening. I'm used to instructions. They usually run to twelve pages, and you have to sign every one at the bottom.
+- desarme {x(critter_inven_obj(self_obj, 1) != 0)} Rangez votre arme. | Put your weapon away.
 - . {waitf} Attendez-moi ici. | Wait for me here.
 - . {near} Restez près de moi. | Stay close to me.
 - . {far} Gardez vos distances quand on se bat. | Keep your distance when there's fighting.
 - adieu {leavef; l3:=1; $IRISP:=2} Je crois que nos chemins se séparent ici. | I think this is where we part ways.
 - . {} Non, rien, finalement. | No, never mind.
+= desarme {desarme}
+*Elle glisse l'arme au fond de son sac, et elle referme la boucle.* "C'est rangé. Vous pouvez la reprendre, si elle vous manque. Mais si on nous tire dessus, je la ressors sans demander." | *She slides the weapon to the bottom of her pack and fastens the buckle.* "It's put away. You can have it back, if you miss it. But if somebody shoots at us, I'm taking it out again without asking."
+- suit {barter} Montrez-moi ce que vous portez. | Show me what you're carrying.
+- suit {iq 0} C'est mieux comme ça. | That's better.
 = attente
 Ah, vous voilà. Pendant que je vous attendais, j'ai compté onze nuages. Il se peut que j'en aie compté un deux fois, je débute. On repart ? | Ah, there you are. While I was waiting for you, I counted eleven clouds. I may have counted one of them twice, I'm new at this. Shall we go?
 - . {room; join} Oui, en route. | Yes, let's move.

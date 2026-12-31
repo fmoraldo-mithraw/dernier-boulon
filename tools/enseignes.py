@@ -156,6 +156,9 @@ RELIEF={'T':"######### ######### ##.###.## #..###..# ...###... ...###... ...###.
  'N':"####...#### ####...#### .####...##. .####...##. .##.##..##. .##.##..##. .##..##.##. .##..##.##. .##...####. .##...####. ####...###. ####....##.",
  'H':"#####.##### #####.##### .###...###. .###...###. .###...###. .#########. .#########. .###...###. .###...###. .###...###. #####.##### #####.#####",
  'A':"....###.... ....###.... ...#####... ...##.##... ...##.##... ..###.###.. ..##...##.. ..#######.. .#########. .##.....##. ####...#### ####...####",
+ 'P':"########.. #########. .###..#### .###...### .###...### .###..#### .########. .#######.. .###...... .###...... #####..... #####.....",
+ 'C':"..#####.## .########. ###...#### ###....### ###....... ###....... ###....... ###....... ###....### ###...#### .########. ..#####...",
+ 'E':"########## ########## .###....## .###....## .###.##... .######... .######... .###.##... .###....## .###....## ########## ##########",
  'L':"#####.... #####.... .###..... .###..... .###..... .###..... .###..... .###..... .###...## .###...## ######### #########"}
 def relief(lines,seed=5):
     r=random.Random(seed); rows=[[RELIEF[c].split() for c in l] for l in lines]; wide=max(sum(len(g[0])+1 for g in l) for l in rows); im=Image.new('RGBA',(wide+3,len(rows)*15+3),(0,0,0,0))
@@ -249,6 +252,9 @@ def melt(im,seed):   # three years of rain on soap: the joints close, the corner
             k=max(0,(m(x+40,y+9)-.44)*1.5)+max(0,(y/h-.55))*.42; b[x,y]=mix(b[x,y][:3],(96,80,58),min(.5,k))+(255,)
     return o
 q=board(['WATER','OFFICE'],10,(206,214,220),(44,74,104),(150,160,166),random.Random(1886),5,age=.32,rust=(118,58,26)); save('f1873',lean(q,LEFT,.8),dx=-24,dy=-88)   # pose trois rangees plus bas que sa place a l'ecran : sinon les pans du mur d'adobe, que le moteur dessine apres, le recouvrent. Le Bureau des eaux de Depotville (Fabien), a cote de sa porte
+# Depotville : le palais et le bureau de Ruth Maddox, chacun a cote de sa porte (Fabien). Le palais a ses lettres de platre, dans la pierre du mur ; la garnison, une plaque de tole vert armee.
+save('f2694',lean(relief(['PALACE'],7),FRONT),dy=-84)   # pose trois rangees plus bas que sa place a l'ecran : les pans d'adobe se dessinent apres lui
+q=board(['N C R','GARRISON'],10,(214,210,190),(66,76,52),(128,126,104),random.Random(2695),5,age=.34,rust=(122,62,28)); save('f2695',lean(q,FRONT),dy=-40)
 save(360,grime(melt(soap(),360),360,None,.36))
 if len(sys.argv)>2:
     im=Image.new('RGB',(900,420),(96,80,64)); x=y=8; m=0

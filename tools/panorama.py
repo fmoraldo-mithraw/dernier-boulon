@@ -122,12 +122,24 @@ def freres2(p):
 def bords_lit(P): x,y=P[:,0],P[:,1]; m=44*np.sin(y*.0052+.6)+18*np.sin(y*.013); L=104+26*noise(x*0,y,x*0,90,11)+12*noise(x,y,x*0,7,17)-4; return np.abs(x-m)<L
 def recul(P,haut=H0,lim=118): return None
 # L'echelle (Fabien : « tes decors ont l'air trop petits par rapport au reste ») : un personnage fait 67 unites de haut. On passe debout sous l'autoroute et dans la mine, le wagon porte des caisses, la falaise vaut trois hommes.
-ECH={'carriere':(30/24.,17/14.,1.7),'source':(1.7,1.7,1.7),'mines':(1.7,1.7,1.7),'autoroute':(1.8,2.3,1.75),'voie':(1.8,1.8,1.7),'lit':(1.6,1.6,1.0),'sel':(1.,1.,1.)}
+ECH={'carriere':(30/24.,17/14.,1.7),'source':(1.7,1.7,1.7),'bouche':(1.7,1.7,1.7),'mines':(1.7,1.7,1.7),'autoroute':(1.8,2.3,1.75),'voie':(1.8,1.8,1.7),'lit':(1.6,1.6,1.0),'sel':(1.,1.,1.)}
 def pierre(p,g,b,e=1.): c,s=C.stone(p/e,g,b); return c*(.86+.28*noise(*p.T,1.7,141))[:,None],s
 def eclats(p,g,b,e=1.): c,s=C.chips(p/e,g,b); return c*(.86+.28*noise(*p.T,1.7,141))[:,None],s
 def sauvage(p,g,b,e=1.): c,s=C.roche(p/e,g,b); return c*(.84+.32*noise(*p.T,1.9,142))[:,None],s
+BX,BL,BH=-275,25,60   # la bouche de la grotte de la Source, a gauche de la mare
+def bouche(p):
+    """La meme falaise, avec l'entree de la grotte (Fabien : « je ne trouve pas l'entree ») : une voute de guingois, au sec, assez haute pour qu'on y passe debout. outils/bouche.py n'en garde que ce qui change."""
+    x,y,z=p.T
+    def trou(q):
+        x,y,z=q.T; u=x-BX+5*np.sin(z*.07); r=5.5*(noise(x,y*0,z,13,151)-.5)+2.5*(noise(x,y*.3,z,5,152)-.5); h=BH-10*np.clip(u/BL,-1,1); return np.maximum(np.where(z>h-24,np.hypot(u/BL*24,np.maximum(z-(h-24),0))-24,(np.abs(u)-BL)*.9)-r,-(y+62))
+    return [(k,falaise(p,creuse=trou) if k==0 else d) for k,d in source(p)]+[(6,np.max([np.abs(x-BX)-BL-34,z-.6,-z-2,y-75,-(y+62)],0))]   # le sol, qui recouvre le pied de l'ancienne roche
+def ombree(p,g,b,e=1.):
+    c,s=mouillee(p,g,b,e); x,y,z=(p/e).T; k=(np.abs(x-BX)<BL+16)&(y<8)&(z<BH+10); c[k]*=np.clip(.66+(y[k]-4)/30,.04,.66)[:,None]; return c,s
+def seuil(p,g,b,e=1.):
+    x,y,z=p.T; n1=noise(x,y,z*0,2.0,153); n2=noise(x,y,z*0,8,154); c=np.array([140,107,89.])*(.60+.42*n1+.22*n2)[:,None]; q=y/e; return c*np.clip(.62+(q-14)/46,.05,1)[:,None],.02
 SCENES={ # scene, matieres, largeur, hauteur, place du point (0,0)
  'source':(source,{0:mouillee,1:EAU,2:GALET,3:JONC,4:CASCADE,5:ECUME},2496,1210,1180,640,'falaise'),
+ 'bouche':(bouche,{0:ombree,1:EAU,2:GALET,3:JONC,4:CASCADE,5:ECUME,6:seuil},384,440,1180-576,640-440,None),   # deux tuiles de large, sur la meme trame que 'source'
  'freres':(freres,{0:roche,1:BOIS,2:ACIER,3:PLANCHE,4:NOIR},2496,1000,1180,500,'falaise'),
  'autoroute':(autoroute,{0:VIEUX,1:ACIER,2:TOILE,3:JAUNE,4:JONC},2496,1320,1180,760,None),
  'voie':(voie,{0:VIEUXBOIS,1:VIEUXBOIS,2:ACIER,3:WAGON},1296,1210,640,640,None),
@@ -137,7 +149,7 @@ SCENES={ # scene, matieres, largeur, hauteur, place du point (0,0)
  'carriere':(C.scene,{0:pierre,1:eclats,2:sauvage},2496,960,1180,520,'carriere'),      # la carriere de Crane, agrandie (Fabien) ; la petite reste dans tools/carriere.py et art/depot, etiquette git carriere-petite
  'riviere':(riviere,{0:GALET,1:VERT,2:ACIER,3:PLANCHE,4:BETON},2496,1700,1200,820,'lit')}
 def tuile(a):
-    name,i,j=a; f0,m,W,H,ax,ay,mode=SCENES[name]; E_=np.array(ECH.get(name,(1.,1.,1.))); e_=E_.min(); f=lambda p:[(k,d*e_) for k,d in f0(p/E_)]; m={k:((lambda p,n,b,F=F:F(p,n,b,E_ if F in (pierre,eclats,sauvage) else E_[0])) if F in (mouillee,creusee,pierre,eclats,sauvage) else F) for k,F in m.items()}; right,far,up,look=axes(); X0=i*TW-ax; Y0=(j+1)*TH-ay; B=X0*right-(Y0/np.sin(EL))*far; g=lambda F: (lambda p,n,b: F(p+B,n,b))
+    name,i,j=a; f0,m,W,H,ax,ay,mode=SCENES[name]; E_=np.array(ECH.get(name,(1.,1.,1.))); e_=E_.min(); f=lambda p:[(k,d*e_) for k,d in f0(p/E_)]; m={k:((lambda p,n,b,F=F:F(p,n,b,E_ if F in (pierre,eclats,sauvage) else E_[0])) if F in (mouillee,ombree,seuil,creusee,pierre,eclats,sauvage) else F) for k,F in m.items()}; right,far,up,look=axes(); X0=i*TW-ax; Y0=(j+1)*TH-ay; B=X0*right-(Y0/np.sin(EL))*far; g=lambda F: (lambda p,n,b: F(p+B,n,b))
     rgb,on,_,_=render(lambda p:f(p+B) if len(p) else [(k,np.zeros(0)) for k in m],{k:g(F) for k,F in m.items()},TW,TH,0,TH,seed=3,n=FIN,dust=0 if mode=='carriere' else .05,bump=.14,shadow=0,amb=.30,depth=(900,1800))
     if not on.any(): return i,j,None
     gx,gy=np.meshgrid(np.arange(TW)+.5,np.arange(TH)+.5-TH)
