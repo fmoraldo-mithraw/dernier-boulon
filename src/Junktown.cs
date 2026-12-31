@@ -109,7 +109,7 @@ static class Junktown{
   // carpet from wall to wall, in the rooms as in the lobby; the dining room keeps its boards
   foreach(var (a,b) in new[]{(75,85),(85,95),(95,107),(107,117)}) Moquette(t,a,77,b,89); Moquette(t,75,89,117,95); Moquette(t,89,95,107,105); Moquette(t,75,95,89,105); 
   // the lobby opens on the corridor: one carpet, no edge across the middle and no bare board left at the end of it (Fabien)
-  for(int sy=46;sy<=48;sy++) for(int sx=45;sx<=53;sx++){ int q=sy*100+(99-sx); t.M.Tiles[0][q]=t.M.Tiles[0][q]&0xFFFF0000|(sy==48&&sx==45?1896u:sy==48&&sx==53?1895u:1892u); }
+  for(int sy=46;sy<=48;sy++) for(int sx=45;sx<=(sy==47?54:53);sx++){ /* 54,47: the bare board behind the lamp */ int q=sy*100+(99-sx); t.M.Tiles[0][q]=t.M.Tiles[0][q]&0xFFFF0000|(sy==48&&sx==45?1896u:sy==48&&sx==53?1895u:1892u); }
   foreach(int x in new[]{76,86,96,108}){ t.S(34,x+5,80); Many(t,false,(248,x+3,78)); t.S(662,x+2,86); }
   // the lobby: the desk faces the door, armchairs round a low table, the red carpet runs out to the street
   t.S(1643,95,99); t.S(39,95,96); Many(t,false,(248,91,97),(248,105,97),(2076,93,90),(382,105,96),(382,91,103)); t.S(659,103,99); t.S(229,102,96);

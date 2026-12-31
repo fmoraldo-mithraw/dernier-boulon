@@ -1,0 +1,36 @@
+@ BONORDI | Donatien, du nord | Donatien, from up north | A l'aide ! | Help! | depot | Donatien | Donatien
+! Un homme maigre, debout dans un coin. Il a gardé son sac sur l'épaule, comme quelqu'un qui ne sait pas encore s'il reste. | A thin man, standing in a corner. He's kept his bag on his shoulder, like somebody who doesn't know yet if he's staying.
+* su {&NORDIT=1}
+* retour {met}
+* accueil
+= accueil {met}
+"Vous avez la poussière de là-haut sur vos bottes. La grise, celle qui colle." *Il la regarde un moment.* "J'ai travaillé vingt-deux ans sous Dernier Boulon. J'écoutais les gens, et je l'écrivais. Ici, il y a du bruit derrière tous les murs, et personne ne l'écrit. Madame Quint dit qu'on s'habitue." | "You've got dust from up there on your boots. The gray kind, that sticks." *He looks at it for a while.* "I worked under Last Bolt for twenty-two years. I listened to people and wrote it down. Here there's noise behind every wall, and nobody writes it down. Mrs. Quint says you get used to it."
+? {&MORTDB=1} "Vous avez la poussière de là-haut sur vos bottes. La grise, celle qui colle." *Il la regarde un moment.* "Je suis de Dernier Boulon. J'étais descendu acheter une mule. Quand je suis remonté, toutes les portes étaient ouvertes, et la soupe était encore sur les tables. La mule n'a pas voulu entrer. Moi non plus." | "You've got dust from up there on your boots. The gray kind, that sticks." *He looks at it for a while.* "I'm from Last Bolt. I'd gone down to buy a mule. When I came back up all the doors were open, and there was still soup on the tables. The mule wouldn't go in. Neither would I."
+? {&MORTVV=1} "Vous avez la poussière de là-haut sur vos bottes. La grise, celle qui colle." *Il la regarde un moment.* "Je suis de Vis-à-Vis. Côté pair. Je m'étais fâché avec ma femme, et j'étais parti deux jours. Il n'y a plus de côté, maintenant. Je n'ose dire à personne que c'est pour cela que je suis vivant." | "You've got dust from up there on your boots. The gray kind, that sticks." *He looks at it for a while.* "I'm from Loggerheads. The even side. I'd quarreled with my wife, and left for two days. There aren't any sides now. I don't dare tell anybody that's the reason I'm alive."
+? {&MORTPR=1} "Vous avez la poussière de là-haut sur vos bottes. La grise, celle qui colle." *Il la regarde un moment.* "Je suis de Providence. On m'avait mis dehors, pour un juron. Ils étaient tous à l'office. Je les ai trouvés à genoux, et j'ai attendu la fin de la prière avant de comprendre." | "You've got dust from up there on your boots. The gray kind, that sticks." *He looks at it for a while.* "I'm from Providence. They'd put me out, for swearing. They were all at the service. I found them on their knees, and I waited for the prayer to end before I understood."
+= retour
+"Je dors dans le couloir. Madame Quint m'a proposé une chambre, mais il y a une porte." | "I sleep in the hallway. Mrs. Quint offered me a room, but it has a door."
+% "Oui ?" | "Yes?"
++ accueil,retour
+- rester {} Vous comptez rester à Dépôtville ? | Are you planning to stay in Junktown?
+- argent {&NORARG=0; c>=50; caps -50} [Lui donner 50 dollars.] | [Give him $50.]
+- choisi {&FINALE=2; x(&MORTDB == 1 or &MORTVV == 1 or &MORTPR == 1)} C'est moi qui ai dit le nom de votre village. | I'm the one who said the name of your village.
+- micro {&NORMIC=0; x(&FINALE == 1 or &FINALE == 3 or &FINALE == 5)} Les autres villages sont vivants. J'y étais. | The other villages are alive. I was there.
+- . {} Bon courage. | Take care.
+= rester
+"J'ai essayé de repartir. Je vais jusqu'au panneau, et je reviens." *Il écoute, une seconde, et tu écoutes aussi : la place, des enfants, quelqu'un qui scie.* "Ici, au moins, si cela s'arrêtait, je l'entendrais tout de suite." | "I've tried to leave. I get as far as the sign, and I come back." *He listens for a second, and so do you: the square, children, somebody sawing.* "Here, at least, if it stopped, I'd hear it right away."
+- retour {iq 0} Restez, alors. | Then stay.
+= argent {&NORARG:=1; karma 5; rep JT 5}
+*Il compte, il en rend dix, et il garde le reste dans son chapeau, bien en vue.* "Pour la mule", *dit-il.* "Je dois encore la nourrir. C'est elle qui avait raison." | *He counts it, hands ten back, and puts the rest in his hat, in plain sight.* "It's for the mule," *he says.* "I still have to feed her. She was the one who was right."
+? {&MORTDB=0} *Il compte, il en rend dix, et il garde le reste dans son chapeau, bien en vue.* "Je vais acheter un cahier", *dit-il. Puis il secoue la tête.* "Non. Des chaussures." | *He counts it, hands ten back, and puts the rest in his hat, in plain sight.* "I'll buy a notebook," *he says. Then he shakes his head.* "No. Shoes."
+- retour {iq 0} Bonne idée. | Good idea.
+= micro {&NORMIC:=1; xp 150}
+"Alors quelqu'un l'a arrêté." *Il pose enfin son sac.* "Je croyais qu'ils étaient tous... Je n'ai pas osé demander. J'ai préféré ne pas savoir pendant des semaines, plutôt que de savoir pendant une minute." *Il ne te remercie pas. Il est déjà en train de compter les jours de route.* | "So somebody stopped it." *He puts his bag down at last.* "I thought they were all... I didn't dare ask. I'd rather not know for weeks than know for one minute." *He doesn't thank you. He's already counting the days on the road.*
+- . {} Il fait beau, là-haut. | The weather's fine up there.
+= choisi {&NORDIT:=1; karma -5; rep JT -10}
+*Il hoche la tête plusieurs fois, comme quand on apprend enfin l'heure d'un train.* "Je me demandais si c'était quelqu'un, ou seulement une machine", *dit-il.* "J'espérais quelqu'un. Une machine, on ne peut rien lui dire." *Il te regarde. Il cherche ce qu'il voulait dire, et il ne le trouve pas.* | *He nods several times, the way you do when you finally find out what time the train leaves.* "I wondered whether it was somebody, or only a machine," *he says.* "I was hoping for somebody. You can't say anything to a machine." *He looks at you. He's searching for what he wanted to say, and he can't find it.*
+- . {} Il fallait en choisir un. | One of them had to be chosen.
+- . {} [Attendre qu'il trouve.] | [Wait until he finds it.]
+= su
+"Dites-moi seulement une chose. Vous avez choisi vite, ou lentement ?" *Il lève la main avant que tu répondes.* "Non. Ne me le dites pas." | "Tell me just one thing. Did you choose quickly, or slowly?" *He raises his hand before you can answer.* "No. Don't tell me."
+- . {} [Le laisser.] | [Leave him.]

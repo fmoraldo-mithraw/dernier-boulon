@@ -35,7 +35,7 @@ for a,b in zip(FR['P'],EN['P']):
         if (len(x['etapes']),len(x['issues']),bool(x['note']))!=(len(y['etapes']),len(y['issues']),bool(y['note'])): pb.append('pas les memes etapes en anglais : '+x['num'])
         y['etapes']=[(t,im) for t,(_,im) in zip(y['etapes'],x['etapes'])]
 s=lire(R+'/src/Make.cs'); i=s.index('var qs=new[]{'); tr={norme(l[0]):l[1] for l in lignes if len(l)>1}
-pip={{'Q.Rats':'680','Q.Leo':'681','Q.Gen':'682','Q.Vol':'683'}.get(g,g):(t.replace('\\"','"').split('¦') if '¦' in t else [t,tr.get(norme(t),'')]) for g,t in re.findall(r'\((?:area|depot)(?:\+\d+)?,([\w.]+),\d+,"((?:[^"\\]|\\.)*)"\)',s[i:s.index('};',i)])}
+pip={{'Q.Rats':'680','Q.Leo':'681','Q.Gen':'682','Q.Vol':'683'}.get(g,g)+('b' if n=='20' else ''):(t.replace('\\"','"').split('¦') if '¦' in t else [t,tr.get(norme(t),'')]) for g,n,t in re.findall(r'\((?:area|depot)(?:\+\d+)?,([\w.]+),(\d+),"((?:[^"\\]|\\.)*)"\)',s[i:s.index('};',i)])}
 for L in (FR,EN):
     r=L['rang']; L['pip']={k:v[r] for k,v in pip.items()}; L['noms']={**{l[0][2:].strip():l[1+r].strip() for l in lignes if l[0].startswith('@ ') and len(l)>2},**L['noms']}; L['tout']=norme('\n'.join(l[r] for l in lignes if len(l)>r)+code)
 nom=lambda L,i:L['noms'].get(i,i)
@@ -61,7 +61,7 @@ for L in (FR,EN):
         for x in p['q']: o.append('- [%s](#%s)'%(x['titre'],ancre(x['titre'])))
         for x in p['q']:
             ou=L['l']+'/'+p['cle']+'/'+x['titre']
-            if x['num'].isdigit() and not L['pip'].get(x['num']): pb.append(ou+' : pas au Pip-Boy '+x['num'])
+            if x['num'].rstrip('b').isdigit() and not L['pip'].get(x['num']): pb.append(ou+' : pas au Pip-Boy '+x['num'])
             o+=['','## '+x['titre'],'','> *'+L['pip'].get(x['num'],'')+'*','','**'+L['qui']+'** '+x['qui']+'.','','<table>']
             for n,(t,im) in enumerate(x['etapes'],1):
                 cell=''

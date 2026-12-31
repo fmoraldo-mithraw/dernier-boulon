@@ -2,7 +2,7 @@
 ! L'ascenseur. Une étiquette dit : "En cas de panne, profitez-en pour réfléchir à vos choix." | The elevator. A label says: "In case of failure, take the opportunity to reflect on your choices."
 * accueil
 = accueil
-Il y a trois boutons, un lecteur de badges et une petite musique douce, qui n'a pas changé depuis 2077. | There are three buttons, a badge reader and some soft, gentle music that hasn't changed since 2077.
+*Il y a trois boutons, un lecteur de badges et une petite musique douce, qui n'a pas changé depuis 2077.* | *There are three buttons, a badge reader and some soft, gentle music that hasn't changed since 2077.*
 - . {iq 0; x(elevation(self_obj) != 0); go 0} [Niveau 1 : entrée, sécurité, infirmerie.] | [Level 1: entrance, security, infirmary.]
 - . {iq 0; x(elevation(self_obj) != 1); &ACCES>=1; go 1} [Niveau 2 : quartiers d'habitation.] | [Level 2: living quarters.]
 - . {iq 0; x(elevation(self_obj) != 1); &ACCES=0; x(global_var($PLAN) == 2 or global_var($BOS) == 3 or global_var($BOS) == 8 or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19 or map_var(4) >= 1); go 1} [Niveau 2 : quartiers d'habitation.] | [Level 2: living quarters.]
@@ -17,23 +17,23 @@ Il y a trois boutons, un lecteur de badges et une petite musique douce, qui n'a 
 - quatre {&ECFINA=1} [Le quatrième bouton. Il n'était pas là hier.] | [The fourth button. It wasn't there yesterday.]
 - . {} [Rester à cet étage.] | [Stay here.]
 = nobadge {&CHEFSE=0?1; &PASSE=0?1}
-Une voix douce sort du haut-parleur : "Pour ce niveau, un badge de visiteur est nécessaire. Veuillez vous adresser au chef de la sécurité, au niveau 1. Si vous ne le faites pas, c'est lui qui s'adressera à vous." | A gentle voice comes from the speaker: "A visitor badge is required for this level. Please apply to the head of security, on level 1. If you do not, he will apply to you."
+*Une voix douce sort du haut-parleur :* "Pour ce niveau, un badge de visiteur est nécessaire. Veuillez vous adresser au chef de la sécurité, au niveau 1. Si vous ne le faites pas, c'est lui qui s'adressera à vous." | *A gentle voice comes from the speaker:* "A visitor badge is required for this level. Please apply to the head of security, on level 1. If you do not, he will apply to you."
 - accueil {} [Revenir aux boutons.] | [Back to the buttons.]
 - . {} [Sortir de l'ascenseur.] | [Step out.]
 = nobadge3 {&CHEFSE=0?1; &PASSE=0?1}
-Une voix douce sort du haut-parleur : "Ce niveau est réservé à la direction. Pour obtenir une audience, veuillez vous adresser à l'archiviste, au niveau 2, et demander le formulaire 7-B. L'attente moyenne est d'une génération." | A gentle voice comes from the speaker: "This level is reserved for management. To obtain an audience, please apply to the archivist, on level 2, and ask for form 7-B. The average wait is one generation."
-? {&ACCES=0} Une voix douce sort du haut-parleur : "Ce niveau est réservé à la direction, et vous n'avez même pas de badge de visiteur. Veuillez d'abord en demander un au chef de la sécurité, au niveau 1. Vous pourrez ensuite solliciter une audience auprès de l'archiviste, au niveau 2. L'attente moyenne est d'une génération." | The gentle voice: "This level is reserved for management, and you don't even have a visitor badge. Please request one from the head of security, level 1. You may then apply to the archivist, level 2, for an audience. Average wait: one generation."
+*Une voix douce sort du haut-parleur :* "Ce niveau est réservé à la direction. Pour obtenir une audience, veuillez vous adresser à l'archiviste, au niveau 2, et demander le formulaire 7-B. L'attente moyenne est d'une génération." | *A gentle voice comes from the speaker:* "This level is reserved for management. To obtain an audience, please apply to the archivist, on level 2, and ask for form 7-B. The average wait is one generation."
+? {&ACCES=0} *Une voix douce sort du haut-parleur :* "Ce niveau est réservé à la direction, et vous n'avez même pas de badge de visiteur. Veuillez d'abord en demander un au chef de la sécurité, au niveau 1. Vous pourrez ensuite solliciter une audience auprès de l'archiviste, au niveau 2. L'attente moyenne est d'une génération." | *The gentle voice:* "This level is reserved for management, and you don't even have a visitor badge. Please request one from the head of security, level 1. You may then apply to the archivist, level 2, for an audience. Average wait: one generation."
 - accueil {} [Revenir aux boutons.] | [Back to the buttons.]
 - . {} [Sortir de l'ascenseur.] | [Step out.]
 = force {&ACCES:=2; xp 230}
-Tu relies deux contacts derrière le lecteur. L'ascenseur réfléchit un moment, puis il te prend pour la dirigeante. "Bonjour, madame. Tous les niveaux vous sont ouverts. Je mets votre musique habituelle ?" Elle est encore pire que l'autre. | You bridge two contacts behind the reader. The elevator thinks for a moment, then takes you for the Overseer. "Good morning, ma'am. All levels are open to you. Shall I put on your usual music?" It's even worse than the other one.
+*Tu relies deux contacts derrière le lecteur. L'ascenseur réfléchit un moment, puis il te prend pour la dirigeante.* "Bonjour, madame. Tous les niveaux vous sont ouverts. Je mets votre musique habituelle ?" *Elle est encore pire que l'autre.* | *You bridge two contacts behind the reader. The elevator thinks for a moment, then takes you for the Overseer.* "Good morning, ma'am. All levels are open to you. Shall I put on your usual music?" *It's even worse than the other one.*
 - accueil {} [Revenir aux boutons.] | [Back to the buttons.]
 = force_non {&ALERTE:=1; &LECALA:=1}
-Le lecteur s'allume et te donne une note : "Tentative d'effraction : trois sur dix." Très loin, une sonnerie retentit, poliment. Personne n'accourt. On t'a simplement ajouté<^e> à une liste, au bureau de la sécurité. | The reader lights up and gives you a grade: "Break-in attempt: three out of ten." Very far away, a bell rings, politely. Nobody comes running. You've simply been added to a list, in the security office.
+*Le lecteur s'allume et te donne une note :* "Tentative d'effraction : trois sur dix." *Très loin, une sonnerie retentit, poliment. Personne n'accourt. On t'a simplement ajouté<^e> à une liste, au bureau de la sécurité.* | *The reader lights up and gives you a grade:* "Break-in attempt: three out of ten." *Very far away, a bell rings, politely. Nobody comes running. You've simply been added to a list, in the security office.*
 - accueil {} [Revenir aux boutons.] | [Back to the buttons.]
 - . {} [Sortir de l'ascenseur.] | [Step out.]
 = quatre
-C'est un bouton rond, sans chiffre, usé au milieu, comme si on avait appuyé dessus tous les jours pendant cent soixante-quatre ans. La petite musique s'arrête. L'indicateur d'étage affiche 4, puis 957. | It's a round button, with no number, worn down in the middle, as if somebody had pressed it every day for a hundred and sixty-four years. The gentle music stops. The floor indicator reads 4, then 957.
-? {&FINALE>=1} Le bouton est tiède. La petite musique hésite, puis elle s'arrête. | The button is warm. The gentle music hesitates, then stops.
+*C'est un bouton rond, sans chiffre, usé au milieu, comme si on avait appuyé dessus tous les jours pendant cent soixante-quatre ans. La petite musique s'arrête. L'indicateur d'étage affiche 4, puis 957.* | *It's a round button, with no number, worn down in the middle, as if somebody had pressed it every day for a hundred and sixty-four years. The gentle music stops. The floor indicator reads 4, then 957.*
+? {&FINALE>=1} *Le bouton est tiède. La petite musique hésite, puis elle s'arrête.* | *The button is warm. The gentle music hesitates, then stops.*
 - . {fond} [Appuyer.] | [Press it.]
 - accueil {} [Revenir aux autres boutons.] | [Back to the other buttons.]

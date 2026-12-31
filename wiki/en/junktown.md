@@ -32,7 +32,7 @@ Junktown lies to the south, between Vault 13 and Vault 15. This part starts in t
 | How to finish | What you get |
 |---|---|
 | Fight, with the soldiers | 700 XP |
-| “You've got beds for fifty, and I count six men.” (6 Perception), then talk him into leaving (Speech) | 1000 XP, karma +10; the Khans you meet later remember it |
+| “You've got beds for fifty, and I count six men.” (6 Perception), then talk him into leaving (Speech, or Outdoorsman: the mule tracks) | 1000 XP, karma +10; the Khans you meet later remember it |
 | Burn the camp's supplies, between 8 p.m. and 6 a.m. (Sneak) | 1000 XP, karma +5 |
 | Your report to Maddox | $500, 500 XP |
 
@@ -50,7 +50,7 @@ Junktown lies to the south, between Vault 13 and Vault 15. This part starts in t
 <tr><td width="250" valign="top"><img src="../images/BOBRIGG.jpg" width="230" alt="Walt Briggs, gate guard"><br><sub>Walt Briggs, gate guard</sub><br></td><td valign="top"><b>1.</b> When you get back from the camp, Briggs comes to meet you: the pumping Station has stopped answering. Say yes, and the wagon takes you there at once.</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BOVERSK.jpg" width="230" alt="The Khan with the last drum"><br><sub>The Khan with the last drum</sub><br></td><td valign="top"><b>2.</b> At the Station, masked Khans are pouring out a drum. Fight, or scare them off: “There are twenty soldiers behind me. Run.” (Speech). Either way, it's too late.</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BOKELLE.jpg" width="230" alt="Simon Keller, the chemist"><br><sub>Simon Keller, the chemist</sub><br></td><td valign="top"><b>3.</b> A pale man in a blue jumpsuit puts his hands up. Let him tell you where he comes from: “A Vault. There's water in your Vault.” Then decide what becomes of him: “There's a doctor in Junktown who doesn't know what to give the sick. Go to her.”</td></tr>
-<tr><td width="250" valign="top"><img src="../images/BOOTTSA.jpg" width="230" alt="Samuel Ott, water technician"><br><sub>Samuel Ott, water technician</sub><br></td><td valign="top"><b>4.</b> In town, an angry crowd is besieging Samuel Ott at the Water Office. Ask him “Can you prove that?”, then show the log to Harlan Pike.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOOTTSA.jpg" width="230" alt="Samuel Ott, water technician"><br><sub>Samuel Ott, water technician</sub><br></td><td valign="top"><b>4.</b> In town, an angry crowd is besieging Samuel Ott at the Water Office. Ask him “Can you prove that?”, then show the log to Harlan Pike. Science works too, and Sidonie can calm a crowd with her book.</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BOCORIV.jpg" width="230" alt="Ivo&#x27;s body"><br><sub>Ivo&#x27;s body</sub><br><img src="../images/BOPUPIC.jpg" width="230" alt="Maintenance desk"><br><sub>Maintenance desk</sub><br></td><td valign="top"><b>5.</b> Go down the hatch, at the back of the Station. Take the service card from Ivo's body and insert it in the maintenance desk: the robots stop.</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BOVANNP.jpg" width="230" alt="Blue valve"><br><sub>Blue valve</sub><br><img src="../images/BOVANNF.jpg" width="230" alt="Yellow valve"><br><sub>Yellow valve</sub><br><img src="../images/BOVANNR.jpg" width="230" alt="Red valve"><br><sub>Red valve</sub><br></td><td valign="top"><b>6.</b> Turn the valves in the order given on the wall notice: <b>blue, yellow, red</b>. A mistake burns you, and you have to start again. The level below drains.</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BOTESSA.jpg" width="230" alt="Tessa, of the Water Office"><br><sub>Tessa, of the Water Office</sub><br></td><td valign="top"><b>7.</b> Tessa is hiding in a dry corner: “The way's clear. Go on up.”</td></tr>
@@ -97,7 +97,7 @@ Junktown lies to the south, between Vault 13 and Vault 15. This part starts in t
 
 ## Erdem's hide
 
-> **
+> *Erdem - He only paints what he's seen. He hasn't painted all of it yet.*
 
 **Who gives it:** Erdem, at the Khan camp (becomes a companion).
 
@@ -116,13 +116,13 @@ Junktown lies to the south, between Vault 13 and Vault 15. This part starts in t
 | The master tightens the cord | 900 XP, karma +10 |
 | The hide is hung | 900 XP, karma +10, a suit of Khan armor |
 
-💡 A romance is possible afterwards if you play a man. No line in the Pip-Boy.
+💡 A romance is possible afterwards if you play a man.
 
 [Back to top](#junktown)
 
 ## Gizmo's ledger
 
-> **
+> *Gil Moretti - His great-grandfather kept books. Somebody hid them in the town.*
 
 **Who gives it:** Gil Moretti, on the square in Junktown (becomes a companion).
 
@@ -144,13 +144,13 @@ Junktown lies to the south, between Vault 13 and Vault 15. This part starts in t
 | The house of Kenji leaves | 900 to 1200 XP |
 | The end | 900 XP, karma +10 |
 
-💡 A romance is possible afterwards if you play a woman. No line in the Pip-Boy.
+💡 A romance is possible afterwards if you play a woman.
 
 [Back to top](#junktown)
 
 ## The color of their eyes
 
-> **
+> *Danvers wants to know the names of the seven at the Spring.*
 
 **Who gives it:** Danvers, at the barracks in Junktown, once it's all over.
 
@@ -167,7 +167,7 @@ Junktown lies to the south, between Vault 13 and Vault 15. This part starts in t
 | Speech | 900 XP, karma +5 |
 | Step aside | 600 XP |
 
-💡 Only if Sarnai and her people are still at the Spring. No line in the Pip-Boy.
+💡 Only if Sarnai and her people are still at the Spring.
 
 [Back to top](#junktown)
 

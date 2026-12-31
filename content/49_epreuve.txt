@@ -4,7 +4,7 @@
 * bloque {x((game_time / 864000) == &COFJOU)}
 * accueil
 = accueil
-Le coffre est fermé par un cadran à deux chiffres. Une petite plaque pose une question : "COMBIEN NE SONT JAMAIS PARTIS ?" Sous le couvercle, tu aperçois un fil, et une bonbonne au bout du fil. | The chest is locked with a two-digit dial. A small plate asks a question: "HOW MANY NEVER LEFT?" Under the lid you can see a wire, and a gas bottle at the end of the wire.
+*Le coffre est fermé par un cadran à deux chiffres. Une petite plaque pose une question :* "COMBIEN NE SONT JAMAIS PARTIS ?" *Sous le couvercle, tu aperçois un fil, et une bonbonne au bout du fil.* | *The chest is locked with a two-digit dial. A small plate asks a question:* "HOW MANY NEVER LEFT?" *Under the lid you can see a wire, and a gas bottle at the end of the wire.*
 - faux {} [Composer 18.] | [Dial 18.]
 - faux {} [Composer 60.] | [Dial 60.]
 - juste {} [Composer 61.] | [Dial 61.]
@@ -13,23 +13,23 @@ Le coffre est fermé par un cadran à deux chiffres. Une petite plaque pose une 
 - indice {} [Réfléchir à la question.] | [Think about the question.]
 - . {} [Aller compter d'abord.] | [Go and count first.]
 = indice
-Jamais partis... Par la porte ouverte, de l'autre côté de la rue, on voit le cimetière. Il n'y a que dix-huit pierres, mais chacune porte plusieurs prénoms. Le vieux Moïse, lui, refait tous les lundis les lits de ceux qui n'y dorment plus. Il sait sûrement combien il y en a. | Never left... Through the open door, across the street, you can see the cemetery. There are only eighteen stones, but each one bears several first names. And old Moïse, every Monday, makes the beds of the people who don't sleep in them anymore. He's bound to know how many there are.
+Jamais partis... *Par la porte ouverte, de l'autre côté de la rue, on voit le cimetière. Il n'y a que dix-huit pierres, mais chacune porte plusieurs prénoms. Le vieux Moïse, lui, refait tous les lundis les lits de ceux qui n'y dorment plus. Il sait sûrement combien il y en a.* | Never left... *Through the open door, across the street, you can see the cemetery. There are only eighteen stones, but each one bears several first names. And old Moïse, every Monday, makes the beds of the people who don't sleep in them anymore. He's bound to know how many there are.*
 - accueil {iq 0} [Revenir au cadran.] | [Go back to the dial.]
 - . {} [Aller voir Moïse.] | [Go see Moïse.]
 = faux {x&COFJOU:=today; hurt 25}
-Le cadran revient à zéro, et la bonbonne siffle. Tu recules en toussant, les yeux en feu. Sur le côté du coffre, d'autres candidats ont gravé des nombres, et ils les ont tous barrés. Le mécanisme ne se réarmera que demain. | The dial goes back to zero and the bottle hisses. You back away coughing, your eyes on fire. On the side of the chest, other candidates have scratched numbers, and every one of them is crossed out. The mechanism won't reset until tomorrow.
+*Le cadran revient à zéro, et la bonbonne siffle. Tu recules en toussant, les yeux en feu. Sur le côté du coffre, d'autres candidats ont gravé des nombres, et ils les ont tous barrés. Le mécanisme ne se réarmera que demain.* | *The dial goes back to zero and the bottle hisses. You back away coughing, your eyes on fire. On the side of the chest, other candidates have scratched numbers, and every one of them is crossed out. The mechanism won't reset until tomorrow.*
 - . {iq 0} [Respirer dehors.] | [Get some air outside.]
 = juste {&COFOUV:=1; &EPREUV<2?2; area $A_NC; xp 450}
-Dix-huit pierres, une par famille, et soixante et un morts dessous. Le cadran s'arrête avec un déclic presque poli, et le couvercle se soulève. A l'intérieur, il n'y a pas de disque. Il y a un papier plié en quatre : "Désolé pour le suivant. Je l'ai échangé contre trois bières, au Bicentenaire, à Neuf-Cents. Elles étaient bonnes." | Eighteen stones, one for each family, and sixty-one dead beneath them. The dial stops with an almost polite click, and the lid lifts. There is no disk inside. There is a piece of paper folded in four: "Sorry to whoever's next. I swapped it for three beers at the Bicentennial, in Nine Hundred. They were good."
+*Dix-huit pierres, une par famille, et soixante et un morts dessous. Le cadran s'arrête avec un déclic presque poli, et le couvercle se soulève. A l'intérieur, il n'y a pas de disque. Il y a un papier plié en quatre :* "Désolé pour le suivant. Je l'ai échangé contre trois bières, au Bicentenaire, à Neuf-Cents. Elles étaient bonnes." | *Eighteen stones, one for each family, and sixty-one dead beneath them. The dial stops with an almost polite click, and the lid lifts. There is no disk inside. There is a piece of paper folded in four:* "Sorry to whoever's next. I swapped it for three beers at the Bicentennial, in Nine Hundred. They were good."
 - . {iq 0} Trois bières. | Three beers.
 = desarme {&COFOUV:=1; &EPREUV<2?2; area $A_NC; xp 450}
-Le fil cède sans bruit, et la bonbonne reste muette. Tu ouvres. Il n'y a pas de disque, seulement un papier plié en quatre : "Désolé pour le suivant. Je l'ai échangé contre trois bières, au Bicentenaire, à Neuf-Cents. Elles étaient bonnes." | The wire gives without a sound, and the bottle stays silent. You open the lid. There is no disk, only a piece of paper folded in four: "Sorry to whoever's next. I swapped it for three beers at the Bicentennial, in Nine Hundred. They were good."
+*Le fil cède sans bruit, et la bonbonne reste muette. Tu ouvres. Il n'y a pas de disque, seulement un papier plié en quatre :* "Désolé pour le suivant. Je l'ai échangé contre trois bières, au Bicentenaire, à Neuf-Cents. Elles étaient bonnes." | *The wire gives without a sound, and the bottle stays silent. You open the lid. There is no disk, only a piece of paper folded in four:* "Sorry to whoever's next. I swapped it for three beers at the Bicentennial, in Nine Hundred. They were good."
 - . {iq 0} Trois bières. | Three beers.
 = bloque
-Le cadran est bloqué, et l'air pique encore le nez. Il faudra revenir demain, avec un meilleur nombre. | The dial is locked, and the air still stings your nose. You'll have to come back tomorrow, with a better number.
+*Le cadran est bloqué, et l'air pique encore le nez. Il faudra revenir demain, avec un meilleur nombre.* | *The dial is locked, and the air still stings your nose. You'll have to come back tomorrow, with a better number.*
 - . {iq 0} [Laisser.] | [Leave it.]
 = ouvert
-Le coffre est vide, à part le papier : "Trois bières, au Bicentenaire, à Neuf-Cents." | The chest is empty, except for the paper: "Three beers, at the Bicentennial, in Nine Hundred."
+*Le coffre est vide, à part le papier :* "Trois bières, au Bicentenaire, à Neuf-Cents." | *The chest is empty, except for the paper:* "Three beers, at the Bicentennial, in Nine Hundred."
 - . {iq 0} [Refermer.] | [Close it.]
 
 @ BOARDOI | Marguerite, candidate recalée | Marguerite, failed candidate | ... | ... | none | Marguerite | Marguerite
@@ -38,10 +38,10 @@ Le coffre est vide, à part le papier : "Trois bières, au Bicentenaire, à Neuf
 * retour {met}
 * accueil
 = accueil {met}
-Elle te barre le chemin et lève son ardoise : LE DISQUE. Elle efface avec sa manche, et elle écrit encore : IL EST A NOUS. ON A PAYE. Puis elle montre sa gorge. Derrière elle, trois autres hochent la tête, la main sur leur arme. | She blocks your path and holds up her slate: THE DISK. She wipes it with her sleeve and writes again: IT'S OURS. WE PAID. Then she points to her throat. Behind her, three others nod, with their hands on their weapons.
+*Elle te barre le chemin et lève son ardoise :* LE DISQUE. *Elle efface avec sa manche, et elle écrit encore :* IL EST A NOUS. ON A PAYE. *Puis elle montre sa gorge. Derrière elle, trois autres hochent la tête, la main sur leur arme.* | *She blocks your path and holds up her slate:* THE DISK. *She wipes it with her sleeve and writes again:* IT'S OURS. WE PAID. *Then she points to her throat. Behind her, three others nod, with their hands on their weapons.*
 = retour
-Elle lève l'ardoise. Elle n'a pas effacé : LE DISQUE. | She holds up the slate. She hasn't wiped it: THE DISK.
-% Elle attend, la craie en l'air. | She waits, with the chalk in the air.
+*Elle lève l'ardoise. Elle n'a pas effacé :* LE DISQUE. | *She holds up the slate. She hasn't wiped it:* THE DISK.
+% *Elle attend, la craie en l'air.* | *She waits, with the chalk in the air.*
 + accueil,retour
 - qui {} Qui êtes-vous ? | Who are you people?
 ~ gorge/gorge_non 7 -10 {} Laissez-moi regarder votre gorge. Un gaz comme celui-là, ça se soigne. | Let me look at your throat. A gas like that can be treated.
@@ -50,28 +50,28 @@ Elle lève l'ardoise. Elle n'a pas effacé : LE DISQUE. | She holds up the slate
 - menace {} Poussez-vous. Le disque est à moi. | Get out of the way. The disk is mine.
 - . {} [Reculer lentement, les mains bien visibles.] | [Back away slowly, with your hands in plain sight.]
 = qui
-Elle écrit longtemps, en petit. CANDIDATS. J'AI DIT 60. LUI 18. EUX 62 ET 59. LE GAZ. Elle retourne l'ardoise : TROIS MOIS DEVANT CETTE PORTE. Le plus jeune lève sa propre ardoise, où il a juste écrit : 59, C'ETAIT PRESQUE. | She writes for a long time, in small letters. CANDIDATES. I SAID 60. HE SAID 18. THEY SAID 62 AND 59. THE GAS. She turns the slate over: THREE MONTHS OUTSIDE THIS DOOR. The youngest holds up his own slate, on which he has simply written: 59 WAS CLOSE.
+*Elle écrit longtemps, en petit.* CANDIDATS. J'AI DIT 60. LUI 18. EUX 62 ET 59. LE GAZ. *Elle retourne l'ardoise :* TROIS MOIS DEVANT CETTE PORTE. *Le plus jeune lève sa propre ardoise, où il a juste écrit :* 59, C'ETAIT PRESQUE. | *She writes for a long time, in small letters.* CANDIDATES. I SAID 60. HE SAID 18. THEY SAID 62 AND 59. THE GAS. *She turns the slate over:* THREE MONTHS OUTSIDE THIS DOOR. *The youngest holds up his own slate, on which he has simply written:* 59 WAS CLOSE.
 - retour {iq 0} C'était presque, en effet. | It was close, indeed.
 = gorge {&RECALE:=1; xp 530; karma 15}
-Tu les examines, l'un après l'autre. Ce n'est pas perdu : la brûlure est ancienne, il manquait seulement quelqu'un pour nettoyer. Le plus jeune essaie le premier. "Cinquante-neuf", dit-il, d'une voix de vieille porte. Les autres se mettent à pleurer, et ça aussi, ça fait du bruit, maintenant. | You examine them, one after another. It isn't beyond hope: the burn is an old one, and all it needed was somebody to clean it. The youngest tries first. "Fifty-nine," he says, in a voice like an old door. The others start crying, and now that makes a sound too.
+*Tu les examines, l'un après l'autre. Ce n'est pas perdu : la brûlure est ancienne, il manquait seulement quelqu'un pour nettoyer. Le plus jeune essaie le premier.* "Cinquante-neuf", *dit-il, d'une voix de vieille porte. Les autres se mettent à pleurer, et ça aussi, ça fait du bruit, maintenant.* | *You examine them, one after another. It isn't beyond hope: the burn is an old one, and all it needed was somebody to clean it. The youngest tries first.* "Fifty-nine," *he says, in a voice like an old door. The others start crying, and now that makes a sound too.*
 - . {iq 0} Evitez de chanter pendant une semaine. | No singing for a week.
 = gorge_non
-Elle te laisse regarder, puis elle repousse ta main et referme son col. Elle écrit : ON NOUS A DEJA DIT QUE CA PASSERAIT. | She lets you look, then pushes your hand away and does up her collar. She writes: THEY ALREADY TOLD US IT WOULD PASS.
+*Elle te laisse regarder, puis elle repousse ta main et referme son col. Elle écrit :* ON NOUS A DEJA DIT QUE CA PASSERAIT. | *She lets you look, then pushes your hand away and does up her collar. She writes:* THEY ALREADY TOLD US IT WOULD PASS.
 - retour {iq 0} Je reviendrai avec de quoi faire mieux. | I'll come back with something better.
 = ensemble {&RECALE:=1; xp 450; karma 10}
-Elle regarde les trois autres. Ils comptent sur leurs doigts, pour vérifier. Elle écrit : CINQ. Elle le souligne deux fois. Puis elle s'écarte, et elle fait signe de passer devant, parce que c'est toi qui sais parler. | She looks at the three others. They count on their fingers, to make sure. She writes: FIVE. She underlines it twice. Then she steps aside and waves you on ahead, because you're the one who can talk.
+*Elle regarde les trois autres. Ils comptent sur leurs doigts, pour vérifier. Elle écrit :* CINQ. *Elle le souligne deux fois. Puis elle s'écarte, et elle fait signe de passer devant, parce que c'est toi qui sais parler.* | *She looks at the three others. They count on their fingers, to make sure. She writes:* FIVE. *She underlines it twice. Then she steps aside and waves you on ahead, because you're the one who can talk.*
 - . {iq 0} Restez derrière moi, et ayez l'air savants. | Stay behind me, and look learned.
 = ensemble_non
-Elle écrit : LE DERNIER A DIT PAREIL. En dessous, elle ajoute, après avoir réfléchi : ON L'A ENTERRE POLIMENT. | She writes: THE LAST ONE SAID THE SAME. Underneath, after some thought, she adds: WE BURIED HIM POLITELY.
+*Elle écrit :* LE DERNIER A DIT PAREIL. *En dessous, elle ajoute, après avoir réfléchi :* ON L'A ENTERRE POLIMENT. | *She writes:* THE LAST ONE SAID THE SAME. *Underneath, after some thought, she adds:* WE BURIED HIM POLITELY.
 - retour {iq 0} C'est tout à votre honneur. | That does you credit.
 = payer {&RECALE:=1; xp 150}
-Elle compte les billets, elle en fait quatre tas bien égaux, puis elle écrit : CA FAIT BEAUCOUP DE CRAIE. Et ils te laissent passer. | She counts the bills, makes four even piles, and then writes: THAT WILL BUY A LOT OF CHALK. And they let you through.
+*Elle compte les billets, elle en fait quatre tas bien égaux, puis elle écrit :* CA FAIT BEAUCOUP DE CRAIE. *Et ils te laissent passer.* | *She counts the bills, makes four even piles, and then writes:* THAT WILL BUY A LOT OF CHALK. *And they let you through.*
 - . {iq 0} Bonne continuation. | All the best.
 = menace
-Elle hoche la tête, sans colère. Elle écrit : DOMMAGE. Puis elle pose son ardoise par terre, bien à plat, pour ne pas la casser. | She nods, without anger. She writes: PITY. Then she lays her slate on the ground, nice and flat, so as not to break it.
+*Elle hoche la tête, sans colère. Elle écrit :* DOMMAGE. *Puis elle pose son ardoise par terre, bien à plat, pour ne pas la casser.* | *She nods, without anger. She writes:* PITY. *Then she lays her slate on the ground, nice and flat, so as not to break it.*
 - . {&RECALE:=2} [Te battre.] | [Fight.]
 - retour {iq 0} Attendez. On peut discuter. Enfin, moi, je peux. | Wait. We can talk. Well, I can.
 - . {} [Reculer.] | [Back away.]
 = accord
-Elle lève le pouce, et elle range sa craie. | She gives you a thumbs-up, and puts away her chalk.
+*Elle lève le pouce, et elle range sa craie.* | *She gives you a thumbs-up, and puts away her chalk.*
 - . {} [Lui rendre son signe.] | [Return the gesture.]

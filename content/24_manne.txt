@@ -4,7 +4,7 @@
 * tiede {x(global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)}
 * accueil
 = accueil {$MANNE=0?1}
-En passant derrière la machine, tu découvres un tableau de bord. Il y a un registre, un sélecteur qui choisit la destination des caisses, et un petit voyant marqué "GRATITUDE". Il est éteint, et la poussière montre qu'il l'a toujours été. | Going around behind the machine, you discover a control panel. There's a register, a selector that chooses where the crates go, and a little light marked "GRATITUDE". It's off, and the dust shows that it always has been.
+*En passant derrière la machine, tu découvres un tableau de bord. Il y a un registre, un sélecteur qui choisit la destination des caisses, et un petit voyant marqué "GRATITUDE". Il est éteint, et la poussière montre qu'il l'a toujours été.* | *Going around behind the machine, you discover a control panel. There's a register, a selector that chooses where the crates go, and a little light marked "GRATITUDE". It's off, and the dust shows that it always has been.*
 - registre {$MANNE<2; xp 110} [Lire le registre.] | [Read the register.]
 - registre {$MANNE=2} [Relire le registre.] | [Read the register again.]
 - choix {s13>=45} [Ouvrir le sélecteur de destination.] | [Open the destination selector.]
@@ -12,7 +12,7 @@ En passant derrière la machine, tu découvres un tableau de bord. Il y a un reg
 ~ choix/rate 12 0 {} [Lire la notice.] | [Read the manual.]
 - . {} [Partir.] | [Leave.]
 = tableau
-Le registre, le sélecteur de destination, et le petit voyant "GRATITUDE", toujours éteint. Rien n'a bougé. | The register, the destination selector, and the little "GRATITUDE" light, still off. Nothing has moved.
+*Le registre, le sélecteur de destination, et le petit voyant "GRATITUDE", toujours éteint. Rien n'a bougé.* | *The register, the destination selector, and the little "GRATITUDE" light, still off. Nothing has moved.*
 - registre {$MANNE<2; xp 110} [Lire le registre.] | [Read the register.]
 - registre {$MANNE=2} [Relire le registre.] | [Read the register again.]
 - choix {s13>=45} [Ouvrir le sélecteur de destination.] | [Open the destination selector.]
@@ -20,33 +20,33 @@ Le registre, le sélecteur de destination, et le petit voyant "GRATITUDE", toujo
 ~ choix/rate 12 0 {} [Lire la notice.] | [Read the manual.]
 - . {} [Partir.] | [Leave.]
 = rate
-Le voyant clignote, un haut-parleur joue trois notes très gaies, et c'est tout. Le sélecteur n'a pas bougé d'un millimètre. | The light blinks, a loudspeaker plays three very cheerful notes, and that's all. The selector hasn't moved a hair.
+*Le voyant clignote, un haut-parleur joue trois notes très gaies, et c'est tout. Le sélecteur n'a pas bougé d'un millimètre.* | *The light blinks, a loudspeaker plays three very cheerful notes, and that's all. The selector hasn't moved a hair.*
 - tableau {} [Regarder encore le tableau de bord.] | [Look at the control panel again.]
 - . {} [Partir.] | [Leave.]
 = registre {$MANNE:=2}
-"Retrait au site 5, Dernier Boulon : cuivre, savon, un régulateur, un jouet. Livraison au site 3, Providence : cuivre, savon, vingt-neuf jouets. Différence constatée : frais de dossier." Autrement dit, ce qui tombe du Ciel ici a d'abord été pris à Dernier Boulon. | "Withdrawal, site 5, Last Bolt: copper, soap, regulator, one toy. Delivery, site 3, Providence: copper, soap, twenty-nine toys. Difference: handling fee." In other words, what falls from Heaven here was first taken from Last Bolt.
+"Retrait au site 5, Dernier Boulon : cuivre, savon, un régulateur, un jouet. Livraison au site 3, Providence : cuivre, savon, vingt-neuf jouets. Différence constatée : frais de dossier." *Autrement dit, ce qui tombe du Ciel ici a d'abord été pris à Dernier Boulon.* | "Withdrawal, site 5, Last Bolt: copper, soap, regulator, one toy. Delivery, site 3, Providence: copper, soap, twenty-nine toys. Difference: handling fee." *In other words, what falls from Heaven here was first taken from Last Bolt.*
 - tableau {x(global_var($PROG) != 12 and global_var($PROG) != 14 and global_var($PROG) != 15 and global_var($PROG) != 16 and global_var($PROG) != 19)} [Refermer le registre.] | [Close the register.]
 - tiede {x(global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)} [Refermer le registre.] | [Close the register.]
 - . {} [Partir.] | [Leave.]
 = choix
-Le cadran a cinq positions, une par site. L'aiguille est restée si longtemps sur "PROVIDENCE" qu'elle y a rouillé. En forçant un peu, tu pourrais envoyer les caisses ailleurs. | The dial has five positions, one for each site. The needle has stayed on "PROVIDENCE" for so long that it's rusted there. With a little force, you could send the crates somewhere else.
+*Le cadran a cinq positions, une par site. L'aiguille est restée si longtemps sur "PROVIDENCE" qu'elle y a rouillé. En forçant un peu, tu pourrais envoyer les caisses ailleurs.* | *The dial has five positions, one for each site. The needle has stayed on "PROVIDENCE" for so long that it's rusted there. With a little force, you could send the crates somewhere else.*
 - vers_db {$MANNE:=3; x$MANNEJ:=today; xp 600; karma 15; rep DB 25; rep PR -50} [Régler l'aiguille sur Dernier Boulon.] | [Set the needle on Last Bolt.]
 - vers_vv {$MANNE:=4; x$MANNEJ:=today; xp 600} [Régler l'aiguille sur Vis-à-Vis.] | [Set the needle on Loggerheads.]
 - casse {$MANNE:=5; x$MANNEJ:=today; xp 380} [Arracher le cadran.] | [Rip out the dial.]
 - . {} [Ne rien toucher.] | [Touch nothing.]
 = vers_db
-L'aiguille grince, puis elle cède. Dimanche prochain, les caisses iront aux gens à qui on les avait prises. C'est presque de la justice, et il ne reste plus qu'à voir ce qu'ils en feront. | The needle creaks, then it gives. Next Sunday the crates will go to the people they were taken from. It's almost justice, and all that's left is to see what they do with it.
+*L'aiguille grince, puis elle cède. Dimanche prochain, les caisses iront aux gens à qui on les avait prises. C'est presque de la justice, et il ne reste plus qu'à voir ce qu'ils en feront.* | *The needle creaks, then it gives. Next Sunday the crates will go to the people they were taken from. It's almost justice, and all that's left is to see what they do with it.*
 - . {} [Partir.] | [Leave.]
 = vers_vv {rep PA 20; rep IM 20; rep PR -50}
-L'aiguille grince, puis elle cède. Dimanche prochain, une caisse tombera exactement au milieu de la route de Vis-à-Vis, entre les Pairs et les Impairs. Elle n'aura pas de numéro. | The needle creaks, then it gives. Next Sunday a crate will land exactly in the middle of the road in Loggerheads, between the Evens and the Odds. It won't have a number on it.
+*L'aiguille grince, puis elle cède. Dimanche prochain, une caisse tombera exactement au milieu de la route de Vis-à-Vis, entre les Pairs et les Impairs. Elle n'aura pas de numéro.* | *The needle creaks, then it gives. Next Sunday a crate will land exactly in the middle of the road in Loggerheads, between the Evens and the Odds. It won't have a number on it.*
 - . {} [Partir.] | [Leave.]
 = casse {rep PR -50; rep AB -15}
-La machine s'éteint avec un soupir. Pour la première fois depuis vingt ans, les gens de Providence vont devoir se demander ce qu'ils mangeront dimanche. | The machine goes dark with a sigh. For the first time in twenty years, the people of Providence are going to have to wonder what they'll eat on Sunday.
+*La machine s'éteint avec un soupir. Pour la première fois depuis vingt ans, les gens de Providence vont devoir se demander ce qu'ils mangeront dimanche.* | *The machine goes dark with a sigh. For the first time in twenty years, the people of Providence are going to have to wonder what they'll eat on Sunday.*
 - . {} [Partir.] | [Leave.]
 = fini
-Le voyant "GRATITUDE" est toujours éteint. | The "GRATITUDE" light is still off.
+*Le voyant "GRATITUDE" est toujours éteint.* | *The "GRATITUDE" light is still off.*
 - . {} [Partir.] | [Leave.]
 = tiede {$MANNE=0?1}
-La machine est encore tiède, mais plus rien n'en sort. Quelqu'un a déposé un savon devant, avec un mot : "Nous vous en rendons un. Nous en attendons trente." Le voyant "GRATITUDE" clignote faiblement. Ce n'est que la pile qui s'use. | The machine is still warm, but nothing comes out of it anymore. Somebody has left a bar of soap in front of it, with a note: "Here's one back. We're expecting thirty." The "GRATITUDE" light is blinking faintly. It's only the battery running down.
+*La machine est encore tiède, mais plus rien n'en sort. Quelqu'un a déposé un savon devant, avec un mot :* "Nous vous en rendons un. Nous en attendons trente." *Le voyant "GRATITUDE" clignote faiblement. Ce n'est que la pile qui s'use.* | *The machine is still warm, but nothing comes out of it anymore. Somebody has left a bar of soap in front of it, with a note:* "Here's one back. We're expecting thirty." *The "GRATITUDE" light is blinking faintly. It's only the battery running down.*
 - registre {$MANNE<2; xp 110} [Lire le registre.] | [Read the register.]
 - . {} [Partir.] | [Leave.]

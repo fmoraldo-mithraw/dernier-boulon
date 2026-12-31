@@ -460,10 +460,4 @@ You get in through the hatch, at the far end of the Last Bolt tunnels. The first
 | Wipe its memory (Science) | 530 XP, karma -10 |
 | It joins you | 380 XP |
 
-**Reputation**
-
-| Your reply | What it changes |
-|---|---|
-| Ginette, owner of the Bicentennial : There&#x27;s somebody here to see you. He&#x27;s late. | Nine Hundred +15 |
-
 [Back to top](#vault-47)

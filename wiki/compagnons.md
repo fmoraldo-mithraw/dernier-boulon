@@ -65,19 +65,6 @@ Iris, Sidonie, Blandine et Classeur 9 ont chacun quelque chose à régler. On co
 | Il dit qui il est | 1200 XP, karma +5 |
 | <b>Romance</b>, avec un homme : le lendemain, puis dehors, le soir après neuf heures | 450 XP |
 
-**Réputation**
-
-| Ta réponse | Ce que ça change |
-|---|---|
-| La capitaine Prudence : Voilà trois cents dollars pour l&#x27;armure. | Le Péage +5 |
-| La capitaine Prudence : Je vous ai rapporté neuf cents dollars. L&#x27;armure, vous pouvez me l&#x27;offrir. | Le Péage +5 |
-| La capitaine Prudence : L&#x27;abri vous doit trois mois, et vous, vous les lui devez à elle. On est quittes. | Le Péage +5 |
-| Anselme, le fossoyeur : J&#x27;ai quelqu&#x27;un à enterrer. Il s&#x27;appelle Lucien. [50 $] | Les Rivets +5 |
-| Marcel, retraité de la presse : Il t&#x27;a gardé ta part, Marcel. Ne la dépense pas comme ça. | Les Rivets +15 |
-| Marcel, retraité de la presse : [Ramasser les morceaux.] | Les Rivets +15 |
-| Marcel, retraité de la presse : [Pousser une chaise vers elle.] | Les Rivets +15 |
-| Sidonie, aux reçus : Les trois reçus sont signés. Les voilà. | Le Péage +5 |
-
 [Haut de la page](#les-compagnons)
 
 ## Tac, tac, tac
@@ -105,19 +92,6 @@ Iris, Sidonie, Blandine et Classeur 9 ont chacun quelque chose à régler. On co
 | Le docteur revient voir ses malades | 1650 XP, karma +5, réputation +5 aux Rivets |
 | <b>Romance</b>, avec un homme qui lui a dit qu'il n'est pas le Docteur : le lendemain, puis dehors, le soir après neuf heures | 450 XP |
 
-**Réputation**
-
-| Ta réponse | Ce que ça change |
-|---|---|
-| L'infirmière Solène : [Masser son coeur avec deux doigts, au rythme de la montre.] | L'Abri 47 +5 |
-| L'infirmière Solène : [Lui donner une décharge, avec une petite cellule à énergie.] | L'Abri 47 +5 |
-| L'infirmière Solène : [Planter un super stimpak droit dedans.] | L'Abri 47 +5 |
-| Frère Lambert, infirmier : [Masser son coeur avec deux doigts, au rythme de la montre.] | La Confrérie +5 |
-| Frère Lambert, infirmier : [Lui donner une décharge, avec une petite cellule à énergie.] | La Confrérie +5 |
-| Frère Lambert, infirmier : [Planter un super stimpak droit dedans.] | La Confrérie +5 |
-| Blandine, prête à partir : [L&#x27;examiner, sans rien lui demander.] | Church-City +5 |
-| Blandine, prête à partir : [Lui expliquer comment une boîte peut être plus grande à l&#x27;intérieur.] | Church-City +5 |
-
 [Haut de la page](#les-compagnons)
 
 ## En retard
@@ -142,12 +116,6 @@ Iris, Sidonie, Blandine et Classeur 9 ont chacun quelque chose à régler. On co
 | Il retrouve son nom, et mieux | 1800 XP en tout, karma +15 |
 | La lettre lue tout haut | 1430 XP, karma +10 |
 | La lettre vendue | 400 $, de 830 à 1280 XP |
-
-**Réputation**
-
-| Ta réponse | Ce que ça change |
-|---|---|
-| Ginette, patronne du Bicentenaire : Quelqu&#x27;un voudrait vous voir. Il est en retard. | Neuf-Cents +15 |
 
 💡 S'il a perdu ses souvenirs pendant la réparation, la quête se fait quand même.
 

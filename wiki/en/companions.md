@@ -65,19 +65,6 @@ Iris, Sidonie, Blandine and Filing Unit 9 each have something to settle. It star
 | He says who he is | 1200 XP, karma +5 |
 | <b>Romance</b>, as a man: the next day, then outdoors, in the evening after nine | 450 XP |
 
-**Reputation**
-
-| Your reply | What it changes |
-|---|---|
-| Captain Prudence : Here&#x27;s three hundred dollars for the armor. | The Tollhouse +5 |
-| Captain Prudence : I brought you nine hundred dollars. You can throw in the armor. | The Tollhouse +5 |
-| Captain Prudence : The Vault owes you three months, and you owe them to her. Let&#x27;s call it even. | The Tollhouse +5 |
-| Anselme, the gravedigger : I have somebody to bury. His name is Lucien. [$50] | The Rivets +5 |
-| Marcel, retired from the press : He kept your share for you, Marcel. Don&#x27;t spend it like this. | The Rivets +15 |
-| Marcel, retired from the press : [Pick up the pieces.] | The Rivets +15 |
-| Marcel, retired from the press : [Push a chair toward her.] | The Rivets +15 |
-| Sidonie, receipts : The three receipts are signed. Here they are. | The Tollhouse +5 |
-
 [Back to top](#the-companions)
 
 ## Tick, tick, tick
@@ -105,19 +92,6 @@ Iris, Sidonie, Blandine and Filing Unit 9 each have something to settle. It star
 | The doctor goes back to see his patients | 1650 XP, karma +5, reputation +5 in the Rivets |
 | <b>Romance</b>, as a man who told her he isn't the Doctor: the next day, then outdoors, in the evening after nine | 450 XP |
 
-**Reputation**
-
-| Your reply | What it changes |
-|---|---|
-| Nurse Solène : [Massage her heart with two fingers, in time with the watch.] | Vault 47 +5 |
-| Nurse Solène : [Give it a shock, with a small energy cell.] | Vault 47 +5 |
-| Nurse Solène : [Stick a super stimpak straight into it.] | Vault 47 +5 |
-| Brother Lambert, medic : [Massage her heart with two fingers, in time with the watch.] | The Brotherhood +5 |
-| Brother Lambert, medic : [Give it a shock, with a small energy cell.] | The Brotherhood +5 |
-| Brother Lambert, medic : [Stick a super stimpak straight into it.] | The Brotherhood +5 |
-| Blandine, ready to go : [Examine her, without asking her anything.] | Church-City +5 |
-| Blandine, ready to go : [Explain to her how a box can be bigger on the inside.] | Church-City +5 |
-
 [Back to top](#the-companions)
 
 ## Late
@@ -142,12 +116,6 @@ Iris, Sidonie, Blandine and Filing Unit 9 each have something to settle. It star
 | He gets his name back, and better | 1800 XP in all, karma +15 |
 | The letter read out loud | 1430 XP, karma +10 |
 | The letter sold | $400, 830 to 1280 XP |
-
-**Reputation**
-
-| Your reply | What it changes |
-|---|---|
-| Ginette, owner of the Bicentennial : There&#x27;s somebody here to see you. He&#x27;s late. | Nine Hundred +15 |
 
 💡 If he lost his memories during the repair, the quest works all the same.
 

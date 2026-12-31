@@ -38,7 +38,7 @@ Elle ne veut toujours pas. | She still won't.
 - roue {&ROUHAS=0} Laissez-moi voir cette roue. | Let me see that wheel.
 - . {} Bon courage. | Good luck.
 = carnet
-Un carnet plein de chiffres. J'allais le rendre à sa soeur. Il s'arrête, et il regarde les crêtes. "Je vais vous dire. Il y a des gens, là-haut, depuis ce matin. Ils comptent mes tonneaux. Restez avec moi cette nuit, et le carnet est à vous." | A notebook full of numbers. I was going to give it back to his sister. He stops, and looks at the ridges. "I'll tell you what. There've been people up there since this morning. They're counting my barrels. Stay with me tonight, and the notebook's yours."
+Un carnet plein de chiffres. J'allais le rendre à sa soeur. *Il s'arrête, et il regarde les crêtes.* "Je vais vous dire. Il y a des gens, là-haut, depuis ce matin. Ils comptent mes tonneaux. Restez avec moi cette nuit, et le carnet est à vous." | A notebook full of numbers. I was going to give it back to his sister. *He stops, and looks at the ridges.* "I'll tell you what. There've been people up there since this morning. They're counting my barrels. Stay with me tonight, and the notebook's yours."
 - nuit {} Je reste. | I'll stay.
 - repare {&ROUHAS=1} La roue tourne. Partez maintenant, par le bas de la pente. | The wheel turns. Leave now, by the foot of the slope.
 - achete {c>=700} Sept cents dollars, pour le carnet. [700 $] | Seven hundred dollars for the notebook. [$700]
@@ -48,40 +48,40 @@ Un carnet plein de chiffres. J'allais le rendre à sa soeur. Il s'arrête, et il
 Si elle veut bien. Moi, elle ne m'écoute plus. | If she'll let you. She doesn't listen to me anymore.
 ~ roue_ok/roue_non 13 -15 {} [Refaire le moyeu.] | [Rebuild the hub.]
 - retour {iq 0} Plus tard. | Later.
-= roue_ok {&ROUHAS:=1; xp 500}
-Elle tourne sans un bruit. Il s'accroupit et la regarde tourner, et il a l'air un peu jaloux. "Qu'est-ce que vous lui avez dit ?" | It turns without a sound. He crouches down and watches it turn, and he looks a little jealous. "What did you say to her?"
+= roue_ok {&ROUHAS:=1; xp 500; rep GU 10}
+*Elle tourne sans un bruit. Il s'accroupit et la regarde tourner, et il a l'air un peu jaloux.* "Qu'est-ce que vous lui avez dit ?" | *It turns without a sound. He crouches down and watches it turn, and he looks a little jealous.* "What did you say to her?"
 - retour {iq 0} Rien. J'ai écouté. | Nothing. I listened.
 = roue_non {hurt 6}
-Elle tombe sur ta main, avec beaucoup de précision. "Vous voyez", dit Hask. "Elle est comme ça." | It falls on your hand, with great precision. "You see," says Hask. "She's like that."
+*Elle tombe sur ta main, avec beaucoup de précision.* "Vous voyez", *dit Hask.* "Elle est comme ça." | *It falls on your hand, with great precision.* "You see," *says Hask.* "She's like that."
 - retour {iq 0} [Récupérer ta main.] | [Get your hand back.]
 = achete {caps -700; &CARGEO:=1; xp 200}
-Il compte l'argent, il regarde les crêtes, puis il regarde l'argent. "Avec ça, je pourrais racheter des tonneaux", dit-il. "Si je suis encore là." | He counts the money, looks at the ridges, then looks at the money. "With this I could buy more barrels," he says. "If I'm still here."
+*Il compte l'argent, il regarde les crêtes, puis il regarde l'argent.* "Avec ça, je pourrais racheter des tonneaux", *dit-il.* "Si je suis encore là." | *He counts the money, looks at the ridges, then looks at the money.* "With this I could buy more barrels," *he says.* "If I'm still here."
 - . {} [Prendre le carnet.] | [Take the notebook.]
 - retour {iq 0} On verra. | We'll see.
-= vole {&CARGEO:=1; xp 400; karma -5}
-Il tient dans la paume. Hask est en train d'expliquer à la roue qu'elle n'est pas seule. | It fits in your palm. Hask is explaining to the wheel that she isn't alone.
+= vole {&CARGEO:=1; xp 400; karma -5; rep GU -5}
+*Il tient dans la paume. Hask est en train d'expliquer à la roue qu'elle n'est pas seule.* | *It fits in your palm. Hask is explaining to the wheel that she isn't alone.*
 - . {} [T'éloigner.] | [Step away.]
 = vole_non
-"C'est la sacoche que vous cherchez ?" demande-t-il, sans se retourner. "Fallait le dire." | "Is it the satchel you're after?" he asks without turning around. "You should have said."
+"C'est la sacoche que vous cherchez ?" *demande-t-il, sans se retourner.* "Fallait le dire." | "Is it the satchel you're after?" *he asks without turning around.* "You should have said."
 - retour {iq 0} Je m'excuse. | Sorry.
-= repare {&CARGEO:=1; &CONVPA:=1; xp 1200; karma 10; fade}
-Il te donne le carnet, et il part de travers, par le bas de la pente, avec des couvertures autour des roues. Le soir, sur la route, il y a des traces de bottes tout autour de l'endroit où il s'était arrêté, et de la colère dans la façon dont elles tournent. | He gives you the notebook and sets off crabwise by the foot of the slope, with blankets around the wheels. That evening, on the road, there are boot prints all around the place where he'd stopped, and anger in the way they circle.
+= repare {&CARGEO:=1; &CONVPA:=1; xp 1200; karma 10; fade; rep GU 15}
+*Il te donne le carnet, et il part de travers, par le bas de la pente, avec des couvertures autour des roues. Le soir, sur la route, il y a des traces de bottes tout autour de l'endroit où il s'était arrêté, et de la colère dans la façon dont elles tournent.* | *He gives you the notebook and sets off crabwise by the foot of the slope, with blankets around the wheels. That evening, on the road, there are boot prints all around the place where he'd stopped, and anger in the way they circle.*
 - . {} [Ouvrir le carnet.] | [Open the notebook.]
 = nuit {nuit; bande CONVOI}
-La nuit tombe d'un coup. Vous ne faites pas de feu. Un peu avant l'aube, les brahmines lèvent la tête toutes les deux, et Hask souffle : "Les voilà." | Night falls all at once. You don't light a fire. A little before dawn both brahmin raise their heads, and Hask whispers: "Here they come."
+*La nuit tombe d'un coup. Vous ne faites pas de feu. Un peu avant l'aube, les brahmines lèvent la tête toutes les deux, et Hask souffle :* "Les voilà." | *Night falls all at once. You don't light a fire. A little before dawn both brahmin raise their heads, and Hask whispers:* "Here they come."
 - . {} [Avancer.] | [Step forward.]
 = combat
 Pas maintenant ! | Not now!
 - . {} [Se baisser.] | [Get down.]
 = apres
-Six. J'ai compté deux fois. Il touche chaque tonneau, comme on touche l'épaule des gens après un accident. | Six. I counted twice. He touches each barrel, the way you touch people's shoulders after an accident.
+Six. J'ai compté deux fois. *Il touche chaque tonneau, comme on touche l'épaule des gens après un accident.* | Six. I counted twice. *He touches each barrel, the way you touch people's shoulders after an accident.*
 - donne {&CARGEO=0} Le carnet. | The notebook.
 - part {&CARGEO=1} Partez, maintenant. | Go on, now.
-= donne {&CARGEO:=1; &CONVPA:=1; xp 900; karma 10; fade}
-Il l'a gardé contre lui toute la nuit, et la couverture est encore tiède. "Il disait que la rivière n'était pas partie", dit-il. "Il disait qu'elle avait déménagé." Au matin, il repart vers Dépôtville, et la roue ne se plaint pas. | He's kept it against his chest all night, and the cover's still warm. "He used to say the river hadn't gone," he says. "He used to say it had moved." In the morning he sets off for Junktown again, and the wheel doesn't complain.
+= donne {&CARGEO:=1; &CONVPA:=1; xp 900; karma 10; fade; rep GU 10}
+*Il l'a gardé contre lui toute la nuit, et la couverture est encore tiède.* "Il disait que la rivière n'était pas partie", *dit-il.* "Il disait qu'elle avait déménagé." *Au matin, il repart vers Dépôtville, et la roue ne se plaint pas.* | *He's kept it against his chest all night, and the cover's still warm.* "He used to say the river hadn't gone," *he says.* "He used to say it had moved." *In the morning he sets off for Junktown again, and the wheel doesn't complain.*
 - . {} [Ouvrir le carnet.] | [Open the notebook.]
-= part {&CONVPA:=1; xp 500; karma 5; fade}
-Il part au lever du jour. La roue ne se plaint pas. | He leaves at first light. The wheel doesn't complain.
+= part {&CONVPA:=1; xp 500; karma 5; fade; rep GU 10}
+*Il part au lever du jour. La roue ne se plaint pas.* | *He leaves at first light. The wheel doesn't complain.*
 - . {} Bonne route, Jonas. | Safe travels, Jonas.
 = parti
 J'ai plus le temps de parler à mes roues. Je crois qu'elles s'en remettent. | I don't have time to talk to my wheels anymore. I think they're getting over it.
@@ -100,18 +100,22 @@ Ecartez-vous des tonneaux. Ce n'est pas pour les boire. Il a dit : plus une gout
 - sarnai {&KHALLI=1} Sarnaï sait que vous êtes ici. C'est elle qui m'envoie. | Sarnai knows you're here. She sent me.
 ~ recule/recule_non 14 -30 {} Comptez les hommes derrière les roues. | Count the men behind the wheels.
 - . {&CONVOI:=2} [Se battre.] | [Fight.]
+~ recule/ombre_non 8 -20 {} [Reculer dans le noir, et armer ton fusil à trois endroits différents.] | [Step back into the dark, and work the action of your gun in three different places.]
 = deux
-Il ne répond pas tout de suite. "Il a dit qu'ils partiraient", dit-il. Derrière lui, quelqu'un arme son fusil, et le bruit décide à sa place. | He doesn't answer right away. "He said they'd leave," he says. Behind him somebody cocks a rifle, and the sound makes up his mind for him.
+*Il ne répond pas tout de suite.* "Il a dit qu'ils partiraient", *dit-il. Derrière lui, quelqu'un arme son fusil, et le bruit décide à sa place.* | *He doesn't answer right away.* "He said they'd leave," *he says. Behind him somebody cocks a rifle, and the sound makes up his mind for him.*
 ~ recule/recule_non 14 -20 {} Il avait dit trois jours, aussi. | He said three days, too.
 - . {&CONVOI:=2} [Se battre.] | [Fight.]
-= sarnai {&CONVOI:=1; xp 900; fade}
-Il regarde les autres, et les autres regardent leurs bottes. "Elle est fâchée ?" demande l'un d'eux. C'est le plus grand. Ils repartent sans courir, à la queue leu leu. | He looks at the others, and the others look at their boots. "Is she angry?" one of them asks. It's the biggest one. They leave without running, in single file.
+= sarnai {&CONVOI:=1; xp 900; fade; rep GU 15}
+*Il regarde les autres, et les autres regardent leurs bottes.* "Elle est fâchée ?" *demande l'un d'eux. C'est le plus grand. Ils repartent sans courir, à la queue leu leu.* | *He looks at the others, and the others look at their boots.* "Is she angry?" *one of them asks. It's the biggest one. They leave without running, in single file.*
 - . {} [Ecouter leurs pas.] | [Listen to their footsteps.]
-= recule {&CONVOI:=1; xp 1000; fade}
-Il compte. Il y a trois convoyeurs, et des sacs avec des chapeaux. Dans le noir, cela fait dix-neuf. "On reviendra au jour", dit-il. Au jour, le convoi sera loin. | He counts. There are three drivers, and some sacks with hats on. In the dark that makes nineteen. "We'll be back by daylight," he says. By daylight the convoy will be a long way off.
+= recule {&CONVOI:=1; xp 1000; fade; rep GU 15}
+*Il compte. Il y a trois convoyeurs, et des sacs avec des chapeaux. Dans le noir, cela fait dix-neuf.* "On reviendra au jour", *dit-il. Au jour, le convoi sera loin.* | *He counts. There are three drivers, and some sacks with hats on. In the dark that makes nineteen.* "We'll be back by daylight," *he says. By daylight the convoy will be a long way off.*
 - . {} [Saluer un sac.] | [Salute a sack.]
 = recule_non
-"Trois", dit-il. "Et des sacs." Il a pris le temps de regarder. | "Three," he says. "And some sacks." He took the time to look.
+"Trois", *dit-il.* "Et des sacs." *Il a pris le temps de regarder.* | "Three," *he says.* "And some sacks." *He took the time to look.*
+- . {&CONVOI:=2} [Se battre.] | [Fight.]
+= ombre_non
+*Au deuxième déclic, il a déjà tourné la tête du bon côté.* "Un seul", *dit-il aux autres.* "Et il court bien." | *By the second click he's already turned his head the right way.* "Just one," *he tells the others.* "And a good runner."
 - . {&CONVOI:=2} [Se battre.] | [Fight.]
 
 @ BOGRILL | La grille, dans le ravin | The grating in the ravine | ... | ... | none | Grille | Grating
@@ -121,33 +125,33 @@ Il compte. Il y a trois convoyeurs, et des sacs avec des chapeaux. Dans le noir,
 * vu {&GRILLV=1}
 * accueil
 = accueil
-De l'eau claire coule entre les barreaux, et elle disparaît sous les pierres. L'air sent la soupe et le savon. Les barreaux sont couverts de mousse. | Clear water runs out between the bars and vanishes under the stones. The air smells of soup and soap. The bars are covered with moss.
+*De l'eau claire coule entre les barreaux, et elle disparaît sous les pierres. L'air sent la soupe et le savon. Les barreaux sont couverts de mousse.* | *Clear water runs out between the bars and vanishes under the stones. The air smells of soup and soap. The bars are covered with moss.*
 - mousse {} [Gratter la mousse.] | [Scrape off the moss.]
 - . {} [Reculer.] | [Step back.]
 = mousse {&GRILLV:=1; xp 1500}
-Du métal, peint en bleu et jaune il y a très longtemps. Un numéro : 48. Et derrière les barreaux, très loin, au bout du noir, quelqu'un chante. C'est un air pour enfants. | Metal, painted blue and yellow a very long time ago. A number: 48. And behind the bars, a long way off, at the far end of the dark, somebody is singing. It's a children's tune.
+*Du métal, peint en bleu et jaune il y a très longtemps. Un numéro : 48. Et derrière les barreaux, très loin, au bout du noir, quelqu'un chante. C'est un air pour enfants.* | *Metal, painted blue and yellow a very long time ago. A number: 48. And behind the bars, a long way off, at the far end of the dark, somebody is singing. It's a children's tune.*
 - vu {} [Ecouter jusqu'à la fin de la chanson.] | [Listen until the end of the song.]
 = vu
-"48". La chanson s'est arrêtée. On entend des couverts. | "48." The singing's stopped. You can hear cutlery.
+"48". *La chanson s'est arrêtée. On entend des couverts.* | "48." *The singing's stopped. You can hear cutlery.*
 ~ descelle/descelle_non 13 -20 {} [Dévisser la grille.] | [Unscrew the grating.]
 - descelle {t0>=8} [L'arracher.] | [Tear it loose.]
 - appelle {} [Appeler.] | [Call out.]
 - . {} [Reculer sans bruit.] | [Step back without a sound.]
 = mur
-La falaise est descendue dessus. Entre deux pierres, il y a un bout de métal, bleu et jaune. | The cliff came down on it. Between two stones there's a bit of metal, blue and yellow.
+*La falaise est descendue dessus. Entre deux pierres, il y a un bout de métal, bleu et jaune.* | *The cliff came down on it. Between two stones there's a bit of metal, blue and yellow.*
 - . {} [Partir.] | [Leave.]
 = appelle {&GRIOUV:=1; &GRIAPP:=1; xp 400}
-Ta voix part dans le noir, et elle met longtemps à arriver. Les couverts s'arrêtent. Puis on court, beaucoup de pas, et une voix d'homme crie, très loin : "Il y a quelqu'un ? Il y a quelqu'un DEHORS ?" De l'autre côté, on se met à dévisser. | Your voice goes off into the dark, and takes a long time to get there. The cutlery stops. Then there's running, a lot of footsteps, and a man's voice shouts from very far away: "Is somebody there? Is there somebody OUTSIDE?" On the other side they start unscrewing.
+*Ta voix part dans le noir, et elle met longtemps à arriver. Les couverts s'arrêtent. Puis on court, beaucoup de pas, et une voix d'homme crie, très loin :* "Il y a quelqu'un ? Il y a quelqu'un DEHORS ?" *De l'autre côté, on se met à dévisser.* | *Your voice goes off into the dark, and takes a long time to get there. The cutlery stops. Then there's running, a lot of footsteps, and a man's voice shouts from very far away:* "Is somebody there? Is there somebody OUTSIDE?" *On the other side they start unscrewing.*
 - . {voyage VT 125 107 1} [Entrer.] | [Go in.]
 - . {} [Pas encore.] | [Not yet.]
 = descelle {&GRIOUV:=1; xp 500}
-La dernière vis tombe dans l'eau. Le conduit est propre. Quelqu'un le brosse. | The last screw drops into the water. The duct is clean. Somebody scrubs it.
+*La dernière vis tombe dans l'eau. Le conduit est propre. Quelqu'un le brosse.* | *The last screw drops into the water. The duct is clean. Somebody scrubs it.*
 - . {voyage VT 125 107 1} [Entrer.] | [Go in.]
 - . {} [Pas encore.] | [Not yet.]
 = descelle_non {hurt 5}
-La vis tourne avec la clé, en rond, sans avancer. Elle est là depuis longtemps, elle a ses habitudes. | The screw goes around with the wrench without getting anywhere. It's been here a long time, and has its habits.
+*La vis tourne avec la clé, en rond, sans avancer. Elle est là depuis longtemps, elle a ses habitudes.* | *The screw goes around with the wrench without getting anywhere. It's been here a long time, and has its habits.*
 - vu {iq 0} [Essayer autrement.] | [Try something else.]
 = ouvert
-Le conduit est ouvert. L'air sent le pain. | The duct's open. The air smells of bread.
+*Le conduit est ouvert. L'air sent le pain.* | *The duct's open. The air smells of bread.*
 - . {voyage VT 125 107 1} [Entrer.] | [Go in.]
 - . {} [Reculer.] | [Step back.]

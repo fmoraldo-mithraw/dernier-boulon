@@ -21,7 +21,7 @@ def shot(nom,carte,niv,x,y,haut):
     ty=cy-ry-8; d.polygon([(cx-9,ty-20),(cx+9,ty-20),(cx,ty-3)],fill=(255,214,40),outline=(20,20,20)); im.save(OUT+'/'+nom+'.jpg',quality=82,optimize=True); return None
 # Ceux qu'un script pose quand l'histoire le demande ne sont pas sur les cartes : ils viennent des captures des parties d'essai (nom : capture, x, y, hauteur).
 # Ceux qu'un script fait venir : la vue de l'endroit, et leur dessin debout colle dessus (carte, niveau, x, y, dessin, sens).
-POSES={'BOCRANE':('CARRIE3',0,102,124,'nmbsnp',4),'BOACHET':('BOULON2',0,98,102,'nmfatt',2),'BORELEV':('BONENT',0,107,113,'nmprmb',2),'BOBASSE':('PROVID',0,87,138,'nmoldd',2),'BOFAUXL':('EGLISE',0,86,125,'nmfatt',3),'BOGUERI':('RIVETS',0,91,121,'nmlabb',3),'BOCYPRI':('VISAVIS',0,67,109,'hmlthr',3),'BOINSPE':('PEAGE',0,68,112,'hmlthr',2),'BOVOLEU':('NEUFCENT',0,81,104,'hmmetl',2),'BOUNITE':('FOND1',1,109,84,'marobo',2)}
+POSES={'BOERDEM':('CAMPKH2',0,106,96,'hmboxb',3),'BOGILMO':('DEPOT2',0,86,113,'hmlthr',3),'BOHOLMP':('DEPOT1',0,98,81,'nmmexi',3),'BOEZRAP':('DEPOT3',0,116,127,'nmpeas',3),'BOSHERI':('DEPOT2',0,72,138,'nmcopp',2),'BOPRISO':('DEPOT2',0,70,127,'nmlosr',2),'BOADLER':('DEPOT3',0,139,96,'nmoldd',3),'BOCRANE':('CARRIE3',0,102,124,'nmbsnp',4),'BOACHET':('BOULON2',0,98,102,'nmfatt',2),'BORELEV':('BONENT',0,107,113,'nmprmb',2),'BOBASSE':('PROVID',0,87,138,'nmoldd',2),'BOFAUXL':('EGLISE',0,86,125,'nmfatt',3),'BOGUERI':('RIVETS',0,91,121,'nmlabb',3),'BOCYPRI':('VISAVIS',0,67,109,'hmlthr',3),'BOINSPE':('PEAGE',0,68,112,'hmlthr',2),'BOVOLEU':('NEUFCENT',0,81,104,'hmmetl',2),'BOUNITE':('FOND1',1,109,84,'marobo',2)}
 def pose(nom,carte,niv,x,y,art,sens):
     import struct
     d=tempfile.mkdtemp(); src=R+'/work/game/mods/dernier_boulon/art/critters/'+art+'aa.frm'

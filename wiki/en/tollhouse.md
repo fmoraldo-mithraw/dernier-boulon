@@ -133,17 +133,4 @@ The Contingencies, raiders under contract, hold the road and hand out receipts. 
 | Three forged ones, by Célestin, $150 (then a lie, Speech) | 230 XP, karma -10 |
 | She joins you | 380 XP |
 
-**Reputation**
-
-| Your reply | What it changes |
-|---|---|
-| Captain Prudence : Here&#x27;s three hundred dollars for the armor. | The Tollhouse +5 |
-| Captain Prudence : I brought you nine hundred dollars. You can throw in the armor. | The Tollhouse +5 |
-| Captain Prudence : The Vault owes you three months, and you owe them to her. Let&#x27;s call it even. | The Tollhouse +5 |
-| Anselme, the gravedigger : I have somebody to bury. His name is Lucien. [$50] | The Rivets +5 |
-| Marcel, retired from the press : He kept your share for you, Marcel. Don&#x27;t spend it like this. | The Rivets +15 |
-| Marcel, retired from the press : [Pick up the pieces.] | The Rivets +15 |
-| Marcel, retired from the press : [Push a chair toward her.] | The Rivets +15 |
-| Sidonie, receipts : The three receipts are signed. Here they are. | The Tollhouse +5 |
-
 [Back to top](#the-tollhouse)

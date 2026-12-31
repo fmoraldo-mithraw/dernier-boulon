@@ -49,19 +49,40 @@ Le réservoir est perdu pour deux cents ans, et la ville tient sur les tonneaux 
 <tr><td width="250" valign="top"><img src="images/BOGRILL.jpg" width="230" alt="La grille, dans le ravin"><br><sub>La grille, dans le ravin</sub><br></td><td valign="top"><b>1.</b> Ouvre la grille du ravin : « [Dévisser la grille.] » (Réparation), 8 en Force, ou appelle. Le conduit d'eau mène à l'Abri 48.</td></tr>
 <tr><td width="250" valign="top"><img src="images/BOOAKES.jpg" width="230" alt="Nathan Oakes, Dirigeant de l&#x27;Abri 48"><br><sub>Nathan Oakes, Dirigeant de l&#x27;Abri 48</sub><br></td><td valign="top"><b>2.</b> Le Dirigeant, Nathan Oakes, est au premier niveau, au bout du couloir de droite : « De l'eau. Une ville entière a été empoisonnée. » Il accepte, si personne ne touche à la grande porte.</td></tr>
 <tr><td width="250" valign="top"><img src="images/BOLETTR.jpg" width="230" alt="Le mur des lettres"><br><sub>Le mur des lettres</sub><br><img src="images/BOADAVT.jpg" width="230" alt="Ada Novak, aux pompes"><br><sub>Ada Novak, aux pompes</sub><br></td><td valign="top"><b>3.</b> Quelque chose cloche. Au mur des lettres : « [En comparer deux, de deux personnes différentes.] » Puis à Ada, aux pompes : « Toutes les lettres ont la même écriture. » Elle te donne une clé.</td></tr>
-<tr><td width="250" valign="top"><img src="images/BOMAINT.jpg" width="230" alt="Porte &quot;maintenance&quot;"><br><sub>Porte &quot;maintenance&quot;</sub><br><img src="images/BOVANCE.jpg" width="230" alt="Vance, de la sécurité"><br><sub>Vance, de la sécurité</sub><br></td><td valign="top"><b>4.</b> La porte « maintenance » descend au niveau 4 (la clé d'Ada, ou Crochetage). Vance et deux gardes la surveillent : « Il n'y aura pas de vingtième croix. Laissez-moi passer. » (Discours), le nom d'Ada, ou la force.</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOMAINT.jpg" width="230" alt="Porte &quot;maintenance&quot;"><br><sub>Porte &quot;maintenance&quot;</sub><br><img src="images/BOVANCE.jpg" width="230" alt="Vance, de la sécurité"><br><sub>Vance, de la sécurité</sub><br></td><td valign="top"><b>4.</b> La porte « maintenance » descend au niveau 4 (la clé d'Ada, ou Crochetage). Vance et deux gardes la surveillent : « Il n'y aura pas de vingtième croix. Laissez-moi passer. » (Discours), le boîtier du mur (Crochetage), le nom d'Ada, ou la force.</td></tr>
 <tr><td width="250" valign="top"><img src="images/BOSASMO.jpg" width="230" alt="Le sas"><br><sub>Le sas</sub><br></td><td valign="top"><b>5.</b> Dans le sas : « [Chercher une valise verte.] » C'est le secret de l'abri.</td></tr>
-<tr><td width="250" valign="top"><img src="images/BOMICRO.jpg" width="230" alt="Micro de l&#x27;accueil"><br><sub>Micro de l&#x27;accueil</sub><br><img src="images/BOOAKES.jpg" width="230" alt="Nathan Oakes, Dirigeant de l&#x27;Abri 48"><br><sub>Nathan Oakes, Dirigeant de l&#x27;Abri 48</sub><br></td><td valign="top"><b>6.</b> Décide de ce que les habitants doivent savoir : le micro de l'accueil dit tout, Oakes peut l'avouer lui-même, ou tu gardes le silence. Si l'eau ne coule pas encore, demande-la à Oakes, ou à Ada quand tout le monde sait.</td></tr>
-<tr><td width="250" valign="top"><img src="images/BOJOCHI.jpg" width="230" alt="Jochi, qui a pris la poudre"><br><sub>Jochi, qui a pris la poudre</sub><br></td><td valign="top"><b>7.</b> Dehors, Jochi veut faire sauter la porte. Bats-toi avec tes alliés, ou parle-lui ; Sarnaï peut l'arrêter, si tu l'as aidée et si tu es allé lui dire où est l'abri.</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOMICRO.jpg" width="230" alt="Micro de l&#x27;accueil"><br><sub>Micro de l&#x27;accueil</sub><br><img src="images/BOOAKES.jpg" width="230" alt="Nathan Oakes, Dirigeant de l&#x27;Abri 48"><br><sub>Nathan Oakes, Dirigeant de l&#x27;Abri 48</sub><br></td><td valign="top"><b>6.</b> Décide de ce que les habitants doivent savoir : le micro de l'accueil dit tout, Oakes peut l'avouer lui-même (Discours, ou vole-lui la lettre commencée), ou tu gardes le silence. Iris sait parler dans un micro. Si l'eau ne coule pas encore, demande-la à Oakes, ou à Ada quand tout le monde sait.</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOJOCHI.jpg" width="230" alt="Jochi, qui a pris la poudre"><br><sub>Jochi, qui a pris la poudre</sub><br></td><td valign="top"><b>7.</b> Dehors, Jochi veut faire sauter la porte. Bats-toi avec tes alliés, parle-lui, ou coupe sa mèche (Pièges) ; Sarnaï peut l'arrêter, si tu l'as aidée et si tu es allé lui dire où est l'abri.</td></tr>
 <tr><td width="250" valign="top"><img src="images/BOMADDO.jpg" width="230" alt="Commandant Ruth Maddox, de la RNC"><br><sub>Commandant Ruth Maddox, de la RNC</sub><br><img src="images/BOHELEN.jpg" width="230" alt="Hélène Darkwater, maire de Dépôtville"><br><sub>Hélène Darkwater, maire de Dépôtville</sub><br></td><td valign="top"><b>8.</b> Maddox attend ensuite devant la falaise : à qui revient l'abri ? La réponse décide de la fin. Va voir la maire pour finir.</td></tr>
 </table>
 
 | Comment finir | Ce que tu gagnes |
 |---|---|
 | <b>La République</b> : « Vous. L'abri est à la République. » | 2500 XP, 2000 $ ; l'eau coule, et elle se paie |
-| <b>Un abri libre</b> : « Eux. Ce sont des citoyens de nulle part. Ils ont un traité à vous proposer. » Il faut que les habitants sachent, et une bonne raison (Sarnaï, le sas montré à Maddox, la Source épargnée, ou Discours, très difficile) | 5000 XP, 1000 $, karma +40 |
+| <b>Un abri libre</b> : « Eux. Ce sont des citoyens de nulle part. Ils ont un traité à vous proposer. » Il faut que les habitants sachent, et une bonne raison (Sarnaï, le sas montré à Maddox, la Source épargnée, la même eau relevée à la carrière et dans la grotte, ou Discours, très difficile) | 5000 XP, 1000 $, karma +40 |
 | <b>Le silence</b> : « Personne. L'eau coule déjà. Laissez cette porte fermée. », puis « Non. Buvez. » à la maire | 2500 XP, karma -50 |
 | <b>La porte saute</b> : « Je vous laisse faire. », puis « Je n'habite nulle part. Allumez. » | 1500 XP, karma -100 ; la ville n'a plus d'eau |
+
+**Réputation**
+
+| Ta réponse | Ce que ça change |
+|---|---|
+| Hélène Darkwater, maire de Dépôtville : Si. Tout au fond, il y a un filet d&#x27;eau claire. Il ne vient pas de votre réservoir. | Dépôtville +10 |
+| Hélène Darkwater, maire de Dépôtville : Ce n&#x27;est pas une source. C&#x27;est un abri. | Dépôtville +5 |
+| Ada Novak, aux pompes : Il y a une ville, plus bas, qui meurt de soif. Et vous avez une rivière. | Dépôtville +10 |
+| Nathan Oakes, Dirigeant de l'Abri 48 : D&#x27;accord. | Dépôtville +10 |
+| Nathan Oakes, Dirigeant de l'Abri 48 : D&#x27;accord. Personne n&#x27;y touchera. | Dépôtville +10 |
+| Nathan Oakes, Dirigeant de l'Abri 48 : D&#x27;accord pour l&#x27;eau. Personne ne touchera à la porte. | Dépôtville +10 |
+| Nathan Oakes, Dirigeant de l'Abri 48 : Je ne dirai rien, si vous donnez de l&#x27;eau à la ville qui meurt de soif, plus bas. La porte restera fermée. | Dépôtville +10 |
+| Nathan Oakes, Dirigeant de l'Abri 48 : Alors, à partir d&#x27;aujourd&#x27;hui, vous travaillez pour moi. On commence par un tuyau, jusqu&#x27;à Dépôtville. | Dépôtville +10 |
+| Nathan Oakes, Dirigeant de l'Abri 48 : Il y a une ville qui meurt de soif, plus bas. Donnez-lui de l&#x27;eau. | Dépôtville +10 |
+| Jochi, qui a pris la poudre : Je n&#x27;habite nulle part. Allumez. | L'Abri 48 -100, Dépôtville -60 |
+| Ruth Maddox, devant l'abri : Vous. L&#x27;abri est à la République. | L'Abri 48 -60, Dépôtville -10, La Source -10 |
+| Ruth Maddox, devant l'abri : Ce serait la première phrase que personne ne remplace. | L'Abri 48 +30, Dépôtville +20, La Source +10 |
+| Ruth Maddox, devant l'abri : Sarnaï l&#x27;a déjà signé. | L'Abri 48 +30, Dépôtville +20, La Source +10 |
+| Ruth Maddox, devant l'abri : Dites à la capitale qu&#x27;il y avait du brouillard. | L'Abri 48 +30, Dépôtville +20, La Source +10 |
+| Ruth Maddox, devant l'abri : Vous vouliez rentrer chez vous. C&#x27;est écrit là, en bas. | L'Abri 48 +30, Dépôtville +20, La Source +10 |
+| Ruth Maddox, devant l'abri : [Déplier ta carte.] La même eau sort à la carrière et à la Source. On ne garde pas une rivière avec une porte. | L'Abri 48 +30, Dépôtville +20, La Source +10 |
 
 💡 Parle à June avant la fin : elle est la prochaine à partir. Si tu lui dis la vérité, Oakes cède plus facilement.
 

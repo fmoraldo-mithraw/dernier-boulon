@@ -4,7 +4,7 @@
 * libre {x(global_var($PLAN) == 2 or global_var($BOS) == 3 or global_var($BOS) == 8 or global_var($PROG) == 12 or global_var($PROG) == 14 or global_var($PROG) == 15 or global_var($PROG) == 16 or global_var($PROG) == 19)}
 * accueil
 = accueil
-L'écran s'allume. "ABRI 47. L'ENTREE EST RESERVEE AU PERSONNEL ET AUX LIVRAISONS. VEUILLEZ VOUS IDENTIFIER." En dessous, en tout petit, il est écrit : "Cet abri n'existe pas. Merci de ne pas insister." | The screen lights up. "VAULT 47. ENTRY IS RESERVED FOR STAFF AND DELIVERIES. PLEASE IDENTIFY YOURSELF." Underneath, in very small print, it says: "This Vault does not exist. Thank you for not insisting."
+*L'écran s'allume.* "ABRI 47. L'ENTREE EST RESERVEE AU PERSONNEL ET AUX LIVRAISONS. VEUILLEZ VOUS IDENTIFIER." *En dessous, en tout petit, il est écrit :* "Cet abri n'existe pas. Merci de ne pas insister." | *The screen lights up.* "VAULT 47. ENTRY IS RESERVED FOR STAFF AND DELIVERIES. PLEASE IDENTIFY YOURSELF." *Underneath, in very small print, it says:* "This Vault does not exist. Thank you for not insisting."
 - attendu {$PORTE>=2} "Je viens pour la livraison. L'interphone m'a dit de descendre." | "I'm here for the delivery. The intercom told me to come down."
 ~ minuterie/refus 12 -10 {&GUERRE=1; &GUEPOR=0; $PLAN<2} [Programmer une ouverture automatique, cette nuit.] | [Set the door to open by itself tonight.]
 - pipboy {} [Brancher ton Pip-Boy sur la prise.] | [Plug your Pip-Boy into the socket.]
@@ -13,17 +13,17 @@ L'écran s'allume. "ABRI 47. L'ENTREE EST RESERVEE AU PERSONNEL ET AUX LIVRAISON
 - entre_bete {iq -3} [Coller ton Pip-Boy contre l'écran.] | [Press your Pip-Boy against the screen.]
 - . {} [Partir.] | [Leave.]
 = attendu {m5:=1; gate}
-"VOTRE LIVRAISON EST ENREGISTREE. VEUILLEZ ESSUYER VOS PIEDS AVANT D'ENTRER. CECI N'EST PAS UNE SUGGESTION." La grande roue d'acier se met à tourner. | "YOUR DELIVERY HAS BEEN LOGGED. PLEASE WIPE YOUR FEET BEFORE ENTERING. THIS IS NOT A SUGGESTION." The great steel wheel begins to turn.
+"VOTRE LIVRAISON EST ENREGISTREE. VEUILLEZ ESSUYER VOS PIEDS AVANT D'ENTRER. CECI N'EST PAS UNE SUGGESTION." *La grande roue d'acier se met à tourner.* | "YOUR DELIVERY HAS BEEN LOGGED. PLEASE WIPE YOUR FEET BEFORE ENTERING. THIS IS NOT A SUGGESTION." *The great steel wheel begins to turn.*
 - . {} [Entrer dans l'abri.] | [Go in.]
 = pipboy
-L'écran réfléchit. "PIP-BOY 2000 RECONNU. ABRI D'ORIGINE : ABRI 13. OUVERTURE PREVUE EN 2277." Il réfléchit encore. "L'ABRI 13 ETANT FERME, VOUS NE POUVEZ PAS ETRE DEHORS. VOUS ETES DONC DEDANS. VEUILLEZ ENTRER POUR REGULARISER VOTRE SITUATION." | The screen thinks. "PIP-BOY 2000 RECOGNIZED. VAULT OF ORIGIN: VAULT 13. SCHEDULED OPENING: 2277." It thinks some more. "SINCE VAULT 13 IS SEALED, YOU CANNOT BE OUTSIDE. THEREFORE YOU ARE INSIDE. PLEASE ENTER TO REGULARIZE YOUR SITUATION."
+*L'écran réfléchit.* "PIP-BOY 2000 RECONNU. ABRI D'ORIGINE : ABRI 13. OUVERTURE PREVUE EN 2277." *Il réfléchit encore.* "L'ABRI 13 ETANT FERME, VOUS NE POUVEZ PAS ETRE DEHORS. VOUS ETES DONC DEDANS. VEUILLEZ ENTRER POUR REGULARISER VOTRE SITUATION." | *The screen thinks.* "PIP-BOY 2000 RECOGNIZED. VAULT OF ORIGIN: VAULT 13. SCHEDULED OPENING: 2277." *It thinks some more.* "SINCE VAULT 13 IS SEALED, YOU CANNOT BE OUTSIDE. THEREFORE YOU ARE INSIDE. PLEASE ENTER TO REGULARIZE YOUR SITUATION."
 - entre {} [Entrer pour régulariser ta situation.] | [Go in to regularize your situation.]
 - . {} [Débrancher ton Pip-Boy et partir.] | [Unplug your Pip-Boy and leave.]
 = entre {m5:=1; gate}
-"NOUS VOUS REMERCIONS. VOTRE ABSENCE DE 164 ANS A ETE NOTEE. ELLE SERA RETENUE SUR VOS RATIONS." La grande roue d'acier se met à tourner. | "WE THANK YOU. YOUR ABSENCE OF 164 YEARS HAS BEEN NOTED. IT WILL BE DEDUCTED FROM YOUR RATIONS." The great steel wheel begins to turn.
+"NOUS VOUS REMERCIONS. VOTRE ABSENCE DE 164 ANS A ETE NOTEE. ELLE SERA RETENUE SUR VOS RATIONS." *La grande roue d'acier se met à tourner.* | "WE THANK YOU. YOUR ABSENCE OF 164 YEARS HAS BEEN NOTED. IT WILL BE DEDUCTED FROM YOUR RATIONS." *The great steel wheel begins to turn.*
 - . {} [Entrer dans l'abri.] | [Go in.]
 = entre_bete {m5:=1; gate}
-"LE PIP-BOY EST RECONNU. SON UTILISATEUR NE L'EST PAS. LE PIP-BOY PEUT ENTRER ET SE FAIRE ACCOMPAGNER." La grande roue d'acier se met à tourner. | "THE PIP-BOY IS RECOGNIZED. ITS USER IS NOT. THE PIP-BOY MAY ENTER AND BRING A COMPANION." The great steel wheel begins to turn.
+"LE PIP-BOY EST RECONNU. SON UTILISATEUR NE L'EST PAS. LE PIP-BOY PEUT ENTRER ET SE FAIRE ACCOMPAGNER." *La grande roue d'acier se met à tourner.* | "THE PIP-BOY IS RECOGNIZED. ITS USER IS NOT. THE PIP-BOY MAY ENTER AND BRING A COMPANION." *The great steel wheel begins to turn.*
 - . {} Gah. | Guh.
 = menu
 "MENU DE MAINTENANCE. TAPEZ 1 POUR OUVRIR LA PORTE. TAPEZ 2 POUR NE PAS OUVRIR LA PORTE. TAPEZ 3 POUR SIGNALER UN INTRUS." | "MAINTENANCE MENU. TYPE 1 TO OPEN THE DOOR. TYPE 2 TO NOT OPEN THE DOOR. TYPE 3 TO REPORT AN INTRUDER."
@@ -31,7 +31,7 @@ L'écran réfléchit. "PIP-BOY 2000 RECONNU. ABRI D'ORIGINE : ABRI 13. OUVERTURE
 - accueil {} [Taper 2 : ne pas ouvrir la porte.] | [Type 2: do not open the door.]
 - intrus {} [Taper 3 : signaler un intrus.] | [Type 3: report an intruder.]
 = ouvre {m5:=1; gate}
-"OUVERTURE DE LA PORTE. MOTIF : MAINTENANCE. LE TECHNICIEN EST PRIE DE REPARER CE QU'IL A CASSE POUR ENTRER." La grande roue d'acier se met à tourner. | "OPENING THE DOOR. REASON: MAINTENANCE. THE TECHNICIAN IS REQUESTED TO REPAIR WHATEVER HE BROKE TO GET IN." The great steel wheel begins to turn.
+"OUVERTURE DE LA PORTE. MOTIF : MAINTENANCE. LE TECHNICIEN EST PRIE DE REPARER CE QU'IL A CASSE POUR ENTRER." *La grande roue d'acier se met à tourner.* | "OPENING THE DOOR. REASON: MAINTENANCE. THE TECHNICIAN IS REQUESTED TO REPAIR WHATEVER HE BROKE TO GET IN." *The great steel wheel begins to turn.*
 - . {} [Entrer dans l'abri.] | [Go in.]
 = intrus
 "L'INTRUS A BIEN ETE SIGNALE. SON DOSSIER SERA TRAITE DANS UN DELAI DE SIX A HUIT SEMAINES. EN ATTENDANT, IL EST PRIE DE RESTER SUR PLACE." | "THE INTRUDER HAS BEEN DULY REPORTED. HIS CASE WILL BE PROCESSED WITHIN SIX TO EIGHT WEEKS. IN THE MEANTIME, HE IS REQUESTED TO REMAIN WHERE HE IS."
@@ -42,7 +42,7 @@ L'écran réfléchit. "PIP-BOY 2000 RECONNU. ABRI D'ORIGINE : ABRI 13. OUVERTURE
 - accueil {} [Revenir à l'écran d'accueil.] | [Back to the screen.]
 - . {} [Partir.] | [Leave.]
 = frappe
-Tu frappes. Très loin derrière l'acier, quelqu'un crie : "Entrez !" Puis la même voix ajoute, plus bas : "Ah non, attends, il lui faut un formulaire." Et plus rien. | You knock. Very far behind the steel, somebody shouts: "Come in!" Then the same voice adds, lower: "Oh no, wait, there's a form for that." And then nothing.
+*Tu frappes. Très loin derrière l'acier, quelqu'un crie :* "Entrez !" *Puis la même voix ajoute, plus bas :* "Ah non, attends, il lui faut un formulaire." *Et plus rien.* | *You knock. Very far behind the steel, somebody shouts:* "Come in!" *Then the same voice adds, lower:* "Oh no, wait, there's a form for that." *And then nothing.*
 - accueil {} [Revenir à l'écran.] | [Back to the screen.]
 - . {} [Partir.] | [Leave.]
 = minuterie {&GUEPOR:=1; xp 200}
@@ -53,5 +53,5 @@ Tu frappes. Très loin derrière l'acier, quelqu'un crie : "Entrez !" Puis la m�
 ~ minuterie/refus 12 -10 {&GUERRE=1; &GUEPOR=0; $PLAN<2} [Programmer une ouverture automatique, cette nuit.] | [Set the door to open by itself tonight.]
 - . {} [Partir.] | [Leave.]
 = libre
-L'écran est toujours allumé, mais il n'y a plus personne pour le lire. "LA PORTE EST DEVERROUILLEE. MOTIF : IL N'Y A PLUS RIEN A PROTEGER." | The screen is still lit, but there's nobody left to read it. "THE DOOR IS UNLOCKED. REASON: THERE IS NOTHING LEFT TO PROTECT."
+*L'écran est toujours allumé, mais il n'y a plus personne pour le lire.* "LA PORTE EST DEVERROUILLEE. MOTIF : IL N'Y A PLUS RIEN A PROTEGER." | *The screen is still lit, but there's nobody left to read it.* "THE DOOR IS UNLOCKED. REASON: THERE IS NOTHING LEFT TO PROTECT."
 - . {} [Partir.] | [Leave.]

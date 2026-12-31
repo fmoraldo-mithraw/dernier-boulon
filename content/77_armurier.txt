@@ -3,9 +3,9 @@
 * retour {met}
 * accueil
 = accueil {met; &EZRFAI:=0; &EZRQTE:=1}
-Ne fumez pas. Il tasse une balle dans sa douille, sans lever les yeux, et il pose la presse. "Ezra Pell. Rose me loue ce bout de mur. Vous me donnez le calibre et l'argent, je vous donne la boîte. A gauche, c'est la poudre et le plomb. A droite, c'est l'électricité. Je ne mélange jamais." | Don't smoke. He seats a bullet in its casing without looking up, and lets go of the press. "Ezra Pell. Rose rents me this piece of wall. You give me the caliber and the money, I give you the box. On the left it's powder and lead. On the right it's electricity. I never mix the two."
+Ne fumez pas. *Il tasse une balle dans sa douille, sans lever les yeux, et il pose la presse.* "Ezra Pell. Rose me loue ce bout de mur. Vous me donnez le calibre et l'argent, je vous donne la boîte. A gauche, c'est la poudre et le plomb. A droite, c'est l'électricité. Je ne mélange jamais." | Don't smoke. *He seats a bullet in its casing without looking up, and lets go of the press.* "Ezra Pell. Rose rents me this piece of wall. You give me the caliber and the money, I give you the box. On the left it's powder and lead. On the right it's electricity. I never mix the two."
 = retour {&EZRFAI:=0; &EZRQTE=0?1}
-Quel calibre ? Il a déjà la main sur la presse. | What caliber? He already has his hand on the press.
+Quel calibre ? *Il a déjà la main sur la presse.* | What caliber? *He already has his hand on the press.*
 ? {&EAUDEP>=1} Quel calibre ? Pour refroidir le plomb, je prends de l'huile, maintenant. L'eau coûte plus cher que la balle. | What caliber? I cool the lead in oil these days. Water costs more than the bullet does.
 % Autre chose ? | Anything else?
 + accueil,retour
@@ -22,20 +22,20 @@ Quel calibre ? Il a déjà la main sur la presse. | What caliber? He already has
 - doigts {} Comment avez-vous appris ? | How did you learn?
 - . {} Je n'ai besoin de rien. | I don't need anything.
 = cinq {&EZRQTE:=5}
-Par cinq. Il pousse vers toi une caisse vide. "Le prix de la boîte ne change pas. On me le demande toujours, alors je le dis avant." | By fives. He pushes an empty crate toward you. "The price per box is the same. People always ask, so I say it first."
+Par cinq. *Il pousse vers toi une caisse vide.* "Le prix de la boîte ne change pas. On me le demande toujours, alors je le dis avant." | By fives. *He pushes an empty crate toward you.* "The price per box is the same. People always ask, so I say it first."
 - retour {iq 0} C'est noté. | Understood.
 = une {&EZRQTE:=1}
 Une par une. C'est comme ça que je les fais. | One at a time. That's how I make them.
 - retour {iq 0} Très bien. | Very good.
 = doigts
-A l'arsenal de la capitale. On nous demandait mille cartouches par jour, et j'en faisais mille deux cents. Il montre la place des deux doigts. "Les deux cents de trop, elles sont là. Maintenant je les compte à voix haute, et je m'arrête quand je me trompe." | At the arsenal in the capital. They wanted a thousand rounds a day out of us, and I made twelve hundred. He shows you where the two fingers used to be. "That's where the extra two hundred went. Now I count them out loud, and I stop when I lose count."
+A l'arsenal de la capitale. On nous demandait mille cartouches par jour, et j'en faisais mille deux cents. *Il montre la place des deux doigts.* "Les deux cents de trop, elles sont là. Maintenant je les compte à voix haute, et je m'arrête quand je me trompe." | At the arsenal in the capital. They wanted a thousand rounds a day out of us, and I made twelve hundred. *He shows you where the two fingers used to be.* "That's where the extra two hundred went. Now I count them out loud, and I stop when I lose count."
 - rose {} Et Rose, elle ne craint pas pour son magasin ? | Isn't Rose worried about her store?
 - retour {iq 0} C'est plus sûr. | It's safer.
 = rose
 Elle m'a demandé si ça pouvait sauter. J'ai dit oui. Le précédent avait dit non, alors c'est moi qu'elle a pris. | She asked me if it could blow up. I said yes. The one before me had said no, so I'm the one she took.
 - retour {iq 0} C'est logique. | That makes sense.
 = sous {&EZRFAI:=0}
-Il compte tes billets avec toi, à voix haute, et il s'arrête avant la fin. "Il en manque. Je ne fais pas crédit : la poudre non plus." | He counts your money along with you, out loud, and stops before the end. "You're short. I don't give credit, and neither does the powder."
+*Il compte tes billets avec toi, à voix haute, et il s'arrête avant la fin.* "Il en manque. Je ne fais pas crédit : la poudre non plus." | *He counts your money along with you, out loud, and stops before the end.* "You're short. I don't give credit, and neither does the powder."
 - retour {iq 0} Une autre fois. | Some other time.
 = poing
 Pour la ceinture. Lesquelles ? | For your belt. Which ones?
@@ -92,7 +92,7 @@ Celles-là, je les fais à la main, une par une. Lesquelles ? | Those I make by 
 - sous {x(item_caps_total(dude_obj) < 600)} Roquette perforante : 600 $ | Armor-piercing rocket: $600
 - retour {iq 0} Rien de tout ça. | None of those.
 = pile
-Il change de côté, il s'essuie les mains, et il allume l'écran. "Dites." | He changes sides, wipes his hands, and switches on the screen. "Go ahead."
+*Il change de côté, il s'essuie les mains, et il allume l'écran.* "Dites." | *He changes sides, wipes his hands, and switches on the screen.* "Go ahead."
 ? {&EZRFAI=1} Voilà. Si ça siffle, posez-la et partez. Et avec ça ? | There. If it whistles, put it down and leave. Anything else?
 - pile {c>=600; caps -600; give 38 1; &EZRFAI:=1} Petite cellule énergétique : 600 $ | Small energy cell: $600
 - sous {x(item_caps_total(dude_obj) < 600)} Petite cellule énergétique : 600 $ | Small energy cell: $600
@@ -158,7 +158,7 @@ Celles-là, je les fais à la main, une par une. Lesquelles ? | Those I make by 
 - sous {x(item_caps_total(dude_obj) < 3000)} Roquette perforante, cinq boîtes : 3000 $ | Armor-piercing rocket, five boxes: $3000
 - retour {iq 0} Rien de tout ça. | None of those.
 = pilec
-Il change de côté, il s'essuie les mains, et il allume l'écran. "Dites." | He changes sides, wipes his hands, and switches on the screen. "Go ahead."
+*Il change de côté, il s'essuie les mains, et il allume l'écran.* "Dites." | *He changes sides, wipes his hands, and switches on the screen.* "Go ahead."
 ? {&EZRFAI=1} Voilà. Si ça siffle, posez-la et partez. Et avec ça ? | There. If it whistles, put it down and leave. Anything else?
 - pilec {c>=3000; caps -3000; give 38 5; &EZRFAI:=1} Petite cellule énergétique, cinq boîtes : 3000 $ | Small energy cell, five boxes: $3000
 - sous {x(item_caps_total(dude_obj) < 3000)} Petite cellule énergétique, cinq boîtes : 3000 $ | Small energy cell, five boxes: $3000

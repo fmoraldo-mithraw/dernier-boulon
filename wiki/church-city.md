@@ -89,19 +89,6 @@
 | Elle te reconnaît | 600 XP, karma +5 |
 | Elle part avec toi | 380 XP |
 
-**Réputation**
-
-| Ta réponse | Ce que ça change |
-|---|---|
-| L'infirmière Solène : [Masser son coeur avec deux doigts, au rythme de la montre.] | L'Abri 47 +5 |
-| L'infirmière Solène : [Lui donner une décharge, avec une petite cellule à énergie.] | L'Abri 47 +5 |
-| L'infirmière Solène : [Planter un super stimpak droit dedans.] | L'Abri 47 +5 |
-| Frère Lambert, infirmier : [Masser son coeur avec deux doigts, au rythme de la montre.] | La Confrérie +5 |
-| Frère Lambert, infirmier : [Lui donner une décharge, avec une petite cellule à énergie.] | La Confrérie +5 |
-| Frère Lambert, infirmier : [Planter un super stimpak droit dedans.] | La Confrérie +5 |
-| Blandine, prête à partir : [L&#x27;examiner, sans rien lui demander.] | Church-City +5 |
-| Blandine, prête à partir : [Lui expliquer comment une boîte peut être plus grande à l&#x27;intérieur.] | Church-City +5 |
-
 💡 Elle est forte en science et en armes à énergie, et elle a un pistolet à plasma.
 
 [Haut de la page](#church-city)

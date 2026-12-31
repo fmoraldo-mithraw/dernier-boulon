@@ -460,10 +460,4 @@ On y entre par la trappe, au fond des galeries de Dernier Boulon. Le badge et l'
 | Vider sa mémoire (Science) | 530 XP, karma -10 |
 | Il te suit | 380 XP |
 
-**Réputation**
-
-| Ta réponse | Ce que ça change |
-|---|---|
-| Ginette, patronne du Bicentenaire : Quelqu&#x27;un voudrait vous voir. Il est en retard. | Neuf-Cents +15 |
-
 [Haut de la page](#labri-47)

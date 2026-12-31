@@ -32,7 +32,7 @@ Dépôtville est au sud, entre l'Abri 13 et l'Abri 15. Cette partie commence à 
 | Comment finir | Ce que tu gagnes |
 |---|---|
 | Se battre, avec les soldats | 700 XP |
-| « Vous avez de quoi coucher cinquante personnes, et je compte six hommes. » (6 en Perception), puis le convaincre de partir (Discours) | 1000 XP, karma +10 ; les Khans rencontrés plus tard s'en souviennent |
+| « Vous avez de quoi coucher cinquante personnes, et je compte six hommes. » (6 en Perception), puis le convaincre de partir (Discours, ou Survie : les traces des mules) | 1000 XP, karma +10 ; les Khans rencontrés plus tard s'en souviennent |
 | Brûler les réserves du camp, entre 20 h et 6 h (Discrétion) | 1000 XP, karma +5 |
 | Le rapport à Maddox | 500 $, 500 XP |
 
@@ -50,7 +50,7 @@ Dépôtville est au sud, entre l'Abri 13 et l'Abri 15. Cette partie commence à 
 <tr><td width="250" valign="top"><img src="images/BOBRIGG.jpg" width="230" alt="Walt Briggs, garde de la porte"><br><sub>Walt Briggs, garde de la porte</sub><br></td><td valign="top"><b>1.</b> Au retour du camp, Briggs vient à ta rencontre : la Station de pompage ne répond plus. Dis oui, et le chariot t'y emmène aussitôt.</td></tr>
 <tr><td width="250" valign="top"><img src="images/BOVERSK.jpg" width="230" alt="Le Khan au dernier fût"><br><sub>Le Khan au dernier fût</sub><br></td><td valign="top"><b>2.</b> À la Station, des Khans masqués versent un fût. Bats-toi, ou fais-les fuir : « Il y a vingt soldats derrière moi. Courez. » (Discours). Dans les deux cas, c'est trop tard.</td></tr>
 <tr><td width="250" valign="top"><img src="images/BOKELLE.jpg" width="230" alt="Simon Keller, le chimiste"><br><sub>Simon Keller, le chimiste</sub><br></td><td valign="top"><b>3.</b> Un homme pâle en combinaison bleue lève les mains. Laisse-le raconter d'où il vient : « Un abri. Il y a de l'eau, dans votre abri. » Puis décide de son sort : « Il y a une docteure à Dépôtville, et elle ne sait pas quoi donner aux malades. Allez-y. »</td></tr>
-<tr><td width="250" valign="top"><img src="images/BOOTTSA.jpg" width="230" alt="Samuel Ott, technicien des eaux"><br><sub>Samuel Ott, technicien des eaux</sub><br></td><td valign="top"><b>4.</b> En ville, une foule en colère assiège Samuel Ott, au Bureau des eaux. Demande-lui : « Vous avez de quoi le prouver ? », puis montre le registre à Harlan Pike.</td></tr>
+<tr><td width="250" valign="top"><img src="images/BOOTTSA.jpg" width="230" alt="Samuel Ott, technicien des eaux"><br><sub>Samuel Ott, technicien des eaux</sub><br></td><td valign="top"><b>4.</b> En ville, une foule en colère assiège Samuel Ott, au Bureau des eaux. Demande-lui : « Vous avez de quoi le prouver ? », puis montre le registre à Harlan Pike. Les Sciences marchent aussi, et Sidonie sait calmer une foule avec son carnet.</td></tr>
 <tr><td width="250" valign="top"><img src="images/BOCORIV.jpg" width="230" alt="Le corps d&#x27;Ivo"><br><sub>Le corps d&#x27;Ivo</sub><br><img src="images/BOPUPIC.jpg" width="230" alt="Pupitre de maintenance"><br><sub>Pupitre de maintenance</sub><br></td><td valign="top"><b>5.</b> Descends par la trappe, au fond de la Station. Sur le corps d'Ivo, prends la carte de service, et glisse-la dans le pupitre de maintenance : les robots s'arrêtent.</td></tr>
 <tr><td width="250" valign="top"><img src="images/BOVANNP.jpg" width="230" alt="Vanne bleue"><br><sub>Vanne bleue</sub><br><img src="images/BOVANNF.jpg" width="230" alt="Vanne jaune"><br><sub>Vanne jaune</sub><br><img src="images/BOVANNR.jpg" width="230" alt="Vanne rouge"><br><sub>Vanne rouge</sub><br></td><td valign="top"><b>6.</b> Tourne les vannes dans l'ordre de la consigne au mur : <b>bleue, jaune, rouge</b>. Une erreur brûle, et il faut recommencer. L'étage du dessous se vide.</td></tr>
 <tr><td width="250" valign="top"><img src="images/BOTESSA.jpg" width="230" alt="Tessa, du Bureau des eaux"><br><sub>Tessa, du Bureau des eaux</sub><br></td><td valign="top"><b>7.</b> Tessa est cachée dans un coin sec : « La voie est libre. Remontez. »</td></tr>
@@ -97,7 +97,7 @@ Dépôtville est au sud, entre l'Abri 13 et l'Abri 15. Cette partie commence à 
 
 ## La peau d'Erdem
 
-> **
+> *Erdem - Il ne peint que ce qu'il a vu. Il n'a pas encore tout peint.*
 
 **Qui la donne :** Erdem, au camp khan (devient un compagnon).
 
@@ -116,13 +116,13 @@ Dépôtville est au sud, entre l'Abri 13 et l'Abri 15. Cette partie commence à 
 | Le maître resserre la corde | 900 XP, karma +10 |
 | La peau est accrochée | 900 XP, karma +10, une armure khan |
 
-💡 Une romance est possible ensuite, si tu joues un homme. Pas de ligne au Pip-Boy.
+💡 Une romance est possible ensuite, si tu joues un homme.
 
 [Haut de la page](#dépôtville)
 
 ## Le registre de Gizmo
 
-> **
+> *Gil Moretti - Son arrière-grand-père tenait ses comptes. Quelqu'un les a cachés dans la ville.*
 
 **Qui la donne :** Gil Moretti, sur la place de Dépôtville (devient un compagnon).
 
@@ -144,13 +144,13 @@ Dépôtville est au sud, entre l'Abri 13 et l'Abri 15. Cette partie commence à 
 | La maison Kenji s'en va | 900 à 1200 XP |
 | La fin | 900 XP, karma +10 |
 
-💡 Une romance est possible ensuite, si tu joues une femme. Pas de ligne au Pip-Boy.
+💡 Une romance est possible ensuite, si tu joues une femme.
 
 [Haut de la page](#dépôtville)
 
 ## La couleur des yeux
 
-> **
+> *Danvers veut savoir comment s'appelaient les sept de la Source.*
 
 **Qui la donne :** Danvers, à la caserne de Dépôtville, une fois que tout est fini.
 
@@ -167,7 +167,7 @@ Dépôtville est au sud, entre l'Abri 13 et l'Abri 15. Cette partie commence à 
 | Discours | 900 XP, karma +5 |
 | T'écarter | 600 XP |
 
-💡 Seulement si Sarnaï et les siens sont toujours à la Source. Pas de ligne au Pip-Boy.
+💡 Seulement si Sarnaï et les siens sont toujours à la Source.
 
 [Haut de la page](#dépôtville)
 

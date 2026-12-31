@@ -16,7 +16,7 @@ PROGRAMME BON VOISIN. "PARCE QU'IL FAUT BIEN QUE QUELQU'UN VOUS REGARDE." VEUILL
 - refus {} [Taper "abri47".] | [Type "vault47".]
 - . {} [Partir.] | [Leave.]
 = module {give %COEUR 1; $PLAN:=4; xp 380}
-Le Coeur d'écoute se détache avec un petit bruit de succion, et tu le sens encore battre dans ta main. Dans la salle derrière toi, vingt personnes enlèvent leur casque au même moment et se regardent. Certaines ont l'air de se voir pour la première fois. | The Listening Core comes loose with a small sucking sound, and you can feel it still beating in your hand. In the room behind you, twenty people take off their headsets at the same moment and look at one another. Some of them seem to be seeing each other for the first time.
+*Le Coeur d'écoute se détache avec un petit bruit de succion, et tu le sens encore battre dans ta main. Dans la salle derrière toi, vingt personnes enlèvent leur casque au même moment et se regardent. Certaines ont l'air de se voir pour la première fois.* | *The Listening Core comes loose with a small sucking sound, and you can feel it still beating in your hand. In the room behind you, twenty people take off their headsets at the same moment and look at one another. Some of them seem to be seeing each other for the first time.*
 - . {} [Partir sans courir.] | [Leave without running.]
 = alarme {m1:=1}
 UNE MAIN NON AUTORISEE A ETE DETECTEE SUR LA CONSOLE. LA SECURITE INTERVIENDRA DES QU'ELLE AURA RETROUVE SON SIFFLET. CECI EST UN PREMIER AVERTISSEMENT. | AN UNAUTHORIZED HAND HAS BEEN DETECTED ON THE CONSOLE. SECURITY WILL INTERVENE AS SOON AS IT HAS FOUND ITS WHISTLE. THIS IS A FIRST WARNING.
@@ -66,7 +66,7 @@ VOULEZ-VOUS VRAIMENT QUITTER LE PROGRAMME ? TOUTE EXPERIENCE NON ENREGISTREE SER
 - stop_ok {$PROG:=12; xp 900; karma 40; rep AB -60; rep DB 30} [Oui.] | [Yes.]
 - menu {} [Non.] | [No.]
 = stop_ok
-LE PROGRAMME EST ARRETE. NOUS VOUS REMERCIONS DE VOTRE PARTICIPATION. Quelque part, un ventilateur ralentit et se tait. Puis tu entends des voix dans le couloir, et l'une d'elles demande : "Et maintenant, qu'est-ce qu'on fait ?" | THE PROGRAM HAS BEEN STOPPED. WE THANK YOU FOR YOUR PARTICIPATION. Somewhere a fan slows down and falls silent. Then you hear voices in the corridor, and one of them asks: "So what do we do now?"
+LE PROGRAMME EST ARRETE. NOUS VOUS REMERCIONS DE VOTRE PARTICIPATION. Quelque part, un ventilateur ralentit et se tait. *Puis tu entends des voix dans le couloir, et l'une d'elles demande :* "Et maintenant, qu'est-ce qu'on fait ?" | THE PROGRAM HAS BEEN STOPPED. WE THANK YOU FOR YOUR PARTICIPATION. Somewhere a fan slows down and falls silent. *Then you hear voices in the corridor, and one of them asks:* "So what do we do now?"
 - . {} [S'éloigner.] | [Walk away.]
 = diffuse
 LES MICROS VONT ETRE INVERSES. VOTRE VOIX SERA DIFFUSEE SUR TOUS LES SITES. CETTE FONCTION N'A JAMAIS ETE UTILISEE. VOULEZ-VOUS CONTINUER ? | THE MICROPHONES WILL BE REVERSED. YOUR VOICE WILL BE BROADCAST TO ALL SITES. THIS FUNCTION HAS NEVER BEEN USED. DO YOU WISH TO CONTINUE?
@@ -74,10 +74,10 @@ LES MICROS VONT ETRE INVERSES. VOTRE VOIX SERA DIFFUSEE SUR TOUS LES SITES. CETT
 - diffuse_ok {take %BILAN 1; $PROG:=17; $BILAN:=3; xp 1880; karma 50; rep AB -60; rep DB 30} [Lire le bilan toi-même.] | [Read out the findings yourself.]
 - menu {} [Annuler.] | [Cancel.]
 = diffuse_ok
-Tu lis le bilan du début à la fin. Trois villages t'entendent, par les poutres, sous l'autel et au fond du puits. Le quatrième t'entend aussi, mais il n'y a plus personne pour répondre. Après la dernière ligne, le silence dure longtemps. Puis la voix de Basile sort de la console : "Et les caisses, alors, c'est qui qui les avait ?" | You read the findings from beginning to end. Three villages hear you, through the beams, under the altar and at the bottom of the well. The fourth hears you too, but there's nobody left there to answer. After the last line, the silence lasts a long time. Then Basile's voice comes out of the console: "So who was it had the crates, then?"
+*Tu lis le bilan du début à la fin. Trois villages t'entendent, par les poutres, sous l'autel et au fond du puits. Le quatrième t'entend aussi, mais il n'y a plus personne pour répondre. Après la dernière ligne, le silence dure longtemps. Puis la voix de Basile sort de la console :* "Et les caisses, alors, c'est qui qui les avait ?" | *You read the findings from beginning to end. Three villages hear you, through the beams, under the altar and at the bottom of the well. The fourth hears you too, but there's nobody left there to answer. After the last line, the silence lasts a long time. Then Basile's voice comes out of the console:* "So who was it had the crates, then?"
 - . {} [Eteindre le micro.] | [Turn off the microphone.]
 = diffuse_iris
-Elle lit tout, d'une voix égale, sans rien ajouter. Arrivée à la fin, elle hésite, puis elle dit : "Bonjour. Je m'appelle Iris, et c'est moi qui vous écoutais." Il y a un long silence. Puis la voix de Josette sort de la console : "Tu dois avoir froid, là-dessous, ma petite. Monte donc." | She reads it all in an even voice, without adding anything. When she gets to the end, she hesitates, then says: "Hello. My name is Iris, and I'm the one who was listening to you." There's a long silence. Then Josette's voice comes out of the console: "You must be cold down there, my dear. Come on up."
+*Elle lit tout, d'une voix égale, sans rien ajouter. Arrivée à la fin, elle hésite, puis elle dit :* "Bonjour. Je m'appelle Iris, et c'est moi qui vous écoutais." *Il y a un long silence. Puis la voix de Josette sort de la console :* "Tu dois avoir froid, là-dessous, ma petite. Monte donc." | *She reads it all in an even voice, without adding anything. When she gets to the end, she hesitates, then says:* "Hello. My name is Iris, and I'm the one who was listening to you." *There's a long silence. Then Josette's voice comes out of the console:* "You must be cold down there, my dear. Come on up."
 - . {} [La laisser répondre.] | [Let her answer.]
 = p9
 PROTOCOLE 9 : CLOTURE DEFINITIVE D'UN SITE ET DE SES OCCUPANTS. LE GAZ EST INODORE ET LA PROCEDURE EST CERTIFIEE CONFORME. VEUILLEZ CHOISIR UN SITE. | PROTOCOL 9: PERMANENT CLOSURE OF A SITE AND ITS OCCUPANTS. THE GAS IS ODORLESS AND THE PROCEDURE IS CERTIFIED COMPLIANT. PLEASE SELECT A SITE.
@@ -88,7 +88,7 @@ ATTENTION : CE SITE EST OCCUPE PAR LE PERSONNEL DU PROGRAMME, SOIT 43 PERSONNES.
 - p9_ok {$PROG:=14; m0:=1; xp 600; karma -250; rep AB -60; &NEUFOK:=1} [Oui.] | [Yes.]
 - menu {} [Non.] | [No.]
 = p9_ok
-LA PROCEDURE EST TERMINEE. AUCUNE OBJECTION N'A ETE ENREGISTREE. Tu n'as rien entendu, pas même un cri. L'écran te demande si tu acceptes de remplir un questionnaire de satisfaction. | THE PROCEDURE IS COMPLETE. NO OBJECTIONS WERE RECORDED. You didn't hear a thing, not even a scream. The screen asks you whether you would agree to fill out a satisfaction survey.
+LA PROCEDURE EST TERMINEE. AUCUNE OBJECTION N'A ETE ENREGISTREE. *Tu n'as rien entendu, pas même un cri. L'écran te demande si tu acceptes de remplir un questionnaire de satisfaction.* | THE PROCEDURE IS COMPLETE. NO OBJECTIONS WERE RECORDED. *You didn't hear a thing, not even a scream. The screen asks you whether you would agree to fill out a satisfaction survey.*
 - . {} [Partir.] | [Leave.]
 = mort
 LE PROGRAMME EST TERMINE. CETTE SESSION EST FERMEE. NOUS VOUS SOUHAITONS UNE BONNE JOURNEE. | THE PROGRAM HAS ENDED. THIS SESSION IS CLOSED. WE WISH YOU A PLEASANT DAY.
@@ -97,7 +97,7 @@ LE PROGRAMME EST TERMINE. CETTE SESSION EST FERMEE. NOUS VOUS SOUHAITONS UNE BON
 - module {$PLAN=1} [Prendre le Coeur d'écoute.] | [Take the Listening Core.]
 - . {} [Partir.] | [Leave.]
 = valid {&VALID=0?1}
-L'ARRET ET LA DIFFUSION DEMANDENT TROIS VALIDATIONS, LE PROTOCOLE 9 LES DEUX PREMIERES. 1. TECHNIQUE : BRUNO DOIT METTRE LE REACTEUR EN VEILLE. 2. DIRECTION : UN CODE A SIX CHIFFRES. 3. SALLE D'ECOUTE : ELLE DOIT ETRE VIDE. "UNE DECISION PRISE SEUL EST UNE ERREUR SANS TEMOIN." | STOPPING AND BROADCASTING REQUIRE THREE VALIDATIONS, PROTOCOL 9 THE FIRST TWO. 1. TECHNICAL: BRUNO MUST PUT THE REACTOR ON STANDBY. 2. MANAGEMENT: A SIX-DIGIT CODE. 3. LISTENING ROOM: IT MUST BE EMPTY. "A DECISION MADE ALONE IS A MISTAKE WITHOUT A WITNESS."
+L'ARRET ET LA DIFFUSION DEMANDENT TROIS VALIDATIONS, LE PROTOCOLE 9 LES DEUX PREMIERES. *1.* TECHNIQUE : BRUNO DOIT METTRE LE REACTEUR EN VEILLE. *2.* DIRECTION : UN CODE A SIX CHIFFRES. *3.* SALLE D'ECOUTE : ELLE DOIT ETRE VIDE. "UNE DECISION PRISE SEUL EST UNE ERREUR SANS TEMOIN." | STOPPING AND BROADCASTING REQUIRE THREE VALIDATIONS, PROTOCOL 9 THE FIRST TWO. *1.* TECHNICAL: BRUNO MUST PUT THE REACTOR ON STANDBY. *2.* MANAGEMENT: A SIX-DIGIT CODE. *3.* LISTENING ROOM: IT MUST BE EMPTY. "A DECISION MADE ALONE IS A MISTAKE WITHOUT A WITNESS."
 ? {&TECH>=1; &CODE>=1; &SALLE>=1} VALIDATION TECHNIQUE : RECUE. CODE DE LA DIRECTION : ACCEPTE. SALLE D'ECOUTE : VIDE. TOUTES LES CONDITIONS SONT REUNIES, VOUS N'AVEZ PLUS D'EXCUSE. | TECHNICAL VALIDATION: RECEIVED. MANAGEMENT CODE: ACCEPTED. LISTENING ROOM: EMPTY. ALL CONDITIONS HAVE BEEN MET, YOU HAVE NO EXCUSE LEFT.
 ? {&TECH>=1; &CODE>=1} VALIDATION TECHNIQUE : RECUE. CODE DE LA DIRECTION : ACCEPTE. LE PROTOCOLE 9 EST DISPONIBLE. POUR L'ARRET ET LA DIFFUSION, IL FAUT ENCORE QUE LA SALLE D'ECOUTE SOIT VIDE. | TECHNICAL VALIDATION: RECEIVED. MANAGEMENT CODE: ACCEPTED. PROTOCOL 9 IS AVAILABLE. TO STOP OR BROADCAST, THE LISTENING ROOM MUST STILL BE EMPTIED.
 ? {&TECH>=1; &SALLE>=1} VALIDATION TECHNIQUE : RECUE. SALLE D'ECOUTE : VIDE. IL MANQUE LE CODE DE LA DIRECTION, EN SIX CHIFFRES. | TECHNICAL VALIDATION: RECEIVED. LISTENING ROOM: EMPTY. STILL MISSING: THE SIX-DIGIT MANAGEMENT CODE.
@@ -124,14 +124,14 @@ CODE INCORRECT. LA DIRIGEANTE CONNAIT SON PROPRE CODE, DONC VOUS N'ETES PAS LA D
 CODE ACCEPTE. BONJOUR, MADAME LA DIRIGEANTE. VOUS AVEZ 58 214 RAPPORTS NON LUS. | CODE ACCEPTED. GOOD MORNING, MADAM OVERSEER. YOU HAVE 58,214 UNREAD REPORTS.
 - valid {} [Retour aux validations.] | [Back.]
 = salle {&SALLE=0?1; xp 150}
-Tu débranches les vingt casques l'un après l'autre, avec un petit clic à chaque fois. Personne ne se retourne. Par habitude, ils continuent tous à écouter un casque qui ne dit plus rien, et certains hochent même la tête. | You unplug the twenty headsets one after another, with a small click each time. Nobody turns around. Out of habit, they all go on listening to a headset that no longer says anything, and some of them even nod.
+*Tu débranches les vingt casques l'un après l'autre, avec un petit clic à chaque fois. Personne ne se retourne. Par habitude, ils continuent tous à écouter un casque qui ne dit plus rien, et certains hochent même la tête.* | *You unplug the twenty headsets one after another, with a small click each time. Nobody turns around. Out of habit, they all go on listening to a headset that no longer says anything, and some of them even nod.*
 - valid {} [Retourner à la console.] | [Back to the console.]
 = salle_rate {m1:=1}
-Au troisième casque, tu tires trop fort et la prise claque. Une opératrice se retourne, te regarde de haut en bas, puis rebranche elle-même les trois casques. "Le ménage, c'est le jeudi", dit-elle à voix basse. Elle note tout de même ton passage dans son carnet. | At the third headset you pull too hard, and the plug snaps. An operator turns around, looks you up and down, and plugs all three headsets back in herself. "Cleaning day is Thursday," she whispers. She writes you down in her notebook all the same.
+*Au troisième casque, tu tires trop fort et la prise claque. Une opératrice se retourne, te regarde de haut en bas, puis rebranche elle-même les trois casques.* "Le ménage, c'est le jeudi", *dit-elle à voix basse. Elle note tout de même ton passage dans son carnet.* | *At the third headset you pull too hard, and the plug snaps. An operator turns around, looks you up and down, and plugs all three headsets back in herself.* "Cleaning day is Thursday," *she whispers. She writes you down in her notebook all the same.*
 - valid {} [Retourner à la console.] | [Back to the console.]
 - . {} [Partir.] | [Leave.]
 + mort,vide
 - claire {&AMIRIS=1} [Registre : chercher "Delmas, Claire".] | [Register: search for "Delmas, Claire."]
 = claire {&AMIRIS:=2; xp 200; area $A_BE}
-DELMAS, CLAIRE. DECES : CHUTE, ESCALIER. TAMPON : A. DELMAS. NOTE MANUSCRITE, NUMERISEE : "Bonne-Entente. Le plus tranquille." FICHE SUIVANTE, TROIS SEMAINES PLUS TARD : CLOTURE DE BONNE-ENTENTE. TAMPON : A. DELMAS. | DELMAS, CLAIRE. DECEASED: FALL, STAIRS. STAMP: A. DELMAS. HANDWRITTEN NOTE, SCANNED: "Harmony. The quietest." NEXT RECORD, THREE WEEKS LATER: CLOSING OF HARMONY. STAMP: A. DELMAS.
+DELMAS, CLAIRE. DECES : CHUTE, ESCALIER. TAMPON : *A.* DELMAS. NOTE MANUSCRITE, NUMERISEE : "Bonne-Entente. Le plus tranquille." FICHE SUIVANTE, TROIS SEMAINES PLUS TARD : CLOTURE DE BONNE-ENTENTE. TAMPON : *A.* DELMAS. | DELMAS, CLAIRE. DECEASED: FALL, STAIRS. STAMP: *A.* DELMAS. HANDWRITTEN NOTE, SCANNED: "Harmony. The quietest." NEXT RECORD, THREE WEEKS LATER: CLOSING OF HARMONY. STAMP: *A.* DELMAS.
 - . {} [Eteindre l'écran.] | [Turn off the screen.]

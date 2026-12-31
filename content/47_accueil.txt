@@ -4,7 +4,7 @@
 * retour {met}
 * accueil
 = accueil {&CHEFSE=0?1; met; &ACCUEI:=1; $PROG=0?1; xp 50}
-Bonjour, et bienvenue à l'Abri 47 ! Excusez l'armure, c'est le règlement. Il s'arrête en apercevant ton poignet. "Mais... c'est un Pip-Boy que vous avez là ! Alors vous êtes de la maison, il fallait le dire ! Allez voir Brandt, le chef de la sécurité : c'est lui qui s'occupe des nouveaux arrivants. Vous le trouverez à ce niveau, près de l'infirmerie." | Hello, and welcome to Vault 47! Pardon the armor, it's the regulations. He stops when he notices your wrist. "But... that's a Pip-Boy you've got there! Then you're one of us, you should have said so! Go and see Brandt, the head of security: he's the one who takes care of new arrivals. You'll find him on this level, near the infirmary."
+Bonjour, et bienvenue à l'Abri 47 ! *Il s'arrête en apercevant ton poignet.* "Mais... c'est un Pip-Boy que vous avez là ! Alors vous êtes de la maison, il fallait le dire ! Allez voir Brandt, le chef de la sécurité : c'est lui qui s'occupe des nouveaux arrivants. Vous le trouverez à ce niveau, près de l'infirmerie." | Hello, and welcome to Vault 47! *He stops when he notices your wrist.* "But... that's a Pip-Boy you've got there! Then you're one of us, you should have said so! Go and see Brandt, the head of security: he's the one who takes care of new arrivals. You'll find him on this level, near the infirmary."
 - maison {} Et si je n'avais pas eu de Pip-Boy ? | And what if I hadn't had a Pip-Boy?
 - brandt {} Il est comment, ce Brandt ? | What's he like, this Brandt?
 - visites {} Vous recevez beaucoup de visites ? | Do you get many visitors?
@@ -22,23 +22,23 @@ Ah, voilà quelqu'un de la maison ! Alors, vous vous y retrouvez un peu, dans no
 - sac {&ODIFAU=2; &ARTICL=1} J'ai un mort à sortir. Il est dans un sac. | I have a dead man to take out. He's in a bag.
 - . {iq 0} Je vous laisse à votre poste. | I'll leave you to your post.
 = aerer
-Jamais ! Le règlement parle de radiations, mais il date de 2077. Ma femme dit la même chose que vous. Il hésite, et il regarde la grande roue d'acier. "A quatre heures, il n'y a pas de ronde. Je pourrais entrouvrir un peu, pour l'air. Ca ferait plaisir à tout le monde." | Never! The regulations mention radiation, but they date from 2077. My wife says the same thing you do. He hesitates, and looks at the great steel wheel. "There's no round at four o'clock. I could open it a crack, for the air. It would please everybody."
+Jamais ! Le règlement parle de radiations, mais il date de 2077. Ma femme dit la même chose que vous. *Il hésite, et il regarde la grande roue d'acier.* "A quatre heures, il n'y a pas de ronde. Je pourrais entrouvrir un peu, pour l'air. Ca ferait plaisir à tout le monde." | Never! The regulations mention radiation, but they date from 2077. My wife says the same thing you do. *He hesitates, and looks at the great steel wheel.* "There's no round at four o'clock. I could open it a crack, for the air. It would please everybody."
 - . {iq 0; &GUEPOR:=1; karma -10; xp 200} Tout le monde, oui. Merci, Régis. | Everybody, yes. Thank you, Regis.
 - retour {iq 0} Non. Laissez-la fermée. | No. Leave it closed.
 = sac
-Un mort ? Chez nous ? Il se redresse, très ému. "C'est mon premier. Le règlement dit que je dois ouvrir le sac, et vérifier." Il cherche la page. "Il ne dit pas quoi." | A dead man? One of ours? He straightens up, deeply moved. "He's my first. The regulations say I have to open the bag, and check." He looks for the page. "They don't say what for."
+Un mort ? Chez nous ? *Il se redresse, très ému.* "C'est mon premier. Le règlement dit que je dois ouvrir le sac, et vérifier." *Il cherche la page.* "Il ne dit pas quoi." | A dead man? One of ours? *He straightens up, deeply moved.* "He's my first. The regulations say I have to open the bag, and check." *He looks for the page.* "They don't say what for."
 ~ sac_ok/sac_non 7 -10 {} Ouvrez, si vous voulez. C'était très contagieux, mais ça ne dure que trois semaines. | Open it, if you like. It was very contagious, but it only lasts three weeks.
 ~ sac_ok/sac_non 14 -20 {} Il aurait voulu que ce soit vous. Il disait que vous étiez le seul à ne jamais perdre le compte. | He'd have wanted it to be you. He used to say you were the only one who never lost count.
 - sac_paie {c>=200; caps -200} Il y a deux cents dollars dans la poche du sac. Vérifiez la poche. | There's two hundred dollars in the pocket of the bag. Check the pocket.
 - retour {iq 0} Je reviendrai avec le bon formulaire. | I'll come back with the right form.
 = sac_ok {&ODIFAU:=3; xp 230}
-Il salue le sac, qui n'est pas encore là, et il s'entraîne à prendre l'air triste. "Passez quand vous voudrez. Je regarderai le mur. C'est ce que mon père faisait, quand il ne savait pas quoi faire." | He salutes the bag, which isn't there yet, and practices looking sad. "Come through whenever you like. I'll look at the wall. It's what my father used to do when he didn't know what to do."
+*Il salue le sac, qui n'est pas encore là, et il s'entraîne à prendre l'air triste.* "Passez quand vous voudrez. Je regarderai le mur. C'est ce que mon père faisait, quand il ne savait pas quoi faire." | *He salutes the bag, which isn't there yet, and practices looking sad.* "Come through whenever you like. I'll look at the wall. It's what my father used to do when he didn't know what to do."
 - . {iq 0} Il aurait été très touché. | He would have been very touched.
 = sac_non
-"Alors je dois vraiment regarder. S'il y a un doute, c'est écrit." Il a déjà mis ses gants, et il a l'air d'attendre ça depuis dix-neuf ans. | "Then I really do have to look. If there's any doubt, it's in writing." He's already put his gloves on, and he looks as if he's been waiting for this for nineteen years.
+"Alors je dois vraiment regarder. S'il y a un doute, c'est écrit." *Il a déjà mis ses gants, et il a l'air d'attendre ça depuis dix-neuf ans.* | "Then I really do have to look. If there's any doubt, it's in writing." *He's already put his gloves on, and he looks as if he's been waiting for this for nineteen years.*
 - . {iq 0} Demain. Le mort n'est pas prêt. | Tomorrow. The deceased isn't ready.
 = sac_paie {&ODIFAU:=3}
-Il vérifie la poche avec beaucoup de respect. "Tout est en ordre. Il est parti avec ce qu'il fallait." | He checks the pocket with great respect. "Everything's in order. He left with what he needed."
+*Il vérifie la poche avec beaucoup de respect.* "Tout est en ordre. Il est parti avec ce qu'il fallait." | *He checks the pocket with great respect.* "Everything's in order. He left with what he needed."
 - . {iq 0} Paix à lui. | May he rest in peace.
 = maison
 Le règlement prévoit un interrogatoire de six heures, une fouille complète, et ensuite je dois vous reconduire jusqu'à la porte. Pour être honnête, je suis soulagé : je n'ai jamais interrogé personne, et j'avais seulement préparé deux questions. | Regulations call for a six-hour interrogation and a full search, and then I have to walk you back to the door. To be honest, I'm relieved: I've never interrogated anyone, and I'd only prepared two questions.

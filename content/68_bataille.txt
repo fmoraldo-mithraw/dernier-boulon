@@ -6,43 +6,51 @@
 C'est réglé. Partez. | It's settled. Go.
 - . {} [Le laisser.] | [Leave him.]
 = accueil
-C'est là. "Quarante-huit". L'autre moitié de la carte le disait. Derrière cette falaise, il y a une porte, et derrière la porte, il y a de quoi les faire boire pendant cent ans. Il pose la main sur une caisse. "Plus maintenant." | This is it. "Forty-eight." The other half of the map said so. Behind this cliff there's a door, and behind the door there's enough to keep them drinking for a hundred years. He lays a hand on a crate. "Not anymore."
-? {&TEMFIN=1} Vous avez tué Temur au bord de l'eau, à ce qu'on m'a dit. C'est bien, on va finir au bord de l'eau aussi. Derrière cette falaise, il y a une porte, et derrière la porte, il y a de quoi les faire boire pendant cent ans. Il pose la main sur une caisse. "Plus maintenant." | You killed Temur at the water's edge, they tell me. Good, we'll finish at the water's edge, too. Behind this cliff there's a door, and behind the door there's enough to keep them drinking for a hundred years. He lays a hand on a crate. "Not anymore."
+C'est là. "Quarante-huit". L'autre moitié de la carte le disait. Derrière cette falaise, il y a une porte, et derrière la porte, il y a de quoi les faire boire pendant cent ans. *Il pose la main sur une caisse.* "Plus maintenant." | This is it. "Forty-eight." The other half of the map said so. Behind this cliff there's a door, and behind the door there's enough to keep them drinking for a hundred years. *He lays a hand on a crate.* "Not anymore."
+? {&TEMFIN=1} Vous avez tué Temur au bord de l'eau, à ce qu'on m'a dit. C'est bien, on va finir au bord de l'eau aussi. Derrière cette falaise, il y a une porte, et derrière la porte, il y a de quoi les faire boire pendant cent ans. *Il pose la main sur une caisse.* "Plus maintenant." | You killed Temur at the water's edge, they tell me. Good, we'll finish at the water's edge, too. Behind this cliff there's a door, and behind the door there's enough to keep them drinking for a hundred years. *He lays a hand on a crate.* "Not anymore."
 - gens {} Il y a des gens, là-dedans. Des enfants. | There are people in there. Children.
 - sarnai {&SARPRE=1; x(&CAMPTU != 1)} Retourne-toi, Jochi. | Turn around, Jochi.
 - morts {&SASVU=1} Je sais ce qu'il y a derrière la porte. Cent soixante-quatre personnes qui voulaient sortir. | I know what's behind the door. A hundred and sixty-four people who wanted to get out.
 - aide {} Je vous laisse faire. | I won't stop you.
 - . {&SIEGEV:=2} [Se battre.] | [Fight.]
+~ meche/meche_non 11 -30 {} [Couper la mèche avec les dents d'une pince, pendant qu'il parle.] | [Cut the fuse with a pair of pliers while he's talking.]
 = gens
-Chez nous aussi, au printemps. Il a répondu trop vite, et sa main a bougé sur la caisse. "On leur a dit de sortir. On a crié. Personne n'a répondu." Il n'a pas l'air sûr d'avoir crié assez fort. | There were at our place, too, in the spring. He answered too fast, and his hand has moved on the crate. "We told them to come out. We shouted. Nobody answered." He doesn't look sure they shouted loud enough.
+Chez nous aussi, au printemps. *Il a répondu trop vite, et sa main a bougé sur la caisse.* "On leur a dit de sortir. On a crié. Personne n'a répondu." *Il n'a pas l'air sûr d'avoir crié assez fort.* | There were at our place, too, in the spring. *He answered too fast, and his hand has moved on the crate.* "We told them to come out. We shouted. Nobody answered." *He doesn't look sure they shouted loud enough.*
 - morts {&SASVU=1} On ne répond pas, derrière cette porte. Je sais pourquoi. | Nobody answers behind that door. I know why.
 ~ part/part_non 14 -35 {} Tu as le fusil de Temur. Tu veux aussi ses mains ? | You've got Temur's rifle. Do you want his hands, too?
 - . {&SIEGEV:=2} [Se battre.] | [Fight.]
 = morts {xp 800}
-Il t'écoute, la mèche entre les doigts. Quand tu dis "valise", il regarde la falaise. "Ils frappaient à la porte ?" demande-t-il. "Cent soixante-quatre ans ?" Derrière lui, quelqu'un s'est appuyé sur une caisse, et s'est redressé aussitôt. | He listens, with the fuse between his fingers. When you say "suitcase" he looks at the cliff. "They were knocking on the door?" he asks. "For a hundred and sixty-four years?" Behind him somebody has leaned on a crate, and straightened up again at once.
+*Il t'écoute, la mèche entre les doigts. Quand tu dis "valise", il regarde la falaise.* "Ils frappaient à la porte ?" *demande-t-il.* "Cent soixante-quatre ans ?" *Derrière lui, quelqu'un s'est appuyé sur une caisse, et s'est redressé aussitôt.* | *He listens, with the fuse between his fingers. When you say "suitcase" he looks at the cliff.* "They were knocking on the door?" *he asks.* "For a hundred and sixty-four years?" *Behind him somebody has leaned on a crate, and straightened up again at once.*
 ~ part/part_non 14 -15 {} Si tu allumes ça, tu fermes cette porte pour toujours, sur des gens qui viennent de comprendre. | If you light that, you shut that door forever, on people who've only just understood.
 - ouvre {&SECRET>=3} Les vivants veulent l'ouvrir. Tu as de quoi le faire. | The living want it open. You've got what it takes.
 - . {&SIEGEV:=2} [Se battre.] | [Fight.]
-= ouvre {&SIEGEV:=1; &PORTOU:=1; xp 3000; karma 25; fade}
-Il compte ses caisses, il en enlève les trois quarts, et il place le reste comme on lui a appris : contre les gonds, et pas contre la roche. Cela fait un bruit de toux. La grande porte roule d'un mètre, s'arrête, puis roule encore, et l'air qui sort a cent soixante-quatre ans. Les Khans enlèvent leur chapeau. Personne ne le leur a demandé. | He counts his crates, takes away three quarters of them, and places the rest the way he was taught: against the hinges, and not against the rock. It makes a sound like a cough. The big door rolls a yard, stops, then rolls again, and the air that comes out is a hundred and sixty-four years old. The Khans take off their hats. Nobody asked them to.
+= ouvre {&SIEGEV:=1; &PORTOU:=1; xp 3000; karma 25; fade; rep VH 15; rep SO 10}
+*Il compte ses caisses, il en enlève les trois quarts, et il place le reste comme on lui a appris : contre les gonds, et pas contre la roche. Cela fait un bruit de toux. La grande porte roule d'un mètre, s'arrête, puis roule encore, et l'air qui sort a cent soixante-quatre ans. Les Khans enlèvent leur chapeau.* | *He counts his crates, takes away three quarters of them, and places the rest the way he was taught: against the hinges, and not against the rock. It makes a sound like a cough. The big door rolls a yard, stops, then rolls again, and the air that comes out is a hundred and sixty-four years old. The Khans take off their hats.*
 - . {} [Enlever le tien.] | [Take off yours.]
-= sarnai {&SIEGEV:=1; xp 2500; karma 15; fade}
-Elle est derrière lui, à dix pas, avec tous les autres. Elle n'a pas pris son fusil. "Tu me dois une mule", lui dit-elle. "Et toi, Batu, tu me dois une explication." Il y a un silence, puis quelqu'un rit, et c'est fini. On met deux heures à redescendre la poudre. | She's behind him, ten steps away, with all the others. She hasn't brought her rifle. "You owe me a mule," she tells him. "And you, Batu, you owe me an explanation." There's a silence, then somebody laughs, and it's over. It takes two hours to carry the powder back down.
-? {&TEMSOR=3} Elle est derrière lui, à dix pas. A côté d'elle, il y a un homme avec deux seaux. "J'ai fini de compter", dit Temur. "Il y en a dix-neuf. Pose ça, petit." Jochi regarde les seaux, puis la mèche. On met deux heures à redescendre la poudre. | She's behind him, ten steps away. Next to her there's a man with two buckets. "I've finished counting," says Temur. "There are nineteen. Put that down, kid." Jochi looks at the buckets, then at the fuse. It takes two hours to carry the powder back down.
+= sarnai {&SIEGEV:=1; xp 2500; karma 15; fade; rep SO 15}
+*Elle est derrière lui, à dix pas, avec tous les autres. Elle n'a pas pris son fusil.* "Tu me dois une mule", *lui dit-elle.* "Et toi, Batu, tu me dois une explication." *Il y a un silence, puis quelqu'un rit, et c'est fini. On met deux heures à redescendre la poudre.* | *She's behind him, ten steps away, with all the others. She hasn't brought her rifle.* "You owe me a mule," *she tells him.* "And you, Batu, you owe me an explanation." *There's a silence, then somebody laughs, and it's over. It takes two hours to carry the powder back down.*
+? {&TEMSOR=3} *Elle est derrière lui, à dix pas. A côté d'elle, il y a un homme avec deux seaux.* "J'ai fini de compter", *dit Temur.* "Il y en a dix-neuf. Pose ça, petit." *Jochi regarde les seaux, puis la mèche. On met deux heures à redescendre la poudre.* | *She's behind him, ten steps away. Next to her there's a man with two buckets.* "I've finished counting," *says Temur.* "There are nineteen. Put that down, kid." *Jochi looks at the buckets, then at the fuse. It takes two hours to carry the powder back down.*
 - . {} [Les aider à porter.] | [Help them carry it.]
-= part {&SIEGEV:=1; xp 2500; karma 15; fade}
-Il enroule la mèche autour de sa main, très serré, jusqu'à ce que les doigts blanchissent. "Il ne dormait plus", dit-il. "Je dormais à côté de lui. Je l'entendais se laver." Il pose le fusil de Temur contre la falaise, et ils s'en vont sans les caisses. | He winds the fuse around his hand, very tight, until the fingers turn white. "He'd stopped sleeping," he says. "I slept next to him. I could hear him washing." He leans Temur's rifle against the cliff, and they leave without the crates.
+= part {&SIEGEV:=1; xp 2500; karma 15; fade; rep VH 5}
+*Il enroule la mèche autour de sa main, très serré, jusqu'à ce que les doigts blanchissent.* "Il ne dormait plus", *dit-il.* "Je dormais à côté de lui. Je l'entendais se laver." *Il pose le fusil de Temur contre la falaise, et ils s'en vont sans les caisses.* | *He winds the fuse around his hand, very tight, until the fingers turn white.* "He'd stopped sleeping," *he says.* "I slept next to him. I could hear him washing." *He leans Temur's rifle against the cliff, and they leave without the crates.*
 - . {} [Eloigner les caisses.] | [Move the crates away.]
 = part_non
-"Lui aussi, il parlait bien", dit Jochi. | "He was a good talker, too," says Jochi.
+"Lui aussi, il parlait bien", *dit Jochi.* | "He was a good talker, too," *says Jochi.*
 - . {&SIEGEV:=2} [Se battre.] | [Fight.]
 = aide
-Il ne s'y attendait pas. Il cherche le piège, et il n'en trouve pas. "Vous êtes de leur ville." | He wasn't expecting that. He looks for the trap, and doesn't find one. "You're from their town."
+*Il ne s'y attendait pas. Il cherche le piège, et il n'en trouve pas.* "Vous êtes de leur ville." | *He wasn't expecting that. He looks for the trap, and doesn't find one.* "You're from their town."
 - aide2 {} Je n'habite nulle part. Allumez. | I don't live anywhere. Light it.
 - . {&SIEGEV:=2} Non. Je te regardais seulement la main. [Se battre.] | No. I was only watching your hand. [Fight.]
-= aide2 {&SIEGEV:=1; &CAMPFI:=2; &FINSOI:=2; &SOIF:=5; eau 1; xp 1500; karma -100; fade}
-Cela ne fait pas beaucoup de bruit. C'est la falaise qui en fait, après, pendant longtemps. L'eau du ravin devient grise, puis brune, puis il n'y a plus d'eau. On n'entend personne, dessous. Jochi écoute quand même, à genoux dans la poussière, et il ne se relève pas tout de suite. | It doesn't make much noise. It's the cliff that does, afterward, for a long time. The water in the ravine turns gray, then brown, and then there's no water. You can't hear anybody underneath. Jochi listens all the same, down in the dust, and he doesn't get up right away.
+= aide2 {&SIEGEV:=1; &CAMPFI:=2; &FINSOI:=2; &SOIF:=5; eau 1; xp 1500; karma -100; fade; rep VH -100; rep JT -60}
+*Cela ne fait pas beaucoup de bruit. C'est la falaise qui en fait, après, pendant longtemps. L'eau du ravin devient grise, puis brune, puis il n'y a plus d'eau. On n'entend personne, dessous. Jochi écoute quand même, à genoux dans la poussière, et il ne se relève pas tout de suite.* | *It doesn't make much noise. It's the cliff that does, afterward, for a long time. The water in the ravine turns gray, then brown, and then there's no water. You can't hear anybody underneath. Jochi listens all the same, down in the dust, and he doesn't get up right away.*
 - . {} [Partir.] | [Leave.]
+= meche {&SIEGEV:=1; xp 2300; karma 10; fade; rep VH 5}
+*Il finit sa phrase, il allume, et la flamme court vers la falaise. Elle court trois mètres, elle arrive au bout, et elle s'éteint dans l'herbe. Jochi regarde les deux morceaux. Derrière lui, quelqu'un a déjà rangé son fusil.* "C'est toi qui l'as coupée ?" *demande-t-il. Il a l'air soulagé, et il va mettre longtemps à s'en apercevoir.* | *He finishes his sentence, he lights it, and the flame runs toward the cliff. It runs ten feet, reaches the end, and goes out in the grass. Jochi looks at the two pieces. Behind him, somebody has already put away his rifle.* "Was it you who cut it?" *he asks. He looks relieved, and it'll be a long time before he notices.*
+- . {} [Garder l'autre bout.] | [Keep the other end.]
+= meche_non
+*Le bout de la pince tinte contre une pierre. Il baisse les yeux, et il voit ta main.* | *The tip of the pliers rings against a stone. He looks down, and sees your hand.*
+- . {&SIEGEV:=2} [Se battre.] | [Fight.]
+- gens {iq 0} Je voulais seulement du temps. | I only wanted some time.
 
 @ BOMADDV | Ruth Maddox, devant l'abri | Ruth Maddox, outside the Vault | En ligne ! | Form up! | none | Ruth Maddox | Ruth Maddox
 ! Le commandant, à pied, devant ses hommes. Elle porte le long manteau des Rangers et l'armure noire, et cette fois, elle a mis le masque aux verres rouges. | The commander, on foot, in front of her men. She's wearing the long coat of the Rangers and the black armor, and this time she's put on the mask with the red lenses.
@@ -62,7 +70,7 @@ Vous vous êtes bien battu<^e>. J'ai tout vu depuis la crête. Maintenant, j'ai 
 - . {&PORMAD:=2} Vous ne passerez pas. [Se battre.] | You're not getting through. [Fight.]
 - . {} Laissez-moi un moment. | Give me a moment.
 = morts {&MADSAI:=1; xp 500}
-Elle enlève son masque. "Cent soixante-quatre", répète-t-elle. Elle n'ajoute rien pendant longtemps. Puis : "Mon rapport disait sept. Ils ont remplacé ma phrase." | She takes off her mask. "A hundred and sixty-four," she repeats. For a long time she adds nothing. Then: "My report said seven. They replaced my sentence."
+*Elle enlève son masque.* "Cent soixante-quatre", *répète-t-elle. Elle n'ajoute rien pendant longtemps. Puis :* "Mon rapport disait sept. Ils ont remplacé ma phrase." | *She takes off her mask.* "A hundred and sixty-four," *she repeats. For a long time she adds nothing. Then:* "My report said seven. They replaced my sentence."
 - accueil2 {} Celle-là, ils ne la remplaceront pas. | They won't replace this one.
 = accueil2
 Alors ? Qui ouvre ? | Well? Who opens it?
@@ -73,27 +81,28 @@ Alors ? Qui ouvre ? | Well? Who opens it?
 - silence {x(&SECRET == 1 or &SECRET == 2)} Personne. L'eau coule déjà. | Nobody. The water's already running.
 - . {&PORMAD:=2} Vous ne passerez pas. [Se battre.] | You're not getting through. [Fight.]
 - . {} Laissez-moi un moment. | Give me a moment.
-= rend {&PORMAD:=1; &CAMPFI:=1; &FINSOI:=1; &SOIF:=5; xp 2500; caps 2000; fade}
-Elle fait un signe, et vingt hommes entrent au pas. Ils sont corrects. Ils disent "madame" et "monsieur". Une heure plus tard, il y a un drapeau dans la cantine, une liste sur la porte, et un prix sur l'eau. "C'est provisoire", dit-elle. Elle te paie, et elle ne te regarde pas. | She makes a sign, and twenty men march in. They're very correct. They say "ma'am" and "sir." An hour later there's a flag in the canteen, a list on the door, and a price on the water. "It's temporary," she says. She pays you, and doesn't look at you.
+= rend {&PORMAD:=1; &CAMPFI:=1; &FINSOI:=1; &SOIF:=5; xp 2500; caps 2000; fade; rep VH -60; rep JT -10; rep SO -10}
+*Elle fait un signe, et vingt hommes entrent au pas. Ils sont corrects. Ils disent "madame" et "monsieur". Une heure plus tard, il y a un drapeau dans la cantine, une liste sur la porte, et un prix sur l'eau.* "C'est provisoire", *dit-elle. Elle te paie, et elle ne te regarde pas.* | *She makes a sign, and twenty men march in. They're very correct. They say "ma'am" and* "sir." *An hour later there's a flag in the canteen, a list on the door, and a price on the water.* "It's temporary," *she says. She pays you, and doesn't look at you.*
 - . {} [Prendre l'argent.] | [Take the money.]
 = traite
-Un traité, dit-elle. Avec des gens en pyjama. Elle le lit quand même. Ada l'a écrit au dos d'un plan de tuyauterie : l'eau pour la ville, gratuite ; pas un soldat dedans ; la porte ouverte, et c'est eux qui ont la clé. | A treaty, she says. With people in pajamas. She reads it anyway. Ada wrote it on the back of a plumbing diagram: water for the town, free; not one soldier inside; the door open, and they keep the key.
+Un traité, *dit-elle.* Avec des gens en pyjama. Elle le lit quand même. Ada l'a écrit au dos d'un plan de tuyauterie : l'eau pour la ville, gratuite ; pas un soldat dedans ; la porte ouverte, et c'est eux qui ont la clé. | A treaty, *she says.* With people in pajamas. She reads it anyway. Ada wrote it on the back of a plumbing diagram: water for the town, free; not one soldier inside; the door open, and they keep the key.
 - traite_ok {&MADSAI=1} Ce serait la première phrase que personne ne remplace. | It'd be the first sentence nobody replaces.
 - traite_ok {&SARPRE=1; x(&CAMPTU != 1)} Sarnaï l'a déjà signé. | Sarnai's already signed it.
 - traite_ok {&PRISES=4} Dites à la capitale qu'il y avait du brouillard. | Tell the capital it was foggy.
 ~ traite_ok/traite_non 14 -40 {} Vous vouliez rentrer chez vous. C'est écrit là, en bas. | You wanted to go home. It says so right there, at the bottom.
+- traite_ok {&PTCARR=1; &PTGROT=1} [Déplier ta carte.] La même eau sort à la carrière et à la Source. On ne garde pas une rivière avec une porte. | [Unfold your map.] The same water comes out at the quarry and at the Spring. You can't guard a river with a door.
 - . {} Relisez-le. | Read it again.
-= traite_ok {&PORMAD:=1; &CAMPFI:=3; &FINSOI:=4; &SOIF:=5; xp 5000; caps 1000; karma 40; fade}
-Elle cherche un crayon. C'est June qui lui en donne un, et le commandant la regarde un moment, parce qu'elle a une valise à la main. "Vous partez ?" demande-t-elle. "Je reviens", dit June. Maddox signe, elle date, et elle souffle sur la mine comme si c'était de l'encre. | She looks for a pencil. It's June who gives her one, and the commander looks at her for a moment, because she's holding a suitcase. "Are you leaving?" she asks. "I'm coming back," says June. Maddox signs, dates it, and blows on the pencil marks as if they were ink.
+= traite_ok {&PORMAD:=1; &CAMPFI:=3; &FINSOI:=4; &SOIF:=5; xp 5000; caps 1000; karma 40; fade; rep VH 30; rep JT 20; rep SO 10}
+*Elle cherche un crayon. C'est June qui lui en donne un, et le commandant la regarde un moment, parce qu'elle a une valise à la main.* "Vous partez ?" *demande-t-elle.* "Je reviens", *dit June. Maddox signe, elle date, et elle souffle sur la mine comme si c'était de l'encre.* | *She looks for a pencil. It's June who gives her one, and the commander looks at her for a moment, because she's holding a suitcase.* "Are you leaving?" *she asks.* "I'm coming back," *says June. Maddox signs, dates it, and blows on the pencil marks as if they were ink.*
 - . {} [Tenir la porte.] | [Hold the door.]
 = traite_non
-"Je ne peux pas rentrer avec un bout de papier", dit-elle. "J'ai essayé, au printemps." | "I can't go home with a scrap of paper," she says. "I tried that in the spring."
+"Je ne peux pas rentrer avec un bout de papier", *dit-elle.* "J'ai essayé, au printemps." | "I can't go home with a scrap of paper," *she says.* "I tried that in the spring."
 - accueil2 {iq 0} Alors parlons encore. | Then let's keep talking.
 - . {&PORMAD:=2} [Se battre.] | [Fight.]
 = silence
-Vous me demandez de ne pas poser de question. Elle regarde la falaise. "Il y a une raison ?" | You're asking me not to ask. She looks at the cliff. "Is there a reason?"
+Vous me demandez de ne pas poser de question. *Elle regarde la falaise.* "Il y a une raison ?" | You're asking me not to ask. *She looks at the cliff.* "Is there a reason?"
 - silence_ok {} L'eau coule. C'est la raison. | The water's running. That's the reason.
 - accueil2 {iq 0} Non. Attendez. | No. Wait.
-= silence_ok {&PORMAD:=1; &CAMPFI:=4; x&SILJOU:=today; xp 1500; karma -20; fade}
-Elle n'insiste pas. Tout le monde a soif, et personne n'aime les questions, le jour où l'eau revient. Les soldats redescendent. Dans le ravin, le tuyau ronronne, et de l'autre côté de la roche, on répète une chanson, pour la fête de June. | She doesn't press it. Everybody's thirsty, and nobody likes questions on the day the water comes back. The soldiers go back down. In the ravine the pipe is purring, and on the other side of the rock they're rehearsing a song for June's party.
+= silence_ok {&PORMAD:=1; &CAMPFI:=4; x&SILJOU:=today; xp 1500; karma -20; fade; rep JT 5}
+*Elle n'insiste pas. Tout le monde a soif, et personne n'aime les questions, le jour où l'eau revient. Les soldats redescendent. Dans le ravin, le tuyau ronronne, et de l'autre côté de la roche, on répète une chanson, pour la fête de June.* | *She doesn't press it. Everybody's thirsty, and nobody likes questions on the day the water comes back. The soldiers go back down. In the ravine the pipe is purring, and on the other side of the rock they're rehearsing a song for June's party.*
 - . {} [Rentrer.] | [Go home.]

@@ -89,19 +89,6 @@ To the east. Rosalie, in the Rivets, talks about it. A church, ten faithful, and
 | She recognizes you | 600 XP, karma +5 |
 | She leaves with you | 380 XP |
 
-**Reputation**
-
-| Your reply | What it changes |
-|---|---|
-| Nurse Solène : [Massage her heart with two fingers, in time with the watch.] | Vault 47 +5 |
-| Nurse Solène : [Give it a shock, with a small energy cell.] | Vault 47 +5 |
-| Nurse Solène : [Stick a super stimpak straight into it.] | Vault 47 +5 |
-| Brother Lambert, medic : [Massage her heart with two fingers, in time with the watch.] | The Brotherhood +5 |
-| Brother Lambert, medic : [Give it a shock, with a small energy cell.] | The Brotherhood +5 |
-| Brother Lambert, medic : [Stick a super stimpak straight into it.] | The Brotherhood +5 |
-| Blandine, ready to go : [Examine her, without asking her anything.] | Church-City +5 |
-| Blandine, ready to go : [Explain to her how a box can be bigger on the inside.] | Church-City +5 |
-
 💡 She is good at science and energy weapons, and carries a plasma pistol.
 
 [Back to top](#church-city)

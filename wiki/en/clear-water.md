@@ -49,19 +49,40 @@ The reservoir is lost for two hundred years, and the town is living off the conv
 <tr><td width="250" valign="top"><img src="../images/BOGRILL.jpg" width="230" alt="The grating in the ravine"><br><sub>The grating in the ravine</sub><br></td><td valign="top"><b>1.</b> Open the grating in the ravine: “[Unscrew the grating.]” (Repair), 8 Strength, or call out. The water duct leads to Vault 48.</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BOOAKES.jpg" width="230" alt="Nathan Oakes, Overseer of Vault 48"><br><sub>Nathan Oakes, Overseer of Vault 48</sub><br></td><td valign="top"><b>2.</b> The Overseer, Nathan Oakes, is on the first level, at the end of the corridor on the right: “Water. A whole town's been poisoned.” He agrees, as long as nobody touches the great door.</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BOLETTR.jpg" width="230" alt="The wall of letters"><br><sub>The wall of letters</sub><br><img src="../images/BOADAVT.jpg" width="230" alt="Ada Novak, on the pumps"><br><sub>Ada Novak, on the pumps</sub><br></td><td valign="top"><b>3.</b> Something is wrong. At the wall of letters: “[Compare two of them, from two different people.]” Then to Ada, on the pumps: “All the letters are in the same handwriting.” She gives you a key.</td></tr>
-<tr><td width="250" valign="top"><img src="../images/BOMAINT.jpg" width="230" alt="&quot;Maintenance&quot; door"><br><sub>&quot;Maintenance&quot; door</sub><br><img src="../images/BOVANCE.jpg" width="230" alt="Vance, of Security"><br><sub>Vance, of Security</sub><br></td><td valign="top"><b>4.</b> The “maintenance” door goes down to level 4 (Ada's key, or Lockpick). Vance and two guards watch it: “There won't be a twentieth cross. Let me by.” (Speech), Ada's name, or force.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOMAINT.jpg" width="230" alt="&quot;Maintenance&quot; door"><br><sub>&quot;Maintenance&quot; door</sub><br><img src="../images/BOVANCE.jpg" width="230" alt="Vance, of Security"><br><sub>Vance, of Security</sub><br></td><td valign="top"><b>4.</b> The “maintenance” door goes down to level 4 (Ada's key, or Lockpick). Vance and two guards watch it: “There won't be a twentieth cross. Let me by.” (Speech), the box on the wall (Lockpick), Ada's name, or force.</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BOSASMO.jpg" width="230" alt="The airlock"><br><sub>The airlock</sub><br></td><td valign="top"><b>5.</b> In the airlock: “[Look for a green suitcase.]” That is the Vault's secret.</td></tr>
-<tr><td width="250" valign="top"><img src="../images/BOMICRO.jpg" width="230" alt="Reception microphone"><br><sub>Reception microphone</sub><br><img src="../images/BOOAKES.jpg" width="230" alt="Nathan Oakes, Overseer of Vault 48"><br><sub>Nathan Oakes, Overseer of Vault 48</sub><br></td><td valign="top"><b>6.</b> Decide what the residents should know: the reception microphone tells everything, Oakes can confess himself, or you keep quiet. If the water isn't running yet, ask Oakes for it, or Ada once everybody knows.</td></tr>
-<tr><td width="250" valign="top"><img src="../images/BOJOCHI.jpg" width="230" alt="Jochi, who took the powder"><br><sub>Jochi, who took the powder</sub><br></td><td valign="top"><b>7.</b> Outside, Jochi wants to blow up the door. Fight alongside your allies, or talk to him; Sarnai can stop him, if you helped her and went to tell her where the Vault is.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOMICRO.jpg" width="230" alt="Reception microphone"><br><sub>Reception microphone</sub><br><img src="../images/BOOAKES.jpg" width="230" alt="Nathan Oakes, Overseer of Vault 48"><br><sub>Nathan Oakes, Overseer of Vault 48</sub><br></td><td valign="top"><b>6.</b> Decide what the residents should know: the reception microphone tells everything, Oakes can confess himself (Speech, or steal the unfinished letter), or you keep quiet. Iris knows how to talk into a microphone. If the water isn't running yet, ask Oakes for it, or Ada once everybody knows.</td></tr>
+<tr><td width="250" valign="top"><img src="../images/BOJOCHI.jpg" width="230" alt="Jochi, who took the powder"><br><sub>Jochi, who took the powder</sub><br></td><td valign="top"><b>7.</b> Outside, Jochi wants to blow up the door. Fight alongside your allies, talk to him, or cut his fuse (Traps); Sarnai can stop him, if you helped her and went to tell her where the Vault is.</td></tr>
 <tr><td width="250" valign="top"><img src="../images/BOMADDO.jpg" width="230" alt="Commander Ruth Maddox, of the NCR"><br><sub>Commander Ruth Maddox, of the NCR</sub><br><img src="../images/BOHELEN.jpg" width="230" alt="Helen Darkwater, mayor of Junktown"><br><sub>Helen Darkwater, mayor of Junktown</sub><br></td><td valign="top"><b>8.</b> Then Maddox is waiting in front of the cliff: who does the Vault belong to? Your answer decides the ending. Go and see the mayor to finish.</td></tr>
 </table>
 
 | How to finish | What you get |
 |---|---|
 | <b>The Republic</b>: “You are. The Vault belongs to the Republic.” | 2500 XP, $2000; the water runs, and it has to be paid for |
-| <b>A free Vault</b>: “They are. They're citizens of nowhere. They have a treaty to offer you.” The residents have to know, and you need a good reason (Sarnai, the airlock shown to Maddox, the Spring spared, or Speech, very hard) | 5000 XP, $1000, karma +40 |
+| <b>A free Vault</b>: “They are. They're citizens of nowhere. They have a treaty to offer you.” The residents have to know, and you need a good reason (Sarnai, the airlock shown to Maddox, the Spring spared, the same water found at the quarry and in the cave, or Speech, very hard) | 5000 XP, $1000, karma +40 |
 | <b>Silence</b>: “Nobody. The water's already running. Leave that door shut.”, then “No. Drink.” to the mayor | 2500 XP, karma -50 |
 | <b>The door blows</b>: “I won't stop you.”, then “I don't live anywhere. Light it.” | 1500 XP, karma -100; the town has no more water |
+
+**Reputation**
+
+| Your reply | What it changes |
+|---|---|
+| Helen Darkwater, mayor of Junktown : There is. Right at the bottom there&#x27;s a trickle of clear water. It isn&#x27;t coming from your reservoir. | Junktown +10 |
+| Helen Darkwater, mayor of Junktown : It isn&#x27;t a spring. It&#x27;s a Vault. | Junktown +5 |
+| Ada Novak, on the pumps : There&#x27;s a town farther down that&#x27;s dying of thirst. And you&#x27;ve got a river. | Junktown +10 |
+| Nathan Oakes, Overseer of Vault 48 : Agreed. | Junktown +10 |
+| Nathan Oakes, Overseer of Vault 48 : All right. Nobody will touch it. | Junktown +10 |
+| Nathan Oakes, Overseer of Vault 48 : Agreed, about the water. Nobody will touch the door. | Junktown +10 |
+| Nathan Oakes, Overseer of Vault 48 : I won&#x27;t say anything, if you give water to the town that&#x27;s dying of thirst farther down. The door stays shut. | Junktown +10 |
+| Nathan Oakes, Overseer of Vault 48 : Then as of today, you work for me. We&#x27;ll start with a pipe, down to Junktown. | Junktown +10 |
+| Nathan Oakes, Overseer of Vault 48 : There&#x27;s a town dying of thirst farther down. Give it some water. | Junktown +10 |
+| Jochi, who took the powder : I don&#x27;t live anywhere. Light it. | Vault 48 -100, Junktown -60 |
+| Ruth Maddox, outside the Vault : You are. The Vault belongs to the Republic. | Vault 48 -60, Junktown -10, The Spring -10 |
+| Ruth Maddox, outside the Vault : It&#x27;d be the first sentence nobody replaces. | Vault 48 +30, Junktown +20, The Spring +10 |
+| Ruth Maddox, outside the Vault : Sarnai&#x27;s already signed it. | Vault 48 +30, Junktown +20, The Spring +10 |
+| Ruth Maddox, outside the Vault : Tell the capital it was foggy. | Vault 48 +30, Junktown +20, The Spring +10 |
+| Ruth Maddox, outside the Vault : You wanted to go home. It says so right there, at the bottom. | Vault 48 +30, Junktown +20, The Spring +10 |
+| Ruth Maddox, outside the Vault : [Unfold your map.] The same water comes out at the quarry and at the Spring. You can&#x27;t guard a river with a door. | Vault 48 +30, Junktown +20, The Spring +10 |
 
 💡 Talk to June before the end: she is the next to leave. If you tell her the truth, Oakes gives in more easily.
 

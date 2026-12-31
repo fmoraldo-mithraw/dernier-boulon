@@ -476,7 +476,7 @@ q('87','The stairs','Iris, while she follows you',[
  '**In Providence, the confrontation.** Go south with her, behind the last house: a gardener is singing off key. His three old colleagues don\'t want him to talk. First ask him if that\'s his voice, then lift the tape from his pocket (Steal), shame them (Speech), pay $600, tell them the Vault will never pay another pension if that\'s true, or fight.',
  'Talk to Iris about the four minutes.'],
  [('Tell her the truth','750 XP, karma +5; she writes to Auguste'),('Protect Auguste','750 XP'),('The four minutes found','830 to 1200 XP'),('**Romance**, as a man or a woman: the next day, then outdoors, in the evening after nine','450 XP')])
-q('341','The first receipt','Sidonie, while she follows you',[
+q('351b','The first receipt','Sidonie, while she follows you',[
  '“That pan that clangs when you run, where did it come from?” There\'s a mark engraved on the bottom.',
  '**Marcel**, at the Last Glass, knows his own work. If he\'s dead, ask Gaston.',
  'At the Tollhouse, with her, you have to dig under the parking lot: at night and quietly (Sneak), with a lie (Speech), for $200, or once nobody is left.',
@@ -487,7 +487,7 @@ q('341','The first receipt','Sidonie, while she follows you',[
  '**In Church-City, the confrontation.** South of the church, a man sells pans under that name. With 7 Perception, turn one of his pans over: the rest settles without an argument. Otherwise tell him about the partner, then ask for half on Marcel\'s behalf (Barter), or talk him into owning up (Speech), or fight.',
  'Talk to Sidonie about the pan seller in Church-City.'],
  [('Without the book, or with a properly filled receipt','1500 XP in all, karma +15; she stops deducting her $15 a day'),('He keeps the name, and pays its debts','1200 XP, karma +10; Marcel gets an envelope'),('He says who he is','1200 XP, karma +5'),('**Romance**, as a man: the next day, then outdoors, in the evening after nine','450 XP')])
-q('178','Tick, tick, tick','Blandine, while she follows you',[
+q('372b','Tick, tick, tick','Blandine, while she follows you',[
  '“You stopped again, on the way up.” First, she has to be talked into it.',
  '**Solène**, in the Vault, or **Lambert**, in the bunker, will say what it takes. With 75 in Doctor, you can listen to it yourself.',
  'You need a watch that\'s never wrong. In Nine Hundred, somebody is very punctual; otherwise Hubert has one for $500.',
@@ -498,7 +498,7 @@ q('178','Tick, tick, tick','Blandine, while she follows you',[
  '**In the Rivets, the confrontation.** By the graveyard, a doctor takes his money in advance and promises to come back. Ask him if he went to get the part, then get the truth (Speech, or Doctor by taking his pulse), or open his satchel (Steal). You can also fight his porters, but then Blandine won\'t get her answer.',
  'Talk to Blandine again.'],
  [('Her heart no longer stops','from 1050 to 1200 XP; she gains 25 hit points'),('The doctor gives the money back','1650 XP, karma +15, reputation +10 in the Rivets'),('The doctor goes back to see his patients','1650 XP, karma +5, reputation +5 in the Rivets'),('**Romance**, as a man who told her he isn\'t the Doctor: the next day, then outdoors, in the evening after nine','450 XP')])
-q('287','Late','Filing Unit 9, while he follows you',[
+q('447b','Late','Filing Unit 9, while he follows you',[
  '“Do you really have no name? Apart from Nine?” Remember what he remembers.',
  'The screen sealed into the wall, on the dormitory floor where he was found, keeps the mail room\'s list.',
  'Three names: only one fits his memories. A mistake costs a day.',
@@ -518,7 +518,7 @@ q('200','The camp in the hills','Ruth Maddox, who commands the garrison',[
  'At the camp, one man is guarding far more tents than he needs. Look closely at the tents and at the dust: something is missing.',
  'Go back and report. On the way, or outside the town gate, you\'re already needed somewhere else.'],
  [('Fight, with the soldiers','700 XP'),
-  ('“You\'ve got beds for fifty, and I count six men.” (6 Perception), then talk him into leaving (Speech)','1000 XP, karma +10; the Khans you meet later remember it'),
+  ('“You\'ve got beds for fifty, and I count six men.” (6 Perception), then talk him into leaving (Speech, or Outdoorsman: the mule tracks)','1000 XP, karma +10; the Khans you meet later remember it'),
   ('Burn the camp\'s supplies, between 8 p.m. and 6 a.m. (Sneak)','1000 XP, karma +5'),
   ('Your report to Maddox','$500, 500 XP')],
  'A camp emptied without killing anybody opens replies at the Station, under the Station, and at the end.')
@@ -526,7 +526,7 @@ q('252','Brown water','Walt Briggs, at the town gate',[
  'When you get back from the camp, Briggs comes to meet you: the pumping Station has stopped answering. Say yes, and the wagon takes you there at once.',
  'At the Station, masked Khans are pouring out a drum. Fight, or scare them off: “There are twenty soldiers behind me. Run.” (Speech). Either way, it\'s too late.',
  'A pale man in a blue jumpsuit puts his hands up. Let him tell you where he comes from: “A Vault. There\'s water in your Vault.” Then decide what becomes of him: “There\'s a doctor in Junktown who doesn\'t know what to give the sick. Go to her.”',
- 'In town, an angry crowd is besieging Samuel Ott at the Water Office. Ask him “Can you prove that?”, then show the log to Harlan Pike.',
+ 'In town, an angry crowd is besieging Samuel Ott at the Water Office. Ask him “Can you prove that?”, then show the log to Harlan Pike. Science works too, and Sidonie can calm a crowd with her book.',
  'Go down the hatch, at the back of the Station. Take the service card from Ivo\'s body and insert it in the maintenance desk: the robots stop.',
  'Turn the valves in the order given on the wall notice: **blue, yellow, red**. A mistake burns you, and you have to start again. The level below drains.',
  'Tessa is hiding in a dry corner: “The way\'s clear. Go on up.”',
@@ -547,7 +547,7 @@ q('sherif','The sheriff\'s cases','Sheriff Amos Lars, at the Junktown courthouse
  [('The rifle is returned, or the truth is told','$100, 700 to 900 XP, karma +10 or +15'),('Accusing the drifter','$50, karma -25'),('The wall is saved','$150; leaving the animals alive is worth +10 karma'),('Adler puts down his rifle','$100, up to 900 XP, karma +20')],
  'These cases have no line in the Pip-Boy: the sheriff keeps it all in his ledger. “Where do my cases stand?”')
 
-q('erdem','Erdem\'s hide','Erdem, at the Khan camp (becomes a companion)',[
+q('341','Erdem\'s hide','Erdem, at the Khan camp (becomes a companion)',[
  'At the Khan camp of the first mission, a man in red leather is chained to a stake. He only talks once the band has left or been beaten. “I can do something about that chain.”: Lockpick, Repair, Strength 8, or Small Guns at 90%. Then “Come with me.”',
  'Once he follows you, ask about his fingers or the hides he used to paint, then: “You only paint what you\'ve seen. Have you always followed the rule?”',
  'The hide is with Temur, in the cave under the Spring. Once Temur is dealt with: “[Look for the hide with him.]”',
@@ -555,8 +555,8 @@ q('erdem','Erdem\'s hide','Erdem, at the Khan camp (becomes a companion)',[
  'Anton Holm is waiting outside the hospital: talk to him while Erdem is following you. What you do then shows in the painting. Give him a day, then ask: “Is it dry?”, and “And now, where do we hang it?”',
  '**At the Khan camp, the confrontation.** “[Hang the hide with him.]” His old master turns up with three Khans, and wants it turned over. Erdem can answer him by himself, unless you shielded him in front of Holm. Otherwise: Speech, hand over the hide, or fight.'],
  [('He follows you','500 XP, karma +10; a marksman who hunts once a day'),('The master tightens the cord','900 XP, karma +10'),('The hide is hung','900 XP, karma +10, a suit of Khan armor')],
- 'A romance is possible afterwards if you play a man. No line in the Pip-Boy.')
-q('gil','Gizmo\'s ledger','Gil Moretti, on the square in Junktown (becomes a companion)',[
+ 'A romance is possible afterwards if you play a man.')
+q('178','Gizmo\'s ledger','Gil Moretti, on the square in Junktown (becomes a companion)',[
  'He signs in at the sheriff\'s every morning: “What is it you sign in the morning?”, then “Why don\'t you leave?”',
  'Go and see the sheriff: “Gil Moretti signs your ledger every morning.” One of his cases solved is enough. Otherwise, $400 bail, Speech, or the page torn out (Steal).',
  'Once he follows you: “You were looking at that palace as if you\'d lost something there.” Then, in the collector under the Station: “[Look for the wall with him.]” The strongbox is trapped: Traps, Lockpick, or Perception 8.',
@@ -564,13 +564,13 @@ q('gil','Gizmo\'s ledger','Gil Moretti, on the square in Junktown (becomes a com
  'A day later: “You haven\'t said a word since the ledger.”, then “You didn\'t read all of it out loud that day.” There was a contract left.',
  '**At the Ford, the confrontation.** Go there with him. Kenji and Sons have been waiting for their money for eighty years, and they intend to do the job. If Rose has paid, or if the sheriff has copied the ledger, tell them so. Otherwise: $4000, Barter, Speech, or guns. First ask how much, and what happens afterward.'],
  [('He follows you','a .44 Magnum, and a few dollars won at dice every day'),('Rose pays','$500, 500 XP, karma +5'),('The sheriff copies it','600 XP, karma +10'),('The mayor buys it','$1000, 300 XP, karma -5'),('The house of Kenji leaves','900 to 1200 XP'),('The end','900 XP, karma +10')],
- 'A romance is possible afterwards if you play a woman. No line in the Pip-Boy.')
-q('danvers','The color of their eyes','Danvers, at the barracks in Junktown, once it\'s all over',[
+ 'A romance is possible afterwards if you play a woman.')
+q('345b','The color of their eyes','Danvers, at the barracks in Junktown, once it\'s all over',[
  'He\'s handing in his armor on Saturday, and has one visit left to make: “I\'ll take you there.” Ask him first: “What will you tell them?”',
  '**The cave under the Spring.** The names are missing. The photograph is still in Temur\'s chest: “[Take the photograph, for Danvers.]”',
  '**At the Spring, the confrontation.** Tell Sarnai: “I\'ve brought somebody. He was here, the morning of the seven.” A mother steps forward with her rifle.'],
  [('“[Give Danvers the photograph.]”','1500 XP, karma +20, and he stays at the Spring'),('A bucket, like Temur, if Temur is carrying water','1000 XP, karma +10'),('Speech','900 XP, karma +5'),('Step aside','600 XP')],
- 'Only if Sarnai and her people are still at the Spring. No line in the Pip-Boy.')
+ 'Only if Sarnai and her people are still at the Spring.')
 q('ezra','Any ammunition you like','Ezra Pell, in Rose Darkwater\'s store',[
  'At his bench he makes twenty-five kinds of ammunition, from BBs to microfusion cells. “I\'ll take five boxes at a time.” to go faster.'],
  [('One box','half as much again as its normal price')])
@@ -592,20 +592,20 @@ q('254','What\'s behind the grating','Helen Darkwater, the mayor',[
  'Open the grating in the ravine: “[Unscrew the grating.]” (Repair), 8 Strength, or call out. The water duct leads to Vault 48.',
  'The Overseer, Nathan Oakes, is on the first level, at the end of the corridor on the right: “Water. A whole town\'s been poisoned.” He agrees, as long as nobody touches the great door.',
  'Something is wrong. At the wall of letters: “[Compare two of them, from two different people.]” Then to Ada, on the pumps: “All the letters are in the same handwriting.” She gives you a key.',
- 'The “maintenance” door goes down to level 4 (Ada\'s key, or Lockpick). Vance and two guards watch it: “There won\'t be a twentieth cross. Let me by.” (Speech), Ada\'s name, or force.',
+ 'The “maintenance” door goes down to level 4 (Ada\'s key, or Lockpick). Vance and two guards watch it: “There won\'t be a twentieth cross. Let me by.” (Speech), the box on the wall (Lockpick), Ada\'s name, or force.',
  'In the airlock: “[Look for a green suitcase.]” That is the Vault\'s secret.',
- 'Decide what the residents should know: the reception microphone tells everything, Oakes can confess himself, or you keep quiet. If the water isn\'t running yet, ask Oakes for it, or Ada once everybody knows.',
- 'Outside, Jochi wants to blow up the door. Fight alongside your allies, or talk to him; Sarnai can stop him, if you helped her and went to tell her where the Vault is.',
+ 'Decide what the residents should know: the reception microphone tells everything, Oakes can confess himself (Speech, or steal the unfinished letter), or you keep quiet. Iris knows how to talk into a microphone. If the water isn\'t running yet, ask Oakes for it, or Ada once everybody knows.',
+ 'Outside, Jochi wants to blow up the door. Fight alongside your allies, talk to him, or cut his fuse (Traps); Sarnai can stop him, if you helped her and went to tell her where the Vault is.',
  'Then Maddox is waiting in front of the cliff: who does the Vault belong to? Your answer decides the ending. Go and see the mayor to finish.'],
  [('**The Republic**: “You are. The Vault belongs to the Republic.”','2500 XP, $2000; the water runs, and it has to be paid for'),
-  ('**A free Vault**: “They are. They\'re citizens of nowhere. They have a treaty to offer you.” The residents have to know, and you need a good reason (Sarnai, the airlock shown to Maddox, the Spring spared, or Speech, very hard)','5000 XP, $1000, karma +40'),
+  ('**A free Vault**: “They are. They\'re citizens of nowhere. They have a treaty to offer you.” The residents have to know, and you need a good reason (Sarnai, the airlock shown to Maddox, the Spring spared, the same water found at the quarry and in the cave, or Speech, very hard)','5000 XP, $1000, karma +40'),
   ('**Silence**: “Nobody. The water\'s already running. Leave that door shut.”, then “No. Drink.” to the mayor','2500 XP, karma -50'),
   ('**The door blows**: “I won\'t stop you.”, then “I don\'t live anywhere. Light it.”','1500 XP, karma -100; the town has no more water')],
  'Talk to June before the end: she is the next to leave. If you tell her the truth, Oakes gives in more easily.')
 page('khans','Hunting the Khans','Once the water is back, the last Khans show themselves. Three camps, then their lair. Each can be settled without a fight, and Togoril takes note.',2)
 q('352','Three helmets','Walt Briggs, then Ruth Maddox or the mayor',[
  'Briggs shows you three helmets nailed to the sign. Go to Maddox (or the mayor): “Somebody nailed three helmets to your sign.”, then “I\'ll go all the way to the last one.”',
- '**The camp of bones.** Bayan and six Khans. If Sarnai has laid down her guns, tell him: “The Khans at the Spring have laid down their guns.” (then Speech). Afterwards, read the **painted hide**: it\'s the road to the next camp.',
+ '**The camp of bones.** Bayan and six Khans. If Sarnai has laid down her guns, tell him: “The Khans at the Spring have laid down their guns.” (then Speech), or unhook the tags from his belt (Steal). Afterwards, read the **painted hide**: it\'s the road to the next camp.',
  '**Three Cisterns.** Seven hostages are in the barn. First open its bar quietly (Lockpick), then go and see Checheg: “The barn\'s empty. Go and look.” If you shoot first, the hostages die, unless you run very fast (8 Agility). The **motel key** is under the plate on her table.',
  '**The Dino Motel.** Dorj feeds the beasts. Buy his whistle ($1500), or steal it: it will change the last fight. Go down into the pool and face the striped deathclaw alone: if you win, the others let you by. The way in is the **hole at the deep end**.',
  '**The lair, level 1.** Odval guards the fence. Show the whistle, treat the boy\'s hand (Doctor), talk, or sneak by. Watch out for the tripwires (Traps).',

@@ -132,17 +132,4 @@ Les Imprévus, des pillards sous contrat, tiennent la route et donnent des reçu
 | Trois fausses, par Célestin, 150 $ (puis un mensonge, Discours) | 230 XP, karma -10 |
 | Elle te suit | 380 XP |
 
-**Réputation**
-
-| Ta réponse | Ce que ça change |
-|---|---|
-| La capitaine Prudence : Voilà trois cents dollars pour l&#x27;armure. | Le Péage +5 |
-| La capitaine Prudence : Je vous ai rapporté neuf cents dollars. L&#x27;armure, vous pouvez me l&#x27;offrir. | Le Péage +5 |
-| La capitaine Prudence : L&#x27;abri vous doit trois mois, et vous, vous les lui devez à elle. On est quittes. | Le Péage +5 |
-| Anselme, le fossoyeur : J&#x27;ai quelqu&#x27;un à enterrer. Il s&#x27;appelle Lucien. [50 $] | Les Rivets +5 |
-| Marcel, retraité de la presse : Il t&#x27;a gardé ta part, Marcel. Ne la dépense pas comme ça. | Les Rivets +15 |
-| Marcel, retraité de la presse : [Ramasser les morceaux.] | Les Rivets +15 |
-| Marcel, retraité de la presse : [Pousser une chaise vers elle.] | Les Rivets +15 |
-| Sidonie, aux reçus : Les trois reçus sont signés. Les voilà. | Le Péage +5 |
-
 [Haut de la page](#le-péage)
