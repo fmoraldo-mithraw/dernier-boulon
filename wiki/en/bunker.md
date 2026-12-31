@@ -8,6 +8,10 @@
 
 Tribute is the village on the surface. The bunker is underneath. The armored patrol, north of Last Bolt, tells you where it is.
 
+<table><tr><td align="center"><img src="../images/plan_bunk_en.jpg" width="340" alt="Tribute and the bunker: where to enter"><br><sub>Tribute and the bunker: where to enter</sub></td></tr></table>
+
+*The screen where you choose your destination on arrival. Some districts only show there after a first visit.*
+
 - [Getting into the bunker](#getting-into-the-bunker)
 - [The Brotherhood is looking for a Vault](#the-brotherhood-is-looking-for-a-vault)
 - [The Doors and the Windows](#the-doors-and-the-windows)

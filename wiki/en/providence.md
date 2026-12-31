@@ -8,6 +8,10 @@
 
 A rich village that is given everything, and, on the hill, those who are waiting to get in.
 
+<table><tr><td align="center"><img src="../images/plan_prov_en.jpg" width="340" alt="Providence: where to enter"><br><sub>Providence: where to enter</sub></td></tr></table>
+
+*The screen where you choose your destination on arrival. Some districts only show there after a first visit.*
+
 - [The Manna](#the-manna)
 - [The sick](#the-sick)
 - [The mayor's button](#the-mayors-button)

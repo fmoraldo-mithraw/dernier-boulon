@@ -8,6 +8,10 @@
 
 Un village riche qui reçoit tout, et, sur la colline, ceux qui attendent d'y entrer.
 
+<table><tr><td align="center"><img src="images/plan_prov.jpg" width="340" alt="Providence : où entrer"><br><sub>Providence : où entrer</sub></td></tr></table>
+
+*L'écran où l'on choisit sa destination, en arrivant. Certains quartiers n'y apparaissent qu'après une première visite.*
+
 - [La Manne](#la-manne)
 - [Les malades](#les-malades)
 - [Le bouton du maire](#le-bouton-du-maire)

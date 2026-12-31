@@ -8,6 +8,10 @@
 
 Dépôtville est au sud, entre l'Abri 13 et l'Abri 15. Cette partie commence à la capitale de la RNC et s'adresse à un personnage de niveau 10 au moins. On peut la jouer avant, pendant ou après Dernier Boulon.
 
+<table><tr><td align="center"><img src="images/plan_depo.jpg" width="340" alt="Dépôtville : où entrer"><br><sub>Dépôtville : où entrer</sub></td></tr></table>
+
+*L'écran où l'on choisit sa destination, en arrivant. Certains quartiers n'y apparaissent qu'après une première visite.*
+
 - [Le camp dans les collines](#le-camp-dans-les-collines)
 - [L'eau brune](#leau-brune)
 - [Les affaires du shérif](#les-affaires-du-shérif)

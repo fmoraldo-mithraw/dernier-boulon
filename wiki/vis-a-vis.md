@@ -8,6 +8,10 @@
 
 Deux moitiés de village de chaque côté d'une route : les Pairs et les Impairs. Le Zéro est le quartier d'à côté, à droite de la carte.
 
+<table><tr><td align="center"><img src="images/plan_visv.jpg" width="340" alt="Vis-à-Vis : où entrer"><br><sub>Vis-à-Vis : où entrer</sub></td></tr></table>
+
+*L'écran où l'on choisit sa destination, en arrivant. Certains quartiers n'y apparaissent qu'après une première visite.*
+
 - [Les lettres anonymes](#les-lettres-anonymes)
 - [La séparation de Zoé et Zéphyrin](#la-séparation-de-zoé-et-zéphyrin)
 - [Les deux prisonniers de Malor](#les-deux-prisonniers-de-malor)

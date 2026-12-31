@@ -8,6 +8,10 @@
 
 Le Tribut est le village en surface. Le bunker est en dessous. La patrouille en armure, au nord de Dernier Boulon, en indique la place.
 
+<table><tr><td align="center"><img src="images/plan_bunk.jpg" width="340" alt="Le Tribut et le bunker : où entrer"><br><sub>Le Tribut et le bunker : où entrer</sub></td></tr></table>
+
+*L'écran où l'on choisit sa destination, en arrivant. Certains quartiers n'y apparaissent qu'après une première visite.*
+
 - [Entrer dans le bunker](#entrer-dans-le-bunker)
 - [La Confrérie cherche un abri](#la-confrérie-cherche-un-abri)
 - [Les Portes et les Fenêtres](#les-portes-et-les-fenêtres)

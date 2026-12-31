@@ -8,6 +8,10 @@
 
 The reservoir is lost for two hundred years, and the town is living off the convoys' barrels. That trickle of clear water comes from somewhere.
 
+<table><tr><td align="center"><img src="../images/plan_ravi_en.jpg" width="340" alt="The ravine: where to enter"><br><sub>The ravine: where to enter</sub></td></tr></table>
+
+*The screen where you choose your destination on arrival. Some districts only show there after a first visit.*
+
 - [The surveyor's line](#the-surveyors-line)
 - [What's behind the grating](#whats-behind-the-grating)
 

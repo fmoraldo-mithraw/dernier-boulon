@@ -8,6 +8,10 @@
 
 Two halves of a village on either side of a road: the Evens and the Odds. The Zero is the district next door, to the right of the map.
 
+<table><tr><td align="center"><img src="../images/plan_visv_en.jpg" width="340" alt="Loggerheads: where to enter"><br><sub>Loggerheads: where to enter</sub></td></tr></table>
+
+*The screen where you choose your destination on arrival. Some districts only show there after a first visit.*
+
 - [The anonymous letters](#the-anonymous-letters)
 - [Zoé and Zéphyrin's breakup](#zoé-and-zéphyrins-breakup)
 - [Malor's two prisoners](#malors-two-prisoners)

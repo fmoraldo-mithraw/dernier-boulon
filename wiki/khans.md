@@ -8,6 +8,10 @@
 
 Une fois l'eau revenue, les derniers Khans se montrent. Trois camps, puis leur repaire. Chacun peut se régler sans combat, et Togoril en tient compte.
 
+<table><tr><td align="center"><img src="images/plan_mote.jpg" width="340" alt="Le motel : où entrer"><br><sub>Le motel : où entrer</sub></td></tr></table>
+
+*L'écran où l'on choisit sa destination, en arrivant. Certains quartiers n'y apparaissent qu'après une première visite.*
+
 - [Trois casques](#trois-casques)
 
 ## Trois casques

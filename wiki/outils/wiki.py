@@ -4,7 +4,7 @@ Controle : images presentes, reponses citees mot pour mot dans chaque langue, le
 python3 wiki/outils/wiki.py [--seul fichier.html]"""
 import os,re,glob,html,sys
 I=os.path.dirname(os.path.abspath(__file__)); W=os.path.dirname(I); R=os.path.dirname(W); sys.path.insert(0,I)
-import site_abri as site, carte, reputation
+import site_abri as site, carte, reputation, plans_ville
 lire=lambda p:open(p,encoding='utf-8').read()
 exec(lire(I+'/quetes.py')); exec(lire(I+'/quetes_en.py'))
 pb=[]
@@ -58,6 +58,8 @@ for L in (FR,EN):
     for p in L['P']:
         site.bandeau(W+'/images/'+L['prefixe']+'bandeau_'+p['cle']+'.png',p['titre'],L['n'](len(p['q'])))
         o=['![%s](%s%sbandeau_%s.png)'%(p['titre'],L['img'],L['prefixe'],p['cle']),'','# '+p['titre'],'','['+L['accueil']+'](README.md) · '+L['autre']%(vers%autre['fichier'][p['cle']]),'','<!-- Page fabriquee par wiki/outils/wiki.py : modifier wiki/outils/quetes.py ou quetes_en.py -->','',p['intro'],'']
+        if p['cle'] in plans_ville.PLANS:
+            Z=plans_ville.PLANS[p['cle']]; o+=['<table><tr>'+''.join('<td align="center"><img src="%s%s.jpg" width="340" alt="%s"><br><sub>%s</sub></td>'%(L['img'],plans_ville.image(c,L['rang']),html.escape(t[L['rang']]),html.escape(t[L['rang']])) for c,_,t in Z)+'</tr></table>','','*'+plans_ville.NOTE[L['rang']]+'*','']; pb+=['plan absent '+c for c,_,_ in Z if not os.path.exists(W+'/images/'+plans_ville.image(c,L['rang'])+'.jpg')]
         for x in p['q']: o.append('- [%s](#%s)'%(x['titre'],ancre(x['titre'])))
         for x in p['q']:
             ou=L['l']+'/'+p['cle']+'/'+x['titre']

@@ -8,6 +8,10 @@
 
 Junktown lies to the south, between Vault 13 and Vault 15. This part starts in the capital of the NCR and is meant for a character of level 10 or more. You can play it before, during or after Last Bolt.
 
+<table><tr><td align="center"><img src="../images/plan_depo_en.jpg" width="340" alt="Junktown: where to enter"><br><sub>Junktown: where to enter</sub></td></tr></table>
+
+*The screen where you choose your destination on arrival. Some districts only show there after a first visit.*
+
 - [The camp in the hills](#the-camp-in-the-hills)
 - [Brown water](#brown-water)
 - [The sheriff's cases](#the-sheriffs-cases)

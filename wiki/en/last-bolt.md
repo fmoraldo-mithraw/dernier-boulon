@@ -8,6 +8,10 @@
 
 Last Bolt is south of the Den, and shows on the world map from the start. The Rivets are its lower district: you walk there, through the bottom of the map.
 
+<table><tr><td align="center"><img src="../images/plan_boul_en.jpg" width="340" alt="Last Bolt: where to enter"><br><sub>Last Bolt: where to enter</sub></td><td align="center"><img src="../images/plan_bonn_en.jpg" width="340" alt="Harmony: where to enter"><br><sub>Harmony: where to enter</sub></td></tr></table>
+
+*The screen where you choose your destination on arrival. Some districts only show there after a first visit.*
+
 - [The rats in the cellar](#the-rats-in-the-cellar)
 - [Firmin's son](#firmins-son)
 - [The generator](#the-generator)

@@ -8,6 +8,10 @@
 
 Dernier Boulon est au sud de la Fosse, visible dès le début sur la carte du monde. Les Rivets sont le quartier du bas : on y va à pied, par le bas de la carte.
 
+<table><tr><td align="center"><img src="images/plan_boul.jpg" width="340" alt="Dernier Boulon : où entrer"><br><sub>Dernier Boulon : où entrer</sub></td><td align="center"><img src="images/plan_bonn.jpg" width="340" alt="Bonne-Entente : où entrer"><br><sub>Bonne-Entente : où entrer</sub></td></tr></table>
+
+*L'écran où l'on choisit sa destination, en arrivant. Certains quartiers n'y apparaissent qu'après une première visite.*
+
 - [Les rats de la cave](#les-rats-de-la-cave)
 - [Le fils de Firmin](#le-fils-de-firmin)
 - [La génératrice](#la-génératrice)

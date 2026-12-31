@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """L'habillage « abri » du wiki : wiki/index.html (page web complete, a ouvrir dans un navigateur) et les bandeaux des pages de GitHub. Appele par wiki.py."""
 import base64,json,math,os,re,sys,unicodedata,carte
+import plans_ville
 def roue(cx,cy,r,n=12,creux=.86,largeur=.62):
     p=[]
     for k in range(n):
@@ -31,11 +32,11 @@ def page(W,FR,EN,nom,ancre):
     """Une seule page pour les deux langues : les identifiants viennent du francais, pour que les cases cochees et les liens survivent au changement de langue."""
     plat=lambda t:re.sub(r'[^a-z0-9]+','-',unicodedata.normalize('NFD',t).encode('ascii','ignore').decode().lower()).strip('-')
     ids={ancre(q['titre']):'q-'+plat(q['titre']) for p in FR['P'] for q in p['q']}; lien=lambda t:re.sub(r'\]\(#([^)]+)\)',lambda m:'](#'+ids[m.group(1)]+')',t)
-    def donnees(L): return [dict(cle=p['cle'],partie=p['partie'],titre=p['titre'],intro=lien(p['intro']),q=[dict(id=ids[ancre(z['titre'])],titre=q['titre'],qui=q['qui'],pip=L['pip'].get(q['num'],''),note=lien(q['note']),etapes=[dict(t=lien(t),im=[dict(f=i,n=nom(L,i)) for i in im]) for t,im in q['etapes']],issues=[[lien(a),lien(b)] for a,b in q['issues']],rep=[[a,b,', '.join('%s %+d'%z for z in l)] for a,b,l in q.get('rep',[])]) for q,z in zip(p['q'],f['q'])]) for p,f in zip(L['P'],FR['P'])]
+    def donnees(L): return [dict(cle=p['cle'],partie=p['partie'],titre=p['titre'],intro=lien(p['intro']),plans=[dict(f=plans_ville.image(c,L['rang']),n=t[L['rang']]) for c,_,t in plans_ville.PLANS.get(p['cle'],[])],q=[dict(id=ids[ancre(z['titre'])],titre=q['titre'],qui=q['qui'],pip=L['pip'].get(q['num'],''),note=lien(q['note']),etapes=[dict(t=lien(t),im=[dict(f=i,n=nom(L,i)) for i in im]) for t,im in q['etapes']],issues=[[lien(a),lien(b)] for a,b in q['issues']],rep=[[a,b,', '.join('%s %+d'%z for z in l)] for a,b,l in q.get('rep',[])]) for q,z in zip(p['q'],f['q'])]) for p,f in zip(L['P'],FR['P'])]
     D=dict(fr=donnees(FR),en=donnees(EN)); js=lambda v:json.dumps(v,ensure_ascii=False,separators=(',',':')).replace('</','<\\/').replace('},{"id"','},\n{"id"')
     t=open(W+'/outils/site_modele.html',encoding='utf-8').read().replace('__PORTE__',porte()).replace('__CARTES__',js(dict(fr=plan(0),en=plan(1),fr2=plan2(0),en2=plan2(1)))).replace('__DONNEES__',js(D)); open(W+'/index.html','w',encoding='utf-8',newline='\n').write(t)
     if '--seul' in sys.argv:   # la meme page, images comprises, en un seul fichier a envoyer ou a publier
-        I={f:'data:image/jpeg;base64,'+base64.b64encode(open(W+'/images/'+f+'.jpg','rb').read()).decode() for f in ['carte','carte_en']+sorted({i['f'] for p in D['fr'] for q in p['q'] for e in q['etapes'] for i in e['im']})}
+        I={f:'data:image/jpeg;base64,'+base64.b64encode(open(W+'/images/'+f+'.jpg','rb').read()).decode() for f in ['carte','carte_en']+sorted({i['f'] for p in D['fr'] for q in p['q'] for e in q['etapes'] for i in e['im']}|{i['f'] for l in ('fr','en') for p in D[l] for i in p['plans']})}
         open(sys.argv[sys.argv.index('--seul')+1],'w',encoding='utf-8',newline='\n').write(t.replace('const image=n=>`images/${n}.jpg`;','const IMAGES='+json.dumps(I,separators=(',\n',':'))+';\nconst image=n=>IMAGES[n];'))
 def bandeau(f,titre,sous=''):
     from PIL import Image,ImageDraw,ImageFont

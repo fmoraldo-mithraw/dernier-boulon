@@ -8,6 +8,10 @@
 
 Le réservoir est perdu pour deux cents ans, et la ville tient sur les tonneaux des convois. Le filet d'eau claire vient de quelque part.
 
+<table><tr><td align="center"><img src="images/plan_ravi.jpg" width="340" alt="Le ravin : où entrer"><br><sub>Le ravin : où entrer</sub></td></tr></table>
+
+*L'écran où l'on choisit sa destination, en arrivant. Certains quartiers n'y apparaissent qu'après une première visite.*
+
 - [La ligne du géomètre](#la-ligne-du-géomètre)
 - [Ce qu'il y a derrière la grille](#ce-quil-y-a-derrière-la-grille)
 

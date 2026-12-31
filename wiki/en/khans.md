@@ -8,6 +8,10 @@
 
 Once the water is back, the last Khans show themselves. Three camps, then their lair. Each can be settled without a fight, and Togoril takes note.
 
+<table><tr><td align="center"><img src="../images/plan_mote_en.jpg" width="340" alt="The motel: where to enter"><br><sub>The motel: where to enter</sub></td></tr></table>
+
+*The screen where you choose your destination on arrival. Some districts only show there after a first visit.*
+
 - [Three helmets](#three-helmets)
 
 ## Three helmets
