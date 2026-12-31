@@ -393,7 +393,7 @@ def boucle(j):
                 f.travail(TITRE(),lambda:installer(j,force)); f.message(S("It's installed.\\n\\nStart Fallout 2 as usual. Last Bolt is on the world map, south of the Den. Games already begun work too.\\n\\nTurn on subtitles in the game preferences: the mod's endings have no voice.")); regler_wine(f,j)
             elif c=='hd':
                 verifier(j); veut=not hd_pose(j)
-                if veut and not f.question(S('HD-2D lighting (experimental): lamps, shadows and glow over the original graphics. In the game, F11 turns it on or off, and F9 the blur.')): continue
+                if veut and not f.question(S('HD-2D lighting (experimental): lamps, shadows and glow over the original graphics. In the game, F11 turns it on or off, and Ctrl+F11 the blur.')): continue
                 x=hd_regler(j,veut); f.message(x or (S('HD-2D lighting is in place. Your previous display settings are kept, and come back if you remove it.') if veut else S('HD-2D lighting removed: sfall and your display settings are back as they were.')),bool(x))
             elif c=='wine': regler_wine(f,j,True)
             elif c=='oter':

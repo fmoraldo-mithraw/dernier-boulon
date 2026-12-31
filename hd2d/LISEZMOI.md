@@ -2,7 +2,7 @@
 
 Lumières, ombres, halos et flou par-dessus le jeu d'origine. Le jeu dessine sa carte comme d'habitude ; un sfall 4.4.8 modifié note à quoi appartient chaque pixel et où il se trouve, puis la carte graphique (DirectX 9) refait l'éclairage. L'interface, les textes, les clics et les sauvegardes ne changent pas.
 
-- **F11** : allumer ou éteindre. **F9** : couper ou remettre le flou (gardé d'une partie à l'autre).
+- **F11** : allumer ou éteindre. **Ctrl + F11** : couper ou remettre le flou (gardé d'une partie à l'autre).
 - Réglages : `hd2d.ini`, à côté du jeu (écrit par `installe.py`, avec ses explications).
 - Poser : `python3 hd2d/installe.py DOSSIER_DU_JEU` (`install.sh` le fait). Enlever : `--enleve` remet le `ddraw.dll` et les réglages d'avant, gardés dans `_anciens_mods`.
 - L'affichage passe du patch haute résolution (`GRAPHICS_MODE=2`) à sfall (`Mode=6`, plein écran sans bordure). La vue garde sa taille : 2560 x 1440 avec `SCALE_2X` devient 1280 x 720 agrandi deux fois.
@@ -27,6 +27,7 @@ Compiler sans SSE2 (`essai.targets`) : sinon sfall plante dès qu'il prépare le
 `essai.sh nom partie controle photos "ms:geste"` lance une copie du jeu (`essai_jeu`) qui charge une vraie sauvegarde, se photographie et se ferme. Aucune fenêtre, ni souris ni clavier pris : on peut jouer à côté. Variables : `CARTE`, `CASE`, `HEURE`, `ACTIF`, `FIN`, `FLOU`, `COMBAT` (arme du joueur), `SUITE` (une arme par tour), `MAX` (secondes). Gestes : code DirectInput, 0 allumer ou éteindre, 900 parler au plus proche, 901 couper le flou. `controle` 1 colorie la nature de chaque pixel. `gl_hd2d.sh` fabrique le script qui emmène le joueur sur la carte.
 
 ## Pièges
+- **Touches** : `fo2tweaks`, livré avec le Restoration Project, donne F5, F8 et F9 à la sauvegarde rapide, au chargement rapide et à l'écran de chargement (`[keymap]` de `mods/fo2tweaks.ini`, écrit `NOUVELLE=ANCIENNE`). Seule F11 est libre chez tout le monde.
 - **Wine** répond « présent » quand sfall cherche `wrapper\ddraw.dll`, qui n'existe pas, et sfall renonce alors à DirectX 9 : notre `main.cpp` vérifie que le fichier est là. Essai : `essais/wine.sh`.
 - Pendant un chargement, le jeu rafraîchit l'écran : ne lire **aucun** dessin à ce moment-là (`reading`, `loading`), sinon il plante dans `obj_insert`, une fois sur trois. Un essai doit dessiner comme une vraie partie, pas attendre la carte.
 - La liste des objets repart à zéro à chaque image complète. Quand elle s'accumulait, elle débordait au bazar de la RNC et tout scintillait.

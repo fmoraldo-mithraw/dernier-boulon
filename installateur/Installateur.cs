@@ -251,7 +251,7 @@ class Fenetre : Form {
     ResumeLayout(false); PerformLayout(); Nommer(); ActiveControl = poser;
   }
   void Nommer() {
-    Text = T.S("Last Bolt - setup ({0})", Moteur.Version); titre.Text = T.S("LAST BOLT"); sous.Text = T.S("A mod for Fallout 2 and the Restoration Project, version {0}", Moteur.Version); quel.Text = T.S("Fallout 2 folder:"); autre.Text = T.S("Browse..."); rpu.Text = T.S("Get the Restoration Project..."); oter.Text = T.S("Remove the mod"); hd.Text = T.S("HD-2D lighting (experimental): lamps, shadows and glow over the original graphics. In the game, F11 turns it on or off, and F9 the blur."); fermer.Text = occupe ? T.S("Stop") : T.S("Close"); Voir();
+    Text = T.S("Last Bolt - setup ({0})", Moteur.Version); titre.Text = T.S("LAST BOLT"); sous.Text = T.S("A mod for Fallout 2 and the Restoration Project, version {0}", Moteur.Version); quel.Text = T.S("Fallout 2 folder:"); autre.Text = T.S("Browse..."); rpu.Text = T.S("Get the Restoration Project..."); oter.Text = T.S("Remove the mod"); hd.Text = T.S("HD-2D lighting (experimental): lamps, shadows and glow over the original graphics. In the game, F11 turns it on or off, and Ctrl+F11 the blur."); fermer.Text = occupe ? T.S("Stop") : T.S("Close"); Voir();
   }
   void Ici(Action a) { if (!IsHandleCreated) { if (!InvokeRequired) a(); return; } if (InvokeRequired) BeginInvoke(a); else a(); }
   void Voir() {

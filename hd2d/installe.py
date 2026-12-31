@@ -90,6 +90,6 @@ def main():
     try:
         if '--enleve' in o: print("HD-2D : enleve, sfall et reglages d'avant remis." if enlever(j) else "HD-2D : il n'est pas pose."); return 0
         if '--si-voulu' in o and os.path.isfile(os.path.join(j,ANCIENS,REFUS)): print('HD-2D : enleve a la main, laisse tel quel.'); return 0
-        poser(j,octets(os.path.join(ici,'ddraw.dll')),octets(os.path.join(ici,'hd2d.ini')),e); print('HD-2D : pose. F11 allume ou eteint, F9 coupe le flou, reglages dans hd2d.ini.'); return 0
+        poser(j,octets(os.path.join(ici,'ddraw.dll')),octets(os.path.join(ici,'hd2d.ini')),e); print('HD-2D : pose. F11 allume ou eteint, Ctrl + F11 coupe le flou, reglages dans hd2d.ini.'); return 0
     except Impossible as x: print('HD-2D : pas pose. '+{'sfall':"Ce n'est pas le sfall "+SFALL+' attendu, ou un de ses fichiers manque.','directx':'Il manque d3dx9_43.dll (DirectX de juin 2010).','occupe':'ddraw.dll est occupe : fermer le jeu, puis recommencer.'}[str(x)]); return 3
 if __name__=='__main__': sys.exit(main())

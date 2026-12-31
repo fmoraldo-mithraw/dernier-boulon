@@ -15,7 +15,7 @@ namespace sfall
 static bool active = false;      // le rendu est en marche
 static int forced = -1;          // lumiere : -1 selon l'heure du jeu, sinon de 0 (nuit) a 100 (jour)
 static int debugView = 0;        // 1 : nature de chaque pixel
-static int blurKey = 0x43;        // F9 : avec ou sans flou
+static int blurKey = 0;           // avec ou sans flou : 0 pour Ctrl et la touche du rendu (F9, F8 et F5 sont prises par fo2tweaks)
 static bool noBlur = false;
 static int toggleKey = 0x57;      // F11 (code DirectInput)
 static const char* ini = ".\\hd2d.ini";
@@ -630,10 +630,11 @@ static void EachLoop() {
 	if ((active || slot > 0) && drawCount && GetTickCount() - lastDraw > 32) Graphics::Redraw();   // les flammes et les neons bougent
 	static bool pressed = false;
 	bool down = KeyDown(toggleKey);
-	if (down && !pressed) Toggle();
+	bool ctrl = KeyDown(0x80000000 | VK_CONTROL) != 0;      // les deux touches Ctrl
+	if (down && !pressed) { if (ctrl && !blurKey) { if (active && drawn) ToggleBlur(); } else Toggle(); }
 	pressed = down;
 	static bool pressed2 = false;
-	down = KeyDown(blurKey);
+	down = blurKey && KeyDown(blurKey);
 	if (down && !pressed2 && active && drawn) ToggleBlur();
 	pressed2 = down;
 	if (slot > 0 && start && geste < gestes.size() && GetTickCount() - start >= gestes[geste].first) {
