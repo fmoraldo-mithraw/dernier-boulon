@@ -2,7 +2,7 @@
 import sys,os; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 SRC=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'ami_sidonie.py'),encoding='utf-8').read(); exec(SRC[:SRC.index('# L\'amitie de Sidonie')])
 QUI=os.environ.get('NOM','vivante').split('_')[-1]
-def joue(n): return QUI in ('vivante',n)
+def joue(n): return QUI in ('vivante',n) or n=='avis' and QUI in ('avisi','avisb','avisc')
 maps=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','bench','data','data','maps.txt'),encoding='latin1').read(); num=lambda n: int(re.search(r'(?is)\[Map (\d+)\](?:(?!\[Map).)*?map_name\s*=\s*'+n.lower()+r'2?\b',maps).group(1))
 D={1:(num('depot1'),92,100),2:(num('depot2'),100,100),3:(num('depot3'),98,101)}
 def va(k,x=None,y=None): m,a,b=D[k]; go(m,x or a,y or b,0); time.sleep(1.5)
@@ -30,7 +30,11 @@ if joue('gens'):
 if joue('avis'):
     def lieux(nom,pid,question):
         for m,x,y in (('depot2',100,100),('pompe',105,110),('campkh',103,99),('source',98,112),('carrie3',62,110),('gue',62,111)):
-            go(num(m),x,y,0); time.sleep(1); cmd('endcombat'); mate(pid); dit(question); shot('vi_%s_%s'%(nom,m)); print('   ',[l for l in log().split('\n') if '>>' in l][-1:]); pick('autrement')
+            go(num(m),x,y,0); time.sleep(1); cmd('endcombat','heal'); mate(pid); dit(question); shot('vi_%s_%s'%(nom,m)); print('   ',[l for l in log().split('\n') if '>>' in l][-1:]); pick('autrement')
             bye()
-    new(); cmd('stat 3 9','sets bosidoni 3','sets bosiddit 1','sets bocampba 1','sets bokhalli 1','sets bosarnai 2'); go(178,92,108,0); meet('Sidonie',0); pick('venez avec moi'); pick('Marché'); bye(); lieux('sid',127,'travaillé par ici')
+    if QUI in ('vivante','avis'): new(); cmd('stat 3 9','sets bosidoni 3','sets bosiddit 1','sets bocampba 1','sets bokhalli 1','sets bosarnai 2'); go(178,92,108,0); meet('Sidonie',0); pick('venez avec moi'); pick('Marché'); bye(); lieux('sid',127,'travaillé par ici')
+    base=('sk 14 280','sk 15 300','stat 1 9','stat 3 9','stat 4 9','give 41 5000','give 40 6')
+    if QUI in ('vivante','avisi'): print('=== Iris'); new(); cmd(*base,'setg 680 3','setg 684 2','setg 685 1','setg 688 2','sets bovuaugu 1'); go(174,64,100,2); meet('Iris',2); pick('êtes morte'); pick("tombée dans l'escalier"); dit("C'est bien pour ça que personne"); bye(); lieux('iri',550,'les fiches de l')
+    if QUI in ('vivante','avisb'): print('=== Blandine'); new(); cmd(*base,'sk 7 130'); go(186,112,92,0); meet('Blandine',0); pick("L'examiner"); dit('deux'); dit('souvent nécessaire'); pick('Alors, courez'); bye(); lieux('bla',131,'de cet endroit')
+    if QUI in ('vivante','avisc'): print('=== Classeur 9'); new(); cmd(*base,'sets bofondc_ 1','sets boclasse 3'); go(188,133,84,1); wipe(241,1); cmd('heal'); meet('Classeur',1); dit('en route, Classeur'); pick('Rangez'); bye(); lieux('cla',129,'sur cet endroit')
 print('ECHECS',FAIL)
