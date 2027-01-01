@@ -15,11 +15,11 @@ static const float kS = .4330127f, kC = .9013878f;
 static const int kGrid = 512;
 
 enum Role : long { rNone, rLamp, rFloorLamp, rNeon, rThin, rBlock, rWallLamp, rRedLight, rLaser, rPlasma, rRocket, rVolt, rJet, rBlast, rGreenBlast, rCamp, rBrazier, rBarrel, rTorch };   // a partir de rCamp : un feu
-struct Shape { long w, h, role; int rock; std::vector<short> top; Lean lean; bool tree; float tall; long lowest; std::vector<float> front; std::vector<std::pair<short, short>> leaves; long hot, hotX, hotY, footX, footY; };   // front : le bord avant au sol ; tall : hauteur du meuble, en pixels   // top : premier pixel plein de chaque colonne
+struct Shape { long w, h, role; int rock; std::vector<short> top; Lean lean; bool tree, statue; float tall; long lowest; std::vector<float> front; std::vector<std::pair<short, short>> leaves; long hot, hotX, hotY, footX, footY; };   // front : le bord avant au sol ; tall : hauteur du meuble, en pixels   // top : premier pixel plein de chaque colonne
 static std::unordered_map<unsigned long long, Shape> shapes;
 
 static int lastRock = 0;           // le dernier dessin lu : 1 paroi de grotte, 2 mur d'abri ou de bunker
-static bool lastTree = false;
+static bool lastTree = false, lastStatue = false;
 static char wallName[16];
 static int under = 0;              // sous terre, ni soleil ni lune : 1 grotte, 2 abri eclaire au plafond
 
@@ -35,6 +35,7 @@ static long RoleOf(long fid) {
 	for (const char* p = path; *p; p++) if (*p == '\\' || *p == '/') s = p + 1;
 	strncpy_s(n, s, _TRUNCATE); _strlwr_s(n);
 	lastRock = 0;
+	lastStatue = strstr(n, "barrel01.") == n;                                        // le dinosaure du motel
 	lastTree = strstr(n, "tree") || strstr(n, "bush") || strstr(n, "cac") == n;
 	if (((fid >> 24) & 0xF) == fo::ObjType::OBJ_TYPE_WALL) {
 		if ((n[0] == 'c' && n[1] == 'a' && isdigit((BYTE)n[2])) || strstr(n, "cav") == n) lastRock = 1;
@@ -134,7 +135,7 @@ static const Shape* ShapeOf(fo::GameObject* o) {
 	auto it = shapes.find(key);
 	if (it != shapes.end()) return &it->second;
 	Shape& s = shapes[key];
-	s.w = s.h = 0; s.role = RoleOf(o->artFid); s.rock = lastRock; s.tree = lastTree; s.tall = 0; s.lowest = 0; s.lean = { 0, 0 }; s.hot = s.hotX = s.hotY = 0;
+	s.w = s.h = 0; s.role = RoleOf(o->artFid); s.rock = lastRock; s.tree = lastTree; s.statue = lastStatue; s.tall = 0; s.lowest = 0; s.lean = { 0, 0 }; s.hot = s.hotX = s.hotY = 0;
 	DWORD lock;
 	fo::FrmFile* frm = fo::func::art_ptr_lock(o->artFid, &lock);
 	if (!frm) return &s;
@@ -239,6 +240,25 @@ static void Disc(float x, float y, float radius, float h) {      // un corps vu 
 	}
 }
 
+// Le dinosaure du motel, en boules (tools/dinosaure.py boules) : a droite, vers nous, hauteur, rayon, depuis son pied.
+static const short statue[][4] = { { -10, -9, 104, 61 }, { -3, -3, 128, 57 }, { 3, 2, 151, 52 }, { 9, 8, 175, 47 }, { 15, 14, 198, 43 }, { 15, 14, 202, 37 }, { 17, 16, 218, 34 }, { 19, 17, 234, 32 }, { 21, 19, 250, 30 }, { 23, 21, 266, 27 }, { -25, -22, 98, 47 }, { -36, -32, 87, 44 }, { -47, -42, 77, 40 }, { -58, -52, 66, 37 }, { -69, -62, 56, 33 }, { -80, -72, 45, 30 }, { -80, -72, 45, 30 }, { -86, -82, 41, 27 }, { -92, -92, 36, 25 }, { -98, -101, 32, 23 }, { -104, -111, 27, 20 }, { -110, -121, 23, 18 }, { -116, -130, 18, 16 }, { -116, -130, 18, 16 }, { -118, -136, 18, 15 }, { -120, -142, 17, 14 }, { -123, -148, 17, 13 }, { -125, -153, 16, 12 }, { -127, -159, 16, 10 }, { -129, -165, 15, 9 }, { -131, -170, 15, 8 }, { -134, -176, 14, 7 }, { -136, -182, 14, 6 }, { -138, -187, 13, 5 }, { -140, -193, 13, 4 }, { 15, -55, 104, 33 }, { 23, -48, 95, 33 }, { 31, -41, 86, 32 }, { 39, -34, 77, 32 }, { 36, -44, 50, 22 }, { 34, -47, 42, 20 }, { 31, -49, 34, 19 }, { 28, -52, 26, 18 }, { 25, -54, 18, 16 }, { 30, -50, 13, 18 }, { 36, -45, 13, 17 }, { 42, -39, 13, 17 }, { 48, -33, 12, 16 }, { 55, -28, 12, 16 }, { 61, -22, 12, 15 }, { 67, -16, 11, 15 }, { 74, -11, 11, 14 }, { 80, -5, 10, 14 }, { 86, 1, 10, 13 }, { 54, -5, 193, 13 }, { 58, -5, 190, 12 }, { 62, -4, 186, 12 }, { 65, -4, 182, 11 }, { 69, -4, 178, 11 }, { 72, -3, 174, 11 }, { 76, -3, 170, 10 }, { 80, -3, 166, 10 }, { 80, -3, 166, 10 }, { 81, 2, 167, 10 }, { 82, 7, 168, 9 }, { 83, 12, 169, 9 }, { 84, 16, 170, 9 }, { 86, 21, 171, 9 }, { 87, 26, 172, 9 }, { 88, 31, 173, 8 }, { -43, 31, 104, 33 }, { -35, 38, 95, 33 }, { -27, 45, 86, 32 }, { -19, 52, 77, 32 }, { -28, 52, 50, 22 }, { -31, 49, 42, 20 }, { -34, 47, 34, 19 }, { -36, 44, 26, 18 }, { -39, 42, 18, 16 }, { -35, 45, 13, 18 }, { -29, 51, 13, 17 }, { -23, 57, 13, 17 }, { -16, 62, 12, 16 }, { -10, 68, 12, 16 }, { -4, 74, 12, 15 }, { 3, 79, 11, 15 }, { 9, 85, 11, 14 }, { 15, 91, 10, 14 }, { 21, 96, 10, 13 }, { 9, 62, 193, 13 }, { 10, 66, 190, 12 }, { 11, 70, 186, 12 }, { 12, 74, 182, 11 }, { 14, 78, 178, 11 }, { 15, 82, 174, 11 }, { 16, 86, 170, 10 }, { 17, 90, 166, 10 }, { 17, 90, 166, 10 }, { 21, 90, 167, 10 }, { 26, 90, 168, 9 }, { 30, 90, 169, 9 }, { 34, 91, 170, 9 }, { 39, 91, 171, 9 }, { 43, 91, 172, 9 }, { 47, 91, 173, 8 }, { 21, 19, 294, 29 }, { 32, 29, 294, 28 }, { 44, 40, 294, 28 }, { 52, 47, 295, 20 }, { 59, 53, 295, 19 }, { 66, 60, 295, 19 }, { 73, 66, 295, 19 }, { 80, 72, 295, 18 }, { 87, 78, 295, 18 }, { 94, 85, 295, 18 }, { 36, 32, 269, 16 }, { 41, 37, 268, 15 }, { 47, 42, 267, 15 }, { 52, 47, 266, 14 }, { 58, 52, 266, 14 }, { 63, 57, 265, 13 }, { 69, 62, 264, 13 }, { 74, 67, 263, 12 }, { 80, 72, 262, 12 }, { 85, 77, 261, 11 }, { 91, 82, 261, 10 }, { 96, 39, 123, 13 }, { 96, 39, 129, 13 }, { 96, 39, 135, 12 }, { 96, 39, 141, 12 }, { 96, 39, 147, 12 }, { 96, 39, 154, 12 }, { 96, 39, 160, 12 }, { 96, 39, 166, 12 }, { 96, 39, 172, 12 }, { 96, 39, 178, 12 }, { 96, 39, 184, 12 }, { 96, 39, 190, 12 }, { 96, 39, 196, 12 }, { 96, 39, 202, 12 }, { 96, 39, 208, 12 }, { 96, 39, 214, 12 }, { 96, 39, 220, 12 }, { 96, 39, 227, 12 }, { 96, 39, 233, 12 }, { 96, 39, 239, 12 } };
+
+// Un volume trop haut et trop decoupe pour le plan des obstacles : l'ombre de chaque boule est posee au sol, selon le soleil ou la lune.
+static void Statue(float x, float y) {
+	float cast = sqrtf(castX * castX + castY * castY), ux = cast > .01f ? castX / cast : 1, uy = cast > .01f ? castY / cast : 0, longer = sqrtf(1 + cast * cast);
+	for (const short* b : statue) {
+		float r = b[3], sx = x + b[0] + castX * b[2], sy = y + b[1] + castY * b[2], soft = max(1.2f * cell, 4 + b[2] * .15f), far1 = r * longer + soft;
+		for (int cy = max(0, (int)((sy - far1 - gridY) / cell)); cy <= min(kGrid - 1, (int)((sy + far1 - gridY) / cell)); cy++) for (int cx = max(0, (int)((sx - far1 - gridX) / cell)); cx <= min(kGrid - 1, (int)((sx + far1 - gridX) / cell)); cx++) {
+			float dx = gridX + (cx + .5f) * cell - sx, dy = gridY + (cy + .5f) * cell - sy, along = (dx * ux + dy * uy) / longer, side = dy * ux - dx * uy;
+			float in = (r - sqrtf(along * along + side * side)) / soft + .5f;
+			if (in <= 0) continue;
+			BYTE& v = shade[cy * kGrid + cx]; v = max(v, (BYTE)(min(1.f, in) * 255));
+		}
+		if (b[2] - b[3] < 45) Disc(x + b[0], y + b[1], r * .85f, min(120.f, (float)(b[2] + b[3])));      // ce qui touche le sol arrete aussi les lampes
+	}
+}
+      // un corps vu de dessus : rond
+
 static void Blast(const Light& l) {      // une explosion est faite de sept dessins : une seule lumiere
 	for (Light& b : sparks) if (b.r > 300 && fabsf(b.x - l.x) < 130 && fabsf(b.y - l.y) < 200 && fabsf(b.c[1] - l.c[1]) < .05f) {
 		if (l.k > b.k) { float r = max(l.r, b.r); b = l; b.r = r; }
@@ -333,6 +353,7 @@ static float GlowOf(fo::GameObject* o) {     // .4 : tout le dessin brille ; .33
 	if (type != fo::ObjType::OBJ_TYPE_MISC && type != fo::ObjType::OBJ_TYPE_SCENERY && !Fires(o->artFid)) return 0;
 	const Shape* s = ShapeOf(o);
 	if (s->role == rTorch) return .1f;
+	if (s->statue) return .02f;            // il ne se fait pas d'ombre a lui-meme : son dessin la montre deja
 	return type == fo::ObjType::OBJ_TYPE_CRITTER ? (!s->hot ? 0 : ((o->artFid >> 16) & 0xFF) == 47 ? .33f : .25f) : s->role >= rLaser && s->role < rCamp ? .4f : 0;
 }
 
@@ -406,12 +427,15 @@ static void Survey() {   // tout ce qui entoure l'ecran, vu de dessus
 			if ((o->flags & 8) || s->role == rLamp || s->role == rNeon || s->role == rFloorLamp || s->role == rThin || s->role == rBlock || s->role >= rWallLamp) continue;
 			if (type == fo::ObjType::OBJ_TYPE_WALL && (o->flags & 0x20000000)) continue;   // grillages
 			if (type == fo::ObjType::OBJ_TYPE_WALL) { walls++; rocks += s->rock == 1; vault += s->rock == 2; }
+			if (s->statue) { Statue(x, y / kS); continue; }
 			if (type != fo::ObjType::OBJ_TYPE_WALL && type != fo::ObjType::OBJ_TYPE_CRITTER && !s->tree && !s->front.empty()) {
 				if (y - (top + s->lowest) > 14) continue;      // accroche a un mur : pas d'ombre au sol
 				float high = min(120.f, s->tall / kC);
+				float last = -1e9f;
 				if (high > 3) for (long c = 0; c < s->w; c++) if (s->top[c] >= 0 && s->front[c] >= 0) {
 					float y1 = (top + s->front[c]) / kS, y0 = min(y1 - 3, (top + s->top[c] + s->tall) / kS);   // de l'avant a l'arriere
-					for (float v = y0; v <= y1; v += cell) Put(left + c, v, high, 0);
+					float from = last > -1e8f ? min(y0, last) : y0, to = last > -1e8f ? max(y1, min(last, y1 + 40)) : y1; last = y1;      // un bord en biais saute des cases : sans ce lien, la lumiere passe entre, et l'ombre est striee
+					for (float v = from; v < to + cell; v += cell) Put(left + c, min(v, to), high, 0);
 				}
 				continue;
 			}
@@ -421,7 +445,7 @@ static void Survey() {   // tout ce qui entoure l'ecran, vu de dessus
 					if (z < 0) z = 0;
 					int cx = (int)((left + q.first + castX * z - gridX) / cell), cy = (int)(((y + 3) / kS + castY * z - gridY) / cell);
 					if (cx < 0 || cy < 0 || cx >= kGrid || cy >= kGrid) continue;
-					BYTE& b = shade[cy * kGrid + cx]; b = (BYTE)min(255, b + 100);
+					BYTE& b = shade[cy * kGrid + cx]; b = max(b, (BYTE)min(204, b + 80));
 				}
 				if (y - top > 50) Put(x, y / kS, 60, 0);
 				continue;

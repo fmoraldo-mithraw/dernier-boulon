@@ -33,6 +33,8 @@ Compiler sans SSE2 (`essai.targets`) : sinon sfall plante dès qu'il prépare le
 - La liste des objets repart à zéro à chaque image complète. Quand elle s'accumulait, elle débordait au bazar de la RNC et tout scintillait.
 - Le défilement montre une image à moitié faite : `Hold` et le quart de carte non reconnu gardent la précédente.
 - Pas de halo autour d'une source invisible : on ne verrait qu'un globe qui flotte.
+- **Une ombre striée** vient d'un trou dans le plan des obstacles : le bord en biais d'un meuble sautait des cases, et la lumière passait entre. Chaque colonne est maintenant reliée à la précédente (`Survey`).
+- **Le dinosaure du motel** est trop haut (le plan s'arrête à 127) et trop découpé pour être étiré depuis le sol : il est décrit en boules (`python3 tools/dinosaure.py boules`), posées au sol selon le soleil (`Statue`). Marque `.02` de `GlowOf` : pas d'ombre de lui sur lui. Si on change son volume, refaire la liste.
 - Une personne est un corps rond pour les ombres, jamais la largeur de son dessin (l'arme tendue faisait une plaque).
 - Un comptoir est fait de morceaux de mur : `LowWall` l'éclaire par le dessus.
 - Une torche murale touche sa propre flamme : sans la marque `.1` de `GlowOf`, sa tête devient une boule blanche. La flamme part des braises du dessin (couleurs 229 à 254), pas d'une hauteur devinée. Juger sa force sur un mur clair (Abri 15, temple d'Arroyo) autant que dans une grotte.

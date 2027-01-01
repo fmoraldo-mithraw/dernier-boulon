@@ -29,7 +29,7 @@ Two decode(float2 u : TEXCOORD0) {
 	float2 q[4] = { float2(1, 0), float2(-1, 0), float2(0, 1), float2(0, -1) };
 	[unroll] for (int k = 0; k < 4; k++) { float4 j = Id(u + q[k] / view.zw); v[k] = abs(Num(j) - n) < .5 ? dot(Pal(j.b), float3(.3, .6, .1)) : l; }
 	float2 gr = float2(v[0] - v[1], v[2] - v[3]) * 1.5;
-	if (t.z < 1.5 || t.z > 3.5 || p.z <= 0) m = float3(-gr.x, -gr.y, 1);
+	if (t.z < 1.5 || t.z > 3.5 || (p.z <= 0 && !(t.w > .01 && t.w < .04))) m = float3(-gr.x, -gr.y, 1);
 	else if (t.z > 2.5) {
 		float3 along = t.x < 0 ? float3(.866, -.5, 0) : t.x > 0 ? float3(.5, .866, 0) : float3(1, 0, 0);
 		m = (t.x < 0 ? float3(.5, .866, 0) : t.x > 0 ? float3(-.866, .5, 0) : float3(0, 1, 0)) - along * gr.x + float3(0, 0, gr.y);
@@ -65,8 +65,9 @@ float4 base(float2 u : TEXCOORD0) : COLOR {
 	if (!obj) lit *= max(ao, .4);
 	if (h.g > .5 && p.z < 96) lit *= .7;
 	float nd = dot(n, a.xyz); if (obj) nd = (nd + .4) / 1.4;
-	if (p.z < 60) nd *= 1 - .8 * tex2Dlod(s4, float4((p.xy - box.xy) / box.zw, 0, 0)).b * saturate(1.5 - p.z / 40);   // sous un arbre
-	[branch] if (nd > 0) lit += b.rgb * nd * Trace(p + n * (obj ? 13 : P.w > 3.5 && P.w < 4.5 ? 15 : 7) + float3(0, 0, 1), a.xyz, min(260, (124 - min(p.z, 120)) / max(a.z, .1)), 32, 1, j, s4);
+	bool own = obj && frac(P.w) > .01 && frac(P.w) < .04;      // le dinosaure : pas d'ombre de lui sur lui
+	if (p.z < 60 && !own) nd *= 1 - tex2Dlod(s4, float4((p.xy - box.xy) / box.zw, 0, 0)).b * saturate(1.5 - p.z / 40);   // sous un arbre, dans l'ombre du dinosaure
+	[branch] if (own) lit += b.rgb * max(nd, 0); else if (nd > 0) lit += b.rgb * nd * Trace(p + n * (obj ? 13 : P.w > 3.5 && P.w < 4.5 ? 15 : 7) + float3(0, 0, 1), a.xyz, min(260, (124 - min(p.z, 120)) / max(a.z, .1)), 32, 1, j, s4);
 	float3 r = al * lit; if (i.b * 255 > 228.5 && i.b * 255 < 254.5) r += al * d.w;
 	float g = frac(P.w); float3 q = Pal(i.b);          // un tir : le dessin eclaire au lieu d'etre eclaire
 	if (g > .2 && g < .5) r = max(r, al * (g > .36 ? 3.5 : 2) * (g > .3 ? smoothstep(.3, .6, max(q.r, max(q.g, q.b))) : smoothstep(.7, .85, min(q.r, q.g + .15))));
@@ -84,7 +85,7 @@ float4 lamp(float2 u : TEXCOORD0) : COLOR {
 		float di = sqrt(d2); v /= di; float k = dot(n, v); k = obj ? (k + .45) / 1.45 : (k + .08) / 1.08;
 		float f = 1 - d2 / (R * R); f = f * f / (1 + d2 / 2600); if (b.w > .5) f *= smoothstep(-.12, .5, v.z) * 1.5;
 		if (obj && frac(P.w) > .05 && frac(P.w) < .3) k *= .3;      // une torche, un tireur : leur propre feu les touche, et leur dessin en montre deja le reflet
-		if (k > 0) { float3 o = p + n * (obj ? 13 : P.w > 3.5 && P.w < 4.5 ? 15 : 7) + float3(0, 0, 1), e = a.xyz - o; float m = length(e); r += pow(abs(Pal(i.b)), 2.2) * b.rgb * f * k * Trace(o, e / m, m * .93, 18, 0, j, s4); }
+		if (k > 0) { float3 o = p + n * (obj ? 13 : P.w > 3.5 && P.w < 4.5 ? 15 : 7) + float3(0, 0, 1), e = a.xyz - o; float m = length(e); r += pow(abs(Pal(i.b)), 2.2) * b.rgb * f * k * (obj && frac(P.w) > .01 && frac(P.w) < .04 ? 1 : Trace(o, e / m, m * .93, 18, 0, j, s4)); }
 	}
 	return float4(r, 0);
 }

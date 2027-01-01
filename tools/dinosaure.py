@@ -80,11 +80,11 @@ def dinosaur(pal,scale=35.,yaw=-38.,sup=2):
     run=sk&(noise(x,y,z*.12,.17,5)>.80)&(z<8.4); body[run]=body[run]*.66+np.array([74,48,28])*.34; grime=np.clip(1-(z/2.6),0,1)*.5*n3; body=body*(1-grime[:,None])+np.array([112,88,60])*grime[:,None]
     dif=np.clip(g@light,0,1)*sh; sky=.5+.5*g[:,2]; l=(.24+.17*sky)*(.42+.58*ao)+.72*dif; col=body*l[:,None]*.96+(n2[:,None]-.5)*16
     big=np.zeros((H*n*W*n,3)); al=np.zeros(H*n*W*n); big[h]=col; al[h]=1; big=big.reshape(H,n,W,n,3).sum((1,3)); al=al.reshape(H,n,W,n).sum((1,3)); on=al>=n*n/2; rgb=big/np.maximum(al,1)[...,None]
-    # son ombre au sol, tramee comme celle des personnages
-    gx,gy=np.meshgrid(np.arange(W)+.5-ax,np.arange(H)+.5-ay); s0=gx/scale; s1=-gy/scale/np.sin(el); f=np.stack([s0.ravel(),s1.ravel(),np.zeros(W*H)],1)@M.T; dark=np.zeros(W*H)
-    q=np.full(W*H,.05); best=np.full(W*H,9.)
-    for k in range(18): v=parts(f+q[:,None]*light).min(0); best=np.minimum(best,v/q*7); q+=np.clip(v,.10,.8)
-    low=np.linalg.norm(f-np.array([-.6,0,0]),axis=1); dark=((best<.35)&(low<3.6+.5*np.sin(f[:,0]*2.))).reshape(H,W); near_=(parts(f).min(0)<.28).reshape(H,W); checker=(np.add.outer(np.arange(H),np.arange(W))%2==0); shade=~on&((dark&checker)|near_&(noise(gx,gy,gx*0,2.)>.35)); rgb[shade]=[17,14,12]; on|=shade
+    # au sol, seulement ce qu'il touche et ce qu'il couvre, sans direction (Fabien : « l'ombre du dino n'est pas terrible ») : l'ombre portee est celle de l'eclairage HD-2D, qui la tourne selon l'heure (Statue, dans HD2DLight.inl)
+    gx,gy=np.meshgrid(np.arange(W)+.5-ax,np.arange(H)+.5-ay); s0=gx/scale; s1=-gy/scale/np.sin(el); f=np.stack([s0.ravel(),s1.ravel(),np.zeros(W*H)],1)@M.T
+    near_=(parts(f).min(0)<.13).reshape(H,W); over=np.full(W*H,9.)
+    for z in np.arange(.15,2.6,.15): over=np.minimum(over,parts(f+np.array([0,0,z])).min(0)+z*.10)
+    checker=(np.add.outer(np.arange(H),np.arange(W))%2==0); shade=~on&(near_|((over<.18).reshape(H,W)&checker)); rgb[shade]=[17,14,12]; on|=shade
     return quant(rgb,on,pal),ax,ay
 
 # ---- la piscine : dix-huit cases sur dix. Une case selon x va de 24 a droite et 6 en haut, une case selon y de 16 a droite et 12 en bas.
@@ -179,7 +179,19 @@ def wire(pal):
     ly=26-(x-12)*.25+1.2*np.sin((x-12)/60*np.pi); m=(np.abs(y-ly)<.55)&(x>12)&(x<72)&((x.astype(int)%7)!=3); out[m]=np.where((x[m].astype(int)%19<4)[:,None],[196,190,170],[104,98,86]); on|=m
     return quant(out,on,pal),42,24
 
+# ---- le meme, en boules, pour son ombre en HD-2D : x a droite, y vers le bas de l'ecran, z en haut, rayon ; en pixels du sol, depuis le pied
+def balls(scale=35.,yaw=-38.):
+    c,s=np.cos(np.radians(yaw)),np.sin(np.radians(yaw)); B=[]
+    def bar(a,b,ra,rb):
+        a,b=np.array(a,float),np.array(b,float); n=max(1,int(np.ceil(np.linalg.norm(b-a)/(.55*(ra+rb)/2))))
+        for i in range(n+1): B.append((*(a+(b-a)*i/n),ra+(rb-ra)*i/n))
+    bar((-.35,0,3.1),(.55,0,5.9),1.75,1.22); bar((.55,0,6.),(.85,0,7.9),1.05,.78); bar((-.9,0,2.9),(-2.9,0,1.35),1.35,.85); bar((-2.9,0,1.35),(-4.6,.5,.55),.85,.45); bar((-4.6,.5,.55),(-6.1,1.3,.38),.45,.12)
+    for k in (1,-1): bar((-.5,k*1.35,3.1),(.35,k*1.35,2.3),.95,.9); bar((.15,k*1.5,1.5),(-.25,k*1.5,.55),.62,.46); bar((-.1,k*1.5,.4),(1.95,k*1.5,.3),.5,.38); bar((1.15,k*1.05,5.75),(1.75,k*1.45,4.95),.36,.28); bar((1.75,k*1.45,4.95),(2.45,k*.95,5.15),.28,.24)
+    bar((.75,0,8.75),(1.6,0,8.75),.82,.8); bar((1.9,0,8.78),(3.4,0,8.78),.56,.5); bar((1.3,0,8.),(3.3,0,7.75),.45,.3); bar((2.75,.92,3.66),(2.75,.92,7.1),.36,.33)
+    return [(round((c*x-s*y)*scale),round(-(s*x+c*y)*scale*.5/.4330127),round(z*scale*.8660254/.9013878),max(3,round(r*scale))) for x,y,z,r in B]
+
 if __name__=='__main__':
+    if sys.argv[1:]==['boules']: q=balls(); print(len(q),'{ '+', '.join('{ %d, %d, %d, %d }'%v for v in q)+' }'); sys.exit()
     pal=palette(sys.argv[1]); only=sys.argv[2:]
     for name,make in (('dinosaure',dinosaur),('piscine',pool),('enseigne',sign),('etendard',tug),('fil',wire)):
         if only and name not in only: continue
