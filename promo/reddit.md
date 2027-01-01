@@ -6,7 +6,7 @@ Image à joindre : `affiche_en.png` (ou `affiche_fr.png` pour un forum français
 
 **Title**
 
-Last Bolt: a free Fallout 2 mod with a new valley, 83 quests, and Junktown eighty years later (alpha 4)
+Last Bolt: a free Fallout 2 mod with 83 new quests
 
 **Body**
 
@@ -52,7 +52,7 @@ Unofficial fan mod, not affiliated with Bethesda or the BBC.
 
 **Titre**
 
-Dernier Boulon : un mod gratuit pour Fallout 2, avec une nouvelle vallée, 83 quêtes et Dépôtville quatre-vingts ans après (alpha 4)
+Dernier Boulon : un mod gratuit pour Fallout 2, avec 83 nouvelles quêtes
 
 **Texte**
 
