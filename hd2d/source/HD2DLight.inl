@@ -247,9 +247,21 @@ static void Blast(const Light& l) {      // une explosion est faite de sept dess
 	sparks.push_back(l);
 }
 
+// Une arme a energie n'a pas un eclair de poudre : il prend la couleur de son tir.
+static const float* FlashColor(fo::GameObject* o) {
+	static const float powder[3] = { 1, .72f, .38f }, laser[3] = { 1, .14f, .09f }, plasma[3] = { .32f, 1, .2f }, volt[3] = { .7f, .5f, 1 };
+	fo::GameObject* gun = o == (fo::GameObject*)fo::var::getInt(FO_VAR_obj_dude) && !fo::var::getInt(FO_VAR_itemCurrentItem) ? fo::func::inven_left_hand(o) : fo::func::inven_right_hand(o);
+	fo::Proto* p = nullptr;
+	if (!gun || fo::func::proto_ptr(gun->protoId, &p) == -1 || !p || p->item.type != fo::ItemType::item_type_weapon) return powder;
+	long kind = p->item.weapon.damageType;
+	return kind == fo::DamageType::DMG_laser ? laser : kind == fo::DamageType::DMG_plasma ? plasma : kind == fo::DamageType::DMG_electrical ? volt : powder;
+}
+
 static void Sparks() {
 	static const float dir[6][2] = { { 16, -12 }, { 32, 0 }, { 16, 12 }, { -16, 12 }, { -32, 0 }, { -16, -12 } };   // a l'ecran
 	sparks.clear(); sparkKinds = 0; sparkWay = -1;
+	static Light ember; static DWORD emberAt = 0; static long emberMap = -1;
+	DWORD now = GetTickCount(); long map = fo::var::getInt(FO_VAR_map_number) * 4 + fo::var::getInt(FO_VAR_map_elevation);
 	long ox, oy, elev = fo::var::getInt(FO_VAR_map_elevation);
 	Origin(ox, oy);
 	fo::ObjectTable** table = (fo::ObjectTable**)FO_VAR_objectTable;
@@ -279,8 +291,8 @@ static void Sparks() {
 			const Gun* gun = anim == 47 || !aimed ? nullptr : GunOf(o->artFid);
 			if (gun && gun->ok) {
 				static const float way[6][2] = { { .5f, -.866f }, { 1, 0 }, { .5f, .866f }, { -.5f, .866f }, { -1, 0 }, { -.5f, -.866f } };      // au sol
-				const float* u = way[o->rotation % 6]; float far2 = gun->reach + 3;
-				sparks.push_back({ left - s->footX + far2 * u[0] - gun->side * u[1], (top - s->footY) / kS + far2 * u[1] + gun->side * u[0], min(95.f, max(14.f, gun->z)), 330, { 1, .72f, .38f }, 24 * k, 0 });
+				const float *u = way[o->rotation % 6], *c = FlashColor(o); float far2 = gun->reach + 3;
+				sparks.push_back({ left - s->footX + far2 * u[0] - gun->side * u[1], (top - s->footY) / kS + far2 * u[1] + gun->side * u[0], min(95.f, max(14.f, gun->z)), 330, { c[0], c[1], c[2] }, 24 * k, 0 });
 				continue;
 			}
 			const float* v = dir[o->rotation % 6];
@@ -300,11 +312,14 @@ static void Sparks() {
 		}
 		sparkKinds |= s->role == rLaser ? 1 << 3 : s->role == rPlasma ? 1 << 4 : 1 << 5;
 		static const Light look[5] = {
-			{ 0, 0, 0, 280, { 1, .1f, .07f }, 7, 0 }, { 0, 0, 0, 300, { .32f, 1, .2f }, 7, 0 }, { 0, 0, 0, 340, { 1, .62f, .3f }, 9, 0 },
-			{ 0, 0, 0, 280, { .75f, .5f, 1 }, 7, 0 }, { 0, 0, 0, 340, { 1, .5f, .18f }, 9, 0 } };
+			{ 0, 0, 0, 440, { 1, .14f, .09f }, 26, 0 }, { 0, 0, 0, 440, { .32f, 1, .2f }, 20, 0 }, { 0, 0, 0, 340, { 1, .62f, .3f }, 9, 0 },
+			{ 0, 0, 0, 380, { .75f, .5f, 1 }, 16, 0 }, { 0, 0, 0, 340, { 1, .5f, .18f }, 9, 0 } };
 		Light l = look[s->role - rLaser]; l.x = cx; l.y = y / kS + 3; l.z = cz;
 		sparks.push_back(l);
+		if (s->role == rLaser || s->role == rPlasma || s->role == rVolt) { ember = l; emberAt = now; emberMap = map; }
 	}
+	float fade = 1 - (now - emberAt) / 300.f;          // l'impact d'un tir a energie s'eteint doucement
+	if (emberAt && emberAt != now && fade > 0 && emberMap == map) { sparks.push_back(ember); sparks.back().k *= fade * fade; }
 }
 
 static bool LowWall(fo::GameObject* o, const Lean& a) {      // un comptoir, un muret : on en voit surtout le dessus
@@ -717,7 +732,7 @@ static bool Draw(IDirect3DDevice9* d, IDirect3DSurface9* screen, IDirect3DTextur
 		used++;
 		RECT rz = { r.left * zoom, r.top * zoom, r.right * zoom, r.bottom * zoom };
 		d->SetScissorRect(&rz);
-		Const(d, 3, l.x, l.y, l.z, l.r); Const(d, 4, l.c[0] * f, l.c[1] * f, l.c[2] * f, l.down); Const(d, 5, l.down > .2f && l.down < .5f ? 0 : e.haze * (l.down > .5f ? .16f : l.c[1] < .2f ? .05f : inside ? .12f : .22f), inside ? 1.f : 0.f);
+		Const(d, 3, l.x, l.y, l.z, l.r); Const(d, 4, l.c[0] * f, l.c[1] * f, l.c[2] * f, l.down); Const(d, 5, l.down > .2f && l.down < .5f ? 0 : e.haze * (shot ? .22f : l.down > .5f ? .16f : l.c[1] < .2f ? .05f : inside ? .12f : .22f), inside ? 1.f : 0.f);
 		Quad(d, psLamp, mapW * zoom, mapH * zoom);
 	};
 	for (const Light& l : sparks) shine(l, true);

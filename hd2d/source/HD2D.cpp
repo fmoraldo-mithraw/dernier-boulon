@@ -492,13 +492,14 @@ bool HD2D::Apply(IDirect3DDevice9* dev, IDirect3DSurface9* screen, IDirect3DText
 	if (slot > 0 && fight && drawn && loaded) {      // essai : une photo par sorte de tir, puis on s'arrete quand le combat est fini
 		if (sparks.size()) litFrames++;
 		for (const Light& l : sparks) if (l.r > 540) sparkKinds |= 1 << 12;      // une explosion a son maximum
+		if (sparkKinds & 0x18) { static int n[2] = { 0, 0 }, seen2[2] = { 0, 0 }; int p = sparkKinds & 8 ? 0 : 1; if (seen2[p]++ % 4 == 0 && n[p] < 8) { size_t k2 = photo; photo = 700 + p * 10 + n[p]++; Photo(dev, screen, w * scale, h * scale); photo = k2; } if (slide == 2 && n[0] >= 8 && n[1] >= 8) TerminateProcess(GetCurrentProcess(), 0); }      // un laser (700) ou un plasma (710) en vol
 		if (active && (sparkKinds & ~seen)) {
 			size_t keep = photo; photo = 100 + litFrames; Photo(dev, screen, w * scale, h * scale); photo = keep;
 			dlog_f("\nHD2D: tir photographie %d, sortes %x, %d lumieres", DL_MAIN, 100 + litFrames, sparkKinds, (int)sparks.size());
 			seen |= sparkKinds;
 		}
 		static DWORD slid = 0; static int step = 0;
-		if (slide && foughtAt && !overAt && lastLoop && slid != lastLoop && GetTickCount() - lastLoop > 500) {
+		if (slide == 1 && foughtAt && !overAt && lastLoop && slid != lastLoop && GetTickCount() - lastLoop > 500) {
 			slid = lastLoop; step++;
 			long pas = step & 1 ? 1 : -1;
 			__asm { mov edx, 0
