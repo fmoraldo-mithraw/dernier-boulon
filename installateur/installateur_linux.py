@@ -4,7 +4,7 @@ paquet_linux.sh en fait un seul fichier executable (un petit script sh, puis cet
 Il ne supprime rien : l'ancienne version du mod part dans « _anciens_mods », et chaque fichier de reglages modifie y laisse une copie.
 Fenetres : zenity ou kdialog s'il y en a un, sinon le terminal."""
 import sys,os,re,io,time,zlib,shutil,struct,hashlib,zipfile,threading,subprocess,urllib.request,locale
-VERSION='alpha 3'; MOD='dernier_boulon'; ANCIENS='_anciens_mods'; STEAM='38410'
+VERSION='alpha 4'; MOD='dernier_boulon'; ANCIENS='_anciens_mods'; STEAM='38410'
 RPU='rpu_v2.4.34.zip'; RPU_SHA='b8f8a9c900a553c4e781e74bcf805f5663bc37b3633ebfbebfc928b70470285e'; RPU_MO=867
 TRAD='rpu_v2.4.34_translations.zip'; TRAD_SHA='cc9ca1e12e477cbf4cd0156097d4b9185f370033e5ac8ce9c4ef16f741b45644'; TRAD_MO=141
 SITE='https://github.com/BGforgeNet/Fallout2_Restoration_Project/releases/download/v2.4.34/'
