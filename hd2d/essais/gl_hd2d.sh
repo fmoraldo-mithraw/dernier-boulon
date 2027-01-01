@@ -8,6 +8,7 @@ procedure start;
 variable step := 0;
 variable tour := 0;
 variable foes;
+variable beast; variable home;
 procedure arm(variable who, variable pid) begin
    variable w;
    w := create_object_sid(pid, 0, 0, -1);
@@ -19,12 +20,12 @@ procedure arm(variable who, variable pid) begin
 end
 procedure foe(variable pid, variable dx, variable dy) begin
    variable o;
-   o := create_object_sid(16777216 + 187, 0, 0, -1);
-   critter_attempt_placement(o, tile_num(dude_obj) + dy * 200 - dx, 0);
+   if (INI("Ennemi") > 0) then o := create_object_sid(INI("Ennemi"), 0, 0, -1); else o := create_object_sid(16777216 + 187, 0, 0, -1);
+   critter_attempt_placement(o, tile_num(dude_obj) + (dy - INI("Pres")) * 200 - dx, INI("Etage"));
    metarule3(107, o, 10, 0);
    critter_add_trait(o, 1, 6, 90);
    if (INI("Sage") == 0) then critter_add_trait(o, 1, 5, INI("Esprit"));
-   call arm(o, pid);
+   if (INI("Ennemi") <= 0) then call arm(o, pid); else if (INI("EnnemiArme") > 0) then call arm(o, INI("EnnemiArme"));
    return o;
 end
 procedure start begin
@@ -59,6 +60,26 @@ procedure start begin
          end
          call arm(dude_obj, INI("Combat"));
       end
+   end
+   /* une bete ou un tireur qui refait le meme geste : Bete (prototype), BeteArme, Geste (1 marcher, 2 courir, sinon le numero de l'animation) */
+   if ((step == 12) and (INI("Bete") > 0)) then begin
+      if (INI("Bete") == 1) then beast := dude_obj;
+      else begin
+         beast := create_object_sid(INI("Bete"), 0, 0, -1);
+         critter_attempt_placement(beast, tile_num(dude_obj) + INI("Ecart"), INI("Etage"));
+      end
+      home := tile_num(beast);
+      set_ini_setting("hd2d.ini|Essai|TraceBete", "" + obj_name(beast) + " case " + home + " etage " + elevation(beast) + " joueur " + tile_num(dude_obj) + " etage " + elevation(dude_obj));
+      if (INI("BeteArme") > 0) then call arm(beast, INI("BeteArme"));
+   end
+   if ((step > 20) and (step % 20 == 1) and (INI("Seul") > 0)) then begin      /* cacher tout le monde, sauf celui qu'on regarde */
+      foreach (o in list_as_array(0)) if ((o != beast) and (elevation(o) == elevation(dude_obj))) then set_obj_visibility(o, 1);
+   end
+   if ((step > 30) and (step % 40 == 0) and (INI("Bete") > 0)) then begin
+      h := INI("Geste");
+      if (h > 2) then begin anim(beast, 1000, (step / 40) % 6); reg_anim_func(2, beast); reg_anim_func(1, 1); reg_anim_animate(beast, h, -1); reg_anim_func(3, 0); end
+      else if (tile_num(beast) == home) then animate_move_obj_to_tile(beast, home + 6, h - 1);
+      else animate_move_obj_to_tile(beast, home, h - 1);
    end
    if ((step == 60) and (INI("Combat") > 0)) then begin
       foes := temp_array(5, 0); fix_array(foes);

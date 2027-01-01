@@ -163,6 +163,9 @@ static void __stdcall RecRoof(long fid, long sx, long sy, fo::BoundRect* rect) {
 	fo::func::art_ptr_unlock(lock);
 }
 
+static bool aimed = true;                // essai : 0 pour l'ancienne place de l'eclair
+static DWORD lastLoop = 0; static int slide = 0;      // essai : pousser la vue pendant les animations, comme la souris au bord de l'ecran
+static bool darkFrame = false; static int darkN = 0;   // essai : une image ou la carte perd sa lumiere
 static long seenX = LONG_MIN, seenY = 0;   // la vue de la derniere image complete
 
 static void __fastcall BeforeFloor(fo::BoundRect* rect) {
@@ -194,14 +197,23 @@ static void AfterMove() {
 static long reading = 0, loading = 0;
 static bool keep = true;               // essai : 0 pour revoir le scintillement
 static int held = 0;
+static bool catchUp = true;              // essai : 0 pour retrouver l'ancien rendu, qui perdait la lumiere en combat
 bool HD2D::Hold() {
 	static DWORD since = 0;
+	static bool busy = false;
+	if (busy) return true;                 // l'image que notre propre rattrapage envoie a l'ecran
 	if (!active || !drawn || loading || !keep) { since = 0; return false; }
 	fo::Window* w = MapWindow();
 	if (!w || (w->flags & 8)) { since = 0; return false; }        // carte cachee
 	long x, y;
 	Origin(x, y);
 	if (x == seenX && y == seenY) { since = 0; return false; }
+	if (catchUp && !reading) {             // en combat, le jeu recentre la vue puis anime sans repasser par EachLoop : tout redessiner ici, sinon seul
+		busy = true;                       // le rectangle du personnage anime est reconnu et le reste de l'ecran perd sa lumiere
+		AfterMove();
+		busy = false; since = 0;
+		return false;
+	}
 	DWORD now = GetTickCount();
 	if (!since) since = now;
 	if (now - since > 150) return false;       // jamais longtemps : un menu ou un film peut etre par-dessus
@@ -473,6 +485,8 @@ bool HD2D::Apply(IDirect3DDevice9* dev, IDirect3DSurface9* screen, IDirect3DText
 		LARGE_INTEGER a, b, f; if (slot > 0) { Wait(dev); QueryPerformanceCounter(&a); }
 		if (!Draw(dev, screen, index, pal, w, h)) { held++; return false; }
 		drawCount++;
+		if (slot > 0 && start && sparkWay >= 0) { static long done = 0; if (!(done & (1 << sparkWay))) { done |= 1 << sparkWay; size_t k2 = photo; photo = 300 + sparkWay; Photo(dev, screen, w * scale, h * scale); photo = k2; } }
+		if (slot > 0 && darkFrame) { static int n = 0; if (n < 10) { size_t k2 = photo; photo = 500 + n++; Photo(dev, screen, w * scale, h * scale); photo = k2; } }
 		if (slot > 0) { Wait(dev); QueryPerformanceCounter(&b); QueryPerformanceFrequency(&f); if (drawCount > 60) { spent += (b.QuadPart - a.QuadPart) * 1000. / f.QuadPart; spentN++; } }
 	}
 	if (slot > 0 && fight && drawn && loaded) {      // essai : une photo par sorte de tir, puis on s'arrete quand le combat est fini
@@ -482,6 +496,16 @@ bool HD2D::Apply(IDirect3DDevice9* dev, IDirect3DSurface9* screen, IDirect3DText
 			size_t keep = photo; photo = 100 + litFrames; Photo(dev, screen, w * scale, h * scale); photo = keep;
 			dlog_f("\nHD2D: tir photographie %d, sortes %x, %d lumieres", DL_MAIN, 100 + litFrames, sparkKinds, (int)sparks.size());
 			seen |= sparkKinds;
+		}
+		static DWORD slid = 0; static int step = 0;
+		if (slide && foughtAt && !overAt && lastLoop && slid != lastLoop && GetTickCount() - lastLoop > 500) {
+			slid = lastLoop; step++;
+			long pas = step & 1 ? 1 : -1;
+			__asm { mov edx, 0
+				mov eax, pas
+				call fo::funcoffs::map_scroll_
+			}
+			dlog_f("\nHD2D: vue poussee pendant une animation", DL_MAIN);
 		}
 		if (overAt && GetTickCount() - overAt > 2500) { photo = 0; Photo(dev, screen, w * scale, h * scale); TerminateProcess(GetCurrentProcess(), 0); }
 	}
@@ -494,6 +518,7 @@ bool HD2D::Apply(IDirect3DDevice9* dev, IDirect3DSurface9* screen, IDirect3DText
 			dlog_f("\nHD2D: photo %d, %d objets, carte %dx%d ; appels %d, retenus %d, dessins %d, visibles %d, drapeaux %x", DL_MAIN, (int)photo, (int)slots.size(), mapW, mapH, nCall, nPass, nArt, nClip, lastFlags);
 			{ char p[300]; sprintf_s(p, "%splan%d.raw", folder, (int)photo); FILE* f = nullptr; if (!fopen_s(&f, p, "wb")) { float q[5] = { gridX, gridY, cell, castX, castY }; fwrite(q, 4, 5, f); fwrite(grid.data(), 2, grid.size(), f); fwrite(shade.data(), 1, shade.size(), f); long c[4] = { mapW, mapH, (long)lights.size(), under }; fwrite(c, 4, 4, f); fclose(f); } }
 			dlog_f("\nHD2D: %d microsecondes par image, agrandissement %d", DL_MAIN, spentN ? (int)(spent * 1000 / spentN) : 0, zoom);
+			dlog_f("\nHD2D: %d images sans lumiere", DL_MAIN, darkN);
 			dlog_f("\nHD2D: %d pixels effaces sur dix mille", DL_MAIN, nAll ? (int)(nGone * 10000 / nAll) : 0);
 			dlog_f("\nHD2D: images retenues %d ; part eclairee au plus bas %d pour cent, %d images sous les neuf dixiemes", DL_MAIN, held, least, poor);
 			dlog_f("\nHD2D: cadre du dialogue %d,%d ; mur %s, sous terre %d ; %d lampes, lumiere du jeu %d, %d images dessinees", DL_MAIN, talkX, talkY, wallName, under, (int)lights.size(), fo::var::getInt(FO_VAR_ambient_light), drawCount);
@@ -561,7 +586,7 @@ static void Fight() {
 	static DWORD last = 0; static long lastPoints = -1; static bool mine = false;
 	DWORD now = GetTickCount(); long state = fo::var::getInt(FO_VAR_combat_state);
 	fo::GameObject* d = (fo::GameObject*)fo::var::getInt(FO_VAR_obj_dude);
-	if (state & 1) { if (!foughtAt) { foughtAt = now; dlog("\nHD2D: combat commence", DL_MAIN); } overAt = 0; } else if (foughtAt && !overAt) { overAt = now; dlog_f("\nHD2D: combat fini, %d tours du joueur, %d coups, %d images avec un tir, sortes %x", DL_MAIN, turns, shotsFired, litFrames, seen); }
+	if (state & 1) { if (!foughtAt) { foughtAt = now; dlog("\nHD2D: combat commence", DL_MAIN); } overAt = 0; } else if (foughtAt && !overAt) { overAt = now; dlog_f("\nHD2D: combat fini, %d tours du joueur, %d coups, %d images avec un tir, sortes %x, %d images sans lumiere", DL_MAIN, turns, shotsFired, litFrames, seen, darkN); }
 	if (!(state & 1) || now - last < 150 || now < wait) return;
 	last = now;
 	if ((fo::GameObject*)fo::var::getInt(FO_VAR_combat_turn_obj) != d) { mine = false; return; }
@@ -624,6 +649,7 @@ static void Fight() {
 }
 
 static void EachLoop() {
+	lastLoop = GetTickCount();
 	if (slot > 0) { static DWORD was = 0; DWORD t = GetTickCount(); if (was && start && t - was > 400) dlog_f("\nHD2D: attente de %d ms", DL_MAIN, t - was); was = t; }
 	if (fight && loaded && drawn) Fight();
 	AfterMove();
@@ -734,6 +760,7 @@ void HD2D::init() {
 	keep = GetPrivateProfileIntA("Essai", "Retenir", 1, ini) != 0;
 	sharp = GetPrivateProfileIntA("HD2D", "Fin", 1, ini) != 0;
 	film = GetPrivateProfileIntA("Essai", "Film", 0, ini) != 0;
+	catchUp = GetPrivateProfileIntA("Essai", "Rattraper", 1, ini) != 0; aimed = GetPrivateProfileIntA("Essai", "Canon", 1, ini) != 0; slide = GetPrivateProfileIntA("Essai", "Glisse", 0, ini);
 	early = GetPrivateProfileIntA("Essai", "Tot", 0, ini) != 0;       // dessiner des le menu, comme dans une vraie partie
 	char list[256];
 	GetPrivateProfileStringA("Essai", "Suite", "", list, 256, ini);

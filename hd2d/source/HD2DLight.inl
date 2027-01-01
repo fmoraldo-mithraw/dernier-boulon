@@ -15,7 +15,7 @@ static const float kS = .4330127f, kC = .9013878f;
 static const int kGrid = 512;
 
 enum Role : long { rNone, rLamp, rFloorLamp, rNeon, rThin, rBlock, rWallLamp, rRedLight, rLaser, rPlasma, rRocket, rVolt, rJet, rBlast, rGreenBlast, rCamp, rBrazier, rBarrel, rTorch };   // a partir de rCamp : un feu
-struct Shape { long w, h, role; int rock; std::vector<short> top; Lean lean; bool tree; float tall; long lowest; std::vector<float> front; std::vector<std::pair<short, short>> leaves; long hot, hotX, hotY; };   // front : le bord avant au sol ; tall : hauteur du meuble, en pixels   // top : premier pixel plein de chaque colonne
+struct Shape { long w, h, role; int rock; std::vector<short> top; Lean lean; bool tree; float tall; long lowest; std::vector<float> front; std::vector<std::pair<short, short>> leaves; long hot, hotX, hotY, footX, footY; };   // front : le bord avant au sol ; tall : hauteur du meuble, en pixels   // top : premier pixel plein de chaque colonne
 static std::unordered_map<unsigned long long, Shape> shapes;
 
 static int lastRock = 0;           // le dernier dessin lu : 1 paroi de grotte, 2 mur d'abri ou de bunker
@@ -79,6 +79,56 @@ static bool Fires(long fid) {         // une personne qui tire, qui brule ou qui
 	return (a >= 45 && a <= 47) || a == 33 || a == 27 || a == 29;
 }
 
+// Le bout du canon. De biais, le pixel brillant le plus en avant est un genou ou une epaule que l'eclair allume : on le mesure sur les deux
+// profils (directions 1 et 4), ou il est le plus avance du dessin, et on en tire sa portee, son ecart du corps et sa hauteur, au sol.
+struct Gun { bool ok; float reach, side, z; std::vector<long> flash; };      // flash : pixels d'eclair de chaque image
+static std::unordered_map<DWORD, Gun> guns;
+
+static void Corner(fo::FrmFile* frm, long k, long rot, long& x, long& y) {      // le coin du dessin, compte depuis le pied au debut du geste
+	x = frm->xOffsets[rot]; y = frm->yOffsets[rot];
+	for (long i = 0; i <= k; i++) { const fo::FrmFrameData* f = frm->GetFrameData(rot, i); x += f->x; y += f->y; }
+	x -= fo::func::art_frame_width(frm, k, rot) / 2; y -= fo::func::art_frame_length(frm, k, rot);
+}
+
+static const Gun* GunOf(long fid) {
+	DWORD key = fid & 0x0FFFFFFF;
+	auto it = guns.find(key);
+	if (it != guns.end()) return &it->second;
+	Gun& g = guns[key];
+	g.ok = false; g.reach = g.side = g.z = 0;
+	float tx[2] = { -999, -999 }, ty[2] = { 0, 0 }; bool edge[2] = { false, false };
+	for (int p = 0; p < 2; p++) {
+		long rot = p ? 4 : 1, sign = p ? -1 : 1;
+		DWORD lock;
+		fo::FrmFile* frm = fo::func::art_ptr_lock((fid & 0x70000000) ? (long)(key | ((rot + 1) << 28)) : fid, &lock);      // un fichier par direction, ou un pour toutes
+		if (!frm) continue;
+		std::vector<long> n(frm->numFrames, 0); long best = 0, least = LONG_MAX;
+		for (long k = 0; k < frm->numFrames; k++) {
+			long w = fo::func::art_frame_width(frm, k, rot), h = fo::func::art_frame_length(frm, k, rot); const BYTE* q = fo::func::art_frame_data(frm, k, rot);
+			if (q) for (long i = 0; i < w * h; i++) n[k] += Hot(q[i]);
+			if (n[k] > n[best]) best = k;
+			least = min(least, n[k]);
+		}
+		if ((long)g.flash.size() < frm->numFrames) g.flash.resize(frm->numFrames, 0);
+		for (long k = 0; k < frm->numFrames; k++) g.flash[k] = max(g.flash[k], n[k] - least < 8 ? 0 : n[k] - least);
+		const BYTE* q = fo::func::art_frame_data(frm, best, rot);
+		if (q && n[best] - least >= 8) {
+			long w = fo::func::art_frame_width(frm, best, rot), h = fo::func::art_frame_length(frm, best, rot), x, y;
+			Corner(frm, best, rot, x, y);
+			for (long r = 0; r < h; r++) for (long c = 0; c < w; c++) if (Hot(q[r * w + c]) && y + r < -.3f * h && (x + c) * sign > tx[p]) { tx[p] = (float)(x + c) * sign; ty[p] = (float)(y + r); edge[p] = (p ? w - 1 - c : c) > w * 3 / 4; }
+		}
+		fo::func::art_ptr_unlock(lock);
+	}
+	bool sure = edge[0] || edge[1], a = sure ? edge[0] : tx[0] >= 12, b = sure ? edge[1] : tx[1] >= 12;      // au bord avant du dessin, c'est bien le canon ; sinon, peut-etre le corps
+	if (a && b && fabsf(tx[0] - tx[1]) > max(8.f, .4f * max(tx[0], tx[1]))) { if (tx[0] > tx[1]) b = false; else a = false; }
+	if (!a && !b) return &g;
+	g.ok = true;
+	g.side = a && b ? min(20.f, max(-20.f, (ty[0] - ty[1]) / 2 / kS)) : 12.f;
+	g.reach = a && b ? (tx[0] + tx[1]) / 2 : a ? tx[0] : tx[1];
+	g.z = (a && b ? -(ty[0] + ty[1]) / 2 : a ? g.side * kS - ty[0] : -g.side * kS - ty[1]) / kC;
+	return &g;
+}
+
 static const Shape* ShapeOf(fo::GameObject* o) {
 	unsigned long long key = ((unsigned long long)(DWORD)o->artFid << 16) | (o->rotation << 12) | (o->frm & 0xFFF);
 	auto it = shapes.find(key);
@@ -130,6 +180,11 @@ static const Shape* ShapeOf(fo::GameObject* o) {
 			s.hot = s.hot - least < 8 ? 0 : s.hot - least;
 		}
 	}
+	if (shoots && ((o->artFid >> 16) & 0xFF) <= 46 && ((o->artFid >> 16) & 0xFF) >= 45) {      // l'eclair dure autant dans toutes les directions, meme cache par le corps
+		const Gun* g = GunOf(o->artFid);
+		Corner(frm, o->frm, o->rotation, s.footX, s.footY);
+		if (g->ok) s.hot = o->frm < (long)g->flash.size() ? g->flash[o->frm] : 0;
+	}
 	if (px && s.tree) for (long r = 0; r < s.h; r += 2) for (long c = 0; c < s.w; c += 2) if (px[r * s.w + c]) s.leaves.push_back({ (short)c, (short)r });   // la silhouette, pour son ombre
 	if (px && s.w > 0) {
 		// Le bas du dessin est le bord avant du meuble : on le tend entre les pieds. Sur les cotes il n'y a pas de profondeur, on y lit la hauteur.
@@ -156,6 +211,7 @@ static const Shape* ShapeOf(fo::GameObject* o) {
 struct Light { float x, y, z, r, c[3], k, down; };
 static std::vector<Light> lights;
 static std::vector<Light> sparks;   // tirs, projectiles, explosions : relus a chaque image
+static long sparkWay = -1;            // essai : la direction du dernier tir
 static long sparkKinds = 0;          // essai : un bit par sorte vue sur cette image
 struct Fire { float x, y, z, size; bool flare; };
 static std::vector<Fire> fires;
@@ -193,7 +249,7 @@ static void Blast(const Light& l) {      // une explosion est faite de sept dess
 
 static void Sparks() {
 	static const float dir[6][2] = { { 16, -12 }, { 32, 0 }, { 16, 12 }, { -16, 12 }, { -32, 0 }, { -16, -12 } };   // a l'ecran
-	sparks.clear(); sparkKinds = 0;
+	sparks.clear(); sparkKinds = 0; sparkWay = -1;
 	long ox, oy, elev = fo::var::getInt(FO_VAR_map_elevation);
 	Origin(ox, oy);
 	fo::ObjectTable** table = (fo::ObjectTable**)FO_VAR_objectTable;
@@ -219,10 +275,17 @@ static void Sparks() {
 				sparks.push_back({ x, y / kS + 4, 34, 340, { volt ? .7f : 1, volt ? .5f : .46f, volt ? 1 : .15f }, 9 * k, 0 });
 				continue;
 			}
+			sparkKinds |= 1 << (anim - 45); if (slot > 0) { const Gun* q = GunOf(o->artFid); long top2 = 0; for (long v2 : q->flash) top2 = max(top2, v2); if (o->frm < (long)q->flash.size() && q->flash[o->frm] * 10 >= top2 * 9) sparkWay = o->rotation % 6; }
+			const Gun* gun = anim == 47 || !aimed ? nullptr : GunOf(o->artFid);
+			if (gun && gun->ok) {
+				static const float way[6][2] = { { .5f, -.866f }, { 1, 0 }, { .5f, .866f }, { -.5f, .866f }, { -1, 0 }, { -.5f, -.866f } };      // au sol
+				const float* u = way[o->rotation % 6]; float far2 = gun->reach + 3;
+				sparks.push_back({ left - s->footX + far2 * u[0] - gun->side * u[1], (top - s->footY) / kS + far2 * u[1] + gun->side * u[0], min(95.f, max(14.f, gun->z)), 330, { 1, .72f, .38f }, 24 * k, 0 });
+				continue;
+			}
 			const float* v = dir[o->rotation % 6];
 			float a = min(8.f, max(.2f, (hx - x) / v[0])), gy = y + v[1] * a;    // on avance dans la direction du tir jusqu'au bout du canon
 			float z = min(80.f, max(14.f, (gy - hy) / kC));
-			sparkKinds |= 1 << (anim - 45);
 			sparks.push_back({ hx, gy / kS + 3, z, anim == 47 ? 420.f : 330.f, { 1, anim == 47 ? .5f : .72f, anim == 47 ? .18f : .38f }, 24 * k, 0 });
 			continue;
 		}
@@ -512,6 +575,16 @@ static void Cover(fo::Window* map) {
 	}
 }
 
+// Le curseur est dessine sur l'ecran lui-meme, pas dans la fenetre de la carte. x, y a l'ecran ; i : la couleur qu'on y voit.
+struct Arrow {
+	const BYTE* shape; long x, y, w, h, pitch; BYTE none;
+	Arrow() : shape(*(BYTE**)0x51E298), x(*(long*)FO_VAR_mouse_x_), y(*(long*)FO_VAR_mouse_y_), w(*(long*)0x6AC7C4), h(*(long*)0x6AC798), pitch(*(long*)0x6AC7C0), none(*(BYTE*)0x6AC7E0) {}
+	bool At(long px, long py, BYTE i) const {
+		px -= x; py -= y;
+		return shape && px >= 0 && py >= 0 && px < w && py < h && shape[py * pitch + px] == i && i != none;
+	}
+};
+
 // Le petit ecran des dialogues recopie un morceau de la carte : retrouver lequel. talkX < 0 : pas de dialogue, ou une vraie tete parlante.
 static long talkX = -1, talkY = 0; static RECT talkAt;
 static void FindTalk(const BYTE* scr, long pitch, long sw, long sh) {
@@ -554,13 +627,16 @@ static bool Draw(IDirect3DDevice9* d, IDirect3DSurface9* screen, IDirect3DTextur
 	Cover(win);
 	FindTalk((const BYTE*)li.pBits, li.Pitch, sw, sh);
 	long known = 0, open = 0;
+	const Arrow arrow;
 	if (SUCCEEDED(xIds->LockRect(0, &k, 0, D3DLOCK_DISCARD))) {
 		for (long y = 0; y < mapH; y++) {
 			DWORD* o = (DWORD*)((BYTE*)k.pBits + y * k.Pitch);
 			long yy = y + win->rect.y; const BYTE* s = (yy >= 0 && yy < (long)sh) ? (BYTE*)li.pBits + yy * li.Pitch + win->rect.x : nullptr;
 			const BYTE *c = &clean[y * mapW], *m = win->surface + y * mapW, *v = &covered[y * mapW]; const WORD* n = &ids[y * mapW];
 			for (long x = 0; x < mapW; x++) {
-				bool ours = s && !v[x] && x + win->rect.x < (long)sw && s[x] == m[x] && c[x] == m[x];
+				// L'ecran a parfois une image de retard sur la carte (un tir, un pas, un objet qui change) : s n'est pas encore m.
+				// On eclaire alors la carte neuve ; laisser ces pixels bruts faisait clignoter une silhouette grise.
+				bool ours = s && !v[x] && x + win->rect.x < (long)sw && (s[x] == c[x] || (catchUp && c[x] == m[x] && !arrow.At(x + win->rect.x, yy, s[x])));
 				known += ours; open += s && !v[x];
 				o[x] = (ours ? 0xFF000000 : 0) | ((DWORD)n[x] >> 8 << 16) | ((n[x] & 255) << 8) | c[x];
 			}
@@ -568,6 +644,8 @@ static bool Draw(IDirect3DDevice9* d, IDirect3DSurface9* screen, IDirect3DTextur
 		xIds->UnlockRect(0);
 	}
 	index->UnlockRect(0);
+	if (slot > 0) { static DWORD first = 0; darkFrame = start && GetTickCount() - start > 6000 && known < open * .85f;
+		if (darkFrame) { if (!first) first = GetTickCount(); darkN++; } else if (first) { dlog_f("\nHD2D: lumiere perdue pendant %d ms, %d images en tout, combat %d", DL_MAIN, GetTickCount() - first, darkN, fo::var::getInt(FO_VAR_combat_state)); first = 0; } }
 	static DWORD torn = 0;                 // un quart de la carte ne correspond pas : le jeu est au milieu de son dessin
 	if (open - known > open / 4 && keep) { if (!torn) torn = now; if (now - torn < 100) return false; } else torn = 0;
 	if (slot > 0) { static int usual = 0; int p = (int)(known * 100 / max(1L, mapW * mapH)); if (geste) { least = min(least, p); poor += p < usual * 9 / 10; } else usual = p; }

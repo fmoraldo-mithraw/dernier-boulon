@@ -83,7 +83,7 @@ float4 lamp(float2 u : TEXCOORD0) : COLOR {
 	[branch] if (d2 < R * R) {
 		float di = sqrt(d2); v /= di; float k = dot(n, v); k = obj ? (k + .45) / 1.45 : (k + .08) / 1.08;
 		float f = 1 - d2 / (R * R); f = f * f / (1 + d2 / 2600); if (b.w > .5) f *= smoothstep(-.12, .5, v.z) * 1.5;
-		if (obj && frac(P.w) > .05 && frac(P.w) < .15) k *= .3;      // une torche garde sa couleur : sa flamme la touche
+		if (obj && frac(P.w) > .05 && frac(P.w) < .3) k *= .3;      // une torche, un tireur : leur propre feu les touche, et leur dessin en montre deja le reflet
 		if (k > 0) { float3 o = p + n * (obj ? 13 : P.w > 3.5 && P.w < 4.5 ? 15 : 7) + float3(0, 0, 1), e = a.xyz - o; float m = length(e); r += pow(abs(Pal(i.b)), 2.2) * b.rgb * f * k * Trace(o, e / m, m * .93, 18, 0, j, s4); }
 	}
 	return float4(r, 0);
