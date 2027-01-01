@@ -46,7 +46,7 @@ Environ quatre-vingt-dix défauts réels. Les familles, par fréquence, pour sav
 4. **Deux répliques mènent au même noeud** et il ne répond qu'à l'une (« Il lit la plaquette » alors qu'on n'a montré aucune plaquette).
 5. **Le joueur en sait trop** : il cite trois preuves quand la condition en demande deux, il nomme quelqu'un qu'il n'a jamais vu.
 6. **Une contradiction de temps ou de nombre** dans la même phrase (« Hier... pendant deux jours »).
-7. **Une quête attend quelqu'un qui n'est plus là** : la fermer à l'entrée des cartes (`Orphans` dans `Arc.cs`).
+7. **Une quête attend quelqu'un qui n'est plus là** : la fermer à l'entrée des cartes (`Orphans` dans `MapScripts.cs`).
 
 ## 4. Corriger, puis recontrôler
 Corriger d'abord la **condition** (la réponse n'aurait pas dû être là), ensuite la **variante** (le personnage doit dire autre chose), en dernier la phrase. Une correction vaut pour tous les cas semblables. Ensuite : `./build.sh ssl`, `verifie.py 900`, `savoir.py`, `repete.py --corrige`, puis en jeu les parties qui passent par les dialogues touchés.

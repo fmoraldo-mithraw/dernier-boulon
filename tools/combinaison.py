@@ -6,7 +6,7 @@ Le 13 du jeu dit ou est le dos, a quelle taille et penche comment : sa tache don
 import sys,os,struct,subprocess,string,hashlib
 import numpy as np
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); T=os.environ.get('TOWN',R+'/bin/Debug/net8.0/town'); SRC=os.environ.get('COMBI',R+'/work/combinaison')
-SUITS=(('hmjmps','nmjmpb'),('hfjmps','nmprmb'))   # places libres de critters.lst : 136 et 137 (voir CLAUDE.md)
+SUITS=(('hmjmps','nmjmpb'),('hfjmps','nmprmb'))   # places libres de critters.lst : 136 et 137 (voir notes/dessins.md)
 FINS=['frm']+['fr%d'%i for i in range(6)]
 def extraire():
     os.makedirs(SRC,exist_ok=True); l=['art/critters/%s%s%s.%s'%(a,x,y,e) for a,_ in SUITS for x in 'abcdefghijklmr' for y in string.ascii_lowercase for e in FINS]+['color.pal']
@@ -65,7 +65,7 @@ QUATRE_SEPT=grille(['##...##..#########.','##...##..##########','##...##........
 # le meme, au pixel pres : a cette taille, un dessin tourne et reduit ne se lit plus
 PIXELS={'hmjmps':('#..#.####','#..#....#','#..#...#.','####...#.','...#..#..','...#..#..','...#..#..'),'hfjmps':('#.#.###','#.#...#','###..#.','..#..#.','..#.#..','..#.#..')}; NOM='hmjmps'
 # L'Abri 48 : le meme 4, et un 8. Ses habitants gardent le dessin sans numero du jeu (nmvalt, nfvalt) ; seuls debout et la marche changent, ranges sous la pose de la mitrailleuse (l), que ces deux dessins n'ont pas :
-# la place dans critters.lst est la leur, il n'en restait plus de libre (voir CLAUDE.md, npc_armor)
+# la place dans critters.lst est la leur, il n'en restait plus de libre (voir notes/dessins.md, npc_armor)
 if os.environ.get('NUMERO')=='48':
     HUIT=['.########.','##########','##......##','##......##','##......##','.########.','.########.','##......##','##......##','##......##','##########','.########.']
     QUATRE_SEPT=grille([('##...##..' if k<6 else '#########' if k<8 else '.....##..')+HUIT[k] for k in range(12)]); SUITS=(('hmjmps','nmvalt'),('hfjmps','nfvalt'))

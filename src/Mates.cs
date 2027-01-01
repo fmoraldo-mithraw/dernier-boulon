@@ -1,6 +1,6 @@
 using System; using System.Linq; using System.Text; using System.Collections.Generic; using System.Text.RegularExpressions; using OFFalloutEditor;
 /// Two companions besides Iris: Sidonie of the Tollhouse, who writes a receipt for every death and is paid by the day, and Filing Unit 9 of Vault 47-B, who tidies up, the player's bag included.
-/// A new number in the list of critters would crash the game of whoever has SHELTER's community data (see ChiefM in Arc.cs): each takes the place of a prototype the game marks "do not use".
+/// A new number in the list of critters would crash the game of whoever has SHELTER's community data (see ChiefM in Items.cs): each takes the place of a prototype the game marks "do not use".
 static class Mates{
  static string V(string n)=>Dsl.Sg(n); static string Set(string n,string v)=>"set_sfall_global(\""+Dsl.Key(n)+"\", "+v+");";
  public record Mate(string Script,string Key,string Name,int Slot,int Like,string Art,int Hp,int HpStep,int Skill,int Best,string Var,string Seen,string Item,string Look,string[][] Says,(string map,string words)[] Sights,string Dead);

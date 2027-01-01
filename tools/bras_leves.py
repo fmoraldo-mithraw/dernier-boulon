@@ -10,7 +10,7 @@ import struct,subprocess,os,sys,string,shutil,json
 from collections import deque
 import numpy as np
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); T=os.environ.get('TOWN',R+'/bin/Debug/net8.0/town'); D=os.environ.get('BRAS',R+'/work/bras')
-# armure du jeu, place libre de critters.lst (131 a 135, 138, 151 : voir CLAUDE.md et src/Wear.cs), hauteur de la taille et largeur du corps
+# armure du jeu, place libre de critters.lst (131 a 135, 138, 151 : voir notes/dessins.md et src/Wear.cs), hauteur de la taille et largeur du corps
 ARMURES=(('hfcmbt','nablue',.40,.24),('hfmaxx','blvaul',.40,.24),('hflthr','blleat',.40,.24),('hfmetl','blmeta',.40,.24),('hapowr','blpowr',.42,.36),('hanpwr','bladvp',.42,.38),('harobe','blrobe',.40,.30))   # places : 26, et 200 a 205 (Slots dans src/Depths.cs)
 FINS=['frm']+['fr%d'%i for i in range(6)]
 def extraire():

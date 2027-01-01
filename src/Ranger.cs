@@ -1,6 +1,6 @@
 using System; using System.IO; using System.Collections.Generic; using System.Linq; using OFFalloutEditor;
 /// The armor of the NCR Rangers: the gas mask with the red eyes, the long coat (Fabien). A Combat Armor Mark II, better in everything, that also gives 2 Perception and 2 Luck to the player who wears it.
-/// The pictures are Goat_Boy11's (used with his leave, credit to him and to Fallout Yesterday), put together by tools/ranger.py in work/rangers; they take two places of the game's list that nobody uses (never add a line to that list, see CLAUDE.md).
+/// The pictures are Goat_Boy11's (used with his leave, credit to him and to Fallout Yesterday), put together by tools/ranger.py in work/rangers; they take two places of the game's list that nobody uses (never add a line to that list, see notes/dessins.md).
 static class Ranger{
  public const string Man="hmboxs",Woman="hmboxl"; public const int ManSlot=148,WomanSlot=149,Like=381; static int H4(byte[] b,int q)=>b[q]<<24|b[q+1]<<16|b[q+2]<<8|b[q+3]; static void P4(byte[] b,int q,int v){ b[q]=(byte)(v>>24); b[q+1]=(byte)(v>>16); b[q+2]=(byte)(v>>8); b[q+3]=(byte)v; }
  public static bool Drawn=>Directory.Exists("work/rangers")&&Directory.GetFiles("work/rangers",Man+"*.frm").Length>90;

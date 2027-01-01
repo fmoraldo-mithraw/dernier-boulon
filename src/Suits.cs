@@ -1,6 +1,6 @@
 using System.Linq; using OFFalloutEditor;
 /// The suits of Vault 47: those of the thirteen with a 47 on the back (Fabien), drawn at every build from the player's own files by tools/combinaison.py.
-/// They take two places of the game's list of creature pictures that no map, no prototype, no armor, no script and no mod of the Restoration Project uses (never add a line to that list, see CLAUDE.md).
+/// They take two places of the game's list of creature pictures that no map, no prototype, no armor, no script and no mod of the Restoration Project uses (never add a line to that list, see notes/dessins.md).
 static class Suits{
  public const string Man="nmjmpb", Woman="nmprmb"; public const int ManSlot=136, WomanSlot=137;
  /// The suit of Vault 48: its people keep the numberless pictures of the game (nmvalt, nfvalt), and wear the number when they stand and walk, in the pose of the minigun, which these two pictures do not have. No place of the list is taken.

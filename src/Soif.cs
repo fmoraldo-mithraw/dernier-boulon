@@ -20,22 +20,22 @@ public static partial class Make{
    case "BOMENEU": case "BOFOULE": return Acts(6,"("+Js("SOIF")+" != 1) or ("+Js("FOULE")+" >= 1)",null,more:here);
    case "BOOTTSA": return Acts(6,null,Js("FOULE")+" == 3","   "+Jset("FOULE","3")+"\n",Stand("J2",(null,136,116,4)));
    // the chemist from Vault 48 who measured out the poison (Fabien): by the drums until somebody decides, then at the hospital, or with the garrison, or home again if the Vault is free
-   case "BOKELLE": { string k=Js("KELSOR"),home="(("+Js("FINSOI")+" == 4) and (("+k+" == 1) or ("+k+" == 2)))"; return Acts(6,"not (("+On("PO")+" and ("+Js("ALERTD")+" == 1) and ("+k+" == 0)) or ("+On("J1")+" and ("+k+" == 1) and not "+home+") or ("+On("J2")+" and ("+k+" == 2) and not "+home+") or ("+On("VT")+" and "+home+"))",null,"   if ("+k+" != 3) then "+Jset("KELSOR","3")+"\n",here+Hails("(tile_distance(tile_num(dude_obj), "+H(97,91)+") > 2) and "+On("PO")+" and "+StationDone+" and ("+Js("KELVU")+" == 0) and ("+Js("DANVER")+" != 1)")); }
+   case "BOKELLE": { string k=Js("KELSOR"),home="(("+Js("FINSOI")+" == 4) and (("+k+" == 1) or ("+k+" == 2)))"; return Acts(6,Presence.Hide("BOKELLE"),null,"   if ("+k+" != 3) then "+Jset("KELSOR","3")+"\n",here+Hails("(tile_distance(tile_num(dude_obj), "+H(97,91)+") > 2) and "+On("PO")+" and "+StationDone+" and ("+Js("KELVU")+" == 0) and ("+Js("DANVER")+" != 1)")); }
    // the man at the door of Darkwater's: he brings his own pistol, once
    case "BOBARSK": return Acts(6,null,null,more:here);
-   case "BOLIEUM": return Acts(6,"not ("+Away()+")",null,more:here);   // he holds the commander's desk while she is at the ravine, and the hunt goes on with either of them (Fabien)
+   case "BOLIEUM": return Acts(6,Presence.Hide("BOLIEUM"),null,more:here);   // he holds the commander's desk while she is at the ravine, and the hunt goes on with either of them (Fabien)
    case "BOGARDR": return Acts(6,null,null,more:here+"   if (get_sfall_global_int(\"bogardar\") == 0) then begin\n      set_sfall_global(\"bogardar\", 1);\n      add_obj_to_inven(self_obj, create_object_sid(8, 0, 0, -1));\n      add_mult_objs_to_inven(self_obj, create_object_sid(29, 0, 0, -1), 2);\n      wield_obj_critter(self_obj, obj_carrying_pid_obj(self_obj, 8));\n   end\n");
    // the man from the north (content/81): only once something has ended up there
    case "BONORDI": return Acts(6,"not ((global_var(685) == 12) or (global_var(685) == 14) or (global_var(685) == 15) or (global_var(685) == 16) or (global_var(685) == 19) or ("+Js("FINALE")+" >= 1) or ("+Js("MORTDB")+" == 1) or ("+Js("MORTVV")+" == 1) or ("+Js("MORTPR")+" == 1))",null,more:here);
-   case "BOTESSA": return Acts(6,"("+On("CC")+" and ("+Js("TESSAV")+" == 2)) or ("+On("J2")+" and ("+Js("TESSAV")+" != 2))",null,more:here);
+   case "BOTESSA": return Acts(6,Presence.Hide("BOTESSA"),null,more:here);
    // the garrison is out on the roads from the day the mission is given until the water is poisoned
    case "BOSOLMA": return Acts(6,"("+Js("MISKHA")+" == 1) and ("+Js("SOIF")+" == 0)",null,more:here);
    case "BOSOLCK": return Acts(6,CampDone,null,more:Charge("("+Js("CAMPBA")+" == 2) and "+On("CK"),274),fights:false,onlyEnter:true);   // they go home once the Khans are dead or gone, when nobody is looking (Fabien)
    case "BOBLESK": return Acts(6,Js("CAMPBA")+" != 3",null,more:here);
    case "BOBRIGG": return Acts(6,null,null,more:Hails("("+CampDone+" and ("+Js("ALERTD")+" == 0)) or (("+Js("SOIF")+" >= 5) and ("+Js("CASQUE")+" == 0) and ("+Js("CHASSE")+" == 0))"));
    // act 2
-   case "BONELLH": return Acts(6,"("+On("CA")+" and ("+Js("EVADES")+" >= 1)) or ("+On("J1")+" and ("+Js("EVADES")+" != 1))",null,more:here);
-   case "BOCAPTI": return Acts(6,"("+On("CA")+" and ("+Js("EVADES")+" >= 1)) or ("+On("J1")+" and ("+Js("EVADES")+" != 1))",null,more:here+Charge("("+Js("CARRBA")+" == 2) and ("+Js("REVOLT")+" == 1) and "+On("CA"),277),fights:false);
+   case "BONELLH": return Acts(6,Presence.Hide("BONELLH"),null,more:here);
+   case "BOCAPTI": return Acts(6,Presence.Hide("BOCAPTI"),null,more:here+Charge("("+Js("CARRBA")+" == 2) and ("+Js("REVOLT")+" == 1) and "+On("CA"),277),fights:false);
    case "BOSARNA": case "BOKHANG": case "BOKHANF": return Acts(6,Js("PRISES")+" == 3"+(n=="BOKHANF"?" or ("+Js("PRISES")+" == 2)":""),null,more:here);
    case "BOLIEUT": case "BOSOLSO": return Acts(6,"("+Js("PRISES")+" == 0) or ("+Js("PRISES")+" == 4)",null,more:here+Charge("("+Js("PRISES")+" == 2) and "+On("SO"),KHANS),fights:false);
    case "BOHOLMP": return Acts(6,"("+Js("AMIERD")+" < 3)",null,more:here);
@@ -43,20 +43,21 @@ public static partial class Make{
    case "BOADLER": return Acts(6,"("+Js("ADLER")+" == 6)",null,"   "+Jset("ADLER","4")+"\n","   if (("+Js("ADLER")+" == 7) and (combat_is_initialized == 0)) then begin\n      if (obj_can_see_obj(self_obj, dude_obj)) then attack_complex(dude_obj, 0, 1, 0, 0, 30000, 0, 0);\n   end\n",onlyEnter:true);
    case "BOTEMPO": return Acts(6,"("+Js("TEMSOR")+" != 3) or ("+Js("FINSOI")+" == 2)",null,more:here);
    // the Ranger who goes with the player from the mission to the Station (Fabien). One of him on each map where he may be: he comes up beside the player, keeps close, and shoots when blows are struck
-   case "BODANVE": { string d=Js("DANVER"); return Acts(6,"not (("+Escort.Abroad+") or ("+On("J2")+" and ((("+Js("SOIF")+" == 0) and ("+d+" == 0)) or (("+Js("SOIF")+" >= 5) and ("+d+" == 2)))) or ("+On("SO")+" and ("+d+" == 4)) or ("+On("DH")+" and ("+d+" == 2) and "+Siege4+"))",null,"   "+Jset("DANVER","9")+"\n",here+Escort.Follow()+Hails("("+Js("SOIF")+" >= 1) and ("+d+" == 1) and ("+Escort.Abroad+")")+Charge("(("+Js("CAMPBA")+" == 2) and "+On("CK")+") or (("+Js("STATKH")+" == 2) and "+On("PO")+") or "+At4("SIEGEV"),"(("+On("CK")+" * 274) + ("+On("PO")+" * 275) + ("+On("DH")+" * 263))"),fights:false); }
+   case "BODANVE": { string d=Js("DANVER"); return Acts(6,Presence.Hide("BODANVE"),null,"   "+Jset("DANVER","9")+"\n",here+Escort.Follow()+Hails("("+Js("SOIF")+" >= 1) and ("+d+" == 1) and ("+Escort.Abroad+")")+Charge("(("+Js("CAMPBA")+" == 2) and "+On("CK")+") or (("+Js("STATKH")+" == 2) and "+On("PO")+") or "+At4("SIEGEV"),"(("+On("CK")+" * 274) + ("+On("PO")+" * 275) + ("+On("DH")+" * 263))"),fights:false); }
    // acts 3 and 4
    // the Watchman (content/72): the carpenter leaves for the crest once the player has been away; Hollis is gone when he is arrested, bought or driven off, and when he follows the player to the gorge
    case "BOCALEB": return Acts(6,"("+Js("CALFIN")+" == 1) and (get_sfall_global_int(\"bocalvu_\") == 1)",null,more:here);
    case "BOHOLLI": return Acts(6,"("+Js("HOLLIS")+" >= 3) or (("+Js("JOSIAH")+" >= 1) and ("+Js("HOLLIS")+" == 1))",null,more:here);
-   case "BOJUNEE": return Acts(6,"("+On("VT")+" and (("+Js("FINSOI")+" == 3) or ("+Js("FINSOI")+" == 4))) or ("+On("J2")+" and ("+Js("FINSOI")+" != 4))",null);   // gone into the airlock, or out to draw the fountain
+   case "BOJUNEE": return Acts(6,Presence.Hide("BOJUNEE"),null);   // gone into the airlock, or out to draw the fountain
    case "BOMARTI": return Acts(6,null,null,more:Hails("("+Js("VUMART")+" == 0) and (elevation(self_obj) == elevation(dude_obj))"));
    // she is in one place at a time (Fabien): away while she waits in the ravine, or on her way there, and gone for good if she was killed outside the Vault
-   case "BOMADDO": return Acts(6,Away(),null,more:here);
+   case "BOMADDO": return Acts(6,Presence.Hide("BOMADDO"),null,more:here);
    case "BOALSOL": return Acts(6,"not ("+Siege4+" and ("+Js("MADALL")+" == 1) and ("+Js("PORMAD")+" == 0))",null,more:here+Charge(At4("SIEGEV"),263),fights:false);
    case "BOALPOL": return Acts(6,"not "+Siege4,null,more:here+Charge(At4("SIEGEV"),263),fights:false);
    case "BOALEVA": return Acts(6,"not ("+Siege4+" and ("+Js("EVADES")+" == 1))",null,more:here+Charge(At4("SIEGEV")+" or "+At4("PORMAD"),"(263 - ("+Js("PORMAD")+" == 2))"),fights:false);
    case "BOALKHA": return Acts(6,"not ("+Siege4+" and ("+Js("SARPRE")+" == 1))",null,more:here+Charge(At4("SIEGEV")+" or "+At4("PORMAD"),"(263 - ("+Js("PORMAD")+" == 2))"),fights:false);
    default: return Acts(6,null,null); } }
+ public static string SiegeNow=>Siege4; public static string MaddoxAway=>Away();
  static string Siege4=>"(("+Js("SOIF")+" == 4) and ("+Js("CAMPFI")+" == 0))"; static string At4(string k)=>"(("+Js(k)+" == 2) and "+On("DH")+")";
  /// One who has drunk: on his feet as long as the water runs brown and nobody has come near; then he goes down. In the hospital he is down already.
  static string Sick()=>"variable bo_down := 0;\nprocedure critter_p_proc begin\n   if ("+On("J2")+") then begin\n      if ("+Js("EAUDEP")+" != 2) then return;\n      if ((bo_down == 0) and (tile_distance_objs(self_obj, dude_obj) < 15) and (combat_is_initialized == 0) and (random(0, 25) == 0)) then begin\n         bo_down := 1;\n         float_msg(self_obj, message_str(NAME, random(101, 104)), 0);\n         anim(self_obj, 20, 0);\n      end\n   end\nend\nprocedure map_enter_p_proc begin\n   if ("+On("J2")+") then begin\n      if ("+Js("EAUDEP")+" == 2) then set_obj_visibility(self_obj, 0);\n      else set_obj_visibility(self_obj, 1);\n   end else begin\n      if ("+Js("SOIF")+" == 1) then begin\n         set_obj_visibility(self_obj, 0);\n         anim(self_obj, 20, 0);\n      end else set_obj_visibility(self_obj, 1);\n   end\nend\n";

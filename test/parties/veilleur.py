@@ -51,7 +51,7 @@ go(D3,80,127,0); meet('Caleb Stroud',0); P('une lettre pour vous'); P('Quels fr�
 if MODE==1: cmd(f'tele {h(103,97)} 0'); time.sleep(1); meet('Wade Hollis',0); shot(N+'glisse'); P('Je ne vous ai pas parlé'); P('Sûrement'); leave(); sfall('bohollis',2)
 go(V2,62,110,0); time.sleep(2); shot(N+'colline'); at(100,98,0,'tombes'); clic('trou',0,1019,4); check(ou()==(V2,1),'dans la mine : '+str(ou())); time.sleep(1); shot(N+'mine'); purge(BETES,1)
 x,y=LIEU['telA']; at(x+2,y+3,1,'telephone'); clic('telA',1,1019); P('Dénuder'); P('Appeler'); shot(N+'sonne'); P('Raccrocher'); sfall('bosonner',1)
-x,y=LIEU['ebA']; at(x+4,y,1,'eboulis'); cmd(f'use {h(x,y)} 1 {S+280}'); time.sleep(4); sfall('boeboula',1); shot(N+'passage'); cmd(f'tele {h(x+4,y)} 1'); time.sleep(1); bx,by=LIEU['telB']; cmd(f'tele {h(bx+3,by+3)} 1'); time.sleep(2); shot(N+'enoch'); clic('telB',1,1019); P("Reposer l'écouteur"); clic('bas',1,584,4); check(ou()==(V2,2),'au fond : '+str(ou())); purge(BETES,2)
+x,y=LIEU['ebA']; at(x+4,y,1,'eboulis'); cmd(f'use {h(x,y)} 1 {S+80}'); time.sleep(4); sfall('boeboula',1); shot(N+'passage'); cmd(f'tele {h(x+4,y)} 1'); time.sleep(1); bx,by=LIEU['telB']; cmd(f'tele {h(bx+3,by+3)} 1'); time.sleep(2); shot(N+'enoch'); clic('telB',1,1019); P("Reposer l'écouteur"); clic('bas',1,584,4); check(ou()==(V2,2),'au fond : '+str(ou())); purge(BETES,2)
 x,y=LIEU['lampe']; at(x-1,y+4,2,'lampes')
 if MODE==3: clic('lampe',2,1019); P('lampe grise'); P('La décrocher'); P('Tirer'); shot(N+'explosion'); P('Se relever'); sfall('bopagewh',2)
 else:

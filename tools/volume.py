@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Photographier un volume sous l'angle du jeu : camera, lumiere, ombres portees, creux sombres, poussiere sur ce qui regarde le ciel, ombre tramee au sol.
-Tout nouvel objet de decor passe par ici (voir CLAUDE.md : la perspective et l'usure d'abord). x suit l'axe x du jeu (24 a droite, 6 en haut), y l'axe y (16 a droite, 12 en bas), z le haut ; une unite = un pixel.
+Tout nouvel objet de decor passe par ici (voir notes/dessins.md : la perspective et l'usure d'abord). x suit l'axe x du jeu (24 a droite, 6 en haut), y l'axe y (16 a droite, 12 en bas), z le haut ; une unite = un pixel.
 La face qu'on voit a droite regarde vers +y, celle de gauche vers -x. Un personnage fait 60 de haut.
   scene(p) -> [(matiere, distance)...] ; matieres {n : f(p, normale, N) -> (couleurs, brillance)} ; N : des bruits deja calcules (n1 moyen, n2 large, n3 fin, run en coulures)
 """

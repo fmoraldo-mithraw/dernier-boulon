@@ -3,7 +3,7 @@
 Usage : python3 test/verifie.py [nombre de parties]      (rien n'est ecrit ; code de sortie 1 s'il y a une erreur)"""
 import re,glob,random,sys,os,collections
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
-SRC=''.join(open(f,encoding='utf-8').read() for f in ('src/Dsl.cs','src/Arc.cs','src/Make.cs','src/Content.cs','src/Quests.cs','src/Depths.cs','src/Echo.cs','src/Doctor.cs'))
+SRC=''.join(open(f,encoding='utf-8').read() for f in ('src/Dsl.cs','src/Texts.cs','src/Items.cs','src/Talk.cs','src/Crowds.cs','src/Late.cs','src/Things.cs','src/Station.cs','src/Bottom.cs','src/Begun.cs','src/Checks.cs','src/MapScripts.cs','src/Story.cs','src/Folk.cs','src/Make.cs','src/Content.cs','src/Quests.cs','src/Depths.cs','src/Echo.cs','src/Doctor.cs'))
 def suites(raw):   # comme Dsl.Suites : "% phrase" donne le noeud "suite", ou menent les retours en cours de conversation
     o=[]; a=0
     while a<len(raw):
@@ -28,7 +28,7 @@ def suites(raw):   # comme Dsl.Suites : "% phrase" donne le noeud "suite", ou me
         a=b
     return o
 G={k:int(v) for k,v in re.findall(r'\["([A-Z]+)"\]=(\d+)',open('src/Dsl.cs',encoding='utf-8').read())}; INV={v:k for k,v in G.items()}
-ITEMS=set(re.findall(r'^\s*Item\("([A-Z]+)"',open('src/Arc.cs',encoding='utf-8').read(),re.M))|{'IRISPID','SIDOPID','CLASPID','BLANPID','ERDEPID','GILMPID'}
+ITEMS=set(re.findall(r'^\s*Item\("([A-Z]+)"',open('src/Items.cs',encoding='utf-8').read(),re.M))|{'IRISPID','SIDOPID','CLASPID','BLANPID','ERDEPID','GILMPID'}
 AREAS={'A_DB':61,'A_AB':62,'A_BE':63,'A_VV':64,'A_PR':65,'A_PE':66,'A_BK':67,'A_NC':68,'A_RL':69,'A_AV':70,'A_EG':71,'A_KE':72,'A_PA':73,'A_PB':74,'A_PC':75,'A_DP':99,'A_CK':97,'A_CA':101,'A_SO':102,'A_GU':103,'A_DH':104,'A_KA':105,'A_KB':106,'A_KC':107,'A_VA':108,'A_VB':109,'A_VC':110,'A_XA':111,'A_XB':112,'A_XC':113,'A_XD':114,'A_XE':115,'A_XF':116,'A_PO':98,'A_GU':97,'A_SO':96,'A_FE':95,'A_CO':94,'A_VI':93}
 errors=[]; warns=[]
 def err(f,n,t): errors.append(f'{f}:{n}: {t}')
