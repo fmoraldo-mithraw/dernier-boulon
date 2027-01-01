@@ -24,7 +24,7 @@ L'atelier est `E:\hd2d-essai` (les scripts ont ce chemin) :
 Compiler sans SSE2 (`essai.targets`) : sinon sfall plante dès qu'il prépare les scripts globaux.
 
 ## Essayer
-`essai.sh nom partie controle photos "ms:geste"` lance une copie du jeu (`essai_jeu`) qui charge une vraie sauvegarde, se photographie et se ferme. Aucune fenêtre, ni souris ni clavier pris : on peut jouer à côté. Variables : `CARTE`, `CASE`, `HEURE`, `ACTIF`, `FIN`, `FLOU`, `COMBAT` (arme du joueur), `SUITE` (une arme par tour), `MAX` (secondes). Gestes : code DirectInput, 0 allumer ou éteindre, 900 parler au plus proche, 901 couper le flou. `controle` 1 colorie la nature de chaque pixel. `gl_hd2d.sh` fabrique le script qui emmène le joueur sur la carte.
+`essai.sh nom partie controle photos "ms:geste"` lance une copie du jeu (`essai_jeu`) qui charge une vraie sauvegarde, se photographie et se ferme. Aucune fenêtre, ni souris ni clavier pris : on peut jouer à côté. Variables : `CARTE`, `CASE` (`y * 200 + 199 - x`, avec les x,y de `town at`), `ETAGE`, `DLL` (une autre version, pour comparer avant et après), `HEURE`, `ACTIF`, `FIN`, `FLOU`, `COMBAT` (arme du joueur), `SUITE` (une arme par tour), `MAX` (secondes). Gestes : code DirectInput, 0 allumer ou éteindre, 900 parler au plus proche, 901 couper le flou. `controle` 1 colorie la nature de chaque pixel. `gl_hd2d.sh` fabrique le script qui emmène le joueur sur la carte.
 
 ## Pièges
 - **Touches** : `fo2tweaks`, livré avec le Restoration Project, donne F5, F8 et F9 à la sauvegarde rapide, au chargement rapide et à l'écran de chargement (`[keymap]` de `mods/fo2tweaks.ini`, écrit `NOUVELLE=ANCIENNE`). Seule F11 est libre chez tout le monde.
@@ -35,3 +35,5 @@ Compiler sans SSE2 (`essai.targets`) : sinon sfall plante dès qu'il prépare le
 - Pas de halo autour d'une source invisible : on ne verrait qu'un globe qui flotte.
 - Une personne est un corps rond pour les ombres, jamais la largeur de son dessin (l'arme tendue faisait une plaque).
 - Un comptoir est fait de morceaux de mur : `LowWall` l'éclaire par le dessus.
+- Une torche murale touche sa propre flamme : sans la marque `.1` de `GlowOf`, sa tête devient une boule blanche. La flamme part des braises du dessin (couleurs 229 à 254), pas d'une hauteur devinée. Juger sa force sur un mur clair (Abri 15, temple d'Arroyo) autant que dans une grotte.
+- Les profondeurs sont négatives dans la moitié haute d'une carte : ne jamais les comparer à 0 (le sol y effaçait les flammes).

@@ -105,6 +105,11 @@ static const Shape* ShapeOf(fo::GameObject* o) {
 		}
 		if (n) { s.hotX = (long)(sx / n); s.hotY = (long)(sy / n); s.hot = n; }
 	}
+	if (px && s.role == rTorch) {          // les braises du dessin (couleurs animees) : la flamme en sort
+		long sx = 0, n = 0;
+		for (long r = 0; r < s.h; r++) for (long c = 0; c < s.w; c++) if (px[r * s.w + c] >= 229 && px[r * s.w + c] < 255) { sx += c; s.hotY = r; n++; }
+		s.hotX = n ? sx / n : s.w / 2; s.hot = n;
+	}
 	if (px && (shoots || (s.role >= rLaser && s.role < rCamp))) {
 		static const int ahead[6][2] = { { 4, -3 }, { 5, 0 }, { 4, 3 }, { -4, 3 }, { -5, 0 }, { -4, -3 } };
 		const int* v = ahead[o->rotation % 6]; long far2 = LONG_MIN;
@@ -245,10 +250,11 @@ static bool LowWall(fo::GameObject* o, const Lean& a) {      // un comptoir, un 
 	return s->w > 4 && s->top[c] >= 0 && a.line + a.slope * c - s->top[c] < 80;
 }
 
-static float GlowOf(fo::GameObject* o) {     // .4 : tout le dessin brille ; .33 : le jet d'un lance-flammes ; .25 : seulement l'eclair
+static float GlowOf(fo::GameObject* o) {     // .4 : tout le dessin brille ; .33 : le jet d'un lance-flammes ; .25 : seulement l'eclair ; .1 : une torche, trop pres de sa propre flamme
 	long type = (o->artFid >> 24) & 0xF;
-	if (type != fo::ObjType::OBJ_TYPE_MISC && !Fires(o->artFid)) return 0;
+	if (type != fo::ObjType::OBJ_TYPE_MISC && type != fo::ObjType::OBJ_TYPE_SCENERY && !Fires(o->artFid)) return 0;
 	const Shape* s = ShapeOf(o);
+	if (s->role == rTorch) return .1f;
 	return type == fo::ObjType::OBJ_TYPE_CRITTER ? (!s->hot ? 0 : ((o->artFid >> 16) & 0xFF) == 47 ? .33f : .25f) : s->role >= rLaser && s->role < rCamp ? .4f : 0;
 }
 
@@ -302,10 +308,14 @@ static void Survey() {   // tout ce qui entoure l'ecran, vu de dessus
 			else if (s->role == rFloorLamp) lights.push_back({ left + s->hotX, y / kS + 6, max(30.f, (y + 6 * kS - top - s->hotY) / kC), 520, { 1, .72f, .44f }, 15, 0 });
 			else if (s->role == rWallLamp) lights.push_back({ left + s->hotX, y / kS + 14, max(20.f, (y + 14 * kS - top - s->hotY) / kC), 380, { 1, .78f, .52f }, 9, 0 });
 			else if (s->role == rRedLight) lights.push_back({ left + s->hotX, y / kS + 12, max(10.f, (y + 12 * kS - top - s->hotY) / kC), 200, { 1, .12f, .08f }, 4, 0 });
-			else if (s->role >= rCamp) {                            // un feu eclaire, meme si le jeu ne lui donne pas de lumiere
-				float z = s->role == rCamp ? 5.f : s->role == rBarrel ? 38.f : max(12.f, (y - top) / kC - 10), size = s->role == rCamp ? 1.f : s->role == rTorch ? .45f : .75f;
-				float fx = left + s->w / 2.f, fy = y / kS + (s->role == rTorch ? 10.f : 4.f);
-				lights.push_back({ fx, fy, z + 16, s->role == rTorch ? 330.f : 430.f, { 1, .46f, .15f }, s->role == rTorch ? 7.f : 11.f, 0 });
+			else if (s->role == rTorch) {                           // la flamme sort des braises, un peu devant le mur
+				float fx = left + s->hotX, fy = y / kS + 10, z = (y + 10 * kS - top - s->hotY) / kC;
+				lights.push_back({ fx, fy, z + 9, 330, { 1, .46f, .15f }, 4, 0 });
+				fires.push_back({ fx, fy, z, .6f, false });
+			} else if (s->role >= rCamp) {                            // un feu eclaire, meme si le jeu ne lui donne pas de lumiere
+				float z = s->role == rCamp ? 5.f : s->role == rBarrel ? 38.f : max(12.f, (y - top) / kC - 10), size = s->role == rCamp ? 1.f : .75f;
+				float fx = left + s->w / 2.f, fy = y / kS + 4;
+				lights.push_back({ fx, fy, z + 16, 430, { 1, .46f, .15f }, 11, 0 });
 				fires.push_back({ fx, fy, z, size, false });
 			} else if (o->protoId == 205 || (o == dude && o->lightDistance > 4)) {      // fusee eclairante : posee, ou tenue par le joueur
 				bool held = o == dude;

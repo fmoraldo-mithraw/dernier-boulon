@@ -83,6 +83,7 @@ float4 lamp(float2 u : TEXCOORD0) : COLOR {
 	[branch] if (d2 < R * R) {
 		float di = sqrt(d2); v /= di; float k = dot(n, v); k = obj ? (k + .45) / 1.45 : (k + .08) / 1.08;
 		float f = 1 - d2 / (R * R); f = f * f / (1 + d2 / 2600); if (b.w > .5) f *= smoothstep(-.12, .5, v.z) * 1.5;
+		if (obj && frac(P.w) > .05 && frac(P.w) < .15) k *= .3;      // une torche garde sa couleur : sa flamme la touche
 		if (k > 0) { float3 o = p + n * (obj ? 13 : P.w > 3.5 && P.w < 4.5 ? 15 : 7) + float3(0, 0, 1), e = a.xyz - o; float m = length(e); r += pow(abs(Pal(i.b)), 2.2) * b.rgb * f * k * Trace(o, e / m, m * .93, 18, 0, j, s4); }
 	}
 	return float4(r, 0);
@@ -92,7 +93,7 @@ float4 lamp(float2 u : TEXCOORD0) : COLOR {
 void vsf(float4 p : POSITION, float2 t : TEXCOORD0, float4 k : TEXCOORD1, out float4 o : POSITION, out float2 u : TEXCOORD0, out float4 v : TEXCOORD1) { o = p; u = t; v = k; }
 float4 flame(float2 t : TEXCOORD0, float4 k : TEXCOORD1, float2 at : VPOS) : COLOR {
 	float4 P = tex2Dlod(s2, float4((at + .5) * res.xy, 0, 0));
-	clip(k.w + 14 - P.y * (P.w > 2.5));      // cachee par ce qui est devant
+	clip(P.w > 2.5 ? k.w + 14 - P.y : 1);      // cachee par ce qui est devant
 	return float4(k.rgb * pow(saturate(1 - length(t)), 1.6), 0);
 }
 

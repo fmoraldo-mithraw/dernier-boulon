@@ -44,7 +44,7 @@ procedure start begin
    end
    if (step == 9) then begin
       c := INI("Case");
-      if (c > 0) then move_to(dude_obj, c, 0);
+      if (c > 0) then move_to(dude_obj, c, INI("Etage"));
       if (INI("Fusee") > 0) then create_object_sid(205, INI("Fusee"), 0, -1);
       if (INI("Combat") > 0) then begin
          set_critter_stat(dude_obj, 7, 600);
